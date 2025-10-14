@@ -63,7 +63,7 @@ export default function AdminUsersPage({ isAdmin }: { isAdmin: boolean }) {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {users?.map(user => (
+                        {users && users.map(user => (
                             <TableRow key={user.id}>
                                 <TableCell>
                                     <div className="flex items-center gap-3">
