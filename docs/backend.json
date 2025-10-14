@@ -8,7 +8,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the UserProfile entity."
+          "description": "Unique identifier for the UserProfile entity, matching Firebase Auth UID."
         },
         "name": {
           "type": "string",
@@ -33,7 +33,7 @@
         },
         "roleId": {
           "type": "string",
-          "description": "Reference to UserRole. (Relationship: UserRole 1:N UserProfile)"
+          "description": "The ID of the user's role (e.g., 'user', 'platinum', 'admin')."
         }
       },
       "required": [
@@ -54,7 +54,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the UserRole entity."
+          "description": "Unique identifier for the UserRole entity (e.g., 'user', 'platinum', 'admin')."
         },
         "name": {
           "type": "string",
@@ -224,8 +224,7 @@
   },
   "auth": {
     "providers": [
-      "password",
-      "anonymous"
+      "password"
     ]
   },
   "firestore": {
@@ -233,104 +232,57 @@
       {
         "path": "/users/{userId}",
         "definition": {
-          "entityName": "UserProfile",
           "schema": {
-            "$ref": "#/backend/entities/UserProfile"
+            "$ref": "#/entities/UserProfile"
           },
-          "description": "Stores user profile data. Includes denormalized 'roleId' and 'name' for authorization independence.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            }
-          ]
+          "description": "Stores user profile data."
         }
       },
       {
         "path": "/roles/{roleId}",
         "definition": {
-          "entityName": "UserRole",
           "schema": {
-            "$ref": "#/backend/entities/UserRole"
+            "$ref": "#/entities/UserRole"
           },
-          "description": "Stores user roles (User, Platinum, Admin).",
-          "params": [
-            {
-              "name": "roleId",
-              "description": "The unique identifier for the role."
-            }
-          ]
+          "description": "Stores user roles (User, Platinum, Admin)."
         }
       },
       {
         "path": "/equipment/{equipmentId}",
         "definition": {
-          "entityName": "Equipment",
           "schema": {
-            "$ref": "#/backend/entities/Equipment"
+            "$ref": "#/entities/Equipment"
           },
-          "description": "Stores equipment data.",
-          "params": [
-            {
-              "name": "equipmentId",
-              "description": "The unique identifier for the equipment."
-            }
-          ]
+          "description": "Stores equipment data."
         }
       },
       {
         "path": "/community_threads/{threadId}",
         "definition": {
-          "entityName": "CommunityThread",
           "schema": {
-            "$ref": "#/backend/entities/CommunityThread"
+            "$ref": "#/entities/CommunityThread"
           },
-          "description": "Stores community discussion threads.",
-          "params": [
-            {
-              "name": "threadId",
-              "description": "The unique identifier for the thread."
-            }
-          ]
+          "description": "Stores community discussion threads."
         }
       },
       {
         "path": "/community_threads/{threadId}/comments/{commentId}",
         "definition": {
-          "entityName": "ThreadComment",
           "schema": {
-            "$ref": "#/backend/entities/ThreadComment"
+            "$ref": "#/entities/ThreadComment"
           },
-          "description": "Stores comments for a specific community discussion thread.",
-          "params": [
-            {
-              "name": "threadId",
-              "description": "The unique identifier for the thread."
-            },
-            {
-              "name": "commentId",
-              "description": "The unique identifier for the comment."
-            }
-          ]
+          "description": "Stores comments for a specific community discussion thread."
         }
       },
       {
         "path": "/thread_categories/{categoryId}",
         "definition": {
-          "entityName": "ThreadCategory",
           "schema": {
-            "$ref": "#/backend/entities/ThreadCategory"
+            "$ref": "#/entities/ThreadCategory"
           },
-          "description": "Stores categories for community discussion threads.",
-          "params": [
-            {
-              "name": "categoryId",
-              "description": "The unique identifier for the category."
-            }
-          ]
+          "description": "Stores categories for community discussion threads."
         }
       }
-    ],
-    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability for the EngineerMate application. It incorporates denormalization to avoid hierarchical authorization dependencies, structural segregation for homogenous security postures, and standardized access modeling for consistency.\n\n1.  **User Profiles and Roles:** User profiles are stored in `/users/{userId}`. Each user document includes a `roleId` referencing a document in `/roles/{roleId}`.  The role name is denormalized into the user profile to avoid requiring rules to `get()` the role document, increasing authorization independence. Dedicated collections for roles (`/roles`) ensures scalable global role management.\n2.  **Equipment Database:** The equipment data is stored in the `/equipment/{equipmentId}` collection. Access control can be managed at the document level.\n3.  **Community Section:** Community threads are stored in `/community_threads/{threadId}`, with comments in `/community_threads/{threadId}/comments/{commentId}`. Each thread includes the `authorId`. QAPs for listing threads are enabled, as threads are segregated into a single collection with uniform security rules.  Categories are stored in the `/thread_categories/{categoryId}` collection.\n\n**Authorization Independence (Denormalization):**\n*   The `UserProfile` includes the `roleId` and the role `name` from the `UserRole`. This avoids the need for security rules to perform `get()` operations to determine a user's role, thus enabling atomic operations.\n\n**QAPs (Rules are not Filters):**\n*   The structure supports secure `list` operations by segregating data with different access needs into separate collections. For instance, community threads are in `/community_threads`, allowing rules to control list access based on user roles or other criteria without filtering.\n\n**Additional Notes:**\n*   Timestamp fields (e.g., `createdDate`) can be added to relevant entities and enforced via security rules to maintain data integrity.\n*   Consider adding an index on `CommunityThread.categoryId` for efficient category-based queries.\n*   For the Predictive Failure Tool, consider storing the analyzed equipment data in a separate collection, possibly nested under the equipment document or in its own top-level collection depending on the scale and query patterns."
+    ]
   }
 }

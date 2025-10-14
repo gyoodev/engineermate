@@ -12,11 +12,37 @@ import {
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from './ui/button';
-import { User, LogOut } from 'lucide-react';
+import { User, LogOut, LogIn } from 'lucide-react';
 import { SidebarNav } from './sidebar-nav';
 import { Icon } from '@/app/icon';
+import { useUser, useAuth } from '@/firebase';
+import { signOut } from 'firebase/auth';
+import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const { toast } = useToast();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      toast({
+        title: 'Logged Out',
+        description: 'You have been successfully logged out.',
+      });
+      router.push('/login');
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Logout Failed',
+        description: 'There was a problem logging out.',
+      });
+    }
+  };
+
   return (
     <SidebarProvider>
       <Sidebar>
@@ -32,20 +58,40 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           <SidebarNav />
         </SidebarContent>
         <SidebarFooter className="p-2 border-t border-sidebar-border">
-           <Link href="/profile" className="w-full">
-            <Button variant="ghost" className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
-              <Avatar className="h-8 w-8">
-                <AvatarImage src="https://picsum.photos/seed/user/100/100" alt="User Avatar" />
-                <AvatarFallback>
-                  <User />
-                </AvatarFallback>
-              </Avatar>
-              <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
-                <span className="font-medium">Demo User</span>
-                <span className="text-xs text-muted-foreground">View Profile</span>
-              </div>
-            </Button>
-          </Link>
+          {isUserLoading ? (
+            <div className="flex items-center gap-2 p-2">
+              <User className="h-8 w-8" />
+            </div>
+          ) : user ? (
+            <div className="flex flex-col gap-2 w-full">
+              <Link href="/profile" className="w-full">
+                <Button variant="ghost" className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src={user.photoURL || `https://picsum.photos/seed/${user.uid}/100/100`} alt="User Avatar" />
+                    <AvatarFallback>
+                      <User />
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
+                    <span className="font-medium">{user.displayName || user.email}</span>
+                    <span className="text-xs text-muted-foreground">View Profile</span>
+                  </div>
+                </Button>
+              </Link>
+              <Button variant="outline" size="sm" onClick={handleLogout} className="w-full group-data-[collapsible=icon]:hidden">
+                <LogOut className="mr-2" /> Logout
+              </Button>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2 w-full group-data-[collapsible=icon]:hidden">
+              <Link href="/login" passHref>
+                <Button className="w-full"><LogIn className="mr-2"/>Login</Button>
+              </Link>
+              <Link href="/register" passHref>
+                <Button variant="outline" className="w-full">Register</Button>
+              </Link>
+            </div>
+          )}
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
