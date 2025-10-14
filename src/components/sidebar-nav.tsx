@@ -13,6 +13,7 @@ import {
   Cog,
   Droplets,
   CircleDot,
+  Shield,
 } from 'lucide-react';
 import {
   SidebarMenu,
@@ -24,6 +25,8 @@ import {
 } from '@/components/ui/sidebar';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState } from 'react';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
 
 const maintenanceLinks = [
   { href: '/maintenance', label: 'Utilities', icon: Cog },
@@ -33,8 +36,16 @@ const maintenanceLinks = [
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const { user } = useUser();
+  const firestore = useFirestore();
+
+  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userProfile } = useDoc(userProfileRef);
+
   const isMaintenanceActive = maintenanceLinks.some(link => pathname.startsWith(link.href));
   const [isMaintenanceOpen, setMaintenanceOpen] = useState(isMaintenanceActive);
+  
+  const isAdmin = userProfile?.roleId === 'admin';
 
   return (
     <SidebarMenu>
@@ -105,6 +116,21 @@ export function SidebarNav() {
           </Link>
         </SidebarMenuButton>
       </SidebarMenuItem>
+
+      {isAdmin && (
+        <SidebarMenuItem>
+            <SidebarMenuButton
+            asChild
+            isActive={pathname.startsWith('/admin')}
+            tooltip="Admin"
+            >
+            <Link href="/admin">
+                <Shield />
+                <span>Admin Panel</span>
+            </Link>
+            </SidebarMenuButton>
+        </SidebarMenuItem>
+      )}
     </SidebarMenu>
   );
 }
