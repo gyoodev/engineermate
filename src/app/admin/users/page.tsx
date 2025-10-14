@@ -1,9 +1,38 @@
 'use client';
 
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Loader2, MoreHorizontal } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+
+const roleVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
+  user: 'secondary',
+  'mate+': 'default',
+  admin: 'destructive',
+};
+
+const roleNameMap: { [key: string]: string } = {
+    user: 'User',
+    'mate+': 'Mate+',
+    admin: 'Admin',
+  };
 
 export default function AdminUsersPage() {
+    const firestore = useFirestore();
+    const usersQuery = useMemoFirebase(() => firestore ? collection(firestore, 'users') : null, [firestore]);
+    const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
+
   return (
     <Card>
         <CardHeader>
@@ -11,7 +40,61 @@ export default function AdminUsersPage() {
             <CardDescription>A list of all users in the system.</CardDescription>
         </CardHeader>
         <CardContent>
-            <p>User management interface will be here.</p>
+            {usersLoading ? (
+                <div className="flex justify-center items-center h-64">
+                    <Loader2 className="h-8 w-8 animate-spin" />
+                </div>
+            ) : (
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>User</TableHead>
+                            <TableHead>Email</TableHead>
+                            <TableHead>Role</TableHead>
+                            <TableHead>Job Type</TableHead>
+                            <TableHead><span className="sr-only">Actions</span></TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {users?.map(user => (
+                            <TableRow key={user.id}>
+                                <TableCell>
+                                    <div className="flex items-center gap-3">
+                                        <Avatar>
+                                            <AvatarImage src={`https://picsum.photos/seed/${user.id}/40/40`} />
+                                            <AvatarFallback>{user.name?.charAt(0) || 'U'}</AvatarFallback>
+                                        </Avatar>
+                                        <div className="font-medium">{user.name}</div>
+                                    </div>
+                                </TableCell>
+                                <TableCell>{user.email}</TableCell>
+                                <TableCell>
+                                    <Badge variant={roleVariantMap[user.roleId] || 'secondary'}>
+                                        {roleNameMap[user.roleId] || 'User'}
+                                    </Badge>
+                                </TableCell>
+                                <TableCell>{user.jobType}</TableCell>
+                                <TableCell>
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button aria-haspopup="true" size="icon" variant="ghost">
+                                                <MoreHorizontal className="h-4 w-4" />
+                                                <span className="sr-only">Toggle menu</span>
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end">
+                                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                            <DropdownMenuItem>View Profile</DropdownMenuItem>
+                                            <DropdownMenuItem>Edit Role</DropdownMenuItem>
+                                            <DropdownMenuItem className="text-destructive">Delete User</DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            )}
         </CardContent>
     </Card>
   );

@@ -1,58 +1,91 @@
 'use client';
 
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Users, MessageSquare, BookOpen, Loader2 } from 'lucide-react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+
+const data = [
+  { name: 'Jan', users: 400, threads: 240 },
+  { name: 'Feb', users: 300, threads: 139 },
+  { name: 'Mar', users: 200, threads: 980 },
+  { name: 'Apr', users: 278, threads: 390 },
+  { name: 'May', users: 189, threads: 480 },
+  { name: 'Jun', users: 239, threads: 380 },
+];
+
 
 export default function AdminPage() {
-  // This page content is now the "Overview" for the admin panel.
-  // The access control is handled by the layout.
+    const firestore = useFirestore();
+
+    const usersQuery = useMemoFirebase(() => firestore ? collection(firestore, 'users') : null, [firestore]);
+    const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
+
+    const threadsQuery = useMemoFirebase(() => firestore ? collection(firestore, 'community_threads') : null, [firestore]);
+    const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>User Management</CardTitle>
-          <CardDescription>View, edit, and manage user roles and profiles.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Link href="/admin/users">
-            <Button className="w-full">Manage Users</Button>
-          </Link>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>Community Management</CardTitle>
-          <CardDescription>Manage discussion categories, threads, and posts.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Link href="/admin/community">
-            <Button className="w-full">Manage Community</Button>
-          </Link>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>Content Library</CardTitle>
-          <CardDescription>Add, edit, or remove items from the reference library.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Link href="/admin/content">
-            <Button className="w-full">Manage Content</Button>
-          </Link>
-        </CardContent>
-      </Card>
-       <Card>
-        <CardHeader>
-          <CardTitle>Site Tools</CardTitle>
-          <CardDescription>Access and configure various site-wide tools.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Link href="/admin/tools">
-            <Button className="w-full">Access Tools</Button>
-          </Link>
-        </CardContent>
-      </Card>
+    <div className="space-y-6">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Total Users</CardTitle>
+                    <Users className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                    <div className="text-2xl font-bold">
+                        {usersLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : users?.length || 0}
+                    </div>
+                    <p className="text-xs text-muted-foreground">Registered users in the system</p>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Community Threads</CardTitle>
+                    <MessageSquare className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                    <div className="text-2xl font-bold">
+                        {threadsLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : threads?.length || 0}
+                    </div>
+                    <p className="text-xs text-muted-foreground">Total discussion threads started</p>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Reference Articles</CardTitle>
+                    <BookOpen className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                    <div className="text-2xl font-bold">12</div>
+                    <p className="text-xs text-muted-foreground">Articles in the content library</p>
+                </CardContent>
+            </Card>
+        </div>
+        <Card>
+            <CardHeader>
+                <CardTitle>Growth Overview</CardTitle>
+            </CardHeader>
+            <CardContent className="pl-2">
+                <ResponsiveContainer width="100%" height={350}>
+                    <BarChart data={data}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
+                        <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
+                        <Tooltip
+                            contentStyle={{
+                                background: "hsl(var(--background))",
+                                border: "1px solid hsl(var(--border))",
+                            }}
+                        />
+                        <Legend />
+                        <Bar dataKey="users" fill="hsl(var(--primary))" name="New Users" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="threads" fill="hsl(var(--secondary))" name="New Threads" radius={[4, 4, 0, 0]} />
+                    </BarChart>
+                </ResponsiveContainer>
+            </CardContent>
+        </Card>
     </div>
   );
 }
