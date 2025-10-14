@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,8 @@ import { sendPasswordResetEmail } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+import { useTranslation, useLanguage } from "@/hooks/use-translation";
+
 
 const roleIconMap: { [key: string]: React.ElementType } = {
   user: Star,
@@ -33,7 +35,8 @@ export default function ProfilePage() {
   const firestore = useFirestore();
   const auth = useAuth();
   const { toast } = useToast();
-  const [language, setLanguage] = useState("en");
+  const { t } = useTranslation('profile');
+  const { language, setLanguage } = useLanguage();
 
   const userProfileRef = useMemoFirebase(() => user ? doc(firestore, "users", user.uid) : null, [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
@@ -43,19 +46,19 @@ export default function ProfilePage() {
       try {
         await sendPasswordResetEmail(auth, user.email);
         toast({
-          title: "Password Reset Email Sent",
-          description: "Check your inbox for a link to reset your password.",
+          title: t('passwordReset.successTitle'),
+          description: t('passwordReset.successDescription'),
         });
       } catch (error: any) {
         toast({
           variant: "destructive",
-          title: "Error Sending Reset Email",
+          title: t('passwordReset.errorTitle'),
           description: error.message,
         });
       }
     }
   };
-
+  
   if (isUserLoading || isProfileLoading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center">
@@ -67,9 +70,9 @@ export default function ProfilePage() {
   if (!user || !userProfile) {
     return (
        <div className="container mx-auto px-4 py-8 text-center">
-        <p className="mb-4">You need to be logged in to view this page.</p>
+        <p className="mb-4">{t('notLoggedIn')}</p>
         <Link href="/login">
-            <Button>Login</Button>
+            <Button>{t('login')}</Button>
         </Link>
       </div>
     );
@@ -80,8 +83,8 @@ export default function ProfilePage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <PageHeader>
-        <PageHeaderTitle>User Profile</PageHeaderTitle>
-        <PageHeaderDescription>Manage your account settings and see your contributions.</PageHeaderDescription>
+        <PageHeaderTitle>{t('title')}</PageHeaderTitle>
+        <PageHeaderDescription>{t('description')}</PageHeaderDescription>
       </PageHeader>
       
       <div className="grid lg:grid-cols-3 gap-8">
@@ -103,26 +106,26 @@ export default function ProfilePage() {
             </CardContent>
              <CardContent>
                 <div className="text-sm space-y-2 text-left">
-                    <p><strong>Job Type:</strong> {userProfile.jobType}</p>
-                    <p><strong>Area of Expertise:</strong> {userProfile.area}</p>
-                    <p><strong>Country:</strong> {userProfile.country}</p>
+                    <p><strong>{t('jobType')}:</strong> {userProfile.jobType}</p>
+                    <p><strong>{t('areaOfExpertise')}:</strong> {userProfile.area}</p>
+                    <p><strong>{t('country')}:</strong> {userProfile.country}</p>
                 </div>
             </CardContent>
           </Card>
            <Card>
             <CardHeader>
-              <CardTitle>Subscription</CardTitle>
+              <CardTitle>{t('subscription.title')}</CardTitle>
             </CardHeader>
             <CardContent>
-                <p className="text-muted-foreground mb-4 text-sm">You are currently on the <span className="font-semibold text-primary">{roleNameMap[userProfile.roleId] || 'User'}</span> plan.</p>
+                <p className="text-muted-foreground mb-4 text-sm">{t('subscription.currentPlan', { plan: roleNameMap[userProfile.roleId] || 'User' })}</p>
                 {userProfile.roleId !== 'mate+' && userProfile.roleId !== 'admin' && (
                     <Button className="w-full">
                         <Crown className="mr-2"/>
-                        Upgrade to Mate+
+                        {t('subscription.upgrade')}
                     </Button>
                 )}
                  {userProfile.roleId === 'mate+' && (
-                    <Button variant="outline" className="w-full">Manage Subscription</Button>
+                    <Button variant="outline" className="w-full">{t('subscription.manage')}</Button>
                 )}
             </CardContent>
           </Card>
@@ -130,18 +133,18 @@ export default function ProfilePage() {
         <div className="lg:col-span-2 space-y-8">
           <Card>
             <CardHeader>
-              <CardTitle>Settings</CardTitle>
-              <CardDescription>Adjust your application preferences.</CardDescription>
+              <CardTitle>{t('settings.title')}</CardTitle>
+              <CardDescription>{t('settings.description')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
                <div className="space-y-2">
-                <Button variant="outline">Edit Profile</Button>
+                <Button variant="outline">{t('settings.editProfile')}</Button>
                  <p className="text-sm text-muted-foreground">
-                  Update your name, job type, and other profile information.
+                  {t('settings.editProfileDescription')}
                 </p>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="language">Language</Label>
+                <Label htmlFor="language">{t('settings.language')}</Label>
                 <Select value={language} onValueChange={setLanguage}>
                   <SelectTrigger className="w-[280px]">
                     <SelectValue placeholder="Select a language" />
@@ -152,20 +155,20 @@ export default function ProfilePage() {
                   </SelectContent>
                 </Select>
                  <p className="text-sm text-muted-foreground">
-                  Change the display language of the application.
+                  {t('settings.languageDescription')}
                 </p>
               </div>
             </CardContent>
           </Card>
            <Card>
             <CardHeader>
-                <CardTitle className="flex items-center"><KeyRound className="mr-2"/> Security</CardTitle>
-                <CardDescription>Manage your account security settings.</CardDescription>
+                <CardTitle className="flex items-center"><KeyRound className="mr-2"/> {t('security.title')}</CardTitle>
+                <CardDescription>{t('security.description')}</CardDescription>
             </CardHeader>
             <CardContent>
-                 <Button variant="outline" onClick={handlePasswordReset}>Request Password Reset</Button>
+                 <Button variant="outline" onClick={handlePasswordReset}>{t('security.requestPasswordReset')}</Button>
                  <p className="text-sm text-muted-foreground mt-2">
-                  A password reset link will be sent to your registered email address.
+                  {t('security.requestPasswordResetDescription')}
                 </p>
             </CardContent>
            </Card>

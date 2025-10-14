@@ -1,0 +1,206 @@
+{
+  "calculators": {
+    "title": "Engineering Calculators",
+    "description": "Quick and accurate tools for your daily engineering tasks.",
+    "ohmsLaw": "Ohm's Law",
+    "voltageCurrentResistance": "Voltage, current & resistance",
+    "cableSizing": "Cable Sizing",
+    "calculateRequiredCableGauge": "Calculate required cable gauge",
+    "powerFactor": "Power Factor",
+    "improveSystemEfficiency": "Improve system efficiency",
+    "threePhasePower": "Three-Phase Power",
+    "kwKvaAndPowerCalculations": "KW, KVA, and power calculations",
+    "motorCurrent": "Motor Current",
+    "fullLoadCurrentEstimations": "Full load current estimations",
+    "plcIoAddressing": "PLC I/O Addressing",
+    "convertAddressesFormats": "Convert addresses formats",
+    "unitConverter": "Unit Converter",
+    "pressureLengthTempMore": "Pressure, length, temp & more"
+  },
+  "maintenance": {
+    "title": "Maintenance Utilities",
+    "description": "Tools to streamline your maintenance workflow and ensure equipment reliability.",
+    "beltAndPulley": "Belt & Pulley Speed",
+    "calculateSpeedAndRatios": "Calculate speed and ratios",
+    "pumpFlowAndEfficiency": "Pump Flow & Efficiency",
+    "analyzePumpPerformance": "Analyze pump performance",
+    "bearingLife": "Bearing Life (L10)",
+    "estimateBearingLifespan": "Estimate bearing lifespan",
+    "motorRPMCalculator": "Motor RPM Calculator",
+    "determineMotorSpeed": "Determine motor speed",
+    "lubricationReminders": "Lubrication Reminders",
+    "setAndManageSchedules": "Set and manage schedules",
+    "inspectionChecklists": "Inspection Checklists",
+    "standardizeInspections": "Standardize inspections"
+  },
+  "profile": {
+    "title": "User Profile",
+    "description": "Manage your account settings and see your contributions.",
+    "notLoggedIn": "You need to be logged in to view this page.",
+    "login": "Login",
+    "jobType": "Job Type",
+    "areaOfExpertise": "Area of Expertise",
+    "country": "Country",
+    "subscription": {
+      "title": "Subscription",
+      "currentPlan": "You are currently on the {{plan}} plan.",
+      "upgrade": "Upgrade to Mate+",
+      "manage": "Manage Subscription"
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Adjust your application preferences.",
+      "editProfile": "Edit Profile",
+      "editProfileDescription": "Update your name, job type, and other profile information.",
+      "language": "Language",
+      "languageDescription": "Change the display language of the application."
+    },
+    "security": {
+      "title": "Security",
+      "description": "Manage your account security settings.",
+      "requestPasswordReset": "Request Password Reset",
+      "requestPasswordResetDescription": "A password reset link will be sent to your registered email address."
+    },
+    "passwordReset": {
+        "successTitle": "Password Reset Email Sent",
+        "successDescription": "Check your inbox for a link to reset your password.",
+        "errorTitle": "Error Sending Reset Email"
+    }
+  },
+  "tools": {
+    "calculate": "Calculate",
+    "result": "Result",
+    "disclaimer": "Disclaimer",
+    "hours": "Hours",
+    "beltAndPulley": {
+      "title": "Belt & Pulley Speed Calculator",
+      "description": "Calculate the speed of a driven pulley based on the driver's speed and pulley diameters.",
+      "inputParameters": "Input Parameters",
+      "driverRpm": "Driver Speed (RPM)",
+      "driverDiameter": "Driver Pulley Diameter",
+      "drivenDiameter": "Driven Pulley Diameter",
+      "drivenRpmResult": "Driven Pulley Speed"
+    },
+    "bearingLife": {
+        "title": "Bearing L10 Life Calculator",
+        "description": "Estimate the L10 life of a bearing in hours based on load and speed.",
+        "inputParameters": "Input Parameters",
+        "dynamicLoadRating": "Dynamic Load Rating (C)",
+        "equivalentDynamicLoad": "Equivalent Dynamic Load (P)",
+        "speed": "Rotational Speed (RPM)",
+        "bearingType": "Bearing Type",
+        "ballBearing": "Ball Bearing",
+        "rollerBearing": "Roller Bearing",
+        "l10Life": "Calculated L10 Life"
+    },
+    "cableSizing": {
+        "title": "Cable Sizing Calculator",
+        "description": "Determine the appropriate American Wire Gauge (AWG) for a circuit based on voltage drop.",
+        "inputParameters": "Input Parameters",
+        "voltage": "Voltage (V)",
+        "current": "Current (A)",
+        "distance": "Distance (ft)",
+        "voltageDrop": "Allowed Voltage Drop (%)",
+        "phase": "Phase",
+        "singlePhase": "Single-Phase",
+        "threePhase": "Three-Phase",
+        "requiredSize": "Required Conductor Size",
+        "actualVoltageDrop": "Actual Voltage Drop",
+        "disclaimer": "This calculator is for estimation only and does not replace NEC guidelines or a qualified electrician's judgment."
+    },
+    "motorCurrent": {
+        "title": "Motor Full-Load Current Calculator",
+        "description": "Estimate the full-load amperage (FLA) for an AC motor.",
+        "inputParameters": "Input Parameters",
+        "power": "Motor Power",
+        "voltage": "Voltage (V)",
+        "phase": "Phase",
+        "singlePhase": "Single-Phase",
+        "threePhase": "Three-Phase",
+        "efficiency": "Efficiency (%)",
+        "powerFactor": "Power Factor (0-1)",
+        "fullLoadCurrent": "Full-Load Current (FLA)",
+        "disclaimer": "This is an estimation. Always refer to the motor's nameplate for precise FLA."
+    },
+    "motorRpm": {
+        "title": "AC Motor RPM Calculator",
+        "description": "Calculate the synchronous speed of an AC induction motor.",
+        "inputParameters": "Input Parameters",
+        "frequency": "Frequency (Hz)",
+        "poles": "Number of Poles",
+        "synchronousSpeed": "Synchronous Speed",
+        "note": "Actual speed will be slightly lower due to slip."
+    },
+    "ohmsLaw": {
+        "title": "Ohm's Law & Power Calculator",
+        "description": "Solve for voltage, current, resistance, or power given two other values.",
+        "calculator": "Calculator",
+        "calculateFor": "Value to Calculate",
+        "voltage": "Voltage",
+        "current": "Current",
+        "resistance": "Resistance",
+        "power": "Power",
+        "insufficientInputs": "Please provide at least two values to calculate.",
+        "calculatedValue": "Calculated Value"
+    },
+    "plcIo": {
+        "title": "PLC I/O Address Converter",
+        "description": "Convert between decimal, hexadecimal, and binary number systems.",
+        "inputAddress": "Input Address",
+        "addressLabel": "Address (Decimal, 0xHex, or 0bBinary)",
+        "convert": "Convert",
+        "invalidInput": "Invalid input format.",
+        "conversionError": "Could not convert the provided value.",
+        "decimal": "Decimal",
+        "hexadecimal": "Hexadecimal",
+        "binary": "Binary"
+    },
+    "powerFactor": {
+        "title": "Power Factor Correction Calculator",
+        "description": "Calculate the required kVAR to improve your power factor.",
+        "inputParameters": "Input Parameters",
+        "realPower": "Real Power (kW)",
+        "currentPf": "Current Power Factor",
+        "targetPf": "Target Power Factor",
+        "requiredKvar": "Required Capacitor Bank",
+        "disclaimer": "This is a simplified calculation. Consult a professional for system design."
+    },
+    "pumpFlow": {
+        "title": "Pump Power & Efficiency Calculator",
+        "description": "Calculate Water Horsepower (WHP) and Brake Horsepower (BHP) for a pump.",
+        "inputParameters": "Input Parameters",
+        "flowRate": "Flow Rate (m³/h)",
+        "head": "Head (m)",
+        "fluidDensity": "Fluid Density (kg/m³)",
+        "pumpEfficiency": "Pump Efficiency (%)",
+        "waterHorsepower": "Water Horsepower (WHP)",
+        "brakeHorsepower": "Brake Horsepower (BHP)",
+        "disclaimer": "This calculation is for estimation purposes. Always consult manufacturer specifications."
+    },
+    "threePhasePower": {
+        "title": "Three-Phase Power Calculator",
+        "description": "Calculate real, apparent, and reactive power for a three-phase system.",
+        "inputParameters": "Input Parameters",
+        "lineVoltage": "Line-to-Line Voltage (V)",
+        "lineCurrent": "Line Current (A)",
+        "powerFactor": "Power Factor",
+        "realPower": "Real Power",
+        "apparentPower": "Apparent Power",
+        "reactivePower": "Reactive Power"
+    },
+    "unitConverter": {
+        "title": "Engineering Unit Converter",
+        "description": "Convert common engineering units for length, pressure, and temperature.",
+        "category": "Conversion Category",
+        "categories": {
+            "length": "Length",
+            "pressure": "Pressure",
+            "temperature": "Temperature"
+        },
+        "value": "Value",
+        "from": "From",
+        "to": "To",
+        "convert": "Convert"
+    }
+  }
+}
