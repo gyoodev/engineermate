@@ -1,7 +1,7 @@
 'use client';
 
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { collection, query, orderBy } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -31,7 +31,13 @@ const roleNameMap: { [key: string]: string } = {
 export default function AdminUsersPage({ isAdmin }: { isAdmin: boolean }) {
     const firestore = useFirestore();
     
-    const usersQuery = useMemoFirebase(() => (firestore && isAdmin) ? collection(firestore, 'users') : null, [firestore, isAdmin]);
+    const usersQuery = useMemoFirebase(() => {
+        if (firestore && isAdmin) {
+            return query(collection(firestore, 'users'), orderBy('name'));
+        }
+        return null;
+    }, [firestore, isAdmin]);
+    
     const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
 
   return (
@@ -41,7 +47,7 @@ export default function AdminUsersPage({ isAdmin }: { isAdmin: boolean }) {
             <CardDescription>A list of all users in the system.</CardDescription>
         </CardHeader>
         <CardContent>
-            {usersLoading ? (
+            {usersLoading && !users ? (
                 <div className="flex justify-center items-center h-64">
                     <Loader2 className="h-8 w-8 animate-spin" />
                 </div>
