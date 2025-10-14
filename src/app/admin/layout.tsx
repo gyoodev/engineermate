@@ -1,0 +1,85 @@
+'use client';
+
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { useRouter, usePathname } from 'next/navigation';
+import Link from 'next/link';
+import { doc } from 'firebase/firestore';
+import { Loader2, Shield, Users, MessageSquare, Library, Wrench } from 'lucide-react';
+import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+
+const adminNavLinks = [
+  { href: '/admin', label: 'Overview', icon: Shield },
+  { href: '/admin/users', label: 'Users', icon: Users },
+  { href: '/admin/community', label: 'Community', icon: MessageSquare },
+  { href: '/admin/content', label: 'Content Library', icon: Library },
+  { href: '/admin/tools', label: 'Site Tools', icon: Wrench },
+];
+
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+
+  if (isUserLoading || isProfileLoading) {
+    return (
+      <div className="container mx-auto px-4 py-8 flex justify-center items-center h-full">
+        <Loader2 className="animate-spin h-10 w-10" />
+      </div>
+    );
+  }
+
+  if (!user || userProfile?.roleId !== 'admin') {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <Alert variant="destructive">
+          <Shield className="h-4 w-4" />
+          <AlertTitle>Access Denied</AlertTitle>
+          <AlertDescription>
+            You do not have permission to view this page. This area is restricted to administrators.
+          </AlertDescription>
+        </Alert>
+        <Button onClick={() => router.push('/')} className="mt-4">Go to Dashboard</Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <PageHeader>
+        <PageHeaderTitle>
+          <Shield className="w-8 h-8 mr-2 inline-block" />
+          Admin Panel
+        </PageHeaderTitle>
+        <PageHeaderDescription>Manage users, content, and application settings from this dashboard.</PageHeaderDescription>
+      </PageHeader>
+      
+      <div className="flex flex-col lg:flex-row gap-8">
+        <aside className="lg:w-1/4 xl:w-1/5">
+          <nav className="flex flex-col gap-2">
+            {adminNavLinks.map(link => {
+                const isActive = pathname === link.href;
+                return (
+                    <Link href={link.href} key={link.href}>
+                        <Button variant={isActive ? 'default' : 'ghost'} className="w-full justify-start">
+                            <link.icon className="mr-2 h-4 w-4" />
+                            {link.label}
+                        </Button>
+                    </Link>
+                )
+            })}
+          </nav>
+        </aside>
+        <main className="flex-1 lg:w-3/4 xl:w-4/5">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
