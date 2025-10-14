@@ -1,6 +1,6 @@
 'use client';
 
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { useCollection, useFirestore, useMemoFirebase, useUser } from '@/firebase';
 import { collection } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Users, MessageSquare, BookOpen, Loader2 } from 'lucide-react';
@@ -18,11 +18,13 @@ const data = [
 
 export default function AdminPage() {
     const firestore = useFirestore();
+    const { user } = useUser();
 
-    const usersQuery = useMemoFirebase(() => firestore ? collection(firestore, 'users') : null, [firestore]);
+    // Only fetch data if the user is authenticated (the layout will check for admin role)
+    const usersQuery = useMemoFirebase(() => (firestore && user) ? collection(firestore, 'users') : null, [firestore, user]);
     const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
 
-    const threadsQuery = useMemoFirebase(() => firestore ? collection(firestore, 'community_threads') : null, [firestore]);
+    const threadsQuery = useMemoFirebase(() => (firestore && user) ? collection(firestore, 'community_threads') : null, [firestore, user]);
     const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
 
   return (
