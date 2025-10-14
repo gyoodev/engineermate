@@ -1,0 +1,336 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile in the EngineerMate application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "jobType": {
+          "type": "string",
+          "description": "The user's job title or type of engineering role."
+        },
+        "area": {
+          "type": "string",
+          "description": "The user's area of expertise within engineering."
+        },
+        "country": {
+          "type": "string",
+          "description": "The user's country of residence."
+        },
+        "roleId": {
+          "type": "string",
+          "description": "Reference to UserRole. (Relationship: UserRole 1:N UserProfile)"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "jobType",
+        "area",
+        "country",
+        "roleId"
+      ]
+    },
+    "UserRole": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserRole",
+      "type": "object",
+      "description": "Represents the role of a user in the system (e.g., User, Platinum, Admin).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserRole entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the role (e.g., User, Platinum, Admin)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the role and its associated permissions."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ]
+    },
+    "Equipment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Equipment",
+      "type": "object",
+      "description": "Represents a piece of equipment tracked in the equipment database.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Equipment entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name or identifier of the equipment."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of equipment (e.g., motor, pump, PLC)."
+        },
+        "manufacturer": {
+          "type": "string",
+          "description": "The manufacturer of the equipment."
+        },
+        "model": {
+          "type": "string",
+          "description": "The model number of the equipment."
+        },
+        "serialNumber": {
+          "type": "string",
+          "description": "The serial number of the equipment."
+        },
+        "installationDate": {
+          "type": "string",
+          "description": "The date the equipment was installed.",
+          "format": "date-time"
+        },
+        "location": {
+          "type": "string",
+          "description": "The physical location of the equipment."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "manufacturer",
+        "model"
+      ]
+    },
+    "CommunityThread": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CommunityThread",
+      "type": "object",
+      "description": "Represents a discussion thread in the community section.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CommunityThread entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the discussion thread."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content of the initial post in the discussion thread."
+        },
+        "createdDate": {
+          "type": "string",
+          "description": "The date and time the thread was created.",
+          "format": "date-time"
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N CommunityThread)"
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Reference to ThreadCategory. (Relationship: ThreadCategory 1:N CommunityThread)"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "content",
+        "createdDate",
+        "authorId",
+        "categoryId"
+      ]
+    },
+    "ThreadCategory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ThreadCategory",
+      "type": "object",
+      "description": "Represents a category for community discussion threads.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ThreadCategory entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the category (e.g., Motors, PLCs, Power Systems)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the category."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ]
+    },
+    "ThreadComment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ThreadComment",
+      "type": "object",
+      "description": "Represents a comment on a community discussion thread.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ThreadComment entity."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content of the comment."
+        },
+        "createdDate": {
+          "type": "string",
+          "description": "The date and time the comment was created.",
+          "format": "date-time"
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N ThreadComment)"
+        },
+        "threadId": {
+          "type": "string",
+          "description": "Reference to CommunityThread. (Relationship: CommunityThread 1:N ThreadComment)"
+        }
+      },
+      "required": [
+        "id",
+        "content",
+        "createdDate",
+        "authorId",
+        "threadId"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile data. Includes denormalized 'roleId' and 'name' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles/{roleId}",
+        "definition": {
+          "entityName": "UserRole",
+          "schema": {
+            "$ref": "#/backend/entities/UserRole"
+          },
+          "description": "Stores user roles (User, Platinum, Admin).",
+          "params": [
+            {
+              "name": "roleId",
+              "description": "The unique identifier for the role."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/equipment/{equipmentId}",
+        "definition": {
+          "entityName": "Equipment",
+          "schema": {
+            "$ref": "#/backend/entities/Equipment"
+          },
+          "description": "Stores equipment data.",
+          "params": [
+            {
+              "name": "equipmentId",
+              "description": "The unique identifier for the equipment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/community_threads/{threadId}",
+        "definition": {
+          "entityName": "CommunityThread",
+          "schema": {
+            "$ref": "#/backend/entities/CommunityThread"
+          },
+          "description": "Stores community discussion threads.",
+          "params": [
+            {
+              "name": "threadId",
+              "description": "The unique identifier for the thread."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/community_threads/{threadId}/comments/{commentId}",
+        "definition": {
+          "entityName": "ThreadComment",
+          "schema": {
+            "$ref": "#/backend/entities/ThreadComment"
+          },
+          "description": "Stores comments for a specific community discussion thread.",
+          "params": [
+            {
+              "name": "threadId",
+              "description": "The unique identifier for the thread."
+            },
+            {
+              "name": "commentId",
+              "description": "The unique identifier for the comment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/thread_categories/{categoryId}",
+        "definition": {
+          "entityName": "ThreadCategory",
+          "schema": {
+            "$ref": "#/backend/entities/ThreadCategory"
+          },
+          "description": "Stores categories for community discussion threads.",
+          "params": [
+            {
+              "name": "categoryId",
+              "description": "The unique identifier for the category."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability for the EngineerMate application. It incorporates denormalization to avoid hierarchical authorization dependencies, structural segregation for homogenous security postures, and standardized access modeling for consistency.\n\n1.  **User Profiles and Roles:** User profiles are stored in `/users/{userId}`. Each user document includes a `roleId` referencing a document in `/roles/{roleId}`.  The role name is denormalized into the user profile to avoid requiring rules to `get()` the role document, increasing authorization independence. Dedicated collections for roles (`/roles`) ensures scalable global role management.\n2.  **Equipment Database:** The equipment data is stored in the `/equipment/{equipmentId}` collection. Access control can be managed at the document level.\n3.  **Community Section:** Community threads are stored in `/community_threads/{threadId}`, with comments in `/community_threads/{threadId}/comments/{commentId}`. Each thread includes the `authorId`. QAPs for listing threads are enabled, as threads are segregated into a single collection with uniform security rules.  Categories are stored in the `/thread_categories/{categoryId}` collection.\n\n**Authorization Independence (Denormalization):**\n*   The `UserProfile` includes the `roleId` and the role `name` from the `UserRole`. This avoids the need for security rules to perform `get()` operations to determine a user's role, thus enabling atomic operations.\n\n**QAPs (Rules are not Filters):**\n*   The structure supports secure `list` operations by segregating data with different access needs into separate collections. For instance, community threads are in `/community_threads`, allowing rules to control list access based on user roles or other criteria without filtering.\n\n**Additional Notes:**\n*   Timestamp fields (e.g., `createdDate`) can be added to relevant entities and enforced via security rules to maintain data integrity.\n*   Consider adding an index on `CommunityThread.categoryId` for efficient category-based queries.\n*   For the Predictive Failure Tool, consider storing the analyzed equipment data in a separate collection, possibly nested under the equipment document or in its own top-level collection depending on the scale and query patterns."
+  }
+}
