@@ -10,8 +10,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { useCollection, useUser, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query, where, serverTimestamp, addDoc } from 'firebase/firestore';
+import { useCollection, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { collection, query, serverTimestamp, addDoc, doc } from 'firebase/firestore';
 import Link from 'next/link';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -34,7 +34,6 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
-  const router = useRouter();
 
   const form = useForm<z.infer<typeof newThreadSchema>>({
     resolver: zodResolver(newThreadSchema),
@@ -63,7 +62,6 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
       toast({ title: 'Success!', description: 'Your discussion has been posted.' });
       onFormSubmit();
       form.reset();
-      // router.refresh(); // This might not be needed with realtime updates
     } catch (error: any) {
       toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not post your discussion.' });
     } finally {
@@ -130,35 +128,40 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
   );
 }
 
-function ThreadList({ threads, users }: { threads: any[], users: any[] }) {
+function ThreadListItem({ thread }: { thread: any }) {
+  const firestore = useFirestore();
+  const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread.authorId]);
+  const { data: author } = useDoc(authorRef);
+  
+  return (
+    <Link href={`/community/${thread.id}`} key={thread.id}>
+      <Card className="hover:border-primary/80 transition-colors cursor-pointer">
+        <CardHeader>
+          <CardTitle className="text-lg">{thread.title}</CardTitle>
+          <CardDescription className="flex items-center gap-2 pt-1">
+            <Avatar className="h-5 w-5">
+              <AvatarImage src={`https://picsum.photos/seed/${author?.id}/40/40`} />
+              <AvatarFallback>{author?.name?.charAt(0) || 'U'}</AvatarFallback>
+            </Avatar>
+            {author?.name || 'Loading author...'}
+          </CardDescription>
+        </CardHeader>
+        <CardFooter className="text-sm text-muted-foreground flex justify-between">
+          <span><MessageSquare className="inline w-4 h-4 mr-1" />{thread.commentCount || 0} comments</span>
+          <span>{thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}</span>
+        </CardFooter>
+      </Card>
+    </Link>
+  )
+}
+
+function ThreadList({ threads }: { threads: any[] }) {
     if (threads.length === 0) {
         return <p className="text-muted-foreground text-center py-8">No discussions in this category yet.</p>;
     }
   return (
     <div className="space-y-4">
-      {threads.map((thread) => {
-        const author = users.find(u => u.id === thread.authorId);
-        return (
-          <Link href={`/community/${thread.id}`} key={thread.id}>
-            <Card className="hover:border-primary/80 transition-colors cursor-pointer">
-              <CardHeader>
-                <CardTitle className="text-lg">{thread.title}</CardTitle>
-                <CardDescription className="flex items-center gap-2 pt-1">
-                  <Avatar className="h-5 w-5">
-                    <AvatarImage src={`https://picsum.photos/seed/${author?.id}/40/40`} />
-                    <AvatarFallback>{author?.name?.charAt(0) || 'U'}</AvatarFallback>
-                  </Avatar>
-                  {author?.name || 'Unknown User'}
-                </CardDescription>
-              </CardHeader>
-              <CardFooter className="text-sm text-muted-foreground flex justify-between">
-                <span><MessageSquare className="inline w-4 h-4 mr-1" />{thread.commentCount || 0} comments</span>
-                <span>{thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}</span>
-              </CardFooter>
-            </Card>
-          </Link>
-        );
-      })}
+      {threads.map((thread) => <ThreadListItem key={thread.id} thread={thread} />)}
     </div>
   );
 }
@@ -173,8 +176,8 @@ const CategoryIcon = ({ categoryId }: { categoryId: string }) => {
 };
 
 export default function CommunityPage() {
-  const { user } = useUser();
   const firestore = useFirestore();
+  const { user } = useUser();
   const [openNewThread, setOpenNewThread] = useState(false);
 
   const categoriesQuery = useMemoFirebase(() => firestore ? collection(firestore, 'thread_categories') : null, [firestore]);
@@ -182,9 +185,6 @@ export default function CommunityPage() {
 
   const threadsQuery = useMemoFirebase(() => firestore ? collection(firestore, 'community_threads') : null, [firestore]);
   const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
-
-  const usersQuery = useMemoFirebase(() => (firestore && user) ? collection(firestore, 'users') : null, [firestore, user]);
-  const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
 
   const [activeTab, setActiveTab] = useState<string | undefined>(undefined);
 
@@ -231,7 +231,7 @@ export default function CommunityPage() {
         </TabsList>
         {categories?.map(cat => (
            <TabsContent key={cat.id} value={cat.id} className="mt-6">
-              {threadsLoading || usersLoading ? <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div> : <ThreadList threads={filteredThreads} users={users || []} />}
+              {threadsLoading ? <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div> : <ThreadList threads={filteredThreads} />}
            </TabsContent>
         ))}
       </Tabs>

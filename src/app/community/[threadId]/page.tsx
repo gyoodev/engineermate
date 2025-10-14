@@ -1,12 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useDoc, useCollection, useUser, useFirestore, useMemoFirebase } from '@/firebase';
 import { doc, collection, addDoc, serverTimestamp, query, orderBy } from 'firebase/firestore';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
 import { Loader2, MessageSquare, Send } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
@@ -14,32 +14,36 @@ import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
-function CommentList({ comments, users }: { comments: any[], users: any[] }) {
+function CommentItem({ comment }: { comment: any }) {
+    const firestore = useFirestore();
+    const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId]);
+    const { data: author } = useDoc(authorRef);
+    return (
+        <Card className="bg-muted/30">
+            <CardHeader className="flex-row gap-4 items-center">
+                 <Avatar>
+                    <AvatarImage src={`https://picsum.photos/seed/${author?.id}/40/40`} />
+                    <AvatarFallback>{author?.name?.charAt(0) || 'U'}</AvatarFallback>
+                </Avatar>
+                <div>
+                    <p className="font-semibold">{author?.name || 'Loading user...'}</p>
+                    <p className="text-xs text-muted-foreground">{comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : 'Replying...'}</p>
+                </div>
+            </CardHeader>
+            <CardContent>
+                <p className="whitespace-pre-wrap">{comment.content}</p>
+            </CardContent>
+        </Card>
+    );
+}
+
+function CommentList({ comments }: { comments: any[] }) {
     if (!comments || comments.length === 0) {
         return <p className="text-muted-foreground text-center py-8">No comments yet. Be the first to reply!</p>
     }
     return (
         <div className="space-y-6 mt-8">
-            {comments.map(comment => {
-                const author = users.find(u => u.id === comment.authorId);
-                return (
-                    <Card key={comment.id} className="bg-muted/30">
-                        <CardHeader className="flex-row gap-4 items-center">
-                             <Avatar>
-                                <AvatarImage src={`https://picsum.photos/seed/${author?.id}/40/40`} />
-                                <AvatarFallback>{author?.name?.charAt(0) || 'U'}</AvatarFallback>
-                            </Avatar>
-                            <div>
-                                <p className="font-semibold">{author?.name || 'Unknown User'}</p>
-                                <p className="text-xs text-muted-foreground">{comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : 'Replying...'}</p>
-                            </div>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="whitespace-pre-wrap">{comment.content}</p>
-                        </CardContent>
-                    </Card>
-                )
-            })}
+            {comments.map(comment => <CommentItem key={comment.id} comment={comment} />)}
         </div>
     )
 }
@@ -61,15 +65,13 @@ export default function ThreadDetailPage() {
     
     const commentsQuery = useMemoFirebase(() => firestore && threadId ? query(collection(firestore, `community_threads/${threadId}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, threadId]);
     const { data: comments, isLoading: commentsLoading } = useCollection(commentsQuery);
-    
-    const usersQuery = useMemoFirebase(() => firestore && user ? collection(firestore, 'users') : null, [firestore, user]);
-    const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
 
     const handlePostComment = async () => {
         if (!user) {
             toast({ variant: 'destructive', title: 'Not logged in', description: 'You need to be logged in to comment.' });
             return;
         }
+        if (!firestore) return;
         if (!newComment.trim()) {
             toast({ variant: 'destructive', title: 'Empty comment', description: 'Cannot post an empty comment.' });
             return;
@@ -92,8 +94,7 @@ export default function ThreadDetailPage() {
         }
     };
 
-
-    if (threadLoading || authorLoading || usersLoading) {
+    if (threadLoading || authorLoading) {
         return <div className="container mx-auto px-4 py-8 flex justify-center items-center"><Loader2 className="animate-spin h-10 w-10" /></div>;
     }
 
@@ -159,7 +160,7 @@ export default function ThreadDetailPage() {
                 </Card>
             )}
             
-            {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} users={users || []} />}
+            {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} />}
         </div>
     );
 }
