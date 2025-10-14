@@ -2,7 +2,7 @@
 
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Wrench, Cog, Droplets, CircleDot, Zap, BellRing, ClipboardList } from "lucide-react";
+import { Wrench, Cog, Droplets, CircleDot, Zap, BellRing, ClipboardList, Activity, GitCommitHorizontal } from "lucide-react";
 import Link from "next/link";
 import { useTranslation } from "@/hooks/use-translation";
 
@@ -11,6 +11,8 @@ const utilities = [
   { name: 'pumpFlowAndEfficiency', icon: Droplets, description: 'analyzePumpPerformance', href: '/tools/pump-flow' },
   { name: 'bearingLife', icon: CircleDot, description: 'estimateBearingLifespan', href: '/tools/bearing-life' },
   { name: 'motorRPMCalculator', icon: Zap, description: 'determineMotorSpeed', href: '/tools/motor-rpm' },
+  { name: 'vibrationAnalysis', icon: Activity, description: 'identifyPotentialIssues', href: '/tools/vibration-analysis' },
+  { name: 'shaftAlignment', icon: GitCommitHorizontal, description: 'calculateAndCorrectMisalignment', href: '/tools/shaft-alignment' },
   { name: 'lubricationReminders', icon: BellRing, description: 'setAndManageSchedules', href: '#' },
   { name: 'inspectionChecklists', icon: ClipboardList, description: 'standardizeInspections', href: '#' },
 ];

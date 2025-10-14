@@ -14,6 +14,8 @@ import {
   Droplets,
   CircleDot,
   Shield,
+  Activity,
+  GitCommitHorizontal,
 } from 'lucide-react';
 import {
   SidebarMenu,
@@ -32,6 +34,8 @@ const maintenanceLinks = [
   { href: '/maintenance', label: 'Utilities', icon: Cog },
   { href: '/equipment', label: 'Equipment DB', icon: Database },
   { href: '/predictive-maintenance', label: 'Predictive AI', icon: BrainCircuit },
+  { href: '/tools/vibration-analysis', label: 'Vibration Analysis', icon: Activity },
+  { href: '/tools/shaft-alignment', label: 'Shaft Alignment', icon: GitCommitHorizontal },
 ];
 
 export function SidebarNav() {
