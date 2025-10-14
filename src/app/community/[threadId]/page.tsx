@@ -62,7 +62,7 @@ export default function ThreadDetailPage() {
     const commentsQuery = useMemoFirebase(() => firestore && threadId ? query(collection(firestore, `community_threads/${threadId}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, threadId]);
     const { data: comments, isLoading: commentsLoading } = useCollection(commentsQuery);
     
-    const usersQuery = useMemoFirebase(() => firestore ? collection(firestore, 'users') : null, [firestore]);
+    const usersQuery = useMemoFirebase(() => firestore && user ? collection(firestore, 'users') : null, [firestore, user]);
     const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
 
     const handlePostComment = async () => {

@@ -181,7 +181,7 @@ export default function CommunityPage() {
   const threadsQuery = useMemoFirebase(() => firestore ? collection(firestore, 'community_threads') : null, [firestore]);
   const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
 
-  const usersQuery = useMemoFirebase(() => firestore ? collection(firestore, 'users') : null, [firestore]);
+  const usersQuery = useMemoFirebase(() => firestore && user ? collection(firestore, 'users') : null, [firestore, user]);
   const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
 
   const [activeTab, setActiveTab] = useState<string | undefined>(undefined);
