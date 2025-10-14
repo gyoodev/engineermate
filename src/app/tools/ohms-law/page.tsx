@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -25,24 +25,32 @@ const formSchema = z.object({
 export default function OhmsLawPage() {
   const { t } = useTranslation('tools');
 
-  const [calculation, setCalculation] = useState<'voltage' | 'current' | 'resistance' | 'power'>('voltage');
   const [result, setResult] = useState<{ value: number; unit: string } | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       calculation: 'voltage',
+      voltage: undefined,
+      current: undefined,
+      resistance: undefined,
+      power: undefined,
     },
   });
 
   const { watch, reset, setValue } = form;
   const watchedCalculation = watch('calculation');
 
-  useState(() => {
-    reset();
+  useEffect(() => {
+    reset({
+      calculation: watchedCalculation,
+      voltage: undefined,
+      current: undefined,
+      resistance: undefined,
+      power: undefined,
+    });
     setResult(null);
-    setValue('calculation', watchedCalculation);
-  });
+  }, [watchedCalculation, reset]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     const { voltage, current, resistance, power } = values;
@@ -83,10 +91,10 @@ export default function OhmsLawPage() {
     }
   }
 
-  const showVoltage = calculation !== 'voltage';
-  const showCurrent = calculation !== 'current';
-  const showResistance = calculation !== 'resistance';
-  const showPower = calculation !== 'power';
+  const showVoltage = watchedCalculation !== 'voltage';
+  const showCurrent = watchedCalculation !== 'current';
+  const showResistance = watchedCalculation !== 'resistance';
+  const showPower = watchedCalculation !== 'power';
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -130,16 +138,16 @@ export default function OhmsLawPage() {
 
               <div className="grid sm:grid-cols-2 gap-6">
                 {showVoltage && <FormField control={form.control} name="voltage" render={({ field }) => (
-                    <FormItem><FormLabel>{t('ohmsLaw.voltage')} (V)</FormLabel><FormControl><Input type="number" placeholder="e.g., 120" {...field} /></FormControl></FormItem>
+                    <FormItem><FormLabel>{t('ohmsLaw.voltage')} (V)</FormLabel><FormControl><Input type="number" placeholder="e.g., 120" {...field} value={field.value ?? ''} /></FormControl></FormItem>
                 )} />}
                 {showCurrent && <FormField control={form.control} name="current" render={({ field }) => (
-                    <FormItem><FormLabel>{t('ohmsLaw.current')} (A)</FormLabel><FormControl><Input type="number" placeholder="e.g., 1.5" {...field} /></FormControl></FormItem>
+                    <FormItem><FormLabel>{t('ohmsLaw.current')} (A)</FormLabel><FormControl><Input type="number" placeholder="e.g., 1.5" {...field} value={field.value ?? ''} /></FormControl></FormItem>
                 )} />}
                 {showResistance && <FormField control={form.control} name="resistance" render={({ field }) => (
-                    <FormItem><FormLabel>{t('ohmsLaw.resistance')} (Ω)</FormLabel><FormControl><Input type="number" placeholder="e.g., 80" {...field} /></FormControl></FormItem>
+                    <FormItem><FormLabel>{t('ohmsLaw.resistance')} (Ω)</FormLabel><FormControl><Input type="number" placeholder="e.g., 80" {...field} value={field.value ?? ''} /></FormControl></FormItem>
                 )} />}
                  {showPower && <FormField control={form.control} name="power" render={({ field }) => (
-                    <FormItem><FormLabel>{t('ohmsLaw.power')} (W)</FormLabel><FormControl><Input type="number" placeholder="e.g., 180" {...field} /></FormControl></FormItem>
+                    <FormItem><FormLabel>{t('ohmsLaw.power')} (W)</FormLabel><FormControl><Input type="number" placeholder="e.g., 180" {...field} value={field.value ?? ''} /></FormControl></FormItem>
                 )} />}
               </div>
                {form.formState.errors.root && <FormMessage>{form.formState.errors.root.message}</FormMessage>}
