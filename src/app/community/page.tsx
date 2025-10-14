@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
-import { Users, Zap, Cpu, Power, MessageSquare, Plus, Loader2 } from 'lucide-react';
+import { Users, Zap, Cpu, Power, MessageSquare, Plus, Loader2, AlertCircle } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -21,6 +21,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useRouter } from 'next/navigation';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 
 const newThreadSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters long.'),
@@ -211,27 +212,35 @@ export default function CommunityPage() {
       </PageHeader>
       
       <div className="flex justify-end mb-4">
-        <Dialog open={openNewThread} onOpenChange={setOpenNewThread}>
-          <DialogTrigger asChild>
-            <Button disabled={!user}>
-              <Plus className="mr-2" /> Start New Discussion
-            </Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Start a New Discussion</DialogTitle>
-              <DialogDescription>
-                Share your knowledge or ask a question to the community.
-              </DialogDescription>
-            </DialogHeader>
-            {user && categories && <NewThreadForm categories={categories} onFormSubmit={handleFormSubmit} />}
-            {!user && <p className="text-center text-muted-foreground py-4">You must be logged in to create a discussion.</p>}
-          </DialogContent>
-        </Dialog>
+        {user ? (
+          <Dialog open={openNewThread} onOpenChange={setOpenNewThread}>
+            <DialogTrigger asChild>
+              <Button>
+                <Plus className="mr-2" /> Start New Discussion
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Start a New Discussion</DialogTitle>
+                <DialogDescription>
+                  Share your knowledge or ask a question to the community.
+                </DialogDescription>
+              </DialogHeader>
+              {categories && <NewThreadForm categories={categories} onFormSubmit={handleFormSubmit} />}
+            </DialogContent>
+          </Dialog>
+        ) : (
+          <Alert>
+            <AlertCircle className="h-4 w-4" />
+            <AlertDescription>
+              If you want to start a discussion, please <Link href="/login" className="font-semibold text-primary hover:underline">login</Link> or <Link href="/register" className="font-semibold text-primary hover:underline">register</Link>.
+            </AlertDescription>
+          </Alert>
+        )}
       </div>
       
       {categoriesLoading ? (
-         <p>Loading categories...</p>
+         <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div>
       ) : (
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3">
@@ -243,7 +252,7 @@ export default function CommunityPage() {
           </TabsList>
           {categories?.map(cat => (
              <TabsContent key={cat.id} value={cat.id} className="mt-6">
-                {threadsLoading || usersLoading ? <p>Loading discussions...</p> : <ThreadList threads={filteredThreads} users={users || []} />}
+                {threadsLoading || usersLoading ? <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div> : <ThreadList threads={filteredThreads} users={users || []} />}
              </TabsContent>
           ))}
         </Tabs>
