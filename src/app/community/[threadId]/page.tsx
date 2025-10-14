@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { useDoc, useCollection, useUser, useFirestore, useMemoFirebase } from '@/firebase';
 import { doc, collection, addDoc, serverTimestamp, query, orderBy } from 'firebase/firestore';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -12,6 +12,7 @@ import { Loader2, MessageSquare, Send } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 function CommentList({ comments, users }: { comments: any[], users: any[] }) {
     if (!comments || comments.length === 0) {
@@ -47,7 +48,6 @@ export default function ThreadDetailPage() {
     const { threadId } = useParams();
     const { user } = useUser();
     const firestore = useFirestore();
-    const router = useRouter();
     const { toast } = useToast();
 
     const [newComment, setNewComment] = useState('');
@@ -78,7 +78,7 @@ export default function ThreadDetailPage() {
         setIsPosting(true);
         try {
             const commentsCollection = collection(firestore, `community_threads/${threadId}/comments`);
-            await addDoc(commentsCollection, {
+            await addDocumentNonBlocking(commentsCollection, {
                 content: newComment,
                 authorId: user.uid,
                 createdDate: serverTimestamp(),

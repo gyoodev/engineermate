@@ -20,6 +20,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useRouter } from 'next/navigation';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 const newThreadSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters long.'),
@@ -57,7 +58,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
         authorId: user.uid,
         createdDate: serverTimestamp(),
       };
-      await addDoc(threadsCollection, newThread);
+      await addDocumentNonBlocking(threadsCollection, newThread);
       toast({ title: 'Success!', description: 'Your discussion has been posted.' });
       onFormSubmit();
       form.reset();
@@ -181,12 +182,12 @@ export default function CommunityPage() {
   const threadsQuery = useMemoFirebase(() => firestore ? collection(firestore, 'community_threads') : null, [firestore]);
   const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
 
-  const usersQuery = useMemoFirebase(() => firestore && user ? collection(firestore, 'users') : null, [firestore, user]);
+  const usersQuery = useMemoFirebase(() => (firestore && user) ? collection(firestore, 'users') : null, [firestore, user]);
   const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
 
   const [activeTab, setActiveTab] = useState<string | undefined>(undefined);
 
-  if (categories && !activeTab) {
+  if (categories && !activeTab && categories.length > 0) {
     setActiveTab(categories[0]?.id);
   }
 
