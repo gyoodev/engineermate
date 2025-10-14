@@ -1,45 +1,204 @@
-import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { Users, Zap, Cpu, Power } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { communityThreads } from "@/lib/placeholder-data";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+'use client';
 
-type Thread = {
-  id: number;
-  title: string;
-  author: string;
-  replies: number;
-  lastPost: string;
-};
+import { useState, useMemo } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
+import { Users, Zap, Cpu, Power, MessageSquare, Plus, Loader2 } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useCollection, useUser, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection, query, where, serverTimestamp, addDoc } from 'firebase/firestore';
+import Link from 'next/link';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useRouter } from 'next/navigation';
 
-function ThreadList({ threads }: { threads: Thread[] }) {
+const newThreadSchema = z.object({
+  title: z.string().min(5, 'Title must be at least 5 characters long.'),
+  content: z.string().min(10, 'Content must be at least 10 characters long.'),
+  categoryId: z.string({ required_error: 'Please select a category.' }),
+});
+
+function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onFormSubmit: () => void }) {
+  const [loading, setLoading] = useState(false);
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const { toast } = useToast();
+  const router = useRouter();
+
+  const form = useForm<z.infer<typeof newThreadSchema>>({
+    resolver: zodResolver(newThreadSchema),
+    defaultValues: {
+      title: '',
+      content: '',
+    },
+  });
+
+  async function onSubmit(values: z.infer<typeof newThreadSchema>) {
+    if (!user) {
+      toast({ variant: 'destructive', title: 'Authentication required', description: 'You must be logged in to create a thread.' });
+      return;
+    }
+    setLoading(true);
+    try {
+      const threadsCollection = collection(firestore, 'community_threads');
+      const newThread = {
+        title: values.title,
+        content: values.content,
+        categoryId: values.categoryId,
+        authorId: user.uid,
+        createdDate: serverTimestamp(),
+      };
+      await addDoc(threadsCollection, newThread);
+      toast({ title: 'Success!', description: 'Your discussion has been posted.' });
+      onFormSubmit();
+      form.reset();
+      router.refresh(); // Refresh to show new thread
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not post your discussion.' });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField
+          control={form.control}
+          name="title"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Title</FormLabel>
+              <FormControl>
+                <Input placeholder="Enter a descriptive title for your discussion" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="categoryId"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Category</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select a category" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {categories.map((cat) => (
+                    <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="content"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Content</FormLabel>
+              <FormControl>
+                <Textarea placeholder="Explain your topic in detail..." rows={6} {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <Button type="submit" disabled={loading} className="w-full">
+          {loading ? <Loader2 className="animate-spin" /> : 'Post Discussion'}
+        </Button>
+      </form>
+    </Form>
+  );
+}
+
+function ThreadList({ threads, users }: { threads: any[], users: any[] }) {
+    if (threads.length === 0) {
+        return <p className="text-muted-foreground text-center py-8">No discussions in this category yet.</p>;
+    }
   return (
     <div className="space-y-4">
-      {threads.map((thread) => (
-        <Card key={thread.id} className="hover:border-primary/80 transition-colors">
-          <CardHeader>
-            <CardTitle className="text-lg">{thread.title}</CardTitle>
-            <CardDescription className="flex items-center gap-2 pt-1">
-              <Avatar className="h-5 w-5">
-                <AvatarImage src={`https://picsum.photos/seed/${thread.author}/40/40`} />
-                <AvatarFallback>{thread.author.charAt(0)}</AvatarFallback>
-              </Avatar>
-              {thread.author}
-            </CardDescription>
-          </CardHeader>
-          <CardFooter className="text-sm text-muted-foreground flex justify-between">
-            <span>{thread.replies} replies</span>
-            <span>Last post: {thread.lastPost}</span>
-          </CardFooter>
-        </Card>
-      ))}
+      {threads.map((thread) => {
+        const author = users.find(u => u.id === thread.authorId);
+        return (
+          <Link href={`/community/${thread.id}`} key={thread.id}>
+            <Card className="hover:border-primary/80 transition-colors cursor-pointer">
+              <CardHeader>
+                <CardTitle className="text-lg">{thread.title}</CardTitle>
+                <CardDescription className="flex items-center gap-2 pt-1">
+                  <Avatar className="h-5 w-5">
+                    <AvatarImage src={`https://picsum.photos/seed/${author?.id}/40/40`} />
+                    <AvatarFallback>{author?.name?.charAt(0) || 'U'}</AvatarFallback>
+                  </Avatar>
+                  {author?.name || 'Unknown User'}
+                </CardDescription>
+              </CardHeader>
+              <CardFooter className="text-sm text-muted-foreground flex justify-between">
+                <span><MessageSquare className="inline w-4 h-4 mr-1" />{thread.commentCount || 0} comments</span>
+                <span>{thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}</span>
+              </CardFooter>
+            </Card>
+          </Link>
+        );
+      })}
     </div>
   );
 }
 
+const CategoryIcon = ({ categoryId }: { categoryId: string }) => {
+    switch (categoryId) {
+        case 'motors': return <Zap className="mr-2" />;
+        case 'plcs': return <Cpu className="mr-2" />;
+        case 'power-systems': return <Power className="mr-2" />;
+        default: return <Users className="mr-2" />;
+    }
+};
+
 export default function CommunityPage() {
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const [openNewThread, setOpenNewThread] = useState(false);
+
+  const categoriesQuery = useMemoFirebase(() => firestore ? collection(firestore, 'thread_categories') : null, [firestore]);
+  const { data: categories, isLoading: categoriesLoading } = useCollection(categoriesQuery);
+
+  const threadsQuery = useMemoFirebase(() => firestore ? collection(firestore, 'community_threads') : null, [firestore]);
+  const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
+
+  const usersQuery = useMemoFirebase(() => firestore ? collection(firestore, 'users') : null, [firestore]);
+  const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
+
+  const [activeTab, setActiveTab] = useState<string | undefined>(undefined);
+
+  if (categories && !activeTab) {
+    setActiveTab(categories[0]?.id);
+  }
+
+  const filteredThreads = useMemo(() => {
+    if (!threads) return [];
+    return threads.filter(thread => thread.categoryId === activeTab);
+  }, [threads, activeTab]);
+
+  const handleFormSubmit = () => {
+    setOpenNewThread(false);
+  }
+
   return (
     <div className="container mx-auto px-4 py-8">
       <PageHeader>
@@ -51,25 +210,43 @@ export default function CommunityPage() {
       </PageHeader>
       
       <div className="flex justify-end mb-4">
-        <Button>Start New Discussion</Button>
+        <Dialog open={openNewThread} onOpenChange={setOpenNewThread}>
+          <DialogTrigger asChild>
+            <Button disabled={!user}>
+              <Plus className="mr-2" /> Start New Discussion
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Start a New Discussion</DialogTitle>
+              <DialogDescription>
+                Share your knowledge or ask a question to the community.
+              </DialogDescription>
+            </DialogHeader>
+            {user && categories && <NewThreadForm categories={categories} onFormSubmit={handleFormSubmit} />}
+            {!user && <p className="text-center text-muted-foreground py-4">You must be logged in to create a discussion.</p>}
+          </DialogContent>
+        </Dialog>
       </div>
       
-      <Tabs defaultValue="motors" className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="motors"><Zap className="mr-2" /> Motors</TabsTrigger>
-          <TabsTrigger value="plcs"><Cpu className="mr-2" /> PLCs</TabsTrigger>
-          <TabsTrigger value="powerSystems"><Power className="mr-2" /> Power Systems</TabsTrigger>
-        </TabsList>
-        <TabsContent value="motors" className="mt-6">
-          <ThreadList threads={communityThreads.motors} />
-        </TabsContent>
-        <TabsContent value="plcs" className="mt-6">
-          <ThreadList threads={communityThreads.plcs} />
-        </TabsContent>
-        <TabsContent value="powerSystems" className="mt-6">
-          <ThreadList threads={communityThreads.powerSystems} />
-        </TabsContent>
-      </Tabs>
+      {categoriesLoading ? (
+         <p>Loading categories...</p>
+      ) : (
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3">
+             {categories?.map(cat => (
+                <TabsTrigger key={cat.id} value={cat.id}>
+                    <CategoryIcon categoryId={cat.id} /> {cat.name}
+                </TabsTrigger>
+             ))}
+          </TabsList>
+          {categories?.map(cat => (
+             <TabsContent key={cat.id} value={cat.id} className="mt-6">
+                {threadsLoading || usersLoading ? <p>Loading discussions...</p> : <ThreadList threads={filteredThreads} users={users || []} />}
+             </TabsContent>
+          ))}
+        </Tabs>
+      )}
     </div>
   );
 }

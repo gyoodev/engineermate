@@ -6,22 +6,6 @@ export const equipmentData = [
   { id: 'MOT-007', name: 'Grinder Motor', type: 'DC Motor', lastMaintenance: '2024-05-30', status: 'Maintenance Due' },
 ];
 
-export const communityThreads = {
-  motors: [
-    { id: 1, title: 'Troubleshooting VFD Faults on Siemens Drives', author: 'ElecMaster', replies: 12, lastPost: '2 hours ago' },
-    { id: 2, title: 'Best practices for motor alignment?', author: 'MechGuru', replies: 8, lastPost: '1 day ago' },
-    { id: 3, title: 'Sharing custom motor starter circuit diagram', author: 'CircuitWizard', replies: 5, lastPost: '3 days ago' },
-  ],
-  plcs: [
-    { id: 1, title: 'Allen-Bradley vs. Siemens: Which is better for new projects?', author: 'PLC_Pro', replies: 25, lastPost: '5 hours ago' },
-    { id: 2, title: 'Ladder Logic tips for beginners', author: 'AutoNewbie', replies: 15, lastPost: '2 days ago' },
-  ],
-  powerSystems: [
-    { id: 1, title: 'Harmonic distortion from non-linear loads', author: 'PowerQuality', replies: 7, lastPost: '4 days ago' },
-    { id: 2, title: 'Fuse sizing for transformer protection', author: 'SafeEngineer', replies: 11, lastPost: '1 week ago' },
-  ],
-};
-
 export const referenceLibrary = {
   electrical: {
     title: 'Electrical Symbols',
