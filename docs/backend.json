@@ -33,7 +33,7 @@
         },
         "roleId": {
           "type": "string",
-          "description": "The ID of the user's role (e.g., 'user', 'platinum', 'admin')."
+          "description": "The ID of the user's role (e.g., 'user', 'mateplus', 'admin')."
         }
       },
       "required": [
@@ -50,15 +50,15 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "UserRole",
       "type": "object",
-      "description": "Represents the role of a user in the system (e.g., User, Platinum, Admin).",
+      "description": "Represents the role of a user in the system (e.g., User, Mate+, Admin).",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the UserRole entity (e.g., 'user', 'platinum', 'admin')."
+          "description": "Unique identifier for the UserRole entity (e.g., 'user', 'mateplus', 'admin')."
         },
         "name": {
           "type": "string",
-          "description": "The name of the role (e.g., User, Platinum, Admin)."
+          "description": "The name of the role (e.g., User, Mate+, Admin)."
         },
         "description": {
           "type": "string",
@@ -244,7 +244,7 @@
           "schema": {
             "$ref": "#/entities/UserRole"
           },
-          "description": "Stores user roles (User, Platinum, Admin)."
+          "description": "Stores user roles (User, Mate+, Admin)."
         }
       },
       {
