@@ -26,6 +26,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+  
+  const isAdmin = userProfile?.roleId === 'admin';
 
   if (isUserLoading || isProfileLoading) {
     return (
@@ -35,7 +37,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     );
   }
 
-  if (!user || userProfile?.roleId !== 'admin') {
+  if (!user || !isAdmin) {
     return (
       <div className="container mx-auto px-4 py-8">
         <Alert variant="destructive">
@@ -77,7 +79,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </nav>
         </aside>
         <main className="flex-1 lg:w-3/4 xl:w-4/5">
-          {children}
+          {React.cloneElement(children as React.ReactElement, { isAdmin })}
         </main>
       </div>
     </div>

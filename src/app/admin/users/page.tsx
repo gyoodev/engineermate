@@ -1,6 +1,6 @@
 'use client';
 
-import { useCollection, useFirestore, useMemoFirebase, useUser } from '@/firebase';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -28,11 +28,10 @@ const roleNameMap: { [key: string]: string } = {
     admin: 'Admin',
   };
 
-export default function AdminUsersPage() {
+export default function AdminUsersPage({ isAdmin }: { isAdmin: boolean }) {
     const firestore = useFirestore();
-    const { user } = useUser();
     
-    const usersQuery = useMemoFirebase(() => (firestore && user) ? collection(firestore, 'users') : null, [firestore, user]);
+    const usersQuery = useMemoFirebase(() => (firestore && isAdmin) ? collection(firestore, 'users') : null, [firestore, isAdmin]);
     const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
 
   return (
