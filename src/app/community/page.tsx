@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
-import { Users, Zap, Cpu, Power, MessageSquare, Plus, Loader2, AlertCircle } from 'lucide-react';
+import { Users, Zap, Cpu, Power, MessageSquare, Plus, Loader2, AlertCircle, Info } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -63,7 +63,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
       toast({ title: 'Success!', description: 'Your discussion has been posted.' });
       onFormSubmit();
       form.reset();
-      router.refresh(); // Refresh to show new thread
+      // router.refresh(); // This might not be needed with realtime updates
     } catch (error: any) {
       toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not post your discussion.' });
     } finally {
@@ -194,11 +194,48 @@ export default function CommunityPage() {
 
   const filteredThreads = useMemo(() => {
     if (!threads) return [];
+    if (!activeTab && categories && categories.length > 0) {
+      return threads.filter(thread => thread.categoryId === categories[0].id);
+    }
     return threads.filter(thread => thread.categoryId === activeTab);
-  }, [threads, activeTab]);
+  }, [threads, activeTab, categories]);
 
   const handleFormSubmit = () => {
     setOpenNewThread(false);
+  }
+
+  const renderContent = () => {
+    if (categoriesLoading) {
+      return <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div>;
+    }
+    
+    if (!categories || categories.length === 0) {
+      return (
+        <Alert>
+          <Info className="h-4 w-4" />
+          <AlertDescription>
+            No community categories found. An administrator needs to create them before discussions can be started.
+          </AlertDescription>
+        </Alert>
+      );
+    }
+
+    return (
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+        <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3">
+           {categories?.map(cat => (
+              <TabsTrigger key={cat.id} value={cat.id}>
+                  <CategoryIcon categoryId={cat.id} /> {cat.name}
+              </TabsTrigger>
+           ))}
+        </TabsList>
+        {categories?.map(cat => (
+           <TabsContent key={cat.id} value={cat.id} className="mt-6">
+              {threadsLoading || usersLoading ? <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div> : <ThreadList threads={filteredThreads} users={users || []} />}
+           </TabsContent>
+        ))}
+      </Tabs>
+    );
   }
 
   return (
@@ -215,7 +252,7 @@ export default function CommunityPage() {
         {user ? (
           <Dialog open={openNewThread} onOpenChange={setOpenNewThread}>
             <DialogTrigger asChild>
-              <Button>
+              <Button disabled={!categories || categories.length === 0}>
                 <Plus className="mr-2" /> Start New Discussion
               </Button>
             </DialogTrigger>
@@ -239,24 +276,8 @@ export default function CommunityPage() {
         )}
       </div>
       
-      {categoriesLoading ? (
-         <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div>
-      ) : (
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3">
-             {categories?.map(cat => (
-                <TabsTrigger key={cat.id} value={cat.id}>
-                    <CategoryIcon categoryId={cat.id} /> {cat.name}
-                </TabsTrigger>
-             ))}
-          </TabsList>
-          {categories?.map(cat => (
-             <TabsContent key={cat.id} value={cat.id} className="mt-6">
-                {threadsLoading || usersLoading ? <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div> : <ThreadList threads={filteredThreads} users={users || []} />}
-             </TabsContent>
-          ))}
-        </Tabs>
-      )}
+      {renderContent()}
+
     </div>
   );
 }
