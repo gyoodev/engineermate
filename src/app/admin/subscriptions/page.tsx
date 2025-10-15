@@ -3,7 +3,7 @@
 
 import { memo, useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Star, MoreHorizontal, Loader2, AlertCircle, PlusCircle } from 'lucide-react';
+import { Star, MoreHorizontal, Loader2, AlertCircle, PlusCircle, Search } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useCollection, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, doc, query, orderBy, setDoc } from 'firebase/firestore';
+import { collection, doc, query, orderBy, setDoc, where, getDocs } from 'firebase/firestore';
 import { useAdmin } from '@/context/admin-context';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
@@ -22,9 +22,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import { WithId } from '@/firebase/firestore/use-collection';
 
 const newSubscriptionSchema = z.object({
-  userId: z.string().min(1, 'User ID is required.'),
+  userId: z.string().min(1, 'Please find a user to assign the subscription to.'),
   planId: z.string().default('mateplus'),
   durationMonths: z.coerce.number().min(1).max(12),
 });
@@ -35,6 +36,11 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
   const { toast } = useToast();
   const { t } = useTranslation('admin.subscriptions');
 
+  const [searchEmail, setSearchEmail] = useState('');
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [searchError, setSearchError] = useState<string | null>(null);
+  const [foundUser, setFoundUser] = useState<WithId<{name: string; email: string}> | null>(null);
+
   const form = useForm<z.infer<typeof newSubscriptionSchema>>({
     resolver: zodResolver(newSubscriptionSchema),
     defaultValues: {
@@ -44,6 +50,34 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
     },
   });
 
+  const handleUserSearch = async () => {
+    if (!firestore || !searchEmail) return;
+    setSearchLoading(true);
+    setSearchError(null);
+    setFoundUser(null);
+    form.setValue('userId', '');
+
+    try {
+      const usersRef = collection(firestore, 'users');
+      const q = query(usersRef, where('email', '==', searchEmail.trim()));
+      const querySnapshot = await getDocs(q);
+
+      if (querySnapshot.empty) {
+        setSearchError('No user found with that email address.');
+      } else {
+        const userDoc = querySnapshot.docs[0];
+        const userData = { id: userDoc.id, ...userDoc.data() } as WithId<{name: string; email: string}>;
+        setFoundUser(userData);
+        form.setValue('userId', userData.id);
+      }
+    } catch (e: any) {
+      setSearchError(e.message || 'An error occurred while searching.');
+    } finally {
+      setSearchLoading(false);
+    }
+  };
+
+
   async function onSubmit(values: z.infer<typeof newSubscriptionSchema>) {
     if (!firestore) {
       toast({ variant: 'destructive', title: 'Error', description: 'Firestore not available.' });
@@ -51,7 +85,7 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
     }
     setLoading(true);
     try {
-      const subId = doc(collection(firestore, 'subscriptions')).id; // Generate a new unique ID
+      const subId = doc(collection(firestore, 'subscriptions')).id;
       const subRef = doc(firestore, 'subscriptions', subId);
 
       const startDate = new Date();
@@ -70,6 +104,8 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
       toast({ title: 'Success', description: 'Subscription created successfully.' });
       onFormSubmit();
       form.reset();
+      setFoundUser(null);
+      setSearchEmail('');
     } catch (e: any) {
       toast({ variant: 'destructive', title: 'Error', description: e.message || 'Could not create subscription.' });
     } finally {
@@ -80,19 +116,45 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="user-search">Find User by Email</Label>
+          <div className="flex gap-2">
+            <Input
+              id="user-search"
+              placeholder="user@example.com"
+              value={searchEmail}
+              onChange={(e) => setSearchEmail(e.target.value)}
+            />
+            <Button type="button" onClick={handleUserSearch} disabled={searchLoading}>
+              {searchLoading ? <Loader2 className="animate-spin" /> : <Search />}
+            </Button>
+          </div>
+          {searchError && <p className="text-sm text-destructive">{searchError}</p>}
+        </div>
+        
+        {foundUser && (
+           <Card className="bg-muted/50">
+             <CardContent className="p-3">
+                 <div className="flex items-center gap-3">
+                    <Avatar className="h-10 w-10">
+                        <AvatarImage src={`https://picsum.photos/seed/${foundUser.id}/40/40`} />
+                        <AvatarFallback>{foundUser.name?.charAt(0) || 'U'}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <p className="font-semibold">{foundUser.name}</p>
+                        <p className="text-sm text-muted-foreground">{foundUser.email}</p>
+                    </div>
+                </div>
+             </CardContent>
+           </Card>
+        )}
+        
         <FormField
-          control={form.control}
-          name="userId"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>User ID</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter the user's unique ID" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+            control={form.control}
+            name="userId"
+            render={({ field }) => <FormItem><FormControl><Input type="hidden" {...field} /></FormControl><FormMessage/></FormItem>}
         />
+
         <FormField
           control={form.control}
           name="planId"
@@ -119,7 +181,7 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Duration</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={String(field.value)}>
+              <Select onValueChange={(val) => field.onChange(Number(val))} defaultValue={String(field.value)}>
                 <FormControl>
                   <SelectTrigger>
                     <SelectValue placeholder="Select subscription duration" />
@@ -137,7 +199,7 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
             </FormItem>
           )}
         />
-        <Button type="submit" disabled={loading} className="w-full">
+        <Button type="submit" disabled={loading || !foundUser} className="w-full">
           {loading ? <Loader2 className="animate-spin" /> : 'Create Subscription'}
         </Button>
       </form>
@@ -191,7 +253,7 @@ export default function AdminSubscriptionsPage() {
   }
 
   const renderContent = () => {
-    if (!isAdmin) {
+    if (!isAdmin && !isLoading) {
       return (
         <TableRow>
             <TableCell colSpan={5}>
