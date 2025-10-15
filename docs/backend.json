@@ -129,6 +129,10 @@
           "type": "string",
           "description": "Unique identifier for the CommunityThread entity."
         },
+        "numericId": {
+          "type": "number",
+          "description": "A user-friendly, numeric identifier for the thread."
+        },
         "title": {
           "type": "string",
           "description": "The title of the discussion thread."
@@ -153,6 +157,7 @@
       },
       "required": [
         "id",
+        "numericId",
         "title",
         "content",
         "createdDate",

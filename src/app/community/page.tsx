@@ -70,6 +70,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
     try {
       const threadsCollection = collection(firestore, 'community_threads');
       const newThread = {
+        numericId: Date.now(),
         title: values.title,
         content: values.content,
         categoryId: values.categoryId,
@@ -199,7 +200,7 @@ function ThreadListItem({ thread }: { thread: any }) {
   const { data: author } = useDoc(authorRef);
   
   return (
-    <Link href={`/community/${thread.id}`} key={thread.id}>
+    <Link href={`/community/${thread.numericId}`} key={thread.id}>
       <Card className="hover:border-primary/80 transition-colors cursor-pointer">
         <CardHeader>
           <CardTitle className="text-lg">{thread.title}</CardTitle>

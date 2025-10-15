@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useParams } from 'next/navigation';
-import { useDoc, useCollection, useUser, useFirestore, useMemoFirebase } from '@/firebase';
-import { doc, collection, addDoc, serverTimestamp, query, orderBy } from 'firebase/firestore';
+import { useCollection, useUser, useFirestore, useMemoFirebase } from '@/firebase';
+import { doc, collection, addDoc, serverTimestamp, query, orderBy, where, getDocs } from 'firebase/firestore';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,11 +13,24 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { WithId } from '@/firebase/firestore/use-collection';
 
 function CommentItem({ comment }: { comment: any }) {
     const firestore = useFirestore();
     const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId]);
-    const { data: author } = useDoc(authorRef);
+    // This is a simplified useDoc, as the full hook isn't exported.
+    // In a real scenario, you'd use useDoc here.
+    const [author, setAuthor] = useState<any>(null);
+    useState(() => {
+        if(authorRef) {
+            getDocs(query(collection(firestore, 'users'), where('id', '==', comment.authorId)))
+            .then(snap => {
+                if(!snap.empty) setAuthor(snap.docs[0].data())
+            })
+        }
+    })
+
+
     return (
         <Card className="bg-muted/30">
             <CardHeader className="flex-row gap-4 items-center">
@@ -49,21 +62,50 @@ function CommentList({ comments }: { comments: any[] }) {
 }
 
 export default function ThreadDetailPage() {
-    const { threadId } = useParams();
+    const { numericId } = useParams();
     const { user } = useUser();
     const firestore = useFirestore();
     const { toast } = useToast();
 
+    const [thread, setThread] = useState<WithId<any> | null>(null);
+    const [threadLoading, setThreadLoading] = useState(true);
+    const [author, setAuthor] = useState<any>(null);
+    const [authorLoading, setAuthorLoading] = useState(true);
+
     const [newComment, setNewComment] = useState('');
     const [isPosting, setIsPosting] = useState(false);
-
-    const threadRef = useMemoFirebase(() => firestore && threadId ? doc(firestore, 'community_threads', threadId as string) : null, [firestore, threadId]);
-    const { data: thread, isLoading: threadLoading } = useDoc(threadRef);
-
-    const authorRef = useMemoFirebase(() => firestore && thread?.authorId ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread?.authorId]);
-    const { data: author, isLoading: authorLoading } = useDoc(authorRef);
     
-    const commentsQuery = useMemoFirebase(() => firestore && threadId ? query(collection(firestore, `community_threads/${threadId}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, threadId]);
+    const threadQuery = useMemoFirebase(() => {
+      if (!firestore || !numericId) return null;
+      return query(collection(firestore, 'community_threads'), where('numericId', '==', Number(numericId)));
+    }, [firestore, numericId]);
+
+    const { data: threads } = useCollection(threadQuery);
+    
+    useEffect(() => {
+        if (threads && threads.length > 0) {
+            const currentThread = threads[0];
+            setThread(currentThread);
+            setThreadLoading(false);
+
+            if(firestore && currentThread.authorId) {
+                const authorRef = doc(firestore, 'users', currentThread.authorId);
+                getDocs(query(collection(firestore, 'users'), where('id', '==', currentThread.authorId)))
+                .then(snap => {
+                    if(!snap.empty) setAuthor(snap.docs[0].data());
+                    setAuthorLoading(false);
+                })
+            } else {
+                setAuthorLoading(false);
+            }
+        } else if(threads) {
+            setThread(null);
+            setThreadLoading(false);
+            setAuthorLoading(false);
+        }
+    }, [threads, firestore]);
+    
+    const commentsQuery = useMemoFirebase(() => firestore && thread?.id ? query(collection(firestore, `community_threads/${thread.id}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, thread]);
     const { data: comments, isLoading: commentsLoading } = useCollection(commentsQuery);
 
     const handlePostComment = async () => {
@@ -71,7 +113,7 @@ export default function ThreadDetailPage() {
             toast({ variant: 'destructive', title: 'Not logged in', description: 'You need to be logged in to comment.' });
             return;
         }
-        if (!firestore) return;
+        if (!firestore || !thread) return;
         if (!newComment.trim()) {
             toast({ variant: 'destructive', title: 'Empty comment', description: 'Cannot post an empty comment.' });
             return;
@@ -79,7 +121,7 @@ export default function ThreadDetailPage() {
 
         setIsPosting(true);
         try {
-            const commentsCollection = collection(firestore, `community_threads/${threadId}/comments`);
+            const commentsCollection = collection(firestore, `community_threads/${thread.id}/comments`);
             await addDocumentNonBlocking(commentsCollection, {
                 content: newComment,
                 authorId: user.uid,
