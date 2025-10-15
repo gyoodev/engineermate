@@ -2,7 +2,7 @@
 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Mail, DatabaseBackup, Trash2 } from 'lucide-react';
+import { Mail, DatabaseBackup, Trash2, Calculator } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 
 export default function AdminToolsPage() {
@@ -14,6 +14,13 @@ export default function AdminToolsPage() {
             <CardDescription>{t('description')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
+            <div className="flex items-center justify-between p-4 border rounded-lg">
+                <div>
+                    <h3 className="font-semibold">{t('calculatorManagement')}</h3>
+                    <p className="text-sm text-muted-foreground">{t('calculatorManagementDesc')}</p>
+                </div>
+                <Button variant="outline"><Calculator className="mr-2"/> {t('manage')}</Button>
+            </div>
             <div className="flex items-center justify-between p-4 border rounded-lg">
                 <div>
                     <h3 className="font-semibold">{t('bulkEmail')}</h3>

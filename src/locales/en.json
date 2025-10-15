@@ -340,7 +340,10 @@
         "createBackup": "Create Backup",
         "clearCommunity": "Clear Community Data",
         "clearCommunityDesc": "Permanently delete all community threads and comments. This action cannot be undone.",
-        "clearData": "Clear Data"
+        "clearData": "Clear Data",
+        "calculatorManagement": "Manage Calculators &amp; Converters",
+        "calculatorManagementDesc": "Enable, disable, or configure the calculators available on the site.",
+        "manage": "Manage"
     },
     "settings": {
       "title": "Site Settings",
