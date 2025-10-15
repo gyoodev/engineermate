@@ -194,12 +194,18 @@
     },
     "unitConverter": {
         "title": "Engineering Unit Converter",
-        "description": "Convert common engineering units for length, pressure, and temperature.",
+        "description": "Convert common engineering units for length, pressure, temperature, and more.",
         "category": "Conversion Category",
         "categories": {
             "length": "Length",
             "pressure": "Pressure",
-            "temperature": "Temperature"
+            "temperature": "Temperature",
+            "area": "Area",
+            "volume": "Volume",
+            "mass": "Mass",
+            "speed": "Speed",
+            "power": "Power",
+            "flow": "Flow Rate"
         },
         "value": "Value",
         "from": "From",

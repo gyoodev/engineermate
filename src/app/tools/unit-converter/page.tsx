@@ -13,17 +13,30 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Repeat, ChevronsRight, ArrowRightLeft } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 
-// Conversion factors relative to a base unit for each category
+// Base units: length(m), pressure(Pa), area(m^2), volume(m^3), speed(m/s), mass(kg), power(W), flow(m^3/s)
 const factors = {
-    length: { m: 1, ft: 3.28084, in: 39.3701 },
-    pressure: { Pa: 1, psi: 0.000145038, bar: 0.00001 },
+    length: { m: 1, ft: 3.28084, in: 39.3701, km: 0.001, mi: 0.000621371, yd: 1.09361, cm: 100, mm: 1000 },
+    pressure: { Pa: 1, psi: 0.000145038, bar: 0.00001, atm: 0.00000986923, kPa: 0.001, MPa: 0.000001 },
+    area: { 'm²': 1, 'ft²': 10.7639, 'in²': 1550, acre: 0.000247105 },
+    volume: { 'm³': 1, L: 1000, 'gal (US)': 264.172 },
+    speed: { 'm/s': 1, 'km/h': 3.6, mph: 2.23694, 'ft/s': 3.28084 },
+    mass: { kg: 1, g: 1000, lb: 2.20462, oz: 35.274, tonne: 0.001 },
+    power: { W: 1, kW: 0.001, 'hp (mech)': 0.00134102, 'BTU/min': 0.056869 },
+    flow: { 'm³/s': 1, 'L/s': 1000, 'gpm (US)': 15850.3, cfm: 2118.88 },
     temperature: {}, // Handled separately
 };
 
-const categories = ['length', 'pressure', 'temperature'];
+
+const categories = ['length', 'area', 'volume', 'mass', 'speed', 'pressure', 'temperature', 'power', 'flow'];
 const units: {[key: string]: string[]} = {
-    length: ['m', 'ft', 'in'],
-    pressure: ['Pa', 'psi', 'bar'],
+    length: ['m', 'ft', 'in', 'km', 'mi', 'yd', 'cm', 'mm'],
+    pressure: ['Pa', 'kPa', 'MPa', 'psi', 'bar', 'atm'],
+    area: ['m²', 'ft²', 'in²', 'acre'],
+    volume: ['m³', 'L', 'gal (US)'],
+    speed: ['m/s', 'km/h', 'mph', 'ft/s'],
+    mass: ['kg', 'g', 'lb', 'oz', 'tonne'],
+    power: ['W', 'kW', 'hp (mech)', 'BTU/min'],
+    flow: ['m³/s', 'L/s', 'gpm (US)', 'cfm'],
     temperature: ['°C', '°F', 'K'],
 };
 
@@ -48,8 +61,11 @@ export default function UnitConverterPage() {
     },
   });
 
-  const { watch, setValue } = form;
+  const { watch, setValue, trigger } = form;
   const category = watch('category');
+  const fromUnit = watch('fromUnit');
+  const toUnit = watch('toUnit');
+  const inputValue = watch('inputValue');
 
   const availableUnits = useMemo(() => {
     return units[category] || [];
@@ -61,7 +77,7 @@ export default function UnitConverterPage() {
     setResult(null);
   }, [category, availableUnits, setValue]);
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  const calculateConversion = (values: z.infer<typeof formSchema>) => {
     const { inputValue, fromUnit, toUnit, category } = values;
     if (fromUnit === toUnit) {
       setResult(inputValue);
@@ -76,13 +92,32 @@ export default function UnitConverterPage() {
       else if (fromUnit === 'K' && toUnit === '°C') convertedValue = inputValue - 273.15;
       else if (fromUnit === '°F' && toUnit === 'K') convertedValue = (inputValue - 32) * 5/9 + 273.15;
       else if (fromUnit === 'K' && toUnit === '°F') convertedValue = (inputValue - 273.15) * 9/5 + 32;
+      else convertedValue = inputValue; // F->F, K->K etc
     } else {
       const categoryFactors = factors[category as keyof typeof factors];
-      const baseValue = inputValue / categoryFactors[fromUnit as keyof typeof categoryFactors];
-      convertedValue = baseValue * categoryFactors[toUnit as keyof typeof categoryFactors];
+      // @ts-ignore
+      const baseValue = inputValue / categoryFactors[fromUnit];
+      // @ts-ignore
+      convertedValue = baseValue * categoryFactors[toUnit];
     }
     setResult(convertedValue || null);
   }
+
+  useEffect(() => {
+    calculateConversion(form.getValues());
+  }, [inputValue, fromUnit, toUnit, category]);
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    calculateConversion(values);
+  }
+
+  function handleSwap() {
+    const currentFrom = fromUnit;
+    const currentTo = toUnit;
+    setValue('fromUnit', currentTo);
+    setValue('toUnit', currentFrom);
+  }
+
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -123,14 +158,14 @@ export default function UnitConverterPage() {
                 control={form.control}
                 name="inputValue"
                 render={({ field }) => (
-                  <FormItem className="flex-1 w-full"><FormLabel>{t('unitConverter.value')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl></FormItem>
+                  <FormItem className="flex-1 w-full"><FormLabel>{t('unitConverter.from')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl></FormItem>
                 )}
               />
                <FormField
                 control={form.control}
                 name="fromUnit"
                 render={({ field }) => (
-                  <FormItem className="w-full sm:w-auto"><FormLabel>{t('unitConverter.from')}</FormLabel>
+                  <FormItem className="w-full sm:w-auto"><FormLabel>&nbsp;</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl><SelectTrigger className="w-full sm:w-[120px]"><SelectValue /></SelectTrigger></FormControl>
                       <SelectContent>{availableUnits.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
@@ -139,13 +174,22 @@ export default function UnitConverterPage() {
                 )}
               />
               <div className="pt-6">
-                <ArrowRightLeft className="w-6 h-6 text-muted-foreground"/>
+                <Button type="button" variant="ghost" size="icon" onClick={handleSwap}>
+                  <ArrowRightLeft className="w-6 h-6 text-muted-foreground"/>
+                </Button>
               </div>
+              <div className="flex-1 w-full">
+                <Label>{t('unitConverter.to')}</Label>
+                <div className="mt-2 text-3xl font-bold text-primary break-all">
+                  {result !== null ? result.toLocaleString(undefined, { maximumFractionDigits: 4}) : '-'}
+                </div>
+              </div>
+
               <FormField
                 control={form.control}
                 name="toUnit"
                 render={({ field }) => (
-                   <FormItem className="w-full sm:w-auto"><FormLabel>{t('unitConverter.to')}</FormLabel>
+                   <FormItem className="w-full sm:w-auto"><FormLabel>&nbsp;</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                        <FormControl><SelectTrigger className="w-full sm:w-[120px]"><SelectValue /></SelectTrigger></FormControl>
                        <SelectContent>{availableUnits.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
@@ -154,22 +198,12 @@ export default function UnitConverterPage() {
                 )}
               />
             </CardContent>
-            <CardFooter className="flex-col items-start gap-4">
-              <Button type="submit">{t('unitConverter.convert')}</Button>
-              {result !== null && (
-                <Card className="w-full bg-muted/50">
-                  <CardHeader>
-                    <CardTitle>{t('result')}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-2xl font-bold flex items-center flex-wrap">
-                      {form.getValues('inputValue')} {form.getValues('fromUnit')}
-                      <ChevronsRight className="w-6 h-6 mx-2" />
-                      <span className="text-primary">{result.toFixed(4)} {form.getValues('toUnit')}</span>
+            <CardFooter>
+                 {result !== null && (
+                     <p className="text-sm text-muted-foreground">
+                        {form.getValues('inputValue')} {form.getValues('fromUnit')} = {result.toLocaleString(undefined, { maximumFractionDigits: 6})} {form.getValues('toUnit')}
                     </p>
-                  </CardContent>
-                </Card>
-              )}
+                 )}
             </CardFooter>
           </form>
         </Form>
