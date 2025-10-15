@@ -326,13 +326,7 @@ export default function AdminSubscriptionsPage() {
         ));
     }
 
-    return (
-        <TableRow>
-            <TableCell colSpan={5} className="h-24 text-center">
-                No subscriptions found in the database.
-            </TableCell>
-        </TableRow>
-    );
+    return null;
   }
 
   return (
