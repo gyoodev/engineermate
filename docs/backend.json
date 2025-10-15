@@ -177,6 +177,10 @@
         "description": {
           "type": "string",
           "description": "A description of the category."
+        },
+        "parentId": {
+          "type": "string",
+          "description": "The ID of the parent category, if this is a subcategory."
         }
       },
       "required": [
