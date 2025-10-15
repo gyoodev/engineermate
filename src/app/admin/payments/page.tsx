@@ -75,7 +75,7 @@ export default function AdminPaymentsPage() {
   }
 
   const renderContent = () => {
-    if (isLoading) {
+    if (isLoading && isAdmin) {
       return (
         <TableRow>
           <TableCell colSpan={6} className="h-24 text-center">
