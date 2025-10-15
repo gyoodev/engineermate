@@ -293,7 +293,8 @@
       "actions": "Actions",
       "viewProfile": "View Profile",
       "editRole": "Edit Role",
-      "deleteUser": "Delete User"
+      "deleteUser": "Delete User",
+      "noUsersFound": "No users found."
     },
     "community": {
         "categories": "Categories",

@@ -107,7 +107,7 @@ export default function AdminUsersPage() {
                         ) : (
                             <TableRow>
                                 <TableCell colSpan={5} className="h-24 text-center">
-                                    No users found.
+                                    {t('noUsersFound')}
                                 </TableCell>
                             </TableRow>
                         )}

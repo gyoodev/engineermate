@@ -228,61 +228,29 @@
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}",
-        "definition": {
-          "schema": {
-            "$ref": "#/entities/UserProfile"
-          },
-          "description": "Stores user profile data."
-        }
-      },
-      {
-        "path": "/roles/{roleId}",
-        "definition": {
-          "schema": {
-            "$ref": "#/entities/UserRole"
-          },
-          "description": "Stores user roles (User, Mate+, Admin)."
-        }
-      },
-      {
-        "path": "/equipment/{equipmentId}",
-        "definition": {
-          "schema": {
-            "$ref": "#/entities/Equipment"
-          },
-          "description": "Stores equipment data."
-        }
-      },
-      {
-        "path": "/community_threads/{threadId}",
-        "definition": {
-          "schema": {
-            "$ref": "#/entities/CommunityThread"
-          },
-          "description": "Stores community discussion threads."
-        }
-      },
-      {
-        "path": "/community_threads/{threadId}/comments/{commentId}",
-        "definition": {
-          "schema": {
-            "$ref": "#/entities/ThreadComment"
-          },
-          "description": "Stores comments for a specific community discussion thread."
-        }
-      },
-      {
-        "path": "/thread_categories/{categoryId}",
-        "definition": {
-          "schema": {
-            "$ref": "#/entities/ThreadCategory"
-          },
-          "description": "Stores categories for community discussion threads."
-        }
-      }
-    ]
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Stores user profile data."
+    },
+    "/roles/{roleId}": {
+      "schema": "UserRole",
+      "description": "Stores user roles (User, Mate+, Admin)."
+    },
+    "/equipment/{equipmentId}": {
+      "schema": "Equipment",
+      "description": "Stores equipment data."
+    },
+    "/community_threads/{threadId}": {
+      "schema": "CommunityThread",
+      "description": "Stores community discussion threads."
+    },
+    "/community_threads/{threadId}/comments/{commentId}": {
+      "schema": "ThreadComment",
+      "description": "Stores comments for a specific community discussion thread."
+    },
+    "/thread_categories/{categoryId}": {
+      "schema": "ThreadCategory",
+      "description": "Stores categories for community discussion threads."
+    }
   }
 }
