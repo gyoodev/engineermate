@@ -23,6 +23,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { WithId } from '@/firebase/firestore/use-collection';
+import { Label } from '@/components/ui/label';
 
 const newSubscriptionSchema = z.object({
   userId: z.string().min(1, 'Please find a user to assign the subscription to.'),
@@ -252,23 +253,19 @@ export default function AdminSubscriptionsPage() {
     setOpenNewSub(false);
   }
 
+  if (!isAdmin) {
+    return (
+      <Alert variant="destructive">
+        <AlertCircle className="h-4 w-4" />
+        <AlertTitle>Permission Denied</AlertTitle>
+        <AlertDescription>
+            You do not have the required permissions to view this page.
+        </AlertDescription>
+      </Alert>
+    );
+  }
+
   const renderContent = () => {
-    if (!isAdmin && !isLoading) {
-      return (
-        <TableRow>
-            <TableCell colSpan={5}>
-                <Alert variant="destructive">
-                    <AlertCircle className="h-4 w-4" />
-                    <AlertTitle>Permission Denied</AlertTitle>
-                    <AlertDescription>
-                        You do not have the required permissions to view this page.
-                    </AlertDescription>
-                </Alert>
-            </TableCell>
-        </TableRow>
-      );
-    }
-    
     if (isLoading) {
        return (
             <TableRow>

@@ -13,6 +13,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useCollection, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, doc, query, orderBy } from 'firebase/firestore';
 import { useAdmin } from '@/context/admin-context';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 
 const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
@@ -60,6 +61,18 @@ export default function AdminPaymentsPage() {
   }, [firestore, isAdmin]);
 
   const { data: payments, isLoading } = useCollection(paymentsQuery);
+
+  if (!isAdmin) {
+    return (
+      <Alert variant="destructive">
+        <AlertCircle className="h-4 w-4" />
+        <AlertTitle>Permission Denied</AlertTitle>
+        <AlertDescription>
+            You do not have the required permissions to view this page.
+        </AlertDescription>
+      </Alert>
+    );
+  }
 
   return (
     <Card>
