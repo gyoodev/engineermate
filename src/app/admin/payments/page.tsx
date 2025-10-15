@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useCollection, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, doc } from 'firebase/firestore';
+import { collection, doc, query, orderBy } from 'firebase/firestore';
 
 
 const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
@@ -52,7 +52,7 @@ export default function AdminPaymentsPage() {
   const { t } = useTranslation('admin.payments');
   const firestore = useFirestore();
 
-  const paymentsQuery = useMemoFirebase(() => firestore ? collection(firestore, 'payments') : null, [firestore]);
+  const paymentsQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'payments'), orderBy('createdDate', 'desc')) : null, [firestore]);
   const { data: payments, isLoading } = useCollection(paymentsQuery);
 
   return (

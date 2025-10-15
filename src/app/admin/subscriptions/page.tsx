@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useCollection, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, doc } from 'firebase/firestore';
+import { collection, doc, query, orderBy } from 'firebase/firestore';
 
 
 const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
@@ -45,7 +45,7 @@ export default function AdminSubscriptionsPage() {
   const { t } = useTranslation('admin.subscriptions');
   const firestore = useFirestore();
 
-  const subscriptionsQuery = useMemoFirebase(() => firestore ? collection(firestore, 'subscriptions') : null, [firestore]);
+  const subscriptionsQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'subscriptions'), orderBy('startDate', 'desc')) : null, [firestore]);
   const { data: subscriptions, isLoading } = useCollection(subscriptionsQuery);
 
   return (
