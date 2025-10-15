@@ -1,3 +1,4 @@
+
 {
   "common": {
     "viewProfile": "View Profile",
@@ -318,7 +319,8 @@
         "edit": "Edit",
         "delete": "Delete",
         "noSubcategories": "No subcategories.",
-        "threadManagement": "Thread management interface will be here. You'll be able to moderate and delete threads."
+        "threadManagementTitle": "Thread Management",
+        "threadManagementDesc": "Moderate and manage all community threads."
     },
     "content": {
         "title": "Content Library Management",

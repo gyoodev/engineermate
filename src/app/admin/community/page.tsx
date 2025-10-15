@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -5,11 +6,11 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query, orderBy, where, doc, setDoc } from 'firebase/firestore';
+import { collection, query, orderBy, where, doc, setDoc, deleteDoc, writeBatch } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, Trash2, ChevronDown } from 'lucide-react';
+import { Loader2, PlusCircle, Trash2, ChevronDown, MessageSquare, MoreHorizontal } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -19,6 +20,11 @@ import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
 
 const newCategorySchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters long.'),
@@ -199,7 +205,7 @@ function CategoryManager() {
                                     </div>
                                 </AccordionTrigger>
                                 <AccordionContent className="pl-6 border-l ml-3">
-                                    <div className="flex items-center gap-2 mb-4">
+                                   <div className="flex items-center gap-2 mb-4">
                                         <Button variant="outline" size="sm">{t('edit')}</Button>
                                         <Button variant="destructive" size="sm"><Trash2 className="w-4 h-4 mr-2"/>{t('delete')}</Button>
                                     </div>
@@ -234,8 +240,118 @@ function CategoryManager() {
 }
 
 function ThreadManager() {
+    const firestore = useFirestore();
     const { t } = useTranslation('admin.community');
-    return <p>{t('threadManagement')}</p>
+    const { toast } = useToast();
+    const [isDeleting, setIsDeleting] = useState(false);
+
+    const threadsQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'community_threads'), orderBy('createdDate', 'desc')) : null, [firestore]);
+    const { data: threads, isLoading } = useCollection(threadsQuery);
+    
+    const categoriesQuery = useMemoFirebase(() => firestore ? collection(firestore, 'thread_categories') : null, [firestore]);
+    const { data: categories } = useCollection(categoriesQuery);
+
+    const usersQuery = useMemoFirebase(() => firestore ? collection(firestore, 'users') : null, [firestore]);
+    const { data: users } = useCollection(usersQuery);
+
+    const categoriesById = useMemo(() => categories?.reduce((acc, cat) => ({ ...acc, [cat.id]: cat.name }), {}) || {}, [categories]);
+    const usersById = useMemo(() => users?.reduce((acc, user) => ({ ...acc, [user.id]: user }), {}) || {}, [users]);
+
+    const handleDeleteThread = async (threadId: string) => {
+        if (!firestore) return;
+        setIsDeleting(true);
+        try {
+            // NOTE: This does not delete sub-collection `comments`
+            // For a full delete, a cloud function would be required.
+            await deleteDoc(doc(firestore, 'community_threads', threadId));
+            toast({ title: 'Thread deleted', description: 'The thread has been successfully removed.' });
+        } catch (error: any) {
+            toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not delete the thread.' });
+        } finally {
+            setIsDeleting(false);
+        }
+    };
+    
+    return (
+      <Card>
+        <CardHeader>
+            <CardTitle>{t('threadManagementTitle')}</CardTitle>
+            <CardDescription>{t('threadManagementDesc')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+            {isLoading ? (
+                <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
+            ) : (
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Title</TableHead>
+                            <TableHead>Author</TableHead>
+                            <TableHead>Category</TableHead>
+                            <TableHead>Comments</TableHead>
+                            <TableHead>Created</TableHead>
+                            <TableHead><span className="sr-only">Actions</span></TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {threads && threads.map(thread => (
+                            <TableRow key={thread.id}>
+                                <TableCell className="font-medium max-w-xs truncate">{thread.title}</TableCell>
+                                <TableCell>
+                                    <div className="flex items-center gap-2">
+                                        <Avatar className="h-6 w-6">
+                                            <AvatarImage src={`https://picsum.photos/seed/${thread.authorId}/40/40`} />
+                                            <AvatarFallback>{usersById[thread.authorId]?.name?.charAt(0) || 'U'}</AvatarFallback>
+                                        </Avatar>
+                                        <span>{usersById[thread.authorId]?.name || thread.authorId.slice(0,6)}</span>
+                                    </div>
+                                </TableCell>
+                                <TableCell><Badge variant="secondary">{categoriesById[thread.categoryId] || 'Unknown'}</Badge></TableCell>
+                                <TableCell className="text-center">
+                                  <span className="flex items-center justify-center gap-1">
+                                    <MessageSquare className="w-4 h-4 text-muted-foreground"/> {thread.commentCount || 0}
+                                  </span>
+                                </TableCell>
+                                <TableCell>{thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
+                                <TableCell className="text-right">
+                                     <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button variant="ghost" size="icon"><MoreHorizontal /></Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent>
+                                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                            <DropdownMenuItem asChild><Link href={`/community/${thread.numericId}`} target="_blank">View Thread</Link></DropdownMenuItem>
+                                            <DropdownMenuSeparator />
+                                            <AlertDialog>
+                                                <AlertDialogTrigger asChild>
+                                                    <Button variant="ghost" className="w-full justify-start text-sm font-normal text-destructive hover:text-destructive px-2 py-1.5" disabled={isDeleting}>Delete Thread</Button>
+                                                </AlertDialogTrigger>
+                                                <AlertDialogContent>
+                                                    <AlertDialogHeader>
+                                                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                                        <AlertDialogDescription>
+                                                          This will permanently delete the thread. Comments will not be deleted but will be orphaned. This action cannot be undone.
+                                                        </AlertDialogDescription>
+                                                    </AlertDialogHeader>
+                                                    <AlertDialogFooter>
+                                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                        <AlertDialogAction onClick={() => handleDeleteThread(thread.id)} disabled={isDeleting}>
+                                                          {isDeleting ? <Loader2 className="animate-spin" /> : 'Delete'}
+                                                        </AlertDialogAction>
+                                                    </AlertDialogFooter>
+                                                </AlertDialogContent>
+                                            </AlertDialog>
+                                        </DropdownMenuContent>
+                                     </DropdownMenu>
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            )}
+        </CardContent>
+      </Card>
+    )
 }
 
 export default function AdminCommunityPage() {
