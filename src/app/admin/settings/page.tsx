@@ -1,22 +1,23 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { useFirestore, useDoc, useMemoFirebase, useUser } from '@/firebase';
 import { doc, setDoc } from 'firebase/firestore';
-import { useAdmin } from '@/context/admin-context';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Loader2, AlertTriangle, Bell } from 'lucide-react';
+import { Loader2, AlertTriangle, Bell, AlertCircle } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 import { useTranslation } from '@/hooks/use-translation';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 
 const settingsSchema = z.object({
@@ -34,10 +35,16 @@ type SettingsFormValues = z.infer<typeof settingsSchema>;
 
 export default function AdminSettingsPage() {
     const firestore = useFirestore();
-    const { isAdmin } = useAdmin();
+    const { user, isUserLoading } = useUser();
     const { toast } = useToast();
     const { t } = useTranslation('admin.settings');
     const [loading, setLoading] = useState(false);
+    
+    const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+    const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+
+    const isAdmin = userProfile?.roleId === 'admin';
+    const isLoadingPermissions = isUserLoading || isProfileLoading;
 
     const settingsRef = useMemoFirebase(() => firestore ? doc(firestore, 'app_settings', 'general') : null, [firestore]);
     const { data: settings, isLoading: isLoadingSettings } = useDoc(settingsRef);
@@ -76,8 +83,20 @@ export default function AdminSettingsPage() {
         }
     };
 
-    if (isLoadingSettings) {
+    if (isLoadingPermissions || isLoadingSettings) {
         return <div className="flex items-center justify-center"><Loader2 className="animate-spin h-8 w-8" /></div>
+    }
+
+    if (!isAdmin) {
+        return (
+            <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Permission Denied</AlertTitle>
+                <AlertDescription>
+                    You do not have the required permissions to view this page.
+                </AlertDescription>
+            </Alert>
+        );
     }
 
     return (

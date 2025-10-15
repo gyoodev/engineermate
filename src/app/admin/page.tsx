@@ -1,13 +1,14 @@
 
 'use client';
 
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { useCollection, useFirestore, useMemoFirebase, useUser, useDoc } from '@/firebase';
+import { collection, doc } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { MessageSquare, Users, BookOpen, Loader2 } from 'lucide-react';
+import { MessageSquare, Users, BookOpen, Loader2, AlertCircle } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { useTranslation } from '@/hooks/use-translation';
-import { useAdmin } from '@/context/admin-context';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+
 
 const data = [
   { name: 'Jan', users: 400, threads: 240 },
@@ -21,8 +22,14 @@ const data = [
 
 export default function AdminPage() {
     const firestore = useFirestore();
-    const { isAdmin } = useAdmin();
+    const { user, isUserLoading } = useUser();
     const { t } = useTranslation('admin.overview');
+
+    const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+    const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+
+    const isAdmin = userProfile?.roleId === 'admin';
+    const isLoadingPermissions = isUserLoading || isProfileLoading;
 
     const threadsQuery = useMemoFirebase(() => {
         if (!firestore || !isAdmin) return null;
@@ -34,6 +41,23 @@ export default function AdminPage() {
     const usersLoading = false;
     const users = null;
 
+    if (isLoadingPermissions) {
+        return <div className="flex items-center justify-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
+    }
+
+    if (!isAdmin) {
+        return (
+            <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Permission Denied</AlertTitle>
+                <AlertDescription>
+                    You do not have the required permissions to view this page.
+                </AlertDescription>
+            </Alert>
+        );
+    }
+
+
   return (
     <div className="space-y-6">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -44,7 +68,7 @@ export default function AdminPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">
-                        {threadsLoading && isAdmin ? <Loader2 className="h-6 w-6 animate-spin" /> : threads?.length || 0}
+                        {threadsLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : threads?.length || 0}
                     </div>
                     <p className="text-xs text-muted-foreground">{t('communityThreadsDesc')}</p>
                 </CardContent>

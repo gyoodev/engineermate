@@ -2,8 +2,8 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query } from 'firebase/firestore';
+import { useCollection, useFirestore, useMemoFirebase, useUser, useDoc } from '@/firebase';
+import { collection, query, doc } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -18,7 +18,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useTranslation } from '@/hooks/use-translation';
-import { useAdmin } from '@/context/admin-context';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 
@@ -36,14 +35,22 @@ const roleNameMap: { [key: string]: string } = {
 
 
 export default function AdminUsersPage() {
-    const { isAdmin } = useAdmin();
     const { t } = useTranslation('admin.users');
+    const { user, isUserLoading } = useUser();
+    const firestore = useFirestore();
 
-    const isLoading = false;
+    const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+    const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+
+    const isAdmin = userProfile?.roleId === 'admin';
+    const isLoading = isUserLoading || isProfileLoading;
     const error = null;
-    const users: any[] = [];
 
-  if (!isAdmin && !isLoading) {
+  if (isLoading) {
+      return <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>;
+  }
+
+  if (!isAdmin) {
     return (
         <Alert variant="destructive">
             <AlertCircle className="h-4 w-4" />
