@@ -1,15 +1,15 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useFirestore } from '@/firebase';
-import { addDoc, collection, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { useFirestore, useCollection, useMemoFirebase, useAdmin } from '@/firebase';
+import { addDoc, collection, serverTimestamp, Timestamp, query, orderBy } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Star, PlusCircle, Loader2 } from 'lucide-react';
+import { Star, PlusCircle, Loader2, AlertCircle, MoreHorizontal } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,9 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Badge } from '@/components/ui/badge';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
 const newSubscriptionSchema = z.object({
   userId: z.string().min(1, 'User ID is required.'),
@@ -104,10 +107,36 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
   );
 }
 
+const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
+  active: 'default',
+  canceled: 'secondary',
+  past_due: 'destructive',
+};
 
 export default function AdminSubscriptionsPage() {
   const { t } = useTranslation('admin.subscriptions');
+  const { isAdmin } = useAdmin();
+  const firestore = useFirestore();
   const [open, setOpen] = useState(false);
+  
+  const subscriptionsQuery = useMemoFirebase(() => {
+    if (!firestore || !isAdmin) return null;
+    return query(collection(firestore, 'subscriptions'), orderBy('startDate', 'desc'));
+  }, [firestore, isAdmin]);
+
+  const { data: subscriptions, isLoading, error } = useCollection(subscriptionsQuery);
+
+  if (!isAdmin && !isLoading) {
+    return (
+        <Alert variant="destructive">
+            <AlertCircle className="h-4 w-4" />
+            <AlertTitle>Permission Denied</AlertTitle>
+            <AlertDescription>
+                You do not have the required permissions to view this page.
+            </AlertDescription>
+        </Alert>
+    );
+  }
 
   return (
     <Card>
@@ -137,6 +166,15 @@ export default function AdminSubscriptionsPage() {
         </div>
       </CardHeader>
       <CardContent>
+        {error && (
+            <Alert variant="destructive" className="mb-4">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Error Loading Subscriptions</AlertTitle>
+                <AlertDescription>
+                    Could not load subscriptions. You may not have the required permissions.
+                </AlertDescription>
+            </Alert>
+        )}
         <Table>
             <TableHeader>
                 <TableRow>
@@ -148,11 +186,40 @@ export default function AdminSubscriptionsPage() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-                <TableRow>
+                {isLoading ? (
+                  <TableRow>
                     <TableCell colSpan={5} className="h-24 text-center">
-                        No subscriptions to display.
+                      <Loader2 className="mx-auto h-8 w-8 animate-spin" />
                     </TableCell>
-                </TableRow>
+                  </TableRow>
+                ) : subscriptions && subscriptions.length > 0 ? (
+                  subscriptions.map((sub) => (
+                    <TableRow key={sub.id}>
+                      <TableCell className="font-medium truncate max-w-xs">{sub.userId}</TableCell>
+                      <TableCell><Badge variant="secondary">{t(`plans.${sub.planId}`)}</Badge></TableCell>
+                      <TableCell><Badge variant={statusVariantMap[sub.status] || 'default'}>{t(`statuses.${sub.status}`)}</Badge></TableCell>
+                      <TableCell>
+                        {sub.startDate?.toDate().toLocaleDateString()} - {sub.endDate?.toDate().toLocaleDateString()}
+                      </TableCell>
+                      <TableCell className="text-right">
+                          <DropdownMenu>
+                              <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreHorizontal /></Button></DropdownMenuTrigger>
+                              <DropdownMenuContent>
+                                  <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
+                                  <DropdownMenuItem>{t('viewDetails')}</DropdownMenuItem>
+                                  <DropdownMenuItem className="text-destructive">{t('cancelSubscription')}</DropdownMenuItem>
+                              </DropdownMenuContent>
+                          </DropdownMenu>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                ) : (
+                  <TableRow>
+                      <TableCell colSpan={5} className="h-24 text-center">
+                          No subscriptions to display.
+                      </TableCell>
+                  </TableRow>
+                )}
             </TableBody>
         </Table>
       </CardContent>
