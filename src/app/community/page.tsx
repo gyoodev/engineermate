@@ -5,13 +5,12 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
-import { Users, Zap, Cpu, Power, MessageSquare, Plus, Loader2, AlertCircle, Info } from 'lucide-react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Users, Zap, Cpu, Power, MessageSquare, Plus, Loader2, AlertCircle, Info, ChevronRight, Folder } from 'lucide-react';
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useCollection, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { collection, query, serverTimestamp, addDoc, doc } from 'firebase/firestore';
+import { collection, query, serverTimestamp, addDoc, doc, where } from 'firebase/firestore';
 import Link from 'next/link';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -19,9 +18,10 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useRouter } from 'next/navigation';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
 
 const newThreadSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters long.'),
@@ -42,6 +42,22 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
       content: '',
     },
   });
+
+  const { mainCategories, subCategoriesByParent } = useMemo(() => {
+      if (!categories) return { mainCategories: [], subCategoriesByParent: new Map() };
+      const main: any[] = [];
+      const subByParent = new Map<string, any[]>();
+      categories.forEach(cat => {
+          if (cat.parentId) {
+              const parentSubs = subByParent.get(cat.parentId) || [];
+              parentSubs.push(cat);
+              subByParent.set(cat.parentId, parentSubs);
+          } else {
+              main.push(cat);
+          }
+      });
+      return { mainCategories: main, subCategoriesByParent: subByParent };
+  }, [categories]);
 
   async function onSubmit(values: z.infer<typeof newThreadSchema>) {
     if (!user) {
@@ -94,12 +110,19 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select a category" />
+                    <SelectValue placeholder="Select a category for your thread" />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  {categories.map((cat) => (
-                    <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
+                  {mainCategories.map(mainCat => (
+                    subCategoriesByParent.has(mainCat.id) && (
+                      <React.Fragment key={mainCat.id}>
+                        <div className="px-2 py-1.5 text-sm font-semibold text-muted-foreground">{mainCat.name}</div>
+                        {subCategoriesByParent.get(mainCat.id)?.map(subCat => (
+                          <SelectItem key={subCat.id} value={subCat.id} className="pl-8">{subCat.name}</SelectItem>
+                        ))}
+                      </React.Fragment>
+                    )
                   ))}
                 </SelectContent>
               </Select>
@@ -126,6 +149,46 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
       </form>
     </Form>
   );
+}
+
+const CategoryIcon = ({ categoryId }: { categoryId: string }) => {
+    switch (categoryId) {
+        case 'motors': return <Zap className="w-5 h-5" />;
+        case 'plcs': return <Cpu className="w-5 h-5" />;
+        case 'power-systems': return <Power className="w-5 h-5" />;
+        default: return <Folder className="w-5 h-5" />;
+    }
+};
+
+function CategoryCard({ category, subCategories }: { category: any, subCategories: any[] }) {
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-3">
+                    <CategoryIcon categoryId={category.id} />
+                    <span className="text-xl">{category.name}</span>
+                </CardTitle>
+                <CardDescription>{category.description}</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <h4 className="font-semibold mb-2">Subcategories</h4>
+                {subCategories.length > 0 ? (
+                    <ul className="space-y-2">
+                        {subCategories.map(sub => (
+                            <li key={sub.id}>
+                                <Link href={`/community?category=${sub.id}`} className="flex items-center justify-between p-2 rounded-md hover:bg-muted">
+                                    <span>{sub.name}</span>
+                                    <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p className="text-sm text-muted-foreground">No subcategories available.</p>
+                )}
+            </CardContent>
+        </Card>
+    );
 }
 
 function ThreadListItem({ thread }: { thread: any }) {
@@ -155,54 +218,61 @@ function ThreadListItem({ thread }: { thread: any }) {
   )
 }
 
-function ThreadList({ threads }: { threads: any[] }) {
-    if (threads.length === 0) {
+function ThreadList({ threads, categoryId }: { threads: any[], categoryId: string | null }) {
+    if (!categoryId) return null;
+    const filteredThreads = threads.filter(thread => thread.categoryId === categoryId);
+
+    if (filteredThreads.length === 0) {
         return <p className="text-muted-foreground text-center py-8">No discussions in this category yet.</p>;
     }
   return (
     <div className="space-y-4">
-      {threads.map((thread) => <ThreadListItem key={thread.id} thread={thread} />)}
+      {filteredThreads.map((thread) => <ThreadListItem key={thread.id} thread={thread} />)}
     </div>
   );
 }
 
-const CategoryIcon = ({ categoryId }: { categoryId: string }) => {
-    switch (categoryId) {
-        case 'motors': return <Zap className="mr-2" />;
-        case 'plcs': return <Cpu className="mr-2" />;
-        case 'power-systems': return <Power className="mr-2" />;
-        default: return <Users className="mr-2" />;
-    }
-};
-
-export default function CommunityPage() {
+export default function CommunityPage({ searchParams }: { searchParams: { category?: string } }) {
   const firestore = useFirestore();
   const { user } = useUser();
   const [openNewThread, setOpenNewThread] = useState(false);
 
   const categoriesQuery = useMemoFirebase(() => firestore ? collection(firestore, 'thread_categories') : null, [firestore]);
   const { data: categories, isLoading: categoriesLoading } = useCollection(categoriesQuery);
-
-  const threadsQuery = useMemoFirebase(() => firestore ? collection(firestore, 'community_threads') : null, [firestore]);
+  
+  const threadsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    if (searchParams.category) {
+        return query(collection(firestore, 'community_threads'), where('categoryId', '==', searchParams.category));
+    }
+    return query(collection(firestore, 'community_threads'));
+  }, [firestore, searchParams.category]);
   const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
 
-  const [activeTab, setActiveTab] = useState<string | undefined>(undefined);
-
-  if (categories && !activeTab && categories.length > 0) {
-    setActiveTab(categories[0]?.id);
-  }
-
-  const filteredThreads = useMemo(() => {
-    if (!threads) return [];
-    if (!activeTab && categories && categories.length > 0) {
-      return threads.filter(thread => thread.categoryId === categories[0].id);
-    }
-    return threads.filter(thread => thread.categoryId === activeTab);
-  }, [threads, activeTab, categories]);
+  const { mainCategories, subCategoriesByParent, allCategoriesById } = useMemo(() => {
+      if (!categories) return { mainCategories: [], subCategoriesByParent: new Map(), allCategoriesById: new Map() };
+      const main: any[] = [];
+      const subByParent = new Map<string, any[]>();
+      const byId = new Map<string, any>();
+      categories.forEach(cat => {
+          byId.set(cat.id, cat);
+          if (cat.parentId) {
+              const parentSubs = subByParent.get(cat.parentId) || [];
+              parentSubs.push(cat);
+              subByParent.set(cat.parentId, parentSubs);
+          } else {
+              main.push(cat);
+          }
+      });
+      return { mainCategories: main, subCategoriesByParent: subByParent, allCategoriesById: byId };
+  }, [categories]);
 
   const handleFormSubmit = () => {
     setOpenNewThread(false);
   }
+
+  const selectedCategory = searchParams.category ? allCategoriesById.get(searchParams.category) : null;
+  const parentCategory = selectedCategory?.parentId ? allCategoriesById.get(selectedCategory.parentId) : null;
 
   const renderContent = () => {
     if (categoriesLoading) {
@@ -220,21 +290,31 @@ export default function CommunityPage() {
       );
     }
 
+    if (searchParams.category) {
+        return (
+            <div>
+                 <div className="mb-4">
+                    <Link href="/community" className="text-sm text-primary hover:underline flex items-center">
+                        &larr; Back to Main Forum
+                    </Link>
+                    {parentCategory && (
+                         <Link href={`/community`} className="text-sm text-primary hover:underline flex items-center mt-1">
+                            &larr; Back to {parentCategory.name}
+                        </Link>
+                    )}
+                </div>
+                <h2 className="text-2xl font-bold mb-4">{selectedCategory?.name} Threads</h2>
+                {threadsLoading ? <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div> : <ThreadList threads={threads || []} categoryId={searchParams.category || null} />}
+            </div>
+        )
+    }
+
     return (
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3">
-           {categories?.map(cat => (
-              <TabsTrigger key={cat.id} value={cat.id}>
-                  <CategoryIcon categoryId={cat.id} /> {cat.name}
-              </TabsTrigger>
-           ))}
-        </TabsList>
-        {categories?.map(cat => (
-           <TabsContent key={cat.id} value={cat.id} className="mt-6">
-              {threadsLoading ? <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div> : <ThreadList threads={filteredThreads} />}
-           </TabsContent>
-        ))}
-      </Tabs>
+        <div className="grid md:grid-cols-2 gap-6">
+            {mainCategories.map(cat => (
+                <CategoryCard key={cat.id} category={cat} subCategories={subCategoriesByParent.get(cat.id) || []} />
+            ))}
+        </div>
     );
   }
 
@@ -260,7 +340,7 @@ export default function CommunityPage() {
               <DialogHeader>
                 <DialogTitle>Start a New Discussion</DialogTitle>
                 <DialogDescription>
-                  Share your knowledge or ask a question to the community.
+                  Share your knowledge or ask a question to the community. Please post in a subcategory.
                 </DialogDescription>
               </DialogHeader>
               {categories && <NewThreadForm categories={categories} onFormSubmit={handleFormSubmit} />}
