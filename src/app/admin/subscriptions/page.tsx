@@ -23,6 +23,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { WithId } from '@/firebase/firestore/use-collection';
 import { Label } from '@/components/ui/label';
+import * as z from 'zod';
 
 const newSubscriptionSchema = z.object({
   userId: z.string().min(1, 'Please find a user to assign the subscription to.'),
