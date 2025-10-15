@@ -1,9 +1,9 @@
 
 'use client';
 
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { CreditCard, MoreHorizontal, CheckCircle, XCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { CreditCard, MoreHorizontal, CheckCircle, XCircle, AlertCircle, Loader2, PlusCircle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
@@ -11,9 +11,10 @@ import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useCollection, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, doc, query, orderBy } from 'firebase/firestore';
+import { collection, doc, query, orderBy, setDoc } from 'firebase/firestore';
 import { useAdmin } from '@/context/admin-context';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { useToast } from '@/hooks/use-toast';
 
 
 const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
@@ -54,6 +55,8 @@ export default function AdminPaymentsPage() {
   const { t } = useTranslation('admin.payments');
   const firestore = useFirestore();
   const { isAdmin } = useAdmin();
+  const { toast } = useToast();
+  const [isCreatingTest, setIsCreatingTest] = useState(false);
 
   const paymentsQuery = useMemoFirebase(() => {
     if (!firestore || !isAdmin) return null;
@@ -61,6 +64,37 @@ export default function AdminPaymentsPage() {
   }, [firestore, isAdmin]);
 
   const { data: payments, isLoading, error } = useCollection(paymentsQuery);
+
+  const handleCreateTestPayment = async () => {
+    if (!firestore) return;
+    setIsCreatingTest(true);
+    try {
+        const paymentId = 'testpayment_123';
+        const paymentRef = doc(firestore, 'payments', paymentId);
+        await setDoc(paymentRef, {
+            id: paymentId,
+            userId: 'G0YMvKM4q4ec24usmL7xuCL9eh82', // Sample User ID
+            subscriptionId: 'sub_123',
+            amount: 4999, // in cents
+            currency: 'usd',
+            status: 'succeeded',
+            createdDate: new Date(),
+        });
+        toast({
+            title: "Test Payment Created",
+            description: "A sample payment document has been added to the database.",
+        });
+    } catch (e: any) {
+        toast({
+            variant: 'destructive',
+            title: "Error Creating Test Payment",
+            description: e.message || "Could not create the test document.",
+        });
+    } finally {
+        setIsCreatingTest(false);
+    }
+  };
+
 
   if (!isAdmin) {
     return (
@@ -75,7 +109,7 @@ export default function AdminPaymentsPage() {
   }
 
   const renderContent = () => {
-    if (isLoading && isAdmin) {
+    if (isLoading) {
       return (
         <TableRow>
           <TableCell colSpan={6} className="h-24 text-center">
@@ -150,11 +184,19 @@ export default function AdminPaymentsPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center">
-          <CreditCard className="mr-2" />
-          {t('title')}
-        </CardTitle>
-        <CardDescription>{t('description')}</CardDescription>
+        <div className="flex justify-between items-start">
+            <div>
+                <CardTitle className="flex items-center">
+                <CreditCard className="mr-2" />
+                {t('title')}
+                </CardTitle>
+                <CardDescription>{t('description')}</CardDescription>
+            </div>
+            <Button size="sm" variant="outline" onClick={handleCreateTestPayment} disabled={isCreatingTest}>
+                <PlusCircle className="mr-2 h-4 w-4" />
+                {isCreatingTest ? <Loader2 className="animate-spin" /> : 'Create Test Payment'}
+            </Button>
+        </div>
       </CardHeader>
       <CardContent>
         <Table>
