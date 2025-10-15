@@ -69,7 +69,7 @@ export default function AdminPaymentsPage() {
     if (!firestore) return;
     setIsCreatingTest(true);
     try {
-        const paymentId = 'testpayment_123';
+        const paymentId = 'testpayment_' + Date.now();
         const paymentRef = doc(firestore, 'payments', paymentId);
         await setDoc(paymentRef, {
             id: paymentId,
@@ -109,7 +109,7 @@ export default function AdminPaymentsPage() {
   }
 
   const renderContent = () => {
-    if (isLoading) {
+    if (isLoading && isAdmin) {
       return (
         <TableRow>
           <TableCell colSpan={6} className="h-24 text-center">
