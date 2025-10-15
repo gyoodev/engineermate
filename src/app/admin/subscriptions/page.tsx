@@ -3,7 +3,7 @@
 
 import { memo } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Star, MoreHorizontal, Loader2 } from 'lucide-react';
+import { Star, MoreHorizontal, Loader2, AlertCircle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
@@ -13,6 +13,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useCollection, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, doc, query, orderBy } from 'firebase/firestore';
 import { useAdmin } from '@/context/admin-context';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
 
 const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
@@ -52,7 +53,19 @@ export default function AdminSubscriptionsPage() {
     return query(collection(firestore, 'subscriptions'), orderBy('startDate', 'desc'));
   }, [firestore, isAdmin]);
 
-  const { data: subscriptions, isLoading } = useCollection(subscriptionsQuery);
+  const { data: subscriptions, isLoading, error } = useCollection(subscriptionsQuery);
+
+  if (!isAdmin && !isLoading) {
+    return (
+        <Alert variant="destructive">
+            <AlertCircle className="h-4 w-4" />
+            <AlertTitle>Permission Denied</AlertTitle>
+            <AlertDescription>
+                You do not have the required permissions to view this page.
+            </AlertDescription>
+        </Alert>
+    );
+  }
 
   return (
     <Card>
@@ -64,6 +77,15 @@ export default function AdminSubscriptionsPage() {
         <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
       <CardContent>
+        {error && (
+            <Alert variant="destructive" className="mb-4">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Error</AlertTitle>
+                <AlertDescription>
+                    Could not load subscriptions. You may not have the required permissions.
+                </AlertDescription>
+            </Alert>
+        )}
         <Table>
             <TableHeader>
                 <TableRow>
