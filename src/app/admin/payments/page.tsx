@@ -1,4 +1,3 @@
-
 'use client';
 
 import { memo } from 'react';
@@ -12,6 +11,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useCollection, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, doc, query, orderBy } from 'firebase/firestore';
+import { useAdmin } from '@/context/admin-context';
 
 
 const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
@@ -51,8 +51,9 @@ UserCell.displayName = 'UserCell';
 export default function AdminPaymentsPage() {
   const { t } = useTranslation('admin.payments');
   const firestore = useFirestore();
+  const { isAdmin } = useAdmin();
 
-  const paymentsQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'payments'), orderBy('createdDate', 'desc')) : null, [firestore]);
+  const paymentsQuery = useMemoFirebase(() => (firestore && isAdmin) ? query(collection(firestore, 'payments'), orderBy('createdDate', 'desc')) : null, [firestore, isAdmin]);
   const { data: payments, isLoading } = useCollection(paymentsQuery);
 
   return (
@@ -77,7 +78,7 @@ export default function AdminPaymentsPage() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-                {isLoading ? (
+                {isLoading && isAdmin ? (
                     <TableRow>
                         <TableCell colSpan={6} className="h-24 text-center">
                             <Loader2 className="mx-auto h-8 w-8 animate-spin" />

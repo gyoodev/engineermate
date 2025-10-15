@@ -1,4 +1,3 @@
-
 'use client';
 
 import { memo } from 'react';
@@ -12,6 +11,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useCollection, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, doc, query, orderBy } from 'firebase/firestore';
+import { useAdmin } from '@/context/admin-context';
 
 
 const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
@@ -44,8 +44,9 @@ UserCell.displayName = 'UserCell';
 export default function AdminSubscriptionsPage() {
   const { t } = useTranslation('admin.subscriptions');
   const firestore = useFirestore();
+  const { isAdmin } = useAdmin();
 
-  const subscriptionsQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'subscriptions'), orderBy('startDate', 'desc')) : null, [firestore]);
+  const subscriptionsQuery = useMemoFirebase(() => (firestore && isAdmin) ? query(collection(firestore, 'subscriptions'), orderBy('startDate', 'desc')) : null, [firestore, isAdmin]);
   const { data: subscriptions, isLoading } = useCollection(subscriptionsQuery);
 
   return (
@@ -69,7 +70,7 @@ export default function AdminSubscriptionsPage() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-                {isLoading ? (
+                {isLoading && isAdmin ? (
                     <TableRow>
                         <TableCell colSpan={5} className="h-24 text-center">
                             <Loader2 className="mx-auto h-8 w-8 animate-spin" />
