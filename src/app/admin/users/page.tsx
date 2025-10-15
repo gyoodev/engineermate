@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
@@ -36,13 +37,8 @@ export default function AdminUsersPage() {
     const { isAdmin } = useAdmin();
     const { t } = useTranslation('admin.users');
     
-    // NOTE: Direct collection listing is disabled due to Firestore's security rule limitations
-    // on checking roles during a 'list' operation. An alternative approach, like a
-    // separate 'users_public' collection or using custom claims, would be needed to
-    // securely list all users. For now, this feature is disabled.
-    const usersLoading = false;
-    const users: any[] = [];
-
+    const usersQuery = useMemoFirebase(() => (firestore && isAdmin) ? query(collection(firestore, 'users'), orderBy('name')) : null, [firestore, isAdmin]);
+    const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
 
   return (
     <Card>
@@ -51,15 +47,7 @@ export default function AdminUsersPage() {
             <CardDescription>{t('description')}</CardDescription>
         </CardHeader>
         <CardContent>
-             <Alert>
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Feature Currently Disabled</AlertTitle>
-                <AlertDescription>
-                    Listing all users is currently disabled due to Firestore security rule complexities.
-                    To implement this securely, a backend function to fetch users or the use of custom claims is required.
-                </AlertDescription>
-            </Alert>
-            {false && usersLoading ? ( // Temporarily disabled
+            {usersLoading ? (
                 <div className="flex justify-center items-center h-64">
                     <Loader2 className="h-8 w-8 animate-spin" />
                 </div>
