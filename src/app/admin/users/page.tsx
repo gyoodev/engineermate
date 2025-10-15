@@ -45,7 +45,7 @@ export default function AdminUsersPage() {
         return query(collection(firestore, 'users'));
     }, [firestore, isAdmin]);
 
-    const { data: users, isLoading } = useCollection(usersQuery);
+    const { data: users, isLoading, error } = useCollection(usersQuery);
 
   if (!isAdmin && !isLoading) {
     return (
@@ -66,6 +66,15 @@ export default function AdminUsersPage() {
             <CardDescription>{t('description')}</CardDescription>
         </CardHeader>
         <CardContent>
+             {error && (
+                <Alert variant="destructive" className="mb-4">
+                    <AlertCircle className="h-4 w-4" />
+                    <AlertTitle>Error</AlertTitle>
+                    <AlertDescription>
+                        Could not load users. You may not have the required permissions.
+                    </AlertDescription>
+                </Alert>
+            )}
             <Table>
                 <TableHeader>
                     <TableRow>
