@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, createContext, useContext, ReactNode } from 'react';
+import { useState, useEffect, createContext, useContext, ReactNode, useCallback } from 'react';
 import en from '@/locales/en.json';
 import bg from '@/locales/bg.json';
 
@@ -24,16 +24,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const setLanguage = (lang: string) => {
+  const setLanguage = useCallback((lang: string) => {
     if (translations[lang]) {
       localStorage.setItem('language', lang);
       setLanguageState(lang);
-      // Force a re-render by reloading, not ideal but effective for this setup
-      window.location.reload();
     }
-  };
+  }, []);
 
-  const t = (key: string, namespace: string = 'common') => {
+  const t = useCallback((key: string, namespace: string = 'common') => {
     const keyParts = key.split('.');
     let translation = translations[language]?.[namespace];
     try {
@@ -44,7 +42,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } catch (error) {
         return key;
     }
-  };
+  }, [language]);
 
 
   return (

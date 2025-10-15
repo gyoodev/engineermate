@@ -19,6 +19,7 @@ import { useUser, useAuth } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { CookieConsent } from './cookie-consent';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, isUserLoading } = useUser();
@@ -104,6 +105,17 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <main className="flex-1">
           {children}
         </main>
+        <footer className="p-6 border-t">
+          <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center text-sm text-muted-foreground gap-4">
+            <p>&copy; {new Date().getFullYear()} EngineerMate. All rights reserved.</p>
+            <div className="flex gap-4">
+              <Link href="/faq" className="hover:text-primary">FAQ</Link>
+              <Link href="/privacy" className="hover:text-primary">Privacy Policy</Link>
+              <Link href="/terms" className="hover:text-primary">Terms of Use</Link>
+            </div>
+          </div>
+        </footer>
+        <CookieConsent />
       </SidebarInset>
     </SidebarProvider>
   );

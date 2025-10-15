@@ -244,5 +244,81 @@
       "removeShims": "Remove Shims",
       "disclaimer": "This calculator is for vertical alignment only and assumes TIR readings. Consult professional alignment services for critical machinery."
     }
+  },
+  "admin": {
+    "title": "Admin Panel",
+    "description": "Manage users, content, and application settings from this dashboard.",
+    "nav": {
+      "overview": "Overview",
+      "users": "Users",
+      "community": "Community",
+      "content": "Content Library",
+      "tools": "Site Tools"
+    },
+    "overview": {
+      "totalUsers": "Total Users",
+      "totalUsersDesc": "Registered users in the system",
+      "communityThreads": "Community Threads",
+      "communityThreadsDesc": "Total discussion threads started",
+      "referenceArticles": "Reference Articles",
+      "referenceArticlesDesc": "Articles in the content library",
+      "growthOverview": "Growth Overview",
+      "newUsers": "New Users",
+      "newThreads": "New Threads"
+    },
+    "users": {
+      "title": "User Management",
+      "description": "A list of all users in the system.",
+      "user": "User",
+      "email": "Email",
+      "role": "Role",
+      "jobType": "Job Type",
+      "actions": "Actions",
+      "viewProfile": "View Profile",
+      "editRole": "Edit Role",
+      "deleteUser": "Delete User"
+    },
+    "community": {
+        "categories": "Categories",
+        "threads": "Threads & Comments",
+        "manageCategories": "Manage Categories",
+        "manageCategoriesDesc": "Add, edit, or remove discussion categories.",
+        "newCategory": "New Category",
+        "newCategoryTitle": "Create New Category",
+        "newCategoryDesc": "Add a new category for community discussions.",
+        "categoryName": "Category Name",
+        "categoryNamePlaceholder": "e.g., Motors",
+        "categoryDescription": "Description",
+        "categoryDescriptionPlaceholder": "A brief description of the category.",
+        "createCategory": "Create Category",
+        "name": "Name",
+        "description": "Description",
+        "actions": "Actions",
+        "edit": "Edit",
+        "threadManagement": "Thread management interface will be here. You'll be able to moderate and delete threads."
+    },
+    "content": {
+        "title": "Content Library Management",
+        "description": "Manage the reference library content.",
+        "addArticle": "Add New Article",
+        "editSection": "Edit Section"
+    },
+    "tools": {
+        "title": "Site Tools",
+        "description": "Access various administrative tools to manage the application.",
+        "bulkEmail": "Bulk Email Tool",
+        "bulkEmailDesc": "Send an email to all registered users.",
+        "sendEmail": "Send Email",
+        "databaseBackup": "Database Backup",
+        "databaseBackupDesc": "Create a backup of the Firestore database.",
+        "createBackup": "Create Backup",
+        "clearCommunity": "Clear Community Data",
+        "clearCommunityDesc": "Permanently delete all community threads and comments. This action cannot be undone.",
+        "clearData": "Clear Data"
+    }
+  },
+  "cookies": {
+    "consent": "This website uses cookies to ensure you get the best experience. By continuing to use this site, you consent to our use of cookies.",
+    "accept": "Accept"
   }
 }
