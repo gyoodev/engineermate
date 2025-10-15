@@ -1,9 +1,9 @@
 
 'use client';
 
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Star, MoreHorizontal, Loader2, AlertCircle } from 'lucide-react';
+import { Star, MoreHorizontal, Loader2, AlertCircle, PlusCircle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
@@ -11,9 +11,10 @@ import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useCollection, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, doc, query, orderBy } from 'firebase/firestore';
+import { collection, doc, query, orderBy, setDoc, serverTimestamp } from 'firebase/firestore';
 import { useAdmin } from '@/context/admin-context';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { useToast } from '@/hooks/use-toast';
 
 
 const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
@@ -47,6 +48,8 @@ export default function AdminSubscriptionsPage() {
   const { t } = useTranslation('admin.subscriptions');
   const firestore = useFirestore();
   const { isAdmin } = useAdmin();
+  const { toast } = useToast();
+  const [isCreatingSample, setIsCreatingSample] = useState(false);
 
   const subscriptionsQuery = useMemoFirebase(() => {
     if (!firestore || !isAdmin) return null;
@@ -55,16 +58,49 @@ export default function AdminSubscriptionsPage() {
 
   const { data: subscriptions, isLoading, error } = useCollection(subscriptionsQuery);
 
+  const handleAddSampleSubscription = async () => {
+    if (!firestore) {
+      toast({ variant: 'destructive', title: 'Error', description: 'Firestore not available.' });
+      return;
+    }
+    setIsCreatingSample(true);
+    try {
+      const userId = 'G0YMvKM4q4ec24usmL7xuCL9eh82';
+      const subId = `sample-sub-for-${userId}`;
+      const subRef = doc(firestore, 'subscriptions', subId);
+
+      await setDoc(subRef, {
+        id: subId,
+        userId: userId,
+        planId: 'mateplus',
+        status: 'active',
+        startDate: new Date(),
+        endDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
+      });
+
+      toast({ title: 'Success', description: 'Sample subscription created successfully.' });
+    } catch (e: any) {
+      toast({ variant: 'destructive', title: 'Error', description: e.message || 'Could not create sample subscription.' });
+    } finally {
+      setIsCreatingSample(false);
+    }
+  };
+
+
   const renderContent = () => {
     if (!isAdmin) {
       return (
-        <Alert variant="destructive">
-            <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Permission Denied</AlertTitle>
-            <AlertDescription>
-                You do not have the required permissions to view this page.
-            </AlertDescription>
-        </Alert>
+        <TableRow>
+            <TableCell colSpan={5}>
+                <Alert variant="destructive">
+                    <AlertCircle className="h-4 w-4" />
+                    <AlertTitle>Permission Denied</AlertTitle>
+                    <AlertDescription>
+                        You do not have the required permissions to view this page.
+                    </AlertDescription>
+                </Alert>
+            </TableCell>
+        </TableRow>
       );
     }
     
@@ -140,11 +176,21 @@ export default function AdminSubscriptionsPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center">
-          <Star className="mr-2" />
-          {t('title')}
-        </CardTitle>
-        <CardDescription>{t('description')}</CardDescription>
+        <div className="flex justify-between items-start">
+          <div>
+            <CardTitle className="flex items-center">
+              <Star className="mr-2" />
+              {t('title')}
+            </CardTitle>
+            <CardDescription>{t('description')}</CardDescription>
+          </div>
+          {isAdmin && (
+            <Button onClick={handleAddSampleSubscription} disabled={isCreatingSample} size="sm" variant="outline">
+              {isCreatingSample ? <Loader2 className="animate-spin mr-2" /> : <PlusCircle className="mr-2" />}
+              Create Sample Sub
+            </Button>
+          )}
+        </div>
       </CardHeader>
       <CardContent>
         <Table>
