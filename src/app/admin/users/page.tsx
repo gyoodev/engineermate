@@ -40,7 +40,11 @@ export default function AdminUsersPage() {
     const { isAdmin } = useAdmin();
     const { t } = useTranslation('admin.users');
 
-    const usersQuery = useMemoFirebase(() => (firestore && isAdmin) ? query(collection(firestore, 'users')) : null, [firestore, isAdmin]);
+    const usersQuery = useMemoFirebase(() => {
+        if (!firestore || !isAdmin) return null;
+        return query(collection(firestore, 'users'));
+    }, [firestore, isAdmin]);
+
     const { data: users, isLoading } = useCollection(usersQuery);
 
   if (!isAdmin && !isLoading) {

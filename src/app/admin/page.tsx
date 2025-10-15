@@ -24,10 +24,16 @@ export default function AdminPage() {
     const { isAdmin } = useAdmin();
     const { t } = useTranslation('admin.overview');
 
-    const threadsQuery = useMemoFirebase(() => (firestore && isAdmin) ? collection(firestore, 'community_threads') : null, [firestore, isAdmin]);
+    const threadsQuery = useMemoFirebase(() => {
+        if (!firestore || !isAdmin) return null;
+        return collection(firestore, 'community_threads');
+    }, [firestore, isAdmin]);
     const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
     
-    const usersQuery = useMemoFirebase(() => (firestore && isAdmin) ? collection(firestore, 'users') : null, [firestore, isAdmin]);
+    const usersQuery = useMemoFirebase(() => {
+        if (!firestore || !isAdmin) return null;
+        return collection(firestore, 'users');
+    }, [firestore, isAdmin]);
     const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
 
   return (
