@@ -20,6 +20,7 @@ import { signOut } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
+import { AnimatedCodeIcon } from './animated-code-icon';
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, isUserLoading } = useUser();
@@ -108,6 +109,10 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <footer className="p-6 border-t">
           <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center text-sm text-muted-foreground gap-4">
             <p>&copy; {new Date().getFullYear()} EngineerMate. All rights reserved.</p>
+            <a href="https://gk.dev" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
+              <AnimatedCodeIcon />
+              Developed by GKDEV
+            </a>
             <div className="flex gap-4">
               <Link href="/faq" className="hover:text-primary">FAQ</Link>
               <Link href="/privacy" className="hover:text-primary">Privacy Policy</Link>
