@@ -27,7 +27,7 @@ function PageHeaderTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElem
 
 function PageHeaderDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p
+    <div
       className={cn('max-w-[750px] text-lg text-muted-foreground sm:text-xl', className)}
       {...props}
     />
