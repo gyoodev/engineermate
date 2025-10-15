@@ -266,7 +266,7 @@ export default function AdminSubscriptionsPage() {
   }
 
   const renderContent = () => {
-    if (isLoading) {
+    if (isLoading && isAdmin) {
        return (
             <TableRow>
                 <TableCell colSpan={5} className="h-24 text-center">
@@ -329,7 +329,7 @@ export default function AdminSubscriptionsPage() {
     return (
         <TableRow>
             <TableCell colSpan={5} className="h-24 text-center">
-                No subscriptions found.
+                No subscriptions found in the database.
             </TableCell>
         </TableRow>
     );
@@ -386,3 +386,5 @@ export default function AdminSubscriptionsPage() {
     </Card>
   );
 }
+
+    
