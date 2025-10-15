@@ -1,8 +1,9 @@
+
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams } from 'next/navigation';
-import { useCollection, useUser, useFirestore, useMemoFirebase } from '@/firebase';
+import { useCollection, useUser, useFirestore, useMemoFirebase, useDoc } from '@/firebase';
 import { doc, collection, addDoc, serverTimestamp, query, orderBy, where, getDocs, runTransaction, increment } from 'firebase/firestore';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -16,29 +17,14 @@ import { WithId } from '@/firebase/firestore/use-collection';
 
 function CommentItem({ comment }: { comment: any }) {
     const firestore = useFirestore();
-    const [author, setAuthor] = useState<any>(null);
-    
-    // Using a direct fetch inside useEffect as useDoc would be for a single, known ID.
-    // Here we query based on authorId within the comment.
-    useEffect(() => {
-        let isMounted = true;
-        if (firestore && comment.authorId) {
-            const userQuery = query(collection(firestore, 'users'), where('id', '==', comment.authorId));
-            getDocs(userQuery).then(snapshot => {
-                if (isMounted && !snapshot.empty) {
-                    setAuthor(snapshot.docs[0].data());
-                }
-            });
-        }
-        return () => { isMounted = false; };
-    }, [firestore, comment.authorId]);
-
+    const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId]);
+    const { data: author } = useDoc(authorRef);
 
     return (
         <Card className="bg-muted/30">
             <CardHeader className="flex-row gap-4 items-center">
                  <Avatar>
-                    <AvatarImage src={`https://picsum.photos/seed/${author?.id}/40/40`} />
+                    <AvatarImage src={author?.photoURL || `https://picsum.photos/seed/${author?.id}/40/40`} />
                     <AvatarFallback>{author?.name?.charAt(0) || 'U'}</AvatarFallback>
                 </Avatar>
                 <div>
@@ -72,51 +58,31 @@ export default function ThreadDetailPage() {
 
     const [thread, setThread] = useState<WithId<any> | null>(null);
     const [threadLoading, setThreadLoading] = useState(true);
-    const [author, setAuthor] = useState<any>(null);
-    const [authorLoading, setAuthorLoading] = useState(true);
-
-    const [newComment, setNewComment] = useState('');
-    const [isPosting, setIsPosting] = useState(false);
     
     const threadQuery = useMemoFirebase(() => {
       if (!firestore || !numericId) return null;
       return query(collection(firestore, 'community_threads'), where('numericId', '==', Number(numericId)));
     }, [firestore, numericId]);
 
-    // This hook fetches the thread based on the numericId
     const { data: threads } = useCollection(threadQuery);
-    
-    useEffect(() => {
-        let isMounted = true;
-        if (threads && threads.length > 0) {
-            const currentThread = threads[0];
-            if (isMounted) {
-                setThread(currentThread);
-                setThreadLoading(false);
-            }
 
-            if(firestore && currentThread.authorId) {
-                const authorQuery = query(collection(firestore, 'users'), where('id', '==', currentThread.authorId));
-                getDocs(authorQuery)
-                .then(snap => {
-                    if(isMounted && !snap.empty) setAuthor(snap.docs[0].data());
-                    if(isMounted) setAuthorLoading(false);
-                })
-            } else {
-                if(isMounted) setAuthorLoading(false);
-            }
-        } else if(threads) { // threads is not undefined, but empty
-            if(isMounted) {
-                setThread(null);
-                setThreadLoading(false);
-                setAuthorLoading(false);
-            }
+    useEffect(() => {
+        if (threads && threads.length > 0) {
+            setThread(threads[0]);
         }
-        return () => { isMounted = false; };
-    }, [threads, firestore]);
+        if (threads !== null) { // This means query has run, even if it returned no results
+            setThreadLoading(false);
+        }
+    }, [threads]);
+
+    const authorRef = useMemoFirebase(() => (firestore && thread?.authorId) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread?.authorId]);
+    const { data: author, isLoading: authorLoading } = useDoc(authorRef);
     
     const commentsQuery = useMemoFirebase(() => firestore && thread?.id ? query(collection(firestore, `community_threads/${thread.id}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, thread?.id]);
     const { data: comments, isLoading: commentsLoading } = useCollection(commentsQuery);
+
+    const [newComment, setNewComment] = useState('');
+    const [isPosting, setIsPosting] = useState(false);
 
     const handlePostComment = async () => {
         if (!user) {
@@ -140,6 +106,7 @@ export default function ThreadDetailPage() {
               transaction.set(newCommentRef, {
                   content: newComment,
                   authorId: user.uid,
+                  threadId: thread.id,
                   createdDate: serverTimestamp(),
               });
 
@@ -176,7 +143,7 @@ export default function ThreadDetailPage() {
                 <PageHeaderDescription>
                     <div className="flex items-center gap-2 pt-2">
                         <Avatar className="h-6 w-6">
-                            <AvatarImage src={`https://picsum.photos/seed/${author?.id}/40/40`} />
+                            <AvatarImage src={author?.photoURL || `https://picsum.photos/seed/${author?.id}/40/40`} />
                             <AvatarFallback>{author?.name?.charAt(0) || 'U'}</AvatarFallback>
                         </Avatar>
                         <span>Started by {author?.name || 'Unknown User'} on {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}</span>
@@ -226,5 +193,3 @@ export default function ThreadDetailPage() {
         </div>
     );
 }
-
-    

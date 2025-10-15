@@ -250,12 +250,8 @@ function ThreadManager() {
     
     const categoriesQuery = useMemoFirebase(() => firestore ? collection(firestore, 'thread_categories') : null, [firestore]);
     const { data: categories } = useCollection(categoriesQuery);
-
-    const usersQuery = useMemoFirebase(() => firestore ? collection(firestore, 'users') : null, [firestore]);
-    const { data: users } = useCollection(usersQuery);
-
+    
     const categoriesById = useMemo(() => categories?.reduce((acc, cat) => ({ ...acc, [cat.id]: cat.name }), {}) || {}, [categories]);
-    const usersById = useMemo(() => users?.reduce((acc, user) => ({ ...acc, [user.id]: user }), {}) || {}, [users]);
 
     const handleDeleteThread = async (threadId: string) => {
         if (!firestore) return;
@@ -286,7 +282,7 @@ function ThreadManager() {
                     <TableHeader>
                         <TableRow>
                             <TableHead>Title</TableHead>
-                            <TableHead>Author</TableHead>
+                            <TableHead>Author ID</TableHead>
                             <TableHead>Category</TableHead>
                             <TableHead>Comments</TableHead>
                             <TableHead>Created</TableHead>
@@ -301,9 +297,9 @@ function ThreadManager() {
                                     <div className="flex items-center gap-2">
                                         <Avatar className="h-6 w-6">
                                             <AvatarImage src={`https://picsum.photos/seed/${thread.authorId}/40/40`} />
-                                            <AvatarFallback>{usersById[thread.authorId]?.name?.charAt(0) || 'U'}</AvatarFallback>
+                                            <AvatarFallback>{thread.authorId.charAt(0).toUpperCase() || 'U'}</AvatarFallback>
                                         </Avatar>
-                                        <span>{usersById[thread.authorId]?.name || thread.authorId.slice(0,6)}</span>
+                                        <span className="font-mono text-xs">{thread.authorId.slice(0,12)}...</span>
                                     </div>
                                 </TableCell>
                                 <TableCell><Badge variant="secondary">{categoriesById[thread.categoryId] || 'Unknown'}</Badge></TableCell>
