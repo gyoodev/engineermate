@@ -23,10 +23,8 @@ export default function AdminPage() {
     const { isAdmin } = useAdmin();
     const { t } = useTranslation('admin.overview');
 
-    // NOTE: Listing all users is disabled due to security rule constraints.
-    // We can re-enable this with more advanced security, like custom claims.
-    // const usersQuery = useMemoFirebase(() => (firestore && isAdmin) ? collection(firestore, 'users') : null, [firestore, isAdmin]);
-    // const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
+    const usersQuery = useMemoFirebase(() => (firestore && isAdmin) ? collection(firestore, 'users') : null, [firestore, isAdmin]);
+    const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
 
     const threadsQuery = useMemoFirebase(() => (firestore && isAdmin) ? collection(firestore, 'community_threads') : null, [firestore, isAdmin]);
     const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
@@ -41,7 +39,7 @@ export default function AdminPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">
-                        N/A
+                        {usersLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : users?.length || 0}
                     </div>
                     <p className="text-xs text-muted-foreground">{t('totalUsersDesc')}</p>
                 </CardContent>
