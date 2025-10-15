@@ -275,8 +275,6 @@
             "settings": "Настройки на сайта"
         },
         "overview": {
-            "totalUsers": "Общо потребители",
-            "totalUsersDesc": "Регистрирани потребители в системата",
             "communityThreads": "Теми в общността",
             "communityThreadsDesc": "Общо започнати дискусионни теми",
             "referenceArticles": "Референтни статии",

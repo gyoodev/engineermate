@@ -275,8 +275,6 @@
       "settings": "Site Settings"
     },
     "overview": {
-      "totalUsers": "Total Users",
-      "totalUsersDesc": "Registered users in the system",
       "communityThreads": "Community Threads",
       "communityThreadsDesc": "Total discussion threads started",
       "referenceArticles": "Reference Articles",
