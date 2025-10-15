@@ -55,8 +55,9 @@ export default function AdminSubscriptionsPage() {
 
   const { data: subscriptions, isLoading, error } = useCollection(subscriptionsQuery);
 
-  if (!isAdmin && !isLoading) {
-    return (
+  const renderContent = () => {
+    if (!isAdmin) {
+      return (
         <Alert variant="destructive">
             <AlertCircle className="h-4 w-4" />
             <AlertTitle>Permission Denied</AlertTitle>
@@ -64,6 +65,75 @@ export default function AdminSubscriptionsPage() {
                 You do not have the required permissions to view this page.
             </AlertDescription>
         </Alert>
+      );
+    }
+    
+    if (isLoading) {
+       return (
+            <TableRow>
+                <TableCell colSpan={5} className="h-24 text-center">
+                    <Loader2 className="mx-auto h-8 w-8 animate-spin" />
+                </TableCell>
+            </TableRow>
+       );
+    }
+
+    if (error) {
+        return (
+            <TableRow>
+                <TableCell colSpan={5}>
+                    <Alert variant="destructive">
+                        <AlertCircle className="h-4 w-4" />
+                        <AlertTitle>Error</AlertTitle>
+                        <AlertDescription>
+                            Could not load subscriptions. You may not have the required permissions.
+                        </AlertDescription>
+                    </Alert>
+                </TableCell>
+            </TableRow>
+        )
+    }
+
+    if (subscriptions && subscriptions.length > 0) {
+        return subscriptions.map((sub) => (
+            <TableRow key={sub.id}>
+                <TableCell>
+                     <UserCell userId={sub.userId} />
+                </TableCell>
+                 <TableCell>
+                    <Badge variant="outline">{t(`plans.${sub.planId}`)}</Badge>
+                </TableCell>
+                <TableCell>
+                    <Badge variant={statusVariantMap[sub.status] || 'secondary'}>
+                        {t(`statuses.${sub.status}`)}
+                    </Badge>
+                </TableCell>
+                <TableCell>{sub.startDate ? new Date(sub.startDate.seconds * 1000).toLocaleDateString() : '-'} - {sub.endDate ? new Date(sub.endDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
+                <TableCell>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button aria-haspopup="true" size="icon" variant="ghost">
+                                <MoreHorizontal className="h-4 w-4" />
+                                <span className="sr-only">{t('toggleMenu')}</span>
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
+                            <DropdownMenuItem>{t('viewDetails')}</DropdownMenuItem>
+                            <DropdownMenuItem className="text-destructive">{t('cancelSubscription')}</DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </TableCell>
+            </TableRow>
+        ));
+    }
+
+    return (
+        <TableRow>
+            <TableCell colSpan={5} className="h-24 text-center">
+                No subscriptions found.
+            </TableCell>
+        </TableRow>
     );
   }
 
@@ -77,15 +147,6 @@ export default function AdminSubscriptionsPage() {
         <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
       <CardContent>
-        {error && (
-            <Alert variant="destructive" className="mb-4">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Error</AlertTitle>
-                <AlertDescription>
-                    Could not load subscriptions. You may not have the required permissions.
-                </AlertDescription>
-            </Alert>
-        )}
         <Table>
             <TableHeader>
                 <TableRow>
@@ -97,51 +158,7 @@ export default function AdminSubscriptionsPage() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-                {(isLoading && isAdmin) ? (
-                    <TableRow>
-                        <TableCell colSpan={5} className="h-24 text-center">
-                            <Loader2 className="mx-auto h-8 w-8 animate-spin" />
-                        </TableCell>
-                    </TableRow>
-                ) : subscriptions && subscriptions.length > 0 ? (
-                    subscriptions.map((sub) => (
-                    <TableRow key={sub.id}>
-                        <TableCell>
-                             <UserCell userId={sub.userId} />
-                        </TableCell>
-                         <TableCell>
-                            <Badge variant="outline">{t(`plans.${sub.planId}`)}</Badge>
-                        </TableCell>
-                        <TableCell>
-                            <Badge variant={statusVariantMap[sub.status] || 'secondary'}>
-                                {t(`statuses.${sub.status}`)}
-                            </Badge>
-                        </TableCell>
-                        <TableCell>{sub.startDate ? new Date(sub.startDate.seconds * 1000).toLocaleDateString() : '-'} - {sub.endDate ? new Date(sub.endDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
-                        <TableCell>
-                            <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                    <Button aria-haspopup="true" size="icon" variant="ghost">
-                                        <MoreHorizontal className="h-4 w-4" />
-                                        <span className="sr-only">{t('toggleMenu')}</span>
-                                    </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end">
-                                    <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
-                                    <DropdownMenuItem>{t('viewDetails')}</DropdownMenuItem>
-                                    <DropdownMenuItem className="text-destructive">{t('cancelSubscription')}</DropdownMenuItem>
-                                </DropdownMenuContent>
-                            </DropdownMenu>
-                        </TableCell>
-                    </TableRow>
-                ))
-                ) : (
-                    <TableRow>
-                        <TableCell colSpan={5} className="h-24 text-center">
-                            No subscriptions found.
-                        </TableCell>
-                    </TableRow>
-                )}
+              {renderContent()}
             </TableBody>
         </Table>
       </CardContent>
