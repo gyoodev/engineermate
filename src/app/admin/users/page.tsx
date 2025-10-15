@@ -7,7 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Loader2, MoreHorizontal } from 'lucide-react';
+import { Loader2, MoreHorizontal, AlertCircle } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -51,7 +51,8 @@ export default function AdminUsersPage() {
             <CardDescription>{t('description')}</CardDescription>
         </CardHeader>
         <CardContent>
-             <Alert variant="destructive">
+             <Alert>
+                <AlertCircle className="h-4 w-4" />
                 <AlertTitle>Feature Currently Disabled</AlertTitle>
                 <AlertDescription>
                     Listing all users is currently disabled due to Firestore security rule complexities.
