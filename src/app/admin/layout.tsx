@@ -5,7 +5,7 @@ import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { doc } from 'firebase/firestore';
-import { Loader2, Shield, Users, MessageSquare, Library, Wrench, Settings } from 'lucide-react';
+import { Loader2, Shield, Users, MessageSquare, Library, Wrench, Settings, CreditCard, Star } from 'lucide-react';
 import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -19,6 +19,8 @@ const adminNavLinks = [
   { href: '/admin/content', label: 'content', icon: Library },
   { href: '/admin/settings', label: 'settings', icon: Settings },
   { href: '/admin/tools', label: 'tools', icon: Wrench },
+  { href: '/admin/payments', label: 'payments', icon: CreditCard },
+  { href: '/admin/subscriptions', label: 'subscriptions', icon: Star },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

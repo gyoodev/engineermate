@@ -272,7 +272,9 @@
       "community": "Community",
       "content": "Content Library",
       "tools": "Site Tools",
-      "settings": "Site Settings"
+      "settings": "Site Settings",
+      "payments": "Payments",
+      "subscriptions": "Subscriptions"
     },
     "overview": {
       "communityThreads": "Community Threads",
@@ -280,7 +282,6 @@
       "referenceArticles": "Reference Articles",
       "referenceArticlesDesc": "Articles in the content library",
       "growthOverview": "Growth Overview",
-      "newUsers": "New Users",
       "newThreads": "New Threads"
     },
     "users": {
@@ -407,6 +408,16 @@
         "errorTitle": "Error Saving Setting",
         "errorDescription": "Could not save the setting. Please try again."
       }
+    },
+    "payments": {
+      "title": "Payments",
+      "description": "Manage payments and view transaction history.",
+      "comingSoon": "Payment management functionality is coming soon."
+    },
+    "subscriptions": {
+      "title": "Subscriptions",
+      "description": "Manage user subscriptions and plans.",
+      "comingSoon": "Subscription management functionality is coming soon."
     }
   },
   "cookies": {
