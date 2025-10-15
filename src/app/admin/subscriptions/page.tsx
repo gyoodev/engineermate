@@ -1,15 +1,17 @@
 
 'use client';
 
+import { memo } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Star, MoreHorizontal } from 'lucide-react';
+import { Star, MoreHorizontal, Loader2 } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { subscriptions } from '@/lib/billing-data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useCollection, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection, doc } from 'firebase/firestore';
 
 
 const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
@@ -18,8 +20,33 @@ const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive'
   past_due: 'destructive',
 };
 
+const UserCell = memo(({ userId }: { userId: string }) => {
+    const firestore = useFirestore();
+    const userRef = useMemoFirebase(() => (firestore && userId ? doc(firestore, 'users', userId) : null), [firestore, userId]);
+    const { data: user, isLoading } = useDoc(userRef);
+
+    if (isLoading) {
+        return <div className="flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" /> <span>Loading...</span></div>;
+    }
+
+    return (
+        <div className="flex items-center gap-3">
+            <Avatar className="h-8 w-8">
+                <AvatarImage src={`https://picsum.photos/seed/${userId}/40/40`} />
+                <AvatarFallback>{user?.name?.charAt(0) || 'U'}</AvatarFallback>
+            </Avatar>
+            <div className="font-medium">{user?.name || 'Unknown User'}</div>
+        </div>
+    );
+});
+UserCell.displayName = 'UserCell';
+
 export default function AdminSubscriptionsPage() {
   const { t } = useTranslation('admin.subscriptions');
+  const firestore = useFirestore();
+
+  const subscriptionsQuery = useMemoFirebase(() => firestore ? collection(firestore, 'subscriptions') : null, [firestore]);
+  const { data: subscriptions, isLoading } = useCollection(subscriptionsQuery);
 
   return (
     <Card>
@@ -42,16 +69,17 @@ export default function AdminSubscriptionsPage() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-                {subscriptions.map((sub) => (
+                {isLoading ? (
+                    <TableRow>
+                        <TableCell colSpan={5} className="h-24 text-center">
+                            <Loader2 className="mx-auto h-8 w-8 animate-spin" />
+                        </TableCell>
+                    </TableRow>
+                ) : subscriptions && subscriptions.length > 0 ? (
+                    subscriptions.map((sub) => (
                     <TableRow key={sub.id}>
                         <TableCell>
-                             <div className="flex items-center gap-3">
-                                <Avatar className="h-8 w-8">
-                                    <AvatarImage src={`https://picsum.photos/seed/${sub.userId}/40/40`} />
-                                    <AvatarFallback>{sub.userName.charAt(0)}</AvatarFallback>
-                                </Avatar>
-                                <div className="font-medium">{sub.userName}</div>
-                            </div>
+                             <UserCell userId={sub.userId} />
                         </TableCell>
                          <TableCell>
                             <Badge variant="outline">{t(`plans.${sub.planId}`)}</Badge>
@@ -61,7 +89,7 @@ export default function AdminSubscriptionsPage() {
                                 {t(`statuses.${sub.status}`)}
                             </Badge>
                         </TableCell>
-                        <TableCell>{new Date(sub.startDate).toLocaleDateString()} - {new Date(sub.endDate).toLocaleDateString()}</TableCell>
+                        <TableCell>{sub.startDate ? new Date(sub.startDate.seconds * 1000).toLocaleDateString() : '-'} - {sub.endDate ? new Date(sub.endDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
                         <TableCell>
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
@@ -78,7 +106,14 @@ export default function AdminSubscriptionsPage() {
                             </DropdownMenu>
                         </TableCell>
                     </TableRow>
-                ))}
+                ))
+                ) : (
+                    <TableRow>
+                        <TableCell colSpan={5} className="h-24 text-center">
+                            No subscriptions found.
+                        </TableCell>
+                    </TableRow>
+                )}
             </TableBody>
         </Table>
       </CardContent>
