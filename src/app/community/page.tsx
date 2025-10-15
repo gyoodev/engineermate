@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, use } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -233,6 +234,7 @@ function ThreadList({ threads, categoryId }: { threads: any[], categoryId: strin
 }
 
 export default function CommunityPage({ searchParams }: { searchParams: { category?: string } }) {
+  const resolvedSearchParams = use(Promise.resolve(searchParams));
   const firestore = useFirestore();
   const { user } = useUser();
   const [openNewThread, setOpenNewThread] = useState(false);
@@ -242,11 +244,11 @@ export default function CommunityPage({ searchParams }: { searchParams: { catego
   
   const threadsQuery = useMemoFirebase(() => {
     if (!firestore) return null;
-    if (searchParams.category) {
-        return query(collection(firestore, 'community_threads'), where('categoryId', '==', searchParams.category));
+    if (resolvedSearchParams.category) {
+        return query(collection(firestore, 'community_threads'), where('categoryId', '==', resolvedSearchParams.category));
     }
     return query(collection(firestore, 'community_threads'));
-  }, [firestore, searchParams.category]);
+  }, [firestore, resolvedSearchParams.category]);
   const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
 
   const { mainCategories, subCategoriesByParent, allCategoriesById } = useMemo(() => {
@@ -271,7 +273,7 @@ export default function CommunityPage({ searchParams }: { searchParams: { catego
     setOpenNewThread(false);
   }
 
-  const selectedCategory = searchParams.category ? allCategoriesById.get(searchParams.category) : null;
+  const selectedCategory = resolvedSearchParams.category ? allCategoriesById.get(resolvedSearchParams.category) : null;
   const parentCategory = selectedCategory?.parentId ? allCategoriesById.get(selectedCategory.parentId) : null;
 
   const renderContent = () => {
@@ -290,7 +292,7 @@ export default function CommunityPage({ searchParams }: { searchParams: { catego
       );
     }
 
-    if (searchParams.category) {
+    if (resolvedSearchParams.category) {
         return (
             <div>
                  <div className="mb-4">
@@ -304,7 +306,7 @@ export default function CommunityPage({ searchParams }: { searchParams: { catego
                     )}
                 </div>
                 <h2 className="text-2xl font-bold mb-4">{selectedCategory?.name} Threads</h2>
-                {threadsLoading ? <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div> : <ThreadList threads={threads || []} categoryId={searchParams.category || null} />}
+                {threadsLoading ? <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div> : <ThreadList threads={threads || []} categoryId={resolvedSearchParams.category || null} />}
             </div>
         )
     }
