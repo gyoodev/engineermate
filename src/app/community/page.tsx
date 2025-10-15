@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo, use } from 'react';
+import { useState, useMemo, Suspense } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -23,6 +23,7 @@ import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { useSearchParams } from 'next/navigation';
 
 const newThreadSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters long.'),
@@ -117,12 +118,12 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
                 <SelectContent>
                   {mainCategories.map(mainCat => (
                     subCategoriesByParent.has(mainCat.id) && (
-                      <React.Fragment key={mainCat.id}>
+                      <div key={mainCat.id}>
                         <div className="px-2 py-1.5 text-sm font-semibold text-muted-foreground">{mainCat.name}</div>
                         {subCategoriesByParent.get(mainCat.id)?.map(subCat => (
                           <SelectItem key={subCat.id} value={subCat.id} className="pl-8">{subCat.name}</SelectItem>
                         ))}
-                      </React.Fragment>
+                      </div>
                     )
                   ))}
                 </SelectContent>
@@ -233,8 +234,11 @@ function ThreadList({ threads, categoryId }: { threads: any[], categoryId: strin
   );
 }
 
-export default function CommunityPage({ searchParams }: { searchParams: { category?: string } }) {
-  const resolvedSearchParams = use(Promise.resolve(searchParams));
+
+function CommunityPageContent() {
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get('category');
+  
   const firestore = useFirestore();
   const { user } = useUser();
   const [openNewThread, setOpenNewThread] = useState(false);
@@ -244,11 +248,11 @@ export default function CommunityPage({ searchParams }: { searchParams: { catego
   
   const threadsQuery = useMemoFirebase(() => {
     if (!firestore) return null;
-    if (resolvedSearchParams.category) {
-        return query(collection(firestore, 'community_threads'), where('categoryId', '==', resolvedSearchParams.category));
+    if (categoryParam) {
+        return query(collection(firestore, 'community_threads'), where('categoryId', '==', categoryParam));
     }
     return query(collection(firestore, 'community_threads'));
-  }, [firestore, resolvedSearchParams.category]);
+  }, [firestore, categoryParam]);
   const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
 
   const { mainCategories, subCategoriesByParent, allCategoriesById } = useMemo(() => {
@@ -273,7 +277,7 @@ export default function CommunityPage({ searchParams }: { searchParams: { catego
     setOpenNewThread(false);
   }
 
-  const selectedCategory = resolvedSearchParams.category ? allCategoriesById.get(resolvedSearchParams.category) : null;
+  const selectedCategory = categoryParam ? allCategoriesById.get(categoryParam) : null;
   const parentCategory = selectedCategory?.parentId ? allCategoriesById.get(selectedCategory.parentId) : null;
 
   const renderContent = () => {
@@ -292,7 +296,7 @@ export default function CommunityPage({ searchParams }: { searchParams: { catego
       );
     }
 
-    if (resolvedSearchParams.category) {
+    if (categoryParam) {
         return (
             <div>
                  <div className="mb-4">
@@ -306,7 +310,7 @@ export default function CommunityPage({ searchParams }: { searchParams: { catego
                     )}
                 </div>
                 <h2 className="text-2xl font-bold mb-4">{selectedCategory?.name} Threads</h2>
-                {threadsLoading ? <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div> : <ThreadList threads={threads || []} categoryId={resolvedSearchParams.category || null} />}
+                {threadsLoading ? <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div> : <ThreadList threads={threads || []} categoryId={categoryParam || null} />}
             </div>
         )
     }
@@ -362,4 +366,12 @@ export default function CommunityPage({ searchParams }: { searchParams: { catego
 
     </div>
   );
+}
+
+export default function CommunityPage() {
+  return (
+    <Suspense fallback={<div className="container mx-auto px-4 py-8 flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div>}>
+      <CommunityPageContent />
+    </Suspense>
+  )
 }
