@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useTranslation } from '@/hooks/use-translation';
 import { useAdmin } from '@/context/admin-context';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const roleVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
   user: 'secondary',
@@ -35,14 +36,13 @@ export default function AdminUsersPage() {
     const { isAdmin } = useAdmin();
     const { t } = useTranslation('admin.users');
     
-    const usersQuery = useMemoFirebase(() => {
-        if (firestore && isAdmin) {
-            return query(collection(firestore, 'users'), orderBy('name'));
-        }
-        return null;
-    }, [firestore, isAdmin]);
-    
-    const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
+    // NOTE: Direct collection listing is disabled due to Firestore's security rule limitations
+    // on checking roles during a 'list' operation. An alternative approach, like a
+    // separate 'users_public' collection or using custom claims, would be needed to
+    // securely list all users. For now, this feature is disabled.
+    const usersLoading = false;
+    const users: any[] = [];
+
 
   return (
     <Card>
@@ -51,7 +51,14 @@ export default function AdminUsersPage() {
             <CardDescription>{t('description')}</CardDescription>
         </CardHeader>
         <CardContent>
-            {usersLoading ? (
+             <Alert variant="destructive">
+                <AlertTitle>Feature Currently Disabled</AlertTitle>
+                <AlertDescription>
+                    Listing all users is currently disabled due to Firestore security rule complexities.
+                    To implement this securely, a backend function to fetch users or the use of custom claims is required.
+                </AlertDescription>
+            </Alert>
+            {false && usersLoading ? ( // Temporarily disabled
                 <div className="flex justify-center items-center h-64">
                     <Loader2 className="h-8 w-8 animate-spin" />
                 </div>
