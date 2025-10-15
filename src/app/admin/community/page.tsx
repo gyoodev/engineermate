@@ -313,7 +313,8 @@ function ThreadManager() {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {threads && threads.map(thread => (
+                        {threads && threads.length > 0 ? (
+                            threads.map(thread => (
                             <TableRow key={thread.id}>
                                 <TableCell className="font-medium max-w-xs truncate">{thread.title}</TableCell>
                                 <TableCell>
@@ -358,7 +359,14 @@ function ThreadManager() {
                                      </DropdownMenu>
                                 </TableCell>
                             </TableRow>
-                        ))}
+                        ))
+                        ) : (
+                            <TableRow>
+                                <TableCell colSpan={6} className="h-24 text-center">
+                                    No threads found in the database.
+                                </TableCell>
+                            </TableRow>
+                        )}
                     </TableBody>
                 </Table>
             )}

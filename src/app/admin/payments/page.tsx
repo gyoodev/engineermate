@@ -127,7 +127,7 @@ export default function AdminPaymentsPage() {
                 ) : (
                     <TableRow>
                         <TableCell colSpan={6} className="h-24 text-center">
-                            No payments found.
+                            No payments found in the database.
                         </TableCell>
                     </TableRow>
                 )}
