@@ -172,7 +172,7 @@ function isToday(date: Date) {
            date.getFullYear() === today.getFullYear();
 }
 
-function CategoryCard({ category, subCategories, threads }: { category: any, subCategories: any[], threads: any[] }) {
+function CategoryCard({ category, subCategories, threads, threadCounts }: { category: any, subCategories: any[], threads: any[], threadCounts: Map<string, number> }) {
     const latestThread = useMemo(() => {
         if (!threads || !subCategories) return null;
         
@@ -185,6 +185,11 @@ function CategoryCard({ category, subCategories, threads }: { category: any, sub
         return latest;
     }, [subCategories, threads]);
 
+    const totalThreads = useMemo(() => {
+        return subCategories.reduce((acc, sub) => acc + (threadCounts.get(sub.id) || 0), 0);
+    }, [subCategories, threadCounts]);
+
+
     return (
         <Card>
             <CardHeader>
@@ -193,20 +198,36 @@ function CategoryCard({ category, subCategories, threads }: { category: any, sub
                         <CategoryIcon categoryId={category.id} />
                         <span className="text-xl">{category.name}</span>
                     </div>
+                    <Badge variant="outline">{totalThreads} threads</Badge>
                 </CardTitle>
                 <CardDescription>{category.description}</CardDescription>
             </CardHeader>
-            <CardContent>
-                {latestThread ? (
-                    <Link href={`/community/${latestThread.numericId}`} className="flex items-center justify-between p-2 rounded-md hover:bg-muted">
-                        <div className="flex items-center truncate">
-                            <ChevronRight className="w-4 h-4 text-muted-foreground mr-2 shrink-0" />
-                            <span className="truncate">{latestThread.title}</span>
-                        </div>
-                        <Badge variant="destructive">New</Badge>
-                    </Link>
-                ) : (
-                     <p className="text-sm text-muted-foreground text-center py-2">No new posts today</p>
+            <CardContent className="space-y-4">
+                <div className="space-y-2">
+                    {subCategories.map(sub => (
+                        <Link href={`/community?category=${sub.id}`} key={sub.id} className="flex items-center justify-between p-2 -mx-2 rounded-md hover:bg-muted">
+                            <div className="flex items-center gap-3">
+                                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                                <span className="font-medium">{sub.name}</span>
+                            </div>
+                            <Badge variant="secondary">{threadCounts.get(sub.id) || 0}</Badge>
+                        </Link>
+                    ))}
+                </div>
+                {latestThread && (
+                    <>
+                        <Separator />
+                        <Link href={`/community/${latestThread.numericId}`} className="flex items-center justify-between p-2 -mx-2 rounded-md hover:bg-muted">
+                            <div className="flex items-center truncate">
+                                <span className="text-sm text-muted-foreground mr-2 shrink-0">Latest:</span>
+                                <span className="truncate text-sm font-medium">{latestThread.title}</span>
+                            </div>
+                            <Badge variant="destructive">New</Badge>
+                        </Link>
+                    </>
+                )}
+                 {!latestThread && subCategories.length > 0 && (
+                     <p className="text-sm text-muted-foreground text-center pt-2">No new posts today</p>
                 )}
             </CardContent>
         </Card>
@@ -266,15 +287,23 @@ function CommunityPageContent() {
   const categoriesQuery = useMemoFirebase(() => firestore ? collection(firestore, 'thread_categories') : null, [firestore]);
   const { data: categories, isLoading: categoriesLoading } = useCollection(categoriesQuery);
   
-  // Fetch all threads regardless of category to calculate counts
   const allThreadsQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'community_threads')) : null, [firestore]);
   const { data: threads, isLoading: threadsLoading } = useCollection(allThreadsQuery);
-
-  const { mainCategories, subCategoriesByParent, allCategoriesById } = useMemo(() => {
-      if (!categories) return { mainCategories: [], subCategoriesByParent: new Map(), allCategoriesById: new Map() };
+  
+  const { mainCategories, subCategoriesByParent, allCategoriesById, threadCounts } = useMemo(() => {
+      if (!categories || !threads) return { mainCategories: [], subCategoriesByParent: new Map(), allCategoriesById: new Map(), threadCounts: new Map() };
+      
       const main: any[] = [];
       const subByParent = new Map<string, any[]>();
       const byId = new Map<string, any>();
+      const counts = new Map<string, number>();
+
+      threads.forEach(thread => {
+          if (thread.categoryId) {
+              counts.set(thread.categoryId, (counts.get(thread.categoryId) || 0) + 1);
+          }
+      });
+
       categories.forEach(cat => {
           byId.set(cat.id, cat);
           if (cat.parentId) {
@@ -285,8 +314,8 @@ function CommunityPageContent() {
               main.push(cat);
           }
       });
-      return { mainCategories: main, subCategoriesByParent: subByParent, allCategoriesById: byId };
-  }, [categories]);
+      return { mainCategories: main, subCategoriesByParent: subByParent, allCategoriesById: byId, threadCounts: counts };
+  }, [categories, threads]);
 
   const handleFormSubmit = () => {
     setOpenNewThread(false);
@@ -333,7 +362,7 @@ function CommunityPageContent() {
     return (
         <div className="grid md:grid-cols-2 gap-6">
             {mainCategories.map(cat => (
-                <CategoryCard key={cat.id} category={cat} subCategories={subCategoriesByParent.get(cat.id) || []} threads={threads || []} />
+                <CategoryCard key={cat.id} category={cat} subCategories={subCategoriesByParent.get(cat.id) || []} threads={threads || []} threadCounts={threadCounts}/>
             ))}
         </div>
     );
@@ -390,3 +419,5 @@ export default function CommunityPage() {
     </Suspense>
   )
 }
+
+    
