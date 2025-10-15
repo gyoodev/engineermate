@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { Button } from './ui/button';
 import { useTranslation } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
+import { Card } from './ui/card';
 
 export function CookieConsent() {
   const [showConsent, setShowConsent] = useState(false);
@@ -24,18 +25,20 @@ export function CookieConsent() {
   return (
     <div
       className={cn(
-        'fixed bottom-0 left-0 right-0 z-50 transform transition-transform duration-300 ease-in-out',
-        showConsent ? 'translate-y-0' : 'translate-y-full'
+        'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-lg transform transition-transform duration-300 ease-in-out',
+        showConsent ? 'translate-y-0' : 'translate-y-[calc(100%+2rem)]'
       )}
     >
-      <div className="bg-background border-t border-border shadow-lg p-4">
-        <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">{t('consent')}</p>
-          <Button size="sm" onClick={acceptCookies}>
-            {t('accept')}
-          </Button>
+      <Card className="shadow-lg">
+        <div className="p-4">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-sm text-muted-foreground text-center sm:text-left">{t('consent')}</p>
+            <Button size="sm" onClick={acceptCookies} className="shrink-0">
+                {t('accept')}
+            </Button>
+            </div>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }
