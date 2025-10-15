@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query, orderBy, where } from 'firebase/firestore';
+import { collection, query, orderBy, where, doc, setDoc } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -16,7 +16,6 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { useTranslation } from '@/hooks/use-translation';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -46,8 +45,8 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
     setLoading(true);
     try {
       if (!firestore) throw new Error("Firestore is not initialized");
-      const categoriesCollection = collection(firestore, 'thread_categories');
       const id = values.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+      const categoryRef = doc(firestore, 'thread_categories', id);
       
       const newCategory: any = {
         id,
@@ -59,7 +58,7 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
         newCategory.parentId = values.parentId;
       }
 
-      await addDocumentNonBlocking(categoriesCollection, newCategory);
+      await setDoc(categoryRef, newCategory);
       
       toast({ title: 'Success!', description: 'The new category has been created.' });
       onFormSubmit();
@@ -197,13 +196,13 @@ function CategoryManager() {
                                             <p className="font-semibold text-base">{mainCat.name}</p>
                                             <p className="text-sm text-muted-foreground">{mainCat.description}</p>
                                         </div>
-                                        <div className="flex items-center gap-2">
-                                            <Button variant="ghost" size="sm">{t('edit')}</Button>
-                                            <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive"><Trash2 className="w-4 h-4"/></Button>
-                                        </div>
                                     </div>
                                 </AccordionTrigger>
                                 <AccordionContent className="pl-6 border-l ml-3">
+                                    <div className="flex items-center gap-2 mb-4">
+                                        <Button variant="outline" size="sm">{t('edit')}</Button>
+                                        <Button variant="destructive" size="sm"><Trash2 className="w-4 h-4 mr-2"/>{t('delete')}</Button>
+                                    </div>
                                     {subCategoriesByParent.has(mainCat.id) ? (
                                         <Table>
                                             <TableBody>
