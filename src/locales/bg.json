@@ -278,7 +278,6 @@
         },
         "overview": {
             "totalUsers": "Общо потребители",
-            "totalUsersDesc": "Общо регистрирани потребители в платформата",
             "communityThreads": "Теми в общността",
             "communityThreadsDesc": "Общо започнати дискусионни теми",
             "referenceArticles": "Референтни статии",

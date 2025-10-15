@@ -278,7 +278,6 @@
     },
     "overview": {
       "totalUsers": "Total Users",
-      "totalUsersDesc": "Total registered users on the platform",
       "communityThreads": "Community Threads",
       "communityThreadsDesc": "Total discussion threads started",
       "referenceArticles": "Reference Articles",

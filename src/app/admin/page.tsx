@@ -42,7 +42,6 @@ export default function AdminPage() {
                     <div className="text-2xl font-bold">
                         {(usersLoading && isAdmin) ? <Loader2 className="h-6 w-6 animate-spin" /> : users?.length || 0}
                     </div>
-                    <p className="text-xs text-muted-foreground">{t('totalUsersDesc')}</p>
                 </CardContent>
             </Card>
             <Card>

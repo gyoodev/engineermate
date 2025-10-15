@@ -43,7 +43,7 @@ export default function AdminUsersPage() {
     const usersQuery = useMemoFirebase(() => (firestore && isAdmin) ? query(collection(firestore, 'users')) : null, [firestore, isAdmin]);
     const { data: users, isLoading } = useCollection(usersQuery);
 
-  if (!isAdmin) {
+  if (!isAdmin && !isLoading) {
     return (
         <Alert variant="destructive">
             <AlertCircle className="h-4 w-4" />
