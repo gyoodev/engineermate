@@ -280,9 +280,7 @@
       "communityThreads": "Community Threads",
       "communityThreadsDesc": "Total discussion threads started",
       "referenceArticles": "Reference Articles",
-      "referenceArticlesDesc": "Articles in the content library",
-      "growthOverview": "Growth Overview",
-      "newThreads": "New Threads"
+      "referenceArticlesDesc": "Articles in the content library"
     },
     "users": {
       "title": "User Management",
@@ -410,14 +408,46 @@
       }
     },
     "payments": {
-      "title": "Payments",
-      "description": "Manage payments and view transaction history.",
-      "comingSoon": "Payment management functionality is coming soon."
+      "title": "Payment History",
+      "description": "Browse and manage all payment transactions.",
+      "table": {
+        "user": "User",
+        "amount": "Amount",
+        "status": "Status",
+        "date": "Date",
+        "transactionId": "Transaction ID"
+      },
+      "statuses": {
+        "succeeded": "Succeeded",
+        "pending": "Pending",
+        "failed": "Failed"
+      },
+      "toggleMenu": "Toggle menu",
+      "actions": "Actions",
+      "viewDetails": "View Details",
+      "issueRefund": "Issue Refund"
     },
     "subscriptions": {
-      "title": "Subscriptions",
-      "description": "Manage user subscriptions and plans.",
-      "comingSoon": "Subscription management functionality is coming soon."
+      "title": "User Subscriptions",
+      "description": "Manage all active and past user subscriptions.",
+      "table": {
+        "user": "User",
+        "plan": "Plan",
+        "status": "Status",
+        "currentPeriod": "Current Period"
+      },
+      "plans": {
+        "mateplus": "Mate+"
+      },
+      "statuses": {
+        "active": "Active",
+        "canceled": "Canceled",
+        "past_due": "Past Due"
+      },
+      "toggleMenu": "Toggle menu",
+      "actions": "Actions",
+      "viewDetails": "View Details",
+      "cancelSubscription": "Cancel Subscription"
     }
   },
   "cookies": {
