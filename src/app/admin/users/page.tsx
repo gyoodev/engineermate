@@ -49,7 +49,7 @@ export default function AdminUsersPage({ isAdmin }: { isAdmin: boolean }) {
             <CardDescription>{t('description')}</CardDescription>
         </CardHeader>
         <CardContent>
-            {usersLoading && !users ? (
+            {usersLoading ? (
                 <div className="flex justify-center items-center h-64">
                     <Loader2 className="h-8 w-8 animate-spin" />
                 </div>
@@ -65,42 +65,50 @@ export default function AdminUsersPage({ isAdmin }: { isAdmin: boolean }) {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {users && users.map(user => (
-                            <TableRow key={user.id}>
-                                <TableCell>
-                                    <div className="flex items-center gap-3">
-                                        <Avatar>
-                                            <AvatarImage src={`https://picsum.photos/seed/${user.id}/40/40`} />
-                                            <AvatarFallback>{user.name?.charAt(0) || 'U'}</AvatarFallback>
-                                        </Avatar>
-                                        <div className="font-medium">{user.name}</div>
-                                    </div>
-                                </TableCell>
-                                <TableCell>{user.email}</TableCell>
-                                <TableCell>
-                                    <Badge variant={roleVariantMap[user.roleId] || 'secondary'}>
-                                        {roleNameMap[user.roleId] || 'User'}
-                                    </Badge>
-                                </TableCell>
-                                <TableCell>{user.jobType}</TableCell>
-                                <TableCell>
-                                    <DropdownMenu>
-                                        <DropdownMenuTrigger asChild>
-                                            <Button aria-haspopup="true" size="icon" variant="ghost">
-                                                <MoreHorizontal className="h-4 w-4" />
-                                                <span className="sr-only">Toggle menu</span>
-                                            </Button>
-                                        </DropdownMenuTrigger>
-                                        <DropdownMenuContent align="end">
-                                            <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
-                                            <DropdownMenuItem>{t('viewProfile')}</DropdownMenuItem>
-                                            <DropdownMenuItem>{t('editRole')}</DropdownMenuItem>
-                                            <DropdownMenuItem className="text-destructive">{t('deleteUser')}</DropdownMenuItem>
-                                        </DropdownMenuContent>
-                                    </DropdownMenu>
+                        {users && users.length > 0 ? (
+                            users.map(user => (
+                                <TableRow key={user.id}>
+                                    <TableCell>
+                                        <div className="flex items-center gap-3">
+                                            <Avatar>
+                                                <AvatarImage src={`https://picsum.photos/seed/${user.id}/40/40`} />
+                                                <AvatarFallback>{user.name?.charAt(0) || 'U'}</AvatarFallback>
+                                            </Avatar>
+                                            <div className="font-medium">{user.name}</div>
+                                        </div>
+                                    </TableCell>
+                                    <TableCell>{user.email}</TableCell>
+                                    <TableCell>
+                                        <Badge variant={roleVariantMap[user.roleId] || 'secondary'}>
+                                            {roleNameMap[user.roleId] || 'User'}
+                                        </Badge>
+                                    </TableCell>
+                                    <TableCell>{user.jobType}</TableCell>
+                                    <TableCell>
+                                        <DropdownMenu>
+                                            <DropdownMenuTrigger asChild>
+                                                <Button aria-haspopup="true" size="icon" variant="ghost">
+                                                    <MoreHorizontal className="h-4 w-4" />
+                                                    <span className="sr-only">Toggle menu</span>
+                                                </Button>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent align="end">
+                                                <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
+                                                <DropdownMenuItem>{t('viewProfile')}</DropdownMenuItem>
+                                                <DropdownMenuItem>{t('editRole')}</DropdownMenuItem>
+                                                <DropdownMenuItem className="text-destructive">{t('deleteUser')}</DropdownMenuItem>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                    </TableCell>
+                                </TableRow>
+                            ))
+                        ) : (
+                            <TableRow>
+                                <TableCell colSpan={5} className="h-24 text-center">
+                                    No users found.
                                 </TableCell>
                             </TableRow>
-                        ))}
+                        )}
                     </TableBody>
                 </Table>
             )}
