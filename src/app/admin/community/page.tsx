@@ -54,7 +54,7 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
         description: values.description,
       };
 
-      if (values.parentId) {
+      if (values.parentId && values.parentId !== 'none') {
         newCategory.parentId = values.parentId;
       }
 
@@ -221,7 +221,7 @@ function CategoryManager() {
                                             </TableBody>
                                         </Table>
                                     ) : (
-                                        <p className="text-sm text-muted-foreground py-4 text-center">No subcategories.</p>
+                                        <p className="text-sm text-muted-foreground py-4 text-center">{t('noSubcategories')}</p>
                                     )}
                                 </AccordionContent>
                             </AccordionItem>

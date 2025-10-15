@@ -316,6 +316,8 @@
         "description": "Description",
         "actions": "Actions",
         "edit": "Edit",
+        "delete": "Delete",
+        "noSubcategories": "No subcategories.",
         "threadManagement": "Thread management interface will be here. You'll be able to moderate and delete threads."
     },
     "content": {
