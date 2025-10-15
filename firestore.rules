@@ -1,63 +1,91 @@
 /**
- * @fileoverview Firestore Security Rules for EngineerMate.
+ * @fileoverview Firestore Security Rules for EngineerMate application.
  *
  * Core Philosophy:
- * This ruleset enforces a strict user-ownership model for user profiles, 
- * allows public read access to community threads and equipment data,
- * and restricts modification of application settings to authenticated users.
+ * This ruleset employs a hybrid security model. User profiles are strictly owned by the authenticated user.
+ * Community content is publicly readable, but write access is restricted to authenticated users with ownership.
+ * Global settings and calculator settings are publicly readable.
  *
  * Data Structure:
- * - User profiles are stored under /users/{userId}, where userId matches the Firebase Auth UID.
- * - User roles are stored under /roles/{roleId}.
- * - Equipment data is stored under /equipment/{equipmentId}.
- * - Community threads are stored under /community_threads/{threadId}.
- * - Comments for threads are stored under /community_threads/{threadId}/comments/{commentId}.
- * - Thread categories are stored under /thread_categories/{categoryId}.
- * - Global app settings are stored in a single document at /app_settings/general.
+ * - /users/{userId}: User profiles, accessible only by the owning user.
+ * - /roles/{roleId}: User roles (e.g., admin, user), intended to be read-only for clients.
+ * - /equipment/{equipmentId}: Equipment data, publicly readable.
+ * - /community_threads/{threadId}: Community discussion threads, publicly readable, owner-writeable.
+ * - /community_threads/{threadId}/comments/{commentId}: Comments on threads, publicly readable, owner-writeable.
+ * - /thread_categories/{categoryId}: Categories for threads, intended to be read-only for clients.
+ * - /app_settings/general: Global app settings, publicly readable.
+ * - /calculator_settings/{toolId}: Calculator settings, publicly readable.
  *
  * Key Security Decisions:
- * - Users can only read/write their own profile.
- * - Listing of users is disallowed.
- * - Community threads and equipment data are publicly readable, but creation, updates, and deletion are restricted.
- * - Only authenticated users can modify application settings.
+ * - User listing is disallowed.
+ * - Read-only collections (/roles, /thread_categories) are readable by everyone.
+ * - Public read access is granted where appropriate, but ownership is enforced for writes.
  *
  * Denormalization for Authorization:
- *  - CommunityThread documents will have an authorId field to quickly determine the owner.
+ * - Community threads and comments have an `authorId` field to quickly verify ownership.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Controls access to user profile data.
-     * @path /users/{userId}
-     * @allow (create) User with matching UID can create their own profile.
-     * @allow (get, update, delete) User can only access their own profile.
-     * @deny (create) User cannot create a profile with a mismatched UID.
-     * @deny (list) Listing users is not allowed.
-     * @principle Enforces document ownership for writes.
+     * @description Checks if the request is authenticated.
      */
-    match /users/{userId} {
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
+    function isSignedIn() {
+      return request.auth != null;
+    }
 
+    /**
+     * @description Checks if the authenticated user ID matches the provided user ID.
+     */
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    /**
+     * @description Checks if the authenticated user is the owner of the existing document.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Enforces that the request.auth.uid matches the resource.data.authorId.
+     */
+    function requestIsAuthor() {
+        return request.auth.uid == request.resource.data.authorId;
+    }
+
+    /**
+     * @description Enforces that the request.auth.uid matches the existing resource.data.authorId.
+     */
+    function isAuthor() {
+        return request.auth.uid == resource.data.authorId;
+    }
+
+   /**
+    * @description User profiles, accessible only by the owning user.
+    * @path /users/{userId}
+    * @allow (create) - User 'abc' can create their own profile if request.auth.uid == 'abc'.
+    * @deny (create) - User 'def' cannot create profile for user 'abc'.
+    * @allow (get, list, update, delete) - User 'abc' can read, update, and delete their own profile.
+    * @deny (get, list, update, delete) - User 'def' cannot read, update, or delete user 'abc' profile.
+    * @principle Enforces document ownership for all operations.
+    */
+    match /users/{userId} {
       allow get: if isOwner(userId);
       allow list: if false;
-      allow create: if request.auth != null && request.auth.uid == userId && request.resource.data.id == request.auth.uid;
-      allow update: if isExistingOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.id == request.auth.uid;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Controls access to user roles data.
+     * @description User roles (e.g., admin, user), publicly readable.
      * @path /roles/{roleId}
-     * @allow (get, list) All users can read roles.
-     * @deny (create, update, delete) No client-side creation, updates, or deletion of roles.
-     * @principle Roles are managed server-side and are not client-modifiable.
+     * @allow (get, list) - Any user can read the role.
+     * @deny (create, update, delete) - No one can create, update, or delete roles through the client.
+     * @principle Publicly readable, but no client-side writes.
      */
     match /roles/{roleId} {
       allow get, list: if true;
@@ -65,80 +93,55 @@ service cloud.firestore {
     }
 
     /**
-     * @description Controls access to equipment data.
+     * @description Equipment data, publicly readable.
      * @path /equipment/{equipmentId}
-     * @allow (get, list) All users can read equipment data.
-     * @deny (create, update, delete) Only authenticated users can create, update, or delete equipment data.
+     * @allow (get, list) - Any user can read equipment data.
+     * @deny (create, update, delete) - No one can create, update, or delete equipment data through the client.
+     * @principle Publicly readable, but no client-side writes.
      */
     match /equipment/{equipmentId} {
       allow get, list: if true;
-      allow create: if request.auth != null;
-      allow update: if request.auth != null;
-      allow delete: if request.auth != null;
+      allow create, update, delete: if false;
     }
 
     /**
-     * @description Controls access to community discussion threads.
+     * @description Community discussion threads, publicly readable, owner-writeable.
      * @path /community_threads/{threadId}
-     * @allow (get, list) All users can read community threads.
-     * @allow (create) Authenticated users can create community threads and must be the author.
-     * @allow (update, delete) Only the thread author can update or delete the thread.
-     * @deny (create) Non-authenticated users cannot create community threads.
-     * @principle Public read, owner-only writes for community threads.
+     * @allow (get, list) - Any user can read community threads.
+     * @allow (create) - Any authenticated user can create a thread and the authorId on the created document matches.
+     * @allow (update, delete) - Only the author can update or delete their thread.
+     * @deny (create) - Non-authenticated user cannot create a thread.
+     * @deny (update, delete) - A non-author cannot update or delete the thread.
+     * @principle Public read access, owner-only writes.
      */
     match /community_threads/{threadId} {
-      function isSignedIn() {
-          return request.auth != null;
-      }
-
-      function isOwner(authorId) {
-          return request.auth != null && request.auth.uid == authorId;
-      }
-
-      function isExistingOwner() {
-        return request.auth != null && request.auth.uid == resource.data.authorId;
-      }
-
       allow get, list: if true;
-      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      allow update: if isExistingOwner();
-      allow delete: if isExistingOwner();
+      allow create: if isSignedIn() && requestIsAuthor();
+      allow update, delete: if isSignedIn() && isAuthor();
     }
 
     /**
-     * @description Controls access to comments for community discussion threads.
+     * @description Comments on threads, publicly readable, owner-writeable.
      * @path /community_threads/{threadId}/comments/{commentId}
-     * @allow (get, list) All users can read comments.
-     * @allow (create) Authenticated users can create comments and must be the author.
-     * @allow (update, delete) Only the comment author can update or delete the comment.
-     * @deny (create) Non-authenticated users cannot create comments.
-     * @principle Public read, owner-only writes for thread comments.
+     * @allow (get, list) - Any user can read comments.
+     * @allow (create) - Any authenticated user can create a comment on a thread.
+     * @allow (update, delete) - Only the author can update or delete their comment.
+     * @deny (create) - Non-authenticated user cannot create a comment.
+     * @deny (update, delete) - A non-author cannot update or delete the comment.
+     * @principle Public read access, owner-only writes.
      */
     match /community_threads/{threadId}/comments/{commentId} {
-      function isSignedIn() {
-          return request.auth != null;
-      }
-
-      function isOwner(authorId) {
-          return request.auth != null && request.auth.uid == authorId;
-      }
-
-      function isExistingOwner() {
-        return request.auth != null && request.auth.uid == resource.data.authorId;
-      }
-
       allow get, list: if true;
-      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      allow update: if isExistingOwner();
-      allow delete: if isExistingOwner();
+      allow create: if isSignedIn() && requestIsAuthor();
+      allow update, delete: if isSignedIn() && isAuthor();
     }
 
     /**
-     * @description Controls access to thread categories data.
+     * @description Categories for threads, publicly readable.
      * @path /thread_categories/{categoryId}
-     * @allow (get, list) All users can read thread categories.
-     * @deny (create, update, delete) No client-side creation, updates, or deletion of thread categories.
-     * @principle Thread categories are managed server-side and are not client-modifiable.
+     * @allow (get, list) - Any user can read thread categories.
+     * @deny (create, update, delete) - No one can create, update, or delete thread categories through the client.
+     * @principle Publicly readable, but no client-side writes.
      */
     match /thread_categories/{categoryId} {
       allow get, list: if true;
@@ -146,22 +149,27 @@ service cloud.firestore {
     }
 
     /**
-     * @description Controls access to global application settings.
+     * @description Global app settings, publicly readable.
      * @path /app_settings/general
-     * @allow (get) All users can read application settings.
-     * @allow (update) Only authenticated users can modify application settings.
-     * @deny (create, delete)  No client-side creation or deletion of app settings.
-     * @principle Restricts modification of app settings to authenticated users.
+     * @allow (get) - Any user can read app settings.
+     * @deny (list, create, update, delete) - No one can list, create, update, or delete app settings through the client.
+     * @principle Publicly readable, but no client-side writes.
      */
     match /app_settings/general {
-        function isSignedIn() {
-            return request.auth != null;
-        }
+      allow get: if true;
+      allow list, create, update, delete: if false;
+    }
 
-        allow get: if true;
-        allow create: if false;
-        allow update: if isSignedIn();
-        allow delete: if false;
+    /**
+     * @description Calculator settings, publicly readable.
+     * @path /calculator_settings/{toolId}
+     * @allow (get, list) - Any user can read calculator settings.
+     * @deny (create, update, delete) - No one can create, update, or delete calculator settings through the client.
+     * @principle Publicly readable, but no client-side writes.
+     */
+    match /calculator_settings/{toolId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
     }
   }
 }
