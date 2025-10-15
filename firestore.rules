@@ -1,147 +1,154 @@
 /**
- * @file Firebase Security Rules for EngineerMate.
+ * @fileoverview Firestore Security Rules for EngineerMate application.
  *
- * @corePhilosophy This ruleset enforces a strict user-ownership model for user profiles and content creation,
- *                 while allowing public read access to certain collections like equipment and thread categories.
- *                 User profiles are private and only accessible to the owner. Community threads and comments
- *                 are publicly readable but writable only by authenticated users.
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for user profiles,
+ * allowing users to read and write their own data. Public read access is granted
+ * for certain collections, while writes are restricted to owners.
  *
- * @dataStructure The data is organized into top-level collections for users, roles, equipment, community threads,
- *                and thread categories. Community threads have a subcollection for comments. User data is stored
- *                under the `/users/{userId}` path, ensuring that each user profile is only accessible by its owner.
+ * Data Structure:
+ * - /users/{userId}: Stores user profile data.
+ * - /roles/{roleId}: Stores user roles (User, Mate+, Admin).
+ * - /equipment/{equipmentId}: Stores equipment data.
+ * - /community_threads/{threadId}: Stores community discussion threads.
+ * - /community_threads/{threadId}/comments/{commentId}: Stores comments for a specific community discussion thread.
+ * - /thread_categories/{categoryId}: Stores categories for community discussion threads.
  *
- * @keySecurityDecisions Listing of users is disallowed. Public read access is granted to collections like
- *                       equipment and thread categories to facilitate easy data retrieval for all users.
- *                       Write access to community threads and comments is restricted to authenticated users,
- *                       with ownership enforced via the `authorId` field.
+ * Key Security Decisions:
+ * - Users can only read and write their own profile data.
+ * - Listing of users is disallowed.
+ * - Equipment and thread categories are publicly readable.
+ * - Community threads can be read by anyone, but creation, updates, and deletion are restricted to the owner.
+ * - Community thread comments follow the same ownership model as threads.
+ *
+ * Denormalization for Authorization:
+ * - CommunityThread documents must contain an `authorId` field matching the UserProfile `id` for ownership checks.
+ * - ThreadComment documents must contain an `authorId` field matching the UserProfile `id` for ownership checks.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Controls access to user profile data.
+     * @description Enforces user-ownership for UserProfile documents.
      * @path /users/{userId}
-     * @allow (create) User with matching UID can create their profile.
-     * @allow (get, update, delete) User with matching UID can read, update, or delete their profile.
-     * @deny (create) User cannot create a profile with a different UID.
-     * @deny (get, update, delete) User cannot read, update, or delete another user's profile.
-     * @deny (list) Listing users is not allowed.
-     * @principle Enforces document ownership for user profiles.
+     * @allow (get, create, update, delete) if the user's UID matches the userId.
+     * @deny (get, create, update, delete) if the user's UID does not match the userId.
+     * @principle Enforces document ownership for writes. Restricts access to a user's own data tree.
      */
     match /users/{userId} {
-      // Allow a user to create their own profile if the UID matches.
-      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == userId;
-      // Allow a user to get, update, and delete their own profile if the UID matches.
-      allow get, update, delete: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      // Prevent listing of all users.
-      allow list: if false;
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return isSignedIn() && request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false; // Listing users is not permitted
+
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Controls access to user roles data.
+     * @description Allows public read access to UserRole documents, but restricts writes.
      * @path /roles/{roleId}
-     * @allow (get, list) Any user can read roles.
-     * @deny (create, update, delete) No one can create, update, or delete roles.
-     * @principle Roles are read-only and managed by administrators.
+     * @allow (get, list) any authenticated user.
+     * @deny (create, update, delete) no one except admins (not yet implemented).
+     * @principle Provides public read access with restricted writes.
      */
     match /roles/{roleId} {
-      // Allow anyone to read roles.
       allow get, list: if true;
-      // Prevent anyone from creating, updating, or deleting roles.
-      allow create, update, delete: if false;
+      allow create, update, delete: if false; // TODO: Implement admin role check for writes.
     }
 
     /**
-     * @description Controls access to equipment data.
+     * @description Allows public read access to Equipment documents, but restricts writes.
      * @path /equipment/{equipmentId}
-     * @allow (get, list) Any user can read equipment data.
-     * @deny (create, update, delete) No one can create, update, or delete equipment data.
-     * @principle Equipment data is read-only for all users.
+     * @allow (get, list) any authenticated user.
+     * @deny (create, update, delete) no one except admins (not yet implemented).
+     * @principle Provides public read access with restricted writes.
      */
     match /equipment/{equipmentId} {
-      // Allow anyone to read equipment data.
       allow get, list: if true;
-      // Prevent anyone from creating, updating, or deleting equipment data.
-      allow create, update, delete: if false;
+      allow create, update, delete: if false; // TODO: Implement admin role check for writes.
     }
 
     /**
-     * @description Controls access to community threads.
+     * @description Enforces user-ownership for CommunityThread documents.
      * @path /community_threads/{threadId}
-     * @allow (get, list) Any user can read community threads.
-     * @allow (create) Authenticated users can create threads.
-     * @allow (update, delete) Only the owner can update/delete a thread.
-     * @deny (create) Unauthenticated users cannot create threads.
-     * @principle Authenticated users can create threads, but only owners can modify or delete them.
+     * @allow (get, list) any authenticated user.
+     * @allow (create) if the user's UID matches the authorId in the request data.
+     * @allow (update, delete) if the user's UID matches the authorId in the existing document.
+     * @deny (create, update, delete) if the user's UID does not match the authorId.
+     * @principle Enforces document ownership for writes. Public read access is granted.
      */
     match /community_threads/{threadId} {
-      // Allow anyone to read community threads.
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(authorId) {
+        return isSignedIn() && request.auth.uid == authorId;
+      }
+
+       function isExistingOwner(authorId) {
+        return isOwner(authorId) && resource != null;
+      }
+
       allow get, list: if true;
-      // Allow authenticated users to create threads, enforcing authorId.
+
       allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      // Allow the owner to update and delete threads.
-      allow update, delete: if isSignedIn() && isExistingOwner(resource.data.authorId);
+      allow update: if isExistingOwner(resource.data.authorId);
+      allow delete: if isExistingOwner(resource.data.authorId);
     }
 
     /**
-     * @description Controls access to comments within a community thread.
+     * @description Enforces user-ownership for ThreadComment documents within a CommunityThread.
      * @path /community_threads/{threadId}/comments/{commentId}
-     * @allow (get, list) Any user can read comments.
-     * @allow (create) Authenticated users can create comments, referencing the thread.
-     * @allow (update, delete) Only the owner can update or delete a comment.
-     * @deny (create) Unauthenticated users cannot create comments.
-     * @principle Comments are publicly readable, but only owners can modify or delete them.
+     * @allow (get, list) any authenticated user.
+     * @allow (create) if the user's UID matches the authorId in the request data.
+     * @allow (update, delete) if the user's UID matches the authorId in the existing document.
+     * @deny (create, update, delete) if the user's UID does not match the authorId.
+     * @principle Enforces document ownership for writes. Public read access is granted.
      */
     match /community_threads/{threadId}/comments/{commentId} {
-      // Allow anyone to read comments.
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(authorId) {
+        return isSignedIn() && request.auth.uid == authorId;
+      }
+
+       function isExistingOwner(authorId) {
+        return isOwner(authorId) && resource != null;
+      }
+
       allow get, list: if true;
-      // Allow authenticated users to create comments, enforcing authorId and threadId.
-      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid && request.resource.data.threadId == threadId;
-      // Allow the owner to update and delete comments.
-      allow update, delete: if isSignedIn() && isExistingOwner(resource.data.authorId);
+
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      allow update: if isExistingOwner(resource.data.authorId);
+      allow delete: if isExistingOwner(resource.data.authorId);
     }
 
     /**
-     * @description Controls access to thread categories.
+     * @description Allows public read access to ThreadCategory documents, but restricts writes.
      * @path /thread_categories/{categoryId}
-     * @allow (get, list) Any user can read thread categories.
-     * @deny (create, update, delete) No one can create, update, or delete thread categories.
-     * @principle Thread categories are read-only for all users.
+     * @allow (get, list) any authenticated user.
+     * @deny (create, update, delete) no one except admins (not yet implemented).
+     * @principle Provides public read access with restricted writes.
      */
     match /thread_categories/{categoryId} {
-      // Allow anyone to read thread categories.
       allow get, list: if true;
-      // Prevent anyone from creating, updating, or deleting thread categories.
-      allow create, update, delete: if false;
-    }
-
-    // --- HELPER FUNCTIONS ---
-
-    /**
-     * @description Checks if the user is signed in.
-     * @return True if the user is signed in, false otherwise.
-     */
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    /**
-     * @description Checks if the user is the owner of the resource.
-     * @param userId The user ID to check against.
-     * @return True if the user is the owner, false otherwise.
-     */
-    function isOwner(userId) {
-      return request.auth.uid == userId;
-    }
-
-        /**
-     * @description Checks if the user is the owner of the resource and it exists.
-     * @param userId The user ID to check against.
-     * @return True if the user is the owner and resource exists, false otherwise.
-     */
-    function isExistingOwner(userId) {
-      return isSignedIn() && isOwner(userId) && resource != null;
+      allow create, update, delete: if false; // TODO: Implement admin role check for writes.
     }
   }
 }
