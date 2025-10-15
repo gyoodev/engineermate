@@ -96,7 +96,7 @@ export default function CableSizingPage() {
                   <FormItem>
                     <FormLabel>{t('cableSizing.voltage')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 240" {...field} />
+                      <Input type="number" placeholder="e.g., 240" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -109,7 +109,7 @@ export default function CableSizingPage() {
                   <FormItem>
                     <FormLabel>{t('cableSizing.current')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 20" {...field} />
+                      <Input type="number" placeholder="e.g., 20" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -122,7 +122,7 @@ export default function CableSizingPage() {
                   <FormItem>
                     <FormLabel>{t('cableSizing.distance')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 100" {...field} />
+                      <Input type="number" placeholder="e.g., 100" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -135,7 +135,7 @@ export default function CableSizingPage() {
                   <FormItem>
                     <FormLabel>{t('cableSizing.voltageDrop')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 3" {...field} />
+                      <Input type="number" placeholder="e.g., 3" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

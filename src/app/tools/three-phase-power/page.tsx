@@ -32,6 +32,8 @@ export default function ThreePhasePowerPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       powerFactor: 0.85,
+      voltage: undefined,
+      current: undefined,
     },
   });
 
@@ -70,7 +72,7 @@ export default function ThreePhasePowerPage() {
                   <FormItem>
                     <FormLabel>{t('threePhasePower.lineVoltage')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 480" {...field} />
+                      <Input type="number" placeholder="e.g., 480" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -83,7 +85,7 @@ export default function ThreePhasePowerPage() {
                   <FormItem>
                     <FormLabel>{t('threePhasePower.lineCurrent')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 10" {...field} />
+                      <Input type="number" placeholder="e.g., 10" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -96,7 +98,7 @@ export default function ThreePhasePowerPage() {
                   <FormItem>
                     <FormLabel>{t('threePhasePower.powerFactor')}</FormLabel>
                     <FormControl>
-                      <Input type="number" step="0.01" placeholder="e.g., 0.85" {...field} />
+                      <Input type="number" step="0.01" placeholder="e.g., 0.85" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

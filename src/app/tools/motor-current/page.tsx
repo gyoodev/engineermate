@@ -34,6 +34,8 @@ export default function MotorCurrentPage() {
       phase: 'three',
       efficiency: 85,
       powerFactor: 0.8,
+      power: undefined,
+      voltage: undefined,
     },
   });
 
@@ -77,7 +79,7 @@ export default function MotorCurrentPage() {
                     <FormItem className="flex-grow">
                       <FormLabel>{t('motorCurrent.power')}</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="e.g., 10" {...field} />
+                        <Input type="number" placeholder="e.g., 10" {...field} value={field.value ?? ''} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -110,7 +112,7 @@ export default function MotorCurrentPage() {
                   <FormItem>
                     <FormLabel>{t('motorCurrent.voltage')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 480" {...field} />
+                      <Input type="number" placeholder="e.g., 480" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -143,7 +145,7 @@ export default function MotorCurrentPage() {
                   <FormItem>
                     <FormLabel>{t('motorCurrent.efficiency')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 85" {...field} />
+                      <Input type="number" placeholder="e.g., 85" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -156,7 +158,7 @@ export default function MotorCurrentPage() {
                   <FormItem>
                     <FormLabel>{t('motorCurrent.powerFactor')}</FormLabel>
                     <FormControl>
-                      <Input type="number" step="0.01" placeholder="e.g., 0.8" {...field} />
+                      <Input type="number" step="0.01" placeholder="e.g., 0.8" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

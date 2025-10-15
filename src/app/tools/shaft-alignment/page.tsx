@@ -33,6 +33,13 @@ export default function ShaftAlignmentPage() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      dialA: undefined,
+      dialB: undefined,
+      dimC: undefined,
+      dimD: undefined,
+      dimE: undefined,
+    },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
@@ -69,10 +76,10 @@ export default function ShaftAlignmentPage() {
                     <h3 className="font-semibold mb-2">{t('shaftAlignment.dialReadings')}</h3>
                     <div className="grid sm:grid-cols-2 gap-4">
                         <FormField control={form.control} name="dialA" render={({ field }) => (
-                            <FormItem><FormLabel>{t('shaftAlignment.dialA')}</FormLabel><FormControl><Input type="number" step="0.01" {...field} /></FormControl><FormMessage /></FormItem>
+                            <FormItem><FormLabel>{t('shaftAlignment.dialA')}</FormLabel><FormControl><Input type="number" step="0.01" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                         )} />
                         <FormField control={form.control} name="dialB" render={({ field }) => (
-                            <FormItem><FormLabel>{t('shaftAlignment.dialB')}</FormLabel><FormControl><Input type="number" step="0.01" {...field} /></FormControl><FormMessage /></FormItem>
+                            <FormItem><FormLabel>{t('shaftAlignment.dialB')}</FormLabel><FormControl><Input type="number" step="0.01" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                         )} />
                     </div>
                 </div>
@@ -81,13 +88,13 @@ export default function ShaftAlignmentPage() {
                     <h3 className="font-semibold mb-2">{t('shaftAlignment.dimensions')}</h3>
                     <div className="grid sm:grid-cols-3 gap-4">
                          <FormField control={form.control} name="dimC" render={({ field }) => (
-                            <FormItem><FormLabel>{t('shaftAlignment.dimC')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+                            <FormItem><FormLabel>{t('shaftAlignment.dimC')}</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                         )} />
                          <FormField control={form.control} name="dimD" render={({ field }) => (
-                            <FormItem><FormLabel>{t('shaftAlignment.dimD')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+                            <FormItem><FormLabel>{t('shaftAlignment.dimD')}</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                         )} />
                          <FormField control={form.control} name="dimE" render={({ field }) => (
-                            <FormItem><FormLabel>{t('shaftAlignment.dimE')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+                            <FormItem><FormLabel>{t('shaftAlignment.dimE')}</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                         )} />
                     </div>
                 </div>

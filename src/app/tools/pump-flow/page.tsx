@@ -30,6 +30,8 @@ export default function PumpFlowPage() {
     defaultValues: {
       fluidDensity: 1000, // kg/m^3 for water
       pumpEfficiency: 75,
+      flowRate: undefined,
+      head: undefined,
     },
   });
 
@@ -65,7 +67,7 @@ export default function PumpFlowPage() {
                   <FormItem>
                     <FormLabel>{t('pumpFlow.flowRate')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 100" {...field} />
+                      <Input type="number" placeholder="e.g., 100" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -78,7 +80,7 @@ export default function PumpFlowPage() {
                   <FormItem>
                     <FormLabel>{t('pumpFlow.head')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 50" {...field} />
+                      <Input type="number" placeholder="e.g., 50" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -91,7 +93,7 @@ export default function PumpFlowPage() {
                   <FormItem>
                     <FormLabel>{t('pumpFlow.fluidDensity')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 1000" {...field} />
+                      <Input type="number" placeholder="e.g., 1000" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -104,7 +106,7 @@ export default function PumpFlowPage() {
                   <FormItem>
                     <FormLabel>{t('pumpFlow.pumpEfficiency')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 75" {...field} />
+                      <Input type="number" placeholder="e.g., 75" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

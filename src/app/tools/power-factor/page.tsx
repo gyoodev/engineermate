@@ -31,6 +31,7 @@ export default function PowerFactorPage() {
     defaultValues: {
       currentPowerFactor: 0.7,
       targetPowerFactor: 0.95,
+      realPower: undefined,
     },
   });
 
@@ -72,7 +73,7 @@ export default function PowerFactorPage() {
                   <FormItem>
                     <FormLabel>{t('powerFactor.realPower')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 100" {...field} />
+                      <Input type="number" placeholder="e.g., 100" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -85,7 +86,7 @@ export default function PowerFactorPage() {
                   <FormItem>
                     <FormLabel>{t('powerFactor.currentPf')}</FormLabel>
                     <FormControl>
-                      <Input type="number" step="0.01" placeholder="e.g., 0.70" {...field} />
+                      <Input type="number" step="0.01" placeholder="e.g., 0.70" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -98,7 +99,7 @@ export default function PowerFactorPage() {
                   <FormItem>
                     <FormLabel>{t('powerFactor.targetPf')}</FormLabel>
                     <FormControl>
-                      <Input type="number" step="0.01" placeholder="e.g., 0.95" {...field} />
+                      <Input type="number" step="0.01" placeholder="e.g., 0.95" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

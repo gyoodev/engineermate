@@ -59,7 +59,7 @@ export default function MotorRpmPage() {
                   <FormItem>
                     <FormLabel>{t('motorRpm.frequency')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 60" {...field} />
+                      <Input type="number" placeholder="e.g., 60" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -72,7 +72,7 @@ export default function MotorRpmPage() {
                   <FormItem>
                     <FormLabel>{t('motorRpm.poles')}</FormLabel>
                     <FormControl>
-                      <Input type="number" step="2" placeholder="e.g., 4" {...field} />
+                      <Input type="number" step="2" placeholder="e.g., 4" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

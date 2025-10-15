@@ -28,6 +28,9 @@ export default function BearingLifePage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       bearingType: 'ball',
+      dynamicLoadRating: undefined,
+      equivalentDynamicLoad: undefined,
+      speed: undefined,
     },
   });
 
@@ -63,7 +66,7 @@ export default function BearingLifePage() {
                   <FormItem>
                     <FormLabel>{t('bearingLife.dynamicLoadRating')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 50000" {...field} />
+                      <Input type="number" placeholder="e.g., 50000" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -76,7 +79,7 @@ export default function BearingLifePage() {
                   <FormItem>
                     <FormLabel>{t('bearingLife.equivalentDynamicLoad')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 5000" {...field} />
+                      <Input type="number" placeholder="e.g., 5000" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -89,7 +92,7 @@ export default function BearingLifePage() {
                   <FormItem>
                     <FormLabel>{t('bearingLife.speed')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 1750" {...field} />
+                      <Input type="number" placeholder="e.g., 1750" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

@@ -39,6 +39,8 @@ export default function VibrationAnalysisPage() {
     defaultValues: {
       unit: 'mm/s',
       machineType: 'motor',
+      frequency: undefined,
+      amplitude: undefined,
     },
   });
 
@@ -95,7 +97,7 @@ export default function VibrationAnalysisPage() {
                   <FormItem>
                     <FormLabel>{t('vibrationAnalysis.frequency')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 29.5" {...field} />
+                      <Input type="number" placeholder="e.g., 29.5" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -108,7 +110,7 @@ export default function VibrationAnalysisPage() {
                   <FormItem>
                     <FormLabel>{t('vibrationAnalysis.amplitude')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 2.5" {...field} />
+                      <Input type="number" placeholder="e.g., 2.5" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

@@ -63,7 +63,7 @@ export default function BeltPulleySpeedPage() {
                   <FormItem>
                     <FormLabel>{t('beltAndPulley.driverRpm')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 1750" {...field} />
+                      <Input type="number" placeholder="e.g., 1750" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -76,7 +76,7 @@ export default function BeltPulleySpeedPage() {
                   <FormItem>
                     <FormLabel>{t('beltAndPulley.driverDiameter')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 3" {...field} />
+                      <Input type="number" placeholder="e.g., 3" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -89,7 +89,7 @@ export default function BeltPulleySpeedPage() {
                   <FormItem>
                     <FormLabel>{t('beltAndPulley.drivenDiameter')}</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 6" {...field} />
+                      <Input type="number" placeholder="e.g., 6" {...field} value={field.value ?? ''} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
