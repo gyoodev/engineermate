@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Repeat, ChevronsRight, ArrowRightLeft } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { Label } from '@/components/ui/label';
 
 // Base units: length(m), pressure(Pa), area(m^2), volume(m^3), speed(m/s), mass(kg), power(W), flow(m^3/s)
 const factors = {
@@ -158,7 +159,7 @@ export default function UnitConverterPage() {
                 control={form.control}
                 name="inputValue"
                 render={({ field }) => (
-                  <FormItem className="flex-1 w-full"><FormLabel>{t('unitConverter.from')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl></FormItem>
+                  <FormItem className="flex-1 w-full"><FormLabel>{t('unitConverter.from')}</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? ''} /></FormControl></FormItem>
                 )}
               />
                <FormField
