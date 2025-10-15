@@ -287,7 +287,7 @@
     },
     "users": {
       "title": "User Management",
-      "description": "A list of all users in the system.",
+      "description": "Look up and manage individual users in the system.",
       "user": "User",
       "email": "Email",
       "role": "Role",
@@ -296,7 +296,7 @@
       "viewProfile": "View Profile",
       "editRole": "Edit Role",
       "deleteUser": "Delete User",
-      "noUsersFound": "No users found."
+      "searchForUser": "Search for a user by email to see their details."
     },
     "community": {
         "categories": "Categories",
