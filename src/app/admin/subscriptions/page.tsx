@@ -1,3 +1,4 @@
+
 'use client';
 
 import { memo } from 'react';
@@ -46,7 +47,11 @@ export default function AdminSubscriptionsPage() {
   const firestore = useFirestore();
   const { isAdmin } = useAdmin();
 
-  const subscriptionsQuery = useMemoFirebase(() => (firestore && isAdmin) ? query(collection(firestore, 'subscriptions'), orderBy('startDate', 'desc')) : null, [firestore, isAdmin]);
+  const subscriptionsQuery = useMemoFirebase(() => {
+    if (!firestore || !isAdmin) return null;
+    return query(collection(firestore, 'subscriptions'), orderBy('startDate', 'desc'));
+  }, [firestore, isAdmin]);
+
   const { data: subscriptions, isLoading } = useCollection(subscriptionsQuery);
 
   return (
@@ -70,7 +75,7 @@ export default function AdminSubscriptionsPage() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-                {isLoading && isAdmin ? (
+                {(isLoading && isAdmin) ? (
                     <TableRow>
                         <TableCell colSpan={5} className="h-24 text-center">
                             <Loader2 className="mx-auto h-8 w-8 animate-spin" />
