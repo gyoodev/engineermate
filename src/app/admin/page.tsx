@@ -4,7 +4,7 @@
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { MessageSquare, BookOpen, Loader2 } from 'lucide-react';
+import { MessageSquare, Users, BookOpen, Loader2 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { useTranslation } from '@/hooks/use-translation';
 import { useAdmin } from '@/context/admin-context';
@@ -26,10 +26,25 @@ export default function AdminPage() {
 
     const threadsQuery = useMemoFirebase(() => (firestore && isAdmin) ? collection(firestore, 'community_threads') : null, [firestore, isAdmin]);
     const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
+    
+    const usersQuery = useMemoFirebase(() => (firestore && isAdmin) ? collection(firestore, 'users') : null, [firestore, isAdmin]);
+    const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
 
   return (
     <div className="space-y-6">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+             <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">{t('totalUsers')}</CardTitle>
+                    <Users className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                    <div className="text-2xl font-bold">
+                        {(usersLoading && isAdmin) ? <Loader2 className="h-6 w-6 animate-spin" /> : users?.length || 0}
+                    </div>
+                    <p className="text-xs text-muted-foreground">{t('totalUsersDesc')}</p>
+                </CardContent>
+            </Card>
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">{t('communityThreads')}</CardTitle>

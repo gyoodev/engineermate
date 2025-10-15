@@ -277,10 +277,15 @@
       "subscriptions": "Subscriptions"
     },
     "overview": {
+      "totalUsers": "Total Users",
+      "totalUsersDesc": "Total registered users on the platform",
       "communityThreads": "Community Threads",
       "communityThreadsDesc": "Total discussion threads started",
       "referenceArticles": "Reference Articles",
-      "referenceArticlesDesc": "Articles in the content library"
+      "referenceArticlesDesc": "Articles in the content library",
+      "growthOverview": "Growth Overview",
+      "newUsers": "New Users",
+      "newThreads": "New Threads"
     },
     "users": {
       "title": "User Management",
