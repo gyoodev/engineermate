@@ -11,10 +11,139 @@ import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useCollection, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, doc, query, orderBy, setDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, doc, query, orderBy, setDoc } from 'firebase/firestore';
 import { useAdmin } from '@/context/admin-context';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+
+const newSubscriptionSchema = z.object({
+  userId: z.string().min(1, 'User ID is required.'),
+  planId: z.string().default('mateplus'),
+  durationMonths: z.coerce.number().min(1).max(12),
+});
+
+function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
+  const [loading, setLoading] = useState(false);
+  const firestore = useFirestore();
+  const { toast } = useToast();
+  const { t } = useTranslation('admin.subscriptions');
+
+  const form = useForm<z.infer<typeof newSubscriptionSchema>>({
+    resolver: zodResolver(newSubscriptionSchema),
+    defaultValues: {
+      userId: '',
+      planId: 'mateplus',
+      durationMonths: 12,
+    },
+  });
+
+  async function onSubmit(values: z.infer<typeof newSubscriptionSchema>) {
+    if (!firestore) {
+      toast({ variant: 'destructive', title: 'Error', description: 'Firestore not available.' });
+      return;
+    }
+    setLoading(true);
+    try {
+      const subId = doc(collection(firestore, 'subscriptions')).id; // Generate a new unique ID
+      const subRef = doc(firestore, 'subscriptions', subId);
+
+      const startDate = new Date();
+      const endDate = new Date(startDate);
+      endDate.setMonth(startDate.getMonth() + values.durationMonths);
+
+      await setDoc(subRef, {
+        id: subId,
+        userId: values.userId,
+        planId: values.planId,
+        status: 'active',
+        startDate: startDate,
+        endDate: endDate,
+      });
+
+      toast({ title: 'Success', description: 'Subscription created successfully.' });
+      onFormSubmit();
+      form.reset();
+    } catch (e: any) {
+      toast({ variant: 'destructive', title: 'Error', description: e.message || 'Could not create subscription.' });
+    } finally {
+      setLoading(false);
+    }
+  }
+  
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField
+          control={form.control}
+          name="userId"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>User ID</FormLabel>
+              <FormControl>
+                <Input placeholder="Enter the user's unique ID" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="planId"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Plan</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value} disabled>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select a plan" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="mateplus">{t('plans.mateplus')}</SelectItem>
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="durationMonths"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Duration</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={String(field.value)}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select subscription duration" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {Array.from({ length: 12 }, (_, i) => i + 1).map(months => (
+                    <SelectItem key={months} value={String(months)}>
+                      {months} {months > 1 ? 'Months' : 'Month'}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <Button type="submit" disabled={loading} className="w-full">
+          {loading ? <Loader2 className="animate-spin" /> : 'Create Subscription'}
+        </Button>
+      </form>
+    </Form>
+  )
+}
 
 
 const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
@@ -48,8 +177,7 @@ export default function AdminSubscriptionsPage() {
   const { t } = useTranslation('admin.subscriptions');
   const firestore = useFirestore();
   const { isAdmin } = useAdmin();
-  const { toast } = useToast();
-  const [isCreatingSample, setIsCreatingSample] = useState(false);
+  const [openNewSub, setOpenNewSub] = useState(false);
 
   const subscriptionsQuery = useMemoFirebase(() => {
     if (!firestore || !isAdmin) return null;
@@ -58,34 +186,9 @@ export default function AdminSubscriptionsPage() {
 
   const { data: subscriptions, isLoading, error } = useCollection(subscriptionsQuery);
 
-  const handleAddSampleSubscription = async () => {
-    if (!firestore) {
-      toast({ variant: 'destructive', title: 'Error', description: 'Firestore not available.' });
-      return;
-    }
-    setIsCreatingSample(true);
-    try {
-      const userId = 'G0YMvKM4q4ec24usmL7xuCL9eh82';
-      const subId = `sample-sub-for-${userId}`;
-      const subRef = doc(firestore, 'subscriptions', subId);
-
-      await setDoc(subRef, {
-        id: subId,
-        userId: userId,
-        planId: 'mateplus',
-        status: 'active',
-        startDate: new Date(),
-        endDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
-      });
-
-      toast({ title: 'Success', description: 'Sample subscription created successfully.' });
-    } catch (e: any) {
-      toast({ variant: 'destructive', title: 'Error', description: e.message || 'Could not create sample subscription.' });
-    } finally {
-      setIsCreatingSample(false);
-    }
-  };
-
+  const handleFormSubmit = () => {
+    setOpenNewSub(false);
+  }
 
   const renderContent = () => {
     if (!isAdmin) {
@@ -185,10 +288,23 @@ export default function AdminSubscriptionsPage() {
             <CardDescription>{t('description')}</CardDescription>
           </div>
           {isAdmin && (
-            <Button onClick={handleAddSampleSubscription} disabled={isCreatingSample} size="sm" variant="outline">
-              {isCreatingSample ? <Loader2 className="animate-spin mr-2" /> : <PlusCircle className="mr-2" />}
-              Create Sample Sub
-            </Button>
+             <Dialog open={openNewSub} onOpenChange={setOpenNewSub}>
+              <DialogTrigger asChild>
+                <Button size="sm" variant="outline">
+                  <PlusCircle className="mr-2" />
+                  New Subscription
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Create New Subscription</DialogTitle>
+                  <DialogDescription>
+                    Manually add a subscription for a user.
+                  </DialogDescription>
+                </DialogHeader>
+                <NewSubscriptionForm onFormSubmit={handleFormSubmit} />
+              </DialogContent>
+            </Dialog>
           )}
         </div>
       </CardHeader>
