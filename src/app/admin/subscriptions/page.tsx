@@ -5,9 +5,8 @@ import { useState, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { useAdmin } from '@/context/admin-context';
-import { addDoc, collection, serverTimestamp, Timestamp, query, orderBy } from 'firebase/firestore';
+import { useFirestore, useCollection, useMemoFirebase, useUser, useDoc } from '@/firebase';
+import { addDoc, collection, serverTimestamp, Timestamp, query, orderBy, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Star, PlusCircle, Loader2, AlertCircle, MoreHorizontal } from 'lucide-react';
@@ -114,60 +113,27 @@ const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive'
   past_due: 'destructive',
 };
 
-export default function AdminSubscriptionsPage() {
-  const { t } = useTranslation('admin.subscriptions');
-  const { isAdmin } = useAdmin();
-  const firestore = useFirestore();
-  const [open, setOpen] = useState(false);
-  
-  const subscriptionsQuery = useMemoFirebase(() => {
-    if (!firestore || !isAdmin) return null;
-    return query(collection(firestore, 'subscriptions'), orderBy('startDate', 'desc'));
-  }, [firestore, isAdmin]);
+function SubscriptionsTable({ isAdmin }: { isAdmin: boolean }) {
+    const { t } = useTranslation('admin.subscriptions');
+    const firestore = useFirestore();
 
-  const { data: subscriptions, isLoading, error } = useCollection(subscriptionsQuery);
+    const subscriptionsQuery = useMemoFirebase(() => {
+        if (!firestore || !isAdmin) return null;
+        return query(collection(firestore, 'subscriptions'), orderBy('startDate', 'desc'));
+    }, [firestore, isAdmin]);
 
-  if (!isAdmin && !isLoading) {
-    return (
-        <Alert variant="destructive">
-            <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Permission Denied</AlertTitle>
-            <AlertDescription>
-                You do not have the required permissions to view this page.
-            </AlertDescription>
-        </Alert>
-    );
-  }
+    const { data: subscriptions, isLoading, error } = useCollection(subscriptionsQuery);
 
-  return (
-    <Card>
-      <CardHeader>
-        <div className="flex justify-between items-start">
-          <div>
-            <CardTitle className="flex items-center">
-              <Star className="mr-2" />
-              {t('title')}
-            </CardTitle>
-            <CardDescription>{t('description')}</CardDescription>
-          </div>
-          <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-                <Button size="sm"><PlusCircle className="mr-2" /> Add Subscription</Button>
-            </DialogTrigger>
-            <DialogContent>
-                <DialogHeader>
-                    <DialogTitle>Add Manual Subscription</DialogTitle>
-                    <DialogDescription>
-                        Manually create a new subscription for a user.
-                    </DialogDescription>
-                </DialogHeader>
-                <NewSubscriptionForm onFormSubmit={() => setOpen(false)} />
-            </DialogContent>
-          </Dialog>
-        </div>
-      </CardHeader>
-      <CardContent>
-        {error && (
+    if (isLoading) {
+        return (
+            <div className="flex justify-center items-center h-64">
+                <Loader2 className="mx-auto h-8 w-8 animate-spin" />
+            </div>
+        );
+    }
+    
+    if (error) {
+        return (
             <Alert variant="destructive" className="mb-4">
                 <AlertCircle className="h-4 w-4" />
                 <AlertTitle>Error Loading Subscriptions</AlertTitle>
@@ -175,7 +141,10 @@ export default function AdminSubscriptionsPage() {
                     Could not load subscriptions. You may not have the required permissions.
                 </AlertDescription>
             </Alert>
-        )}
+        );
+    }
+
+    return (
         <Table>
             <TableHeader>
                 <TableRow>
@@ -187,13 +156,7 @@ export default function AdminSubscriptionsPage() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-                {isLoading ? (
-                  <TableRow>
-                    <TableCell colSpan={5} className="h-24 text-center">
-                      <Loader2 className="mx-auto h-8 w-8 animate-spin" />
-                    </TableCell>
-                  </TableRow>
-                ) : subscriptions && subscriptions.length > 0 ? (
+                {subscriptions && subscriptions.length > 0 ? (
                   subscriptions.map((sub) => (
                     <TableRow key={sub.id}>
                       <TableCell className="font-medium truncate max-w-xs">{sub.userId}</TableCell>
@@ -223,6 +186,62 @@ export default function AdminSubscriptionsPage() {
                 )}
             </TableBody>
         </Table>
+    );
+}
+
+export default function AdminSubscriptionsPage() {
+  const { t } = useTranslation('admin.subscriptions');
+  const [open, setOpen] = useState(false);
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+
+  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+
+  const isAdmin = userProfile?.roleId === 'admin';
+  const isLoadingPermissions = isUserLoading || isProfileLoading;
+  
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex justify-between items-start">
+          <div>
+            <CardTitle className="flex items-center">
+              <Star className="mr-2" />
+              {t('title')}
+            </CardTitle>
+            <CardDescription>{t('description')}</CardDescription>
+          </div>
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+                <Button size="sm" disabled={!isAdmin}><PlusCircle className="mr-2" /> Add Subscription</Button>
+            </DialogTrigger>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Add Manual Subscription</DialogTitle>
+                    <DialogDescription>
+                        Manually create a new subscription for a user.
+                    </DialogDescription>
+                </DialogHeader>
+                <NewSubscriptionForm onFormSubmit={() => setOpen(false)} />
+            </DialogContent>
+          </Dialog>
+        </div>
+      </CardHeader>
+      <CardContent>
+        {isLoadingPermissions ? (
+            <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
+        ) : isAdmin ? (
+            <SubscriptionsTable isAdmin={isAdmin} />
+        ) : (
+            <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Permission Denied</AlertTitle>
+                <AlertDescription>
+                    You do not have the required permissions to view this page.
+                </AlertDescription>
+            </Alert>
+        )}
       </CardContent>
     </Card>
   );

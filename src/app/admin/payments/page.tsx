@@ -5,9 +5,8 @@ import { useState, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { useAdmin } from '@/context/admin-context';
-import { collection, addDoc, serverTimestamp, query, orderBy } from 'firebase/firestore';
+import { useFirestore, useCollection, useMemoFirebase, useUser, useDoc } from '@/firebase';
+import { collection, addDoc, serverTimestamp, query, orderBy, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { CreditCard, PlusCircle, Loader2, AlertCircle, MoreHorizontal } from 'lucide-react';
@@ -109,60 +108,27 @@ const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive'
   failed: 'destructive',
 };
 
-export default function AdminPaymentsPage() {
-  const { t } = useTranslation('admin.payments');
-  const { isAdmin } = useAdmin();
-  const firestore = useFirestore();
-  const [open, setOpen] = useState(false);
+function PaymentsTable({ isAdmin }: { isAdmin: boolean }) {
+    const { t } = useTranslation('admin.payments');
+    const firestore = useFirestore();
 
-  const paymentsQuery = useMemoFirebase(() => {
-    if (!firestore || !isAdmin) return null;
-    return query(collection(firestore, 'payments'), orderBy('createdDate', 'desc'));
-  }, [firestore, isAdmin]);
+    const paymentsQuery = useMemoFirebase(() => {
+        if (!firestore || !isAdmin) return null;
+        return query(collection(firestore, 'payments'), orderBy('createdDate', 'desc'));
+    }, [firestore, isAdmin]);
 
-  const { data: payments, isLoading, error } = useCollection(paymentsQuery);
+    const { data: payments, isLoading, error } = useCollection(paymentsQuery);
 
-  if (!isAdmin && !isLoading) {
-    return (
-        <Alert variant="destructive">
-            <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Permission Denied</AlertTitle>
-            <AlertDescription>
-                You do not have the required permissions to view this page.
-            </AlertDescription>
-        </Alert>
-    );
-  }
-
-  return (
-    <Card>
-      <CardHeader>
-        <div className="flex justify-between items-start">
-            <div>
-                <CardTitle className="flex items-center">
-                <CreditCard className="mr-2" />
-                {t('title')}
-                </CardTitle>
-                <CardDescription>{t('description')}</CardDescription>
+    if (isLoading) {
+        return (
+            <div className="flex justify-center items-center h-64">
+                <Loader2 className="mx-auto h-8 w-8 animate-spin" />
             </div>
-             <Dialog open={open} onOpenChange={setOpen}>
-                <DialogTrigger asChild>
-                    <Button size="sm"><PlusCircle className="mr-2" /> Add Payment</Button>
-                </DialogTrigger>
-                <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle>Add Manual Payment</DialogTitle>
-                        <DialogDescription>
-                            Manually record a new payment transaction in the system.
-                        </DialogDescription>
-                    </DialogHeader>
-                    <NewPaymentForm onFormSubmit={() => setOpen(false)} />
-                </DialogContent>
-            </Dialog>
-        </div>
-      </CardHeader>
-      <CardContent>
-        {error && (
+        );
+    }
+    
+    if (error) {
+        return (
             <Alert variant="destructive" className="mb-4">
                 <AlertCircle className="h-4 w-4" />
                 <AlertTitle>Error Loading Payments</AlertTitle>
@@ -170,7 +136,10 @@ export default function AdminPaymentsPage() {
                     Could not load payments. You may not have the required permissions.
                 </AlertDescription>
             </Alert>
-        )}
+        );
+    }
+
+    return (
         <Table>
             <TableHeader>
                 <TableRow>
@@ -183,13 +152,7 @@ export default function AdminPaymentsPage() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-              {isLoading ? (
-                  <TableRow>
-                    <TableCell colSpan={6} className="h-24 text-center">
-                      <Loader2 className="mx-auto h-8 w-8 animate-spin" />
-                    </TableCell>
-                  </TableRow>
-              ) : payments && payments.length > 0 ? (
+              {payments && payments.length > 0 ? (
                 payments.map((payment) => (
                     <TableRow key={payment.id}>
                         <TableCell className="font-medium truncate max-w-xs">{payment.userId}</TableCell>
@@ -218,6 +181,62 @@ export default function AdminPaymentsPage() {
               )}
             </TableBody>
         </Table>
+    );
+}
+
+export default function AdminPaymentsPage() {
+  const { t } = useTranslation('admin.payments');
+  const [open, setOpen] = useState(false);
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+
+  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+
+  const isAdmin = userProfile?.roleId === 'admin';
+  const isLoadingPermissions = isUserLoading || isProfileLoading;
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex justify-between items-start">
+            <div>
+                <CardTitle className="flex items-center">
+                <CreditCard className="mr-2" />
+                {t('title')}
+                </CardTitle>
+                <CardDescription>{t('description')}</CardDescription>
+            </div>
+             <Dialog open={open} onOpenChange={setOpen}>
+                <DialogTrigger asChild>
+                    <Button size="sm" disabled={!isAdmin}><PlusCircle className="mr-2" /> Add Payment</Button>
+                </DialogTrigger>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Add Manual Payment</DialogTitle>
+                        <DialogDescription>
+                            Manually record a new payment transaction in the system.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <NewPaymentForm onFormSubmit={() => setOpen(false)} />
+                </DialogContent>
+            </Dialog>
+        </div>
+      </CardHeader>
+      <CardContent>
+        {isLoadingPermissions ? (
+            <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
+        ) : isAdmin ? (
+            <PaymentsTable isAdmin={isAdmin} />
+        ) : (
+            <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Permission Denied</AlertTitle>
+                <AlertDescription>
+                    You do not have the required permissions to view this page.
+                </AlertDescription>
+            </Alert>
+        )}
       </CardContent>
     </Card>
   );
