@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -42,6 +42,7 @@ export default function UnitConverterPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       category: 'length',
+      inputValue: 1,
       fromUnit: 'm',
       toUnit: 'ft',
     },
@@ -54,11 +55,11 @@ export default function UnitConverterPage() {
     return units[category] || [];
   }, [category]);
 
-  useState(() => {
+  useEffect(() => {
     setValue('fromUnit', availableUnits[0]);
-    setValue('toUnit', availableUnits[1]);
+    setValue('toUnit', availableUnits[1] || availableUnits[0]);
     setResult(null);
-  });
+  }, [category, availableUnits, setValue]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     const { inputValue, fromUnit, toUnit, category } = values;
