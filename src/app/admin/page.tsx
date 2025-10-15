@@ -40,7 +40,7 @@ export default function AdminPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">
-                        {usersLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : users?.length || 0}
+                        {usersLoading && isAdmin ? <Loader2 className="h-6 w-6 animate-spin" /> : users?.length ?? 0}
                     </div>
                     <p className="text-xs text-muted-foreground">{t('totalUsersDesc')}</p>
                 </CardContent>
@@ -52,7 +52,7 @@ export default function AdminPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">
-                        {threadsLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : threads?.length || 0}
+                        {threadsLoading && isAdmin ? <Loader2 className="h-6 w-6 animate-spin" /> : threads?.length || 0}
                     </div>
                     <p className="text-xs text-muted-foreground">{t('communityThreadsDesc')}</p>
                 </CardContent>
