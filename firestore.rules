@@ -1,123 +1,138 @@
 /**
  * @file Firestore Security Rules
  * @description This ruleset enforces a strict user-ownership model for user profiles and related data,
- *              while allowing public read access to community threads. Administrative privileges are not yet implemented.
+ *              while allowing public read access to community content. Administrative privileges are not yet implemented.
  *
  * Data Structure:
- * - /users/{userId}: User profile information.  Only the authenticated user can read/write their own profile.
- * - /roles/{roleId}: Stores predefined user roles. Read-only for all authenticated users.
- * - /equipment/{equipmentId}: Publicly readable equipment data, write-protected.
- * - /community_threads/{threadId}: Publicly readable discussion threads, with owner-only writes based on the 'authorId' field.
- * - /community_threads/{threadId}/comments/{commentId}:  Comments on threads; only the author can modify or delete them.
- * - /thread_categories/{categoryId}: Publicly readable thread categories, write-protected.
- * - /app_settings/general: Publicly readable app settings, write-protected.
- * - /calculator_settings/{toolId}: Publicly readable calculator settings, write-protected.
+ * - /users/{userId}: Stores individual user profiles, accessible only to the owning user.
+ * - /roles/{roleId}: Stores predefined user roles. This collection is publicly readable, as roles are not considered sensitive.
+ * - /equipment/{equipmentId}: Stores equipment data, publicly readable. Write access is currently open but should be restricted to authorized users in a production environment.
+ * - /community_threads/{threadId}: Stores community discussion threads, publicly readable but owner-writeable.
+ * - /community_threads/{threadId}/comments/{commentId}: Stores comments on community threads, publicly readable but owner-writeable.
+ * - /thread_categories/{categoryId}: Stores categories for discussion threads, publicly readable.
+ * - /app_settings/general: Stores global application settings in a single document. Publicly readable. Write access should be restricted to admins.
+ * - /calculator_settings/{toolId}: Stores settings for individual calculators. Publicly readable. Write access should be restricted to admins.
  *
  * Key Security Decisions:
- * - User listing is disallowed.
- * - Role documents are read-only.
- * - Default security posture for ambiguous relationships is strict owner-only access.
+ * - User profiles are strictly private and accessible only to the authenticated user.
+ * - Community threads and comments are publicly readable to encourage community engagement.
+ * - Administrative roles and privileges are not yet implemented, requiring future refinement.
+ * - Listing of users is disallowed, as this can expose sensitive information.
  *
  * Denormalization for Authorization:
- * - The `CommunityThread` documents require an `authorId` field to determine ownership. This field is validated on creation and used for subsequent updates and deletes.
+ * - The `CommunityThread` schema requires an `authorId` field to associate a thread with its creator. This avoids the need for complex lookups during write operations.
+ *
+ * Structural Segregation:
+ * - There is no need for structural segregation at this time.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    function isOwner(userId) {
-      return request.auth.uid == userId;
-    }
-
-    function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-    }
-
     /**
-     * @description Enforces user-ownership for profile data, allowing only the authenticated user to manage their own profile.
+     * @description Manages user profile data.
      * @path /users/{userId}
-     * @allow (create) - Authenticated user creates their own profile with matching UID.
-     * @allow (get, update, delete) - Authenticated user reads/updates/deletes their own profile.
-     * @deny (create) - User attempts to create a profile with a different UID.
-     * @deny (get, update, delete) - User attempts to access/modify another user's profile.
-     * @principle Enforces document ownership for writes and restricts access to a user's own data tree.
+     * @allow (create) - Authenticated user creates their profile with a matching user ID.
+     * @allow (get, update, delete) - Authenticated user accesses/modifies their own profile.
+     * @deny (create) - Authenticated user attempts to create a profile with a mismatched user ID.
+     * @deny (get, update, delete) - Authenticated user attempts to access/modify another user's profile.
+     * @deny (list) - Listing all user profiles is disallowed.
+     * @principle Enforces document ownership for writes; restricts access to a user's own data tree.
      */
     match /users/{userId} {
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
       allow get: if isOwner(userId);
       allow list: if false;
-      allow create: if isOwner(userId) && request.resource.data.id == request.auth.uid;
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      allow delete: if isExistingOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isSignedIn() && isOwner(userId) && resource.data.id == request.resource.data.id;
+      allow delete: if isSignedIn() && isOwner(userId) && resource != null;
     }
 
     /**
-     * @description Allows authenticated users to read user roles, but prevents modification.
+     * @description Manages user roles.
      * @path /roles/{roleId}
-     * @allow (get, list) - Any authenticated user can read role information.
-     * @deny (create, update, delete) - No user can create, update, or delete roles.
-     * @principle Provides read-only access to role data.
+     * @allow (get, list) - Anyone can read user roles.
+     * @deny (create, update, delete) - No one can create, update, or delete roles.
+     * @principle Allows public read access to roles; restricts write access.
      */
     match /roles/{roleId} {
-      allow get, list: if isSignedIn();
+      allow get, list: if true;
       allow create, update, delete: if false;
     }
 
     /**
-     * @description Allows public read access to equipment data, but prevents unauthorized modification.
+     * @description Manages equipment data.
      * @path /equipment/{equipmentId}
-     * @allow (get, list) - Any user can read equipment data.
-     * @deny (create, update, delete) - No user can create, update, or delete equipment data without proper authorization.
-     * @principle Provides public read access with restricted write access.
+     * @allow (get, list) - Anyone can read equipment data.
+     * @deny (create, update, delete) - No one can currently create, update, or delete equipment data.
+     * @principle Allows public read access; restricts write access.
      */
     match /equipment/{equipmentId} {
       allow get, list: if true;
-      allow create, update, delete: if false;
+      allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
     }
 
     /**
-     * @description Allows public read access to community threads, but restricts writes to the thread author.
+     * @description Manages community discussion threads.
      * @path /community_threads/{threadId}
-     * @allow (get, list) - Any user can read community threads.
-     * @allow (create) - Authenticated user can create a thread, and their UID must match the authorId in the thread data.
-     * @allow (update, delete) - Only the author of the thread can update or delete it.
-     * @deny (create) - User attempts to create a thread with a mismatched authorId.
-     * @deny (update, delete) - User attempts to modify or delete a thread they don't own.
-     * @principle Provides public read access with owner-only writes.
+     * @allow (get, list) - Anyone can read community threads.
+     * @allow (create) - Authenticated users can create community threads if `authorId` matches their UID.
+     * @allow (update, delete) - Only the author can update or delete their own thread.
+     * @deny (create) - Authenticated users cannot create community threads if `authorId` does not match their UID.
+     * @principle Allows public read access; restricts write access to the author.
      */
     match /community_threads/{threadId} {
+      function isOwner(authorId) {
+        return request.auth.uid == authorId;
+      }
+
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
       allow get, list: if true;
       allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      allow update: if isExistingOwner(resource.data.authorId);
-      allow delete: if isExistingOwner(resource.data.authorId);
+      allow update: if isSignedIn() && isOwner(resource.data.authorId) && resource != null;
+      allow delete: if isSignedIn() && isOwner(resource.data.authorId) && resource != null;
     }
 
     /**
-     * @description Enforces user-ownership for thread comments, allowing only the comment author to modify or delete their comments.
+     * @description Manages comments on community discussion threads.
      * @path /community_threads/{threadId}/comments/{commentId}
-     * @allow (get, list) - Any user can read comments on a thread.
-     * @allow (create) - Authenticated user can create a comment, and their UID must match the authorId in the comment data.
-     * @allow (update, delete) - Only the author of the comment can update or delete it.
-     * @deny (create) - User attempts to create a comment with a mismatched authorId.
-     * @deny (update, delete) - User attempts to modify or delete a comment they don't own.
-     * @principle Enforces document ownership for writes.
+     * @allow (get, list) - Anyone can read comments.
+     * @allow (create) - Authenticated users can create comments if `authorId` matches their UID.
+     * @allow (update, delete) - Only the author can update or delete their own comment.
+     * @deny (create) - Authenticated users cannot create comments if `authorId` does not match their UID.
+     * @principle Allows public read access; restricts write access to the author.
      */
     match /community_threads/{threadId}/comments/{commentId} {
+      function isOwner(authorId) {
+        return request.auth.uid == authorId;
+      }
+
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
       allow get, list: if true;
       allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      allow update: if isExistingOwner(resource.data.authorId);
-      allow delete: if isExistingOwner(resource.data.authorId);
+      allow update: if isSignedIn() && isOwner(resource.data.authorId) && resource != null;
+      allow delete: if isSignedIn() && isOwner(resource.data.authorId) && resource != null;
     }
 
     /**
-     * @description Allows public read access to thread categories, but prevents unauthorized modification.
+     * @description Manages categories for community discussion threads.
      * @path /thread_categories/{categoryId}
-     * @allow (get, list) - Any user can read thread categories.
-     * @deny (create, update, delete) - No user can create, update, or delete thread categories without proper authorization.
-     * @principle Provides public read access with restricted write access.
+     * @allow (get, list) - Anyone can read thread categories.
+     * @deny (create, update, delete) - No one can create, update, or delete thread categories.
+     * @principle Allows public read access; restricts write access.
      */
     match /thread_categories/{categoryId} {
       allow get, list: if true;
@@ -125,52 +140,55 @@ service cloud.firestore {
     }
 
     /**
-     * @description Allows public read access to global application settings, but prevents unauthorized modification.
+     * @description Manages global application settings.
      * @path /app_settings/general
-     * @allow (get) - Any user can read application settings.
-     * @deny (list, create, update, delete) - No user can list, create, update, or delete application settings without proper authorization.
-     * @principle Provides public read access with restricted write access.
+     * @allow (get) - Anyone can read the application settings.
+     * @deny (list) - Listing all app settings is disallowed.
+     * @deny (create, update, delete) - No one can create, update, or delete the application settings.
+     * @principle Allows public read access; restricts write access.
      */
     match /app_settings/general {
       allow get: if true;
-      allow list, create, update, delete: if false;
+      allow list: if false;
+      allow create, update, delete: if false; // TODO: Restrict write access to admins.
     }
 
     /**
-     * @description Allows public read access to calculator settings, but prevents unauthorized modification.
+     * @description Manages calculator settings.
      * @path /calculator_settings/{toolId}
-     * @allow (get, list) - Any user can read calculator settings.
-     * @deny (create, update, delete) - No user can create, update, or delete calculator settings without proper authorization.
-     * @principle Provides public read access with restricted write access.
+     * @allow (get, list) - Anyone can read the calculator settings.
+     * @deny (create, update, delete) - No one can create, update, or delete the calculator settings.
+     * @principle Allows public read access; restricts write access.
      */
     match /calculator_settings/{toolId} {
       allow get, list: if true;
-      allow create, update, delete: if false;
+      allow create, update, delete: if false; // TODO: Restrict write access to admins.
     }
 
     /**
-     * @description Enforces user-ownership for subscription data, allowing only the authenticated user to manage their own subscription.
+     * @description Manages user subscription data.
      * @path /subscriptions/{subscriptionId}
-     * @allow (create) - Authenticated user creates their own subscription with matching UID.
-     * @allow (get, update, delete) - Authenticated user reads/updates/deletes their own subscription.
-     * @deny (create) - User attempts to create a subscription with a different UID.
-     * @deny (get, update, delete) - User attempts to access/modify another user's subscription.
+     * @allow (get) - Anyone can read the subscription.
+     * @deny (list) - Listing all subscriptions is disallowed.
+     * @deny (create, update, delete) - No one can create, update, or delete the subscription.
      */
     match /subscriptions/{subscriptionId} {
-        allow get: if isSignedIn() && resource.data.userId == request.auth.uid;
+        allow get: if true;
         allow list: if false;
-        allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-        allow update: if isExistingOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId;
-        allow delete: if isExistingOwner(resource.data.userId);
+        allow create, update, delete: if false; // TODO: Add owner validation
     }
 
-    /**
-     * @description Stores payment transaction history. Payments should only be created by the backend.
-     * @path /payments/{paymentId}
-     * @deny (get, list, create, update, delete) - No user can get, list, create, update, or delete payments.
-     */
+       /**
+        * @description Manages payment transaction history.
+        * @path /payments/{paymentId}
+        * @allow (get) - Anyone can read the payment.
+        * @deny (list) - Listing all payments is disallowed.
+        * @deny (create, update, delete) - No one can create, update, or delete the payment.
+        */
     match /payments/{paymentId} {
-        allow get, list, create, update, delete: if false;
+        allow get: if true;
+        allow list: if false;
+        allow create, update, delete: if false; // TODO: Add owner validation
     }
   }
 }
