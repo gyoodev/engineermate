@@ -1,11 +1,11 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, memo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { useCollection, useFirestore, useMemoFirebase, useDoc } from '@/firebase';
 import { collection, query, orderBy, where, doc, setDoc, deleteDoc, writeBatch } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -239,6 +239,29 @@ function CategoryManager() {
     );
 }
 
+// Memoized component to fetch and display author details
+const AuthorCell = memo(({ authorId }: { authorId: string }) => {
+    const firestore = useFirestore();
+    const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', authorId) : null, [firestore, authorId]);
+    const { data: author, isLoading } = useDoc(authorRef);
+
+    if (isLoading) {
+        return <div className="flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /></div>;
+    }
+    
+    return (
+        <div className="flex items-center gap-2">
+            <Avatar className="h-6 w-6">
+                <AvatarImage src={`https://picsum.photos/seed/${authorId}/40/40`} />
+                <AvatarFallback>{author?.name?.charAt(0).toUpperCase() || 'U'}</AvatarFallback>
+            </Avatar>
+            <span>{author?.name || 'Unknown User'}</span>
+        </div>
+    )
+});
+AuthorCell.displayName = 'AuthorCell';
+
+
 function ThreadManager() {
     const firestore = useFirestore();
     const { t } = useTranslation('admin.community');
@@ -282,7 +305,7 @@ function ThreadManager() {
                     <TableHeader>
                         <TableRow>
                             <TableHead>Title</TableHead>
-                            <TableHead>Author ID</TableHead>
+                            <TableHead>Author</TableHead>
                             <TableHead>Category</TableHead>
                             <TableHead>Comments</TableHead>
                             <TableHead>Created</TableHead>
@@ -294,13 +317,7 @@ function ThreadManager() {
                             <TableRow key={thread.id}>
                                 <TableCell className="font-medium max-w-xs truncate">{thread.title}</TableCell>
                                 <TableCell>
-                                    <div className="flex items-center gap-2">
-                                        <Avatar className="h-6 w-6">
-                                            <AvatarImage src={`https://picsum.photos/seed/${thread.authorId}/40/40`} />
-                                            <AvatarFallback>{thread.authorId.charAt(0).toUpperCase() || 'U'}</AvatarFallback>
-                                        </Avatar>
-                                        <span className="font-mono text-xs">{thread.authorId.slice(0,12)}...</span>
-                                    </div>
+                                    <AuthorCell authorId={thread.authorId} />
                                 </TableCell>
                                 <TableCell><Badge variant="secondary">{categoriesById[thread.categoryId] || 'Unknown'}</Badge></TableCell>
                                 <TableCell className="text-center">
