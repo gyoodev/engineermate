@@ -1,70 +1,45 @@
-/**
- * @fileoverview Firestore Security Rules for EngineerMate application.
- *
- * Core Philosophy:
- * This ruleset enforces a strict user-ownership model for user profiles,
- * allows public read access to certain collections (e.g., equipment, community threads, thread categories),
- * and restricts write access based on ownership or role.
- *
- * Data Structure:
- * - /users/{userId}: Stores individual user profiles. Only the authenticated user can read/write their own profile.
- * - /roles/{roleId}: Stores user roles. Public read access. Write access is denied in this prototype.
- * - /equipment/{equipmentId}: Stores equipment data. Public read access. Owner-only writes are intended, but the schema is missing the ownership field so writes are temporarily disabled for prototyping.
- * - /community_threads/{threadId}: Stores community discussion threads. Public read access. Owner-only writes are intended, but the schema is missing the ownership field so writes are temporarily disabled for prototyping.
- * - /community_threads/{threadId}/comments/{commentId}: Stores comments for specific threads. Owner-only writes are intended, but the schema is missing the ownership field so writes are temporarily disabled for prototyping.
- * - /thread_categories/{categoryId}: Stores thread categories. Public read access. Write access is denied in this prototype.
- *
- * Key Security Decisions:
- * - User listing is explicitly denied to protect user privacy.
- * - The 'roles' and 'thread_categories' collections are read-only for all users in this prototype.
- * - When an ownership field is missing in the schema, write access is denied and a TODO comment is added to highlight the missing security control.
- *
- * Denormalization for Authorization:
- *  - To simplify rules and improve performance, the 'CommunityThread' and 'ThreadComment' entities should contain an 'authorId' field that matches the UID of the user who created them.
- *  - The 'Equipment' entity should contain an 'ownerId' field to restrict modification/deletion to the equipment's owner.
- *
- * Structural Segregation:
- *  - No structural segregation is currently implemented. Consider separating public content from private drafts in future iterations.
- */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Manages user profile data. Only the authenticated user can read/write their own profile.
+     * @description Manages access to user profile data.
      * @path /users/{userId}
-     * @allow (create) User with UID 'user123' can create their profile at /users/user123.
-     * @allow (get, update, delete) User with UID 'user123' can read, update, and delete their profile at /users/user123.
-     * @deny (create, get, update, delete) User with UID 'user456' cannot access the profile at /users/user123.
-     * @principle Enforces document ownership for user profiles.
+     * @allow (create) User with UID 'user_abc' can create their profile at /users/user_abc.
+     * @allow (get, update, delete) User with UID 'user_abc' can read/update/delete their profile at /users/user_abc.
+     * @deny (get, update, delete) User with UID 'user_xyz' cannot read/update/delete the profile at /users/user_abc.
+     * @deny (create) User with UID 'user_xyz' cannot create a profile at /users/user_abc.
+     * @principle Enforces document ownership for writes, restricts access to a user's own data tree, validates relational integrity between documents.
      */
     match /users/{userId} {
+      // Helper function to check if the user is signed in
       function isSignedIn() {
         return request.auth != null;
       }
 
+      // Helper function to check if the authenticated user ID matches the requested user ID.
       function isOwner(userId) {
         return request.auth.uid == userId;
       }
 
+      // Helper function to check if the user is the owner and the document exists
       function isExistingOwner(userId) {
-        return isOwner(userId) && existsAfter(/databases/$(database)/documents/users/$(userId));
+        return isOwner(userId) && exists(/databases/$(database)/documents/users/$(userId));
       }
 
       allow get: if isOwner(userId);
       allow list: if false;
-
       allow create: if isSignedIn() && isOwner(userId);
       allow update: if isExistingOwner(userId);
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Manages user roles (User, Mate+, Admin).  Public read access. Write access is denied in this prototype.
+     * @description Manages access to user role data.  Read access is public, write access is denied.
      * @path /roles/{roleId}
-     * @allow (get, list) Any user can read roles.
-     * @deny (create, update, delete) No one can create, update, or delete roles.
-     * @principle Restricts write access to roles collection.
+     * @allow (get, list) Any user can read role information.
+     * @deny (create, update, delete) No one can create, update, or delete roles.  This is for prototype security.
+     * @principle Provides public read access to role data for client-side logic, disables writes for prototype security.
      */
     match /roles/{roleId} {
       allow get, list: if true;
@@ -72,51 +47,131 @@ service cloud.firestore {
     }
 
     /**
-     * @description Manages equipment data. Public read access. Owner-only writes are intended, but the schema is missing the ownership field so writes are temporarily disabled for prototyping.
+     * @description Manages access to equipment data. Public read, owner-only writes.
      * @path /equipment/{equipmentId}
      * @allow (get, list) Any user can read equipment data.
-     * @deny (create, update, delete) No one can create, update, or delete equipment data due to missing ownership field.
-     * @principle Requires an ownership field for secure write access to equipment data.
+     * @allow (create) User with UID 'user_abc' can create equipment if request.resource.data.authorId == 'user_abc'.
+     * @allow (update, delete) User with UID 'user_abc' can update/delete equipment they own (resource.data.authorId == 'user_abc').
+     * @deny (create) User with UID 'user_xyz' cannot create equipment with authorId 'user_abc'.
+     * @deny (update, delete) User with UID 'user_xyz' cannot update/delete equipment owned by 'user_abc'.
+     * @principle Enforces owner-only writes for equipment data, requires 'authorId' field, allows public reads.
      */
     match /equipment/{equipmentId} {
+      // Helper function to check if the user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Helper function to check if the authenticated user ID matches the resource's authorId.
+      function isOwner(authorId) {
+        return request.auth.uid == authorId;
+      }
+
+      // Helper function to check if the user is the owner and the document exists
+      function isExistingOwner(authorId) {
+        return isOwner(authorId) && exists(/databases/$(database)/documents/equipment/$(equipmentId));
+      }
+
       allow get, list: if true;
-      allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      allow update: if isSignedIn() && isOwner(resource.data.authorId);
+      allow delete: if isSignedIn() && isOwner(resource.data.authorId);
     }
 
     /**
-     * @description Manages community discussion threads. Public read access. Owner-only writes are intended, but the schema is missing the ownership field so writes are temporarily disabled for prototyping.
+     * @description Manages access to community threads. Public read, owner-only writes.
      * @path /community_threads/{threadId}
      * @allow (get, list) Any user can read community threads.
-     * @deny (create, update, delete) No one can create, update, or delete community threads due to missing ownership field.
-     * @principle Requires an ownership field for secure write access to community threads.
+     * @allow (create) User with UID 'user_abc' can create a thread if request.resource.data.authorId == 'user_abc'.
+     * @allow (update, delete) User with UID 'user_abc' can update/delete a thread they own (resource.data.authorId == 'user_abc').
+     * @deny (create) User with UID 'user_xyz' cannot create a thread with authorId 'user_abc'.
+     * @deny (update, delete) User with UID 'user_xyz' cannot update/delete a thread owned by 'user_abc'.
+     * @principle Enforces owner-only writes for community threads, requires 'authorId' field, allows public reads.
      */
     match /community_threads/{threadId} {
+      // Helper function to check if the user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Helper function to check if the authenticated user ID matches the resource's authorId.
+      function isOwner(authorId) {
+        return request.auth.uid == authorId;
+      }
+
+       // Helper function to check if the user is the owner and the document exists
+      function isExistingOwner(authorId) {
+        return isOwner(authorId) && exists(/databases/$(database)/documents/community_threads/$(threadId));
+      }
+
       allow get, list: if true;
-      allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      allow update: if isSignedIn() && isOwner(resource.data.authorId);
+      allow delete: if isSignedIn() && isOwner(resource.data.authorId);
     }
 
     /**
-     * @description Manages comments for a specific community discussion thread. Owner-only writes are intended, but the schema is missing the ownership field so writes are temporarily disabled for prototyping.
+     * @description Manages access to comments within community threads. Public read, owner-only writes.
      * @path /community_threads/{threadId}/comments/{commentId}
-     * @allow (get, list) Any user can read comments on community threads.
-     * @deny (create, update, delete) No one can create, update, or delete comments due to missing ownership field.
-     * @principle Requires an ownership field for secure write access to thread comments.
+     * @allow (get, list) Any user can read comments in a thread.
+     * @allow (create) User with UID 'user_abc' can create a comment if request.resource.data.authorId == 'user_abc'.
+     * @allow (update, delete) User with UID 'user_abc' can update/delete a comment they own (resource.data.authorId == 'user_abc').
+     * @deny (create) User with UID 'user_xyz' cannot create a comment with authorId 'user_abc'.
+     * @deny (update, delete) User with UID 'user_xyz' cannot update/delete a comment owned by 'user_abc'.
+     * @principle Enforces owner-only writes for comments, requires 'authorId' field, allows public reads.
      */
     match /community_threads/{threadId}/comments/{commentId} {
+      // Helper function to check if the user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Helper function to check if the authenticated user ID matches the resource's authorId.
+      function isOwner(authorId) {
+        return request.auth.uid == authorId;
+      }
+
+       // Helper function to check if the user is the owner and the document exists
+      function isExistingOwner(authorId) {
+        return isOwner(authorId) && exists(/databases/$(database)/documents/community_threads/$(threadId)/comments/$(commentId));
+      }
+
       allow get, list: if true;
-      allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      allow update: if isSignedIn() && isOwner(resource.data.authorId);
+      allow delete: if isSignedIn() && isOwner(resource.data.authorId);
     }
 
     /**
-     * @description Manages categories for community discussion threads.  Public read access. Write access is denied in this prototype.
+     * @description Manages access to thread categories. Public read, owner-only writes.
      * @path /thread_categories/{categoryId}
      * @allow (get, list) Any user can read thread categories.
-     * @deny (create, update, delete) No one can create, update, or delete thread categories.
-     * @principle Restricts write access to thread categories collection.
+     * @allow (create) User with UID 'user_abc' can create a category if request.resource.data.authorId == 'user_abc'.
+     * @allow (update, delete) User with UID 'user_abc' can update/delete a category they own (resource.data.authorId == 'user_abc').
+     * @deny (create) User with UID 'user_xyz' cannot create a category with authorId 'user_abc'.
+     * @deny (update, delete) User with UID 'user_xyz' cannot update/delete a category owned by 'user_abc'.
+     * @principle Enforces owner-only writes for thread categories, requires 'authorId' field, allows public reads.
      */
     match /thread_categories/{categoryId} {
+      // Helper function to check if the user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Helper function to check if the authenticated user ID matches the resource's authorId.
+      function isOwner(authorId) {
+        return request.auth.uid == authorId;
+      }
+
+       // Helper function to check if the user is the owner and the document exists
+      function isExistingOwner(authorId) {
+        return isOwner(authorId) && exists(/databases/$(database)/documents/thread_categories/$(categoryId));
+      }
+
       allow get, list: if true;
-      allow create, update, delete: if false;
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      allow update: if isSignedIn() && isOwner(resource.data.authorId);
+      allow delete: if isSignedIn() && isOwner(resource.data.authorId);
     }
   }
 }
