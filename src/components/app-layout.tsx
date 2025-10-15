@@ -9,10 +9,11 @@ import {
   SidebarFooter,
   SidebarTrigger,
   SidebarInset,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from './ui/button';
-import { User, LogOut, LogIn } from 'lucide-react';
+import { User, LogOut, LogIn, X } from 'lucide-react';
 import { SidebarNav } from './sidebar-nav';
 import { Icon } from '@/app/icon';
 import { useUser, useAuth } from '@/firebase';
@@ -21,6 +22,16 @@ import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
 import { AnimatedCodeIcon } from './animated-code-icon';
+
+function SidebarCloseButton() {
+    const { setOpenMobile } = useSidebar();
+    return (
+        <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpenMobile(false)}>
+            <X />
+            <span className="sr-only">Close Sidebar</span>
+        </Button>
+    )
+}
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, isUserLoading } = useUser();
@@ -49,11 +60,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader className="border-b border-sidebar-border">
-          <div className="flex items-center gap-2 p-1">
-            <Icon className="w-8 h-8 text-primary" />
-            <span className="text-lg font-semibold font-headline group-data-[collapsible=icon]:hidden">
-              EngineerMate
-            </span>
+          <div className="flex items-center justify-between p-1">
+            <Link href="/" className='flex items-center gap-2'>
+              <Icon className="w-8 h-8 text-primary" />
+              <span className="text-lg font-semibold font-headline group-data-[collapsible=icon]:hidden">
+                EngineerMate
+              </span>
+            </Link>
+            <SidebarCloseButton />
           </div>
         </SidebarHeader>
         <SidebarContent className="p-2">

@@ -320,5 +320,17 @@
   "cookies": {
     "consent": "This website uses cookies to ensure you get the best experience. By continuing to use this site, you consent to our use of cookies.",
     "accept": "Accept"
+  },
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "maintenance": "Maintenance",
+    "utilities": "Utilities",
+    "equipmentDb": "Equipment DB",
+    "predictiveAi": "Predictive AI",
+    "vibrationAnalysis": "Vibration Analysis",
+    "shaftAlignment": "Shaft Alignment",
+    "referenceLibrary": "Reference Library",
+    "community": "Community",
+    "adminPanel": "Admin Panel"
   }
 }

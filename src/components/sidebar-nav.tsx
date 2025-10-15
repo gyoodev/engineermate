@@ -11,8 +11,6 @@ import {
   Users,
   ChevronDown,
   Cog,
-  Droplets,
-  CircleDot,
   Shield,
   Activity,
   GitCommitHorizontal,
@@ -24,24 +22,28 @@ import {
   SidebarMenuSub,
   SidebarMenuSubItem,
   SidebarMenuSubButton,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState } from 'react';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
+import { useTranslation } from '@/hooks/use-translation';
 
 const maintenanceLinks = [
-  { href: '/maintenance', label: 'Utilities', icon: Cog },
-  { href: '/equipment', label: 'Equipment DB', icon: Database },
-  { href: '/predictive-maintenance', label: 'Predictive AI', icon: BrainCircuit },
-  { href: '/tools/vibration-analysis', label: 'Vibration Analysis', icon: Activity },
-  { href: '/tools/shaft-alignment', label: 'Shaft Alignment', icon: GitCommitHorizontal },
+  { href: '/maintenance', label: 'utilities', icon: Cog },
+  { href: '/equipment', label: 'equipmentDb', icon: Database },
+  { href: '/predictive-maintenance', label: 'predictiveAi', icon: BrainCircuit },
+  { href: '/tools/vibration-analysis', label: 'vibrationAnalysis', icon: Activity },
+  { href: '/tools/shaft-alignment', label: 'shaftAlignment', icon: GitCommitHorizontal },
 ];
 
 export function SidebarNav() {
   const pathname = usePathname();
   const { user } = useUser();
   const firestore = useFirestore();
+  const { setOpenMobile, isMobile } = useSidebar();
+  const { t } = useTranslation('sidebar');
 
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile } = useDoc(userProfileRef);
@@ -51,17 +53,24 @@ export function SidebarNav() {
   
   const isAdmin = userProfile?.roleId === 'admin';
 
+  const handleLinkClick = () => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  };
+
   return (
     <SidebarMenu>
       <SidebarMenuItem>
         <SidebarMenuButton
           asChild
           isActive={pathname === '/'}
-          tooltip="Dashboard"
+          tooltip={t('dashboard')}
+          onClick={handleLinkClick}
         >
           <Link href="/">
             <LayoutDashboard />
-            <span>Dashboard</span>
+            <span>{t('dashboard')}</span>
           </Link>
         </SidebarMenuButton>
       </SidebarMenuItem>
@@ -74,7 +83,7 @@ export function SidebarNav() {
               isActive={isMaintenanceActive}
             >
               <Wrench />
-              <span>Maintenance</span>
+              <span>{t('maintenance')}</span>
               <ChevronDown className="ml-auto h-4 w-4 shrink-0 transition-transform duration-200 group-data-[collapsible=icon]:hidden data-[state=open]:rotate-180" />
             </SidebarMenuButton>
           </CollapsibleTrigger>
@@ -83,10 +92,10 @@ export function SidebarNav() {
           <SidebarMenuSub>
             {maintenanceLinks.map((link) => (
               <SidebarMenuSubItem key={link.href}>
-                <SidebarMenuSubButton asChild isActive={pathname === link.href}>
+                <SidebarMenuSubButton asChild isActive={pathname === link.href} onClick={handleLinkClick}>
                   <Link href={link.href}>
                     <link.icon />
-                    <span>{link.label}</span>
+                    <span>{t(link.label)}</span>
                   </Link>
                 </SidebarMenuSubButton>
               </SidebarMenuSubItem>
@@ -99,11 +108,12 @@ export function SidebarNav() {
         <SidebarMenuButton
           asChild
           isActive={pathname.startsWith('/reference')}
-          tooltip="Reference"
+          tooltip={t('referenceLibrary')}
+          onClick={handleLinkClick}
         >
           <Link href="/reference">
             <Book />
-            <span>Reference Library</span>
+            <span>{t('referenceLibrary')}</span>
           </Link>
         </SidebarMenuButton>
       </SidebarMenuItem>
@@ -112,11 +122,12 @@ export function SidebarNav() {
         <SidebarMenuButton
           asChild
           isActive={pathname.startsWith('/community')}
-          tooltip="Community"
+          tooltip={t('community')}
+          onClick={handleLinkClick}
         >
           <Link href="/community">
             <Users />
-            <span>Community</span>
+            <span>{t('community')}</span>
           </Link>
         </SidebarMenuButton>
       </SidebarMenuItem>
@@ -126,11 +137,12 @@ export function SidebarNav() {
             <SidebarMenuButton
             asChild
             isActive={pathname.startsWith('/admin')}
-            tooltip="Admin"
+            tooltip={t('adminPanel')}
+            onClick={handleLinkClick}
             >
             <Link href="/admin">
                 <Shield />
-                <span>Admin Panel</span>
+                <span>{t('adminPanel')}</span>
             </Link>
             </SidebarMenuButton>
         </SidebarMenuItem>
