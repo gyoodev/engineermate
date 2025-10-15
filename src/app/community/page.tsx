@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useMemo, Suspense } from 'react';
@@ -164,8 +165,25 @@ const CategoryIcon = ({ categoryId }: { categoryId: string }) => {
     }
 };
 
-function CategoryCard({ category, subCategories, threadCounts }: { category: any, subCategories: any[], threadCounts: Map<string, number> }) {
-    const totalPosts = subCategories.reduce((acc, sub) => acc + (threadCounts.get(sub.id) || 0), 0);
+function isToday(date: Date) {
+    const today = new Date();
+    return date.getDate() === today.getDate() &&
+           date.getMonth() === today.getMonth() &&
+           date.getFullYear() === today.getFullYear();
+}
+
+function CategoryCard({ category, subCategories, threads }: { category: any, subCategories: any[], threads: any[] }) {
+    const latestThread = useMemo(() => {
+        if (!threads || !subCategories) return null;
+        
+        const subCategoryIds = new Set(subCategories.map(sub => sub.id));
+
+        const latest = threads
+            .filter(thread => subCategoryIds.has(thread.categoryId) && thread.createdDate && isToday(thread.createdDate.toDate()))
+            .sort((a, b) => b.createdDate.seconds - a.createdDate.seconds)[0];
+
+        return latest;
+    }, [subCategories, threads]);
 
     return (
         <Card>
@@ -175,27 +193,20 @@ function CategoryCard({ category, subCategories, threadCounts }: { category: any
                         <CategoryIcon categoryId={category.id} />
                         <span className="text-xl">{category.name}</span>
                     </div>
-                    <Badge variant="secondary">{totalPosts} {totalPosts === 1 ? 'post' : 'posts'}</Badge>
                 </CardTitle>
                 <CardDescription>{category.description}</CardDescription>
             </CardHeader>
             <CardContent>
-                {subCategories.length > 0 ? (
-                    <ul className="space-y-1">
-                        {subCategories.map(sub => (
-                            <li key={sub.id}>
-                                <Link href={`/community?category=${sub.id}`} className="flex items-center justify-between p-2 rounded-md hover:bg-muted">
-                                    <div className="flex items-center">
-                                      <ChevronRight className="w-4 h-4 text-muted-foreground mr-2" />
-                                      <span>{sub.name}</span>
-                                    </div>
-                                    <Badge variant="outline">{threadCounts.get(sub.id) || 0}</Badge>
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
+                {latestThread ? (
+                    <Link href={`/community/${latestThread.numericId}`} className="flex items-center justify-between p-2 rounded-md hover:bg-muted">
+                        <div className="flex items-center truncate">
+                            <ChevronRight className="w-4 h-4 text-muted-foreground mr-2 shrink-0" />
+                            <span className="truncate">{latestThread.title}</span>
+                        </div>
+                        <Badge variant="destructive">New</Badge>
+                    </Link>
                 ) : (
-                    <p className="text-sm text-muted-foreground">No subcategories available.</p>
+                     <p className="text-sm text-muted-foreground text-center py-2">No new posts today</p>
                 )}
             </CardContent>
         </Card>
@@ -258,17 +269,6 @@ function CommunityPageContent() {
   // Fetch all threads regardless of category to calculate counts
   const allThreadsQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'community_threads')) : null, [firestore]);
   const { data: threads, isLoading: threadsLoading } = useCollection(allThreadsQuery);
-
-  const threadCountsByCategoryId = useMemo(() => {
-    if (!threads) return new Map<string, number>();
-    const counts = new Map<string, number>();
-    for (const thread of threads) {
-      if (thread.categoryId) {
-        counts.set(thread.categoryId, (counts.get(thread.categoryId) || 0) + 1);
-      }
-    }
-    return counts;
-  }, [threads]);
 
   const { mainCategories, subCategoriesByParent, allCategoriesById } = useMemo(() => {
       if (!categories) return { mainCategories: [], subCategoriesByParent: new Map(), allCategoriesById: new Map() };
@@ -333,7 +333,7 @@ function CommunityPageContent() {
     return (
         <div className="grid md:grid-cols-2 gap-6">
             {mainCategories.map(cat => (
-                <CategoryCard key={cat.id} category={cat} subCategories={subCategoriesByParent.get(cat.id) || []} threadCounts={threadCountsByCategoryId} />
+                <CategoryCard key={cat.id} category={cat} subCategories={subCategoriesByParent.get(cat.id) || []} threads={threads || []} />
             ))}
         </div>
     );
@@ -390,5 +390,3 @@ export default function CommunityPage() {
     </Suspense>
   )
 }
-
-    
