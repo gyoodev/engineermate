@@ -76,6 +76,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
         categoryId: values.categoryId,
         authorId: user.uid,
         createdDate: serverTimestamp(),
+        commentCount: 0,
       };
       await addDocumentNonBlocking(threadsCollection, newThread);
       toast({ title: 'Success!', description: 'Your discussion has been posted.' });
@@ -163,25 +164,32 @@ const CategoryIcon = ({ categoryId }: { categoryId: string }) => {
     }
 };
 
-function CategoryCard({ category, subCategories }: { category: any, subCategories: any[] }) {
+function CategoryCard({ category, subCategories, threadCounts }: { category: any, subCategories: any[], threadCounts: Map<string, number> }) {
+    const totalPosts = subCategories.reduce((acc, sub) => acc + (threadCounts.get(sub.id) || 0), 0);
+
     return (
         <Card>
             <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                    <CategoryIcon categoryId={category.id} />
-                    <span className="text-xl">{category.name}</span>
+                <CardTitle className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                        <CategoryIcon categoryId={category.id} />
+                        <span className="text-xl">{category.name}</span>
+                    </div>
+                    <Badge variant="secondary">{totalPosts} {totalPosts === 1 ? 'post' : 'posts'}</Badge>
                 </CardTitle>
                 <CardDescription>{category.description}</CardDescription>
             </CardHeader>
             <CardContent>
-                <h4 className="font-semibold mb-2">Subcategories</h4>
                 {subCategories.length > 0 ? (
-                    <ul className="space-y-2">
+                    <ul className="space-y-1">
                         {subCategories.map(sub => (
                             <li key={sub.id}>
                                 <Link href={`/community?category=${sub.id}`} className="flex items-center justify-between p-2 rounded-md hover:bg-muted">
-                                    <span>{sub.name}</span>
-                                    <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                                    <div className="flex items-center">
+                                      <ChevronRight className="w-4 h-4 text-muted-foreground mr-2" />
+                                      <span>{sub.name}</span>
+                                    </div>
+                                    <Badge variant="outline">{threadCounts.get(sub.id) || 0}</Badge>
                                 </Link>
                             </li>
                         ))}
@@ -247,14 +255,20 @@ function CommunityPageContent() {
   const categoriesQuery = useMemoFirebase(() => firestore ? collection(firestore, 'thread_categories') : null, [firestore]);
   const { data: categories, isLoading: categoriesLoading } = useCollection(categoriesQuery);
   
-  const threadsQuery = useMemoFirebase(() => {
-    if (!firestore) return null;
-    if (categoryParam) {
-        return query(collection(firestore, 'community_threads'), where('categoryId', '==', categoryParam));
+  // Fetch all threads regardless of category to calculate counts
+  const allThreadsQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'community_threads')) : null, [firestore]);
+  const { data: threads, isLoading: threadsLoading } = useCollection(allThreadsQuery);
+
+  const threadCountsByCategoryId = useMemo(() => {
+    if (!threads) return new Map<string, number>();
+    const counts = new Map<string, number>();
+    for (const thread of threads) {
+      if (thread.categoryId) {
+        counts.set(thread.categoryId, (counts.get(thread.categoryId) || 0) + 1);
+      }
     }
-    return query(collection(firestore, 'community_threads'));
-  }, [firestore, categoryParam]);
-  const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
+    return counts;
+  }, [threads]);
 
   const { mainCategories, subCategoriesByParent, allCategoriesById } = useMemo(() => {
       if (!categories) return { mainCategories: [], subCategoriesByParent: new Map(), allCategoriesById: new Map() };
@@ -282,7 +296,7 @@ function CommunityPageContent() {
   const parentCategory = selectedCategory?.parentId ? allCategoriesById.get(selectedCategory.parentId) : null;
 
   const renderContent = () => {
-    if (categoriesLoading) {
+    if (categoriesLoading || threadsLoading) {
       return <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div>;
     }
     
@@ -311,7 +325,7 @@ function CommunityPageContent() {
                     )}
                 </div>
                 <h2 className="text-2xl font-bold mb-4">{selectedCategory?.name} Threads</h2>
-                {threadsLoading ? <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div> : <ThreadList threads={threads || []} categoryId={categoryParam || null} />}
+                <ThreadList threads={threads || []} categoryId={categoryParam || null} />
             </div>
         )
     }
@@ -319,7 +333,7 @@ function CommunityPageContent() {
     return (
         <div className="grid md:grid-cols-2 gap-6">
             {mainCategories.map(cat => (
-                <CategoryCard key={cat.id} category={cat} subCategories={subCategoriesByParent.get(cat.id) || []} />
+                <CategoryCard key={cat.id} category={cat} subCategories={subCategoriesByParent.get(cat.id) || []} threadCounts={threadCountsByCategoryId} />
             ))}
         </div>
     );
@@ -376,3 +390,5 @@ export default function CommunityPage() {
     </Suspense>
   )
 }
+
+    

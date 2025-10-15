@@ -153,6 +153,10 @@
         "categoryId": {
           "type": "string",
           "description": "Reference to ThreadCategory. (Relationship: ThreadCategory 1:N CommunityThread)"
+        },
+        "commentCount": {
+          "type": "number",
+          "description": "The number of comments on the thread."
         }
       },
       "required": [
@@ -263,3 +267,5 @@
     }
   }
 }
+
+    

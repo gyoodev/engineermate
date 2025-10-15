@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useCollection, useUser, useFirestore, useMemoFirebase } from '@/firebase';
-import { doc, collection, addDoc, serverTimestamp, query, orderBy, where, getDocs } from 'firebase/firestore';
+import { doc, collection, addDoc, serverTimestamp, query, orderBy, where, getDocs, runTransaction, increment } from 'firebase/firestore';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,23 +12,26 @@ import { Loader2, MessageSquare, Send } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
-import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { WithId } from '@/firebase/firestore/use-collection';
 
 function CommentItem({ comment }: { comment: any }) {
     const firestore = useFirestore();
-    const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId]);
-    // This is a simplified useDoc, as the full hook isn't exported.
-    // In a real scenario, you'd use useDoc here.
     const [author, setAuthor] = useState<any>(null);
-    useState(() => {
-        if(authorRef) {
-            getDocs(query(collection(firestore, 'users'), where('id', '==', comment.authorId)))
-            .then(snap => {
-                if(!snap.empty) setAuthor(snap.docs[0].data())
-            })
+    
+    // Using a direct fetch inside useEffect as useDoc would be for a single, known ID.
+    // Here we query based on authorId within the comment.
+    useEffect(() => {
+        let isMounted = true;
+        if (firestore && comment.authorId) {
+            const userQuery = query(collection(firestore, 'users'), where('id', '==', comment.authorId));
+            getDocs(userQuery).then(snapshot => {
+                if (isMounted && !snapshot.empty) {
+                    setAuthor(snapshot.docs[0].data());
+                }
+            });
         }
-    })
+        return () => { isMounted = false; };
+    }, [firestore, comment.authorId]);
 
 
     return (
@@ -80,32 +83,39 @@ export default function ThreadDetailPage() {
       return query(collection(firestore, 'community_threads'), where('numericId', '==', Number(numericId)));
     }, [firestore, numericId]);
 
+    // This hook fetches the thread based on the numericId
     const { data: threads } = useCollection(threadQuery);
     
     useEffect(() => {
+        let isMounted = true;
         if (threads && threads.length > 0) {
             const currentThread = threads[0];
-            setThread(currentThread);
-            setThreadLoading(false);
+            if (isMounted) {
+                setThread(currentThread);
+                setThreadLoading(false);
+            }
 
             if(firestore && currentThread.authorId) {
-                const authorRef = doc(firestore, 'users', currentThread.authorId);
-                getDocs(query(collection(firestore, 'users'), where('id', '==', currentThread.authorId)))
+                const authorQuery = query(collection(firestore, 'users'), where('id', '==', currentThread.authorId));
+                getDocs(authorQuery)
                 .then(snap => {
-                    if(!snap.empty) setAuthor(snap.docs[0].data());
-                    setAuthorLoading(false);
+                    if(isMounted && !snap.empty) setAuthor(snap.docs[0].data());
+                    if(isMounted) setAuthorLoading(false);
                 })
             } else {
+                if(isMounted) setAuthorLoading(false);
+            }
+        } else if(threads) { // threads is not undefined, but empty
+            if(isMounted) {
+                setThread(null);
+                setThreadLoading(false);
                 setAuthorLoading(false);
             }
-        } else if(threads) {
-            setThread(null);
-            setThreadLoading(false);
-            setAuthorLoading(false);
         }
+        return () => { isMounted = false; };
     }, [threads, firestore]);
     
-    const commentsQuery = useMemoFirebase(() => firestore && thread?.id ? query(collection(firestore, `community_threads/${thread.id}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, thread]);
+    const commentsQuery = useMemoFirebase(() => firestore && thread?.id ? query(collection(firestore, `community_threads/${thread.id}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, thread?.id]);
     const { data: comments, isLoading: commentsLoading } = useCollection(commentsQuery);
 
     const handlePostComment = async () => {
@@ -121,12 +131,22 @@ export default function ThreadDetailPage() {
 
         setIsPosting(true);
         try {
-            const commentsCollection = collection(firestore, `community_threads/${thread.id}/comments`);
-            await addDocumentNonBlocking(commentsCollection, {
-                content: newComment,
-                authorId: user.uid,
-                createdDate: serverTimestamp(),
+            const threadRef = doc(firestore, `community_threads`, thread.id);
+            const commentsCollection = collection(threadRef, 'comments');
+            
+            await runTransaction(firestore, async (transaction) => {
+              // 1. Add the new comment
+              const newCommentRef = doc(commentsCollection);
+              transaction.set(newCommentRef, {
+                  content: newComment,
+                  authorId: user.uid,
+                  createdDate: serverTimestamp(),
+              });
+
+              // 2. Atomically increment the comment count on the thread
+              transaction.update(threadRef, { commentCount: increment(1) });
             });
+
             setNewComment('');
             toast({ title: 'Success', description: 'Your comment has been posted.' });
         } catch (error: any) {
@@ -206,3 +226,5 @@ export default function ThreadDetailPage() {
         </div>
     );
 }
+
+    
