@@ -13,13 +13,14 @@ import {
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from './ui/button';
-import { User, LogOut, LogIn, X } from 'lucide-react';
+import { User, LogOut, LogIn, X, Shield } from 'lucide-react';
 import { SidebarNav } from './sidebar-nav';
 import { Icon } from '@/app/icon';
-import { useUser, useAuth } from '@/firebase';
+import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
+import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
 import { AnimatedCodeIcon } from './animated-code-icon';
 import { useTranslation } from '@/hooks/use-translation';
@@ -36,10 +37,17 @@ function SidebarCloseButton() {
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
   const auth = useAuth();
   const { toast } = useToast();
   const router = useRouter();
+  const pathname = usePathname();
   const { t } = useTranslation('common');
+
+  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userProfile } = useDoc(userProfileRef);
+
+  const isAdmin = userProfile?.roleId === 'admin';
 
   const handleLogout = async () => {
     try {
@@ -82,6 +90,16 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             </div>
           ) : user ? (
             <div className="flex flex-col gap-2 w-full">
+              {isAdmin && (
+                 <Link href="/admin" className="w-full">
+                    <Button variant={pathname.startsWith('/admin') ? 'default' : 'ghost'} className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
+                        <Shield className="w-8 h-8" />
+                        <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
+                            <span className="font-medium">Admin Panel</span>
+                        </div>
+                    </Button>
+                </Link>
+              )}
               <Link href="/profile" className="w-full">
                 <Button variant="ghost" className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
                   <Avatar className="h-8 w-8">
@@ -91,7 +109,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
-                    <span className="font-medium">{user.displayName || user.email}</span>
+                    <span className="font-medium">{userProfile?.name || user.email}</span>
                     <span className="text-xs text-muted-foreground">{t('viewProfile')}</span>
                   </div>
                 </Button>

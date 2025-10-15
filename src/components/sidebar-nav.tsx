@@ -11,7 +11,6 @@ import {
   Users,
   ChevronDown,
   Cog,
-  Shield,
   Activity,
   GitCommitHorizontal,
 } from 'lucide-react';
@@ -26,8 +25,6 @@ import {
 } from '@/components/ui/sidebar';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState } from 'react';
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
 import { useTranslation } from '@/hooks/use-translation';
 
 const maintenanceLinks = [
@@ -40,19 +37,13 @@ const maintenanceLinks = [
 
 export function SidebarNav() {
   const pathname = usePathname();
-  const { user } = useUser();
-  const firestore = useFirestore();
   const { setOpenMobile, isMobile } = useSidebar();
   const { t } = useTranslation('sidebar');
 
-  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
-  const { data: userProfile } = useDoc(userProfileRef);
 
   const isMaintenanceActive = maintenanceLinks.some(link => pathname.startsWith(link.href));
   const [isMaintenanceOpen, setMaintenanceOpen] = useState(isMaintenanceActive);
   
-  const isAdmin = userProfile?.roleId === 'admin';
-
   const handleLinkClick = () => {
     if (isMobile) {
       setOpenMobile(false);
@@ -131,22 +122,6 @@ export function SidebarNav() {
           </Link>
         </SidebarMenuButton>
       </SidebarMenuItem>
-
-      {isAdmin && (
-        <SidebarMenuItem>
-            <SidebarMenuButton
-            asChild
-            isActive={pathname.startsWith('/admin')}
-            tooltip={t('adminPanel')}
-            onClick={handleLinkClick}
-            >
-            <Link href="/admin">
-                <Shield />
-                <span>{t('adminPanel')}</span>
-            </Link>
-            </SidebarMenuButton>
-        </SidebarMenuItem>
-      )}
     </SidebarMenu>
   );
 }
