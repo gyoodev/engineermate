@@ -46,7 +46,7 @@ export default function AdminPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">
-                        {(usersLoading && isAdmin) ? <Loader2 className="h-6 w-6 animate-spin" /> : users?.length || 0}
+                        {usersLoading && isAdmin ? <Loader2 className="h-6 w-6 animate-spin" /> : users?.length || 0}
                     </div>
                 </CardContent>
             </Card>

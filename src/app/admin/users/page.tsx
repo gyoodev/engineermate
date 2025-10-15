@@ -77,7 +77,7 @@ export default function AdminUsersPage() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {(isLoading && isAdmin) ? (
+                    {isLoading && isAdmin ? (
                         <TableRow>
                             <TableCell colSpan={5} className="h-24 text-center">
                                 <Loader2 className="h-8 w-8 animate-spin mx-auto" />
