@@ -5,18 +5,20 @@ import { Button } from '@/components/ui/button';
 import { PlusCircle, FileText, Book } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { referenceLibrary } from '@/lib/placeholder-data';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function AdminContentPage() {
   const { electrical, plc, safety } = referenceLibrary;
+  const { t } = useTranslation('admin.content');
   
   return (
     <Card>
         <CardHeader className="flex-row items-center justify-between">
             <div>
-                <CardTitle>Content Library Management</CardTitle>
-                <CardDescription>Manage the reference library content.</CardDescription>
+                <CardTitle>{t('title')}</CardTitle>
+                <CardDescription>{t('description')}</CardDescription>
             </div>
-            <Button size="sm"><PlusCircle className="mr-2"/> Add New Article</Button>
+            <Button size="sm"><PlusCircle className="mr-2"/> {t('addArticle')}</Button>
         </CardHeader>
         <CardContent>
             <Accordion type="single" collapsible className="w-full">
@@ -30,7 +32,7 @@ export default function AdminContentPage() {
                             {electrical.items.map(item => <li key={item.title}>{item.title}</li>)}
                         </ul>
                          <div className="mt-4">
-                            <Button variant="outline" size="sm">Edit Section</Button>
+                            <Button variant="outline" size="sm">{t('editSection')}</Button>
                         </div>
                     </AccordionContent>
                 </AccordionItem>
@@ -44,7 +46,7 @@ export default function AdminContentPage() {
                             {plc.items.map(item => <li key={item.title}>{item.title}</li>)}
                         </ul>
                         <div className="mt-4">
-                            <Button variant="outline" size="sm">Edit Section</Button>
+                            <Button variant="outline" size="sm">{t('editSection')}</Button>
                         </div>
                     </AccordionContent>
                 </AccordionItem>
@@ -58,7 +60,7 @@ export default function AdminContentPage() {
                             {safety.items.map(item => <li key={item.title}>{item.title}</li>)}
                         </ul>
                          <div className="mt-4">
-                            <Button variant="outline" size="sm">Edit Section</Button>
+                            <Button variant="outline" size="sm">{t('editSection')}</Button>
                         </div>
                     </AccordionContent>
                 </AccordionItem>

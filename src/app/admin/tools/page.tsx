@@ -3,35 +3,37 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Mail, DatabaseBackup, Trash2 } from 'lucide-react';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function AdminToolsPage() {
+  const { t } = useTranslation('admin.tools');
   return (
     <Card>
         <CardHeader>
-            <CardTitle>Site Tools</CardTitle>
-            <CardDescription>Access various administrative tools to manage the application.</CardDescription>
+            <CardTitle>{t('title')}</CardTitle>
+            <CardDescription>{t('description')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
             <div className="flex items-center justify-between p-4 border rounded-lg">
                 <div>
-                    <h3 className="font-semibold">Bulk Email Tool</h3>
-                    <p className="text-sm text-muted-foreground">Send an email to all registered users.</p>
+                    <h3 className="font-semibold">{t('bulkEmail')}</h3>
+                    <p className="text-sm text-muted-foreground">{t('bulkEmailDesc')}</p>
                 </div>
-                <Button><Mail className="mr-2"/> Send Email</Button>
+                <Button><Mail className="mr-2"/> {t('sendEmail')}</Button>
             </div>
              <div className="flex items-center justify-between p-4 border rounded-lg">
                 <div>
-                    <h3 className="font-semibold">Database Backup</h3>
-                    <p className="text-sm text-muted-foreground">Create a backup of the Firestore database.</p>
+                    <h3 className="font-semibold">{t('databaseBackup')}</h3>
+                    <p className="text-sm text-muted-foreground">{t('databaseBackupDesc')}</p>
                 </div>
-                <Button variant="outline"><DatabaseBackup className="mr-2"/> Create Backup</Button>
+                <Button variant="outline"><DatabaseBackup className="mr-2"/> {t('createBackup')}</Button>
             </div>
              <div className="flex items-center justify-between p-4 border rounded-lg bg-destructive/10 border-destructive/50">
                 <div>
-                    <h3 className="font-semibold text-destructive">Clear Community Data</h3>
-                    <p className="text-sm text-destructive/80">Permanently delete all community threads and comments. This action cannot be undone.</p>
+                    <h3 className="font-semibold text-destructive">{t('clearCommunity')}</h3>
+                    <p className="text-sm text-destructive/80">{t('clearCommunityDesc')}</p>
                 </div>
-                <Button variant="destructive"><Trash2 className="mr-2"/> Clear Data</Button>
+                <Button variant="destructive"><Trash2 className="mr-2"/> {t('clearData')}</Button>
             </div>
         </CardContent>
     </Card>

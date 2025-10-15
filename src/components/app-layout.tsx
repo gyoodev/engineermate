@@ -22,6 +22,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
 import { AnimatedCodeIcon } from './animated-code-icon';
+import { useTranslation } from '@/hooks/use-translation';
 
 function SidebarCloseButton() {
     const { setOpenMobile } = useSidebar();
@@ -38,6 +39,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const auth = useAuth();
   const { toast } = useToast();
   const router = useRouter();
+  const { t } = useTranslation('common');
 
   const handleLogout = async () => {
     try {
@@ -90,21 +92,21 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   </Avatar>
                   <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
                     <span className="font-medium">{user.displayName || user.email}</span>
-                    <span className="text-xs text-muted-foreground">View Profile</span>
+                    <span className="text-xs text-muted-foreground">{t('viewProfile')}</span>
                   </div>
                 </Button>
               </Link>
               <Button variant="outline" size="sm" onClick={handleLogout} className="w-full group-data-[collapsible=icon]:hidden">
-                <LogOut className="mr-2" /> Logout
+                <LogOut className="mr-2" /> {t('logout')}
               </Button>
             </div>
           ) : (
             <div className="flex flex-col gap-2 w-full group-data-[collapsible=icon]:hidden">
               <Link href="/login" passHref>
-                <Button className="w-full"><LogIn className="mr-2"/>Login</Button>
+                <Button className="w-full"><LogIn className="mr-2"/>{t('login')}</Button>
               </Link>
               <Link href="/register" passHref>
-                <Button variant="outline" className="w-full">Register</Button>
+                <Button variant="outline" className="w-full">{t('register')}</Button>
               </Link>
             </div>
           )}
@@ -122,15 +124,15 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </main>
         <footer className="p-6 border-t">
           <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center text-sm text-muted-foreground gap-4">
-            <p>&copy; {new Date().getFullYear()} EngineerMate. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} EngineerMate. {t('allRightsReserved')}</p>
             <a href="https://gk.dev" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
               <AnimatedCodeIcon />
-              Developed by GKDEV
+              {t('developedBy')}
             </a>
             <div className="flex gap-4">
-              <Link href="/faq" className="hover:text-primary">FAQ</Link>
-              <Link href="/privacy" className="hover:text-primary">Privacy Policy</Link>
-              <Link href="/terms" className="hover:text-primary">Terms of Use</Link>
+              <Link href="/faq" className="hover:text-primary">{t('faq')}</Link>
+              <Link href="/privacy" className="hover:text-primary">{t('privacyPolicy')}</Link>
+              <Link href="/terms" className="hover:text-primary">{t('termsOfUse')}</Link>
             </div>
           </div>
         </footer>

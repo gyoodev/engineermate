@@ -17,6 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { useTranslation } from '@/hooks/use-translation';
 
 const newCategorySchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters long.'),
@@ -27,6 +28,7 @@ function NewCategoryForm({ onFormSubmit }: { onFormSubmit: () => void }) {
   const [loading, setLoading] = useState(false);
   const firestore = useFirestore();
   const { toast } = useToast();
+  const { t } = useTranslation('admin.community');
 
   const form = useForm<z.infer<typeof newCategorySchema>>({
     resolver: zodResolver(newCategorySchema),
@@ -40,16 +42,12 @@ function NewCategoryForm({ onFormSubmit }: { onFormSubmit: () => void }) {
     setLoading(true);
     try {
       const categoriesCollection = collection(firestore, 'thread_categories');
-      // Create a URL-friendly ID from the name
       const id = values.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
       const newCategory = {
-        id, // Using the generated ID
+        id,
         name: values.name,
         description: values.description,
       };
-      // In a real app, you'd likely use setDoc with the custom ID
-      // For simplicity, we'll use addDoc and let Firestore generate one if needed,
-      // but the better approach is storing the document with the generated ID `id`.
       await addDocumentNonBlocking(categoriesCollection, newCategory);
       
       toast({ title: 'Success!', description: 'The new category has been created.' });
@@ -70,9 +68,9 @@ function NewCategoryForm({ onFormSubmit }: { onFormSubmit: () => void }) {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Category Name</FormLabel>
+              <FormLabel>{t('categoryName')}</FormLabel>
               <FormControl>
-                <Input placeholder="e.g., Motors" {...field} />
+                <Input placeholder={t('categoryNamePlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -83,16 +81,16 @@ function NewCategoryForm({ onFormSubmit }: { onFormSubmit: () => void }) {
           name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Description</FormLabel>
+              <FormLabel>{t('categoryDescription')}</FormLabel>
               <FormControl>
-                <Textarea placeholder="A brief description of the category." rows={3} {...field} />
+                <Textarea placeholder={t('categoryDescriptionPlaceholder')} rows={3} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
         <Button type="submit" disabled={loading} className="w-full">
-          {loading ? <Loader2 className="animate-spin" /> : 'Create Category'}
+          {loading ? <Loader2 className="animate-spin" /> : t('createCategory')}
         </Button>
       </form>
     </Form>
@@ -102,6 +100,7 @@ function NewCategoryForm({ onFormSubmit }: { onFormSubmit: () => void }) {
 
 function CategoryManager() {
     const firestore = useFirestore();
+    const { t } = useTranslation('admin.community');
     const [openNewCategory, setOpenNewCategory] = useState(false);
     const categoriesQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'thread_categories'), orderBy('name')) : null, [firestore]);
     const { data: categories, isLoading } = useCollection(categoriesQuery);
@@ -114,18 +113,18 @@ function CategoryManager() {
         <Card>
             <CardHeader className='flex-row items-center justify-between'>
                 <div>
-                    <CardTitle>Manage Categories</CardTitle>
-                    <CardDescription>Add, edit, or remove discussion categories.</CardDescription>
+                    <CardTitle>{t('manageCategories')}</CardTitle>
+                    <CardDescription>{t('manageCategoriesDesc')}</CardDescription>
                 </div>
                  <Dialog open={openNewCategory} onOpenChange={setOpenNewCategory}>
                     <DialogTrigger asChild>
-                        <Button size="sm"><PlusCircle className="mr-2"/> New Category</Button>
+                        <Button size="sm"><PlusCircle className="mr-2"/> {t('newCategory')}</Button>
                     </DialogTrigger>
                     <DialogContent>
                         <DialogHeader>
-                            <DialogTitle>Create New Category</DialogTitle>
+                            <DialogTitle>{t('newCategoryTitle')}</DialogTitle>
                             <DialogDescription>
-                                Add a new category for community discussions.
+                                {t('newCategoryDesc')}
                             </DialogDescription>
                         </DialogHeader>
                         <NewCategoryForm onFormSubmit={handleFormSubmit} />
@@ -139,9 +138,9 @@ function CategoryManager() {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Name</TableHead>
-                                <TableHead>Description</TableHead>
-                                <TableHead className="text-right">Actions</TableHead>
+                                <TableHead>{t('name')}</TableHead>
+                                <TableHead>{t('description')}</TableHead>
+                                <TableHead className="text-right">{t('actions')}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -150,7 +149,7 @@ function CategoryManager() {
                                     <TableCell className="font-medium">{category.name}</TableCell>
                                     <TableCell>{category.description}</TableCell>
                                     <TableCell className="text-right">
-                                        <Button variant="ghost" size="sm">Edit</Button>
+                                        <Button variant="ghost" size="sm">{t('edit')}</Button>
                                         <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive"><Trash2 className="w-4 h-4"/></Button>
                                     </TableCell>
                                 </TableRow>
@@ -164,16 +163,17 @@ function CategoryManager() {
 }
 
 function ThreadManager() {
-    // Placeholder for thread management UI
-    return <p>Thread management interface will be here. You'll be able to moderate and delete threads.</p>
+    const { t } = useTranslation('admin.community');
+    return <p>{t('threadManagement')}</p>
 }
 
 export default function AdminCommunityPage() {
+  const { t } = useTranslation('admin.community');
   return (
     <Tabs defaultValue="categories" className="w-full">
         <TabsList>
-            <TabsTrigger value="categories">Categories</TabsTrigger>
-            <TabsTrigger value="threads">Threads & Comments</TabsTrigger>
+            <TabsTrigger value="categories">{t('categories')}</TabsTrigger>
+            <TabsTrigger value="threads">{t('threads')}</TabsTrigger>
         </TabsList>
         <TabsContent value="categories" className="mt-4">
             <CategoryManager />

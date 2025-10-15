@@ -5,6 +5,7 @@ import { collection } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Users, MessageSquare, BookOpen, Loader2 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { useTranslation } from '@/hooks/use-translation';
 
 const data = [
   { name: 'Jan', users: 400, threads: 240 },
@@ -18,6 +19,7 @@ const data = [
 
 export default function AdminPage({ isAdmin }: { isAdmin: boolean }) {
     const firestore = useFirestore();
+    const { t } = useTranslation('admin.overview');
 
     const usersQuery = useMemoFirebase(() => (firestore && isAdmin) ? collection(firestore, 'users') : null, [firestore, isAdmin]);
     const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
@@ -30,42 +32,42 @@ export default function AdminPage({ isAdmin }: { isAdmin: boolean }) {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Total Users</CardTitle>
+                    <CardTitle className="text-sm font-medium">{t('totalUsers')}</CardTitle>
                     <Users className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">
                         {usersLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : users?.length || 0}
                     </div>
-                    <p className="text-xs text-muted-foreground">Registered users in the system</p>
+                    <p className="text-xs text-muted-foreground">{t('totalUsersDesc')}</p>
                 </CardContent>
             </Card>
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Community Threads</CardTitle>
+                    <CardTitle className="text-sm font-medium">{t('communityThreads')}</CardTitle>
                     <MessageSquare className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">
                         {threadsLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : threads?.length || 0}
                     </div>
-                    <p className="text-xs text-muted-foreground">Total discussion threads started</p>
+                    <p className="text-xs text-muted-foreground">{t('communityThreadsDesc')}</p>
                 </CardContent>
             </Card>
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Reference Articles</CardTitle>
+                    <CardTitle className="text-sm font-medium">{t('referenceArticles')}</CardTitle>
                     <BookOpen className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">12</div>
-                    <p className="text-xs text-muted-foreground">Articles in the content library</p>
+                    <p className="text-xs text-muted-foreground">{t('referenceArticlesDesc')}</p>
                 </CardContent>
             </Card>
         </div>
         <Card>
             <CardHeader>
-                <CardTitle>Growth Overview</CardTitle>
+                <CardTitle>{t('growthOverview')}</CardTitle>
             </CardHeader>
             <CardContent className="pl-2">
                 <ResponsiveContainer width="100%" height={350}>
@@ -80,8 +82,8 @@ export default function AdminPage({ isAdmin }: { isAdmin: boolean }) {
                             }}
                         />
                         <Legend />
-                        <Bar dataKey="users" fill="hsl(var(--primary))" name="New Users" radius={[4, 4, 0, 0]} />
-                        <Bar dataKey="threads" fill="hsl(var(--secondary))" name="New Threads" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="users" fill="hsl(var(--primary))" name={t('newUsers')} radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="threads" fill="hsl(var(--secondary))" name={t('newThreads')} radius={[4, 4, 0, 0]} />
                     </BarChart>
                 </ResponsiveContainer>
             </CardContent>

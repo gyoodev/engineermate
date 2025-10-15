@@ -10,13 +10,14 @@ import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/hooks/use-translation';
 
 const adminNavLinks = [
-  { href: '/admin', label: 'Overview', icon: Shield },
-  { href: '/admin/users', label: 'Users', icon: Users },
-  { href: '/admin/community', label: 'Community', icon: MessageSquare },
-  { href: '/admin/content', label: 'Content Library', icon: Library },
-  { href: '/admin/tools', label: 'Site Tools', icon: Wrench },
+  { href: '/admin', label: 'overview', icon: Shield },
+  { href: '/admin/users', label: 'users', icon: Users },
+  { href: '/admin/community', label: 'community', icon: MessageSquare },
+  { href: '/admin/content', label: 'content', icon: Library },
+  { href: '/admin/tools', label: 'tools', icon: Wrench },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -24,6 +25,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const firestore = useFirestore();
   const router = useRouter();
   const pathname = usePathname();
+  const { t } = useTranslation('admin.nav');
 
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
@@ -58,9 +60,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <PageHeader>
         <PageHeaderTitle>
           <Shield className="w-8 h-8 mr-2 inline-block" />
-          Admin Panel
+          {t('adminPanel')}
         </PageHeaderTitle>
-        <PageHeaderDescription>Manage users, content, and application settings from this dashboard.</PageHeaderDescription>
+        <PageHeaderDescription>{t('adminPanelDescription')}</PageHeaderDescription>
       </PageHeader>
       
       <div className="flex flex-col lg:flex-row gap-8">
@@ -72,7 +74,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     <Link href={link.href} key={link.href}>
                         <Button variant={isActive ? 'default' : 'ghost'} className="w-full justify-start">
                             <link.icon className="mr-2 h-4 w-4" />
-                            {link.label}
+                            {t(link.label)}
                         </Button>
                     </Link>
                 )

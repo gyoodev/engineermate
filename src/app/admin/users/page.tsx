@@ -15,6 +15,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useTranslation } from '@/hooks/use-translation';
 
 const roleVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
   user: 'secondary',
@@ -30,6 +31,7 @@ const roleNameMap: { [key: string]: string } = {
 
 export default function AdminUsersPage({ isAdmin }: { isAdmin: boolean }) {
     const firestore = useFirestore();
+    const { t } = useTranslation('admin.users');
     
     const usersQuery = useMemoFirebase(() => {
         if (firestore && isAdmin) {
@@ -43,8 +45,8 @@ export default function AdminUsersPage({ isAdmin }: { isAdmin: boolean }) {
   return (
     <Card>
         <CardHeader>
-            <CardTitle>User Management</CardTitle>
-            <CardDescription>A list of all users in the system.</CardDescription>
+            <CardTitle>{t('title')}</CardTitle>
+            <CardDescription>{t('description')}</CardDescription>
         </CardHeader>
         <CardContent>
             {usersLoading && !users ? (
@@ -55,11 +57,11 @@ export default function AdminUsersPage({ isAdmin }: { isAdmin: boolean }) {
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>User</TableHead>
-                            <TableHead>Email</TableHead>
-                            <TableHead>Role</TableHead>
-                            <TableHead>Job Type</TableHead>
-                            <TableHead><span className="sr-only">Actions</span></TableHead>
+                            <TableHead>{t('user')}</TableHead>
+                            <TableHead>{t('email')}</TableHead>
+                            <TableHead>{t('role')}</TableHead>
+                            <TableHead>{t('jobType')}</TableHead>
+                            <TableHead><span className="sr-only">{t('actions')}</span></TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -90,10 +92,10 @@ export default function AdminUsersPage({ isAdmin }: { isAdmin: boolean }) {
                                             </Button>
                                         </DropdownMenuTrigger>
                                         <DropdownMenuContent align="end">
-                                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                            <DropdownMenuItem>View Profile</DropdownMenuItem>
-                                            <DropdownMenuItem>Edit Role</DropdownMenuItem>
-                                            <DropdownMenuItem className="text-destructive">Delete User</DropdownMenuItem>
+                                            <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
+                                            <DropdownMenuItem>{t('viewProfile')}</DropdownMenuItem>
+                                            <DropdownMenuItem>{t('editRole')}</DropdownMenuItem>
+                                            <DropdownMenuItem className="text-destructive">{t('deleteUser')}</DropdownMenuItem>
                                         </DropdownMenuContent>
                                     </DropdownMenu>
                                 </TableCell>

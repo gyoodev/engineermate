@@ -1,4 +1,15 @@
 {
+  "common": {
+    "viewProfile": "View Profile",
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register",
+    "allRightsReserved": "All rights reserved.",
+    "developedBy": "Developed by GKDEV",
+    "faq": "FAQ",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfUse": "Terms of Use"
+  },
   "calculators": {
     "title": "Engineering Calculators",
     "description": "Quick and accurate tools for your daily engineering tasks.",
@@ -252,9 +263,9 @@
     }
   },
   "admin": {
-    "title": "Admin Panel",
-    "description": "Manage users, content, and application settings from this dashboard.",
     "nav": {
+      "adminPanel": "Admin Panel",
+      "adminPanelDescription": "Manage users, content, and application settings from this dashboard.",
       "overview": "Overview",
       "users": "Users",
       "community": "Community",
