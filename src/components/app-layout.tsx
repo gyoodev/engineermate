@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from './ui/button';
-import { User, LogOut, LogIn, X, Shield } from 'lucide-react';
+import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info } from 'lucide-react';
 import { SidebarNav } from './sidebar-nav';
 import { Icon } from '@/app/icon';
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -24,6 +24,8 @@ import { useRouter, usePathname } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
 import { AnimatedCodeIcon } from './animated-code-icon';
 import { useTranslation } from '@/hooks/use-translation';
+import { Alert, AlertDescription, AlertTitle } from './ui/alert';
+import { cn } from '@/lib/utils';
 
 function SidebarCloseButton() {
     const { setOpenMobile } = useSidebar();
@@ -33,6 +35,27 @@ function SidebarCloseButton() {
             <span className="sr-only">Close Sidebar</span>
         </Button>
     )
+}
+
+function SiteBanners({ settings }: { settings: any }) {
+    if (!settings) return null;
+
+    return (
+        <>
+            {settings.maintenanceMode && (
+                <div className="bg-destructive text-destructive-foreground text-center p-2 text-sm flex items-center justify-center gap-2">
+                    <AlertTriangle className="h-4 w-4" />
+                    Site is currently in maintenance mode. Some features may be unavailable.
+                </div>
+            )}
+             {settings.showNotification && settings.notificationMessage && (
+                <div className={cn("bg-blue-600 text-white text-center p-2 text-sm flex items-center justify-center gap-2", settings.maintenanceMode && "mt-0")}>
+                    <Info className="h-4 w-4" />
+                    {settings.notificationMessage}
+                </div>
+            )}
+        </>
+    );
 }
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
@@ -46,6 +69,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile } = useDoc(userProfileRef);
+
+  const appSettingsRef = useMemoFirebase(() => firestore ? doc(firestore, 'app_settings', 'general') : null, [firestore]);
+  const { data: appSettings } = useDoc(appSettingsRef);
 
   const isAdmin = userProfile?.roleId === 'admin';
 
@@ -74,7 +100,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <Link href="/" className='flex items-center gap-2'>
               <Icon className="w-8 h-8 text-primary" />
               <span className="text-lg font-semibold font-headline group-data-[collapsible=icon]:hidden">
-                EngineerMate
+                {appSettings?.siteName || 'EngineerMate'}
               </span>
             </Link>
             <SidebarCloseButton />
@@ -131,10 +157,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
+         <SiteBanners settings={appSettings} />
         <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 lg:h-[60px] lg:px-6">
           <SidebarTrigger className="md:hidden" />
           <div className="flex-1">
-             <h1 className="text-lg font-semibold font-headline">EngineerMate</h1>
+             <h1 className="text-lg font-semibold font-headline">{appSettings?.siteName || 'EngineerMate'}</h1>
           </div>
         </header>
         <main className="flex-1">
@@ -142,7 +169,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </main>
         <footer className="p-6 border-t">
           <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center text-sm text-muted-foreground gap-4">
-            <p>&copy; {new Date().getFullYear()} EngineerMate. {t('allRightsReserved')}</p>
+            <p>&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>
             <a href="https://gk.dev" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
               <AnimatedCodeIcon />
               {t('developedBy')}

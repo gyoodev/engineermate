@@ -5,7 +5,7 @@ import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { doc } from 'firebase/firestore';
-import { Loader2, Shield, Users, MessageSquare, Library, Wrench } from 'lucide-react';
+import { Loader2, Shield, Users, MessageSquare, Library, Wrench, Settings } from 'lucide-react';
 import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,7 @@ const adminNavLinks = [
   { href: '/admin/users', label: 'users', icon: Users },
   { href: '/admin/community', label: 'community', icon: MessageSquare },
   { href: '/admin/content', label: 'content', icon: Library },
+  { href: '/admin/settings', label: 'settings', icon: Settings },
   { href: '/admin/tools', label: 'tools', icon: Wrench },
 ];
 

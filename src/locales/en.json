@@ -271,7 +271,8 @@
       "users": "Users",
       "community": "Community",
       "content": "Content Library",
-      "tools": "Site Tools"
+      "tools": "Site Tools",
+      "settings": "Site Settings"
     },
     "overview": {
       "totalUsers": "Total Users",
@@ -299,7 +300,7 @@
     },
     "community": {
         "categories": "Categories",
-        "threads": "Threads & Comments",
+        "threads": "Threads",
         "manageCategories": "Manage Categories",
         "manageCategoriesDesc": "Add, edit, or remove main and sub-categories for discussions.",
         "newCategory": "New Category",
@@ -340,6 +341,28 @@
         "clearCommunity": "Clear Community Data",
         "clearCommunityDesc": "Permanently delete all community threads and comments. This action cannot be undone.",
         "clearData": "Clear Data"
+    },
+    "settings": {
+      "title": "Site Settings",
+      "description": "Manage global site settings, metadata, and notifications.",
+      "generalTitle": "General Settings",
+      "siteName": "Site Name",
+      "siteDescription": "Site Description",
+      "metaTags": "Meta Tags (comma-separated)",
+      "metaTagsPlaceholder": "e.g., engineering, electrical, maintenance",
+      "siteAuthor": "Site Author",
+      "adminEmail": "Administrator Email",
+      "maintenanceTitle": "Site Banners",
+      "maintenanceMode": "Enable Maintenance Mode",
+      "maintenanceModeDesc": "Displays a site-wide banner informing users of maintenance.",
+      "notificationTitle": "Site-wide Notification",
+      "showNotification": "Show Site Notification",
+      "showNotificationDesc": "Displays a dismissible notification banner at the top of the site.",
+      "notificationMessage": "Notification Message",
+      "notificationMessagePlaceholder": "Enter a short message for the notification banner...",
+      "saveChanges": "Save Changes",
+      "successToastTitle": "Settings Saved",
+      "successToastDesc": "Your changes to the site settings have been saved successfully."
     }
   },
   "cookies": {

@@ -233,6 +233,50 @@
         "authorId",
         "threadId"
       ]
+    },
+    "AppSettings": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AppSettings",
+      "type": "object",
+      "description": "Stores global settings for the EngineerMate application.",
+      "properties": {
+        "siteName": {
+          "type": "string",
+          "description": "The public name of the site."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short description of the site for SEO purposes."
+        },
+        "metaTags": {
+          "type": "string",
+          "description": "Comma-separated keywords for SEO."
+        },
+        "siteAuthor": {
+          "type": "string",
+          "description": "The author or owning entity of the site."
+        },
+        "adminEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "The public contact email for the site administrator."
+        },
+        "maintenanceMode": {
+          "type": "boolean",
+          "description": "If true, a site-wide maintenance banner is displayed."
+        },
+        "showNotification": {
+          "type": "boolean",
+          "description": "If true, the site-wide notification message is displayed."
+        },
+        "notificationMessage": {
+          "type": "string",
+          "description": "The content of the site-wide notification."
+        }
+      },
+      "required": [
+        "siteName"
+      ]
     }
   },
   "auth": {
@@ -264,8 +308,10 @@
     "/thread_categories/{categoryId}": {
       "schema": "ThreadCategory",
       "description": "Stores categories for community discussion threads."
+    },
+    "/app_settings/general": {
+        "schema": "AppSettings",
+        "description": "Stores global application settings in a single document."
     }
   }
 }
-
-    
