@@ -10,6 +10,7 @@ import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/hooks/use-translation';
+import { AdminProvider } from '@/context/admin-context';
 
 const adminNavLinks = [
   { href: '/admin', label: 'overview', icon: Shield },
@@ -55,35 +56,37 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <PageHeader>
-        <PageHeaderTitle>
-          <Shield className="w-8 h-8 mr-2 inline-block" />
-          {t('adminPanel')}
-        </PageHeaderTitle>
-        <PageHeaderDescription>{t('adminPanelDescription')}</PageHeaderDescription>
-      </PageHeader>
-      
-      <div className="flex flex-col lg:flex-row gap-8">
-        <aside className="lg:w-1/4 xl:w-1/5">
-          <nav className="flex flex-col gap-2">
-            {adminNavLinks.map(link => {
-                const isActive = pathname === link.href;
-                return (
-                    <Link href={link.href} key={link.href}>
-                        <Button variant={isActive ? 'default' : 'ghost'} className="w-full justify-start">
-                            <link.icon className="mr-2 h-4 w-4" />
-                            {t(link.label)}
-                        </Button>
-                    </Link>
-                )
-            })}
-          </nav>
-        </aside>
-        <main className="flex-1 lg:w-3/4 xl:w-4/5">
-          {React.cloneElement(children as React.ReactElement, { isAdmin })}
-        </main>
-      </div>
-    </div>
+    <AdminProvider isAdmin={isAdmin}>
+        <div className="container mx-auto px-4 py-8">
+        <PageHeader>
+            <PageHeaderTitle>
+            <Shield className="w-8 h-8 mr-2 inline-block" />
+            {t('adminPanel')}
+            </PageHeaderTitle>
+            <PageHeaderDescription>{t('adminPanelDescription')}</PageHeaderDescription>
+        </PageHeader>
+        
+        <div className="flex flex-col lg:flex-row gap-8">
+            <aside className="lg:w-1/4 xl:w-1/5">
+            <nav className="flex flex-col gap-2">
+                {adminNavLinks.map(link => {
+                    const isActive = pathname === link.href;
+                    return (
+                        <Link href={link.href} key={link.href}>
+                            <Button variant={isActive ? 'default' : 'ghost'} className="w-full justify-start">
+                                <link.icon className="mr-2 h-4 w-4" />
+                                {t(link.label)}
+                            </Button>
+                        </Link>
+                    )
+                })}
+            </nav>
+            </aside>
+            <main className="flex-1 lg:w-3/4 xl:w-4/5">
+                {children}
+            </main>
+        </div>
+        </div>
+    </AdminProvider>
   );
 }

@@ -16,6 +16,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useTranslation } from '@/hooks/use-translation';
+import { useAdmin } from '@/context/admin-context';
 
 const roleVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
   user: 'secondary',
@@ -29,8 +30,9 @@ const roleNameMap: { [key: string]: string } = {
     admin: 'Admin',
   };
 
-export default function AdminUsersPage({ isAdmin }: { isAdmin: boolean }) {
+export default function AdminUsersPage() {
     const firestore = useFirestore();
+    const { isAdmin } = useAdmin();
     const { t } = useTranslation('admin.users');
     
     const usersQuery = useMemoFirebase(() => {

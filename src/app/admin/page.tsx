@@ -6,6 +6,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Users, MessageSquare, BookOpen, Loader2 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { useTranslation } from '@/hooks/use-translation';
+import { useAdmin } from '@/context/admin-context';
 
 const data = [
   { name: 'Jan', users: 400, threads: 240 },
@@ -17,8 +18,9 @@ const data = [
 ];
 
 
-export default function AdminPage({ isAdmin }: { isAdmin: boolean }) {
+export default function AdminPage() {
     const firestore = useFirestore();
+    const { isAdmin } = useAdmin();
     const { t } = useTranslation('admin.overview');
 
     const usersQuery = useMemoFirebase(() => (firestore && isAdmin) ? collection(firestore, 'users') : null, [firestore, isAdmin]);
