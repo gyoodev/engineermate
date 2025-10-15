@@ -60,7 +60,7 @@ export default function AdminPaymentsPage() {
     return query(collection(firestore, 'payments'), orderBy('createdDate', 'desc'));
   }, [firestore, isAdmin]);
 
-  const { data: payments, isLoading } = useCollection(paymentsQuery);
+  const { data: payments, isLoading, error } = useCollection(paymentsQuery);
 
   if (!isAdmin) {
     return (
@@ -73,6 +73,79 @@ export default function AdminPaymentsPage() {
       </Alert>
     );
   }
+
+  const renderContent = () => {
+    if (isLoading) {
+      return (
+        <TableRow>
+          <TableCell colSpan={6} className="h-24 text-center">
+            <Loader2 className="mx-auto h-8 w-8 animate-spin" />
+          </TableCell>
+        </TableRow>
+      );
+    }
+    
+    if (error) {
+       return (
+            <TableRow>
+                <TableCell colSpan={6}>
+                    <Alert variant="destructive">
+                        <AlertCircle className="h-4 w-4" />
+                        <AlertTitle>Error Loading Payments</AlertTitle>
+                        <AlertDescription>
+                            Could not load payments. You may not have the required permissions.
+                        </AlertDescription>
+                    </Alert>
+                </TableCell>
+            </TableRow>
+        );
+    }
+
+    if (payments && payments.length > 0) {
+      return payments.map((payment) => {
+        const StatusIcon = statusIconMap[payment.status] || AlertCircle;
+        return (
+          <TableRow key={payment.id}>
+            <TableCell>
+              <UserCell userId={payment.userId} />
+            </TableCell>
+            <TableCell>{(payment.amount / 100).toLocaleString('en-US', { style: 'currency', currency: payment.currency })}</TableCell>
+            <TableCell>
+              <Badge variant={statusVariantMap[payment.status] || 'secondary'}>
+                <StatusIcon className="w-3 h-3 mr-1.5" />
+                {t(`statuses.${payment.status}`)}
+              </Badge>
+            </TableCell>
+            <TableCell>{payment.createdDate ? new Date(payment.createdDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
+            <TableCell className="font-mono text-xs">{payment.id}</TableCell>
+            <TableCell>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button aria-haspopup="true" size="icon" variant="ghost">
+                    <MoreHorizontal className="h-4 w-4" />
+                    <span className="sr-only">{t('toggleMenu')}</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
+                  <DropdownMenuItem>{t('viewDetails')}</DropdownMenuItem>
+                  <DropdownMenuItem>{t('issueRefund')}</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </TableCell>
+          </TableRow>
+        );
+      });
+    }
+
+    return (
+      <TableRow>
+        <TableCell colSpan={6} className="h-24 text-center">
+          No payments found in the database.
+        </TableCell>
+      </TableRow>
+    );
+  };
 
   return (
     <Card>
@@ -96,54 +169,7 @@ export default function AdminPaymentsPage() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-                {(isLoading && isAdmin) ? (
-                    <TableRow>
-                        <TableCell colSpan={6} className="h-24 text-center">
-                            <Loader2 className="mx-auto h-8 w-8 animate-spin" />
-                        </TableCell>
-                    </TableRow>
-                ) : payments && payments.length > 0 ? (
-                  payments.map((payment) => {
-                      const StatusIcon = statusIconMap[payment.status] || AlertCircle;
-                      return (
-                          <TableRow key={payment.id}>
-                              <TableCell>
-                                  <UserCell userId={payment.userId} />
-                              </TableCell>
-                              <TableCell>{(payment.amount / 100).toLocaleString('en-US', { style: 'currency', currency: payment.currency })}</TableCell>
-                              <TableCell>
-                                  <Badge variant={statusVariantMap[payment.status] || 'secondary'}>
-                                      <StatusIcon className="w-3 h-3 mr-1.5" />
-                                      {t(`statuses.${payment.status}`)}
-                                  </Badge>
-                              </TableCell>
-                              <TableCell>{payment.createdDate ? new Date(payment.createdDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
-                              <TableCell className="font-mono text-xs">{payment.id}</TableCell>
-                              <TableCell>
-                                  <DropdownMenu>
-                                      <DropdownMenuTrigger asChild>
-                                          <Button aria-haspopup="true" size="icon" variant="ghost">
-                                              <MoreHorizontal className="h-4 w-4" />
-                                              <span className="sr-only">{t('toggleMenu')}</span>
-                                          </Button>
-                                      </DropdownMenuTrigger>
-                                      <DropdownMenuContent align="end">
-                                          <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
-                                          <DropdownMenuItem>{t('viewDetails')}</DropdownMenuItem>
-                                          <DropdownMenuItem>{t('issueRefund')}</DropdownMenuItem>
-                                      </DropdownMenuContent>
-                                  </DropdownMenu>
-                              </TableCell>
-                          </TableRow>
-                      )
-                  })
-                ) : (
-                    <TableRow>
-                        <TableCell colSpan={6} className="h-24 text-center">
-                            No payments found in the database.
-                        </TableCell>
-                    </TableRow>
-                )}
+              {renderContent()}
             </TableBody>
         </Table>
       </CardContent>
