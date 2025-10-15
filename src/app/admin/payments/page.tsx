@@ -1,15 +1,16 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useFirestore } from '@/firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { useAdmin } from '@/context/admin-context';
+import { collection, addDoc, serverTimestamp, query, orderBy } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { CreditCard, PlusCircle, Loader2 } from 'lucide-react';
+import { CreditCard, PlusCircle, Loader2, AlertCircle, MoreHorizontal } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
@@ -17,6 +18,9 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Badge } from '@/components/ui/badge';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
 const newPaymentSchema = z.object({
   userId: z.string().min(1, 'User ID is required.'),
@@ -99,10 +103,36 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
   );
 }
 
+const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
+  succeeded: 'default',
+  pending: 'secondary',
+  failed: 'destructive',
+};
 
 export default function AdminPaymentsPage() {
   const { t } = useTranslation('admin.payments');
+  const { isAdmin } = useAdmin();
+  const firestore = useFirestore();
   const [open, setOpen] = useState(false);
+
+  const paymentsQuery = useMemoFirebase(() => {
+    if (!firestore || !isAdmin) return null;
+    return query(collection(firestore, 'payments'), orderBy('createdDate', 'desc'));
+  }, [firestore, isAdmin]);
+
+  const { data: payments, isLoading, error } = useCollection(paymentsQuery);
+
+  if (!isAdmin && !isLoading) {
+    return (
+        <Alert variant="destructive">
+            <AlertCircle className="h-4 w-4" />
+            <AlertTitle>Permission Denied</AlertTitle>
+            <AlertDescription>
+                You do not have the required permissions to view this page.
+            </AlertDescription>
+        </Alert>
+    );
+  }
 
   return (
     <Card>
@@ -132,6 +162,15 @@ export default function AdminPaymentsPage() {
         </div>
       </CardHeader>
       <CardContent>
+        {error && (
+            <Alert variant="destructive" className="mb-4">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Error Loading Payments</AlertTitle>
+                <AlertDescription>
+                    Could not load payments. You may not have the required permissions.
+                </AlertDescription>
+            </Alert>
+        )}
         <Table>
             <TableHeader>
                 <TableRow>
@@ -144,11 +183,39 @@ export default function AdminPaymentsPage() {
                 </TableRow>
             </TableHeader>
             <TableBody>
-              <TableRow>
-                  <TableCell colSpan={6} className="h-24 text-center">
-                    No payments to display.
-                  </TableCell>
-              </TableRow>
+              {isLoading ? (
+                  <TableRow>
+                    <TableCell colSpan={6} className="h-24 text-center">
+                      <Loader2 className="mx-auto h-8 w-8 animate-spin" />
+                    </TableCell>
+                  </TableRow>
+              ) : payments && payments.length > 0 ? (
+                payments.map((payment) => (
+                    <TableRow key={payment.id}>
+                        <TableCell className="font-medium truncate max-w-xs">{payment.userId}</TableCell>
+                        <TableCell>{new Intl.NumberFormat('en-US', { style: 'currency', currency: payment.currency }).format(payment.amount / 100)}</TableCell>
+                        <TableCell><Badge variant={statusVariantMap[payment.status] || 'default'}>{t(`statuses.${payment.status}`)}</Badge></TableCell>
+                        <TableCell>{payment.createdDate?.toDate().toLocaleDateString()}</TableCell>
+                        <TableCell className="font-code truncate max-w-[100px]">{payment.id}</TableCell>
+                        <TableCell className="text-right">
+                          <DropdownMenu>
+                              <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreHorizontal /></Button></DropdownMenuTrigger>
+                              <DropdownMenuContent>
+                                  <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
+                                  <DropdownMenuItem>{t('viewDetails')}</DropdownMenuItem>
+                                  <DropdownMenuItem className="text-destructive">{t('issueRefund')}</DropdownMenuItem>
+                              </DropdownMenuContent>
+                          </DropdownMenu>
+                        </TableCell>
+                    </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                    <TableCell colSpan={6} className="h-24 text-center">
+                      No payments to display.
+                    </TableCell>
+                </TableRow>
+              )}
             </TableBody>
         </Table>
       </CardContent>
