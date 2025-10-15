@@ -61,29 +61,43 @@ export function useLanguage() {
 }
 
 export function useTranslation(namespace: string) {
-     const context = useContext(LanguageContext);
+    const context = useContext(LanguageContext);
     if (context === undefined) {
         throw new Error('useTranslation must be used within a LanguageProvider');
     }
-    
-    const t = (key: string, options?: { [key: string]: string | number }) => {
-        const keyParts = key.split('.');
-        let translation = translations[context.language]?.[namespace];
-         try {
-            for(const part of keyParts) {
+
+    const getTranslationValue = (lang: string, fullKey: string) => {
+        const keyParts = fullKey.split('.');
+        let translation = translations[lang];
+        try {
+            for (const part of keyParts) {
                 translation = translation[part];
             }
-
-            if (options && typeof translation === 'string') {
-                return Object.entries(options).reduce((acc, [key, value]) => {
-                    return acc.replace(`{{${key}}}`, String(value));
-                }, translation);
-            }
-
-            return translation || `${namespace}.${key}`;
+            return translation;
         } catch (error) {
-            return `${namespace}.${key}`;
+            return undefined;
         }
+    };
+    
+    const t = (key: string, options?: { [key: string]: string | number }) => {
+        const fullKey = `${namespace}.${key}`;
+        
+        let translation = getTranslationValue(context.language, fullKey);
+
+        // Fallback to English if translation is missing in the current language
+        if (translation === undefined && context.language !== 'en') {
+            translation = getTranslationValue('en', fullKey);
+        }
+
+        const finalTranslation = translation || fullKey;
+
+        if (options && typeof finalTranslation === 'string') {
+            return Object.entries(options).reduce((acc, [optKey, value]) => {
+                return acc.replace(`{{${optKey}}}`, String(value));
+            }, finalTranslation);
+        }
+
+        return finalTranslation;
     }
 
     return { t, lang: context.language };
