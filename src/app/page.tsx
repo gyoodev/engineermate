@@ -14,17 +14,8 @@ import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
 import { useTranslation } from '@/hooks/use-translation';
+import { calculators } from '@/lib/app-data';
 
-
-const calculators = [
-  { name: "ohmsLaw", icon: Bolt, description: 'voltageCurrentResistance', href: '/tools/ohms-law' },
-  { name: 'cableSizing', icon: Cable, description: 'calculateRequiredCableGauge', href: '/tools/cable-sizing' },
-  { name: 'powerFactor', icon: Scaling, description: 'improveSystemEfficiency', href: '/tools/power-factor' },
-  { name: 'threePhasePower', icon: Zap, description: 'kwKvaAndPowerCalculations', href: '/tools/three-phase-power' },
-  { name: 'motorCurrent', icon: Gauge, description: 'fullLoadCurrentEstimations', href: '/tools/motor-current' },
-  { name: 'plcIoAddressing', icon: Cpu, description: 'convertAddressesFormats', href: '/tools/plc-io' },
-  { name: 'unitConverter', icon: Repeat, description: 'pressureLengthTempMore', href: '/tools/unit-converter' },
-];
 
 export default function HomePage() {
   const { t } = useTranslation('calculators');

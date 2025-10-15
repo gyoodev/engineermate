@@ -4,6 +4,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Button } from '@/components/ui/button';
 import { Mail, DatabaseBackup, Trash2, Calculator } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import Link from 'next/link';
 
 export default function AdminToolsPage() {
   const { t } = useTranslation('admin.tools');
@@ -19,7 +20,11 @@ export default function AdminToolsPage() {
                     <h3 className="font-semibold">{t('calculatorManagement')}</h3>
                     <p className="text-sm text-muted-foreground">{t('calculatorManagementDesc')}</p>
                 </div>
-                <Button variant="outline"><Calculator className="mr-2"/> {t('manage')}</Button>
+                <Button asChild variant="outline">
+                    <Link href="/admin/tools/calculators">
+                        <Calculator className="mr-2"/> {t('manage')}
+                    </Link>
+                </Button>
             </div>
             <div className="flex items-center justify-between p-4 border rounded-lg">
                 <div>

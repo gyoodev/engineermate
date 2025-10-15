@@ -277,6 +277,23 @@
       "required": [
         "siteName"
       ]
+    },
+     "CalculatorSetting": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CalculatorSetting",
+      "type": "object",
+      "description": "Represents the settings for a single calculator or tool.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for the tool, matching its name (e.g., 'ohmsLaw')."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether the calculator is enabled and visible to users."
+        }
+      },
+      "required": ["id", "enabled"]
     }
   },
   "auth": {
@@ -310,8 +327,12 @@
       "description": "Stores categories for community discussion threads."
     },
     "/app_settings/general": {
-        "schema": "AppSettings",
-        "description": "Stores global application settings in a single document."
+      "schema": "AppSettings",
+      "description": "Stores global application settings in a single document."
+    },
+    "/calculator_settings/{toolId}": {
+      "schema": "CalculatorSetting",
+      "description": "Stores visibility settings for individual calculators and tools."
     }
   }
 }

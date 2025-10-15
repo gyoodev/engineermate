@@ -365,6 +365,49 @@
           "saveChanges": "Запазване на промените",
           "successToastTitle": "Настройките са запазени",
           "successToastDesc": "Вашите промени в настройките на сайта са запазени успешно."
+        },
+        "calculators": {
+            "title": "Управление на калкулатори и инструменти",
+            "description": "Активирайте или деактивирайте конкретни калкулатори и инструменти в сайта.",
+            "backToTools": "Обратно към инструментите на сайта",
+            "calculatorNames": {
+                "ohmsLaw": "Закон на Ом",
+                "cableSizing": "Оразмеряване на кабели",
+                "powerFactor": "Фактор на мощността",
+                "threePhasePower": "Трифазна мощност",
+                "motorCurrent": "Ток на двигателя",
+                "plcIoAddressing": "Адресиране на PLC I/O",
+                "unitConverter": "Конвертор на единици",
+                "beltAndPulley": "Скорост на ремък и ролка",
+                "pumpFlowAndEfficiency": "Дебит и ефективност на помпа",
+                "bearingLife": "Живот на лагер (L10)",
+                "motorRPMCalculator": "Калкулатор на обороти на двигател",
+                "vibrationAnalysis": "Вибрационен анализ",
+                "shaftAlignment": "Центровка на валове"
+            },
+            "calculatorDescriptions": {
+                "voltageCurrentResistance": "Калкулатор по закона на Ом.",
+                "calculateRequiredCableGauge": "Инструмент за оразмеряване на кабели.",
+                "improveSystemEfficiency": "Калкулатор за корекция на фактора на мощността.",
+                "kwKvaAndPowerCalculations": "Изчисления на трифазна мощност.",
+                "fullLoadCurrentEstimations": "Оценка на тока при пълно натоварване на двигател.",
+                "convertAddressesFormats": "Конвертор на формати на PLC адреси.",
+                "pressureLengthTempMore": "Общ конвертор на единици.",
+                "calculateSpeedAndRatios": "Изчисления на скоростта на ремък и ролка.",
+                "analyzePumpPerformance": "Анализ на дебит и ефективност на помпа.",
+                "estimateBearingLifespan": "Оценка на живота L10 на лагер.",
+                "determineMotorSpeed": "Изчисляване на обороти на двигател.",
+                "identifyPotentialIssues": "Инструмент за вибрационен анализ.",
+                "calculateAndCorrectMisalignment": "Изчисляване на центровка на валове."
+            },
+            "toast": {
+                "successTitle": "Настройката е запазена",
+                "successDescription": "'{{toolName}}' беше {{status}}.",
+                "enabled": "активиран",
+                "disabled": "деактивиран",
+                "errorTitle": "Грешка при запазване на настройката",
+                "errorDescription": "Неуспешно запазване на настройката. Моля, опитайте отново."
+            }
         }
     },
     "cookies": {

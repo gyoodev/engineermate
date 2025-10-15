@@ -341,7 +341,7 @@
         "clearCommunity": "Clear Community Data",
         "clearCommunityDesc": "Permanently delete all community threads and comments. This action cannot be undone.",
         "clearData": "Clear Data",
-        "calculatorManagement": "Manage Calculators &amp; Converters",
+        "calculatorManagement": "Manage Calculators & Converters",
         "calculatorManagementDesc": "Enable, disable, or configure the calculators available on the site.",
         "manage": "Manage"
     },
@@ -366,6 +366,49 @@
       "saveChanges": "Save Changes",
       "successToastTitle": "Settings Saved",
       "successToastDesc": "Your changes to the site settings have been saved successfully."
+    },
+    "calculators": {
+      "title": "Manage Calculators & Tools",
+      "description": "Enable or disable specific calculators and tools across the site.",
+      "backToTools": "Back to Site Tools",
+      "calculatorNames": {
+        "ohmsLaw": "Ohm's Law",
+        "cableSizing": "Cable Sizing",
+        "powerFactor": "Power Factor",
+        "threePhasePower": "Three-Phase Power",
+        "motorCurrent": "Motor Current",
+        "plcIoAddressing": "PLC I/O Addressing",
+        "unitConverter": "Unit Converter",
+        "beltAndPulley": "Belt & Pulley Speed",
+        "pumpFlowAndEfficiency": "Pump Flow & Efficiency",
+        "bearingLife": "Bearing Life (L10)",
+        "motorRPMCalculator": "Motor RPM Calculator",
+        "vibrationAnalysis": "Vibration Analysis",
+        "shaftAlignment": "Shaft Alignment"
+      },
+      "calculatorDescriptions": {
+        "voltageCurrentResistance": "Ohm's Law calculator.",
+        "calculateRequiredCableGauge": "Cable sizing tool.",
+        "improveSystemEfficiency": "Power factor correction calculator.",
+        "kwKvaAndPowerCalculations": "Three-phase power calculations.",
+        "fullLoadCurrentEstimations": "Motor full load current estimation.",
+        "convertAddressesFormats": "PLC address format converter.",
+        "pressureLengthTempMore": "General unit converter.",
+        "calculateSpeedAndRatios": "Belt and pulley speed calculations.",
+        "analyzePumpPerformance": "Pump flow and efficiency analysis.",
+        "estimateBearingLifespan": "Bearing L10 life estimation.",
+        "determineMotorSpeed": "Motor RPM calculation.",
+        "identifyPotentialIssues": "Vibration analysis tool.",
+        "calculateAndCorrectMisalignment": "Shaft alignment calculation."
+      },
+      "toast": {
+        "successTitle": "Setting Saved",
+        "successDescription": "{{toolName}} has been {{status}}.",
+        "enabled": "enabled",
+        "disabled": "disabled",
+        "errorTitle": "Error Saving Setting",
+        "errorDescription": "Could not save the setting. Please try again."
+      }
     }
   },
   "cookies": {
