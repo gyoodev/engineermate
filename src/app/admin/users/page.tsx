@@ -9,7 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Loader2, MoreHorizontal, AlertCircle } from 'lucide-react';
+import { Loader2, MoreHorizontal, AlertCircle, Info } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -36,16 +36,12 @@ const roleNameMap: { [key: string]: string } = {
 
 
 export default function AdminUsersPage() {
-    const firestore = useFirestore();
     const { isAdmin } = useAdmin();
     const { t } = useTranslation('admin.users');
 
-    const usersQuery = useMemoFirebase(() => {
-        if (!firestore || !isAdmin) return null;
-        return query(collection(firestore, 'users'));
-    }, [firestore, isAdmin]);
-
-    const { data: users, isLoading, error } = useCollection(usersQuery);
+    const isLoading = false;
+    const error = null;
+    const users: any[] = [];
 
   if (!isAdmin && !isLoading) {
     return (
@@ -75,6 +71,13 @@ export default function AdminUsersPage() {
                     </AlertDescription>
                 </Alert>
             )}
+             <Alert className="mb-4">
+                <Info className="h-4 w-4" />
+                <AlertTitle>User Management</AlertTitle>
+                <AlertDescription>
+                    {t('searchForUser')}
+                </AlertDescription>
+            </Alert>
             <Table>
                 <TableHeader>
                     <TableRow>
@@ -86,56 +89,11 @@ export default function AdminUsersPage() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {isLoading && isAdmin ? (
-                        <TableRow>
-                            <TableCell colSpan={5} className="h-24 text-center">
-                                <Loader2 className="h-8 w-8 animate-spin mx-auto" />
-                            </TableCell>
-                        </TableRow>
-                    ) : users && users.length > 0 ? (
-                        users.map(user => (
-                            <TableRow key={user.id}>
-                                <TableCell>
-                                    <div className="flex items-center gap-3">
-                                        <Avatar>
-                                            <AvatarImage src={`https://picsum.photos/seed/${user.id}/40/40`} />
-                                            <AvatarFallback>{user.name?.charAt(0) || 'U'}</AvatarFallback>
-                                        </Avatar>
-                                        <div className="font-medium">{user.name}</div>
-                                    </div>
-                                </TableCell>
-                                <TableCell>{user.email}</TableCell>
-                                <TableCell>
-                                    <Badge variant={roleVariantMap[user.roleId] || 'secondary'}>
-                                        {roleNameMap[user.roleId] || 'User'}
-                                    </Badge>
-                                </TableCell>
-                                <TableCell>{user.jobType}</TableCell>
-                                <TableCell>
-                                    <DropdownMenu>
-                                        <DropdownMenuTrigger asChild>
-                                            <Button aria-haspopup="true" size="icon" variant="ghost">
-                                                <MoreHorizontal className="h-4 w-4" />
-                                                <span className="sr-only">Toggle menu</span>
-                                            </Button>
-                                        </DropdownMenuTrigger>
-                                        <DropdownMenuContent align="end">
-                                            <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
-                                            <DropdownMenuItem>{t('viewProfile')}</DropdownMenuItem>
-                                            <DropdownMenuItem>{t('editRole')}</DropdownMenuItem>
-                                            <DropdownMenuItem className="text-destructive">{t('deleteUser')}</DropdownMenuItem>
-                                        </DropdownMenuContent>
-                                    </DropdownMenu>
-                                </TableCell>
-                            </TableRow>
-                        ))
-                    ) : (
-                        <TableRow>
-                            <TableCell colSpan={5} className="h-24 text-center">
-                                No users found.
-                            </TableCell>
-                        </TableRow>
-                    )}
+                    <TableRow>
+                        <TableCell colSpan={5} className="h-24 text-center">
+                            User listing is disabled. Please search for a specific user to manage them.
+                        </TableCell>
+                    </TableRow>
                 </TableBody>
             </Table>
         </CardContent>

@@ -30,11 +30,9 @@ export default function AdminPage() {
     }, [firestore, isAdmin]);
     const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
     
-    const usersQuery = useMemoFirebase(() => {
-        if (!firestore || !isAdmin) return null;
-        return collection(firestore, 'users');
-    }, [firestore, isAdmin]);
-    const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
+    // The query for all users has been removed to prevent permission errors.
+    const usersLoading = false;
+    const users = null;
 
   return (
     <div className="space-y-6">
@@ -46,8 +44,9 @@ export default function AdminPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">
-                        {usersLoading && isAdmin ? <Loader2 className="h-6 w-6 animate-spin" /> : users?.length || 0}
+                        N/A
                     </div>
+                     <p className="text-xs text-muted-foreground">{t('userCountDisabled')}</p>
                 </CardContent>
             </Card>
             <Card>

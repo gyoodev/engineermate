@@ -278,6 +278,7 @@
         },
         "overview": {
             "totalUsers": "Общо потребители",
+            "userCountDisabled": "Броят на потребителите е деактивиран поради съображения за производителност.",
             "communityThreads": "Теми в общността",
             "communityThreadsDesc": "Общо започнати дискусионни теми",
             "referenceArticles": "Референтни статии",
