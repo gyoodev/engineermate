@@ -261,16 +261,25 @@ function ThreadListItem({ thread }: { thread: any }) {
   )
 }
 
-function ThreadList({ threads, categoryId }: { threads: any[], categoryId: string | null }) {
-    if (!categoryId) return null;
-    const filteredThreads = threads.filter(thread => thread.categoryId === categoryId);
+function ThreadList({ categoryId }: { categoryId: string | null }) {
+    const firestore = useFirestore();
+    const threadsQuery = useMemoFirebase(() => {
+        if (!firestore || !categoryId) return null;
+        return query(collection(firestore, 'community_threads'), where('categoryId', '==', categoryId));
+    }, [firestore, categoryId]);
 
-    if (filteredThreads.length === 0) {
+    const { data: threads, isLoading } = useCollection(threadsQuery);
+
+    if (isLoading) {
+        return <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div>;
+    }
+
+    if (!threads || threads.length === 0) {
         return <p className="text-muted-foreground text-center py-8">No discussions in this category yet.</p>;
     }
   return (
     <div className="space-y-4">
-      {filteredThreads.map((thread) => <ThreadListItem key={thread.id} thread={thread} />)}
+      {threads.map((thread) => <ThreadListItem key={thread.id} thread={thread} />)}
     </div>
   );
 }
@@ -325,7 +334,7 @@ function CommunityPageContent() {
   const parentCategory = selectedCategory?.parentId ? allCategoriesById.get(selectedCategory.parentId) : null;
 
   const renderContent = () => {
-    if (categoriesLoading || threadsLoading) {
+    if (categoriesLoading || (threadsLoading && !categoryParam)) { // Only show main loader if not viewing a specific category
       return <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div>;
     }
     
@@ -354,7 +363,7 @@ function CommunityPageContent() {
                     )}
                 </div>
                 <h2 className="text-2xl font-bold mb-4">{selectedCategory?.name} Threads</h2>
-                <ThreadList threads={threads || []} categoryId={categoryParam || null} />
+                <ThreadList categoryId={categoryParam || null} />
             </div>
         )
     }
@@ -419,5 +428,3 @@ export default function CommunityPage() {
     </Suspense>
   )
 }
-
-    
