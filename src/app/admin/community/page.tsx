@@ -41,6 +41,7 @@ function NewCategoryForm({ onFormSubmit }: { onFormSubmit: () => void }) {
   async function onSubmit(values: z.infer<typeof newCategorySchema>) {
     setLoading(true);
     try {
+      if (!firestore) throw new Error("Firestore is not initialized");
       const categoriesCollection = collection(firestore, 'thread_categories');
       const id = values.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
       const newCategory = {

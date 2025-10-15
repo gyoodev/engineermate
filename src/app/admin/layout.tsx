@@ -9,7 +9,6 @@ import { Loader2, Shield, Users, MessageSquare, Library, Wrench } from 'lucide-r
 import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import { useTranslation } from '@/hooks/use-translation';
 
 const adminNavLinks = [
