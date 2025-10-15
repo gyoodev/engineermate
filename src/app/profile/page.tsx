@@ -7,14 +7,15 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { User, Loader2, KeyRound, Star, ShieldCheck, Crown } from "lucide-react";
-import { useUser, useFirestore, useDoc, useAuth, useMemoFirebase } from "@/firebase";
-import { doc } from "firebase/firestore";
+import { User, Loader2, KeyRound, Star, ShieldCheck, Crown, MessageSquare, ExternalLink } from "lucide-react";
+import { useUser, useFirestore, useDoc, useAuth, useMemoFirebase, useCollection } from "@/firebase";
+import { doc, collection, query, where, orderBy } from "firebase/firestore";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation, useLanguage } from "@/hooks/use-translation";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 
 const roleIconMap: { [key: string]: React.ElementType } = {
@@ -40,6 +41,11 @@ export default function ProfilePage() {
 
   const userProfileRef = useMemoFirebase(() => user ? doc(firestore, "users", user.uid) : null, [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+
+  const userThreadsQuery = useMemoFirebase(() => 
+    (user && firestore) ? query(collection(firestore, 'community_threads'), where('authorId', '==', user.uid), orderBy('createdDate', 'desc')) : null
+  , [user, firestore]);
+  const { data: userThreads, isLoading: threadsLoading } = useCollection(userThreadsQuery);
 
   const handlePasswordReset = async () => {
     if (user?.email) {
@@ -160,6 +166,34 @@ export default function ProfilePage() {
               </div>
             </CardContent>
           </Card>
+           <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center"><MessageSquare className="mr-2"/> My Community Posts</CardTitle>
+            </CardHeader>
+            <CardContent>
+                {threadsLoading ? (
+                  <div className="flex items-center justify-center"><Loader2 className="animate-spin"/></div>
+                ) : userThreads && userThreads.length > 0 ? (
+                  <ScrollArea className="h-72">
+                    <ul className="space-y-2">
+                      {userThreads.map(thread => (
+                        <li key={thread.id} className="flex items-center justify-between p-2 rounded-md hover:bg-muted">
+                          <Link href={`/community/${thread.numericId}`} className="truncate">
+                            <p className="font-medium truncate">{thread.title}</p>
+                            <p className="text-xs text-muted-foreground">{new Date(thread.createdDate?.seconds * 1000).toLocaleDateString()}</p>
+                          </Link>
+                          <Button asChild variant="ghost" size="icon">
+                            <Link href={`/community/${thread.numericId}`}><ExternalLink className="w-4 h-4" /></Link>
+                          </Button>
+                        </li>
+                      ))}
+                    </ul>
+                  </ScrollArea>
+                ) : (
+                  <p className="text-muted-foreground text-center">You haven't posted any threads yet.</p>
+                )}
+            </CardContent>
+           </Card>
            <Card>
             <CardHeader>
                 <CardTitle className="flex items-center"><KeyRound className="mr-2"/> {t('security.title')}</CardTitle>
