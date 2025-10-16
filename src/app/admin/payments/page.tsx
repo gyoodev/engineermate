@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, memo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -20,6 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
   const [loading, setLoading] = useState(false);
@@ -123,6 +124,32 @@ const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive'
   failed: 'destructive',
 };
 
+const UserDetailsCell = memo(({ userId }: { userId: string }) => {
+    const firestore = useFirestore();
+    const userRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', userId) : null, [firestore, userId]);
+    const { data: user, isLoading } = useDoc(userRef);
+
+    if (isLoading) {
+        return <div className="flex items-center gap-2"><Loader2 className="animate-spin h-4 w-4" /> <span>Loading...</span></div>;
+    }
+    if (!user) {
+        return <span className="text-muted-foreground">User not found</span>;
+    }
+    return (
+        <div className="flex items-center gap-3">
+            <Avatar className="h-8 w-8">
+                <AvatarImage src={user.photoURL || `https://picsum.photos/seed/${userId}/40/40`} />
+                <AvatarFallback>{user.name?.charAt(0) || 'U'}</AvatarFallback>
+            </Avatar>
+            <div>
+                <div className="font-medium">{user.name}</div>
+                <div className="text-xs text-muted-foreground">{user.email}</div>
+            </div>
+        </div>
+    );
+});
+UserDetailsCell.displayName = 'UserDetailsCell';
+
 function PaymentsTable({ isAdmin }: { isAdmin: boolean }) {
     const { t } = useTranslation('admin.payments');
     const firestore = useFirestore();
@@ -170,7 +197,9 @@ function PaymentsTable({ isAdmin }: { isAdmin: boolean }) {
               {payments && payments.length > 0 ? (
                 payments.map((payment) => (
                     <TableRow key={payment.id}>
-                        <TableCell className="font-medium truncate max-w-xs">{payment.userId}</TableCell>
+                        <TableCell>
+                            <UserDetailsCell userId={payment.userId} />
+                        </TableCell>
                         <TableCell>{payment.amount ? new Intl.NumberFormat('en-US', { style: 'currency', currency: payment.currency }).format(payment.amount / 100) : '-'}</TableCell>
                         <TableCell><Badge variant={statusVariantMap[payment.status] || 'default'}>{t(`statuses.${payment.status}`)}</Badge></TableCell>
                         <TableCell>{payment.createdDate?.toDate().toLocaleDateString()}</TableCell>
