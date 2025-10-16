@@ -19,7 +19,25 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 function CommentItem({ comment }: { comment: any }) {
     const firestore = useFirestore();
     const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId]);
-    const { data: author } = useDoc(authorRef);
+    const { data: author, isLoading } = useDoc(authorRef);
+
+    if (isLoading) {
+        return (
+             <Card className="bg-muted/30">
+                <CardHeader className="flex-row gap-4 items-center">
+                    <div className="w-10 h-10 rounded-full bg-muted animate-pulse"></div>
+                    <div className="space-y-2">
+                        <div className="h-4 w-24 bg-muted animate-pulse rounded"></div>
+                        <div className="h-3 w-32 bg-muted animate-pulse rounded"></div>
+                    </div>
+                </CardHeader>
+                <CardContent>
+                    <div className="h-4 w-full bg-muted animate-pulse rounded mb-2"></div>
+                     <div className="h-4 w-2/3 bg-muted animate-pulse rounded"></div>
+                </CardContent>
+            </Card>
+        )
+    }
 
     return (
         <Card className="bg-muted/30">
@@ -29,7 +47,7 @@ function CommentItem({ comment }: { comment: any }) {
                     <AvatarFallback>{author?.name?.charAt(0) || 'U'}</AvatarFallback>
                 </Avatar>
                 <div>
-                    <p className="font-semibold">{author?.name || 'Loading user...'}</p>
+                    <p className="font-semibold">{author?.name || 'Deleted User'}</p>
                     <p className="text-xs text-muted-foreground">{comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : 'Replying...'}</p>
                 </div>
             </CardHeader>
@@ -147,7 +165,7 @@ export default function ThreadDetailPage() {
                             <AvatarImage src={author?.photoURL || `https://picsum.photos/seed/${author?.id}/40/40`} />
                             <AvatarFallback>{author?.name?.charAt(0) || 'U'}</AvatarFallback>
                         </Avatar>
-                        <span>Started by {author?.name || 'Unknown User'} on {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}</span>
+                        <span>Started by {author?.name || 'Deleted User'} on {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}</span>
                     </div>
                 </PageHeaderDescription>
             </PageHeader>
