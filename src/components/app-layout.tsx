@@ -16,7 +16,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from './ui/button';
 import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info } from 'lucide-react';
 import { SidebarNav } from './sidebar-nav';
-import { Icon } from '@/app/icon';
+import Icon from '@/app/icon';
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { doc } from 'firebase/firestore';
