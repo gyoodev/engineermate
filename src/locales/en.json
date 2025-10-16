@@ -564,7 +564,10 @@
         "successTitle": "Success!",
         "successDescription": "The new subscription has been created.",
         "errorTitle": "Error",
-        "errorDescription": "Could not create the subscription."
+        "errorDescription": "Could not create the subscription.",
+        "cancelSuccessTitle": "Subscription Canceled",
+        "cancelSuccessDescription": "The subscription has been successfully marked as canceled.",
+        "cancelErrorTitle": "Error Canceling Subscription"
       },
       "errorLoadingTitle": "Error Loading Subscriptions",
       "errorLoadingDescription": "Could not load subscriptions. You may not have the required permissions.",
@@ -572,6 +575,21 @@
       "permissionDenied": {
         "title": "Permission Denied",
         "description": "You do not have the required permissions to view this page."
+      },
+      "details": {
+          "title": "Subscription Details",
+          "description": "Detailed view of the user's subscription.",
+          "subscriptionId": "Subscription ID",
+          "plan": "Plan",
+          "status": "Status",
+          "startDate": "Start Date",
+          "endDate": "End Date"
+      },
+      "cancelDialog": {
+        "title": "Are you sure?",
+        "description": "This will set the subscription status to 'canceled'. This action can be reversed manually.",
+        "cancel": "Cancel",
+        "confirm": "Yes, Cancel Subscription"
       }
     }
   },

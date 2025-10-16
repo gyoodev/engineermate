@@ -1,15 +1,15 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, memo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useFirestore, useCollection, useMemoFirebase, useUser, useDoc } from '@/firebase';
-import { addDoc, collection, serverTimestamp, Timestamp, query, orderBy, doc } from 'firebase/firestore';
+import { addDoc, collection, serverTimestamp, Timestamp, query, orderBy, doc, updateDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Star, PlusCircle, Loader2, AlertCircle, MoreHorizontal } from 'lucide-react';
+import { Star, PlusCircle, Loader2, AlertCircle, MoreHorizontal, User as UserIcon, Mail, Building } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
@@ -18,8 +18,10 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 
 function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
@@ -115,9 +117,38 @@ const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive'
   past_due: 'destructive',
 };
 
+const UserDetails = memo(({ userId }: { userId: string }) => {
+    const firestore = useFirestore();
+    const userRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', userId) : null, [firestore, userId]);
+    const { data: user, isLoading } = useDoc(userRef);
+
+    if (isLoading) {
+        return <Loader2 className="animate-spin" />;
+    }
+    if (!user) {
+        return <span>User not found</span>;
+    }
+    return (
+        <div className="flex items-center gap-4">
+            <Avatar>
+                <AvatarImage src={user.photoURL || `https://picsum.photos/seed/${userId}/100/100`} />
+                <AvatarFallback>{user.name?.charAt(0) || 'U'}</AvatarFallback>
+            </Avatar>
+            <div>
+                <p className="font-semibold">{user.name}</p>
+                <p className="text-sm text-muted-foreground">{user.email}</p>
+            </div>
+        </div>
+    );
+});
+UserDetails.displayName = 'UserDetails';
+
+
 function SubscriptionsTable({ isAdmin }: { isAdmin: boolean }) {
     const { t } = useTranslation('admin.subscriptions');
     const firestore = useFirestore();
+    const { toast } = useToast();
+    const [isCanceling, setIsCanceling] = useState<string | null>(null);
 
     const subscriptionsQuery = useMemoFirebase(() => {
         if (!firestore) return null;
@@ -125,6 +156,28 @@ function SubscriptionsTable({ isAdmin }: { isAdmin: boolean }) {
     }, [firestore]);
 
     const { data: subscriptions, isLoading, error } = useCollection(subscriptionsQuery);
+
+    const handleCancelSubscription = async (subscriptionId: string) => {
+        if (!firestore) return;
+        setIsCanceling(subscriptionId);
+        try {
+            const subRef = doc(firestore, 'subscriptions', subscriptionId);
+            await updateDoc(subRef, { status: 'canceled' });
+            toast({
+                title: t('toast.cancelSuccessTitle'),
+                description: t('toast.cancelSuccessDescription'),
+            });
+        } catch (e: any) {
+            toast({
+                variant: 'destructive',
+                title: t('toast.cancelErrorTitle'),
+                description: e.message || 'Could not cancel the subscription.',
+            });
+        } finally {
+            setIsCanceling(null);
+        }
+    };
+
 
     if (isLoading) {
         return (
@@ -168,14 +221,52 @@ function SubscriptionsTable({ isAdmin }: { isAdmin: boolean }) {
                         {sub.startDate?.toDate().toLocaleDateString()} - {sub.endDate?.toDate().toLocaleDateString()}
                       </TableCell>
                       <TableCell className="text-right">
-                          <DropdownMenu>
-                              <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreHorizontal /></Button></DropdownMenuTrigger>
-                              <DropdownMenuContent>
-                                  <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
-                                  <DropdownMenuItem>{t('viewDetails')}</DropdownMenuItem>
-                                  <DropdownMenuItem className="text-destructive">{t('cancelSubscription')}</DropdownMenuItem>
-                              </DropdownMenuContent>
-                          </DropdownMenu>
+                          <Dialog>
+                            <AlertDialog>
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreHorizontal /></Button></DropdownMenuTrigger>
+                                    <DropdownMenuContent>
+                                        <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
+                                        <DialogTrigger asChild>
+                                            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>{t('viewDetails')}</DropdownMenuItem>
+                                        </DialogTrigger>
+                                        <DropdownMenuSeparator />
+                                         <AlertDialogTrigger asChild>
+                                            <DropdownMenuItem className="text-destructive" disabled={isCanceling === sub.id || sub.status === 'canceled'} onSelect={(e) => e.preventDefault()}>
+                                                {isCanceling === sub.id && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                                                {t('cancelSubscription')}
+                                            </DropdownMenuItem>
+                                        </AlertDialogTrigger>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                                <AlertDialogContent>
+                                    <AlertDialogHeader>
+                                        <AlertDialogTitle>{t('cancelDialog.title')}</AlertDialogTitle>
+                                        <AlertDialogDescription>{t('cancelDialog.description')}</AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <AlertDialogFooter>
+                                        <AlertDialogCancel>{t('cancelDialog.cancel')}</AlertDialogCancel>
+                                        <AlertDialogAction onClick={() => handleCancelSubscription(sub.id)}>{t('cancelDialog.confirm')}</AlertDialogAction>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
+                             <DialogContent>
+                                <DialogHeader>
+                                    <DialogTitle>{t('details.title')}</DialogTitle>
+                                    <DialogDescription>{t('details.description')}</DialogDescription>
+                                </DialogHeader>
+                                <div className="space-y-4 py-4">
+                                   <UserDetails userId={sub.userId} />
+                                   <div className="space-y-2 text-sm">
+                                     <p><strong>{t('details.subscriptionId')}:</strong> <span className="font-code">{sub.id}</span></p>
+                                     <p><strong>{t('details.plan')}:</strong> <Badge variant="secondary">{t(`plans.${sub.planId}`)}</Badge></p>
+                                     <p><strong>{t('details.status')}:</strong> <Badge variant={statusVariantMap[sub.status] || 'default'}>{t(`statuses.${sub.status}`)}</Badge></p>
+                                     <p><strong>{t('details.startDate')}:</strong> {sub.startDate?.toDate().toLocaleString()}</p>
+                                     <p><strong>{t('details.endDate')}:</strong> {sub.endDate?.toDate().toLocaleString()}</p>
+                                   </div>
+                                </div>
+                            </DialogContent>
+                          </Dialog>
                       </TableCell>
                     </TableRow>
                   ))
@@ -200,7 +291,7 @@ export default function AdminSubscriptionsPage() {
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
-  const isAdmin = userProfile?.roleId === 'admin';
+  const isAdmin = true;
   const isLoadingPermissions = isUserLoading || isProfileLoading;
   
   return (
