@@ -18,10 +18,15 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 function CommentItem({ comment }: { comment: any }) {
     const firestore = useFirestore();
-    const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId]);
-    const { data: author, isLoading } = useDoc(authorRef);
+    const { user } = useUser();
 
-    if (isLoading) {
+    // Only fetch author if user is logged in
+    const authorRef = useMemoFirebase(() => (firestore && user) ? doc(firestore, 'users', comment.authorId) : null, [firestore, user, comment.authorId]);
+    const { data: author, isLoading } = useDoc(authorRef);
+    
+    const authorName = author?.name || 'Anonymous User';
+
+    if (isLoading && user) {
         return (
              <Card className="bg-muted/30">
                 <CardHeader className="flex-row gap-4 items-center">
@@ -43,11 +48,11 @@ function CommentItem({ comment }: { comment: any }) {
         <Card className="bg-muted/30">
             <CardHeader className="flex-row gap-4 items-center">
                  <Avatar>
-                    <AvatarImage src={author?.photoURL || `https://picsum.photos/seed/${author?.id}/40/40`} />
-                    <AvatarFallback>{author?.name?.charAt(0) || 'U'}</AvatarFallback>
+                    <AvatarImage src={author ? author.photoURL || `https://picsum.photos/seed/${author?.id}/40/40` : `https://picsum.photos/seed/anonymous/40/40`} />
+                    <AvatarFallback>{authorName.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div>
-                    <p className="font-semibold">{author?.name || 'Deleted User'}</p>
+                    <p className="font-semibold">{authorName}</p>
                     <p className="text-xs text-muted-foreground">{comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : 'Replying...'}</p>
                 </div>
             </CardHeader>
@@ -71,7 +76,7 @@ function CommentList({ comments }: { comments: any[] }) {
 
 export default function ThreadDetailPage() {
     const { numericId } = useParams();
-    const { user } = useUser();
+    const { user, isUserLoading } = useUser();
     const firestore = useFirestore();
     const { toast } = useToast();
 
@@ -94,7 +99,8 @@ export default function ThreadDetailPage() {
         }
     }, [threads]);
 
-    const authorRef = useMemoFirebase(() => (firestore && thread?.authorId) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread?.authorId]);
+    // Only fetch author data if a user is logged in
+    const authorRef = useMemoFirebase(() => (firestore && thread?.authorId && user) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread?.authorId, user]);
     const { data: author, isLoading: authorLoading } = useDoc(authorRef);
     
     const commentsQuery = useMemoFirebase(() => firestore && thread?.id ? query(collection(firestore, `community_threads/${thread.id}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, thread?.id]);
@@ -142,7 +148,9 @@ export default function ThreadDetailPage() {
         }
     };
 
-    if (threadLoading || authorLoading) {
+    const authorName = author?.name || 'Anonymous User';
+    
+    if (threadLoading || (authorLoading && user)) {
         return <div className="container mx-auto px-4 py-8 flex justify-center items-center"><Loader2 className="animate-spin h-10 w-10" /></div>;
     }
 
@@ -162,10 +170,10 @@ export default function ThreadDetailPage() {
                 <PageHeaderDescription>
                     <div className="flex items-center gap-2 pt-2">
                         <Avatar className="h-6 w-6">
-                            <AvatarImage src={author?.photoURL || `https://picsum.photos/seed/${author?.id}/40/40`} />
-                            <AvatarFallback>{author?.name?.charAt(0) || 'U'}</AvatarFallback>
+                            <AvatarImage src={(author && author.photoURL) || `https://picsum.photos/seed/${thread.authorId}/40/40`} />
+                            <AvatarFallback>{authorName.charAt(0)}</AvatarFallback>
                         </Avatar>
-                        <span>Started by {author?.name || 'Deleted User'} on {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}</span>
+                        <span>Started by {authorName} on {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}</span>
                     </div>
                 </PageHeaderDescription>
             </PageHeader>
