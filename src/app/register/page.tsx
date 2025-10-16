@@ -39,6 +39,7 @@ import Link from 'next/link';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { cn } from '@/lib/utils';
+import { Checkbox } from '@/components/ui/checkbox';
 
 
 const formSchema = z
@@ -52,6 +53,9 @@ const formSchema = z
     jobType: z.string({ required_error: 'Job type is required.' }),
     area: z.string({ required_error: 'Area of expertise is required.' }),
     country: z.string({ required_error: 'Country is required.' }),
+    acceptTerms: z.boolean().refine((val) => val === true, {
+      message: 'You must accept the terms and conditions.',
+    }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match",
@@ -164,6 +168,7 @@ export default function RegisterPage() {
       email: '',
       password: '',
       confirmPassword: '',
+      acceptTerms: false,
     },
   });
 
@@ -371,6 +376,35 @@ export default function RegisterPage() {
                   </FormItem>
                 )}
               />
+               <FormField
+                control={form.control}
+                name="acceptTerms"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                      <FormLabel>
+                        I agree to the{' '}
+                        <Link href="/terms" className="underline hover:text-primary" target="_blank">
+                          Terms of Use
+                        </Link>{' '}
+                        and{' '}
+                        <Link href="/privacy" className="underline hover:text-primary" target="_blank">
+                          Privacy Policy
+                        </Link>
+                        .
+                      </FormLabel>
+                       <FormMessage />
+                    </div>
+                  </FormItem>
+                )}
+              />
+
               <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? (
                   <Loader2 className="animate-spin" />
