@@ -16,7 +16,6 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from './ui/button';
 import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info } from 'lucide-react';
 import { SidebarNav } from './sidebar-nav';
-import Icon from '@/app/icon';
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { doc } from 'firebase/firestore';
@@ -28,6 +27,33 @@ import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { cn } from '@/lib/utils';
 import { Badge } from './ui/badge';
+
+function AppLogo() {
+  return (
+    <svg
+      width="32"
+      height="32"
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-8 h-8 text-primary"
+    >
+      <rect width="32" height="32" rx="8" fill="currentColor" />
+      <text
+        x="50%"
+        y="50%"
+        dominantBaseline="middle"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="bold"
+        fill="hsl(var(--primary-foreground))"
+      >
+        E
+      </text>
+    </svg>
+  );
+}
+
 
 function SidebarCloseButton() {
     const { setOpenMobile } = useSidebar();
@@ -100,7 +126,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <SidebarHeader className="border-b border-sidebar-border">
           <div className="flex items-center justify-between p-1">
             <Link href="/" className='flex items-center gap-2'>
-              <Icon className="w-8 h-8 text-primary" />
+              <AppLogo />
               <span className="text-lg font-semibold font-headline group-data-[collapsible=icon]:hidden">
                 {appSettings?.siteName || 'EngineerMate'}
               </span>
@@ -164,7 +190,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           <SidebarTrigger className="md:hidden" />
           <div className="flex-1">
              <Link href="/" className="flex items-center gap-2 md:hidden">
-              <Icon className="w-6 h-6 text-primary" />
+              <AppLogo />
               <span className="text-lg font-semibold font-headline">
                 {appSettings?.siteName || 'EngineerMate'}
               </span>
