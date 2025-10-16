@@ -804,9 +804,44 @@
                 "description": "Successfully identified part: {{partId}}."
             }
         }
+      },
+      "part-recognizer": {
+        "title": "AI Part Recognizer",
+        "description": "Upload a photo of a component to identify it using AI.",
+        "premiumFeature": {
+          "title": "Mate+ Feature",
+          "description": "This is a premium feature available only to Mate+ subscribers. Upgrade your account to use the Part Recognizer tool.",
+          "upgradeButton": "Upgrade to Mate+"
+        },
+        "input": {
+            "title": "Input",
+            "imageLabel": "Part Image",
+            "uploadInstruction": "Click to upload or drag & drop an image here.",
+            "descriptionLabel": "Additional Description (Optional)",
+            "descriptionPlaceholder": "Enter any markings, context, or questions about the part...",
+            "recognizeButton": "Recognize Part",
+            "recognizingButton": "Recognizing..."
+        },
+        "results": {
+            "title": "Recognition Results",
+            "loading": "Analyzing image...",
+            "errorTitle": "Recognition Error",
+            "partName": "Part Name / Model",
+            "materials": "Likely Materials",
+            "description": "Function Description",
+            "noResults": "Upload an image and press 'Recognize' to see results here."
+        },
+        "toast": {
+            "noImage": {
+                "title": "No Image Selected",
+                "description": "Please upload an image before trying to recognize it."
+            },
+            "error": {
+                "title": "Recognition Error",
+                "description": "An error occurred while processing your image. Please try again."
+            }
+        }
       }
     }
   }
 }
-
-    
