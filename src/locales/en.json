@@ -14,6 +14,7 @@
     "toggleSidebar": "Toggle Sidebar",
     "maintenanceBanner": "Site is currently in maintenance mode. Some features may be unavailable.",
     "adminPanel": "Admin Panel",
+    "subscription": "Subscription",
     "logoutToast": {
       "title": "Logged Out",
       "description": "You have been successfully logged out.",
@@ -845,6 +846,40 @@
             }
         }
       }
+    }
+  },
+  "subscription": {
+    "title": "Mate+ Subscription",
+    "description": "Manage your subscription or upgrade to unlock premium features.",
+    "notLoggedIn": {
+      "title": "Login Required",
+      "description": "You need to be logged in to manage your subscription.",
+      "loginButton": "Login"
+    },
+    "manage": {
+      "title": "Manage Your Subscription",
+      "description": "You have access to all Mate+ premium features.",
+      "currentPlan": "Current Plan",
+      "planName": "Mate+",
+      "status": "Status",
+      "period": "Current Billing Period",
+      "cancelButton": "Cancel Subscription"
+    },
+    "upgrade": {
+      "planName": "Mate+",
+      "planDescription": "Unlock the full power of EngineerMate.",
+      "upgradeButton": "Upgrade to Mate+"
+    },
+    "features": {
+        "predictive-maintenance": "AI Predictive Failure Analysis",
+        "part-recognizer": "AI Part Recognizer Tool",
+        "barcode-scanner": "Part Barcode Scanner",
+        "vibration-analysis": "Advanced Vibration Analysis",
+        "shaft-alignment": "Shaft Alignment Calculator",
+        "bearing-life": "Bearing Life (L10) Calculator",
+        "power-factor": "Power Factor Correction Calculator",
+        "pump-flow-efficiency": "Pump Flow & Efficiency Calculator",
+        "adFree": "Ad-free experience"
     }
   }
 }

@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from './ui/button';
-import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info } from 'lucide-react';
+import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info, Crown } from 'lucide-react';
 import { SidebarNav } from './sidebar-nav';
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
@@ -156,6 +156,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     </Button>
                 </Link>
               )}
+               <Link href="/subscription" className="w-full">
+                <Button variant={pathname.startsWith('/subscription') ? 'default' : 'ghost'} className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
+                    <Crown className="w-8 h-8" />
+                    <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
+                        <span className="font-medium">{t('subscription')}</span>
+                    </div>
+                </Button>
+              </Link>
               <Link href="/profile" className="w-full">
                 <Button variant="ghost" className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
                   <Avatar className="h-8 w-8">
