@@ -14,11 +14,12 @@ import { useTranslation } from '@/hooks/use-translation';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
@@ -153,6 +154,8 @@ UserDetailsCell.displayName = 'UserDetailsCell';
 function PaymentsTable({ isAdmin }: { isAdmin: boolean }) {
     const { t } = useTranslation('admin.payments');
     const firestore = useFirestore();
+    const { toast } = useToast();
+    const [isRefunding, setIsRefunding] = useState<string | null>(null);
 
     const paymentsQuery = useMemoFirebase(() => {
         if (!firestore) return null;
@@ -160,6 +163,19 @@ function PaymentsTable({ isAdmin }: { isAdmin: boolean }) {
     }, [firestore]);
 
     const { data: payments, isLoading, error } = useCollection(paymentsQuery);
+
+    const handleRefund = async (paymentId: string) => {
+        setIsRefunding(paymentId);
+        // In a real app, this would call a backend function to process the refund
+        // For this demo, we'll just simulate it with a delay and a toast.
+        await new Promise(resolve => setTimeout(resolve, 2000));
+
+        toast({
+            title: "Refund Processed (Simulated)",
+            description: `A refund for payment ${paymentId} has been initiated.`,
+        });
+        setIsRefunding(null);
+    }
 
     if (isLoading) {
         return (
@@ -205,14 +221,56 @@ function PaymentsTable({ isAdmin }: { isAdmin: boolean }) {
                         <TableCell>{payment.createdDate?.toDate().toLocaleDateString()}</TableCell>
                         <TableCell className="font-code truncate max-w-[100px]">{payment.id}</TableCell>
                         <TableCell className="text-right">
-                          <DropdownMenu>
-                              <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreHorizontal /></Button></DropdownMenuTrigger>
-                              <DropdownMenuContent>
-                                  <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
-                                  <DropdownMenuItem>{t('viewDetails')}</DropdownMenuItem>
-                                  <DropdownMenuItem className="text-destructive">{t('issueRefund')}</DropdownMenuItem>
-                              </DropdownMenuContent>
-                          </DropdownMenu>
+                         <Dialog>
+                            <AlertDialog>
+                              <DropdownMenu>
+                                  <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreHorizontal /></Button></DropdownMenuTrigger>
+                                  <DropdownMenuContent>
+                                      <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
+                                      <DialogTrigger asChild>
+                                        <DropdownMenuItem onSelect={(e) => e.preventDefault()}>{t('viewDetails')}</DropdownMenuItem>
+                                      </DialogTrigger>
+                                      <DropdownMenuSeparator />
+                                      <AlertDialogTrigger asChild>
+                                        <DropdownMenuItem className="text-destructive" onSelect={(e) => e.preventDefault()} disabled={isRefunding === payment.id}>
+                                            {isRefunding === payment.id && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                                            {t('issueRefund')}
+                                        </DropdownMenuItem>
+                                      </AlertDialogTrigger>
+                                  </DropdownMenuContent>
+                              </DropdownMenu>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                        This will initiate a refund for this payment. This action cannot be undone. (This is a simulation).
+                                    </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                    <AlertDialogAction onClick={() => handleRefund(payment.id)}>
+                                        {isRefunding === payment.id ? <Loader2 className="animate-spin" /> : 'Yes, issue refund'}
+                                    </AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                              <DialogContent>
+                                <DialogHeader>
+                                    <DialogTitle>Payment Details</DialogTitle>
+                                </DialogHeader>
+                                <div className="space-y-4 py-4">
+                                   <UserDetailsCell userId={payment.userId} />
+                                   <div className="space-y-2 text-sm">
+                                     <p><strong>Amount:</strong> {payment.amount ? new Intl.NumberFormat('en-US', { style: 'currency', currency: payment.currency }).format(payment.amount / 100) : '-'}</p>
+                                     <p><strong>Status:</strong> <Badge variant={statusVariantMap[payment.status] || 'default'}>{t(`statuses.${payment.status}`)}</Badge></p>
+                                     <p><strong>Date:</strong> {payment.createdDate?.toDate().toLocaleString()}</p>
+                                     <p><strong>Gateway:</strong> {payment.gateway || 'N/A'}</p>
+                                     <p><strong>Transaction ID:</strong> <span className="font-code">{payment.id}</span></p>
+                                     <p><strong>Subscription ID:</strong> <span className="font-code">{payment.subscriptionId || 'N/A'}</span></p>
+                                   </div>
+                                </div>
+                            </DialogContent>
+                            </AlertDialog>
+                         </Dialog>
                         </TableCell>
                     </TableRow>
                 ))
