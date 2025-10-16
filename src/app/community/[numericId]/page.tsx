@@ -9,7 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
-import { Loader2, MessageSquare, Send, AlertCircle } from 'lucide-react';
+import { Loader2, MessageSquare, Send, AlertCircle, User as UserIcon } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -17,14 +17,16 @@ import { WithId } from '@/firebase/firestore/use-collection';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 function CommentItem({ comment }: { comment: any }) {
+    const { user } = useUser();
     const firestore = useFirestore();
 
-    const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId]);
+    const authorRef = useMemoFirebase(() => (user && firestore) ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId, user]);
     const { data: author, isLoading } = useDoc(authorRef);
     
-    const authorName = author?.name || 'Loading...';
+    const authorName = user ? (author?.name || 'Loading...') : 'EngineerMate_User';
+    const authorInitial = user ? (authorName.charAt(0) || 'U') : 'E';
 
-    if (isLoading) {
+    if (isLoading && user) {
         return (
              <Card className="bg-muted/30">
                 <CardHeader className="flex-row gap-4 items-center">
@@ -46,8 +48,8 @@ function CommentItem({ comment }: { comment: any }) {
         <Card className="bg-muted/30">
             <CardHeader className="flex-row gap-4 items-center">
                  <Avatar>
-                    <AvatarImage src={author ? author.photoURL || `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
-                    <AvatarFallback>{authorName.charAt(0)}</AvatarFallback>
+                    <AvatarImage src={(user && author) ? author.photoURL || `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
+                    <AvatarFallback>{authorInitial}</AvatarFallback>
                 </Avatar>
                 <div>
                     <p className="font-semibold">{authorName}</p>
@@ -97,7 +99,7 @@ export default function ThreadDetailPage() {
         }
     }, [threads]);
 
-    const authorRef = useMemoFirebase(() => (firestore && thread?.authorId) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread?.authorId]);
+    const authorRef = useMemoFirebase(() => (firestore && thread?.authorId && user) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread?.authorId, user]);
     const { data: author, isLoading: authorLoading } = useDoc(authorRef);
     
     const commentsQuery = useMemoFirebase(() => firestore && thread?.id ? query(collection(firestore, `community_threads/${thread.id}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, thread?.id]);
@@ -145,9 +147,11 @@ export default function ThreadDetailPage() {
         }
     };
 
-    const authorName = author?.name || 'Loading...';
+    const authorName = user ? (author?.name || 'Loading...') : 'EngineerMate_User';
+    const authorInitial = user ? (authorName.charAt(0) || 'U') : 'E';
+
     
-    if (threadLoading || authorLoading) {
+    if (threadLoading || (authorLoading && user)) {
         return <div className="container mx-auto px-4 py-8 flex justify-center items-center"><Loader2 className="animate-spin h-10 w-10" /></div>;
     }
 
@@ -167,8 +171,8 @@ export default function ThreadDetailPage() {
                 <PageHeaderDescription>
                     <div className="flex items-center gap-2 pt-2">
                         <Avatar className="h-6 w-6">
-                            <AvatarImage src={(author && author.photoURL) || `https://picsum.photos/seed/${thread.authorId}/40/40`} />
-                            <AvatarFallback>{authorName.charAt(0)}</AvatarFallback>
+                            <AvatarImage src={(user && author && author.photoURL) || (user ? `https://picsum.photos/seed/${thread.authorId}/40/40` : '')} />
+                            <AvatarFallback>{authorInitial}</AvatarFallback>
                         </Avatar>
                         <span>Started by {authorName} on {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}</span>
                     </div>

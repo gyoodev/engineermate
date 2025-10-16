@@ -233,11 +233,13 @@ function CategoryCard({ category, subCategories, threads, threadCounts }: { cate
 }
 
 function ThreadListItem({ thread }: { thread: any }) {
+  const { user } = useUser();
   const firestore = useFirestore();
-  const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread.authorId]);
+  const authorRef = useMemoFirebase(() => (firestore && user) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread.authorId, user]);
   const { data: author } = useDoc(authorRef);
   
-  const authorName = author?.name || 'Loading...';
+  const authorName = user ? (author?.name || 'Loading...') : 'EngineerMate_User';
+  const authorInitial = user ? (authorName.charAt(0) || 'U') : 'E';
 
   return (
     <Link href={`/community/${thread.numericId}`} key={thread.id}>
@@ -246,8 +248,8 @@ function ThreadListItem({ thread }: { thread: any }) {
           <CardTitle className="text-lg">{thread.title}</CardTitle>
           <CardDescription className="flex items-center gap-2 pt-1">
             <Avatar className="h-5 w-5">
-              <AvatarImage src={author ? `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
-              <AvatarFallback>{authorName.charAt(0)}</AvatarFallback>
+              <AvatarImage src={(user && author) ? `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
+              <AvatarFallback>{authorInitial}</AvatarFallback>
             </Avatar>
             {authorName}
           </CardDescription>
