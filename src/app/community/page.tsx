@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
-import { Users, Zap, Cpu, Power, MessageSquare, Plus, Loader2, AlertCircle, Info, ChevronRight, Folder } from 'lucide-react';
+import { Users, Zap, Cpu, Power, MessageSquare, Plus, Loader2, AlertCircle, Info, ChevronRight, Folder, Star, Crown, ShieldCheck } from 'lucide-react';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -16,6 +16,8 @@ import { collection, query, serverTimestamp, addDoc, doc, where } from 'firebase
 import Link from 'next/link';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
@@ -239,15 +241,23 @@ const roleColorMap: { [key: string]: string } = {
   admin: 'text-destructive',
 };
 
+const roleIconMap: { [key: string]: React.ElementType } = {
+  user: Star,
+  'mate+': Crown,
+  admin: ShieldCheck,
+};
+
 function ThreadListItem({ thread }: { thread: any }) {
   const { user } = useUser();
   const firestore = useFirestore();
-  const authorRef = useMemoFirebase(() => (firestore) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread.authorId]);
+  const authorRef = useMemoFirebase(() => (firestore && user) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread.authorId, user]);
   const { data: author } = useDoc(authorRef);
   
-  const authorName = author?.name || 'EngineerMate_User';
-  const authorInitial = authorName.charAt(0) || 'E';
-  const roleColorClass = author ? roleColorMap[author.roleId] : '';
+  const authorName = user && author ? (author.name || 'Loading...') : 'EngineerMate_User';
+  const authorInitial = user && author ? (author.name?.charAt(0) || 'U') : 'E';
+  const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
+  const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : null;
+
 
   return (
     <Link href={`/community/${thread.numericId}`} key={thread.id}>
@@ -256,10 +266,13 @@ function ThreadListItem({ thread }: { thread: any }) {
           <CardTitle className="text-lg">{thread.title}</CardTitle>
           <CardDescription className="flex items-center gap-2 pt-1">
             <Avatar className="h-5 w-5">
-              <AvatarImage src={(author) ? `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
+              <AvatarImage src={(user && author) ? author.photoURL || `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
               <AvatarFallback>{authorInitial}</AvatarFallback>
             </Avatar>
-            <span className={cn(roleColorClass)}>{authorName}</span>
+            <div className="flex items-center gap-1">
+                {RoleIcon && <RoleIcon className={cn("w-3.5 h-3.5", roleColorClass)} />}
+                <span className={cn(roleColorClass, 'font-semibold')}>{authorName}</span>
+            </div>
           </CardDescription>
         </CardHeader>
         <CardFooter className="text-sm text-muted-foreground flex justify-between">
