@@ -11,30 +11,6 @@ export function AnimatedCodeIcon() {
       xmlns="http://www.w3.org/2000/svg"
       className="inline-block"
     >
-      <style>
-        {`
-          .left-bracket {
-            animation: open-left 2.5s ease-in-out infinite;
-          }
-          .right-bracket {
-            animation: open-right 2.5s ease-in-out infinite;
-          }
-          .slash {
-            animation: blink 1.2s step-start infinite;
-          }
-          @keyframes open-left {
-            0%, 100% { transform: translateX(0px); }
-            50% { transform: translateX(-2px); }
-          }
-          @keyframes open-right {
-            0%, 100% { transform: translateX(0px); }
-            50% { transform: translateX(2px); }
-          }
-          @keyframes blink {
-            50% { opacity: 0; }
-          }
-        `}
-      </style>
       <path
         d="M9 3L4 8L9 13"
         stroke="currentColor"
