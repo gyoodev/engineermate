@@ -16,8 +16,6 @@ import { collection, query, serverTimestamp, addDoc, doc, where } from 'firebase
 import Link from 'next/link';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
@@ -236,13 +234,10 @@ function CategoryCard({ category, subCategories, threads, threadCounts }: { cate
 
 function ThreadListItem({ thread }: { thread: any }) {
   const firestore = useFirestore();
-  const { user } = useUser();
-  
-  // Only fetch author if a user is logged in
-  const authorRef = useMemoFirebase(() => (firestore && user) ? doc(firestore, 'users', thread.authorId) : null, [firestore, user, thread.authorId]);
+  const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread.authorId]);
   const { data: author } = useDoc(authorRef);
   
-  const authorName = author?.name || 'Anonymous User';
+  const authorName = author?.name || 'Loading...';
 
   return (
     <Link href={`/community/${thread.numericId}`} key={thread.id}>
@@ -251,7 +246,7 @@ function ThreadListItem({ thread }: { thread: any }) {
           <CardTitle className="text-lg">{thread.title}</CardTitle>
           <CardDescription className="flex items-center gap-2 pt-1">
             <Avatar className="h-5 w-5">
-              <AvatarImage src={author ? `https://picsum.photos/seed/${author?.id}/40/40` : `https://picsum.photos/seed/anonymous/40/40`} />
+              <AvatarImage src={author ? `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
               <AvatarFallback>{authorName.charAt(0)}</AvatarFallback>
             </Avatar>
             {authorName}

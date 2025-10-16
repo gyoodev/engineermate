@@ -18,15 +18,13 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 function CommentItem({ comment }: { comment: any }) {
     const firestore = useFirestore();
-    const { user } = useUser();
 
-    // Only fetch author if user is logged in
-    const authorRef = useMemoFirebase(() => (firestore && user) ? doc(firestore, 'users', comment.authorId) : null, [firestore, user, comment.authorId]);
+    const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId]);
     const { data: author, isLoading } = useDoc(authorRef);
     
-    const authorName = author?.name || 'Anonymous User';
+    const authorName = author?.name || 'Loading...';
 
-    if (isLoading && user) {
+    if (isLoading) {
         return (
              <Card className="bg-muted/30">
                 <CardHeader className="flex-row gap-4 items-center">
@@ -48,7 +46,7 @@ function CommentItem({ comment }: { comment: any }) {
         <Card className="bg-muted/30">
             <CardHeader className="flex-row gap-4 items-center">
                  <Avatar>
-                    <AvatarImage src={author ? author.photoURL || `https://picsum.photos/seed/${author?.id}/40/40` : `https://picsum.photos/seed/anonymous/40/40`} />
+                    <AvatarImage src={author ? author.photoURL || `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
                     <AvatarFallback>{authorName.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div>
@@ -99,8 +97,7 @@ export default function ThreadDetailPage() {
         }
     }, [threads]);
 
-    // Only fetch author data if a user is logged in
-    const authorRef = useMemoFirebase(() => (firestore && thread?.authorId && user) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread?.authorId, user]);
+    const authorRef = useMemoFirebase(() => (firestore && thread?.authorId) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread?.authorId]);
     const { data: author, isLoading: authorLoading } = useDoc(authorRef);
     
     const commentsQuery = useMemoFirebase(() => firestore && thread?.id ? query(collection(firestore, `community_threads/${thread.id}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, thread?.id]);
@@ -148,9 +145,9 @@ export default function ThreadDetailPage() {
         }
     };
 
-    const authorName = author?.name || 'Anonymous User';
+    const authorName = author?.name || 'Loading...';
     
-    if (threadLoading || (authorLoading && user)) {
+    if (threadLoading || authorLoading) {
         return <div className="container mx-auto px-4 py-8 flex justify-center items-center"><Loader2 className="animate-spin h-10 w-10" /></div>;
     }
 
