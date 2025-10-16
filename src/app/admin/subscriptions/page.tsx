@@ -135,8 +135,8 @@ const UserDetails = memo(({ userId }: { userId: string }) => {
                 <AvatarFallback>{user.name?.charAt(0) || 'U'}</AvatarFallback>
             </Avatar>
             <div>
-                <p className="font-semibold">{user.name}</p>
-                <p className="text-sm text-muted-foreground">{user.email}</p>
+                <div className="font-semibold">{user.name}</div>
+                <div className="text-sm text-muted-foreground">{user.email}</div>
             </div>
         </div>
     );
