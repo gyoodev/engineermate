@@ -258,11 +258,11 @@ function SubscriptionsTable({ isAdmin }: { isAdmin: boolean }) {
                                 <div className="space-y-4 py-4">
                                    <UserDetails userId={sub.userId} />
                                    <div className="space-y-2 text-sm">
-                                     <p><strong>{t('details.subscriptionId')}:</strong> <span className="font-code">{sub.id}</span></p>
-                                     <p><strong>{t('details.plan')}:</strong> <Badge variant="secondary">{t(`plans.${sub.planId}`)}</Badge></p>
-                                     <p><strong>{t('details.status')}:</strong> <Badge variant={statusVariantMap[sub.status] || 'default'}>{t(`statuses.${sub.status}`)}</Badge></p>
-                                     <p><strong>{t('details.startDate')}:</strong> {sub.startDate?.toDate().toLocaleString()}</p>
-                                     <p><strong>{t('details.endDate')}:</strong> {sub.endDate?.toDate().toLocaleString()}</p>
+                                     <div><strong>{t('details.subscriptionId')}:</strong> <span className="font-code">{sub.id}</span></div>
+                                     <div><strong>{t('details.plan')}:</strong> <Badge variant="secondary">{t(`plans.${sub.planId}`)}</Badge></div>
+                                     <div><strong>{t('details.status')}:</strong> <Badge variant={statusVariantMap[sub.status] || 'default'}>{t(`statuses.${sub.status}`)}</Badge></div>
+                                     <div><strong>{t('details.startDate')}:</strong> {sub.startDate?.toDate().toLocaleString()}</div>
+                                     <div><strong>{t('details.endDate')}:</strong> {sub.endDate?.toDate().toLocaleString()}</div>
                                    </div>
                                 </div>
                             </DialogContent>
