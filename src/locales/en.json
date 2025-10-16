@@ -814,7 +814,6 @@
           "upgradeButton": "Upgrade to Mate+"
         },
         "input": {
-            "title": "Input",
             "imageLabel": "Part Image",
             "uploadInstruction": "Click to upload or drag & drop an image here.",
             "descriptionLabel": "Additional Description (Optional)",

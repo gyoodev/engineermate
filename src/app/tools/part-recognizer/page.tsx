@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef } from 'react';
@@ -118,10 +119,7 @@ export default function PartRecognizerPage() {
       <form onSubmit={handleSubmit}>
         <div className="grid md:grid-cols-2 gap-8">
           <Card>
-            <CardHeader>
-              <CardTitle>{t('input.title')}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 pt-6">
               <div>
                 <Label htmlFor="image-upload" className="mb-2 block">{t('input.imageLabel')}</Label>
                 <div 
