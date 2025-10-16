@@ -211,8 +211,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           {children}
         </main>
         <footer className="p-6 border-t">
-          <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center text-sm text-muted-foreground gap-4">
-            <p>&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>
+          <div className="container mx-auto flex flex-col sm:flex-row justify-center items-center text-center text-sm text-muted-foreground gap-4">
+            <p className="order-last sm:order-first">&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>
             <Button asChild variant="outline" size="sm" className="rounded-full">
               <a href="https://gkdev.org" target="_blank" rel="noopener noreferrer">
                 <AnimatedCodeIcon />
