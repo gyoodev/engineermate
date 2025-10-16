@@ -28,8 +28,6 @@
     "voltageCurrentResistance": "Voltage, current & resistance",
     "cableSizing": "Cable Sizing",
     "calculateRequiredCableGauge": "Calculate required cable gauge",
-    "powerFactor": "Power Factor",
-    "improveSystemEfficiency": "Improve system efficiency",
     "threePhasePower": "Three-Phase Power",
     "kwKvaAndPowerCalculations": "KW, KVA, and power calculations",
     "motorCurrent": "Motor Current",
@@ -44,16 +42,8 @@
     "description": "Tools to streamline your maintenance workflow and ensure equipment reliability.",
     "beltAndPulley": "Belt & Pulley Speed",
     "calculateSpeedAndRatios": "Calculate speed and ratios",
-    "pumpFlowAndEfficiency": "Pump Flow & Efficiency",
-    "analyzePumpPerformance": "Analyze pump performance",
-    "bearingLife": "Bearing Life (L10)",
-    "estimateBearingLifespan": "Estimate bearing lifespan",
     "motorRPMCalculator": "Motor RPM Calculator",
     "determineMotorSpeed": "Determine motor speed",
-    "vibrationAnalysis": "Vibration Analysis",
-    "identifyPotentialIssues": "Identify potential issues",
-    "shaftAlignment": "Shaft Alignment",
-    "calculateAndCorrectMisalignment": "Calculate and correct misalignment",
     "lubricationReminders": "Lubrication Reminders",
     "setAndManageSchedules": "Set and manage schedules",
     "inspectionChecklists": "Inspection Checklists",
@@ -774,6 +764,41 @@
       "pump-flow-efficiency": {
         "title": "Pump Flow & Efficiency Calculator",
         "description": "Analyze pump performance to optimize energy consumption."
+      },
+      "barcode-scanner": {
+        "title": "Part Barcode Scanner",
+        "description": "Instantly get manufacturer and material info by scanning a part's barcode.",
+        "premiumFeature": {
+          "title": "Mate+ Feature",
+          "description": "This is a premium feature available only to Mate+ subscribers. Upgrade your account to use the Barcode Scanner.",
+          "upgradeButton": "Upgrade to Mate+"
+        },
+        "scanner": {
+            "title": "Camera",
+            "requestingPermission": "Requesting camera permission...",
+            "permissionDenied": "Camera access is denied. Please enable it in your browser settings to use the scanner.",
+            "scanButton": "Scan Part",
+            "scanningButton": "Scanning..."
+        },
+        "results": {
+            "title": "Scan Results",
+            "partId": "Part ID",
+            "manufacturer": "Manufacturer",
+            "materialInfo": "Material Information",
+            "description": "Description",
+            "noScan": "Scan a barcode to see part information here.",
+            "scanning": "Searching database..."
+        },
+        "toast": {
+            "cameraError": {
+                "title": "Camera Error",
+                "description": "Could not access the camera. Please check permissions and try again."
+            },
+            "scanSuccess": {
+                "title": "Part Found",
+                "description": "Successfully identified part: {{partId}}."
+            }
+        }
       }
     }
   }

@@ -4,7 +4,7 @@
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
-import { Loader2, Crown, AlertTriangle, BrainCircuit, Activity, GitCommitHorizontal, CircleDot, Scaling, Droplets } from 'lucide-react';
+import { Loader2, Crown, AlertTriangle, BrainCircuit, Activity, GitCommitHorizontal, CircleDot, Scaling, Droplets, Barcode } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import Link from 'next/link';
@@ -42,6 +42,11 @@ const premiumTools = [
         href: '/tools/pump-flow',
         icon: Droplets,
     },
+    {
+        name: 'barcode-scanner',
+        href: '/tools/barcode-scanner',
+        icon: Barcode,
+    }
 ]
 
 export default function MatePlusPage() {
