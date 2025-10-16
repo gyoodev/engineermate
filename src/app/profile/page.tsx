@@ -33,7 +33,6 @@ const roleNameMap: { [key: string]: string } = {
 };
 
 const roleColorMap: { [key: string]: string } = {
-  user: '',
   'mate+': 'text-role-mateplus',
   admin: 'text-destructive',
 };
@@ -142,7 +141,7 @@ export default function ProfilePage() {
                     <Button variant="outline" className="w-full">{t('subscription.manage')}</Button>
                 )}
             </CardContent>
-          </Card>
+           </Card>
         </div>
         <div className="lg:col-span-2 space-y-8">
           <Card>

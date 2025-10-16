@@ -15,6 +15,12 @@ import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { WithId } from '@/firebase/firestore/use-collection';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { cn } from '@/lib/utils';
+
+const roleColorMap: { [key: string]: string } = {
+  'mate+': 'text-role-mateplus',
+  admin: 'text-destructive',
+};
 
 function CommentItem({ comment }: { comment: any }) {
     const { user } = useUser();
@@ -25,6 +31,8 @@ function CommentItem({ comment }: { comment: any }) {
     
     const authorName = user ? (author?.name || 'Loading...') : 'EngineerMate_User';
     const authorInitial = user ? (authorName.charAt(0) || 'U') : 'E';
+    const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
+
 
     if (isLoading && user) {
         return (
@@ -52,7 +60,7 @@ function CommentItem({ comment }: { comment: any }) {
                     <AvatarFallback>{authorInitial}</AvatarFallback>
                 </Avatar>
                 <div>
-                    <p className="font-semibold">{authorName}</p>
+                    <p className={cn("font-semibold", roleColorClass)}>{authorName}</p>
                     <p className="text-xs text-muted-foreground">{comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : 'Replying...'}</p>
                 </div>
             </CardHeader>
@@ -149,6 +157,7 @@ export default function ThreadDetailPage() {
 
     const authorName = user ? (author?.name || 'Loading...') : 'EngineerMate_User';
     const authorInitial = user ? (authorName.charAt(0) || 'U') : 'E';
+    const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
 
     
     if (threadLoading || (authorLoading && user)) {
@@ -174,7 +183,9 @@ export default function ThreadDetailPage() {
                             <AvatarImage src={(user && author && author.photoURL) || (user ? `https://picsum.photos/seed/${thread.authorId}/40/40` : '')} />
                             <AvatarFallback>{authorInitial}</AvatarFallback>
                         </Avatar>
-                        <span>Started by {authorName} on {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}</span>
+                        <span>
+                            Started by <span className={cn('font-semibold', roleColorClass)}>{authorName}</span> on {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}
+                        </span>
                     </div>
                 </PageHeaderDescription>
             </PageHeader>
