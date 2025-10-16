@@ -128,9 +128,9 @@ function PaymentsTable({ isAdmin }: { isAdmin: boolean }) {
     const firestore = useFirestore();
 
     const paymentsQuery = useMemoFirebase(() => {
-        if (!firestore || !isAdmin) return null;
+        if (!firestore) return null;
         return query(collection(firestore, 'payments'), orderBy('createdDate', 'desc'));
-    }, [firestore, isAdmin]);
+    }, [firestore]);
 
     const { data: payments, isLoading, error } = useCollection(paymentsQuery);
 

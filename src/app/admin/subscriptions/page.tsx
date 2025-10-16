@@ -120,9 +120,9 @@ function SubscriptionsTable({ isAdmin }: { isAdmin: boolean }) {
     const firestore = useFirestore();
 
     const subscriptionsQuery = useMemoFirebase(() => {
-        if (!firestore || !isAdmin) return null;
+        if (!firestore) return null;
         return query(collection(firestore, 'subscriptions'), orderBy('startDate', 'desc'));
-    }, [firestore, isAdmin]);
+    }, [firestore]);
 
     const { data: subscriptions, isLoading, error } = useCollection(subscriptionsQuery);
 
