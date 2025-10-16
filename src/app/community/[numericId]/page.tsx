@@ -9,7 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
-import { Loader2, MessageSquare, Send, AlertCircle, User as UserIcon } from 'lucide-react';
+import { Loader2, MessageSquare, Send, AlertCircle, User as UserIcon, ShieldCheck, Crown, Star } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -29,18 +29,25 @@ const roleNameMap: { [key: string]: string } = {
   admin: 'Admin',
 };
 
+const roleIconMap: { [key: string]: React.ElementType } = {
+  user: Star,
+  'mate+': Crown,
+  admin: ShieldCheck,
+};
+
 
 function CommentItem({ comment }: { comment: any }) {
     const { user } = useUser();
     const firestore = useFirestore();
 
-    const authorRef = useMemoFirebase(() => (user && firestore) ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId, user]);
+    const authorRef = useMemoFirebase(() => (firestore) ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId]);
     const { data: author, isLoading } = useDoc(authorRef);
     
-    const authorName = user ? (author?.name || 'Loading...') : 'EngineerMate_User';
-    const authorInitial = user ? (authorName.charAt(0) || 'U') : 'E';
+    const authorName = user && author ? (author.name || 'Loading...') : 'EngineerMate_User';
+    const authorInitial = user && author ? (author.name?.charAt(0) || 'U') : 'E';
     const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
     const roleName = user && author ? roleNameMap[author.roleId] || 'User' : 'Member';
+    const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : UserIcon;
 
 
     if (isLoading && user) {
@@ -70,7 +77,10 @@ function CommentItem({ comment }: { comment: any }) {
                 </Avatar>
                 <div>
                     <p className={cn("font-semibold", roleColorClass)}>{authorName}</p>
-                    <p className={cn("text-xs font-medium", roleColorClass)}>{roleName}</p>
+                    <p className={cn("text-xs font-medium flex items-center gap-1", roleColorClass)}>
+                        <RoleIcon className="w-3 h-3" />
+                        {roleName}
+                    </p>
                     <p className="text-xs text-muted-foreground mt-1">{comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : 'Replying...'}</p>
                 </div>
             </CardHeader>
@@ -117,7 +127,7 @@ export default function ThreadDetailPage() {
         }
     }, [threads]);
 
-    const authorRef = useMemoFirebase(() => (firestore && thread?.authorId && user) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread?.authorId, user]);
+    const authorRef = useMemoFirebase(() => (firestore && thread?.authorId) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread?.authorId]);
     const { data: author, isLoading: authorLoading } = useDoc(authorRef);
     
     const commentsQuery = useMemoFirebase(() => firestore && thread?.id ? query(collection(firestore, `community_threads/${thread.id}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, thread?.id]);
@@ -165,8 +175,8 @@ export default function ThreadDetailPage() {
         }
     };
 
-    const authorName = user ? (author?.name || 'Loading...') : 'EngineerMate_User';
-    const authorInitial = user ? (authorName.charAt(0) || 'U') : 'E';
+    const authorName = user && author ? (author.name || 'Loading...') : 'EngineerMate_User';
+    const authorInitial = user && author ? (author.name?.charAt(0) || 'U') : 'E';
     const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
 
     
