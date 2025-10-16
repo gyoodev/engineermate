@@ -766,6 +766,14 @@
       "bearing-life": {
         "title": "Bearing Life (L10) Calculator",
         "description": "Estimate the operational lifespan of a bearing to optimize maintenance schedules."
+      },
+      "power-factor": {
+        "title": "Power Factor Correction Calculator",
+        "description": "Calculate the required kVAR for improving your electrical system's efficiency."
+      },
+      "pump-flow-efficiency": {
+        "title": "Pump Flow & Efficiency Calculator",
+        "description": "Analyze pump performance to optimize energy consumption."
       }
     }
   }

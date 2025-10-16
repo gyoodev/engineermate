@@ -4,7 +4,7 @@
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
-import { Loader2, Crown, AlertTriangle, BrainCircuit, Activity, GitCommitHorizontal, CircleDot } from 'lucide-react';
+import { Loader2, Crown, AlertTriangle, BrainCircuit, Activity, GitCommitHorizontal, CircleDot, Scaling, Droplets } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import Link from 'next/link';
@@ -31,6 +31,16 @@ const premiumTools = [
         name: 'bearing-life',
         href: '/tools/bearing-life',
         icon: CircleDot,
+    },
+    {
+        name: 'power-factor',
+        href: '/tools/power-factor',
+        icon: Scaling,
+    },
+    {
+        name: 'pump-flow-efficiency',
+        href: '/tools/pump-flow',
+        icon: Droplets,
     },
 ]
 

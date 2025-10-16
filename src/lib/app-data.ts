@@ -1,3 +1,4 @@
+
 import {
   Calculator,
   Bolt,
@@ -25,7 +26,6 @@ import {
 export const calculators = [
   { name: "ohmsLaw", icon: Bolt, description: 'voltageCurrentResistance', href: '/tools/ohms-law' },
   { name: 'cableSizing', icon: Cable, description: 'calculateRequiredCableGauge', href: '/tools/cable-sizing' },
-  { name: 'powerFactor', icon: Scaling, description: 'improveSystemEfficiency', href: '/tools/power-factor' },
   { name: 'threePhasePower', icon: Zap, description: 'kwKvaAndPowerCalculations', href: '/tools/three-phase-power' },
   { name: 'motorCurrent', icon: Gauge, description: 'fullLoadCurrentEstimations', href: '/tools/motor-current' },
   { name: 'plcIoAddressing', icon: Cpu, description: 'convertAddressesFormats', href: '/tools/plc-io' },
