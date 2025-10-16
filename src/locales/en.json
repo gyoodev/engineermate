@@ -828,7 +828,11 @@
             "partName": "Part Name / Model",
             "materials": "Likely Materials",
             "description": "Function Description",
-            "noResults": "Upload an image and press 'Recognize' to see results here."
+            "noResults": "Upload an image and press 'Recognize' to see results here.",
+            "manufacturerUrl": "Manufacturer Website",
+            "productUrl": "Product Page",
+            "visitManufacturer": "Visit Manufacturer",
+            "viewProductPage": "View Product Page"
         },
         "toast": {
             "noImage": {

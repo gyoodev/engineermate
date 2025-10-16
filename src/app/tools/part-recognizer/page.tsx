@@ -5,7 +5,7 @@ import { useState, useRef } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from '@/components/ui/button';
-import { Eye, Crown, Loader2, Upload, AlertTriangle, Image as ImageIcon } from 'lucide-react';
+import { Eye, Crown, Loader2, Upload, AlertTriangle, Image as ImageIcon, ExternalLink } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
@@ -195,6 +195,22 @@ export default function PartRecognizerPage() {
                     <h3 className="text-sm font-medium text-muted-foreground">{t('results.description')}</h3>
                     <p className="text-muted-foreground text-base">{result.partDescription}</p>
                   </div>
+                  {result.manufacturerUrl && (
+                    <div>
+                      <h3 className="text-sm font-medium text-muted-foreground">{t('results.manufacturerUrl')}</h3>
+                      <a href={result.manufacturerUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1">
+                        {t('results.visitManufacturer')} <ExternalLink className="w-4 h-4" />
+                      </a>
+                    </div>
+                  )}
+                  {result.productUrl && (
+                    <div>
+                      <h3 className="text-sm font-medium text-muted-foreground">{t('results.productUrl')}</h3>
+                      <a href={result.productUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1">
+                        {t('results.viewProductPage')} <ExternalLink className="w-4 h-4" />
+                      </a>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="flex items-center justify-center h-full text-muted-foreground">
