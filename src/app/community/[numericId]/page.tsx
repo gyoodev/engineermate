@@ -9,11 +9,12 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
-import { Loader2, MessageSquare, Send } from 'lucide-react';
+import { Loader2, MessageSquare, Send, AlertCircle } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { WithId } from '@/firebase/firestore/use-collection';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 function CommentItem({ comment }: { comment: any }) {
     const firestore = useFirestore();
@@ -158,7 +159,7 @@ export default function ThreadDetailPage() {
 
             <h2 className="text-2xl font-bold mt-12 mb-4 flex items-center"><MessageSquare className="mr-2"/> Comments</h2>
             
-            {user && (
+            {user ? (
                 <Card className="mb-8">
                     <CardHeader>
                         <CardTitle>Post a Reply</CardTitle>
@@ -178,15 +179,14 @@ export default function ThreadDetailPage() {
                         </div>
                     </CardContent>
                 </Card>
-            )}
-            {!user && (
-                 <Card className="mb-8 text-center">
-                    <CardContent className="pt-6">
-                        <p className="text-muted-foreground">
-                            <Link href="/login" className="text-primary underline">Log in</Link> or <Link href="/register" className="text-primary underline">register</Link> to post a comment.
-                        </p>
-                    </CardContent>
-                </Card>
+            ) : (
+                 <Alert className="mb-8">
+                    <AlertCircle className="h-4 w-4" />
+                    <AlertTitle>Guests can read only</AlertTitle>
+                    <AlertDescription>
+                        <Link href="/login" className="text-primary underline">Log in</Link> or <Link href="/register" className="text-primary underline">register</Link> to post a comment.
+                    </AlertDescription>
+                </Alert>
             )}
             
             {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} />}

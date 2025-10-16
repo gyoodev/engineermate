@@ -21,7 +21,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { useSearchParams } from 'next/navigation';
@@ -408,6 +408,7 @@ function CommunityPageContent() {
         ) : (
           <Alert>
             <AlertCircle className="h-4 w-4" />
+            <AlertTitle>Guests can read only</AlertTitle>
             <AlertDescription>
               If you want to start a discussion, please <Link href="/login" className="font-semibold text-primary hover:underline">login</Link> or <Link href="/register" className="font-semibold text-primary hover:underline">register</Link>.
             </AlertDescription>
