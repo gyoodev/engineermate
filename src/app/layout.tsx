@@ -4,6 +4,7 @@ import { AppLayout } from '@/components/app-layout';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
 import { LanguageProvider } from '@/hooks/use-translation';
+import { Analytics } from '@vercel/analytics/react';
 
 export const metadata: Metadata = {
   title: 'EngineerMate',
@@ -31,6 +32,7 @@ export default function RootLayout({
           </FirebaseClientProvider>
         </LanguageProvider>
         <Toaster />
+        <Analytics />
       </body>
     </html>
   );
