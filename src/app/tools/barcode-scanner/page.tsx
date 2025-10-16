@@ -5,13 +5,15 @@ import { useState, useEffect, useRef } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from '@/components/ui/button';
-import { Barcode, Crown, Loader2, AlertTriangle, ScanLine, CameraOff } from 'lucide-react';
+import { Barcode, Crown, Loader2, ScanLine, CameraOff, Upload } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import Link from 'next/link';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Input } from '@/components/ui/input';
 
 type PartInfo = {
   id: string;
@@ -42,6 +44,8 @@ export default function BarcodeScannerPage() {
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [isScanning, setIsScanning] = useState(false);
   const [scannedPart, setScannedPart] = useState<PartInfo | null>(null);
+  const [scanMode, setScanMode] = useState('live');
+  const [uploadedImage, setUploadedImage] = useState<string | null>(null);
 
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
@@ -49,9 +53,11 @@ export default function BarcodeScannerPage() {
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
   useEffect(() => {
+    if (scanMode !== 'live') return;
+
     const getCameraPermission = async () => {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
         setHasCameraPermission(true);
 
         if (videoRef.current) {
@@ -76,7 +82,20 @@ export default function BarcodeScannerPage() {
             stream.getTracks().forEach(track => track.stop());
         }
     }
-  }, [toast, t]);
+  }, [scanMode, toast, t]);
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setUploadedImage(reader.result as string);
+        // Automatically trigger scan for uploaded image
+        handleScan();
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const handleScan = () => {
     setIsScanning(true);
@@ -141,46 +160,84 @@ export default function BarcodeScannerPage() {
 
       <div className="grid md:grid-cols-2 gap-8">
         <Card>
-            <CardHeader>
-                <CardTitle>{t('scanner.title')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {hasCameraPermission === null ? (
-                <div className="flex flex-col items-center justify-center h-64 bg-muted rounded-md">
-                  <Loader2 className="animate-spin h-8 w-8 text-muted-foreground" />
-                  <p className="mt-2 text-muted-foreground">{t('scanner.requestingPermission')}</p>
-                </div>
-              ) : hasCameraPermission ? (
-                <div className="relative aspect-video bg-black rounded-md overflow-hidden">
-                    <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
-                    {isScanning && (
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/50">
-                            <div className="w-full h-0.5 bg-primary animate-pulse" />
+            <Tabs value={scanMode} onValueChange={setScanMode} className="w-full">
+                <CardHeader>
+                    <CardTitle>{t('scanner.title')}</CardTitle>
+                    <TabsList className="grid w-full grid-cols-2 mt-2">
+                        <TabsTrigger value="live">{t('scanner.liveScanTab')}</TabsTrigger>
+                        <TabsTrigger value="upload">{t('scanner.uploadTab')}</TabsTrigger>
+                    </TabsList>
+                </CardHeader>
+                <TabsContent value="live">
+                    <CardContent>
+                    {hasCameraPermission === null ? (
+                        <div className="flex flex-col items-center justify-center h-64 bg-muted rounded-md">
+                        <Loader2 className="animate-spin h-8 w-8 text-muted-foreground" />
+                        <p className="mt-2 text-muted-foreground">{t('scanner.requestingPermission')}</p>
+                        </div>
+                    ) : hasCameraPermission ? (
+                        <div className="relative aspect-video bg-black rounded-md overflow-hidden">
+                            <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
+                            {isScanning && (
+                                <div className="absolute inset-0 flex items-center justify-center bg-black/50">
+                                    <div className="w-full h-0.5 bg-primary animate-pulse" />
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        <div className="flex flex-col items-center justify-center h-64 bg-muted rounded-md">
+                        <CameraOff className="h-12 w-12 text-muted-foreground" />
+                        <p className="mt-4 text-center text-muted-foreground max-w-sm">{t('scanner.permissionDenied')}</p>
                         </div>
                     )}
-                </div>
-              ) : (
-                <div className="flex flex-col items-center justify-center h-64 bg-muted rounded-md">
-                  <CameraOff className="h-12 w-12 text-muted-foreground" />
-                  <p className="mt-4 text-center text-muted-foreground max-w-sm">{t('scanner.permissionDenied')}</p>
-                </div>
-              )}
-            </CardContent>
-            <CardFooter>
-                <Button onClick={handleScan} disabled={!hasCameraPermission || isScanning} className="w-full">
-                    {isScanning ? (
-                        <>
-                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            {t('scanner.scanningButton')}
-                        </>
-                    ) : (
-                        <>
-                            <ScanLine className="mr-2 h-4 w-4" />
-                            {t('scanner.scanButton')}
-                        </>
-                    )}
-                </Button>
-            </CardFooter>
+                    </CardContent>
+                    <CardFooter>
+                        <Button onClick={handleScan} disabled={!hasCameraPermission || isScanning} className="w-full">
+                            {isScanning ? (
+                                <>
+                                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                    {t('scanner.scanningButton')}
+                                </>
+                            ) : (
+                                <>
+                                    <ScanLine className="mr-2 h-4 w-4" />
+                                    {t('scanner.scanButton')}
+                                </>
+                            )}
+                        </Button>
+                    </CardFooter>
+                </TabsContent>
+                <TabsContent value="upload">
+                    <CardContent>
+                        <div className="flex flex-col items-center justify-center h-64 bg-muted rounded-md">
+                        {uploadedImage ? (
+                            <img src={uploadedImage} alt="Uploaded barcode" className="max-h-full max-w-full object-contain rounded-md" />
+                        ) : (
+                             <div className="text-center">
+                                <Upload className="mx-auto h-12 w-12 text-muted-foreground" />
+                                <p className="mt-2 text-muted-foreground">{t('scanner.uploadInstruction')}</p>
+                            </div>
+                        )}
+                        </div>
+                    </CardContent>
+                     <CardFooter className="flex-col gap-4">
+                        <Input id="image-upload" type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
+                        <Button asChild className="w-full">
+                           <label htmlFor="image-upload">
+                             <Upload className="mr-2 h-4 w-4" />
+                             {t('scanner.chooseImageButton')}
+                           </label>
+                        </Button>
+                         {uploadedImage && <Button onClick={handleScan} disabled={isScanning} className="w-full">
+                             {isScanning ? (
+                                 <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{t('scanner.scanningButton')}</>
+                             ) : (
+                                 <><ScanLine className="mr-2 h-4 w-4" />{t('scanner.rescanButton')}</>
+                             )}
+                         </Button>}
+                    </CardFooter>
+                </TabsContent>
+            </Tabs>
         </Card>
         
         <Card>
@@ -218,3 +275,5 @@ export default function BarcodeScannerPage() {
     </div>
   );
 }
+
+    

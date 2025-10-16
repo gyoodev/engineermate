@@ -774,11 +774,16 @@
           "upgradeButton": "Upgrade to Mate+"
         },
         "scanner": {
-            "title": "Camera",
+            "title": "Scanner",
+            "liveScanTab": "Live Scan",
+            "uploadTab": "Upload Image",
             "requestingPermission": "Requesting camera permission...",
             "permissionDenied": "Camera access is denied. Please enable it in your browser settings to use the scanner.",
             "scanButton": "Scan Part",
-            "scanningButton": "Scanning..."
+            "scanningButton": "Scanning...",
+            "uploadInstruction": "Upload an image of a barcode to scan.",
+            "chooseImageButton": "Choose Image",
+            "rescanButton": "Scan Another Image"
         },
         "results": {
             "title": "Scan Results",
@@ -803,3 +808,5 @@
     }
   }
 }
+
+    
