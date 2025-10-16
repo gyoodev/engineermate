@@ -22,6 +22,13 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Loader2, UserPlus } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth, useFirestore } from '@/firebase';
@@ -37,14 +44,40 @@ const formSchema = z
       .string()
       .min(6, { message: 'Password must be at least 6 characters.' }),
     confirmPassword: z.string(),
-    jobType: z.string().min(1, { message: 'Job type is required.' }),
-    area: z.string().min(1, { message: 'Area of expertise is required.' }),
-    country: z.string().min(1, { message: 'Country is required.' }),
+    jobType: z.string({ required_error: 'Job type is required.' }),
+    area: z.string({ required_error: 'Area of expertise is required.' }),
+    country: z.string({ required_error: 'Country is required.' }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match",
     path: ['confirmPassword'],
   });
+
+const jobTypes = [
+  'Electrical Engineer',
+  'Maintenance Engineer',
+  'Automation Engineer',
+  'Control Systems Engineer',
+  'Project Engineer',
+  'Field Service Engineer',
+  'Maintenance Technician',
+  'Other'
+];
+
+const areasOfExpertise = [
+  'Automation',
+  'Power Systems',
+  'Control Systems',
+  'PLC Programming',
+  'Robotics',
+  'Maintenance & Repair',
+  'Industrial Machinery',
+  'Other'
+];
+
+const countries = [
+    'United States', 'Canada', 'United Kingdom', 'Australia', 'Germany', 'France', 'Other'
+];
 
 export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
@@ -60,9 +93,6 @@ export default function RegisterPage() {
       email: '',
       password: '',
       confirmPassword: '',
-      jobType: '',
-      area: '',
-      country: '',
     },
   });
 
@@ -176,9 +206,16 @@ export default function RegisterPage() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Job Type</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., Electrical Engineer" {...field} />
-                    </FormControl>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                            <SelectTrigger>
+                                <SelectValue placeholder="Select your job type" />
+                            </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            {jobTypes.map(job => <SelectItem key={job} value={job}>{job}</SelectItem>)}
+                        </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -189,9 +226,16 @@ export default function RegisterPage() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Area of Expertise</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., Automation" {...field} />
-                    </FormControl>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                            <SelectTrigger>
+                                <SelectValue placeholder="Select your area of expertise" />
+                            </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            {areasOfExpertise.map(area => <SelectItem key={area} value={area}>{area}</SelectItem>)}
+                        </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -202,9 +246,16 @@ export default function RegisterPage() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Country</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., United States" {...field} />
-                    </FormControl>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                            <SelectTrigger>
+                                <SelectValue placeholder="Select your country" />
+                            </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            {countries.map(country => <SelectItem key={country} value={country}>{country}</SelectItem>)}
+                        </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
