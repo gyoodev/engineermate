@@ -9,32 +9,11 @@ export function AnimatedCodeIcon() {
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="inline-block"
+      className="inline-block lord-icon-code"
     >
-      <path
-        d="M9 3L4 8L9 13"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="left-bracket"
-      />
-      <path
-        d="M15 3L20 8L15 13"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="right-bracket"
-      />
-       <path
-        d="M12 19L12 17"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="slash"
-      />
+      <path d="M7 8L3 12L7 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lord-icon-path-1" />
+      <path d="M17 8L21 12L17 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lord-icon-path-2" />
+      <path d="M14 4L10 20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lord-icon-path-3" />
     </svg>
   );
 }

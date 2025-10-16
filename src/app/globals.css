@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -77,5 +78,55 @@
     @apply bg-background text-foreground;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  .lord-icon-code .lord-icon-path-1 {
+    transform-origin: center;
+    transition: transform 0.3s ease-in-out;
+  }
+  .lord-icon-code:hover .lord-icon-path-1 {
+    animation: lord-icon-bounce-1 0.8s infinite;
+  }
+  .lord-icon-code .lord-icon-path-2 {
+    transform-origin: center;
+    transition: transform 0.3s ease-in-out;
+  }
+  .lord-icon-code:hover .lord-icon-path-2 {
+    animation: lord-icon-bounce-2 0.8s infinite;
+  }
+  .lord-icon-code .lord-icon-path-3 {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+  .lord-icon-code:hover .lord-icon-path-3 {
+    opacity: 1;
+    animation: lord-icon-fade-in 0.8s;
+  }
+
+  @keyframes lord-icon-bounce-1 {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(-2px);
+    }
+  }
+
+  @keyframes lord-icon-bounce-2 {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(2px);
+    }
+  }
+
+  @keyframes lord-icon-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
