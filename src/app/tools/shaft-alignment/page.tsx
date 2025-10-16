@@ -10,10 +10,13 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/componen
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { GitCommitHorizontal } from 'lucide-react';
+import { GitCommitHorizontal, Loader2, Crown } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Separator } from '@/components/ui/separator';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
+import Link from 'next/link';
 
 const formSchema = z.object({
   dialA: z.coerce.number(),
@@ -31,6 +34,11 @@ type Result = {
 export default function ShaftAlignmentPage() {
   const { t } = useTranslation('tools');
   const [result, setResult] = useState<Result | null>(null);
+
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -54,6 +62,37 @@ export default function ShaftAlignmentPage() {
     const backFoot = -verticalParallel - (verticalAngular * (dimD + (2 * dimE)));
 
     setResult({ frontFoot, backFoot });
+  }
+
+  if (isUserLoading || isProfileLoading) {
+    return (
+      <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
+        <Loader2 className="animate-spin h-10 w-10" />
+      </div>
+    );
+  }
+
+  const isPremiumUser = userProfile?.roleId === 'admin' || userProfile?.roleId === 'mate+';
+
+  if (!isPremiumUser) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <PageHeader>
+          <PageHeaderTitle><GitCommitHorizontal className="w-8 h-8 mr-2 inline-block" /> {t('shaftAlignment.title')}</PageHeaderTitle>
+          <PageHeaderDescription>{t('shaftAlignment.description')}</PageHeaderDescription>
+        </PageHeader>
+        <Alert variant="destructive">
+          <Crown className="h-4 w-4" />
+          <AlertTitle>Mate+ Feature</AlertTitle>
+          <AlertDescription>
+            This is a premium feature available only to Mate+ subscribers. Upgrade your account to use the Shaft Alignment calculator.
+            <Button asChild className="mt-4">
+              <Link href="/profile">Upgrade to Mate+</Link>
+            </Button>
+          </AlertDescription>
+        </Alert>
+      </div>
+    );
   }
 
   return (
