@@ -17,6 +17,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation, useLanguage } from "@/hooks/use-translation";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { cn } from "@/lib/utils";
 
 
 const roleIconMap: { [key: string]: React.ElementType } = {
@@ -31,6 +32,11 @@ const roleNameMap: { [key: string]: string } = {
   admin: 'Admin',
 };
 
+const roleColorMap: { [key: string]: string } = {
+  user: '',
+  'mate+': 'text-role-mateplus',
+  admin: 'text-destructive',
+};
 
 export default function ProfilePage() {
   const { user, isUserLoading } = useUser();
@@ -86,6 +92,7 @@ export default function ProfilePage() {
   }
   
   const RoleIcon = roleIconMap[userProfile.roleId] || Star;
+  const roleColorClass = roleColorMap[userProfile.roleId] || '';
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -104,9 +111,9 @@ export default function ProfilePage() {
                   <User className="h-12 w-12" />
                 </AvatarFallback>
               </Avatar>
-              <h2 className="text-2xl font-bold font-headline">{userProfile.name}</h2>
+              <h2 className={cn("text-2xl font-bold font-headline", roleColorClass)}>{userProfile.name}</h2>
               <p className="text-muted-foreground">{userProfile.email}</p>
-              <Badge className="mt-2">
+              <Badge variant={userProfile.roleId === 'admin' ? 'destructive' : 'default'} className={cn("mt-2", userProfile.roleId === 'mate+' && 'bg-role-mateplus text-white hover:bg-role-mateplus/90')}>
                 <RoleIcon className="w-3 h-3 mr-1" />
                 {roleNameMap[userProfile.roleId] || 'User'}
               </Badge>
