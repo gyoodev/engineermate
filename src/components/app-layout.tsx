@@ -178,7 +178,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center text-sm text-muted-foreground gap-4">
             <p>&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>
             <Button asChild variant="outline" size="sm" className="rounded-full">
-              <a href="https://gk.dev" target="_blank" rel="noopener noreferrer">
+              <a href="https://gkdev.org" target="_blank" rel="noopener noreferrer">
                 <AnimatedCodeIcon />
                 {t('developedBy')}
               </a>
