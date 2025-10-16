@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -27,17 +28,19 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/firebase';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import Link from 'next/link';
-
-const formSchema = z.object({
-  email: z.string().email({ message: 'Please enter a valid email address.' }),
-  password: z.string().min(1, { message: 'Password is required.' }),
-});
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const auth = useAuth();
   const router = useRouter();
   const { toast } = useToast();
+  const { t } = useTranslation('login');
+
+  const formSchema = z.object({
+    email: z.string().email({ message: t('emailInvalid') }),
+    password: z.string().min(1, { message: t('passwordRequired') }),
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -52,16 +55,16 @@ export default function LoginPage() {
     try {
       await signInWithEmailAndPassword(auth, values.email, values.password);
       toast({
-        title: 'Login Successful',
-        description: "Welcome back!",
+        title: t('toast.successTitle'),
+        description: t('toast.successDescription'),
       });
       router.push('/');
     } catch (error: any) {
       console.error('Login Error:', error);
       toast({
         variant: 'destructive',
-        title: 'Login Failed',
-        description: error.message || 'An unexpected error occurred. Please try again.',
+        title: t('toast.errorTitle'),
+        description: error.message || t('toast.errorDescription'),
       });
     } finally {
       setLoading(false);
@@ -72,9 +75,9 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">Welcome Back</CardTitle>
+          <CardTitle className="text-2xl font-bold">{t('title')}</CardTitle>
           <CardDescription>
-            Sign in to your EngineerMate account
+            {t('description')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -85,7 +88,7 @@ export default function LoginPage() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{t('email')}</FormLabel>
                     <FormControl>
                       <Input
                         placeholder="your.email@example.com"
@@ -101,7 +104,7 @@ export default function LoginPage() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Password</FormLabel>
+                    <FormLabel>{t('password')}</FormLabel>
                     <FormControl>
                       <Input type="password" placeholder="********" {...field} />
                     </FormControl>
@@ -115,14 +118,14 @@ export default function LoginPage() {
                 ) : (
                   <LogIn className="mr-2 h-4 w-4" />
                 )}
-                Sign In
+                {t('signIn')}
               </Button>
             </form>
           </Form>
           <div className="mt-4 text-center text-sm">
-            Don&apos;t have an account?{' '}
+            {t('noAccount')}{' '}
             <Link href="/register" className="underline">
-              Sign up
+              {t('signUp')}
             </Link>
           </div>
         </CardContent>

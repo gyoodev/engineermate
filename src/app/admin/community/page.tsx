@@ -26,17 +26,17 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 
-const newCategorySchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters long.'),
-  description: z.string().min(10, 'Description must be at least 10 characters long.'),
-  parentId: z.string().optional(),
-});
-
 function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any[], onFormSubmit: () => void }) {
   const [loading, setLoading] = useState(false);
   const firestore = useFirestore();
   const { toast } = useToast();
   const { t } = useTranslation('admin.community');
+
+  const newCategorySchema = z.object({
+    name: z.string().min(2, t('formErrors.nameLength')),
+    description: z.string().min(10, t('formErrors.descriptionLength')),
+    parentId: z.string().optional(),
+  });
 
   const form = useForm<z.infer<typeof newCategorySchema>>({
     resolver: zodResolver(newCategorySchema),
@@ -66,11 +66,11 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
 
       await setDoc(categoryRef, newCategory);
       
-      toast({ title: 'Success!', description: 'The new category has been created.' });
+      toast({ title: t('toast.category.successTitle'), description: t('toast.category.successDescription') });
       onFormSubmit();
       form.reset();
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not create the category.' });
+      toast({ variant: 'destructive', title: t('toast.category.errorTitle'), description: error.message || t('toast.category.errorDescription') });
     } finally {
       setLoading(false);
     }
@@ -242,6 +242,7 @@ function CategoryManager() {
 // Memoized component to fetch and display author details
 const AuthorCell = memo(({ authorId }: { authorId: string }) => {
     const firestore = useFirestore();
+    const { t } = useTranslation('admin.community');
     const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', authorId) : null, [firestore, authorId]);
     const { data: author, isLoading, error } = useDoc(authorRef);
 
@@ -250,7 +251,7 @@ const AuthorCell = memo(({ authorId }: { authorId: string }) => {
     }
     
     if (error || !author) {
-        return <div className="flex items-center gap-2"><span>Deleted User</span></div>;
+        return <div className="flex items-center gap-2"><span>{t('deletedUser')}</span></div>;
     }
 
     return (
@@ -259,7 +260,7 @@ const AuthorCell = memo(({ authorId }: { authorId: string }) => {
                 <AvatarImage src={`https://picsum.photos/seed/${authorId}/40/40`} />
                 <AvatarFallback>{author?.name?.charAt(0).toUpperCase() || 'U'}</AvatarFallback>
             </Avatar>
-            <span>{author?.name || 'Unknown User'}</span>
+            <span>{author?.name || t('unknownUser')}</span>
         </div>
     )
 });
@@ -287,9 +288,9 @@ function ThreadManager() {
             // NOTE: This does not delete sub-collection `comments`
             // For a full delete, a cloud function would be required.
             await deleteDoc(doc(firestore, 'community_threads', threadId));
-            toast({ title: 'Thread deleted', description: 'The thread has been successfully removed.' });
+            toast({ title: t('toast.thread.deleteSuccessTitle'), description: t('toast.thread.deleteSuccessDescription') });
         } catch (error: any) {
-            toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not delete the thread.' });
+            toast({ variant: 'destructive', title: t('toast.thread.deleteErrorTitle'), description: error.message || t('toast.thread.deleteErrorDescription') });
         } finally {
             setIsDeleting(false);
         }
@@ -308,12 +309,12 @@ function ThreadManager() {
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>Title</TableHead>
-                            <TableHead>Author</TableHead>
-                            <TableHead>Category</TableHead>
-                            <TableHead>Comments</TableHead>
-                            <TableHead>Created</TableHead>
-                            <TableHead><span className="sr-only">Actions</span></TableHead>
+                            <TableHead>{t('table.title')}</TableHead>
+                            <TableHead>{t('table.author')}</TableHead>
+                            <TableHead>{t('table.category')}</TableHead>
+                            <TableHead>{t('table.comments')}</TableHead>
+                            <TableHead>{t('table.created')}</TableHead>
+                            <TableHead><span className="sr-only">{t('actions')}</span></TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -324,7 +325,7 @@ function ThreadManager() {
                                 <TableCell>
                                     <AuthorCell authorId={thread.authorId} />
                                 </TableCell>
-                                <TableCell><Badge variant="secondary">{categoriesById[thread.categoryId] || 'Unknown'}</Badge></TableCell>
+                                <TableCell><Badge variant="secondary">{categoriesById[thread.categoryId] || t('unknownCategory')}</Badge></TableCell>
                                 <TableCell className="text-center">
                                   <span className="flex items-center justify-center gap-1">
                                     <MessageSquare className="w-4 h-4 text-muted-foreground"/> {thread.commentCount || 0}
@@ -337,24 +338,24 @@ function ThreadManager() {
                                             <Button variant="ghost" size="icon"><MoreHorizontal /></Button>
                                         </DropdownMenuTrigger>
                                         <DropdownMenuContent>
-                                            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                            <DropdownMenuItem asChild><Link href={`/community/${thread.numericId}`} target="_blank">View Thread</Link></DropdownMenuItem>
+                                            <DropdownMenuLabel>{t('actions')}</DropdownMenuLabel>
+                                            <DropdownMenuItem asChild><Link href={`/community/${thread.numericId}`} target="_blank">{t('viewThread')}</Link></DropdownMenuItem>
                                             <DropdownMenuSeparator />
                                             <AlertDialog>
                                                 <AlertDialogTrigger asChild>
-                                                    <Button variant="ghost" className="w-full justify-start text-sm font-normal text-destructive hover:text-destructive px-2 py-1.5" disabled={isDeleting}>Delete Thread</Button>
+                                                    <Button variant="ghost" className="w-full justify-start text-sm font-normal text-destructive hover:text-destructive px-2 py-1.5" disabled={isDeleting}>{t('deleteThread')}</Button>
                                                 </AlertDialogTrigger>
                                                 <AlertDialogContent>
                                                     <AlertDialogHeader>
-                                                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                                        <AlertDialogTitle>{t('confirmDelete.title')}</AlertDialogTitle>
                                                         <AlertDialogDescription>
-                                                          This will permanently delete the thread. Comments will not be deleted but will be orphaned. This action cannot be undone.
+                                                          {t('confirmDelete.description')}
                                                         </AlertDialogDescription>
                                                     </AlertDialogHeader>
                                                     <AlertDialogFooter>
-                                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                        <AlertDialogCancel>{t('confirmDelete.cancel')}</AlertDialogCancel>
                                                         <AlertDialogAction onClick={() => handleDeleteThread(thread.id)} disabled={isDeleting}>
-                                                          {isDeleting ? <Loader2 className="animate-spin" /> : 'Delete'}
+                                                          {isDeleting ? <Loader2 className="animate-spin" /> : t('confirmDelete.confirm')}
                                                         </AlertDialogAction>
                                                     </AlertDialogFooter>
                                                 </AlertDialogContent>
@@ -367,7 +368,7 @@ function ThreadManager() {
                         ) : (
                             <TableRow>
                                 <TableCell colSpan={6} className="h-24 text-center">
-                                    No threads found in the database.
+                                    {t('noThreadsFound')}
                                 </TableCell>
                             </TableRow>
                         )}

@@ -21,19 +21,20 @@ import { Badge } from '@/components/ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
-const newPaymentSchema = z.object({
-  userId: z.string().min(1, 'User ID is required.'),
-  subscriptionId: z.string().optional(),
-  amount: z.coerce.number().positive('Amount must be a positive number.'),
-  currency: z.enum(['USD', 'EUR', 'GBP']),
-  status: z.enum(['succeeded', 'pending', 'failed']),
-  gateway: z.string().min(2, 'Gateway is required.'),
-});
-
 function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
   const [loading, setLoading] = useState(false);
   const firestore = useFirestore();
   const { toast } = useToast();
+  const { t } = useTranslation('admin.payments');
+
+  const newPaymentSchema = z.object({
+    userId: z.string().min(1, t('formErrors.userIdRequired')),
+    subscriptionId: z.string().optional(),
+    amount: z.coerce.number().positive(t('formErrors.amountPositive')),
+    currency: z.enum(['USD', 'EUR', 'GBP']),
+    status: z.enum(['succeeded', 'pending', 'failed']),
+    gateway: z.string().min(2, t('formErrors.gatewayRequired')),
+  });
 
   const form = useForm<z.infer<typeof newPaymentSchema>>({
     resolver: zodResolver(newPaymentSchema),
@@ -57,11 +58,11 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
         createdDate: serverTimestamp(),
       });
       
-      toast({ title: 'Success!', description: 'The new payment has been recorded.' });
+      toast({ title: t('toast.successTitle'), description: t('toast.successDescription') });
       onFormSubmit();
       form.reset();
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not record the payment.' });
+      toast({ variant: 'destructive', title: t('toast.errorTitle'), description: error.message || t('toast.errorDescription') });
     } finally {
       setLoading(false);
     }
@@ -71,17 +72,17 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField control={form.control} name="userId" render={({ field }) => (
-          <FormItem><FormLabel>User ID</FormLabel><FormControl><Input placeholder="Enter the user's ID" {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('form.userId')}</FormLabel><FormControl><Input placeholder={t('form.userIdPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="subscriptionId" render={({ field }) => (
-            <FormItem><FormLabel>Subscription ID (Optional)</FormLabel><FormControl><Input placeholder="Enter the subscription ID" {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('form.subscriptionId')}</FormLabel><FormControl><Input placeholder={t('form.subscriptionIdPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="amount" render={({ field }) => (
-            <FormItem><FormLabel>Amount (in cents)</FormLabel><FormControl><Input type="number" placeholder="e.g., 4999 for $49.99" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('form.amount')}</FormLabel><FormControl><Input type="number" placeholder={t('form.amountPlaceholder')} {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
         )} />
         <div className="grid grid-cols-2 gap-4">
             <FormField control={form.control} name="currency" render={({ field }) => (
-                <FormItem><FormLabel>Currency</FormLabel>
+                <FormItem><FormLabel>{t('form.currency')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
                         <SelectContent>
@@ -93,23 +94,23 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
                 <FormMessage /></FormItem>
             )} />
             <FormField control={form.control} name="status" render={({ field }) => (
-                <FormItem><FormLabel>Status</FormLabel>
+                <FormItem><FormLabel>{t('form.status')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
                         <SelectContent>
-                            <SelectItem value="succeeded">Succeeded</SelectItem>
-                            <SelectItem value="pending">Pending</SelectItem>
-                            <SelectItem value="failed">Failed</SelectItem>
+                            <SelectItem value="succeeded">{t('statuses.succeeded')}</SelectItem>
+                            <SelectItem value="pending">{t('statuses.pending')}</SelectItem>
+                            <SelectItem value="failed">{t('statuses.failed')}</SelectItem>
                         </SelectContent>
                     </Select>
                 <FormMessage /></FormItem>
             )} />
         </div>
          <FormField control={form.control} name="gateway" render={({ field }) => (
-            <FormItem><FormLabel>Gateway</FormLabel><FormControl><Input placeholder="e.g., Stripe, Manual" {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('form.gateway')}</FormLabel><FormControl><Input placeholder={t('form.gatewayPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <Button type="submit" disabled={loading} className="w-full">
-          {loading ? <Loader2 className="animate-spin" /> : 'Add Payment'}
+          {loading ? <Loader2 className="animate-spin" /> : t('form.addButton')}
         </Button>
       </form>
     </Form>
@@ -145,9 +146,9 @@ function PaymentsTable({ isAdmin }: { isAdmin: boolean }) {
         return (
             <Alert variant="destructive" className="mb-4">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Error Loading Payments</AlertTitle>
+                <AlertTitle>{t('errorLoadingTitle')}</AlertTitle>
                 <AlertDescription>
-                    Could not load payments. You may not have the required permissions.
+                    {t('errorLoadingDescription')}
                 </AlertDescription>
             </Alert>
         );
@@ -189,7 +190,7 @@ function PaymentsTable({ isAdmin }: { isAdmin: boolean }) {
               ) : (
                 <TableRow>
                     <TableCell colSpan={6} className="h-24 text-center">
-                      No payments to display.
+                      {t('noPayments')}
                     </TableCell>
                 </TableRow>
               )}
@@ -223,13 +224,13 @@ export default function AdminPaymentsPage() {
             </div>
              <Dialog open={open} onOpenChange={setOpen}>
                 <DialogTrigger asChild>
-                    <Button size="sm" disabled={!isAdmin}><PlusCircle className="mr-2" /> Add Payment</Button>
+                    <Button size="sm" disabled={!isAdmin}><PlusCircle className="mr-2" /> {t('addPaymentButton')}</Button>
                 </DialogTrigger>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Add Manual Payment</DialogTitle>
+                        <DialogTitle>{t('dialog.title')}</DialogTitle>
                         <DialogDescription>
-                            Manually record a new payment transaction in the system.
+                            {t('dialog.description')}
                         </DialogDescription>
                     </DialogHeader>
                     <NewPaymentForm onFormSubmit={() => setOpen(false)} />
@@ -245,9 +246,9 @@ export default function AdminPaymentsPage() {
         ) : (
             <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Permission Denied</AlertTitle>
+                <AlertTitle>{t('permissionDenied.title')}</AlertTitle>
                 <AlertDescription>
-                    You do not have the required permissions to view this page.
+                    {t('permissionDenied.description')}
                 </AlertDescription>
             </Alert>
         )}

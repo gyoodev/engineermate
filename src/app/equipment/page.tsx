@@ -1,3 +1,5 @@
+
+'use client';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -5,6 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Database, PlusCircle, FileText, QrCode } from "lucide-react";
 import { equipmentData } from '@/lib/placeholder-data';
+import { useTranslation } from "@/hooks/use-translation";
 
 const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
   'Operational': 'default',
@@ -13,38 +16,40 @@ const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive'
 };
 
 export default function EquipmentPage() {
+  const { t } = useTranslation('equipment');
+
   return (
     <div className="container mx-auto px-4 py-8">
       <PageHeader>
         <PageHeaderTitle>
           <Database className="w-8 h-8 mr-2 inline-block" />
-          Equipment Database
+          {t('title')}
         </PageHeaderTitle>
-        <PageHeaderDescription>Manage and track all your equipment in one centralized location.</PageHeaderDescription>
+        <PageHeaderDescription>{t('description')}</PageHeaderDescription>
       </PageHeader>
       
       <Card>
         <CardHeader className="flex-row items-center justify-between">
           <div>
-            <CardTitle>All Equipment</CardTitle>
-            <CardDescription>A list of all registered equipment.</CardDescription>
+            <CardTitle>{t('allEquipment')}</CardTitle>
+            <CardDescription>{t('allEquipmentDescription')}</CardDescription>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm"><QrCode /> Scan QR</Button>
-            <Button variant="outline" size="sm"><FileText /> Generate Report</Button>
-            <Button size="sm"><PlusCircle /> Add Equipment</Button>
+            <Button variant="outline" size="sm"><QrCode /> {t('scanQr')}</Button>
+            <Button variant="outline" size="sm"><FileText /> {t('generateReport')}</Button>
+            <Button size="sm"><PlusCircle /> {t('addEquipment')}</Button>
           </div>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Equipment ID</TableHead>
-                <TableHead>Name</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Last Maintenance</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead>{t('table.id')}</TableHead>
+                <TableHead>{t('table.name')}</TableHead>
+                <TableHead>{t('table.type')}</TableHead>
+                <TableHead>{t('table.lastMaintenance')}</TableHead>
+                <TableHead>{t('table.status')}</TableHead>
+                <TableHead className="text-right">{t('table.actions')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -55,10 +60,10 @@ export default function EquipmentPage() {
                   <TableCell>{item.type}</TableCell>
                   <TableCell>{item.lastMaintenance}</TableCell>
                   <TableCell>
-                    <Badge variant={statusVariantMap[item.status] || 'default'}>{item.status}</Badge>
+                    <Badge variant={statusVariantMap[item.status] || 'default'}>{t(`statuses.${item.status.replace(' ', '')}`)}</Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button variant="ghost" size="sm">Details</Button>
+                    <Button variant="ghost" size="sm">{t('details')}</Button>
                   </TableCell>
                 </TableRow>
               ))}

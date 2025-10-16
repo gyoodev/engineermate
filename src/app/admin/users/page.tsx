@@ -54,9 +54,9 @@ export default function AdminUsersPage() {
     return (
         <Alert variant="destructive">
             <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Permission Denied</AlertTitle>
+            <AlertTitle>{t('permissionDenied')}</AlertTitle>
             <AlertDescription>
-                You do not have the required permissions to view this page.
+                {t('permissionDeniedDescription')}
             </AlertDescription>
         </Alert>
     );
@@ -72,15 +72,15 @@ export default function AdminUsersPage() {
              {error && (
                 <Alert variant="destructive" className="mb-4">
                     <AlertCircle className="h-4 w-4" />
-                    <AlertTitle>Error</AlertTitle>
+                    <AlertTitle>{t('errorTitle')}</AlertTitle>
                     <AlertDescription>
-                        Could not load users. You may not have the required permissions.
+                        {t('errorDescription')}
                     </AlertDescription>
                 </Alert>
             )}
              <Alert className="mb-4">
                 <Info className="h-4 w-4" />
-                <AlertTitle>User Management</AlertTitle>
+                <AlertTitle>{t('userManagement')}</AlertTitle>
                 <AlertDescription>
                     {t('searchForUser')}
                 </AlertDescription>
@@ -98,7 +98,7 @@ export default function AdminUsersPage() {
                 <TableBody>
                     <TableRow>
                         <TableCell colSpan={5} className="h-24 text-center">
-                            User listing is disabled. Please search for a specific user to manage them.
+                            {t('userListingDisabled')}
                         </TableCell>
                     </TableRow>
                 </TableBody>

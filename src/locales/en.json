@@ -9,7 +9,17 @@
     "developedBy": "Developed by GKDEV",
     "faq": "FAQ",
     "privacyPolicy": "Privacy Policy",
-    "termsOfUse": "Terms of Use"
+    "termsOfUse": "Terms of Use",
+    "closeSidebar": "Close Sidebar",
+    "toggleSidebar": "Toggle Sidebar",
+    "maintenanceBanner": "Site is currently in maintenance mode. Some features may be unavailable.",
+    "adminPanel": "Admin Panel",
+    "logoutToast": {
+      "title": "Logged Out",
+      "description": "You have been successfully logged out.",
+      "errorTitle": "Logout Failed",
+      "errorDescription": "There was a problem logging out."
+    }
   },
   "calculators": {
     "title": "Engineering Calculators",
@@ -78,10 +88,12 @@
       "requestPasswordResetDescription": "A password reset link will be sent to your registered email address."
     },
     "passwordReset": {
-        "successTitle": "Password Reset Email Sent",
-        "successDescription": "Check your inbox for a link to reset your password.",
-        "errorTitle": "Error Sending Reset Email"
-    }
+      "successTitle": "Password Reset Email Sent",
+      "successDescription": "Check your inbox for a link to reset your password.",
+      "errorTitle": "Error Sending Reset Email"
+    },
+    "myPosts": "My Community Posts",
+    "noPosts": "You haven't posted any threads yet."
   },
   "tools": {
     "calculate": "Calculate",
@@ -98,151 +110,151 @@
       "drivenRpmResult": "Driven Pulley Speed"
     },
     "bearingLife": {
-        "title": "Bearing L10 Life Calculator",
-        "description": "Estimate the L10 life of a bearing in hours based on load and speed.",
-        "inputParameters": "Input Parameters",
-        "dynamicLoadRating": "Dynamic Load Rating (C)",
-        "equivalentDynamicLoad": "Equivalent Dynamic Load (P)",
-        "speed": "Rotational Speed (RPM)",
-        "bearingType": "Bearing Type",
-        "ballBearing": "Ball Bearing",
-        "rollerBearing": "Roller Bearing",
-        "l10Life": "Calculated L10 Life"
+      "title": "Bearing L10 Life Calculator",
+      "description": "Estimate the L10 life of a bearing in hours based on load and speed.",
+      "inputParameters": "Input Parameters",
+      "dynamicLoadRating": "Dynamic Load Rating (C)",
+      "equivalentDynamicLoad": "Equivalent Dynamic Load (P)",
+      "speed": "Rotational Speed (RPM)",
+      "bearingType": "Bearing Type",
+      "ballBearing": "Ball Bearing",
+      "rollerBearing": "Roller Bearing",
+      "l10Life": "Calculated L10 Life"
     },
     "cableSizing": {
-        "title": "Cable Sizing Calculator",
-        "description": "Determine the appropriate American Wire Gauge (AWG) for a circuit based on voltage drop.",
-        "inputParameters": "Input Parameters",
-        "voltage": "Voltage (V)",
-        "current": "Current (A)",
-        "distance": "Distance (ft)",
-        "voltageDrop": "Allowed Voltage Drop (%)",
-        "phase": "Phase",
-        "singlePhase": "Single-Phase",
-        "threePhase": "Three-Phase",
-        "requiredSize": "Required Conductor Size",
-        "actualVoltageDrop": "Actual Voltage Drop",
-        "disclaimer": "This calculator is for estimation only and does not replace NEC guidelines or a qualified electrician's judgment."
+      "title": "Cable Sizing Calculator",
+      "description": "Determine the appropriate American Wire Gauge (AWG) for a circuit based on voltage drop.",
+      "inputParameters": "Input Parameters",
+      "voltage": "Voltage (V)",
+      "current": "Current (A)",
+      "distance": "Distance (ft)",
+      "voltageDrop": "Allowed Voltage Drop (%)",
+      "phase": "Phase",
+      "singlePhase": "Single-Phase",
+      "threePhase": "Three-Phase",
+      "requiredSize": "Required Conductor Size",
+      "actualVoltageDrop": "Actual Voltage Drop",
+      "disclaimer": "This calculator is for estimation only and does not replace NEC guidelines or a qualified electrician's judgment."
     },
     "motorCurrent": {
-        "title": "Motor Full-Load Current Calculator",
-        "description": "Estimate the full-load amperage (FLA) for an AC motor.",
-        "inputParameters": "Input Parameters",
-        "power": "Motor Power",
-        "voltage": "Voltage (V)",
-        "phase": "Phase",
-        "singlePhase": "Single-Phase",
-        "threePhase": "Three-Phase",
-        "efficiency": "Efficiency (%)",
-        "powerFactor": "Power Factor (0-1)",
-        "fullLoadCurrent": "Full-Load Current (FLA)",
-        "disclaimer": "This is an estimation. Always refer to the motor's nameplate for precise FLA."
+      "title": "Motor Full-Load Current Calculator",
+      "description": "Estimate the full-load amperage (FLA) for an AC motor.",
+      "inputParameters": "Input Parameters",
+      "power": "Motor Power",
+      "voltage": "Voltage (V)",
+      "phase": "Phase",
+      "singlePhase": "Single-Phase",
+      "threePhase": "Three-Phase",
+      "efficiency": "Efficiency (%)",
+      "powerFactor": "Power Factor (0-1)",
+      "fullLoadCurrent": "Full-Load Current (FLA)",
+      "disclaimer": "This is an estimation. Always refer to the motor's nameplate for precise FLA."
     },
     "motorRpm": {
-        "title": "AC Motor RPM Calculator",
-        "description": "Calculate the synchronous speed of an AC induction motor.",
-        "inputParameters": "Input Parameters",
-        "frequency": "Frequency (Hz)",
-        "poles": "Number of Poles",
-        "synchronousSpeed": "Synchronous Speed",
-        "note": "Actual speed will be slightly lower due to slip."
+      "title": "AC Motor RPM Calculator",
+      "description": "Calculate the synchronous speed of an AC induction motor.",
+      "inputParameters": "Input Parameters",
+      "frequency": "Frequency (Hz)",
+      "poles": "Number of Poles",
+      "synchronousSpeed": "Synchronous Speed",
+      "note": "Actual speed will be slightly lower due to slip."
     },
     "ohmsLaw": {
-        "title": "Ohm's Law & Power Calculator",
-        "description": "Solve for voltage, current, resistance, or power given two other values.",
-        "calculator": "Calculator",
-        "calculateFor": "Value to Calculate",
-        "voltage": "Voltage",
-        "current": "Current",
-        "resistance": "Resistance",
-        "power": "Power",
-        "insufficientInputs": "Please provide at least two values to calculate.",
-        "calculatedValue": "Calculated Value"
+      "title": "Ohm's Law & Power Calculator",
+      "description": "Solve for voltage, current, resistance, or power given two other values.",
+      "calculator": "Calculator",
+      "calculateFor": "Value to Calculate",
+      "voltage": "Voltage",
+      "current": "Current",
+      "resistance": "Resistance",
+      "power": "Power",
+      "insufficientInputs": "Please provide at least two values to calculate.",
+      "calculatedValue": "Calculated Value"
     },
     "plcIo": {
-        "title": "PLC I/O Address Converter",
-        "description": "Convert between decimal, hexadecimal, and binary number systems.",
-        "inputAddress": "Input Address",
-        "addressLabel": "Address (Decimal, 0xHex, or 0bBinary)",
-        "convert": "Convert",
-        "invalidInput": "Invalid input format.",
-        "conversionError": "Could not convert the provided value.",
-        "decimal": "Decimal",
-        "hexadecimal": "Hexadecimal",
-        "binary": "Binary"
+      "title": "PLC I/O Address Converter",
+      "description": "Convert between decimal, hexadecimal, and binary number systems.",
+      "inputAddress": "Input Address",
+      "addressLabel": "Address (Decimal, 0xHex, or 0bBinary)",
+      "convert": "Convert",
+      "invalidInput": "Invalid input format.",
+      "conversionError": "Could not convert the provided value.",
+      "decimal": "Decimal",
+      "hexadecimal": "Hexadecimal",
+      "binary": "Binary"
     },
     "powerFactor": {
-        "title": "Power Factor Correction Calculator",
-        "description": "Calculate the required kVAR to improve your power factor.",
-        "inputParameters": "Input Parameters",
-        "realPower": "Real Power (kW)",
-        "currentPf": "Current Power Factor",
-        "targetPf": "Target Power Factor",
-        "requiredKvar": "Required Capacitor Bank",
-        "disclaimer": "This is a simplified calculation. Consult a professional for system design."
+      "title": "Power Factor Correction Calculator",
+      "description": "Calculate the required kVAR to improve your power factor.",
+      "inputParameters": "Input Parameters",
+      "realPower": "Real Power (kW)",
+      "currentPf": "Current Power Factor",
+      "targetPf": "Target Power Factor",
+      "requiredKvar": "Required Capacitor Bank",
+      "disclaimer": "This is a simplified calculation. Consult a professional for system design."
     },
     "pumpFlow": {
-        "title": "Pump Power & Efficiency Calculator",
-        "description": "Calculate Water Horsepower (WHP) and Brake Horsepower (BHP) for a pump.",
-        "inputParameters": "Input Parameters",
-        "flowRate": "Flow Rate (m³/h)",
-        "head": "Head (m)",
-        "fluidDensity": "Fluid Density (kg/m³)",
-        "pumpEfficiency": "Pump Efficiency (%)",
-        "waterHorsepower": "Water Horsepower (WHP)",
-        "brakeHorsepower": "Brake Horsepower (BHP)",
-        "disclaimer": "This calculation is for estimation purposes. Always consult manufacturer specifications."
+      "title": "Pump Power & Efficiency Calculator",
+      "description": "Calculate Water Horsepower (WHP) and Brake Horsepower (BHP) for a pump.",
+      "inputParameters": "Input Parameters",
+      "flowRate": "Flow Rate (m³/h)",
+      "head": "Head (m)",
+      "fluidDensity": "Fluid Density (kg/m³)",
+      "pumpEfficiency": "Pump Efficiency (%)",
+      "waterHorsepower": "Water Horsepower (WHP)",
+      "brakeHorsepower": "Brake Horsepower (BHP)",
+      "disclaimer": "This calculation is for estimation purposes. Always consult manufacturer specifications."
     },
     "threePhasePower": {
-        "title": "Three-Phase Power Calculator",
-        "description": "Calculate real, apparent, and reactive power for a three-phase system.",
-        "inputParameters": "Input Parameters",
-        "lineVoltage": "Line-to-Line Voltage (V)",
-        "lineCurrent": "Line Current (A)",
-        "powerFactor": "Power Factor",
-        "realPower": "Real Power",
-        "apparentPower": "Apparent Power",
-        "reactivePower": "Reactive Power"
+      "title": "Three-Phase Power Calculator",
+      "description": "Calculate real, apparent, and reactive power for a three-phase system.",
+      "inputParameters": "Input Parameters",
+      "lineVoltage": "Line-to-Line Voltage (V)",
+      "lineCurrent": "Line Current (A)",
+      "powerFactor": "Power Factor",
+      "realPower": "Real Power",
+      "apparentPower": "Apparent Power",
+      "reactivePower": "Reactive Power"
     },
     "unitConverter": {
-        "title": "Engineering Unit Converter",
-        "description": "Convert common engineering units for length, pressure, temperature, and more.",
-        "category": "Conversion Category",
-        "categories": {
-            "length": "Length",
-            "pressure": "Pressure",
-            "temperature": "Temperature",
-            "area": "Area",
-            "volume": "Volume",
-            "mass": "Mass",
-            "speed": "Speed",
-            "power": "Power",
-            "flow": "Flow Rate"
-        },
-        "value": "Value",
-        "from": "From",
-        "to": "To",
-        "convert": "Convert"
+      "title": "Engineering Unit Converter",
+      "description": "Convert common engineering units for length, pressure, temperature, and more.",
+      "category": "Conversion Category",
+      "categories": {
+        "length": "Length",
+        "pressure": "Pressure",
+        "temperature": "Temperature",
+        "area": "Area",
+        "volume": "Volume",
+        "mass": "Mass",
+        "speed": "Speed",
+        "power": "Power",
+        "flow": "Flow Rate"
+      },
+      "value": "Value",
+      "from": "From",
+      "to": "To",
+      "convert": "Convert"
     },
     "vibrationAnalysis": {
-        "title": "Vibration Analysis Calculator",
-        "description": "Assess machine health based on vibration severity standards (ISO 10816).",
-        "inputParameters": "Input Parameters",
-        "frequency": "Frequency (Hz)",
-        "amplitude": "Vibration Amplitude",
-        "unit": "Unit",
-        "machineType": "Machine Type",
-        "pump": "Pump",
-        "motor": "Motor",
-        "fan": "Fan",
-        "compressor": "Compressor",
-        "severity": "Severity Level",
-        "unsupportedUnit": "Calculation for this unit is not yet supported. Please use mm/s.",
-        "good": "Machine is in good condition.",
-        "satisfactory": "Machine is acceptable for long-term operation.",
-        "unsatisfactory": "Machine is not acceptable for long-term continuous operation.",
-        "unacceptable": "Vibration is severe. Machine may suffer damage.",
-        "disclaimer": "Based on ISO 10816 for non-rotating parts of machines from 15 to 300 kW. For evaluation purposes only."
+      "title": "Vibration Analysis Calculator",
+      "description": "Assess machine health based on vibration severity standards (ISO 10816).",
+      "inputParameters": "Input Parameters",
+      "frequency": "Frequency (Hz)",
+      "amplitude": "Vibration Amplitude",
+      "unit": "Unit",
+      "machineType": "Machine Type",
+      "pump": "Pump",
+      "motor": "Motor",
+      "fan": "Fan",
+      "compressor": "Compressor",
+      "severity": "Severity Level",
+      "unsupportedUnit": "Calculation for this unit is not yet supported. Please use mm/s.",
+      "good": "Machine is in good condition.",
+      "satisfactory": "Machine is acceptable for long-term operation.",
+      "unsatisfactory": "Machine is not acceptable for long-term continuous operation.",
+      "unacceptable": "Vibration is severe. Machine may suffer damage.",
+      "disclaimer": "Based on ISO 10816 for non-rotating parts of machines from 15 to 300 kW. For evaluation purposes only."
     },
     "shaftAlignment": {
       "title": "Shaft Alignment Calculator",
@@ -264,17 +276,22 @@
     }
   },
   "admin": {
-    "nav": {
+    "layout": {
       "adminPanel": "Admin Panel",
       "adminPanelDescription": "Manage users, content, and application settings from this dashboard.",
-      "overview": "Overview",
-      "users": "Users",
-      "community": "Community",
-      "content": "Content Library",
-      "tools": "Site Tools",
-      "settings": "Site Settings",
-      "payments": "Payments",
-      "subscriptions": "Subscriptions"
+      "accessDenied": "Access Denied",
+      "accessDeniedDescription": "You do not have permission to view this page. This area is restricted to administrators.",
+      "goToDashboard": "Go to Dashboard",
+      "nav": {
+        "overview": "Overview",
+        "users": "Users",
+        "community": "Community",
+        "content": "Content Library",
+        "tools": "Site Tools",
+        "settings": "Site Settings",
+        "payments": "Payments",
+        "subscriptions": "Subscriptions"
+      }
     },
     "overview": {
       "totalUsers": "Total Users",
@@ -285,7 +302,9 @@
       "referenceArticlesDesc": "Articles in the content library",
       "growthOverview": "Growth Overview",
       "newUsers": "New Users",
-      "newThreads": "New Threads"
+      "newThreads": "New Threads",
+      "permissionDenied": "Permission Denied",
+      "permissionDeniedDescription": "You do not have the required permissions to view this page."
     },
     "users": {
       "title": "User Management",
@@ -298,54 +317,97 @@
       "viewProfile": "View Profile",
       "editRole": "Edit Role",
       "deleteUser": "Delete User",
-      "searchForUser": "Search for a user by email to see their details."
+      "searchForUser": "Search for a user by email to see their details.",
+      "userListingDisabled": "User listing is disabled. Please search for a specific user to manage them.",
+      "permissionDenied": "Permission Denied",
+      "permissionDeniedDescription": "You do not have the required permissions to view this page.",
+      "errorTitle": "Error",
+      "errorDescription": "Could not load users. You may not have the required permissions.",
+      "userManagement": "User Management"
     },
     "community": {
-        "categories": "Categories",
-        "threads": "Threads",
-        "manageCategories": "Manage Categories",
-        "manageCategoriesDesc": "Add, edit, or remove main and sub-categories for discussions.",
-        "newCategory": "New Category",
-        "newCategoryTitle": "Create New Category",
-        "newCategoryDesc": "Add a new main category or a sub-category for community discussions.",
-        "categoryName": "Category Name",
-        "categoryNamePlaceholder": "e.g., Motors",
-        "categoryDescription": "Description",
-        "categoryDescriptionPlaceholder": "A brief description of the category.",
-        "parentCategory": "Parent Category (optional)",
-        "parentCategoryPlaceholder": "Select a parent to create a sub-category",
-        "noneParentCategory": "None (create as a main category)",
-        "createCategory": "Create Category",
-        "name": "Name",
-        "description": "Description",
-        "actions": "Actions",
-        "edit": "Edit",
-        "delete": "Delete",
-        "noSubcategories": "No subcategories.",
-        "threadManagementTitle": "Thread Management",
-        "threadManagementDesc": "Moderate and manage all community threads."
+      "categories": "Categories",
+      "threads": "Threads",
+      "manageCategories": "Manage Categories",
+      "manageCategoriesDesc": "Add, edit, or remove main and sub-categories for discussions.",
+      "newCategory": "New Category",
+      "newCategoryTitle": "Create New Category",
+      "newCategoryDesc": "Add a new main category or a sub-category for community discussions.",
+      "categoryName": "Category Name",
+      "categoryNamePlaceholder": "e.g., Motors",
+      "categoryDescription": "Description",
+      "categoryDescriptionPlaceholder": "A brief description of the category.",
+      "parentCategory": "Parent Category (optional)",
+      "parentCategoryPlaceholder": "Select a parent to create a sub-category",
+      "noneParentCategory": "None (create as a main category)",
+      "createCategory": "Create Category",
+      "name": "Name",
+      "description": "Description",
+      "actions": "Actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "noSubcategories": "No subcategories.",
+      "threadManagementTitle": "Thread Management",
+      "threadManagementDesc": "Moderate and manage all community threads.",
+      "deletedUser": "Deleted User",
+      "unknownUser": "Unknown User",
+      "viewThread": "View Thread",
+      "deleteThread": "Delete Thread",
+      "noThreadsFound": "No threads found in the database.",
+      "unknownCategory": "Unknown",
+      "confirmDelete": {
+        "title": "Are you sure?",
+        "description": "This will permanently delete the thread. Comments will not be deleted but will be orphaned. This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "formErrors": {
+        "nameLength": "Name must be at least 2 characters long.",
+        "descriptionLength": "Description must be at least 10 characters long."
+      },
+      "toast": {
+        "category": {
+          "successTitle": "Success!",
+          "successDescription": "The new category has been created.",
+          "errorTitle": "Error",
+          "errorDescription": "Could not create the category."
+        },
+        "thread": {
+          "deleteSuccessTitle": "Thread deleted",
+          "deleteSuccessDescription": "The thread has been successfully removed.",
+          "deleteErrorTitle": "Error",
+          "deleteErrorDescription": "Could not delete the thread."
+        }
+      },
+      "table": {
+        "title": "Title",
+        "author": "Author",
+        "category": "Category",
+        "comments": "Comments",
+        "created": "Created"
+      }
     },
     "content": {
-        "title": "Content Library Management",
-        "description": "Manage the reference library content.",
-        "addArticle": "Add New Article",
-        "editSection": "Edit Section"
+      "title": "Content Library Management",
+      "description": "Manage the reference library content.",
+      "addArticle": "Add New Article",
+      "editSection": "Edit Section"
     },
     "tools": {
-        "title": "Site Tools",
-        "description": "Access various administrative tools to manage the application.",
-        "bulkEmail": "Bulk Email Tool",
-        "bulkEmailDesc": "Send an email to all registered users.",
-        "sendEmail": "Send Email",
-        "databaseBackup": "Database Backup",
-        "databaseBackupDesc": "Create a backup of the Firestore database.",
-        "createBackup": "Create Backup",
-        "clearCommunity": "Clear Community Data",
-        "clearCommunityDesc": "Permanently delete all community threads and comments. This action cannot be undone.",
-        "clearData": "Clear Data",
-        "calculatorManagement": "Manage Calculators & Converters",
-        "calculatorManagementDesc": "Enable, disable, or configure the calculators available on the site.",
-        "manage": "Manage"
+      "title": "Site Tools",
+      "description": "Access various administrative tools to manage the application.",
+      "bulkEmail": "Bulk Email Tool",
+      "bulkEmailDesc": "Send an email to all registered users.",
+      "sendEmail": "Send Email",
+      "databaseBackup": "Database Backup",
+      "databaseBackupDesc": "Create a backup of the Firestore database.",
+      "createBackup": "Create Backup",
+      "clearCommunity": "Clear Community Data",
+      "clearCommunityDesc": "Permanently delete all community threads and comments. This action cannot be undone.",
+      "clearData": "Clear Data",
+      "calculatorManagement": "Manage Calculators & Converters",
+      "calculatorManagementDesc": "Enable, disable, or configure the calculators available on the site.",
+      "manage": "Manage"
     },
     "settings": {
       "title": "Site Settings",
@@ -367,7 +429,9 @@
       "notificationMessagePlaceholder": "Enter a short message for the notification banner...",
       "saveChanges": "Save Changes",
       "successToastTitle": "Settings Saved",
-      "successToastDesc": "Your changes to the site settings have been saved successfully."
+      "successToastDesc": "Your changes to the site settings have been saved successfully.",
+      "permissionDenied": "Permission Denied",
+      "permissionDeniedDescription": "You do not have the required permissions to view this page."
     },
     "calculators": {
       "title": "Manage Calculators & Tools",
@@ -427,10 +491,45 @@
         "pending": "Pending",
         "failed": "Failed"
       },
-      "toggleMenu": "Toggle menu",
       "actions": "Actions",
       "viewDetails": "View Details",
-      "issueRefund": "Issue Refund"
+      "issueRefund": "Issue Refund",
+      "addPaymentButton": "Add Payment",
+      "dialog": {
+        "title": "Add Manual Payment",
+        "description": "Manually record a new payment transaction in the system."
+      },
+      "form": {
+        "userId": "User ID",
+        "userIdPlaceholder": "Enter the user's ID",
+        "subscriptionId": "Subscription ID (Optional)",
+        "subscriptionIdPlaceholder": "Enter the subscription ID",
+        "amount": "Amount (in cents)",
+        "amountPlaceholder": "e.g., 4999 for $49.99",
+        "currency": "Currency",
+        "status": "Status",
+        "gateway": "Gateway",
+        "gatewayPlaceholder": "e.g., Stripe, Manual",
+        "addButton": "Add Payment"
+      },
+      "formErrors": {
+        "userIdRequired": "User ID is required.",
+        "amountPositive": "Amount must be a positive number.",
+        "gatewayRequired": "Gateway is required."
+      },
+      "toast": {
+        "successTitle": "Success!",
+        "successDescription": "The new payment has been recorded.",
+        "errorTitle": "Error",
+        "errorDescription": "Could not record the payment."
+      },
+      "errorLoadingTitle": "Error Loading Payments",
+      "errorLoadingDescription": "Could not load payments. You may not have the required permissions.",
+      "noPayments": "No payments to display.",
+      "permissionDenied": {
+        "title": "Permission Denied",
+        "description": "You do not have the required permissions to view this page."
+      }
     },
     "subscriptions": {
       "title": "User Subscriptions",
@@ -449,10 +548,40 @@
         "canceled": "Canceled",
         "past_due": "Past Due"
       },
-      "toggleMenu": "Toggle menu",
       "actions": "Actions",
       "viewDetails": "View Details",
-      "cancelSubscription": "Cancel Subscription"
+      "cancelSubscription": "Cancel Subscription",
+      "addSubscriptionButton": "Add Subscription",
+      "dialog": {
+        "title": "Add Manual Subscription",
+        "description": "Manually create a new subscription for a user."
+      },
+      "form": {
+        "userId": "User ID",
+        "userIdPlaceholder": "Enter the user's ID to grant subscription",
+        "plan": "Plan",
+        "duration": "Duration (Months)",
+        "status": "Status",
+        "addButton": "Add Subscription"
+      },
+      "formErrors": {
+        "userIdRequired": "User ID is required.",
+        "durationMin": "Duration must be at least 1 month.",
+        "durationMax": "Duration cannot exceed 24 months."
+      },
+      "toast": {
+        "successTitle": "Success!",
+        "successDescription": "The new subscription has been created.",
+        "errorTitle": "Error",
+        "errorDescription": "Could not create the subscription."
+      },
+      "errorLoadingTitle": "Error Loading Subscriptions",
+      "errorLoadingDescription": "Could not load subscriptions. You may not have the required permissions.",
+      "noSubscriptions": "No subscriptions to display.",
+      "permissionDenied": {
+        "title": "Permission Denied",
+        "description": "You do not have the required permissions to view this page."
+      }
     }
   },
   "cookies": {
@@ -470,5 +599,148 @@
     "referenceLibrary": "Reference Library",
     "community": "Community",
     "adminPanel": "Admin Panel"
+  },
+  "equipment": {
+    "title": "Equipment Database",
+    "description": "Manage and track all your equipment in one centralized location.",
+    "allEquipment": "All Equipment",
+    "allEquipmentDescription": "A list of all registered equipment.",
+    "scanQr": "Scan QR",
+    "generateReport": "Generate Report",
+    "addEquipment": "Add Equipment",
+    "details": "Details",
+    "table": {
+      "id": "Equipment ID",
+      "name": "Name",
+      "type": "Type",
+      "lastMaintenance": "Last Maintenance",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "Operational": "Operational",
+      "Warning": "Warning",
+      "MaintenanceDue": "Maintenance Due"
+    }
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "description": "Find answers to common questions about EngineerMate.",
+    "q1_question": "What is EngineerMate?",
+    "q1_answer": "EngineerMate is an all-in-one web application designed for electrical and maintenance engineers. It provides a suite of calculators, a reference library, maintenance utilities, and a community forum to help with daily engineering tasks.",
+    "q2_question": "Is EngineerMate free to use?",
+    "q2_answer": "The basic features of EngineerMate, including most calculators and community access, are free. We offer a 'Mate+' premium subscription that unlocks advanced features, such as predictive maintenance AI and other specialized tools.",
+    "q3_question": "What kind of calculators are available?",
+    "q3_answer": "We offer a wide range of calculators for electrical engineering (Ohm's Law, cable sizing, motor current), maintenance (belt & pulley speed, bearing life), and general conversions.",
+    "q4_question": "How does the Predictive Failure Analysis work?",
+    "q4_answer": "Our AI-powered predictive maintenance tool analyzes runtime data you provide (like temperature, vibration, hours of operation) to identify which equipment is most likely to fail. This is a feature of our Mate+ subscription.",
+    "q5_question": "Can I use the app offline?",
+    "q5_answer": "Yes, many of our features, including the calculators and the reference library, are designed to be accessible even when you don't have an internet connection, making it a reliable tool in the field."
+  },
+  "login": {
+    "title": "Welcome Back",
+    "description": "Sign in to your EngineerMate account",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign In",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up",
+    "emailInvalid": "Please enter a valid email address.",
+    "passwordRequired": "Password is required.",
+    "toast": {
+      "successTitle": "Login Successful",
+      "successDescription": "Welcome back!",
+      "errorTitle": "Login Failed",
+      "errorDescription": "An unexpected error occurred. Please try again."
+    }
+  },
+  "register": {
+    "title": "Create an Account",
+    "description": "Join EngineerMate and connect with engineers worldwide.",
+    "fullName": "Full Name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "jobType": "Job Type",
+    "jobTypePlaceholder": "Select your job type",
+    "areaOfExpertise": "Area of Expertise",
+    "areaOfExpertisePlaceholder": "Select your area of expertise",
+    "country": "Country",
+    "countryPlaceholder": "Select your country",
+    "countrySearchPlaceholder": "Search country...",
+    "countryNoResult": "No country found.",
+    "iAgreeToThe": "I agree to the",
+    "termsOfUse": "Terms of Use",
+    "and": "and",
+    "privacyPolicy": "Privacy Policy",
+    "createAccount": "Create Account",
+    "alreadyHaveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "jobTypes": {
+      "ElectricalEngineer": "Electrical Engineer",
+      "MaintenanceEngineer": "Maintenance Engineer",
+      "AutomationEngineer": "Automation Engineer",
+      "ControlSystemsEngineer": "Control Systems Engineer",
+      "ProjectEngineer": "Project Engineer",
+      "FieldServiceEngineer": "Field Service Engineer",
+      "MaintenanceTechnician": "Maintenance Technician",
+      "Other": "Other"
+    },
+    "areas": {
+      "Automation": "Automation",
+      "PowerSystems": "Power Systems",
+      "ControlSystems": "Control Systems",
+      "PLCProgramming": "PLC Programming",
+      "Robotics": "Robotics",
+      "MaintenanceAndRepair": "Maintenance & Repair",
+      "IndustrialMachinery": "Industrial Machinery",
+      "Other": "Other"
+    },
+    "formErrors": {
+      "nameRequired": "Name is required.",
+      "emailInvalid": "Please enter a valid email address.",
+      "passwordLength": "Password must be at least 6 characters.",
+      "passwordsMismatch": "Passwords don't match",
+      "jobTypeRequired": "Job type is required.",
+      "areaRequired": "Area of expertise is required.",
+      "countryRequired": "Country is required.",
+      "acceptTermsRequired": "You must accept the terms and conditions."
+    },
+    "toast": {
+      "successTitle": "Registration Successful",
+      "successDescription": "Your account has been created.",
+      "errorTitle": "Registration Failed",
+      "errorDescription": "An unexpected error occurred. Please try again."
+    }
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated",
+    "section1_title": "1. Introduction",
+    "section1_content": "Welcome to EngineerMate. We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our application.",
+    "section2_title": "2. Information We Collect",
+    "section2_content": "We may collect personal information such as your name, email address, job type, area of expertise, and country when you register for an account. We also collect data you provide in the community forums and usage data to improve our services.",
+    "section3_title": "3. How We Use Your Information",
+    "section3_content": "We use the information we collect to: provide, operate, and maintain our application; improve, personalize, and expand our services; understand and analyze how you use our application; and communicate with you for customer service and promotional purposes.",
+    "section4_title": "4. Sharing Your Information",
+    "section4_content": "We do not sell, trade, or otherwise transfer to outside parties your Personally Identifiable Information unless we provide users with advance notice. This does not include website hosting partners and other parties who assist us in operating our website, so long as those parties agree to keep this information confidential.",
+    "section5_title": "5. Data Security",
+    "section5_content": "We use administrative, technical, and physical security measures to help protect your personal information. While we have taken reasonable steps to secure the personal information you provide to us, please be aware that despite our efforts, no security measures are perfect or impenetrable.",
+    "section6_title": "6. Contact Us",
+    "section6_content": "If you have any questions about this Privacy Policy, please contact us at privacy@engineermate.com."
+  },
+  "terms": {
+    "title": "Terms of Use",
+    "lastUpdated": "Last updated",
+    "section1_title": "1. Acceptance of Terms",
+    "section1_content": "By accessing and using EngineerMate (the \"Service\"), you accept and agree to be bound by the terms and provision of this agreement.",
+    "section2_title": "2. User Conduct",
+    "section2_content": "You agree not to use the Service to post any content that is unlawful, harmful, threatening, abusive, harassing, defamatory, vulgar, obscene, or otherwise objectionable. You are responsible for all content you post in the community forums.",
+    "section3_title": "3. Disclaimer of Warranties",
+    "section3_content": "The tools and information provided on EngineerMate are for informational and estimation purposes only. We make no warranties regarding the accuracy, reliability, or completeness of any information provided. You agree that your use of the Service is at your sole risk.",
+    "section4_title": "4. Limitation of Liability",
+    "section4_content": "In no event shall EngineerMate, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the Service.",
+    "section5_title": "5. Changes to Terms",
+    "section5_content": "We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will provide notice of any changes by posting the new Terms of Use on this page."
   }
 }

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -43,27 +44,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { TermsContent } from '@/components/terms-content';
 import { PrivacyContent } from '@/components/privacy-content';
+import { useTranslation } from '@/hooks/use-translation';
 
-
-const formSchema = z
-  .object({
-    name: z.string().min(1, { message: 'Name is required.' }),
-    email: z.string().email({ message: 'Please enter a valid email address.' }),
-    password: z
-      .string()
-      .min(6, { message: 'Password must be at least 6 characters.' }),
-    confirmPassword: z.string(),
-    jobType: z.string({ required_error: 'Job type is required.' }),
-    area: z.string({ required_error: 'Area of expertise is required.' }),
-    country: z.string({ required_error: 'Country is required.' }),
-    acceptTerms: z.boolean().refine((val) => val === true, {
-      message: 'You must accept the terms and conditions.',
-    }),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords don't match",
-    path: ['confirmPassword'],
-  });
 
 const jobTypes = [
   'Electrical Engineer',
@@ -163,6 +145,27 @@ export default function RegisterPage() {
   const firestore = useFirestore();
   const router = useRouter();
   const { toast } = useToast();
+  const { t } = useTranslation('register');
+
+  const formSchema = z
+  .object({
+    name: z.string().min(1, { message: t('formErrors.nameRequired') }),
+    email: z.string().email({ message: t('formErrors.emailInvalid') }),
+    password: z
+      .string()
+      .min(6, { message: t('formErrors.passwordLength') }),
+    confirmPassword: z.string(),
+    jobType: z.string({ required_error: t('formErrors.jobTypeRequired') }),
+    area: z.string({ required_error: t('formErrors.areaRequired') }),
+    country: z.string({ required_error: t('formErrors.countryRequired') }),
+    acceptTerms: z.boolean().refine((val) => val === true, {
+      message: t('formErrors.acceptTermsRequired'),
+    }),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: t('formErrors.passwordsMismatch'),
+    path: ['confirmPassword'],
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -196,16 +199,16 @@ export default function RegisterPage() {
       });
 
       toast({
-        title: 'Registration Successful',
-        description: 'Your account has been created.',
+        title: t('toast.successTitle'),
+        description: t('toast.successDescription'),
       });
       router.push('/');
     } catch (error: any) {
       console.error('Registration Error:', error);
       toast({
         variant: 'destructive',
-        title: 'Registration Failed',
-        description: error.message || 'An unexpected error occurred. Please try again.',
+        title: t('toast.errorTitle'),
+        description: error.message || t('toast.errorDescription'),
       });
     } finally {
       setLoading(false);
@@ -216,9 +219,9 @@ export default function RegisterPage() {
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">Create an Account</CardTitle>
+          <CardTitle className="text-2xl font-bold">{t('title')}</CardTitle>
           <CardDescription>
-            Join EngineerMate and connect with engineers worldwide.
+            {t('description')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -229,7 +232,7 @@ export default function RegisterPage() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel>{t('fullName')}</FormLabel>
                     <FormControl>
                       <Input placeholder="John Doe" {...field} />
                     </FormControl>
@@ -242,7 +245,7 @@ export default function RegisterPage() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{t('email')}</FormLabel>
                     <FormControl>
                       <Input
                         placeholder="your.email@example.com"
@@ -258,7 +261,7 @@ export default function RegisterPage() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Password</FormLabel>
+                    <FormLabel>{t('password')}</FormLabel>
                     <FormControl>
                       <Input type="password" placeholder="********" {...field} />
                     </FormControl>
@@ -271,7 +274,7 @@ export default function RegisterPage() {
                 name="confirmPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Confirm Password</FormLabel>
+                    <FormLabel>{t('confirmPassword')}</FormLabel>
                     <FormControl>
                       <Input type="password" placeholder="********" {...field} />
                     </FormControl>
@@ -284,15 +287,15 @@ export default function RegisterPage() {
                 name="jobType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Job Type</FormLabel>
+                    <FormLabel>{t('jobType')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                             <SelectTrigger>
-                                <SelectValue placeholder="Select your job type" />
+                                <SelectValue placeholder={t('jobTypePlaceholder')} />
                             </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                            {jobTypes.map(job => <SelectItem key={job} value={job}>{job}</SelectItem>)}
+                            {jobTypes.map(job => <SelectItem key={job} value={job}>{t(`jobTypes.${job.replace(/ /g, '').replace('&','And')}`)}</SelectItem>)}
                         </SelectContent>
                     </Select>
                     <FormMessage />
@@ -304,15 +307,15 @@ export default function RegisterPage() {
                 name="area"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Area of Expertise</FormLabel>
+                    <FormLabel>{t('areaOfExpertise')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                             <SelectTrigger>
-                                <SelectValue placeholder="Select your area of expertise" />
+                                <SelectValue placeholder={t('areaOfExpertisePlaceholder')} />
                             </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                            {areasOfExpertise.map(area => <SelectItem key={area} value={area}>{area}</SelectItem>)}
+                            {areasOfExpertise.map(area => <SelectItem key={area} value={area}>{t(`areas.${area.replace(/ /g, '').replace('&','And')}`)}</SelectItem>)}
                         </SelectContent>
                     </Select>
                     <FormMessage />
@@ -324,7 +327,7 @@ export default function RegisterPage() {
                 name="country"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Country</FormLabel>
+                    <FormLabel>{t('country')}</FormLabel>
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
@@ -340,16 +343,16 @@ export default function RegisterPage() {
                               ? countries.find(
                                   (country) => country.value === field.value
                                 )?.label
-                              : "Select your country"}
+                              : t('countryPlaceholder')}
                             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                           </Button>
                         </FormControl>
                       </PopoverTrigger>
                       <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
                         <Command>
-                          <CommandInput placeholder="Search country..." />
+                          <CommandInput placeholder={t('countrySearchPlaceholder')} />
                           <CommandList>
-                            <CommandEmpty>No country found.</CommandEmpty>
+                            <CommandEmpty>{t('countryNoResult')}</CommandEmpty>
                             <CommandGroup>
                               {countries.map((country) => (
                                 <CommandItem
@@ -392,28 +395,28 @@ export default function RegisterPage() {
                     </FormControl>
                     <div className="space-y-1 leading-none">
                       <FormLabel>
-                        I agree to the{' '}
+                        {t('iAgreeToThe')}{' '}
                         <Dialog>
                             <DialogTrigger asChild>
-                                <span className="underline hover:text-primary cursor-pointer">Terms of Use</span>
+                                <span className="underline hover:text-primary cursor-pointer">{t('termsOfUse')}</span>
                             </DialogTrigger>
                             <DialogContent className="max-w-3xl">
                                 <DialogHeader>
-                                <DialogTitle>Terms of Use</DialogTitle>
+                                <DialogTitle>{t('termsOfUse')}</DialogTitle>
                                 </DialogHeader>
                                 <ScrollArea className="h-96">
                                     <TermsContent />
                                 </ScrollArea>
                             </DialogContent>
                         </Dialog>
-                        {' '}and{' '}
+                        {' '}{t('and')}{' '}
                         <Dialog>
                             <DialogTrigger asChild>
-                                <span className="underline hover:text-primary cursor-pointer">Privacy Policy</span>
+                                <span className="underline hover:text-primary cursor-pointer">{t('privacyPolicy')}</span>
                             </DialogTrigger>
                             <DialogContent className="max-w-3xl">
                                 <DialogHeader>
-                                <DialogTitle>Privacy Policy</DialogTitle>
+                                <DialogTitle>{t('privacyPolicy')}</DialogTitle>
                                 </DialogHeader>
                                 <ScrollArea className="h-96">
                                     <PrivacyContent />
@@ -434,14 +437,14 @@ export default function RegisterPage() {
                 ) : (
                   <UserPlus className="mr-2 h-4 w-4" />
                 )}
-                Create Account
+                {t('createAccount')}
               </Button>
             </form>
           </Form>
            <div className="mt-4 text-center text-sm">
-            Already have an account?{' '}
+            {t('alreadyHaveAccount')}{' '}
             <Link href="/login" className="underline">
-              Sign in
+              {t('signIn')}
             </Link>
           </div>
         </CardContent>

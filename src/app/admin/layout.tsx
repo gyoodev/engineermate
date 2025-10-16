@@ -28,7 +28,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const firestore = useFirestore();
   const router = useRouter();
   const pathname = usePathname();
-  const { t } = useTranslation('admin.nav');
+  const { t } = useTranslation('admin.layout');
 
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
@@ -48,12 +48,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="container mx-auto px-4 py-8">
         <Alert variant="destructive">
           <Shield className="h-4 w-4" />
-          <AlertTitle>Access Denied</AlertTitle>
+          <AlertTitle>{t('accessDenied')}</AlertTitle>
           <AlertDescription>
-            You do not have permission to view this page. This area is restricted to administrators.
+            {t('accessDeniedDescription')}
           </AlertDescription>
         </Alert>
-        <Button onClick={() => router.push('/')} className="mt-4">Go to Dashboard</Button>
+        <Button onClick={() => router.push('/')} className="mt-4">{t('goToDashboard')}</Button>
       </div>
     );
   }
@@ -77,7 +77,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     <Link href={link.href} key={link.href}>
                         <Button variant={isActive ? 'default' : 'ghost'} className="w-full justify-start">
                             <link.icon className="mr-2 h-4 w-4" />
-                            {t(link.label)}
+                            {t(`nav.${link.label}`)}
                         </Button>
                     </Link>
                 )

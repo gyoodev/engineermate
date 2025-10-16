@@ -21,17 +21,19 @@ import { Badge } from '@/components/ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
-const newSubscriptionSchema = z.object({
-  userId: z.string().min(1, 'User ID is required.'),
-  planId: z.string().default('mateplus'),
-  durationMonths: z.coerce.number().int().min(1).max(24),
-  status: z.enum(['active', 'canceled', 'past_due']),
-});
 
 function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
   const [loading, setLoading] = useState(false);
   const firestore = useFirestore();
   const { toast } = useToast();
+  const { t } = useTranslation('admin.subscriptions');
+
+  const newSubscriptionSchema = z.object({
+    userId: z.string().min(1, t('formErrors.userIdRequired')),
+    planId: z.string().default('mateplus'),
+    durationMonths: z.coerce.number().int().min(1, t('formErrors.durationMin')).max(24, t('formErrors.durationMax')),
+    status: z.enum(['active', 'canceled', 'past_due']),
+  });
 
   const form = useForm<z.infer<typeof newSubscriptionSchema>>({
     resolver: zodResolver(newSubscriptionSchema),
@@ -60,11 +62,11 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
         endDate: Timestamp.fromDate(endDate),
       });
       
-      toast({ title: 'Success!', description: 'The new subscription has been created.' });
+      toast({ title: t('toast.successTitle'), description: t('toast.successDescription') });
       onFormSubmit();
       form.reset();
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not create the subscription.' });
+      toast({ variant: 'destructive', title: t('toast.errorTitle'), description: error.message || t('toast.errorDescription') });
     } finally {
       setLoading(false);
     }
@@ -74,33 +76,33 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField control={form.control} name="userId" render={({ field }) => (
-          <FormItem><FormLabel>User ID</FormLabel><FormControl><Input placeholder="Enter the user's ID to grant subscription" {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('form.userId')}</FormLabel><FormControl><Input placeholder={t('form.userIdPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="planId" render={({ field }) => (
-            <FormItem><FormLabel>Plan</FormLabel>
+            <FormItem><FormLabel>{t('form.plan')}</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
-                    <SelectContent><SelectItem value="mateplus">Mate+</SelectItem></SelectContent>
+                    <SelectContent><SelectItem value="mateplus">{t('plans.mateplus')}</SelectItem></SelectContent>
                 </Select>
             <FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="durationMonths" render={({ field }) => (
-            <FormItem><FormLabel>Duration (Months)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('form.duration')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="status" render={({ field }) => (
-            <FormItem><FormLabel>Status</FormLabel>
+            <FormItem><FormLabel>{t('form.status')}</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
                     <SelectContent>
-                        <SelectItem value="active">Active</SelectItem>
-                        <SelectItem value="canceled">Canceled</SelectItem>
-                        <SelectItem value="past_due">Past Due</SelectItem>
+                        <SelectItem value="active">{t('statuses.active')}</SelectItem>
+                        <SelectItem value="canceled">{t('statuses.canceled')}</SelectItem>
+                        <SelectItem value="past_due">{t('statuses.past_due')}</SelectItem>
                     </SelectContent>
                 </Select>
             <FormMessage /></FormItem>
         )} />
         <Button type="submit" disabled={loading} className="w-full">
-          {loading ? <Loader2 className="animate-spin" /> : 'Add Subscription'}
+          {loading ? <Loader2 className="animate-spin" /> : t('form.addButton')}
         </Button>
       </form>
     </Form>
@@ -136,9 +138,9 @@ function SubscriptionsTable({ isAdmin }: { isAdmin: boolean }) {
         return (
             <Alert variant="destructive" className="mb-4">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Error Loading Subscriptions</AlertTitle>
+                <AlertTitle>{t('errorLoadingTitle')}</AlertTitle>
                 <AlertDescription>
-                    Could not load subscriptions. You may not have the required permissions.
+                    {t('errorLoadingDescription')}
                 </AlertDescription>
             </Alert>
         );
@@ -180,7 +182,7 @@ function SubscriptionsTable({ isAdmin }: { isAdmin: boolean }) {
                 ) : (
                   <TableRow>
                       <TableCell colSpan={5} className="h-24 text-center">
-                          No subscriptions to display.
+                          {t('noSubscriptions')}
                       </TableCell>
                   </TableRow>
                 )}
@@ -214,13 +216,13 @@ export default function AdminSubscriptionsPage() {
           </div>
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-                <Button size="sm" disabled={!isAdmin}><PlusCircle className="mr-2" /> Add Subscription</Button>
+                <Button size="sm" disabled={!isAdmin}><PlusCircle className="mr-2" /> {t('addSubscriptionButton')}</Button>
             </DialogTrigger>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Add Manual Subscription</DialogTitle>
+                    <DialogTitle>{t('dialog.title')}</DialogTitle>
                     <DialogDescription>
-                        Manually create a new subscription for a user.
+                        {t('dialog.description')}
                     </DialogDescription>
                 </DialogHeader>
                 <NewSubscriptionForm onFormSubmit={() => setOpen(false)} />
@@ -236,9 +238,9 @@ export default function AdminSubscriptionsPage() {
         ) : (
             <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Permission Denied</AlertTitle>
+                <AlertTitle>{t('permissionDenied.title')}</AlertTitle>
                 <AlertDescription>
-                    You do not have the required permissions to view this page.
+                    {t('permissionDenied.description')}
                 </AlertDescription>
             </Alert>
         )}

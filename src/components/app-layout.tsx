@@ -57,15 +57,17 @@ function AppLogo() {
 
 function SidebarCloseButton() {
     const { setOpenMobile } = useSidebar();
+    const { t } = useTranslation('common');
     return (
         <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpenMobile(false)}>
             <X />
-            <span className="sr-only">Close Sidebar</span>
+            <span className="sr-only">{t('closeSidebar')}</span>
         </Button>
     )
 }
 
 function SiteBanners({ settings }: { settings: any }) {
+    const { t } = useTranslation('common');
     if (!settings) return null;
 
     return (
@@ -73,7 +75,7 @@ function SiteBanners({ settings }: { settings: any }) {
             {settings.maintenanceMode && (
                 <div className="bg-destructive text-destructive-foreground text-center p-2 text-sm flex items-center justify-center gap-2">
                     <AlertTriangle className="h-4 w-4" />
-                    Site is currently in maintenance mode. Some features may be unavailable.
+                    {t('maintenanceBanner')}
                 </div>
             )}
              {settings.showNotification && settings.notificationMessage && (
@@ -107,15 +109,15 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     try {
       await signOut(auth);
       toast({
-        title: 'Logged Out',
-        description: 'You have been successfully logged out.',
+        title: t('logoutToast.title'),
+        description: t('logoutToast.description'),
       });
       router.push('/login');
     } catch (error) {
       toast({
         variant: 'destructive',
-        title: 'Logout Failed',
-        description: 'There was a problem logging out.',
+        title: t('logoutToast.errorTitle'),
+        description: t('logoutToast.errorDescription'),
       });
     }
   };
@@ -149,7 +151,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     <Button variant={pathname.startsWith('/admin') ? 'default' : 'ghost'} className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
                         <Shield className="w-8 h-8" />
                         <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
-                            <span className="font-medium">Admin Panel</span>
+                            <span className="font-medium">{t('adminPanel')}</span>
                         </div>
                     </Button>
                 </Link>
