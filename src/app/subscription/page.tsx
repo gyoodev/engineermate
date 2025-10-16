@@ -1,9 +1,10 @@
 
 'use client';
 
+import { useState } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useDoc, useMemoFirebase, useCollection } from '@/firebase';
-import { doc, collection, query, where } from 'firebase/firestore';
+import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
 import { Loader2, Crown, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,8 @@ import Link from 'next/link';
 import { useTranslation } from "@/hooks/use-translation";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { useToast } from '@/hooks/use-toast';
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -27,6 +30,8 @@ export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const { t } = useTranslation('subscription');
+  const { toast } = useToast();
+  const [isCanceling, setIsCanceling] = useState(false);
 
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
@@ -36,6 +41,29 @@ export default function SubscriptionPage() {
   const subscription = subscriptions?.[0];
 
   const isLoading = isUserLoading || isProfileLoading || isSubscriptionLoading;
+
+  const handleCancelSubscription = async () => {
+    if (!firestore || !subscription) return;
+
+    setIsCanceling(true);
+    try {
+        const subRef = doc(firestore, 'subscriptions', subscription.id);
+        await updateDoc(subRef, { status: 'canceled' });
+        toast({
+            title: t('manage.cancelToast.successTitle'),
+            description: t('manage.cancelToast.successDescription'),
+        });
+    } catch (error: any) {
+        toast({
+            variant: 'destructive',
+            title: t('manage.cancelToast.errorTitle'),
+            description: error.message || t('manage.cancelToast.errorDescription'),
+        });
+    } finally {
+        setIsCanceling(false);
+    }
+  };
+
 
   if (isLoading) {
     return (
@@ -87,7 +115,7 @@ export default function SubscriptionPage() {
                 <CardContent className="space-y-4">
                     <div className="flex items-center justify-between p-4 border rounded-lg">
                         <div>{t('manage.currentPlan')}: <Badge variant="secondary" className="bg-role-mateplus text-white">{t('manage.planName')}</Badge></div>
-                        {subscription && <div>{t('manage.status')}: <Badge>{subscription.status}</Badge></div>}
+                        {subscription && <div>{t('manage.status')}: <Badge variant={subscription.status === 'canceled' ? 'secondary' : 'default'}>{subscription.status}</Badge></div>}
                     </div>
                      {subscription && (
                         <div className="p-4 border rounded-lg">
@@ -99,7 +127,25 @@ export default function SubscriptionPage() {
                     )}
                 </CardContent>
                 <CardFooter>
-                    <Button variant="destructive">{t('manage.cancelButton')}</Button>
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="destructive" disabled={subscription?.status === 'canceled'}>{t('manage.cancelButton')}</Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>{t('manage.cancelDialog.title')}</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                    {t('manage.cancelDialog.description')}
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>{t('manage.cancelDialog.cancel')}</AlertDialogCancel>
+                                <AlertDialogAction onClick={handleCancelSubscription} disabled={isCanceling}>
+                                    {isCanceling ? <Loader2 className="animate-spin" /> : t('manage.cancelDialog.confirm')}
+                                </AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
                 </CardFooter>
             </Card>
         ) : (

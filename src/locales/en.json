@@ -863,7 +863,19 @@
       "planName": "Mate+",
       "status": "Status",
       "period": "Current Billing Period",
-      "cancelButton": "Cancel Subscription"
+      "cancelButton": "Cancel Subscription",
+      "cancelDialog": {
+        "title": "Are you sure you want to cancel?",
+        "description": "This will cancel your subscription at the end of the current billing period. No refund will be issued for the remaining time.",
+        "cancel": "Go Back",
+        "confirm": "Confirm Cancellation"
+      },
+      "cancelToast": {
+        "successTitle": "Subscription Canceled",
+        "successDescription": "Your subscription will remain active until the end of the current billing period.",
+        "errorTitle": "Cancellation Failed",
+        "errorDescription": "There was a problem canceling your subscription. Please try again."
+      }
     },
     "upgrade": {
       "planName": "Mate+",
