@@ -23,6 +23,8 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { useSearchParams } from 'next/navigation';
+import { cn } from '@/lib/utils';
+
 
 const newThreadSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters long.'),
@@ -232,14 +234,20 @@ function CategoryCard({ category, subCategories, threads, threadCounts }: { cate
     );
 }
 
+const roleColorMap: { [key: string]: string } = {
+  'mate+': 'text-role-mateplus',
+  admin: 'text-destructive',
+};
+
 function ThreadListItem({ thread }: { thread: any }) {
   const { user } = useUser();
   const firestore = useFirestore();
-  const authorRef = useMemoFirebase(() => (firestore && user) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread.authorId, user]);
+  const authorRef = useMemoFirebase(() => (firestore) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread.authorId]);
   const { data: author } = useDoc(authorRef);
   
-  const authorName = user ? (author?.name || 'Loading...') : 'EngineerMate_User';
-  const authorInitial = user ? (authorName.charAt(0) || 'U') : 'E';
+  const authorName = author?.name || 'EngineerMate_User';
+  const authorInitial = authorName.charAt(0) || 'E';
+  const roleColorClass = author ? roleColorMap[author.roleId] : '';
 
   return (
     <Link href={`/community/${thread.numericId}`} key={thread.id}>
@@ -248,10 +256,10 @@ function ThreadListItem({ thread }: { thread: any }) {
           <CardTitle className="text-lg">{thread.title}</CardTitle>
           <CardDescription className="flex items-center gap-2 pt-1">
             <Avatar className="h-5 w-5">
-              <AvatarImage src={(user && author) ? `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
+              <AvatarImage src={(author) ? `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
               <AvatarFallback>{authorInitial}</AvatarFallback>
             </Avatar>
-            {authorName}
+            <span className={cn(roleColorClass)}>{authorName}</span>
           </CardDescription>
         </CardHeader>
         <CardFooter className="text-sm text-muted-foreground flex justify-between">
