@@ -25,8 +25,9 @@ const newPaymentSchema = z.object({
   userId: z.string().min(1, 'User ID is required.'),
   subscriptionId: z.string().optional(),
   amount: z.coerce.number().positive('Amount must be a positive number.'),
-  currency: z.string().min(3, 'Currency must be a 3-letter code.').default('USD'),
+  currency: z.enum(['USD', 'EUR', 'GBP']),
   status: z.enum(['succeeded', 'pending', 'failed']),
+  gateway: z.string().min(2, 'Gateway is required.'),
 });
 
 function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
@@ -42,6 +43,7 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
       amount: '' as any,
       currency: 'USD',
       status: 'succeeded',
+      gateway: 'manual',
     },
   });
 
@@ -75,11 +77,20 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
             <FormItem><FormLabel>Subscription ID (Optional)</FormLabel><FormControl><Input placeholder="Enter the subscription ID" {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="amount" render={({ field }) => (
-            <FormItem><FormLabel>Amount</FormLabel><FormControl><Input type="number" step="0.01" placeholder="e.g., 49.99" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>Amount (in cents)</FormLabel><FormControl><Input type="number" placeholder="e.g., 4999 for $49.99" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
         )} />
         <div className="grid grid-cols-2 gap-4">
             <FormField control={form.control} name="currency" render={({ field }) => (
-                <FormItem><FormLabel>Currency</FormLabel><FormControl><Input placeholder="e.g., USD" {...field} /></FormControl><FormMessage /></FormItem>
+                <FormItem><FormLabel>Currency</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
+                        <SelectContent>
+                            <SelectItem value="USD">USD</SelectItem>
+                            <SelectItem value="EUR">EUR</SelectItem>
+                            <SelectItem value="GBP">GBP</SelectItem>
+                        </SelectContent>
+                    </Select>
+                <FormMessage /></FormItem>
             )} />
             <FormField control={form.control} name="status" render={({ field }) => (
                 <FormItem><FormLabel>Status</FormLabel>
@@ -94,6 +105,9 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
                 <FormMessage /></FormItem>
             )} />
         </div>
+         <FormField control={form.control} name="gateway" render={({ field }) => (
+            <FormItem><FormLabel>Gateway</FormLabel><FormControl><Input placeholder="e.g., Stripe, Manual" {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
         <Button type="submit" disabled={loading} className="w-full">
           {loading ? <Loader2 className="animate-spin" /> : 'Add Payment'}
         </Button>
