@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -26,6 +27,7 @@ import { AnimatedCodeIcon } from './animated-code-icon';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { cn } from '@/lib/utils';
+import { Badge } from './ui/badge';
 
 function SidebarCloseButton() {
     const { setOpenMobile } = useSidebar();
@@ -175,10 +177,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <footer className="p-6 border-t">
           <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center text-sm text-muted-foreground gap-4">
             <p>&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>
-            <a href="https://gk.dev" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors">
-              <AnimatedCodeIcon />
-              {t('developedBy')}
-            </a>
+            <Button asChild variant="outline" size="sm" className="rounded-full">
+              <a href="https://gk.dev" target="_blank" rel="noopener noreferrer">
+                <AnimatedCodeIcon />
+                {t('developedBy')}
+              </a>
+            </Button>
             <div className="flex gap-4">
               <Link href="/faq" className="hover:text-primary">{t('faq')}</Link>
               <Link href="/privacy" className="hover:text-primary">{t('privacyPolicy')}</Link>

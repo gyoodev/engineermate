@@ -13,19 +13,25 @@ export function AnimatedCodeIcon() {
     >
       <style>
         {`
-          .bracket {
-            animation: pulse 2s ease-in-out infinite;
+          .left-bracket {
+            animation: open-left 2.5s ease-in-out infinite;
+          }
+          .right-bracket {
+            animation: open-right 2.5s ease-in-out infinite;
           }
           .slash {
-            animation: slide 2s ease-in-out infinite;
+            animation: blink 1.2s step-start infinite;
           }
-          @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
+          @keyframes open-left {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(-2px); }
           }
-          @keyframes slide {
-            0%, 100% { transform: translateX(-2px); }
+          @keyframes open-right {
+            0%, 100% { transform: translateX(0px); }
             50% { transform: translateX(2px); }
+          }
+          @keyframes blink {
+            50% { opacity: 0; }
           }
         `}
       </style>
@@ -35,7 +41,7 @@ export function AnimatedCodeIcon() {
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="bracket"
+        className="left-bracket"
       />
       <path
         d="M15 3L20 8L15 13"
@@ -43,7 +49,7 @@ export function AnimatedCodeIcon() {
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="bracket"
+        className="right-bracket"
       />
        <path
         d="M12 19L12 17"
