@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -30,8 +31,8 @@ export default function PumpFlowPage() {
     defaultValues: {
       fluidDensity: 1000, // kg/m^3 for water
       pumpEfficiency: 75,
-      flowRate: undefined,
-      head: undefined,
+      flowRate: '' as any,
+      head: '' as any,
     },
   });
 

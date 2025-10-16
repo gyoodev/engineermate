@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -31,7 +32,7 @@ export default function PowerFactorPage() {
     defaultValues: {
       currentPowerFactor: 0.7,
       targetPowerFactor: 0.95,
-      realPower: undefined,
+      realPower: '' as any,
     },
   });
 

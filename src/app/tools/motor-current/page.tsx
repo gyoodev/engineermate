@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -34,8 +35,8 @@ export default function MotorCurrentPage() {
       phase: 'three',
       efficiency: 85,
       powerFactor: 0.8,
-      power: undefined,
-      voltage: undefined,
+      power: '' as any,
+      voltage: '' as any,
     },
   });
 

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -32,8 +33,8 @@ export default function ThreePhasePowerPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       powerFactor: 0.85,
-      voltage: undefined,
-      current: undefined,
+      voltage: '' as any,
+      current: '' as any,
     },
   });
 

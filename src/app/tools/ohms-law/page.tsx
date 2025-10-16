@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -31,10 +32,10 @@ export default function OhmsLawPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       calculation: 'voltage',
-      voltage: undefined,
-      current: undefined,
-      resistance: undefined,
-      power: undefined,
+      voltage: '' as any,
+      current: '' as any,
+      resistance: '' as any,
+      power: '' as any,
     },
   });
 
@@ -44,10 +45,10 @@ export default function OhmsLawPage() {
   useEffect(() => {
     reset({
       calculation: watchedCalculation,
-      voltage: undefined,
-      current: undefined,
-      resistance: undefined,
-      power: undefined,
+      voltage: '' as any,
+      current: '' as any,
+      resistance: '' as any,
+      power: '' as any,
     });
     setResult(null);
   }, [watchedCalculation, reset]);

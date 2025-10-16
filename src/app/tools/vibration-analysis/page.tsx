@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -39,8 +40,8 @@ export default function VibrationAnalysisPage() {
     defaultValues: {
       unit: 'mm/s',
       machineType: 'motor',
-      frequency: undefined,
-      amplitude: undefined,
+      frequency: '' as any,
+      amplitude: '' as any,
     },
   });
 

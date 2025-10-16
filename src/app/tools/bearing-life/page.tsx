@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -28,9 +29,9 @@ export default function BearingLifePage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       bearingType: 'ball',
-      dynamicLoadRating: undefined,
-      equivalentDynamicLoad: undefined,
-      speed: undefined,
+      dynamicLoadRating: '' as any,
+      equivalentDynamicLoad: '' as any,
+      speed: '' as any,
     },
   });
 

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -34,11 +35,11 @@ export default function ShaftAlignmentPage() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      dialA: undefined,
-      dialB: undefined,
-      dimC: undefined,
-      dimD: undefined,
-      dimE: undefined,
+      dialA: '' as any,
+      dialB: '' as any,
+      dimC: '' as any,
+      dimD: '' as any,
+      dimE: '' as any,
     },
   });
 
