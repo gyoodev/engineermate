@@ -156,7 +156,7 @@ function PaymentsTable({ isAdmin }: { isAdmin: boolean }) {
                 payments.map((payment) => (
                     <TableRow key={payment.id}>
                         <TableCell className="font-medium truncate max-w-xs">{payment.userId}</TableCell>
-                        <TableCell>{new Intl.NumberFormat('en-US', { style: 'currency', currency: payment.currency }).format(payment.amount / 100)}</TableCell>
+                        <TableCell>{payment.amount ? new Intl.NumberFormat('en-US', { style: 'currency', currency: payment.currency }).format(payment.amount / 100) : '-'}</TableCell>
                         <TableCell><Badge variant={statusVariantMap[payment.status] || 'default'}>{t(`statuses.${payment.status}`)}</Badge></TableCell>
                         <TableCell>{payment.createdDate?.toDate().toLocaleDateString()}</TableCell>
                         <TableCell className="font-code truncate max-w-[100px]">{payment.id}</TableCell>
