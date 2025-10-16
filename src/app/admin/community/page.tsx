@@ -243,12 +243,16 @@ function CategoryManager() {
 const AuthorCell = memo(({ authorId }: { authorId: string }) => {
     const firestore = useFirestore();
     const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', authorId) : null, [firestore, authorId]);
-    const { data: author, isLoading } = useDoc(authorRef);
+    const { data: author, isLoading, error } = useDoc(authorRef);
 
     if (isLoading) {
         return <div className="flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /></div>;
     }
     
+    if (error || !author) {
+        return <div className="flex items-center gap-2"><span>Deleted User</span></div>;
+    }
+
     return (
         <div className="flex items-center gap-2">
             <Avatar className="h-6 w-6">
