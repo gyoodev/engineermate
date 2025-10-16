@@ -86,8 +86,8 @@ export default function SubscriptionPage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <div className="flex items-center justify-between p-4 border rounded-lg">
-                        <p>{t('manage.currentPlan')}: <Badge variant="secondary" className="bg-role-mateplus text-white">{t('manage.planName')}</Badge></p>
-                        {subscription && <p>{t('manage.status')}: <Badge>{subscription.status}</Badge></p>}
+                        <div>{t('manage.currentPlan')}: <Badge variant="secondary" className="bg-role-mateplus text-white">{t('manage.planName')}</Badge></div>
+                        {subscription && <div>{t('manage.status')}: <Badge>{subscription.status}</Badge></div>}
                     </div>
                      {subscription && (
                         <div className="p-4 border rounded-lg">
