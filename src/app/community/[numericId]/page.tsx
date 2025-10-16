@@ -16,11 +16,19 @@ import Link from 'next/link';
 import { WithId } from '@/firebase/firestore/use-collection';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
+import { Badge } from '@/components/ui/badge';
 
 const roleColorMap: { [key: string]: string } = {
   'mate+': 'text-role-mateplus',
   admin: 'text-destructive',
 };
+
+const roleNameMap: { [key: string]: string } = {
+  user: 'User',
+  'mate+': 'Mate+',
+  admin: 'Admin',
+};
+
 
 function CommentItem({ comment }: { comment: any }) {
     const { user } = useUser();
@@ -32,6 +40,7 @@ function CommentItem({ comment }: { comment: any }) {
     const authorName = user ? (author?.name || 'Loading...') : 'EngineerMate_User';
     const authorInitial = user ? (authorName.charAt(0) || 'U') : 'E';
     const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
+    const roleName = user && author ? roleNameMap[author.roleId] || 'User' : 'Member';
 
 
     if (isLoading && user) {
@@ -61,7 +70,8 @@ function CommentItem({ comment }: { comment: any }) {
                 </Avatar>
                 <div>
                     <p className={cn("font-semibold", roleColorClass)}>{authorName}</p>
-                    <p className="text-xs text-muted-foreground">{comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : 'Replying...'}</p>
+                    <p className={cn("text-xs font-medium", roleColorClass)}>{roleName}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : 'Replying...'}</p>
                 </div>
             </CardHeader>
             <CardContent>
