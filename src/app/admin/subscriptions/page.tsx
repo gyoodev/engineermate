@@ -123,7 +123,7 @@ const UserDetails = memo(({ userId }: { userId: string }) => {
     const { data: user, isLoading } = useDoc(userRef);
 
     if (isLoading) {
-        return <Loader2 className="animate-spin" />;
+        return <div className="flex items-center gap-2"><Loader2 className="animate-spin h-4 w-4" /> <span>Loading...</span></div>;
     }
     if (!user) {
         return <span>User not found</span>;
@@ -214,7 +214,9 @@ function SubscriptionsTable({ isAdmin }: { isAdmin: boolean }) {
                 {subscriptions && subscriptions.length > 0 ? (
                   subscriptions.map((sub) => (
                     <TableRow key={sub.id}>
-                      <TableCell className="font-medium truncate max-w-xs">{sub.userId}</TableCell>
+                      <TableCell className="font-medium">
+                        <UserDetails userId={sub.userId} />
+                      </TableCell>
                       <TableCell><Badge variant="secondary">{t(`plans.${sub.planId}`)}</Badge></TableCell>
                       <TableCell><Badge variant={statusVariantMap[sub.status] || 'default'}>{t(`statuses.${sub.status}`)}</Badge></TableCell>
                       <TableCell>
@@ -291,7 +293,7 @@ export default function AdminSubscriptionsPage() {
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
-  const isAdmin = true;
+  const isAdmin = userProfile?.roleId === 'admin';
   const isLoadingPermissions = isUserLoading || isProfileLoading;
   
   return (
