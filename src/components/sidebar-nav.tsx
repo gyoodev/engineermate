@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -13,6 +14,7 @@ import {
   Cog,
   Activity,
   GitCommitHorizontal,
+  Crown,
 } from 'lucide-react';
 import {
   SidebarMenu,
@@ -26,20 +28,26 @@ import {
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
+
 
 const maintenanceLinks = [
   { href: '/maintenance', label: 'utilities', icon: Cog },
   { href: '/equipment', label: 'equipmentDb', icon: Database },
-  { href: '/predictive-maintenance', label: 'predictiveAi', icon: BrainCircuit },
-  { href: '/tools/vibration-analysis', label: 'vibrationAnalysis', icon: Activity },
-  { href: '/tools/shaft-alignment', label: 'shaftAlignment', icon: GitCommitHorizontal },
 ];
 
 export function SidebarNav() {
   const pathname = usePathname();
   const { setOpenMobile, isMobile } = useSidebar();
   const { t } = useTranslation('sidebar');
+  const { user } = useUser();
+  const firestore = useFirestore();
 
+  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userProfile } = useDoc(userProfileRef);
+
+  const isPremiumUser = userProfile?.roleId === 'admin' || userProfile?.roleId === 'mate+';
 
   const isMaintenanceActive = maintenanceLinks.some(link => pathname.startsWith(link.href));
   const [isMaintenanceOpen, setMaintenanceOpen] = useState(isMaintenanceActive);
@@ -94,6 +102,22 @@ export function SidebarNav() {
           </SidebarMenuSub>
         </CollapsibleContent>
       </Collapsible>
+
+      {isPremiumUser && (
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            asChild
+            isActive={pathname.startsWith('/mateplus')}
+            tooltip={t('mateplus')}
+            onClick={handleLinkClick}
+          >
+            <Link href="/mateplus">
+              <Crown />
+              <span>{t('mateplus')}</span>
+            </Link>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      )}
 
       <SidebarMenuItem>
         <SidebarMenuButton

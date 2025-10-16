@@ -598,7 +598,8 @@
     "shaftAlignment": "Shaft Alignment",
     "referenceLibrary": "Reference Library",
     "community": "Community",
-    "adminPanel": "Admin Panel"
+    "adminPanel": "Admin Panel",
+    "mateplus": "Mate+"
   },
   "equipment": {
     "title": "Equipment Database",
@@ -742,5 +743,30 @@
     "section4_content": "In no event shall EngineerMate, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the Service.",
     "section5_title": "5. Changes to Terms",
     "section5_content": "We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will provide notice of any changes by posting the new Terms of Use on this page."
+  },
+  "mateplus": {
+    "title": "Mate+ Premium Tools",
+    "description": "Unlock advanced diagnostics, predictive analysis, and professional-grade utilities.",
+    "notSubscribedTitle": "Upgrade to Mate+ to Access Premium Tools",
+    "notSubscribedDescription": "The tools on this page are exclusive to Mate+ subscribers. Your current plan does not include access. Upgrade today to unlock these powerful features and take your maintenance strategy to the next level.",
+    "upgradeButton": "Upgrade to Mate+",
+    "tools": {
+      "predictive-maintenance": {
+        "title": "Predictive Failure Analysis",
+        "description": "Leverage AI to analyze runtime data and predict potential equipment failures before they happen."
+      },
+      "vibration-analysis": {
+        "title": "Vibration Analysis",
+        "description": "Assess machine health based on vibration severity standards to identify potential issues early."
+      },
+      "shaft-alignment": {
+        "title": "Shaft Alignment",
+        "description": "Calculate and correct shaft misalignment to prevent premature wear and failure."
+      },
+      "bearing-life": {
+        "title": "Bearing Life (L10) Calculator",
+        "description": "Estimate the operational lifespan of a bearing to optimize maintenance schedules."
+      }
+    }
   }
 }
