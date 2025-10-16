@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -40,6 +39,10 @@ import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { cn } from '@/lib/utils';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { TermsContent } from '@/components/terms-content';
+import { PrivacyContent } from '@/components/privacy-content';
 
 
 const formSchema = z
@@ -390,13 +393,33 @@ export default function RegisterPage() {
                     <div className="space-y-1 leading-none">
                       <FormLabel>
                         I agree to the{' '}
-                        <Link href="/terms" className="underline hover:text-primary" target="_blank">
-                          Terms of Use
-                        </Link>{' '}
-                        and{' '}
-                        <Link href="/privacy" className="underline hover:text-primary" target="_blank">
-                          Privacy Policy
-                        </Link>
+                        <Dialog>
+                            <DialogTrigger asChild>
+                                <span className="underline hover:text-primary cursor-pointer">Terms of Use</span>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-3xl">
+                                <DialogHeader>
+                                <DialogTitle>Terms of Use</DialogTitle>
+                                </DialogHeader>
+                                <ScrollArea className="h-96">
+                                    <TermsContent />
+                                </ScrollArea>
+                            </DialogContent>
+                        </Dialog>
+                        {' '}and{' '}
+                        <Dialog>
+                            <DialogTrigger asChild>
+                                <span className="underline hover:text-primary cursor-pointer">Privacy Policy</span>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-3xl">
+                                <DialogHeader>
+                                <DialogTitle>Privacy Policy</DialogTitle>
+                                </DialogHeader>
+                                <ScrollArea className="h-96">
+                                    <PrivacyContent />
+                                </ScrollArea>
+                            </DialogContent>
+                        </Dialog>
                         .
                       </FormLabel>
                        <FormMessage />
