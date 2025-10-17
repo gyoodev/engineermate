@@ -41,9 +41,13 @@ function PayPalMonthlyButton() {
 
         script.onload = () => {
             if (window.paypal) {
+                const container = document.getElementById(`paypal-container-${MONTHLY_BUTTON_ID}`);
+                if (container) {
+                    container.innerHTML = '';
+                }
                 window.paypal.HostedButtons({
                     hostedButtonId: MONTHLY_BUTTON_ID,
-                }).render("#paypal-container-9H96S3J98U2RC");
+                }).render(`#paypal-container-${MONTHLY_BUTTON_ID}`);
             }
         };
 
@@ -51,15 +55,14 @@ function PayPalMonthlyButton() {
 
         return () => {
             // Clean up the script and the container if the component unmounts
-            const container = document.getElementById("paypal-container-9H96S3J98U2RC");
+            const container = document.getElementById(`paypal-container-${MONTHLY_BUTTON_ID}`);
             if (container) {
                 container.innerHTML = "";
             }
-            // You might want to remove the script as well, but be careful if other components use it
         };
     }, []);
 
-    return <div id="paypal-container-9H96S3J98U2RC"></div>;
+    return <div id={`paypal-container-${MONTHLY_BUTTON_ID}`}></div>;
 }
 
 function PayPalYearlyButton() {
@@ -68,7 +71,6 @@ function PayPalYearlyButton() {
 
         const renderButton = () => {
             if (window.paypal && typeof window.paypal.HostedButtons === 'function') {
-                // Clear the container before rendering a new button
                 const container = document.getElementById(`paypal-container-${YEARLY_BUTTON_ID}`);
                 if (container) {
                     container.innerHTML = '';
@@ -292,3 +294,5 @@ export default function SubscriptionPage() {
     </div>
   );
 }
+
+    
