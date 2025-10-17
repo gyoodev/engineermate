@@ -227,28 +227,44 @@ export default function ThreadDetailPage() {
       return query(collection(firestore, 'community_threads'), where('numericId', '==', Number(numericId)));
     }, [firestore, numericId]);
 
-    const { data: threads } = useCollection(threadQuery);
+    // Use a separate state for the live thread data to avoid re-running view count transaction
+    const [liveThread, setLiveThread] = useState<WithId<any> | null>(null);
 
     useEffect(() => {
-        if (threads && threads.length > 0) {
-            const currentThread = threads[0];
-            setThread(currentThread);
-            if (firestore) {
-              const threadRef = doc(firestore, 'community_threads', currentThread.id);
-              runTransaction(firestore, async (transaction) => {
-                transaction.update(threadRef, { viewCount: increment(1) });
-              });
-            }
-        }
-        if (threads !== null) { // This means query has run, even if it returned no results
+        if (!threadQuery) {
             setThreadLoading(false);
-        }
-    }, [threads, firestore]);
+            return;
+        };
 
-    const authorRef = useMemoFirebase(() => (firestore && thread?.authorId) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread?.authorId]);
+        const unsubscribe = onSnapshot(threadQuery, (snapshot) => {
+            if (!snapshot.empty) {
+                const threadData = { ...snapshot.docs[0].data(), id: snapshot.docs[0].id } as WithId<any>;
+                
+                // This logic runs only once when the component mounts and gets the thread
+                if (!thread) { 
+                    setThread(threadData);
+                    if (firestore) {
+                        const threadRef = doc(firestore, 'community_threads', threadData.id);
+                        runTransaction(firestore, async (transaction) => {
+                            transaction.update(threadRef, { viewCount: increment(1) });
+                        }).catch(err => console.error("Failed to increment view count:", err));
+                    }
+                }
+                setLiveThread(threadData); // Always update live thread data
+            } else {
+                setThread(null);
+                setLiveThread(null);
+            }
+            setThreadLoading(false);
+        });
+
+        return () => unsubscribe();
+    }, [threadQuery, firestore, thread]);
+
+    const authorRef = useMemoFirebase(() => (firestore && liveThread?.authorId) ? doc(firestore, 'users', liveThread.authorId) : null, [firestore, liveThread?.authorId]);
     const { data: author, isLoading: authorLoading } = useDoc(authorRef);
     
-    const commentsQuery = useMemoFirebase(() => firestore && thread?.id ? query(collection(firestore, `community_threads/${thread.id}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, thread?.id]);
+    const commentsQuery = useMemoFirebase(() => firestore && liveThread?.id ? query(collection(firestore, `community_threads/${liveThread.id}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, liveThread?.id]);
     const { data: comments, isLoading: commentsLoading } = useCollection(commentsQuery);
 
     const [newComment, setNewComment] = useState('');
@@ -259,7 +275,7 @@ export default function ThreadDetailPage() {
             toast({ variant: 'destructive', title: 'Not logged in', description: 'You need to be logged in to comment.' });
             return;
         }
-        if (!firestore || !thread) return;
+        if (!firestore || !liveThread) return;
         if (!newComment.trim()) {
             toast({ variant: 'destructive', title: 'Empty comment', description: 'Cannot post an empty comment.' });
             return;
@@ -267,7 +283,7 @@ export default function ThreadDetailPage() {
 
         setIsPosting(true);
         try {
-            const threadRef = doc(firestore, `community_threads`, thread.id);
+            const threadRef = doc(firestore, `community_threads`, liveThread.id);
             const commentsCollection = collection(threadRef, 'comments');
             
             await runTransaction(firestore, async (transaction) => {
@@ -276,7 +292,7 @@ export default function ThreadDetailPage() {
               transaction.set(newCommentRef, {
                   content: newComment,
                   authorId: user.uid,
-                  threadId: thread.id,
+                  threadId: liveThread.id,
                   createdDate: serverTimestamp(),
               });
 
@@ -298,9 +314,9 @@ export default function ThreadDetailPage() {
         toast({ variant: 'destructive', title: 'Not logged in', description: 'You need to be logged in to like a thread.' });
         return;
       }
-      if (!firestore || !thread) return;
+      if (!firestore || !liveThread) return;
       
-      const threadRef = doc(firestore, 'community_threads', thread.id);
+      const threadRef = doc(firestore, 'community_threads', liveThread.id);
       try {
         await runTransaction(firestore, async (transaction) => {
           transaction.update(threadRef, { likeCount: increment(1) });
@@ -320,7 +336,7 @@ export default function ThreadDetailPage() {
         return <div className="container mx-auto px-4 py-8 flex justify-center items-center"><Loader2 className="animate-spin h-10 w-10" /></div>;
     }
 
-    if (!thread) {
+    if (!liveThread) {
         return <div className="container mx-auto px-4 py-8 text-center"><p>Thread not found.</p></div>;
     }
 
@@ -333,15 +349,15 @@ export default function ThreadDetailPage() {
                             &larr; Back to Community Forum
                         </Link>
                     </div>
-                    <PageHeaderTitle>{thread.title}</PageHeaderTitle>
+                    <PageHeaderTitle>{liveThread.title}</PageHeaderTitle>
                     <PageHeaderDescription>
                         <div className="flex items-center gap-2 pt-2">
                             <Avatar className="h-6 w-6">
-                                <AvatarImage src={(user && author && author.photoURL) || (user ? `https://picsum.photos/seed/${thread.authorId}/40/40` : '')} />
+                                <AvatarImage src={(user && author && author.photoURL) || (user ? `https://picsum.photos/seed/${liveThread.authorId}/40/40` : '')} />
                                 <AvatarFallback>{authorInitial}</AvatarFallback>
                             </Avatar>
                             <span>
-                                Started by <span className={cn('font-semibold', roleColorClass)}>{authorName}</span> on {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}
+                                Started by <span className={cn('font-semibold', roleColorClass)}>{authorName}</span> on {liveThread.createdDate ? new Date(liveThread.createdDate.seconds * 1000).toLocaleDateString() : ''}
                             </span>
                         </div>
                     </PageHeaderDescription>
@@ -360,23 +376,23 @@ export default function ThreadDetailPage() {
                                 </DialogTrigger>
                             </DropdownMenuContent>
                         </DropdownMenu>
-                        <ReportDialog contentId={thread.id} threadId={thread.id} contentType="thread" onOpenChange={setOpenReport} />
+                        <ReportDialog contentId={liveThread.id} threadId={liveThread.id} contentType="thread" onOpenChange={setOpenReport} />
                     </Dialog>
                 )}
             </div>
             <Card>
                 <CardContent className="pt-6">
-                    <p className="whitespace-pre-wrap">{thread.content}</p>
+                    <p className="whitespace-pre-wrap">{liveThread.content}</p>
                 </CardContent>
             </Card>
 
             <div className="flex items-center gap-4 mt-4 text-sm text-muted-foreground">
               <Button variant="outline" size="sm" onClick={handleLike} disabled={!user}>
-                <ThumbsUp className="mr-2 h-4 w-4"/> Like ({thread.likeCount || 0})
+                <ThumbsUp className="mr-2 h-4 w-4"/> Like ({liveThread.likeCount || 0})
               </Button>
               <div className="flex items-center gap-1">
                 <Eye className="h-4 w-4"/>
-                <span>{thread.viewCount || 0} views</span>
+                <span>{liveThread.viewCount || 0} views</span>
               </div>
             </div>
 
@@ -412,7 +428,7 @@ export default function ThreadDetailPage() {
                 </Alert>
             )}
             
-            {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} threadId={thread.id} />}
+            {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} threadId={liveThread.id} />}
         </div>
     );
 }
