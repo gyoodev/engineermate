@@ -4,7 +4,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import { useCollection, useUser, useFirestore, useMemoFirebase, useDoc } from '@/firebase';
-import { doc, collection, addDoc, serverTimestamp, query, orderBy, where, getDocs, runTransaction, increment } from 'firebase/firestore';
+import { doc, collection, addDoc, serverTimestamp, query, orderBy, where, getDocs, runTransaction, increment, onSnapshot } from 'firebase/firestore';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
