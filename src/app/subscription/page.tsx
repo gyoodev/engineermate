@@ -28,7 +28,7 @@ const premiumFeatures = [
     'pump-flow-efficiency',
 ];
 
-const PAYPAL_CLIENT_ID = "ATVi3i4Mh63wrjNcrfDjTKCAjpiH9sViPzX0cqx_ETCYs6Iq52SUZLiq3x3FUCMJymngaQLVTxh2xYhY";
+const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AUv1jsLuw7oWJ8n8LYvU8qZ6m4-p_mSJEsDsnfDDX3TFVA3UusKZIkE-2QTPyZ0x1hpTCR3w7AaMXGOb";
 const MONTHLY_BUTTON_ID = "9H96S3J98U2RC";
 const YEARLY_BUTTON_ID = "RACE4HLMMN522";
 
