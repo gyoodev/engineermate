@@ -16,7 +16,6 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { createCheckoutSession } from '@/app/actions/stripe';
-import { loadStripe } from '@stripe/stripe-js';
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -28,8 +27,6 @@ const premiumFeatures = [
     'power-factor',
     'pump-flow-efficiency',
 ];
-
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
 function UpgradeButton({ plan, userId, children }: { plan: 'monthly' | 'yearly', userId: string, children: React.ReactNode }) {
     const [isLoading, setIsLoading] = useState(false);
