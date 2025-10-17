@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useMemoFirebase, useCollection } from '@/firebase';
 import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { PayPalScriptProvider, PayPalButtons, usePayPalScriptReducer } from '@paypal/react-paypal-js';
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -27,88 +28,38 @@ const premiumFeatures = [
     'pump-flow-efficiency',
 ];
 
-const PAYPAL_CLIENT_ID = "BAAS_0VWHm4WLTs3PoHtuCDAfHCWrowMXnGsc2P0u0QO8m1KUhpw78ViY1I-yRhnKCLVzh1fBT9Do088_U";
-
+const PAYPAL_CLIENT_ID = "AUv1jsLuw7oWJ8n8LYvU8qZ6m4-p_mSJEsDsnfDDX3TFVA3UusKZIkE-2QTPyZ0x1hpTCR3w7AaMXGOb";
 const MONTHLY_BUTTON_ID = "9H96S3J98U2RC";
 const YEARLY_BUTTON_ID = "RACE4HLMMN522";
 
-function PayPalMonthlyButton() {
-    useEffect(() => {
-        const script = document.createElement('script');
-        script.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&components=hosted-buttons&disable-funding=venmo&currency=EUR`;
-        script.crossOrigin = "anonymous";
-        script.async = true;
+function PayPalButtonWrapper({ hostedButtonId }: { hostedButtonId: string }) {
+    const [{ isPending }] = usePayPalScriptReducer();
 
-        script.onload = () => {
-            if (window.paypal) {
-                const container = document.getElementById(`paypal-container-${MONTHLY_BUTTON_ID}`);
-                if (container) {
-                    container.innerHTML = '';
-                }
-                window.paypal.HostedButtons({
-                    hostedButtonId: MONTHLY_BUTTON_ID,
-                }).render(`#paypal-container-${MONTHLY_BUTTON_ID}`);
+    return (
+        <>
+            {isPending ? <div className="flex justify-center"><Loader2 className="animate-spin" /></div> :
+                <PayPalButtons
+                    hostedButtonId={hostedButtonId}
+                    style={{ layout: "vertical", color: "blue", shape: "rect", label: "paypal" }}
+                    createOrder={(data, actions) => {
+                        return actions.order.create({
+                            purchase_units: [{
+                                amount: {
+                                    value: hostedButtonId === MONTHLY_BUTTON_ID ? '5.99' : '59.99',
+                                    currency_code: 'EUR'
+                                }
+                            }]
+                        });
+                    }}
+                    onApprove={(data, actions) => {
+                        return actions.order!.capture().then((details) => {
+                            console.log('Payment successful', details);
+                        });
+                    }}
+                />
             }
-        };
-
-        document.body.appendChild(script);
-
-        return () => {
-            // Clean up the script and the container if the component unmounts
-            const container = document.getElementById(`paypal-container-${MONTHLY_BUTTON_ID}`);
-            if (container) {
-                container.innerHTML = "";
-            }
-        };
-    }, []);
-
-    return <div id={`paypal-container-${MONTHLY_BUTTON_ID}`}></div>;
-}
-
-function PayPalYearlyButton() {
-    useEffect(() => {
-        const existingScript = document.querySelector(`script[src*="client-id=${PAYPAL_CLIENT_ID}"]`);
-
-        const renderButton = () => {
-            if (window.paypal && typeof window.paypal.HostedButtons === 'function') {
-                const container = document.getElementById(`paypal-container-${YEARLY_BUTTON_ID}`);
-                if (container) {
-                    container.innerHTML = '';
-                }
-                window.paypal.HostedButtons({
-                    hostedButtonId: YEARLY_BUTTON_ID,
-                }).render(`#paypal-container-${YEARLY_BUTTON_ID}`);
-            }
-        };
-
-        if (existingScript) {
-            if (window.paypal) {
-                renderButton();
-            } else {
-                existingScript.addEventListener('load', renderButton);
-            }
-        } else {
-            const script = document.createElement('script');
-            script.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&components=hosted-buttons&disable-funding=venmo&currency=EUR`;
-            script.crossOrigin = 'anonymous';
-            script.async = true;
-            script.onload = renderButton;
-            document.body.appendChild(script);
-
-            return () => {
-                document.body.removeChild(script);
-            };
-        }
-
-        return () => {
-            const container = document.getElementById(`paypal-container-${YEARLY_BUTTON_ID}`);
-            if (container) {
-                container.innerHTML = "";
-            }
-        };
-    }, []);
-
-    return <div id={`paypal-container-${YEARLY_BUTTON_ID}`}></div>;
+        </>
+    );
 }
 
 export default function SubscriptionPage() {
@@ -177,6 +128,7 @@ export default function SubscriptionPage() {
   }
   
   return (
+    <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, components: "buttons", currency: "EUR" }}>
     <div className="container mx-auto px-4 py-8">
         <PageHeader>
             <PageHeaderTitle>
@@ -256,7 +208,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <PayPalMonthlyButton />
+                            <PayPalButtonWrapper hostedButtonId={MONTHLY_BUTTON_ID} />
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -285,14 +237,13 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter className="flex-col items-center gap-4 pt-6">
-                           <PayPalYearlyButton />
+                           <PayPalButtonWrapper hostedButtonId={YEARLY_BUTTON_ID} />
                         </CardFooter>
                     </Card>
                 </TabsContent>
             </Tabs>
         )}
     </div>
+    </PayPalScriptProvider>
   );
 }
-
-    
