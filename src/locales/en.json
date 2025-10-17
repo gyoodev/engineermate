@@ -319,6 +319,7 @@
     "community": {
       "categories": "Categories",
       "threads": "Threads",
+      "reports": "Reports",
       "manageCategories": "Manage Categories",
       "manageCategoriesDesc": "Add, edit, or remove main and sub-categories for discussions.",
       "newCategory": "New Category",
@@ -370,9 +371,9 @@
           "deleteErrorDescription": "Could not delete the thread."
         },
         "report": {
-            "resolveSuccessTitle": "Report Resolved",
-            "resolveSuccessDescription": "The report has been marked as resolved.",
-            "resolveErrorTitle": "Error Resolving Report"
+          "resolveSuccessTitle": "Report Resolved",
+          "resolveSuccessDescription": "The report has been marked as resolved.",
+          "resolveErrorTitle": "Error Resolving Report"
         }
       },
       "table": {
@@ -382,23 +383,23 @@
         "comments": "Comments",
         "created": "Created"
       },
-       "reports": {
+      "reports": {
         "title": "Content Reports",
         "description": "Review user-submitted reports for threads and comments.",
         "noReports": "No pending reports found.",
         "table": {
-            "content": "Content ID",
-            "type": "Type",
-            "reason": "Reason",
-            "reporter": "Reporter",
-            "date": "Date",
-            "status": "Status"
+          "content": "Content ID",
+          "type": "Type",
+          "reason": "Reason",
+          "reporter": "Reporter",
+          "date": "Date",
+          "status": "Status"
         },
         "actions": {
-            "viewContent": "View Content",
-            "resolve": "Mark as Resolved"
+          "viewContent": "View Content",
+          "resolve": "Mark as Resolved"
         }
-       }
+      }
     },
     "content": {
       "title": "Content Library Management",
@@ -599,13 +600,13 @@
         "description": "You do not have the required permissions to view this page."
       },
       "details": {
-          "title": "Subscription Details",
-          "description": "Detailed view of the user's subscription.",
-          "subscriptionId": "Subscription ID",
-          "plan": "Plan",
-          "status": "Status",
-          "startDate": "Start Date",
-          "endDate": "End Date"
+        "title": "Subscription Details",
+        "description": "Detailed view of the user's subscription.",
+        "subscriptionId": "Subscription ID",
+        "plan": "Plan",
+        "status": "Status",
+        "startDate": "Start Date",
+        "endDate": "End Date"
       },
       "cancelDialog": {
         "title": "Are you sure?",
@@ -815,35 +816,35 @@
           "upgradeButton": "Upgrade to Mate+"
         },
         "scanner": {
-            "title": "Scanner",
-            "liveScanTab": "Live Scan",
-            "uploadTab": "Upload Image",
-            "requestingPermission": "Requesting camera permission...",
-            "permissionDenied": "Camera access is denied. Please enable it in your browser settings to use the scanner.",
-            "scanButton": "Scan Part",
-            "scanningButton": "Scanning...",
-            "uploadInstruction": "Upload an image of a barcode to scan.",
-            "chooseImageButton": "Choose Image",
-            "rescanButton": "Scan Another Image"
+          "title": "Scanner",
+          "liveScanTab": "Live Scan",
+          "uploadTab": "Upload Image",
+          "requestingPermission": "Requesting camera permission...",
+          "permissionDenied": "Camera access is denied. Please enable it in your browser settings to use the scanner.",
+          "scanButton": "Scan Part",
+          "scanningButton": "Scanning...",
+          "uploadInstruction": "Upload an image of a barcode to scan.",
+          "chooseImageButton": "Choose Image",
+          "rescanButton": "Scan Another Image"
         },
         "results": {
-            "title": "Scan Results",
-            "partId": "Part ID",
-            "manufacturer": "Manufacturer",
-            "materialInfo": "Material Information",
-            "description": "Description",
-            "noScan": "Scan a barcode to see part information here.",
-            "scanning": "Searching database..."
+          "title": "Scan Results",
+          "partId": "Part ID",
+          "manufacturer": "Manufacturer",
+          "materialInfo": "Material Information",
+          "description": "Description",
+          "noScan": "Scan a barcode to see part information here.",
+          "scanning": "Searching database..."
         },
         "toast": {
-            "cameraError": {
-                "title": "Camera Error",
-                "description": "Could not access the camera. Please check permissions and try again."
-            },
-            "scanSuccess": {
-                "title": "Part Found",
-                "description": "Successfully identified part: {{partId}}."
-            }
+          "cameraError": {
+            "title": "Camera Error",
+            "description": "Could not access the camera. Please check permissions and try again."
+          },
+          "scanSuccess": {
+            "title": "Part Found",
+            "description": "Successfully identified part: {{partId}}."
+          }
         }
       },
       "part-recognizer": {
@@ -855,35 +856,35 @@
           "upgradeButton": "Upgrade to Mate+"
         },
         "input": {
-            "imageLabel": "Part Image",
-            "uploadInstruction": "Click to upload or drag & drop an image here.",
-            "descriptionLabel": "Additional Description (Optional)",
-            "descriptionPlaceholder": "Enter any markings, context, or questions about the part...",
-            "recognizeButton": "Recognize Part",
-            "recognizingButton": "Recognizing..."
+          "imageLabel": "Part Image",
+          "uploadInstruction": "Click to upload or drag & drop an image here.",
+          "descriptionLabel": "Additional Description (Optional)",
+          "descriptionPlaceholder": "Enter any markings, context, or questions about the part...",
+          "recognizeButton": "Recognize Part",
+          "recognizingButton": "Recognizing..."
         },
         "results": {
-            "title": "Recognition Results",
-            "loading": "Analyzing image...",
-            "errorTitle": "Recognition Error",
-            "partName": "Part Name / Model",
-            "materials": "Likely Materials",
-            "description": "Function Description",
-            "noResults": "Upload an image and press 'Recognize' to see results here.",
-            "manufacturerUrl": "Manufacturer Website",
-            "productUrl": "Product Page",
-            "visitManufacturer": "Visit Manufacturer",
-            "viewProductPage": "View Product Page"
+          "title": "Recognition Results",
+          "loading": "Analyzing image...",
+          "errorTitle": "Recognition Error",
+          "partName": "Part Name / Model",
+          "materials": "Likely Materials",
+          "description": "Function Description",
+          "noResults": "Upload an image and press 'Recognize' to see results here.",
+          "manufacturerUrl": "Manufacturer Website",
+          "productUrl": "Product Page",
+          "visitManufacturer": "Visit Manufacturer",
+          "viewProductPage": "View Product Page"
         },
         "toast": {
-            "noImage": {
-                "title": "No Image Selected",
-                "description": "Please upload an image before trying to recognize it."
-            },
-            "error": {
-                "title": "Recognition Error",
-                "description": "An error occurred while processing your image. Please try again."
-            }
+          "noImage": {
+            "title": "No Image Selected",
+            "description": "Please upload an image before trying to recognize it."
+          },
+          "error": {
+            "title": "Recognition Error",
+            "description": "An error occurred while processing your image. Please try again."
+          }
         }
       }
     }
@@ -920,18 +921,21 @@
     "upgrade": {
       "planName": "Mate+",
       "planDescription": "Unlock the full power of EngineerMate.",
-      "upgradeButton": "Upgrade to Mate+"
+      "yearlyPlanDescription": "Save over 25% with our yearly plan.",
+      "upgradeButton": "Upgrade to Mate+",
+      "monthlyTab": "Monthly",
+      "yearlyTab": "Yearly"
     },
     "features": {
-        "predictive-maintenance": "AI Predictive Failure Analysis",
-        "part-recognizer": "AI Part Recognizer Tool",
-        "barcode-scanner": "Part Barcode Scanner",
-        "vibration-analysis": "Advanced Vibration Analysis",
-        "shaft-alignment": "Shaft Alignment Calculator",
-        "bearing-life": "Bearing Life (L10) Calculator",
-        "power-factor": "Power Factor Correction Calculator",
-        "pump-flow-efficiency": "Pump Flow & Efficiency Calculator",
-        "adFree": "Ad-free experience"
+      "predictive-maintenance": "AI Predictive Failure Analysis",
+      "part-recognizer": "AI Part Recognizer Tool",
+      "barcode-scanner": "Part Barcode Scanner",
+      "vibration-analysis": "Advanced Vibration Analysis",
+      "shaft-alignment": "Shaft Alignment Calculator",
+      "bearing-life": "Bearing Life (L10) Calculator",
+      "power-factor": "Power Factor Correction Calculator",
+      "pump-flow-efficiency": "Pump Flow & Efficiency Calculator",
+      "adFree": "Ad-free experience"
     }
   }
 }

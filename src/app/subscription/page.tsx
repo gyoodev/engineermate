@@ -14,6 +14,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -146,30 +147,64 @@ export default function SubscriptionPage() {
                 </CardFooter>
             </Card>
         ) : (
-             <Card className="max-w-md mx-auto">
-                <CardHeader className="text-center">
-                    <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
-                    <CardDescription>{t('upgrade.planDescription')}</CardDescription>
-                    <p className="text-4xl font-bold py-4">$49.99<span className="text-base font-normal text-muted-foreground">/year</span></p>
-                </CardHeader>
-                <CardContent>
-                    <ul className="space-y-3">
-                        {premiumFeatures.map(feature => (
-                             <li key={feature} className="flex items-center gap-2">
-                                <CheckCircle className="h-5 w-5 text-green-500" />
-                                <span>{t(`features.${feature}`)}</span>
-                            </li>
-                        ))}
-                         <li className="flex items-center gap-2 text-muted-foreground">
-                            <XCircle className="h-5 w-5 text-muted-foreground/50" />
-                            <span>{t('features.adFree')}</span>
-                        </li>
-                    </ul>
-                </CardContent>
-                <CardFooter>
-                    <Button className="w-full text-lg py-6">{t('upgrade.upgradeButton')}</Button>
-                </CardFooter>
-            </Card>
+             <Tabs defaultValue="yearly" className="max-w-md mx-auto">
+                <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="monthly">{t('upgrade.monthlyTab')}</TabsTrigger>
+                    <TabsTrigger value="yearly">{t('upgrade.yearlyTab')}</TabsTrigger>
+                </TabsList>
+                <TabsContent value="monthly">
+                    <Card>
+                        <CardHeader className="text-center">
+                            <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
+                            <CardDescription>{t('upgrade.planDescription')}</CardDescription>
+                            <p className="text-4xl font-bold py-4">$5.99<span className="text-base font-normal text-muted-foreground">/month</span></p>
+                        </CardHeader>
+                        <CardContent>
+                            <ul className="space-y-3">
+                                {premiumFeatures.map(feature => (
+                                     <li key={feature} className="flex items-center gap-2">
+                                        <CheckCircle className="h-5 w-5 text-green-500" />
+                                        <span>{t(`features.${feature}`)}</span>
+                                    </li>
+                                ))}
+                                 <li className="flex items-center gap-2 text-muted-foreground">
+                                    <XCircle className="h-5 w-5 text-muted-foreground/50" />
+                                    <span>{t('features.adFree')}</span>
+                                </li>
+                            </ul>
+                        </CardContent>
+                        <CardFooter>
+                            <Button className="w-full text-lg py-6">{t('upgrade.upgradeButton')}</Button>
+                        </CardFooter>
+                    </Card>
+                </TabsContent>
+                <TabsContent value="yearly">
+                    <Card>
+                        <CardHeader className="text-center">
+                            <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
+                            <CardDescription>{t('upgrade.yearlyPlanDescription')}</CardDescription>
+                             <p className="text-4xl font-bold py-4">$49.99<span className="text-base font-normal text-muted-foreground">/year</span></p>
+                        </CardHeader>
+                        <CardContent>
+                            <ul className="space-y-3">
+                                {premiumFeatures.map(feature => (
+                                     <li key={feature} className="flex items-center gap-2">
+                                        <CheckCircle className="h-5 w-5 text-green-500" />
+                                        <span>{t(`features.${feature}`)}</span>
+                                    </li>
+                                ))}
+                                 <li className="flex items-center gap-2 text-muted-foreground">
+                                    <XCircle className="h-5 w-5 text-muted-foreground/50" />
+                                    <span>{t('features.adFree')}</span>
+                                </li>
+                            </ul>
+                        </CardContent>
+                        <CardFooter>
+                            <Button className="w-full text-lg py-6">{t('upgrade.upgradeButton')}</Button>
+                        </CardFooter>
+                    </Card>
+                </TabsContent>
+            </Tabs>
         )}
     </div>
   );

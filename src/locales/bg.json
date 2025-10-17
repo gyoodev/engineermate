@@ -319,6 +319,7 @@
         "community": {
             "categories": "Категории",
             "threads": "Теми",
+            "reports": "Доклади",
             "manageCategories": "Управление на категории",
             "manageCategoriesDesc": "Добавяне, редактиране или премахване на главни и подкатегории за дискусии.",
             "newCategory": "Нова категория",
@@ -920,7 +921,10 @@
       "upgrade": {
           "planName": "Mate+",
           "planDescription": "Отключете пълната мощ на EngineerMate.",
-          "upgradeButton": "Надграждане до Mate+"
+          "yearlyPlanDescription": "Спестете над 25% с нашия годишен план.",
+          "upgradeButton": "Надграждане до Mate+",
+          "monthlyTab": "Месечен",
+          "yearlyTab": "Годишен"
       },
       "features": {
         "predictive-maintenance": "AI анализ за предсказуеми повреди",
