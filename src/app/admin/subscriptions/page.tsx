@@ -9,7 +9,7 @@ import { useFirestore, useCollection, useMemoFirebase, useUser, useDoc } from '@
 import { addDoc, collection, serverTimestamp, Timestamp, query, orderBy, doc, updateDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Star, PlusCircle, Loader2, AlertCircle, MoreHorizontal, User as UserIcon, Mail, Building } from 'lucide-react';
+import { Star, PlusCircle, Loader2, AlertCircle, MoreHorizontal, User as UserIcon, Mail, Building, Crown } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
@@ -309,7 +309,7 @@ export default function AdminSubscriptionsPage() {
         <div className="flex justify-between items-start">
           <div>
             <CardTitle className="flex items-center">
-              <Star className="mr-2" />
+              <Crown className="mr-2" />
               {t('title')}
             </CardTitle>
             <CardDescription>{t('description')}</CardDescription>
