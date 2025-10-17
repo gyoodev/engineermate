@@ -523,7 +523,7 @@ export default function AdminCommunityPage() {
         <TabsList>
             <TabsTrigger value="categories">{t('categories')}</TabsTrigger>
             <TabsTrigger value="threads">{t('threads')}</TabsTrigger>
-            <TabsTrigger value="reports"><Flag className="mr-2"/>{t('reports.tab')}</TabsTrigger>
+            <TabsTrigger value="reports"><Flag className="mr-2"/>Reports</TabsTrigger>
         </TabsList>
         <TabsContent value="categories" className="mt-4">
             <CategoryManager />
