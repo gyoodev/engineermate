@@ -4,7 +4,7 @@
 import { stripe } from '@/lib/stripe';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { getAdminDb, getAdminAuth } from '@/firebase/admin';
+import { adminDb, adminAuth } from '@/firebase/admin';
 
 export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: string, token: string) {
     const headersList = headers();
@@ -13,9 +13,6 @@ export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: 
     if (!userId || !token) {
         throw new Error('User must be logged in to make a purchase.');
     }
-
-    const adminDb = getAdminDb();
-    const adminAuth = getAdminAuth();
 
     try {
         // Verify the ID token to ensure the user is authenticated.

@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from 'next/headers';
 import Stripe from 'stripe';
 import { stripe } from '@/lib/stripe';
-import { getAdminAuth, getAdminDb } from '@/firebase/admin';
+import { adminAuth, adminDb } from '@/firebase/admin';
 
 export async function POST(req: NextRequest) {
   const payload = await req.text();
@@ -20,9 +20,6 @@ export async function POST(req: NextRequest) {
     console.error(`Webhook signature verification failed: ${err.message}`);
     return NextResponse.json({ error: 'Webhook signature verification failed' }, { status: 400 });
   }
-
-  const adminDb = getAdminDb();
-  const adminAuth = getAdminAuth();
 
   // Handle the event
   switch (event.type) {
