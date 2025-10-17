@@ -1,7 +1,5 @@
 
 import * as admin from 'firebase-admin';
-import { getAuth } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
 
 // This function ensures that the admin app is initialized only once.
 function initializeAdminApp() {
@@ -17,8 +15,8 @@ function initializeAdminApp() {
 // Initialize the app and export the services.
 // This structure ensures initialization happens only once.
 const adminApp = initializeAdminApp();
-const adminAuth = getAuth(adminApp);
-const adminFirestore = getFirestore(adminApp);
+const adminAuth = admin.auth(adminApp);
+const adminFirestore = admin.firestore(adminApp);
 
 // Export simple getter functions for convenience.
 export function getAdminAuth() {
