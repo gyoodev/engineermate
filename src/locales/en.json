@@ -319,7 +319,23 @@
     "community": {
       "categories": "Categories",
       "threads": "Threads",
-      "reports": "Reports",
+      "reports": {
+        "title": "Content Reports",
+        "description": "Review user-submitted reports for threads and comments.",
+        "noReports": "No pending reports found.",
+        "table": {
+          "content": "Content ID",
+          "type": "Type",
+          "reason": "Reason",
+          "reporter": "Reporter",
+          "date": "Date",
+          "status": "Status"
+        },
+        "actions": {
+          "viewContent": "View Content",
+          "resolve": "Mark as Resolved"
+        }
+      },
       "manageCategories": "Manage Categories",
       "manageCategoriesDesc": "Add, edit, or remove main and sub-categories for discussions.",
       "newCategory": "New Category",
@@ -382,23 +398,6 @@
         "category": "Category",
         "comments": "Comments",
         "created": "Created"
-      },
-      "reports": {
-        "title": "Content Reports",
-        "description": "Review user-submitted reports for threads and comments.",
-        "noReports": "No pending reports found.",
-        "table": {
-          "content": "Content ID",
-          "type": "Type",
-          "reason": "Reason",
-          "reporter": "Reporter",
-          "date": "Date",
-          "status": "Status"
-        },
-        "actions": {
-          "viewContent": "View Content",
-          "resolve": "Mark as Resolved"
-        }
       }
     },
     "content": {
@@ -921,7 +920,7 @@
     "upgrade": {
       "planName": "Mate+",
       "planDescription": "Unlock the full power of EngineerMate.",
-      "yearlyPlanDescription": "Pay for the full year upfront.",
+      "yearlyPlanDescription": "Pay for the full year upfront and save over 15%.",
       "upgradeButton": "Upgrade to Mate+",
       "monthlyTab": "Monthly",
       "yearlyTab": "Yearly"
