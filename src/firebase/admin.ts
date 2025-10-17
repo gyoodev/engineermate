@@ -1,25 +1,54 @@
 
 import admin from 'firebase-admin';
-import { getAuth, Auth } from 'firebase-admin/auth';
-import { getFirestore, Firestore } from 'firebase-admin/firestore';
+import { Auth } from 'firebase-admin/auth';
+import { Firestore } from 'firebase-admin/firestore';
 
-if (!admin.apps.length) {
-  try {
-    admin.initializeApp({
-      credential: admin.credential.cert({
+let app: admin.app.App | undefined = undefined;
+
+function initializeAdminApp(): admin.app.App {
+    if (admin.apps.length > 0) {
+        return admin.app();
+    }
+    
+    const serviceAccount = {
         projectId: process.env.FIREBASE_PROJECT_ID,
         clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
         privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
-      }),
-    });
-  } catch (error: any) {
-    if (error.code !== 'auth/invalid-credential') {
-        console.error("Firebase admin initialization error:", error);
+    };
+
+    if (!serviceAccount.projectId || !serviceAccount.clientEmail || !serviceAccount.privateKey) {
+        console.error("Firebase admin credentials are not set in environment variables. Initialization failed.");
+        throw new Error("Firebase admin credentials are not set.");
     }
-  }
+    
+    app = admin.initializeApp({
+        credential: admin.credential.cert(serviceAccount)
+    });
+    
+    return app;
 }
 
-const adminAuth = getAuth();
-const adminDb = getFirestore();
 
-export { adminAuth, adminDb };
+/**
+ * Gets the initialized Firebase Admin Auth instance.
+ * The app is initialized lazily on the first call.
+ * @returns {Auth} The Firebase Admin Auth instance.
+ */
+export function getAdminAuth(): Auth {
+    if (!app) {
+        initializeAdminApp();
+    }
+    return admin.auth();
+}
+
+/**
+ * Gets the initialized Firebase Admin Firestore instance.
+ * The app is initialized lazily on the first call.
+ * @returns {Firestore} The Firebase Admin Firestore instance.
+ */
+export function getAdminDb(): Firestore {
+    if (!app) {
+        initializeAdminApp();
+    }
+    return admin.firestore();
+}
