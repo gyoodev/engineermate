@@ -4,12 +4,11 @@
 import { stripe } from '@/lib/stripe';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { getAdminFirestore } from '@/firebase/admin';
+import { adminDb } from '@/firebase/admin';
 
 export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: string) {
     const headersList = headers();
     const origin = headersList.get('origin');
-    const firestore = getAdminFirestore();
     
     const priceIds = {
         monthly: process.env.STRIPE_MONTHLY_PLAN_ID || 'price_1PcbGrRpK1A1VjZfW1g7hJ3S', 
@@ -20,7 +19,7 @@ export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: 
         throw new Error('User must be logged in to make a purchase.');
     }
 
-    const userRef = firestore.collection('users').doc(userId);
+    const userRef = adminDb.collection('users').doc(userId);
 
     try {
         const userDoc = await userRef.get();

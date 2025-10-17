@@ -2,15 +2,11 @@
 import { NextRequest, NextResponse } from 'next/headers';
 import Stripe from 'stripe';
 import { stripe } from '@/lib/stripe';
-import { getAdminAuth, getAdminFirestore } from '@/firebase/admin';
+import { adminAuth, adminDb } from '@/firebase/admin';
 
 export async function POST(req: NextRequest) {
   const payload = await req.text();
   const signature = req.headers.get('stripe-signature');
-
-  // Initialize Firebase Admin SDK services
-  const auth = getAdminAuth();
-  const firestore = getAdminFirestore();
 
   let event: Stripe.Event;
 
@@ -40,17 +36,17 @@ export async function POST(req: NextRequest) {
 
       try {
         // Update user's role to 'mate+' in Firestore
-        await firestore.collection('users').doc(userId).update({
+        await adminDb.collection('users').doc(userId).update({
           roleId: 'mate+'
         });
 
         // Set custom claim in Firebase Auth
-        await auth.setCustomUserClaims(userId, { role: 'mate+' });
+        await adminAuth.setCustomUserClaims(userId, { role: 'mate+' });
 
         // Optionally, create a subscription record in Firestore
         if (typeof subscriptionId === 'string') {
             const subscriptionData = await stripe.subscriptions.retrieve(subscriptionId);
-            await firestore.collection('subscriptions').doc(subscriptionId).set({
+            await adminDb.collection('subscriptions').doc(subscriptionId).set({
                 userId: userId,
                 planId: subscriptionData.items.data[0]?.price.id,
                 status: subscriptionData.status,
@@ -72,7 +68,7 @@ export async function POST(req: NextRequest) {
 
         try {
             // Find user by Stripe customer ID
-            const usersRef = firestore.collection('users');
+            const usersRef = adminDb.collection('users');
             const snapshot = await usersRef.where('stripeCustomerId', '==', customerId).get();
 
             if (snapshot.empty) {
@@ -83,14 +79,14 @@ export async function POST(req: NextRequest) {
             const userIdForSub = snapshot.docs[0].id;
             
             if (subscription.status !== 'active') {
-                 await firestore.collection('users').doc(userIdForSub).update({
+                 await adminDb.collection('users').doc(userIdForSub).update({
                     roleId: 'user'
                 });
-                await auth.setCustomUserClaims(userIdForSub, { role: 'user' });
+                await adminAuth.setCustomUserClaims(userIdForSub, { role: 'user' });
             }
 
             // Update subscription record in Firestore
-             await firestore.collection('subscriptions').doc(subscription.id).update({
+             await adminDb.collection('subscriptions').doc(subscription.id).update({
                 status: subscription.status,
                 endDate: new Date(subscription.current_period_end * 1000),
             });
@@ -106,12 +102,12 @@ export async function POST(req: NextRequest) {
       const paymentSucceeded = event.data.object as Stripe.Invoice;
       if (paymentSucceeded.customer && paymentSucceeded.subscription) {
           const customerId = paymentSucceeded.customer as string;
-          const usersRef = firestore.collection('users');
+          const usersRef = adminDb.collection('users');
           const snapshot = await usersRef.where('stripeCustomerId', '==', customerId).get();
 
           if (!snapshot.empty) {
               const userIdForPayment = snapshot.docs[0].id;
-              await firestore.collection('payments').add({
+              await adminDb.collection('payments').add({
                   userId: userIdForPayment,
                   subscriptionId: paymentSucceeded.subscription,
                   amount: paymentSucceeded.amount_paid, // amount in cents
@@ -127,12 +123,12 @@ export async function POST(req: NextRequest) {
       const paymentFailed = event.data.object as Stripe.Invoice;
        if (paymentFailed.customer && paymentFailed.subscription) {
           const customerId = paymentFailed.customer as string;
-          const usersRef = firestore.collection('users');
+          const usersRef = adminDb.collection('users');
           const snapshot = await usersRef.where('stripeCustomerId', '==', customerId).get();
           
           if (!snapshot.empty) {
               const userIdForPayment = snapshot.docs[0].id;
-              await firestore.collection('payments').add({
+              await adminDb.collection('payments').add({
                   userId: userIdForPayment,
                   subscriptionId: paymentFailed.subscription,
                   amount: paymentFailed.amount_due,

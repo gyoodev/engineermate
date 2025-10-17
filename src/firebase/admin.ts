@@ -1,30 +1,31 @@
 
 import * as admin from 'firebase-admin';
-import { getAuth } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
 
 // This function ensures that the admin app is initialized only once.
-function initializeAdminApp() {
-    // If the admin app is already initialized, return it.
-    if (admin.apps.length > 0) {
-        return admin.app();
+if (!admin.apps.length) {
+    // When deployed to App Hosting, the SDK is automatically initialized.
+    // In other environments, we need to provide the credentials manually.
+    try {
+        admin.initializeApp();
+    } catch (e) {
+        console.log("Could not auto-initialize admin. Attempting to use env vars.");
+        const serviceAccount = {
+            projectId: process.env.FIREBASE_PROJECT_ID,
+            clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+            privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
+        }
+
+        if (!serviceAccount.projectId || !serviceAccount.clientEmail || !serviceAccount.privateKey) {
+            console.error("Firebase admin credentials are not set in environment variables. Initialization failed.");
+        } else {
+             admin.initializeApp({
+                credential: admin.credential.cert(serviceAccount)
+            });
+        }
     }
-
-    // Otherwise, initialize the app.
-    // `initializeApp` is called with no arguments to leverage Firebase App Hosting's
-    // built-in environment variables.
-    return admin.initializeApp();
 }
 
-// Initialize the app right away.
-initializeAdminApp();
+const adminAuth = admin.auth();
+const adminDb = admin.firestore();
 
-// Export simple getter functions for convenience.
-// These will use the already-initialized app.
-export function getAdminAuth() {
-    return getAuth();
-}
-
-export function getAdminFirestore() {
-    return getFirestore();
-}
+export { adminAuth, adminDb };
