@@ -3,8 +3,8 @@
 
 import { useState } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { useUser, useFirestore, useMemoFirebase, useCollection } from '@/firebase';
-import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
+import { useUser, useFirestore, useMemoFirebase, useCollection, useAuth } from '@/firebase';
+import { doc, collection, query, where, updateDoc, addDoc, serverTimestamp } from 'firebase/firestore';
 import { Loader2, Crown, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,6 @@ import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
 import { createPayPalOrder, capturePayPalOrder } from '@/app/actions/paypal';
-import { adminDb, adminAuth } from '@/firebase/admin';
 
 
 const premiumFeatures = [
@@ -72,7 +71,7 @@ function PayPalSubscriptionButtons({ plan, onSubscriptionComplete }: { plan: 'mo
     };
   
     return (
-        <PayPalScriptProvider options={{ clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || 'ATVi3i4Mh63wrjNcrfDjTKCAjpiH9sViPzX0cqx_ETCYs6Iq52SUZLiq3x3FUCMJymngaQLVTxh2xYhY', currency: 'EUR' }}>
+        <PayPalScriptProvider options={{ clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || 'ATVi3i4Mh63wrjNcrfDjTKCAjpiH9sViPzX0cqx_ETCYs6Iq52SUZLiq3x3FUCMJymngaQLVTxh2xYhY', currency: 'EUR', "disable-funding": 'card' }}>
             <PayPalButtons
                 style={{ layout: "vertical", label: "subscribe" }}
                 createOrder={createOrder}
@@ -84,6 +83,7 @@ function PayPalSubscriptionButtons({ plan, onSubscriptionComplete }: { plan: 'mo
 
 export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
+  const auth = useAuth();
   const firestore = useFirestore();
   const { t } = useTranslation('subscription');
   const { toast } = useToast();
@@ -98,17 +98,14 @@ export default function SubscriptionPage() {
   const handleSubscriptionComplete = async () => {
     if (!user || !firestore) return;
     try {
-        // Here you would typically update your database to reflect the new subscription.
-        // This could be done via a webhook, but for immediate UI feedback, we can do it here.
         await updateDoc(doc(firestore, 'users', user.uid), { roleId: 'mate+' });
-        // Manually add a subscription document as a webhook would
-        // This is a simplified example.
+        
         const newSub = {
             userId: user.uid,
             planId: 'mateplus',
             status: 'active',
-            startDate: new Date(),
-            endDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)), // Mock 1 year
+            startDate: serverTimestamp(),
+            endDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
         };
         await addDoc(collection(firestore, 'subscriptions'), newSub);
 
@@ -249,7 +246,7 @@ export default function SubscriptionPage() {
                                 </li>
                             </ul>
                         </CardContent>
-                        <CardFooter>
+                        <CardFooter className="flex-col items-center gap-4">
                             <PayPalSubscriptionButtons plan="monthly" onSubscriptionComplete={handleSubscriptionComplete} />
                         </CardFooter>
                     </Card>
@@ -278,7 +275,7 @@ export default function SubscriptionPage() {
                                 </li>
                             </ul>
                         </CardContent>
-                        <CardFooter>
+                        <CardFooter className="flex-col items-center gap-4">
                              <PayPalSubscriptionButtons plan="yearly" onSubscriptionComplete={handleSubscriptionComplete} />
                         </CardFooter>
                     </Card>
