@@ -10,11 +10,6 @@ export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: 
     const headersList = headers();
     const origin = headersList.get('origin');
     
-    const priceIds = {
-        monthly: process.env.STRIPE_MONTHLY_PLAN_ID || 'price_1PcbGrRpK1A1VjZfW1g7hJ3S', 
-        yearly: process.env.STRIPE_YEARLY_PLAN_ID || 'price_1PcbGrRpK1A1VjZfP0y6nB5k'
-    };
-
     if (!userId) {
         throw new Error('User must be logged in to make a purchase.');
     }
