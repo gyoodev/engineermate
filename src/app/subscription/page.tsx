@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useMemoFirebase, useCollection } from '@/firebase';
 import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
@@ -15,7 +15,6 @@ import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { PayPalScriptProvider, PayPalButtons, usePayPalScriptReducer } from '@paypal/react-paypal-js';
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -28,18 +27,86 @@ const premiumFeatures = [
     'pump-flow-efficiency',
 ];
 
-const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AUv1jsLuw7oWJ8n8LYvU8qZ6m4-p_mSJEsDsnfDDX3TFVA3UusKZIkE-2QTPyZ0x1hpTCR3w7AaMXGOb";
+const PAYPAL_CLIENT_ID = "BAAS_0VWHm4WLTs3PoHtuCDAfHCWrowMXnGsc2P0u0QO8m1KUhpw78ViY1I-yRhnKCLVzh1fBT9Do088_U";
+
 const MONTHLY_BUTTON_ID = "9H96S3J98U2RC";
 const YEARLY_BUTTON_ID = "RACE4HLMMN522";
 
-// This component assumes the PayPal script is loaded and ready.
-function PayPalButtonWrapper({ hostedButtonId }: { hostedButtonId: string }) {
-    return (
-        <PayPalButtons
-            hostedButtonId={hostedButtonId}
-            style={{ layout: "vertical", color: "blue", shape: "rect", label: "paypal" }}
-        />
-    );
+function PayPalMonthlyButton() {
+    useEffect(() => {
+        const script = document.createElement('script');
+        script.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&components=hosted-buttons&disable-funding=venmo&currency=EUR`;
+        script.crossOrigin = "anonymous";
+        script.async = true;
+
+        script.onload = () => {
+            if (window.paypal) {
+                window.paypal.HostedButtons({
+                    hostedButtonId: MONTHLY_BUTTON_ID,
+                }).render("#paypal-container-9H96S3J98U2RC");
+            }
+        };
+
+        document.body.appendChild(script);
+
+        return () => {
+            // Clean up the script and the container if the component unmounts
+            const container = document.getElementById("paypal-container-9H96S3J98U2RC");
+            if (container) {
+                container.innerHTML = "";
+            }
+            // You might want to remove the script as well, but be careful if other components use it
+        };
+    }, []);
+
+    return <div id="paypal-container-9H96S3J98U2RC"></div>;
+}
+
+function PayPalYearlyButton() {
+    useEffect(() => {
+        const existingScript = document.querySelector(`script[src*="client-id=${PAYPAL_CLIENT_ID}"]`);
+
+        const renderButton = () => {
+            if (window.paypal && typeof window.paypal.HostedButtons === 'function') {
+                // Clear the container before rendering a new button
+                const container = document.getElementById(`paypal-container-${YEARLY_BUTTON_ID}`);
+                if (container) {
+                    container.innerHTML = '';
+                }
+                window.paypal.HostedButtons({
+                    hostedButtonId: YEARLY_BUTTON_ID,
+                }).render(`#paypal-container-${YEARLY_BUTTON_ID}`);
+            }
+        };
+
+        if (existingScript) {
+            if (window.paypal) {
+                renderButton();
+            } else {
+                existingScript.addEventListener('load', renderButton);
+            }
+        } else {
+            const script = document.createElement('script');
+            script.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&components=hosted-buttons&disable-funding=venmo&currency=EUR`;
+            script.crossOrigin = 'anonymous';
+            script.async = true;
+            script.onload = renderButton;
+            document.body.appendChild(script);
+
+            return () => {
+                document.body.removeChild(script);
+            };
+        }
+
+        return () => {
+            const container = document.getElementById(`paypal-container-${YEARLY_BUTTON_ID}`);
+            if (container) {
+                container.innerHTML = "";
+            }
+        };
+    }, []);
+
+    return <div id={`paypal-container-${YEARLY_BUTTON_ID}`}></div>;
 }
 
 export default function SubscriptionPage() {
@@ -78,13 +145,6 @@ export default function SubscriptionPage() {
     }
   };
 
-  const paypalOptions = {
-    clientId: PAYPAL_CLIENT_ID,
-    components: "hosted-buttons",
-    currency: "EUR",
-    "disable-funding": "venmo",
-  };
-
   if (isLoading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
@@ -114,25 +174,6 @@ export default function SubscriptionPage() {
     )
   }
   
-  const SubscriptionCardContent = ({ buttonId }: { buttonId: string }) => {
-    const [{ isPending, isRejected }] = usePayPalScriptReducer();
-
-    if (isPending) {
-        return <div className="flex justify-center"><Loader2 className="animate-spin" /></div>;
-    }
-    if (isRejected) {
-        return (
-            <Alert variant="destructive">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Error Loading PayPal</AlertTitle>
-                <AlertDescription>Could not load the PayPal payment button. Please refresh the page and try again.</AlertDescription>
-            </Alert>
-        );
-    }
-    return <PayPalButtonWrapper hostedButtonId={buttonId} />;
-  }
-
-
   return (
     <div className="container mx-auto px-4 py-8">
         <PageHeader>
@@ -186,69 +227,67 @@ export default function SubscriptionPage() {
                 </CardFooter>
             </Card>
         ) : (
-            <PayPalScriptProvider options={paypalOptions}>
-                <Tabs defaultValue="yearly" value={currentTab} onValueChange={setCurrentTab} className="max-w-md mx-auto">
-                    <TabsList className="grid w-full grid-cols-2">
-                        <TabsTrigger value="monthly">{t('upgrade.monthlyTab')}</TabsTrigger>
-                        <TabsTrigger value="yearly">{t('upgrade.yearlyTab')}</TabsTrigger>
-                    </TabsList>
-                    <TabsContent value="monthly">
-                        <Card>
-                            <CardHeader className="text-center">
-                                <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
-                                <CardDescription>{t('upgrade.planDescription')}</CardDescription>
-                                <p className="text-4xl font-bold py-4">€5.99<span className="text-base font-normal text-muted-foreground">/month</span></p>
-                            </CardHeader>
-                            <CardContent>
-                                <ul className="space-y-3">
-                                    {premiumFeatures.map(feature => (
-                                         <li key={feature} className="flex items-center gap-2">
-                                            <CheckCircle className="h-5 w-5 text-green-500" />
-                                            <span>{t(`features.${feature}`)}</span>
-                                        </li>
-                                    ))}
-                                     <li className="flex items-center gap-2 text-muted-foreground">
-                                        <XCircle className="h-5 w-5 text-muted-foreground/50" />
-                                        <span>{t('features.adFree')}</span>
+            <Tabs defaultValue="yearly" value={currentTab} onValueChange={setCurrentTab} className="max-w-md mx-auto">
+                <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="monthly">{t('upgrade.monthlyTab')}</TabsTrigger>
+                    <TabsTrigger value="yearly">{t('upgrade.yearlyTab')}</TabsTrigger>
+                </TabsList>
+                <TabsContent value="monthly">
+                    <Card>
+                        <CardHeader className="text-center">
+                            <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
+                            <CardDescription>{t('upgrade.planDescription')}</CardDescription>
+                            <p className="text-4xl font-bold py-4">€5.99<span className="text-base font-normal text-muted-foreground">/month</span></p>
+                        </CardHeader>
+                        <CardContent>
+                            <ul className="space-y-3">
+                                {premiumFeatures.map(feature => (
+                                     <li key={feature} className="flex items-center gap-2">
+                                        <CheckCircle className="h-5 w-5 text-green-500" />
+                                        <span>{t(`features.${feature}`)}</span>
                                     </li>
-                                </ul>
-                            </CardContent>
-                            <CardFooter className="flex-col items-center gap-4 pt-6">
-                                <SubscriptionCardContent buttonId={MONTHLY_BUTTON_ID} />
-                            </CardFooter>
-                        </Card>
-                    </TabsContent>
-                    <TabsContent value="yearly">
-                        <Card>
-                            <CardHeader className="text-center">
-                                <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
-                                <CardDescription>{t('upgrade.yearlyPlanDescription')}</CardDescription>
-                                 <div className="flex items-center justify-center gap-4 py-4">
-                                    <p className="text-4xl font-bold">€59.99<span className="text-base font-normal text-muted-foreground">/year</span></p>
-                                    <p className="text-xl font-medium text-muted-foreground line-through">€71.88</p>
-                                 </div>
-                            </CardHeader>
-                            <CardContent>
-                                <ul className="space-y-3">
-                                    {premiumFeatures.map(feature => (
-                                         <li key={feature} className="flex items-center gap-2">
-                                            <CheckCircle className="h-5 w-5 text-green-500" />
-                                            <span>{t(`features.${feature}`)}</span>
-                                        </li>
-                                    ))}
-                                     <li className="flex items-center gap-2 text-muted-foreground">
-                                        <XCircle className="h-5 w-5 text-muted-foreground/50" />
-                                        <span>{t('features.adFree')}</span>
+                                ))}
+                                 <li className="flex items-center gap-2 text-muted-foreground">
+                                    <XCircle className="h-5 w-5 text-muted-foreground/50" />
+                                    <span>{t('features.adFree')}</span>
+                                </li>
+                            </ul>
+                        </CardContent>
+                        <CardFooter className="flex-col items-center gap-4 pt-6">
+                            <PayPalMonthlyButton />
+                        </CardFooter>
+                    </Card>
+                </TabsContent>
+                <TabsContent value="yearly">
+                    <Card>
+                        <CardHeader className="text-center">
+                            <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
+                            <CardDescription>{t('upgrade.yearlyPlanDescription')}</CardDescription>
+                             <div className="flex items-center justify-center gap-4 py-4">
+                                <p className="text-4xl font-bold">€59.99<span className="text-base font-normal text-muted-foreground">/year</span></p>
+                                <p className="text-xl font-medium text-muted-foreground line-through">€71.88</p>
+                             </div>
+                        </CardHeader>
+                        <CardContent>
+                            <ul className="space-y-3">
+                                {premiumFeatures.map(feature => (
+                                     <li key={feature} className="flex items-center gap-2">
+                                        <CheckCircle className="h-5 w-5 text-green-500" />
+                                        <span>{t(`features.${feature}`)}</span>
                                     </li>
-                                </ul>
-                            </CardContent>
-                            <CardFooter className="flex-col items-center gap-4 pt-6">
-                                <SubscriptionCardContent buttonId={YEARLY_BUTTON_ID} />
-                            </CardFooter>
-                        </Card>
-                    </TabsContent>
-                </Tabs>
-            </PayPalScriptProvider>
+                                ))}
+                                 <li className="flex items-center gap-2 text-muted-foreground">
+                                    <XCircle className="h-5 w-5 text-muted-foreground/50" />
+                                    <span>{t('features.adFree')}</span>
+                                </li>
+                            </ul>
+                        </CardContent>
+                        <CardFooter className="flex-col items-center gap-4 pt-6">
+                           <PayPalYearlyButton />
+                        </CardFooter>
+                    </Card>
+                </TabsContent>
+            </Tabs>
         )}
     </div>
   );
