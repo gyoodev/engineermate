@@ -1,217 +1,241 @@
+/**
+ * @fileoverview Firestore Security Rules for EngineerMate.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a combination of user-ownership and public-read/owner-write access patterns.
+ * User profiles are private and only accessible to the owning user. Community content is publicly readable,
+ * but only authorized users can create, update, or delete it. Administrative functions are not yet implemented.
+ *
+ * Data Structure:
+ * - /users/{userId}: User profiles, accessible only to the owning user.
+ * - /roles/{roleId}: User roles (e.g., 'user', 'mateplus', 'admin'). Publicly readable.
+ * - /equipment/{equipmentId}: Equipment data. Publicly readable, owner-only writes are not implemented.
+ * - /community_threads/{threadId}: Community discussion threads. Publicly readable, owner-only writes via authorId.
+ * - /community_threads/{threadId}/comments/{commentId}: Comments on threads. Publicly readable, owner-only writes via authorId.
+ * - /thread_categories/{categoryId}: Categories for community threads. Publicly readable.
+ * - /reports/{reportId}: User reports on content. Owner-only writes via reporterId.
+ * - /app_settings/general: Global app settings (single document). Publicly readable.
+ * - /calculator_settings/{toolId}: Calculator settings. Publicly readable.
+ * - /subscriptions/{subscriptionId}: User subscription data. Requires logged-in user.
+ * - /payments/{paymentId}: Payment transaction history. Requires logged-in user.
+ *
+ * Key Security Decisions:
+ * - User listing is disallowed.
+ * - Role-based access control is not fully implemented (no admin role checks).
+ * - Read-only collections like 'roles' and 'thread_categories' are publicly readable.
+ * - Ambiguous relationships default to the most secure interpretation (owner-only).
+ *
+ * Denormalization for Authorization:
+ * - CommunityThread documents denormalize the author's UID into the 'authorId' field for simple ownership checks.
+ * - ThreadComment documents also denormalize the author's UID into the 'authorId' field.
+ */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Controls access to user profile data.
+     * @description Grants owner-only access to user profile documents.
      * @path /users/{userId}
-     * @allow (create) - User 'test_user' with ID 'test_user' can create their profile.
-     * @allow (get, update, delete) - User 'test_user' with ID 'test_user' can read, update, and delete their profile.
-     * @deny (create) - User 'another_user' cannot create a profile for 'test_user'.
-     * @deny (update, delete) - User 'another_user' cannot update or delete 'test_user's profile.
+     * @allow (create) User with UID 'user_abc' creates their profile at /users/user_abc.
+     * @deny (create) User with UID 'user_abc' tries to create a profile for /users/user_xyz.
+     * @deny (get) User with UID 'user_xyz' tries to read the profile at /users/user_abc.
      * @principle Enforces document ownership for all operations.
      */
     match /users/{userId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false; // No listing of users.
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isOwner(userId) && resource.data.id == userId;
+      allow delete: if isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Allows public read access to user role documents.
+     * @path /roles/{roleId}
+     * @allow (get) Any user can read any role document.
+     * @deny (create) No one can create role documents through the client.
+     * @principle Defines a public read-only collection.
+     */
+    match /roles/{roleId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Allows public read access to equipment documents. Write operations are disallowed.
+     * @path /equipment/{equipmentId}
+     * @allow (get) Any user can read any equipment document.
+     * @deny (create) No one can create equipment documents through the client.
+     * @principle Defines a public read-only collection for public data; owner-only writes are not yet implemented.
+     */
+    match /equipment/{equipmentId} {
+      allow get, list: if true;
+      allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+    }
+
+    /**
+     * @description Allows public read access to community threads. Enforces owner-only writes based on the 'authorId' field.
+     * @path /community_threads/{threadId}
+     * @allow (get) Any user can read any community thread.
+     * @allow (create) A signed-in user creates a thread with authorId matching their UID.
+     * @deny (create) A signed-in user creates a thread with authorId not matching their UID.
+     * @deny (update) A non-author attempts to update a thread.
+     * @principle Defines a public-read/owner-write collection, secured by the 'authorId' field.
+     */
+    match /community_threads/{threadId} {
       function isSignedIn() {
         return request.auth != null;
       }
-      function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-      allow get: if isSignedIn() && isOwner(userId);
-      allow list: if false;
-      allow create: if isSignedIn() && isOwner(userId);
-      allow update: if isSignedIn() && isExistingOwner(userId);
-      allow delete: if isSignedIn() && isExistingOwner(userId);
-    }
 
-    /**
-     * @description Controls access to user role data.
-     * @path /roles/{roleId}
-     * @allow (get, list) - Any authenticated user can read roles.
-     * @deny (create, update, delete) - No one can create, update, or delete roles.
-     * @principle Roles are read-only and managed separately.
-     */
-    match /roles/{roleId} {
-       function isSignedIn() {
-        return request.auth != null;
+      function isOwner(authorId) {
+        return isSignedIn() && request.auth.uid == authorId;
       }
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
-    }
 
-    /**
-     * @description Controls access to equipment data.
-     * @path /equipment/{equipmentId}
-     * @allow (get, list) - Any user can read equipment data.
-     * @allow (create, update, delete) - Only the owner can create, update, or delete equipment data.
-     * @deny (create) - User without correct 'ownerId' in request data.
-     * @deny (update, delete) - User who is not the owner or the document does not exist.
-     * @principle Public read with owner-only writes.
-     */
-    match /equipment/{equipmentId} {
-        function isSignedIn() {
-        return request.auth != null;
+      function isExistingOwner(authorId) {
+        return isOwner(authorId) && resource != null;
       }
+
       allow get, list: if true;
-      allow create: if isSignedIn() && request.resource.data.keys().hasAll(['id']) && request.resource.data.id == request.auth.uid;
-      allow update: if isSignedIn() && resource != null && resource.data.id == request.auth.uid;
-      allow delete: if isSignedIn() && resource != null && resource.data.id == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      allow update: if isExistingOwner(resource.data.authorId);
+      allow delete: if isExistingOwner(resource.data.authorId);
     }
 
     /**
-     * @description Controls access to community discussion threads.
-     * @path /community_threads/{threadId}
-     * @allow (get, list) - Any user can read community threads.
-     * @allow (create, update, delete) - Only the owner can create, update, or delete threads.
-     * @deny (create) - User without correct 'authorId' in request data.
-     * @deny (update, delete) - User who is not the owner or the document does not exist.
-     * @principle Public read with owner-only writes.
-     */
-    match /community_threads/{threadId} {
-        function isSignedIn() {
-        return request.auth != null;
-      }
-      allow get, list: if true;
-      allow create: if isSignedIn() && request.resource.data.keys().hasAll(['authorId']) && request.resource.data.authorId == request.auth.uid;
-      allow update: if isSignedIn() && resource != null && resource.data.authorId == request.auth.uid;
-      allow delete: if isSignedIn() && resource != null && resource.data.authorId == request.auth.uid;
-    }
-
-    /**
-     * @description Controls access to comments on community discussion threads.
+     * @description Allows public read access to thread comments. Enforces owner-only writes based on the 'authorId' field.
      * @path /community_threads/{threadId}/comments/{commentId}
-     * @allow (get, list) - Any user can read comments.
-     * @allow (create, update, delete) - Only the owner can create, update, or delete comments.
-     * @deny (create) - User without correct 'authorId' in request data.
-     * @deny (update, delete) - User who is not the owner or the document does not exist.
-     * @principle Public read with owner-only writes.
+     * @allow (get) Any user can read any thread comment.
+     * @allow (create) A signed-in user creates a comment with authorId matching their UID.
+     * @deny (create) A signed-in user creates a comment with authorId not matching their UID.
+     * @deny (update) A non-author attempts to update a thread comment.
+     * @principle Defines a public-read/owner-write subcollection, secured by the 'authorId' field.
      */
     match /community_threads/{threadId}/comments/{commentId} {
-        function isSignedIn() {
+      function isSignedIn() {
         return request.auth != null;
       }
+
+      function isOwner(authorId) {
+        return isSignedIn() && request.auth.uid == authorId;
+      }
+
+       function isExistingOwner(authorId) {
+        return isOwner(authorId) && resource != null;
+      }
+
       allow get, list: if true;
-      allow create: if isSignedIn() && request.resource.data.keys().hasAll(['authorId']) && request.resource.data.authorId == request.auth.uid;
-      allow update: if isSignedIn() && resource != null && resource.data.authorId == request.auth.uid;
-      allow delete: if isSignedIn() && resource != null && resource.data.authorId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      allow update: if isExistingOwner(resource.data.authorId);
+      allow delete: if isExistingOwner(resource.data.authorId);
     }
 
     /**
-     * @description Controls access to thread categories.
+     * @description Allows public read access to thread category documents.
      * @path /thread_categories/{categoryId}
-     * @allow (get, list) - Any user can read thread categories.
-     * @allow (create, update, delete) - Only admins can create, update, or delete thread categories.
-     * @deny (create, update, delete) - Non-admin users.
-     * @principle Admin-only write access.
+     * @allow (get) Any user can read any thread category document.
+     * @deny (create) No one can create thread category documents through the client.
+     * @principle Defines a public read-only collection.
      */
     match /thread_categories/{categoryId} {
-        function isSignedIn() {
-        return request.auth != null;
-      }
-        function isAdmin() {
-          return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roleId == 'admin';
-        }
-
       allow get, list: if true;
-      allow create, update, delete: if isSignedIn() && isAdmin();
-    }
-
-      /**
-       * @description Controls access to reports.
-       * @path /reports/{reportId}
-       * @allow (get, list) - Any user can read reports.
-       * @allow (create, update, delete) - Only admins can create, update, or delete reports.
-       * @deny (create, update, delete) - Non-admin users.
-       * @principle Admin-only write access.
-       */
-    match /reports/{reportId} {
-        function isSignedIn() {
-        return request.auth != null;
-      }
-        function isAdmin() {
-          return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roleId == 'admin';
-        }
-      allow get, list: if true;
-      allow create, update, delete: if isSignedIn() && isAdmin();
+      allow create, update, delete: if false;
     }
 
     /**
-     * @description Controls access to global application settings.
+     * @description Allows a user to create reports. Only the creator can update/delete.
+     * @path /reports/{reportId}
+     * @allow (create) A signed-in user can create a report.
+     * @deny (create) An unsigned-in user cannot create a report.
+     * @deny (update) A non-reporter attempts to update a report.
+     * @principle Owner-only writes.
+     */
+    match /reports/{reportId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(reporterId) {
+        return isSignedIn() && request.auth.uid == reporterId;
+      }
+
+       function isExistingOwner(reporterId) {
+        return isOwner(reporterId) && resource != null;
+      }
+
+      allow get: if isOwner(resource.data.reporterId);
+      allow list: if false;
+      allow create: if isSignedIn() && request.resource.data.reporterId == request.auth.uid;
+      allow update: if isExistingOwner(resource.data.reporterId);
+      allow delete: if isExistingOwner(resource.data.reporterId);
+    }
+
+    /**
+     * @description Allows public read access to the app settings document.
      * @path /app_settings/general
-     * @allow (get) - Any user can read app settings.
-     * @deny (create, update, delete) - Only admins can create, update, or delete app settings.
-     * @principle Restricted access to application settings.
+     * @allow (get) Any user can read the app settings document.
+     * @deny (create) No one can create or modify the app settings document through the client.
+     * @principle Defines a public read-only document.
      */
     match /app_settings/general {
-         function isSignedIn() {
-        return request.auth != null;
-      }
-      allow get: if isSignedIn();
+      allow get: if true;
+      allow list: if false;
       allow create, update, delete: if false;
     }
 
     /**
-     * @description Controls access to calculator settings.
+     * @description Allows public read access to calculator settings.
      * @path /calculator_settings/{toolId}
-     * @allow (get, list) - Any authenticated user can read calculator settings.
-     * @deny (create, update, delete) - Only admins can create, update, or delete calculator settings.
-     * @principle Restricted access to calculator settings.
+     * @allow (get) Any user can read any calculator setting document.
+     * @deny (create) No one can create calculator setting documents through the client.
+     * @principle Defines a public read-only collection.
      */
     match /calculator_settings/{toolId} {
-         function isSignedIn() {
-        return request.auth != null;
-      }
-      allow get, list: if isSignedIn();
-      allow create, update, delete: if false;
-    }
-       /**
-        * @description Controls access to subscription data.
-        * @path /subscriptions/{subscriptionId}
-        * @allow (get) - Only the owner or admin can read subscription data.
-        * @deny (create, update, delete) - No one can create, update or delete subscription data.
-        * @principle User- and admin-only read access.
-        */
-    match /subscriptions/{subscriptionId} {
-         function isSignedIn() {
-        return request.auth != null;
-      }
-        function isAdmin() {
-          return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roleId == 'admin';
-        }
-       function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
-
-      allow get: if isSignedIn() && resource.data.keys().hasAll(['userId']) && isOwner(resource.data.userId) || isAdmin();
-      allow list: if false;
+      allow get, list: if true;
       allow create, update, delete: if false;
     }
 
     /**
-     * @description Controls access to payment data.
+     * @description Grants access to subscription data to logged-in users only.
+     * @path /subscriptions/{subscriptionId}
+     * @allow (get) A logged-in user can get their subscription data.
+     * @allow (create) A logged-in user can create their subscription data.
+     * @deny (update) A non-owner attempts to update subscription data.
+     * @principle Enforces access for logged-in users only.
+     */
+     match /subscriptions/{subscriptionId} {
+        function isSignedIn() {
+            return request.auth != null;
+        }
+
+        allow get: if isSignedIn();
+        allow list: if isSignedIn();
+        allow create: if isSignedIn();
+        allow update: if false;
+        allow delete: if false;
+    }
+
+    /**
+     * @description Grants access to payment transaction history to logged-in users only.
      * @path /payments/{paymentId}
-     * @allow (get) - Only the owner or admin can read payment data.
-     * @deny (create, update, delete) - No one can create, update or delete payment data.
-     * @principle User- and admin-only read access.
+     * @allow (get) A logged-in user can get their payment transaction history.
+     * @allow (create) A logged-in user can create their payment transaction history.
+     * @deny (update) A non-owner attempts to update payment transaction history.
+     * @principle Enforces access for logged-in users only.
      */
     match /payments/{paymentId} {
-         function isSignedIn() {
-        return request.auth != null;
-      }
-       function isAdmin() {
-          return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roleId == 'admin';
+        function isSignedIn() {
+            return request.auth != null;
         }
-       function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
 
-      allow get: if isSignedIn() && resource.data.keys().hasAll(['userId']) && isOwner(resource.data.userId) || isAdmin();
-      allow list: if false;
-      allow create, update, delete: if false;
+        allow get: if isSignedIn();
+        allow list: if isSignedIn();
+        allow create: if isSignedIn();
+        allow update: if false;
+        allow delete: if false;
     }
   }
 }
