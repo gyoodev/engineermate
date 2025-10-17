@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { useUser, useFirestore, useMemoFirebase, useCollection, useAuth } from '@/firebase';
+import { useUser, useFirestore, useMemoFirebase, useCollection } from '@/firebase';
 import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
 import { Loader2, Crown, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
@@ -15,8 +15,9 @@ import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { createCheckoutSession } from '@/app/actions/stripe';
-import { User } from 'firebase/auth';
+import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
+import { createPayPalOrder, capturePayPalOrder } from '@/app/actions/paypal';
+import { adminDb, adminAuth } from '@/firebase/admin';
 
 
 const premiumFeatures = [
@@ -30,34 +31,56 @@ const premiumFeatures = [
     'pump-flow-efficiency',
 ];
 
-function UpgradeButton({ plan, user, children }: { plan: 'monthly' | 'yearly', user: User, children: React.ReactNode }) {
-    const [isLoading, setIsLoading] = useState(false);
+function PayPalSubscriptionButtons({ plan, onSubscriptionComplete }: { plan: 'monthly' | 'yearly', onSubscriptionComplete: () => void }) {
     const { toast } = useToast();
-
-    const handleCheckout = async () => {
-        setIsLoading(true);
-        try {
-            const token = await user.getIdToken();
-            await createCheckoutSession(plan, user.uid, token);
-        } catch (error: any) {
-            console.error('Error creating checkout session', error);
-            toast({
-                variant: "destructive",
-                title: "Checkout Error",
-                description: error.message || "Could not create a checkout session. Please try again.",
-            });
-        } finally {
-            setIsLoading(false);
-        }
+    const { user } = useUser();
+  
+    const createOrder = async () => {
+      try {
+        const { orderId } = await createPayPalOrder(plan);
+        return orderId;
+      } catch (error: any) {
+        toast({
+          variant: "destructive",
+          title: "PayPal Error",
+          description: error.message || "Could not create PayPal order.",
+        });
+        return '';
+      }
     };
-
+  
+    const onApprove = async (data: any) => {
+      try {
+        const { captureData } = await capturePayPalOrder(data.orderID);
+        if (captureData.status === 'COMPLETED') {
+            toast({
+              title: "Payment Successful!",
+              description: "Your subscription to Mate+ is now active.",
+            });
+            onSubscriptionComplete();
+        } else {
+            throw new Error('Payment not completed.');
+        }
+        
+      } catch (error: any) {
+        toast({
+          variant: "destructive",
+          title: "Payment Error",
+          description: error.message || "Failed to capture payment. Please try again.",
+        });
+      }
+    };
+  
     return (
-        <Button onClick={handleCheckout} disabled={isLoading} className="w-full text-lg py-6">
-            {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-            {children}
-        </Button>
+        <PayPalScriptProvider options={{ clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || 'ATVi3i4Mh63wrjNcrfDjTKCAjpiH9sViPzX0cqx_ETCYs6Iq52SUZLiq3x3FUCMJymngaQLVTxh2xYhY', currency: 'EUR' }}>
+            <PayPalButtons
+                style={{ layout: "vertical", label: "subscribe" }}
+                createOrder={createOrder}
+                onApprove={onApprove}
+            />
+        </PayPalScriptProvider>
     );
-}
+  }
 
 export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
@@ -67,10 +90,33 @@ export default function SubscriptionPage() {
   const [isCanceling, setIsCanceling] = useState(false);
   
   const userSubscriptionQuery = useMemoFirebase(() => (user && firestore) ? query(collection(firestore, 'subscriptions'), where('userId', '==', user.uid)) : null, [user, firestore]);
-  const { data: subscriptions, isLoading: isSubscriptionLoading } = useCollection(userSubscriptionQuery);
+  const { data: subscriptions, isLoading: isSubscriptionLoading, error: subscriptionError } = useCollection(userSubscriptionQuery);
   const activeSubscription = subscriptions?.find(sub => sub.status === 'active');
 
   const isLoading = isUserLoading || isSubscriptionLoading;
+
+  const handleSubscriptionComplete = async () => {
+    if (!user || !firestore) return;
+    try {
+        // Here you would typically update your database to reflect the new subscription.
+        // This could be done via a webhook, but for immediate UI feedback, we can do it here.
+        await updateDoc(doc(firestore, 'users', user.uid), { roleId: 'mate+' });
+        // Manually add a subscription document as a webhook would
+        // This is a simplified example.
+        const newSub = {
+            userId: user.uid,
+            planId: 'mateplus',
+            status: 'active',
+            startDate: new Date(),
+            endDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)), // Mock 1 year
+        };
+        await addDoc(collection(firestore, 'subscriptions'), newSub);
+
+    } catch (e) {
+        console.error("Error updating user role after subscription", e);
+    }
+  }
+
 
   const handleCancelSubscription = async () => {
     if (!firestore || !activeSubscription) return;
@@ -204,7 +250,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter>
-                            <UpgradeButton plan="monthly" user={user}>{t('upgrade.upgradeButton')}</UpgradeButton>
+                            <PayPalSubscriptionButtons plan="monthly" onSubscriptionComplete={handleSubscriptionComplete} />
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -233,7 +279,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter>
-                            <UpgradeButton plan="yearly" user={user}>{t('upgrade.upgradeButton')}</UpgradeButton>
+                             <PayPalSubscriptionButtons plan="yearly" onSubscriptionComplete={handleSubscriptionComplete} />
                         </CardFooter>
                     </Card>
                 </TabsContent>
