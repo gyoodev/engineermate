@@ -28,35 +28,7 @@ const premiumFeatures = [
     'pump-flow-efficiency',
 ];
 
-interface PayPalHostedButtonProps {
-    hostedButtonId: string;
-}
-
 const PAYPAL_CLIENT_ID = "ATVi3i4Mh63wrjNcrfDjTKCAjpiH9sViPzX0cqx_ETCYs6Iq52SUZLiq3x3FUCMJymngaQLVTxh2xYhY";
-
-const PayPalHostedButton: React.FC<PayPalHostedButtonProps> = ({ hostedButtonId }) => {
-    const containerId = `paypal-container-${hostedButtonId}`;
-
-    useEffect(() => {
-        // Check if the PayPal script has been loaded
-        if ((window as any).paypal) {
-            const paypal = (window as any).paypal;
-            if (paypal.HostedButtons) {
-                // Clear the container before rendering to avoid duplicates
-                const container = document.getElementById(containerId);
-                if (container) {
-                    container.innerHTML = '';
-                }
-                paypal.HostedButtons({
-                    hostedButtonId: hostedButtonId,
-                }).render(`#${containerId}`);
-            }
-        }
-    }, [hostedButtonId, containerId]);
-
-    return <div id={containerId} className="w-full text-center" />;
-};
-
 
 export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
@@ -124,7 +96,7 @@ export default function SubscriptionPage() {
   }
 
   return (
-    <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, components: "hosted-buttons", "disable-funding": "venmo", currency: "EUR" }}>
+    <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, components: "hosted-buttons,buttons", "disable-funding": "venmo", currency: "EUR" }}>
     <div className="container mx-auto px-4 py-8">
         <PageHeader>
             <PageHeaderTitle>
@@ -204,7 +176,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter className="flex-col items-center gap-4 pt-6">
-                           <PayPalHostedButton hostedButtonId="9H96S3J98U2RC" />
+                           <PayPalButtons hostedButtonId="9H96S3J98U2RC" style={{ layout: "vertical" }} />
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -233,7 +205,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <PayPalHostedButton hostedButtonId="RACE4HLMMN522" />
+                            <PayPalButtons hostedButtonId="RACE4HLMMN522" style={{ layout: "vertical" }} />
                         </CardFooter>
                     </Card>
                 </TabsContent>
