@@ -3,8 +3,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { stripe } from '@/lib/stripe';
 import { initializeAdminApp } from '@/firebase/admin';
-import { getFirestore } from 'firebase-admin/firestore';
-import { getAuth } from 'firebase-admin/auth';
 
 // Initialize Firebase Admin SDK
 const { auth, firestore } = initializeAdminApp();
