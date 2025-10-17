@@ -1,23 +1,32 @@
 
 import * as admin from 'firebase-admin';
+import { getAuth } from 'firebase-admin/auth';
+import { getFirestore } from 'firebase-admin/firestore';
 
-// This function is structured to avoid Next.js bundling issues with firebase-admin.
-// It ensures that the admin app is initialized only once.
-export function initializeAdminApp() {
+// This function ensures that the admin app is initialized only once.
+function initializeAdminApp() {
     if (admin.apps.length > 0) {
         return admin.app();
     }
 
-    //initializeApp is called with no arguments to leverage Firebase App Hosting's
+    // initializeApp is called with no arguments to leverage Firebase App Hosting's
     // ability to provide the configuration via environment variables.
     return admin.initializeApp();
 }
 
-// Separate functions to get the services, which also ensures the app is initialized.
+// Initialize the app and export the services.
+// This structure ensures initialization happens only once.
+const adminApp = initializeAdminApp();
+const adminAuth = getAuth(adminApp);
+const adminFirestore = getFirestore(adminApp);
+
+export { adminApp, adminAuth, adminFirestore };
+
+// Export simple getter functions for convenience.
 export function getAdminAuth() {
-    return admin.auth(initializeAdminApp());
+    return adminAuth;
 }
 
 export function getAdminFirestore() {
-    return admin.firestore(initializeAdminApp());
+    return adminFirestore;
 }
