@@ -46,7 +46,7 @@ const PayPalHostedButton: React.FC<PayPalHostedButtonProps> = memo(({ hostedButt
         }
     }, [hostedButtonId, containerId]);
 
-    return <div id={containerId} />;
+    return <div id={containerId} className="w-full text-center" />;
 });
 PayPalHostedButton.displayName = 'PayPalHostedButton';
 
