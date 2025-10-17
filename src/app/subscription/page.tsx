@@ -183,7 +183,7 @@ export default function SubscriptionPage() {
                         <CardHeader className="text-center">
                             <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
                             <CardDescription>{t('upgrade.yearlyPlanDescription')}</CardDescription>
-                             <p className="text-4xl font-bold py-4">$49.99<span className="text-base font-normal text-muted-foreground">/year</span></p>
+                             <p className="text-4xl font-bold py-4">$71.88<span className="text-base font-normal text-muted-foreground">/year</span></p>
                         </CardHeader>
                         <CardContent>
                             <ul className="space-y-3">
