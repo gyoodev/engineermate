@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -52,9 +53,8 @@ function CheckoutForm({ priceId }: { priceId: string }) {
             });
 
             if (!res.ok) {
-                // Get error message from text body or default to status text
                 const errorText = await res.text();
-                throw new Error(errorText || res.statusText || 'Failed to create checkout session.');
+                throw new Error(errorText || 'Failed to create checkout session.');
             }
             
             const session = await res.json();
