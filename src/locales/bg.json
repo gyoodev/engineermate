@@ -368,6 +368,11 @@
                     "deleteSuccessDescription": "Темата е премахната успешно.",
                     "deleteErrorTitle": "Грешка",
                     "deleteErrorDescription": "Неуспешно изтриване на темата."
+                },
+                "report": {
+                    "resolveSuccessTitle": "Докладът е разрешен",
+                    "resolveSuccessDescription": "Докладът беше маркиран като разрешен.",
+                    "resolveErrorTitle": "Грешка при разрешаване на доклад"
                 }
             },
             "table": {
@@ -376,6 +381,23 @@
                 "category": "Категория",
                 "comments": "Коментари",
                 "created": "Създадена на"
+            },
+            "reports": {
+                "title": "Доклади за съдържание",
+                "description": "Преглеждайте доклади, изпратени от потребители, за теми и коментари.",
+                "noReports": "Няма намерени чакащи доклади.",
+                "table": {
+                    "content": "ID на съдържание",
+                    "type": "Тип",
+                    "reason": "Причина",
+                    "reporter": "Докладващ",
+                    "date": "Дата",
+                    "status": "Статус"
+                },
+                "actions": {
+                    "viewContent": "Преглед на съдържанието",
+                    "resolve": "Маркирай като разрешен"
+                }
             }
         },
         "content": {

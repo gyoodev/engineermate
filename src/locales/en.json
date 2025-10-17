@@ -368,6 +368,11 @@
           "deleteSuccessDescription": "The thread has been successfully removed.",
           "deleteErrorTitle": "Error",
           "deleteErrorDescription": "Could not delete the thread."
+        },
+        "report": {
+            "resolveSuccessTitle": "Report Resolved",
+            "resolveSuccessDescription": "The report has been marked as resolved.",
+            "resolveErrorTitle": "Error Resolving Report"
         }
       },
       "table": {
@@ -376,7 +381,24 @@
         "category": "Category",
         "comments": "Comments",
         "created": "Created"
-      }
+      },
+       "reports": {
+        "title": "Content Reports",
+        "description": "Review user-submitted reports for threads and comments.",
+        "noReports": "No pending reports found.",
+        "table": {
+            "content": "Content ID",
+            "type": "Type",
+            "reason": "Reason",
+            "reporter": "Reporter",
+            "date": "Date",
+            "status": "Status"
+        },
+        "actions": {
+            "viewContent": "View Content",
+            "resolve": "Mark as Resolved"
+        }
+       }
     },
     "content": {
       "title": "Content Library Management",
