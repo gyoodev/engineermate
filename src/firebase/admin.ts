@@ -1,31 +1,40 @@
 
 import * as admin from 'firebase-admin';
+import { getAuth } from 'firebase-admin/auth';
+import { getFirestore } from 'firebase-admin/firestore';
 
 // This function ensures that the admin app is initialized only once.
-if (!admin.apps.length) {
-    // When deployed to App Hosting, the SDK is automatically initialized.
-    // In other environments, we need to provide the credentials manually.
+function initializeAdminApp() {
+    if (admin.apps.length > 0) {
+        return admin.apps[0]!;
+    }
+
     try {
-        admin.initializeApp();
+        // First, try to initialize with App Hosting's built-in environment variables.
+        return admin.initializeApp();
     } catch (e) {
-        console.log("Could not auto-initialize admin. Attempting to use env vars.");
+        // If that fails, fall back to using explicit environment variables.
+        console.log("Could not auto-initialize admin. Attempting to use provided env vars.");
         const serviceAccount = {
             projectId: process.env.FIREBASE_PROJECT_ID,
             clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
             privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-        }
+        };
 
         if (!serviceAccount.projectId || !serviceAccount.clientEmail || !serviceAccount.privateKey) {
             console.error("Firebase admin credentials are not set in environment variables. Initialization failed.");
-        } else {
-             admin.initializeApp({
-                credential: admin.credential.cert(serviceAccount)
-            });
+            throw new Error("Firebase admin credentials are not set.");
         }
+
+        return admin.initializeApp({
+            credential: admin.credential.cert(serviceAccount)
+        });
     }
 }
 
-const adminAuth = admin.auth();
-const adminDb = admin.firestore();
+// Memoize the initialized app instance.
+const adminApp = initializeAdminApp();
 
-export { adminAuth, adminDb };
+// Export functions that return the services from the initialized app.
+export const adminAuth = getAuth(adminApp);
+export const adminDb = getFirestore(adminApp);
