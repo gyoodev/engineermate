@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState, useEffect, createContext, useContext, ReactNode, useCallback } from 'react';
+import * as React from 'react';
 import en from '@/locales/en.json';
 import bg from '@/locales/bg.json';
 
@@ -12,26 +13,26 @@ type LanguageContextType = {
   t: (key: string, namespace?: string) => string;
 };
 
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+const LanguageContext = React.createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState('en');
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const [language, setLanguageState] = React.useState('en');
 
-  useEffect(() => {
+  React.useEffect(() => {
     const storedLang = localStorage.getItem('language');
     if (storedLang && translations[storedLang]) {
       setLanguageState(storedLang);
     }
   }, []);
 
-  const setLanguage = useCallback((lang: string) => {
+  const setLanguage = React.useCallback((lang: string) => {
     if (translations[lang]) {
       localStorage.setItem('language', lang);
       setLanguageState(lang);
     }
   }, []);
 
-  const t = useCallback((key: string, namespace: string = 'common') => {
+  const t = React.useCallback((key: string, namespace: string = 'common') => {
     const keyParts = key.split('.');
     let translation = translations[language]?.[namespace];
     try {
@@ -53,7 +54,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 }
 
 export function useLanguage() {
-  const context = useContext(LanguageContext);
+  const context = React.useContext(LanguageContext);
   if (context === undefined) {
     throw new Error('useLanguage must be used within a LanguageProvider');
   }
@@ -61,7 +62,7 @@ export function useLanguage() {
 }
 
 export function useTranslation(namespace: string) {
-    const context = useContext(LanguageContext);
+    const context = React.useContext(LanguageContext);
     if (context === undefined) {
         throw new Error('useTranslation must be used within a LanguageProvider');
     }
