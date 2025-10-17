@@ -15,7 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
+import { PayPalScriptProvider, PayPalButtons, usePayPalScriptReducer } from '@paypal/react-paypal-js';
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -32,6 +32,21 @@ const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AUv1jsLuw7
 const MONTHLY_BUTTON_ID = "9H96S3J98U2RC";
 const YEARLY_BUTTON_ID = "RACE4HLMMN522";
 
+function PayPalButtonWrapper({ hostedButtonId }: { hostedButtonId: string }) {
+    const [{ isPending }] = usePayPalScriptReducer();
+
+    return (
+        <>
+            {isPending && <div className="flex justify-center"><Loader2 className="animate-spin" /></div>}
+            <div style={{ display: isPending ? 'none' : 'block' }}>
+                <PayPalButtons
+                    hostedButtonId={hostedButtonId}
+                    style={{ layout: "vertical", color: "blue", shape: "rect", label: "paypal" }}
+                />
+            </div>
+        </>
+    );
+}
 
 export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
@@ -153,12 +168,11 @@ export default function SubscriptionPage() {
             </Card>
         ) : (
             <PayPalScriptProvider
-                key={currentTab}
-                options={{ 
+                options={{
                     clientId: PAYPAL_CLIENT_ID,
                     components: "hosted-buttons",
                     currency: "EUR",
-                 }}
+                }}
             >
              <Tabs defaultValue="yearly" value={currentTab} onValueChange={setCurrentTab} className="max-w-md mx-auto">
                 <TabsList className="grid w-full grid-cols-2">
@@ -187,10 +201,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter className="flex-col items-center gap-4 pt-6">
-                           <PayPalButtons
-                                hostedButtonId={MONTHLY_BUTTON_ID}
-                                style={{ layout: "vertical", color: "blue", shape: "rect", label: "paypal" }}
-                           />
+                           <PayPalButtonWrapper hostedButtonId={MONTHLY_BUTTON_ID} />
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -219,10 +230,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <PayPalButtons
-                                hostedButtonId={YEARLY_BUTTON_ID}
-                                style={{ layout: "vertical", color: "blue", shape: "rect", label: "paypal" }}
-                            />
+                            <PayPalButtonWrapper hostedButtonId={YEARLY_BUTTON_ID} />
                         </CardFooter>
                     </Card>
                 </TabsContent>
