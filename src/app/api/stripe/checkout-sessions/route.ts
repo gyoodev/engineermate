@@ -1,41 +1,8 @@
 
 import { NextRequest, NextResponse } from 'next/headers';
-import Stripe from 'stripe';
+import { stripe } from '@/lib/stripe';
+import { getOrCreateStripeCustomer } from '@/lib/stripe';
 import { adminDb } from '@/firebase/admin';
-import { DocumentReference } from 'firebase-admin/firestore';
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '');
-
-/**
- * Retrieves a user's Stripe customer ID from Firestore, or creates a new one if it doesn't exist.
- * @param userId The Firebase UID of the user.
- * @param email The user's email address.
- * @param userRef The Firestore document reference for the user.
- * @returns The Stripe Customer ID.
- */
-async function getOrCreateStripeCustomer(userId: string, email: string, userRef: DocumentReference): Promise<string> {
-    const userDoc = await userRef.get();
-    if (!userDoc.exists) {
-        throw new Error('User not found in database.');
-    }
-
-    const userData = userDoc.data();
-    if (userData?.stripeCustomerId) {
-        return userData.stripeCustomerId;
-    }
-
-    // Create a new Stripe customer
-    const customer = await stripe.customers.create({
-        email: email,
-        metadata: { firebaseUID: userId },
-    });
-
-    // Save the new customer ID to the user's profile in Firestore.
-    await userRef.update({ stripeCustomerId: customer.id });
-
-    return customer.id;
-}
-
 
 export async function POST(req: NextRequest) {
   try {
@@ -48,6 +15,10 @@ export async function POST(req: NextRequest) {
     const userRef = adminDb.collection('users').doc(userId);
     const customerId = await getOrCreateStripeCustomer(userId, userEmail, userRef);
     
+    if (!customerId) {
+        throw new Error('Could not create or retrieve Stripe customer.');
+    }
+
     const successUrl = 'https://engineermate.vercel.app/profile?session_id={CHECKOUT_SESSION_ID}';
     const cancelUrl = 'https://engineermate.vercel.app/subscription';
 
@@ -72,6 +43,6 @@ export async function POST(req: NextRequest) {
 
   } catch (err: any) {
     console.error('Error creating checkout session:', err);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to create checkout session: ' + err.message }, { status: 500 });
   }
 }

@@ -3,8 +3,8 @@ import { NextRequest, NextResponse } from 'next/headers';
 import Stripe from 'stripe';
 import { adminDb } from '@/firebase/admin';
 import { headers } from 'next/headers';
+import { stripe } from '@/lib/stripe';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '');
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
 
 async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) {
