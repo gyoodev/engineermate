@@ -33,7 +33,7 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
     userId: z.string().min(1, t('formErrors.userIdRequired')),
     subscriptionId: z.string().optional(),
     amount: z.coerce.number().positive(t('formErrors.amountPositive')),
-    currency: z.enum(['USD', 'EUR', 'GBP']),
+    currency: z.enum(['EUR', 'USD', 'GBP']),
     status: z.enum(['succeeded', 'pending', 'failed']),
     gateway: z.string().min(2, t('formErrors.gatewayRequired')),
   });
@@ -44,7 +44,7 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
       userId: '',
       subscriptionId: '',
       amount: '' as any,
-      currency: 'USD',
+      currency: 'EUR',
       status: 'succeeded',
       gateway: 'manual',
     },
@@ -88,8 +88,8 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
                         <SelectContent>
-                            <SelectItem value="USD">USD</SelectItem>
                             <SelectItem value="EUR">EUR</SelectItem>
+                            <SelectItem value="USD">USD</SelectItem>
                             <SelectItem value="GBP">GBP</SelectItem>
                         </SelectContent>
                     </Select>
@@ -216,7 +216,7 @@ function PaymentsTable({ isAdmin }: { isAdmin: boolean }) {
                         <TableCell>
                             <UserDetailsCell userId={payment.userId} />
                         </TableCell>
-                        <TableCell>{payment.amount ? new Intl.NumberFormat('en-US', { style: 'currency', currency: payment.currency }).format(payment.amount / 100) : '-'}</TableCell>
+                        <TableCell>{payment.amount ? new Intl.NumberFormat('de-DE', { style: 'currency', currency: payment.currency }).format(payment.amount / 100) : '-'}</TableCell>
                         <TableCell><Badge variant={statusVariantMap[payment.status] || 'default'}>{t(`statuses.${payment.status}`)}</Badge></TableCell>
                         <TableCell>{payment.createdDate?.toDate().toLocaleDateString()}</TableCell>
                         <TableCell className="font-code truncate max-w-[100px]">{payment.id}</TableCell>
@@ -260,7 +260,7 @@ function PaymentsTable({ isAdmin }: { isAdmin: boolean }) {
                                 <div className="space-y-4 py-4">
                                    <UserDetailsCell userId={payment.userId} />
                                    <div className="space-y-2 text-sm">
-                                     <p><strong>Amount:</strong> {payment.amount ? new Intl.NumberFormat('en-US', { style: 'currency', currency: payment.currency }).format(payment.amount / 100) : '-'}</p>
+                                     <p><strong>Amount:</strong> {payment.amount ? new Intl.NumberFormat('de-DE', { style: 'currency', currency: payment.currency }).format(payment.amount / 100) : '-'}</p>
                                      <p><strong>Status:</strong> <Badge variant={statusVariantMap[payment.status] || 'default'}>{t(`statuses.${payment.status}`)}</Badge></p>
                                      <p><strong>Date:</strong> {payment.createdDate?.toDate().toLocaleString()}</p>
                                      <p><strong>Gateway:</strong> {payment.gateway || 'N/A'}</p>

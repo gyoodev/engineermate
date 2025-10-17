@@ -3,7 +3,7 @@ import admin from 'firebase-admin';
 import { Auth } from 'firebase-admin/auth';
 import { Firestore } from 'firebase-admin/firestore';
 
-let app: admin.app.App | undefined = undefined;
+let app: admin.app.App;
 
 function initializeAdminApp(): admin.app.App {
     if (admin.apps.length > 0) {

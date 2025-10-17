@@ -55,7 +55,8 @@ export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: 
             success_url: `${origin}/profile?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${origin}/subscription`,
             // client_reference_id is still useful for the webhook
-            client_reference_id: userId
+            client_reference_id: userId,
+            currency: 'eur'
         });
 
         if (session.url) {
