@@ -31,7 +31,7 @@ const premiumFeatures = [
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
-function UpgradeButton({ plan, userId }: { plan: 'monthly' | 'yearly', children: React.ReactNode, userId: string }) {
+function UpgradeButton({ plan, userId, children }: { plan: 'monthly' | 'yearly', userId: string, children: React.ReactNode }) {
     const [isLoading, setIsLoading] = useState(false);
 
     const handleCheckout = async () => {
