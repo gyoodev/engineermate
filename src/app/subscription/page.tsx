@@ -15,6 +15,8 @@ import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { createCheckoutSession } from '@/app/actions/stripe';
+import { loadStripe } from '@stripe/stripe-js';
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -26,6 +28,30 @@ const premiumFeatures = [
     'power-factor',
     'pump-flow-efficiency',
 ];
+
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
+
+function UpgradeButton({ plan, children }: { plan: 'monthly' | 'yearly', children: React.ReactNode }) {
+    const [isLoading, setIsLoading] = useState(false);
+
+    const handleCheckout = async () => {
+        setIsLoading(true);
+        try {
+            await createCheckoutSession(plan);
+        } catch (error) {
+            console.error('Error creating checkout session', error);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    return (
+        <Button onClick={handleCheckout} disabled={isLoading} className="w-full text-lg py-6">
+            {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+            {children}
+        </Button>
+    );
+}
 
 export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
@@ -174,7 +200,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter>
-                            <Button className="w-full text-lg py-6">{t('upgrade.upgradeButton')}</Button>
+                            <UpgradeButton plan="monthly">{t('upgrade.upgradeButton')}</UpgradeButton>
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -203,7 +229,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter>
-                            <Button className="w-full text-lg py-6">{t('upgrade.upgradeButton')}</Button>
+                            <UpgradeButton plan="yearly">{t('upgrade.upgradeButton')}</UpgradeButton>
                         </CardFooter>
                     </Card>
                 </TabsContent>
