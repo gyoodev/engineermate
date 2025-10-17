@@ -48,14 +48,23 @@ export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: 
             mode: 'subscription',
             customer: stripeCustomerId,
             line_items: [{
-                price: priceIds[plan],
+                price_data: {
+                    currency: 'eur',
+                    product_data: {
+                        name: `EngineerMate Mate+ Subscription (${plan})`,
+                        description: `Purchasing ${plan} subscription for plan Mate+ in EngineerMate`,
+                    },
+                    unit_amount: plan === 'monthly' ? 599 : 5999, // 5.99 EUR for monthly, 59.99 EUR for yearly
+                    recurring: {
+                        interval: plan === 'monthly' ? 'month' : 'year',
+                    },
+                },
                 quantity: 1,
             }],
             success_url: `${origin}/profile?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${origin}/subscription`,
             // client_reference_id is still useful for the webhook
             client_reference_id: userId,
-            currency: 'eur'
         });
 
         if (session.url) {
