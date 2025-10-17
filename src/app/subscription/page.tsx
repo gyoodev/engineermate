@@ -1,9 +1,9 @@
 
 'use client';
 
-import { useState, useEffect, memo } from 'react';
+import { useState, useEffect } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { useUser, useFirestore, useMemoFirebase, useCollection, useAuth } from '@/firebase';
+import { useUser, useFirestore, useMemoFirebase, useCollection } from '@/firebase';
 import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
 import { Loader2, Crown, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
@@ -32,20 +32,13 @@ const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AUv1jsLuw7
 const MONTHLY_BUTTON_ID = "9H96S3J98U2RC";
 const YEARLY_BUTTON_ID = "RACE4HLMMN522";
 
+// This component assumes the PayPal script is loaded and ready.
 function PayPalButtonWrapper({ hostedButtonId }: { hostedButtonId: string }) {
-    const [{ isPending }] = usePayPalScriptReducer();
-
     return (
-        <>
-            {isPending ? (
-                <div className="flex justify-center"><Loader2 className="animate-spin" /></div>
-            ) : (
-                <PayPalButtons
-                    hostedButtonId={hostedButtonId}
-                    style={{ layout: "vertical", color: "blue", shape: "rect", label: "paypal" }}
-                />
-            )}
-        </>
+        <PayPalButtons
+            hostedButtonId={hostedButtonId}
+            style={{ layout: "vertical", color: "blue", shape: "rect", label: "paypal" }}
+        />
     );
 }
 
@@ -85,6 +78,12 @@ export default function SubscriptionPage() {
     }
   };
 
+  const paypalOptions = {
+    clientId: PAYPAL_CLIENT_ID,
+    components: "hosted-buttons",
+    currency: "EUR",
+    "disable-funding": "venmo",
+  };
 
   if (isLoading) {
     return (
@@ -114,6 +113,25 @@ export default function SubscriptionPage() {
         </div>
     )
   }
+  
+  const SubscriptionCardContent = ({ buttonId }: { buttonId: string }) => {
+    const [{ isPending, isRejected }] = usePayPalScriptReducer();
+
+    if (isPending) {
+        return <div className="flex justify-center"><Loader2 className="animate-spin" /></div>;
+    }
+    if (isRejected) {
+        return (
+            <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Error Loading PayPal</AlertTitle>
+                <AlertDescription>Could not load the PayPal payment button. Please refresh the page and try again.</AlertDescription>
+            </Alert>
+        );
+    }
+    return <PayPalButtonWrapper hostedButtonId={buttonId} />;
+  }
+
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -168,21 +186,13 @@ export default function SubscriptionPage() {
                 </CardFooter>
             </Card>
         ) : (
-            
-             <Tabs defaultValue="yearly" value={currentTab} onValueChange={setCurrentTab} className="max-w-md mx-auto">
-                <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger value="monthly">{t('upgrade.monthlyTab')}</TabsTrigger>
-                    <TabsTrigger value="yearly">{t('upgrade.yearlyTab')}</TabsTrigger>
-                </TabsList>
-                <TabsContent value="monthly">
-                    <PayPalScriptProvider
-                        key="monthly"
-                        options={{
-                            clientId: PAYPAL_CLIENT_ID,
-                            components: "hosted-buttons",
-                            currency: "EUR",
-                        }}
-                    >
+            <PayPalScriptProvider options={paypalOptions}>
+                <Tabs defaultValue="yearly" value={currentTab} onValueChange={setCurrentTab} className="max-w-md mx-auto">
+                    <TabsList className="grid w-full grid-cols-2">
+                        <TabsTrigger value="monthly">{t('upgrade.monthlyTab')}</TabsTrigger>
+                        <TabsTrigger value="yearly">{t('upgrade.yearlyTab')}</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="monthly">
                         <Card>
                             <CardHeader className="text-center">
                                 <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
@@ -204,20 +214,11 @@ export default function SubscriptionPage() {
                                 </ul>
                             </CardContent>
                             <CardFooter className="flex-col items-center gap-4 pt-6">
-                               <PayPalButtonWrapper hostedButtonId={MONTHLY_BUTTON_ID} />
+                                <SubscriptionCardContent buttonId={MONTHLY_BUTTON_ID} />
                             </CardFooter>
                         </Card>
-                    </PayPalScriptProvider>
-                </TabsContent>
-                <TabsContent value="yearly">
-                    <PayPalScriptProvider
-                         key="yearly"
-                         options={{
-                            clientId: PAYPAL_CLIENT_ID,
-                            components: "hosted-buttons",
-                            currency: "EUR",
-                        }}
-                    >
+                    </TabsContent>
+                    <TabsContent value="yearly">
                         <Card>
                             <CardHeader className="text-center">
                                 <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
@@ -242,12 +243,12 @@ export default function SubscriptionPage() {
                                 </ul>
                             </CardContent>
                             <CardFooter className="flex-col items-center gap-4 pt-6">
-                                <PayPalButtonWrapper hostedButtonId={YEARLY_BUTTON_ID} />
+                                <SubscriptionCardContent buttonId={YEARLY_BUTTON_ID} />
                             </CardFooter>
                         </Card>
-                    </PayPalScriptProvider>
-                </TabsContent>
-            </Tabs>
+                    </TabsContent>
+                </Tabs>
+            </PayPalScriptProvider>
         )}
     </div>
   );
