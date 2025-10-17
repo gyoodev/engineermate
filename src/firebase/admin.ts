@@ -1,20 +1,23 @@
 
 import admin from 'firebase-admin';
 
-// Check if the app is already initialized to prevent re-initialization
 if (!admin.apps.length) {
-  // Ensure the required environment variables are present
-  if (!process.env.FIREBASE_PROJECT_ID || !process.env.FIREBASE_CLIENT_EMAIL || !process.env.FIREBASE_PRIVATE_KEY) {
-    throw new Error("Firebase admin credentials are not set in environment variables.");
+  try {
+    admin.initializeApp({
+      credential: admin.credential.cert({
+        projectId: process.env.FIREBASE_PROJECT_ID,
+        clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+        privateKey: process.env.FIREBASE_PRIVATE_KEY!.replace(/\\n/g, '\n'),
+      }),
+    });
+  } catch (error: any) {
+    console.error('Firebase admin initialization error', error);
+    // Throwing an error here is important to know if the initialization failed
+    // for reasons other than missing variables.
+    if (error.code !== 'app/duplicate-app') {
+       throw new Error(`Firebase admin initialization failed: ${error.message}`);
+    }
   }
-  
-  admin.initializeApp({
-    credential: admin.credential.cert({
-      projectId: process.env.FIREBASE_PROJECT_ID,
-      clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-      privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n"),
-    }),
-  });
 }
 
 const adminDb = admin.firestore();
