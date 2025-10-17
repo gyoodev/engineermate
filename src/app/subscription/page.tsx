@@ -29,6 +29,9 @@ const premiumFeatures = [
 ];
 
 const PAYPAL_CLIENT_ID = "ATVi3i4Mh63wrjNcrfDjTKCAjpiH9sViPzX0cqx_ETCYs6Iq52SUZLiq3x3FUCMJymngaQLVTxh2xYhY";
+const MONTHLY_BUTTON_ID = "9H96S3J98U2RC";
+const YEARLY_BUTTON_ID = "RACE4HLMMN522";
+
 
 export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
@@ -96,7 +99,7 @@ export default function SubscriptionPage() {
   }
 
   return (
-    <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, components: "hosted-buttons,buttons", "disable-funding": "venmo", currency: "EUR" }}>
+    <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, components: "hosted-buttons", currency: "EUR" }}>
     <div className="container mx-auto px-4 py-8">
         <PageHeader>
             <PageHeaderTitle>
@@ -176,7 +179,10 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter className="flex-col items-center gap-4 pt-6">
-                           <PayPalButtons hostedButtonId="9H96S3J98U2RC" style={{ layout: "vertical" }} />
+                           <PayPalButtons
+                                hostedButtonId={MONTHLY_BUTTON_ID}
+                                style={{ layout: "vertical" }}
+                           />
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -205,7 +211,10 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <PayPalButtons hostedButtonId="RACE4HLMMN522" style={{ layout: "vertical" }} />
+                            <PayPalButtons
+                                hostedButtonId={YEARLY_BUTTON_ID}
+                                style={{ layout: "vertical" }}
+                            />
                         </CardFooter>
                     </Card>
                 </TabsContent>
