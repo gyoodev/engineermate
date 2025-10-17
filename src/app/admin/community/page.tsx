@@ -49,8 +49,13 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
 
   async function onSubmit(values: z.infer<typeof newCategorySchema>) {
     setLoading(true);
+    if (!firestore) {
+      toast({ variant: 'destructive', title: 'Error', description: 'Firestore is not available.' });
+      setLoading(false);
+      return;
+    }
+    
     try {
-      if (!firestore) throw new Error("Firestore is not initialized");
       const id = values.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
       const categoryRef = doc(firestore, 'thread_categories', id);
       
@@ -70,6 +75,7 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
       onFormSubmit();
       form.reset();
     } catch (error: any) {
+      console.error("Error creating category: ", error);
       toast({ variant: 'destructive', title: t('toast.category.errorTitle'), description: error.message || t('toast.category.errorDescription') });
     } finally {
       setLoading(false);
