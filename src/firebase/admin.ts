@@ -17,7 +17,7 @@ function initializeAdminApp() {
     };
 
     if (!serviceAccount.projectId || !serviceAccount.clientEmail || !serviceAccount.privateKey) {
-        console.error("Firebase admin credentials are not set in environment variables. Initialization failed.");
+        console.error("Firebase admin credentials (FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY) are not set in environment variables. Initialization failed.");
         throw new Error("Firebase admin credentials are not set.");
     }
 
@@ -28,9 +28,26 @@ function initializeAdminApp() {
 }
 
 // Initialize the app right away to catch configuration errors early.
-initializeAdminApp();
+try {
+    initializeAdminApp();
+} catch (error) {
+    console.error("Failed to initialize Firebase Admin SDK:", error);
+}
 
-const adminAuth: Auth = getAuth(app);
-const adminDb: Firestore = getFirestore(app);
 
-export { adminAuth, adminDb };
+function getAdminAuth(): Auth {
+    if (!admin.apps.length) {
+        initializeAdminApp();
+    }
+    return getAuth();
+}
+
+function getAdminDb(): Firestore {
+     if (!admin.apps.length) {
+        initializeAdminApp();
+    }
+    return getFirestore();
+}
+
+
+export { getAdminAuth, getAdminDb };
