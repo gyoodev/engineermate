@@ -4,19 +4,24 @@
 import { stripe } from '@/lib/stripe';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { adminDb } from '@/firebase/admin';
+import { adminDb, adminAuth } from '@/firebase/admin';
 
-export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: string) {
+export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: string, token: string) {
     const headersList = headers();
     const origin = headersList.get('origin');
     
-    if (!userId) {
+    if (!userId || !token) {
         throw new Error('User must be logged in to make a purchase.');
     }
 
-    const userRef = adminDb.collection('users').doc(userId);
-
     try {
+        // Verify the ID token to ensure the user is authenticated.
+        const decodedToken = await adminAuth.verifyIdToken(token);
+        if (decodedToken.uid !== userId) {
+            throw new Error('User token does not match user ID.');
+        }
+
+        const userRef = adminDb.collection('users').doc(userId);
         const userDoc = await userRef.get();
         if (!userDoc.exists) {
             throw new Error('User not found in database.');
@@ -34,7 +39,6 @@ export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: 
                 },
             });
             stripeCustomerId = customer.id;
-            // Save the new customer ID to the user's profile in Firestore.
             await userRef.update({ stripeCustomerId });
         }
 
@@ -58,7 +62,6 @@ export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: 
             }],
             success_url: `${origin}/profile?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${origin}/subscription`,
-            // client_reference_id is still useful for the webhook
             client_reference_id: userId,
         });
 
@@ -70,7 +73,6 @@ export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: 
 
     } catch (error) {
         console.error('Error creating checkout session:', error);
-        // We throw the original error to get more details in the logs
         throw error instanceof Error ? error : new Error('Could not create Stripe checkout session.');
     }
 }

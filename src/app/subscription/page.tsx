@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { useUser, useFirestore, useMemoFirebase, useCollection } from '@/firebase';
+import { useUser, useFirestore, useMemoFirebase, useCollection, useAuth } from '@/firebase';
 import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
 import { Loader2, Crown, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
@@ -16,6 +16,8 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { createCheckoutSession } from '@/app/actions/stripe';
+import { User } from 'firebase/auth';
+
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -28,15 +30,22 @@ const premiumFeatures = [
     'pump-flow-efficiency',
 ];
 
-function UpgradeButton({ plan, userId, children }: { plan: 'monthly' | 'yearly', userId: string, children: React.ReactNode }) {
+function UpgradeButton({ plan, user, children }: { plan: 'monthly' | 'yearly', user: User, children: React.ReactNode }) {
     const [isLoading, setIsLoading] = useState(false);
+    const { toast } = useToast();
 
     const handleCheckout = async () => {
         setIsLoading(true);
         try {
-            await createCheckoutSession(plan, userId);
-        } catch (error) {
+            const token = await user.getIdToken();
+            await createCheckoutSession(plan, user.uid, token);
+        } catch (error: any) {
             console.error('Error creating checkout session', error);
+            toast({
+                variant: "destructive",
+                title: "Checkout Error",
+                description: error.message || "Could not create a checkout session. Please try again.",
+            });
         } finally {
             setIsLoading(false);
         }
@@ -195,7 +204,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter>
-                            <UpgradeButton plan="monthly" userId={user.uid}>{t('upgrade.upgradeButton')}</UpgradeButton>
+                            <UpgradeButton plan="monthly" user={user}>{t('upgrade.upgradeButton')}</UpgradeButton>
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -224,7 +233,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter>
-                            <UpgradeButton plan="yearly" userId={user.uid}>{t('upgrade.upgradeButton')}</UpgradeButton>
+                            <UpgradeButton plan="yearly" user={user}>{t('upgrade.upgradeButton')}</UpgradeButton>
                         </CardFooter>
                     </Card>
                 </TabsContent>
