@@ -32,6 +32,9 @@ export async function POST(req: NextRequest) {
         customerId = customer.id;
         await userRef.update({ stripeCustomerId: customerId });
     }
+    
+    const successUrl = 'https://engineermate.vercel.app/profile?session_id={CHECKOUT_SESSION_ID}';
+    const cancelUrl = 'https://engineermate.vercel.app/subscription';
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
@@ -43,8 +46,8 @@ export async function POST(req: NextRequest) {
           quantity: 1,
         },
       ],
-      success_url: `${req.nextUrl.origin}/profile?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${req.nextUrl.origin}/subscription`,
+      success_url: successUrl,
+      cancel_url: cancelUrl,
       metadata: {
         firebaseUID: userId,
       }
@@ -53,7 +56,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ sessionId: session.id });
 
   } catch (err: any) {
-    console.error(err);
+    console.error('Error creating checkout session:', err);
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
