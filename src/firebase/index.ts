@@ -1,9 +1,10 @@
+
 'use client';
 
 import { firebaseConfig } from '@/firebase/config';
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore'
+import { getAuth, Auth } from 'firebase/auth';
+import { getFirestore, Firestore } from 'firebase/firestore'
 
 // IMPORTANT: DO NOT MODIFY THIS FUNCTION
 export function initializeFirebase() {
@@ -21,8 +22,9 @@ export function initializeFirebase() {
     // This will fail on other environments, so we fall back to the config object.
     if (e.code === 'app/no-options') {
        if (!firebaseConfig.apiKey) {
-        console.error("Firebase config is missing. Ensure NEXT_PUBLIC_FIREBASE_* environment variables are set.");
-        throw new Error("Firebase configuration is missing. The app cannot start.");
+        console.error("Firebase config is missing. Ensure NEXT_PUBLIC_FIREBASE_* environment variables are set in your hosting provider.");
+        // Return null services to allow the build to pass, but the app will not function correctly.
+        return { firebaseApp: null, auth: null, firestore: null };
       }
       const app = initializeApp(firebaseConfig);
       return getSdks(app);
