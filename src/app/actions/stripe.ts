@@ -4,37 +4,57 @@
 import { stripe } from '@/lib/stripe';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { getAuth } from 'firebase-admin/auth';
 import { initializeAdminApp } from '@/firebase/admin';
 
-// This is a placeholder for getting the current user's ID
-// In a real app, you would get this from your authentication session.
-// As we can't get the user on the server-side in the client session,
-// we will have to rethink how to get the user ID.
-// For now, let's assume it's passed into the function.
 export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: string) {
     const headersList = headers();
     const origin = headersList.get('origin');
+    const { firestore } = initializeAdminApp();
     
     const priceIds = {
         monthly: 'price_1PcbGrRpK1A1VjZfW1g7hJ3S', 
         yearly: 'price_1PcbGrRpK1A1VjZfP0y6nB5k'
-    }
+    };
 
     if (!userId) {
         throw new Error('User must be logged in to make a purchase.');
     }
 
+    const userRef = firestore.collection('users').doc(userId);
+
     try {
+        const userDoc = await userRef.get();
+        if (!userDoc.exists) {
+            throw new Error('User not found in database.');
+        }
+        const user = userDoc.data();
+        let stripeCustomerId = user?.stripeCustomerId;
+
+        // If the user doesn't have a Stripe Customer ID, create one.
+        if (!stripeCustomerId) {
+            const customer = await stripe.customers.create({
+                email: user?.email,
+                name: user?.name,
+                metadata: {
+                    firebaseUID: userId,
+                },
+            });
+            stripeCustomerId = customer.id;
+            // Save the new customer ID to the user's profile in Firestore.
+            await userRef.update({ stripeCustomerId });
+        }
+
         const session = await stripe.checkout.sessions.create({
             payment_method_types: ['card'],
+            mode: 'subscription',
+            customer: stripeCustomerId,
             line_items: [{
                 price: priceIds[plan],
                 quantity: 1,
             }],
-            mode: 'subscription',
             success_url: `${origin}/profile?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${origin}/subscription`,
+            // client_reference_id is still useful for the webhook
             client_reference_id: userId
         });
 

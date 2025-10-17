@@ -35,6 +35,10 @@
         "roleId": {
           "type": "string",
           "description": "The ID of the user's role (e.g., 'user', 'mateplus', 'admin')."
+        },
+        "stripeCustomerId": {
+            "type": "string",
+            "description": "The user's Stripe Customer ID."
         }
       },
       "required": [
