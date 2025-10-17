@@ -13,7 +13,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Missing required parameters: userId, priceId, userEmail' }, { status: 400 });
     }
 
-    // Check if user exists in Firestore
     const userRef = adminDb.collection('users').doc(userId);
     const userDoc = await userRef.get();
 
@@ -23,13 +22,14 @@ export async function POST(req: NextRequest) {
 
     let customerId = userDoc.data()?.stripeCustomerId;
 
-    // Create a new Stripe customer if one doesn't exist
+    // If the user doesn't have a Stripe Customer ID, create one.
     if (!customerId) {
         const customer = await stripe.customers.create({
             email: userEmail,
             metadata: { firebaseUID: userId },
         });
         customerId = customer.id;
+        // Save the new customer ID to the user's profile in Firestore.
         await userRef.update({ stripeCustomerId: customerId });
     }
     
