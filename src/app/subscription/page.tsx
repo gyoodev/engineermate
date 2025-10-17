@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, memo } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useMemoFirebase, useCollection, useAuth } from '@/firebase';
 import { doc, collection, query, where, updateDoc, addDoc, serverTimestamp } from 'firebase/firestore';
@@ -15,8 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
-import { createPayPalOrder, capturePayPalOrder } from '@/app/actions/paypal';
+import Script from 'next/script';
 
 
 const premiumFeatures = [
@@ -30,56 +29,27 @@ const premiumFeatures = [
     'pump-flow-efficiency',
 ];
 
-function PayPalSubscriptionButtons({ plan, onSubscriptionComplete }: { plan: 'monthly' | 'yearly', onSubscriptionComplete: () => void }) {
-    const { toast } = useToast();
-    const { user } = useUser();
-  
-    const createOrder = async () => {
-      try {
-        const { orderId } = await createPayPalOrder(plan);
-        return orderId;
-      } catch (error: any) {
-        toast({
-          variant: "destructive",
-          title: "PayPal Error",
-          description: error.message || "Could not create PayPal order.",
-        });
-        return '';
-      }
-    };
-  
-    const onApprove = async (data: any) => {
-      try {
-        const { captureData } = await capturePayPalOrder(data.orderID);
-        if (captureData.status === 'COMPLETED') {
-            toast({
-              title: "Payment Successful!",
-              description: "Your subscription to Mate+ is now active.",
-            });
-            onSubscriptionComplete();
-        } else {
-            throw new Error('Payment not completed.');
+interface PayPalHostedButtonProps {
+    hostedButtonId: string;
+}
+
+const PayPalHostedButton: React.FC<PayPalHostedButtonProps> = memo(({ hostedButtonId }) => {
+    const containerId = `paypal-container-${hostedButtonId}`;
+    
+    useEffect(() => {
+        // @ts-ignore
+        if (window.paypal && typeof window.paypal.HostedButtons === 'function') {
+            // @ts-ignore
+            window.paypal.HostedButtons({
+                hostedButtonId: hostedButtonId,
+            }).render(`#${containerId}`);
         }
-        
-      } catch (error: any) {
-        toast({
-          variant: "destructive",
-          title: "Payment Error",
-          description: error.message || "Failed to capture payment. Please try again.",
-        });
-      }
-    };
-  
-    return (
-        <PayPalScriptProvider options={{ clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || 'ATVi3i4Mh63wrjNcrfDjTKCAjpiH9sViPzX0cqx_ETCYs6Iq52SUZLiq3x3FUCMJymngaQLVTxh2xYhY', currency: 'EUR', "disable-funding": 'card' }}>
-            <PayPalButtons
-                style={{ layout: "vertical", label: "subscribe" }}
-                createOrder={createOrder}
-                onApprove={onApprove}
-            />
-        </PayPalScriptProvider>
-    );
-  }
+    }, [hostedButtonId, containerId]);
+
+    return <div id={containerId} />;
+});
+PayPalHostedButton.displayName = 'PayPalHostedButton';
+
 
 export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
@@ -94,26 +64,6 @@ export default function SubscriptionPage() {
   const activeSubscription = subscriptions?.find(sub => sub.status === 'active');
 
   const isLoading = isUserLoading || isSubscriptionLoading;
-
-  const handleSubscriptionComplete = async () => {
-    if (!user || !firestore) return;
-    try {
-        await updateDoc(doc(firestore, 'users', user.uid), { roleId: 'mate+' });
-        
-        const newSub = {
-            userId: user.uid,
-            planId: 'mateplus',
-            status: 'active',
-            startDate: serverTimestamp(),
-            endDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
-        };
-        await addDoc(collection(firestore, 'subscriptions'), newSub);
-
-    } catch (e) {
-        console.error("Error updating user role after subscription", e);
-    }
-  }
-
 
   const handleCancelSubscription = async () => {
     if (!firestore || !activeSubscription) return;
@@ -168,6 +118,11 @@ export default function SubscriptionPage() {
   }
 
   return (
+    <>
+    <Script 
+        src="https://www.paypal.com/sdk/js?client-id=ATVi3i4Mh63wrjNcrfDjTKCAjpiH9sViPzX0cqx_ETCYs6Iq52SUZLiq3x3FUCMJymngaQLVTxh2xYhY&components=hosted-buttons&disable-funding=venmo&currency=EUR"
+        strategy="beforeInteractive"
+    />
     <div className="container mx-auto px-4 py-8">
         <PageHeader>
             <PageHeaderTitle>
@@ -246,8 +201,8 @@ export default function SubscriptionPage() {
                                 </li>
                             </ul>
                         </CardContent>
-                        <CardFooter className="flex-col items-center gap-4">
-                            <PayPalSubscriptionButtons plan="monthly" onSubscriptionComplete={handleSubscriptionComplete} />
+                        <CardFooter className="flex-col items-center gap-4 pt-6">
+                           <PayPalHostedButton hostedButtonId="RACE4HLMMN522" />
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -275,13 +230,14 @@ export default function SubscriptionPage() {
                                 </li>
                             </ul>
                         </CardContent>
-                        <CardFooter className="flex-col items-center gap-4">
-                             <PayPalSubscriptionButtons plan="yearly" onSubscriptionComplete={handleSubscriptionComplete} />
+                        <CardFooter className="flex-col items-center gap-4 pt-6">
+                            <PayPalHostedButton hostedButtonId="RACE4HLMMN522" />
                         </CardFooter>
                     </Card>
                 </TabsContent>
             </Tabs>
         )}
     </div>
+    </>
   );
 }
