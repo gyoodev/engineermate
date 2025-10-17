@@ -80,13 +80,13 @@ export async function POST(req: NextRequest) {
                 return NextResponse.json({ status: 200 });
             }
 
-            const userId = snapshot.docs[0].id;
+            const userIdForSub = snapshot.docs[0].id;
             
             if (subscription.status !== 'active') {
-                 await firestore.collection('users').doc(userId).update({
+                 await firestore.collection('users').doc(userIdForSub).update({
                     roleId: 'user'
                 });
-                await auth.setCustomUserClaims(userId, { role: 'user' });
+                await auth.setCustomUserClaims(userIdForSub, { role: 'user' });
             }
 
             // Update subscription record in Firestore
@@ -101,6 +101,48 @@ export async function POST(req: NextRequest) {
              return NextResponse.json({ error: 'Internal server error while updating subscription' }, { status: 500 });
         }
         break;
+    
+    case 'invoice.payment_succeeded':
+      const paymentSucceeded = event.data.object as Stripe.Invoice;
+      if (paymentSucceeded.customer && paymentSucceeded.subscription) {
+          const customerId = paymentSucceeded.customer as string;
+          const usersRef = firestore.collection('users');
+          const snapshot = await usersRef.where('stripeCustomerId', '==', customerId).get();
+
+          if (!snapshot.empty) {
+              const userIdForPayment = snapshot.docs[0].id;
+              await firestore.collection('payments').add({
+                  userId: userIdForPayment,
+                  subscriptionId: paymentSucceeded.subscription,
+                  amount: paymentSucceeded.amount_paid, // amount in cents
+                  currency: paymentSucceeded.currency,
+                  status: 'succeeded',
+                  createdDate: new Date(paymentSucceeded.created * 1000),
+              });
+          }
+      }
+      break;
+
+    case 'invoice.payment_failed':
+      const paymentFailed = event.data.object as Stripe.Invoice;
+       if (paymentFailed.customer && paymentFailed.subscription) {
+          const customerId = paymentFailed.customer as string;
+          const usersRef = firestore.collection('users');
+          const snapshot = await usersRef.where('stripeCustomerId', '==', customerId).get();
+          
+          if (!snapshot.empty) {
+              const userIdForPayment = snapshot.docs[0].id;
+              await firestore.collection('payments').add({
+                  userId: userIdForPayment,
+                  subscriptionId: paymentFailed.subscription,
+                  amount: paymentFailed.amount_due,
+                  currency: paymentFailed.currency,
+                  status: 'failed',
+                  createdDate: new Date(paymentFailed.created * 1000),
+              });
+          }
+       }
+       break;
 
     default:
       console.log(`Unhandled event type ${event.type}`);
