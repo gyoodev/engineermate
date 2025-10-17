@@ -22,6 +22,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { cn } from '@/lib/utils';
 
 
 function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
@@ -115,6 +117,7 @@ const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive'
   active: 'default',
   canceled: 'secondary',
   past_due: 'destructive',
+  expired: 'secondary'
 };
 
 const UserDetails = memo(({ userId }: { userId: string }) => {
@@ -144,59 +147,18 @@ const UserDetails = memo(({ userId }: { userId: string }) => {
 UserDetails.displayName = 'UserDetails';
 
 
-function SubscriptionsTable({ isAdmin }: { isAdmin: boolean }) {
+function SubscriptionsTable({ subscriptions, onCancel }: { subscriptions: any[] | null, onCancel: (id: string) => Promise<void> }) {
     const { t } = useTranslation('admin.subscriptions');
-    const firestore = useFirestore();
-    const { toast } = useToast();
     const [isCanceling, setIsCanceling] = useState<string | null>(null);
 
-    const subscriptionsQuery = useMemoFirebase(() => {
-        if (!firestore) return null;
-        return query(collection(firestore, 'subscriptions'), orderBy('startDate', 'desc'));
-    }, [firestore]);
-
-    const { data: subscriptions, isLoading, error } = useCollection(subscriptionsQuery);
-
-    const handleCancelSubscription = async (subscriptionId: string) => {
-        if (!firestore) return;
+    const handleCancel = async (subscriptionId: string) => {
         setIsCanceling(subscriptionId);
-        try {
-            const subRef = doc(firestore, 'subscriptions', subscriptionId);
-            await updateDoc(subRef, { status: 'canceled' });
-            toast({
-                title: t('toast.cancelSuccessTitle'),
-                description: t('toast.cancelSuccessDescription'),
-            });
-        } catch (e: any) {
-            toast({
-                variant: 'destructive',
-                title: t('toast.cancelErrorTitle'),
-                description: e.message || 'Could not cancel the subscription.',
-            });
-        } finally {
-            setIsCanceling(null);
-        }
-    };
-
-
-    if (isLoading) {
-        return (
-            <div className="flex justify-center items-center h-64">
-                <Loader2 className="mx-auto h-8 w-8 animate-spin" />
-            </div>
-        );
+        await onCancel(subscriptionId);
+        setIsCanceling(null);
     }
     
-    if (error) {
-        return (
-            <Alert variant="destructive" className="mb-4">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>{t('errorLoadingTitle')}</AlertTitle>
-                <AlertDescription>
-                    {t('errorLoadingDescription')}
-                </AlertDescription>
-            </Alert>
-        );
+    if (!subscriptions) {
+        return <div className="flex justify-center items-center h-24"><p>No subscriptions in this category.</p></div>
     }
 
     return (
@@ -218,7 +180,11 @@ function SubscriptionsTable({ isAdmin }: { isAdmin: boolean }) {
                         <UserDetails userId={sub.userId} />
                       </TableCell>
                       <TableCell><Badge variant="secondary">{t(`plans.${sub.planId}`)}</Badge></TableCell>
-                      <TableCell><Badge variant={statusVariantMap[sub.status] || 'default'}>{t(`statuses.${sub.status}`)}</Badge></TableCell>
+                      <TableCell>
+                        <Badge variant={statusVariantMap[sub.status] || 'default'}>
+                            {sub.endDate?.toDate() < new Date() && sub.status !== 'canceled' ? 'Expired' : t(`statuses.${sub.status}`)}
+                        </Badge>
+                      </TableCell>
                       <TableCell>
                         {sub.startDate?.toDate().toLocaleDateString()} - {sub.endDate?.toDate().toLocaleDateString()}
                       </TableCell>
@@ -248,7 +214,7 @@ function SubscriptionsTable({ isAdmin }: { isAdmin: boolean }) {
                                     </AlertDialogHeader>
                                     <AlertDialogFooter>
                                         <AlertDialogCancel>{t('cancelDialog.cancel')}</AlertDialogCancel>
-                                        <AlertDialogAction onClick={() => handleCancelSubscription(sub.id)}>{t('cancelDialog.confirm')}</AlertDialogAction>
+                                        <AlertDialogAction onClick={() => handleCancel(sub.id)}>{t('cancelDialog.confirm')}</AlertDialogAction>
                                     </AlertDialogFooter>
                                 </AlertDialogContent>
                             </AlertDialog>
@@ -289,13 +255,54 @@ export default function AdminSubscriptionsPage() {
   const [open, setOpen] = useState(false);
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
+  const { toast } = useToast();
 
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
   const isAdmin = userProfile?.roleId === 'admin';
   const isLoadingPermissions = isUserLoading || isProfileLoading;
+
+  const subscriptionsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'subscriptions'), orderBy('startDate', 'desc'));
+  }, [firestore]);
+
+  const { data: subscriptions, isLoading, error } = useCollection(subscriptionsQuery);
+
+  const { active, canceled, expired } = useMemo(() => {
+    if (!subscriptions) return { active: [], canceled: [], expired: [] };
+    const now = new Date();
+    return subscriptions.reduce((acc, sub) => {
+        if (sub.status === 'canceled') {
+            acc.canceled.push(sub);
+        } else if (sub.endDate?.toDate() < now) {
+            acc.expired.push(sub);
+        } else {
+            acc.active.push(sub);
+        }
+        return acc;
+    }, { active: [] as any[], canceled: [] as any[], expired: [] as any[] });
+  }, [subscriptions]);
   
+  const handleCancelSubscription = async (subscriptionId: string) => {
+    if (!firestore) return;
+    try {
+        const subRef = doc(firestore, 'subscriptions', subscriptionId);
+        await updateDoc(subRef, { status: 'canceled' });
+        toast({
+            title: t('toast.cancelSuccessTitle'),
+            description: t('toast.cancelSuccessDescription'),
+        });
+    } catch (e: any) {
+        toast({
+            variant: 'destructive',
+            title: t('toast.cancelErrorTitle'),
+            description: e.message || 'Could not cancel the subscription.',
+        });
+    }
+  };
+
   return (
     <Card>
       <CardHeader>
@@ -327,7 +334,34 @@ export default function AdminSubscriptionsPage() {
         {isLoadingPermissions ? (
             <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
         ) : isAdmin ? (
-            <SubscriptionsTable isAdmin={isAdmin} />
+            <Tabs defaultValue="active">
+                <TabsList>
+                    <TabsTrigger value="active">Active</TabsTrigger>
+                    <TabsTrigger value="canceled">Canceled</TabsTrigger>
+                    <TabsTrigger value="expired">Expired</TabsTrigger>
+                </TabsList>
+                <TabsContent value="active" className="mt-4">
+                     {isLoading ? (
+                        <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
+                    ) : (
+                        <SubscriptionsTable subscriptions={active} onCancel={handleCancelSubscription} />
+                    )}
+                </TabsContent>
+                <TabsContent value="canceled" className="mt-4">
+                     {isLoading ? (
+                        <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
+                    ) : (
+                        <SubscriptionsTable subscriptions={canceled} onCancel={handleCancelSubscription} />
+                    )}
+                </TabsContent>
+                <TabsContent value="expired" className="mt-4">
+                     {isLoading ? (
+                        <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
+                    ) : (
+                        <SubscriptionsTable subscriptions={expired} onCancel={handleCancelSubscription} />
+                    )}
+                </TabsContent>
+            </Tabs>
         ) : (
             <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
