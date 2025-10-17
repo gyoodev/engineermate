@@ -20,8 +20,6 @@ const adminApp = initializeAdminApp();
 const adminAuth = getAuth(adminApp);
 const adminFirestore = getFirestore(adminApp);
 
-export { adminApp, adminAuth, adminFirestore };
-
 // Export simple getter functions for convenience.
 export function getAdminAuth() {
     return adminAuth;
