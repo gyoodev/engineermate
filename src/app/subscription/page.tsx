@@ -202,7 +202,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter className="flex-col items-center gap-4 pt-6">
-                           <PayPalHostedButton hostedButtonId="RACE4HLMMN522" />
+                           <PayPalHostedButton hostedButtonId="9H96S3J98U2RC" />
                         </CardFooter>
                     </Card>
                 </TabsContent>
