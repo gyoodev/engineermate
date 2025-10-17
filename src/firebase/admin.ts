@@ -1,28 +1,30 @@
 
 import * as admin from 'firebase-admin';
+import { getAuth } from 'firebase-admin/auth';
+import { getFirestore } from 'firebase-admin/firestore';
 
 // This function ensures that the admin app is initialized only once.
 function initializeAdminApp() {
+    // If the admin app is already initialized, return it.
     if (admin.apps.length > 0) {
         return admin.app();
     }
 
-    // initializeApp is called with no arguments to leverage Firebase App Hosting's
-    // ability to provide the configuration via environment variables.
+    // Otherwise, initialize the app.
+    // `initializeApp` is called with no arguments to leverage Firebase App Hosting's
+    // built-in environment variables.
     return admin.initializeApp();
 }
 
-// Initialize the app and export the services.
-// This structure ensures initialization happens only once.
-const adminApp = initializeAdminApp();
-const adminAuth = admin.auth(adminApp);
-const adminFirestore = admin.firestore(adminApp);
+// Initialize the app right away.
+initializeAdminApp();
 
 // Export simple getter functions for convenience.
+// These will use the already-initialized app.
 export function getAdminAuth() {
-    return adminAuth;
+    return getAuth();
 }
 
 export function getAdminFirestore() {
-    return adminFirestore;
+    return getFirestore();
 }
