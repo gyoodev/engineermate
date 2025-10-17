@@ -4,12 +4,12 @@
 import { stripe } from '@/lib/stripe';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { initializeAdminApp } from '@/firebase/admin';
+import { getAdminFirestore } from '@/firebase/admin';
 
 export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: string) {
     const headersList = headers();
     const origin = headersList.get('origin');
-    const { firestore } = initializeAdminApp();
+    const firestore = getAdminFirestore();
     
     const priceIds = {
         monthly: 'price_1PcbGrRpK1A1VjZfW1g7hJ3S', 

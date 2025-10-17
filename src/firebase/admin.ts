@@ -1,22 +1,23 @@
 
 import * as admin from 'firebase-admin';
-import { getAuth } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
 
+// This function is structured to avoid Next.js bundling issues with firebase-admin.
+// It ensures that the admin app is initialized only once.
 export function initializeAdminApp() {
     if (admin.apps.length > 0) {
-        return {
-            auth: getAuth(admin.app()),
-            firestore: getFirestore(admin.app())
-        }
+        return admin.app();
     }
-    
-    // This will use the GOOGLE_APPLICATION_CREDENTIALS environment variable
-    // for authentication, which is the standard way for server-side environments.
-    const app = admin.initializeApp();
-    
-    return {
-        auth: getAuth(app),
-        firestore: getFirestore(app)
-    };
+
+    //initializeApp is called with no arguments to leverage Firebase App Hosting's
+    // ability to provide the configuration via environment variables.
+    return admin.initializeApp();
+}
+
+// Separate functions to get the services, which also ensures the app is initialized.
+export function getAdminAuth() {
+    return admin.auth(initializeAdminApp());
+}
+
+export function getAdminFirestore() {
+    return admin.firestore(initializeAdminApp());
 }

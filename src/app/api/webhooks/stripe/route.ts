@@ -2,14 +2,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { stripe } from '@/lib/stripe';
-import { initializeAdminApp } from '@/firebase/admin';
-
-// Initialize Firebase Admin SDK
-const { auth, firestore } = initializeAdminApp();
+import { getAdminAuth, getAdminFirestore } from '@/firebase/admin';
 
 export async function POST(req: NextRequest) {
   const payload = await req.text();
   const signature = req.headers.get('stripe-signature');
+
+  // Initialize Firebase Admin SDK services
+  const auth = getAdminAuth();
+  const firestore = getAdminFirestore();
 
   let event: Stripe.Event;
 
