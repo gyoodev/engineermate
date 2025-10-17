@@ -66,6 +66,7 @@ export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: 
 
     } catch (error) {
         console.error('Error creating checkout session:', error);
-        throw new Error('Could not create Stripe checkout session.');
+        // We throw the original error to get more details in the logs
+        throw error instanceof Error ? error : new Error('Could not create Stripe checkout session.');
     }
 }
