@@ -330,13 +330,17 @@
           "type": "string",
           "description": "The content of the site-wide notification."
         },
-        "matePlusMonthlyPriceId": {
-          "type": "string",
-          "description": "The Stripe Price ID for the monthly Mate+ subscription."
+        "matePlusMonthlyPrice": {
+          "type": "number",
+          "description": "The numeric price for the monthly Mate+ subscription (e.g., 5.99)."
         },
-        "matePlusYearlyPriceId": {
+        "matePlusYearlyPrice": {
+          "type": "number",
+          "description": "The numeric price for the yearly Mate+ subscription (e.g., 59.99)."
+        },
+        "stripeProductId": {
           "type": "string",
-          "description": "The Stripe Price ID for the yearly Mate+ subscription."
+          "description": "The Stripe Product ID for the 'Mate+ Plan'."
         }
       },
       "required": [
@@ -379,7 +383,7 @@
         },
         "planId": {
           "type": "string",
-          "description": "The ID of the subscription plan (e.g., 'mateplus')."
+          "description": "The ID of the subscription plan (e.g., 'mateplus'). In Stripe, this is the Price ID."
         },
         "status": {
           "type": "string",

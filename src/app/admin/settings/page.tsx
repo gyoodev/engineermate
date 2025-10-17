@@ -29,8 +29,9 @@ const settingsSchema = z.object({
     maintenanceMode: z.boolean(),
     showNotification: z.boolean(),
     notificationMessage: z.string(),
-    matePlusMonthlyPriceId: z.string().optional(),
-    matePlusYearlyPriceId: z.string().optional(),
+    matePlusMonthlyPrice: z.coerce.number().optional(),
+    matePlusYearlyPrice: z.coerce.number().optional(),
+    stripeProductId: z.string().optional(),
 });
 
 type SettingsFormValues = z.infer<typeof settingsSchema>;
@@ -62,8 +63,9 @@ export default function AdminSettingsPage() {
             maintenanceMode: false,
             showNotification: false,
             notificationMessage: '',
-            matePlusMonthlyPriceId: '',
-            matePlusYearlyPriceId: '',
+            matePlusMonthlyPrice: 0,
+            matePlusYearlyPrice: 0,
+            stripeProductId: '',
         },
     });
 
@@ -138,11 +140,14 @@ export default function AdminSettingsPage() {
                         <div>
                             <h3 className="text-lg font-medium mb-4">{t('subscription.title')}</h3>
                             <div className="space-y-4">
-                                <FormField control={form.control} name="matePlusMonthlyPriceId" render={({ field }) => (
-                                    <FormItem><FormLabel>{t('subscription.monthlyPriceId')}</FormLabel><FormControl><Input placeholder="price_..." {...field} /></FormControl><FormMessage /></FormItem>
+                                <FormField control={form.control} name="matePlusMonthlyPrice" render={({ field }) => (
+                                    <FormItem><FormLabel>{t('subscription.monthlyPrice')}</FormLabel><FormControl><Input type="number" step="0.01" placeholder="e.g., 5.99" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                                 )} />
-                                <FormField control={form.control} name="matePlusYearlyPriceId" render={({ field }) => (
-                                    <FormItem><FormLabel>{t('subscription.yearlyPriceId')}</FormLabel><FormControl><Input placeholder="price_..." {...field} /></FormControl><FormMessage /></FormItem>
+                                <FormField control={form.control} name="matePlusYearlyPrice" render={({ field }) => (
+                                    <FormItem><FormLabel>{t('subscription.yearlyPrice')}</FormLabel><FormControl><Input type="number" step="0.01" placeholder="e.g., 59.99" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
+                                )} />
+                                <FormField control={form.control} name="stripeProductId" render={({ field }) => (
+                                    <FormItem><FormLabel>{t('subscription.productId')}</FormLabel><FormControl><Input placeholder="prod_..." {...field} /></FormControl><FormMessage /></FormItem>
                                 )} />
                             </div>
                         </div>

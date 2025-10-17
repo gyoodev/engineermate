@@ -447,8 +447,9 @@
           "permissionDeniedDescription": "Нямате необходимите разрешения, за да видите тази страница.",
           "subscription": {
             "title": "Настройки на абонамента",
-            "monthlyPriceId": "Stripe Price ID за месечен план",
-            "yearlyPriceId": "Stripe Price ID за годишен план"
+            "monthlyPrice": "Месечна цена на Mate+ (EUR)",
+            "yearlyPrice": "Годишна цена на Mate+ (EUR)",
+            "productId": "Stripe Product ID за 'Mate+ План'"
           }
         },
         "calculators": {
@@ -928,7 +929,8 @@
           "yearlyPlanDescription": "Платете за цялата година предварително и спестете над 15%.",
           "upgradeButton": "Надграждане до Mate+",
           "monthlyTab": "Месечен",
-          "yearlyTab": "Годишен"
+          "yearlyTab": "Годишен",
+          "priceNotSet": "Не е зададено"
       },
       "features": {
         "predictive-maintenance": "AI анализ за предсказуеми повреди",

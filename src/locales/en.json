@@ -447,8 +447,9 @@
       "permissionDeniedDescription": "You do not have the required permissions to view this page.",
       "subscription": {
         "title": "Subscription Settings",
-        "monthlyPriceId": "Mate+ Monthly Stripe Price ID",
-        "yearlyPriceId": "Mate+ Yearly Stripe Price ID"
+        "monthlyPrice": "Mate+ Monthly Price (EUR)",
+        "yearlyPrice": "Mate+ Yearly Price (EUR)",
+        "productId": "Stripe Product ID for 'Mate+ Plan'"
       }
     },
     "calculators": {
@@ -928,7 +929,8 @@
       "yearlyPlanDescription": "Pay for the full year upfront and save over 15%.",
       "upgradeButton": "Upgrade to Mate+",
       "monthlyTab": "Monthly",
-      "yearlyTab": "Yearly"
+      "yearlyTab": "Yearly",
+      "priceNotSet": "Not Set"
     },
     "features": {
       "predictive-maintenance": "AI Predictive Failure Analysis",

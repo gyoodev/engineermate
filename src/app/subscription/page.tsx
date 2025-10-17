@@ -31,7 +31,7 @@ const premiumFeatures = [
     'pump-flow-efficiency',
 ];
 
-function CheckoutForm({ priceId }: { priceId: string }) {
+function CheckoutForm({ amount, interval }: { amount: number; interval: 'month' | 'year' }) {
     const { user } = useUser();
     const [loading, setLoading] = useState(false);
     const { toast } = useToast();
@@ -49,12 +49,12 @@ function CheckoutForm({ priceId }: { priceId: string }) {
             const res = await fetch('/api/stripe/checkout-sessions', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ priceId, userId: user.uid, userEmail: user.email }),
+                body: JSON.stringify({ amount, interval, userId: user.uid, userEmail: user.email }),
             });
 
             if (!res.ok) {
-                const errorText = await res.text();
-                throw new Error(errorText || 'Failed to create checkout session.');
+                const errorData = await res.json();
+                throw new Error(errorData.error || 'Failed to create checkout session.');
             }
             
             const session = await res.json();
@@ -82,7 +82,7 @@ function CheckoutForm({ priceId }: { priceId: string }) {
     };
 
     return (
-        <Button onClick={handleCheckout} disabled={loading || !priceId} className="w-full">
+        <Button onClick={handleCheckout} disabled={loading || !amount} className="w-full">
             {loading ? <Loader2 className="animate-spin" /> : t('upgrade.upgradeButton')}
         </Button>
     );
@@ -91,7 +91,7 @@ function CheckoutForm({ priceId }: { priceId: string }) {
 export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
-  const { t } = useTranslation('subscription');
+  const { t, lang } = useTranslation('subscription');
   const { toast } = useToast();
   const [isCanceling, setIsCanceling] = useState(false);
   
@@ -103,6 +103,10 @@ export default function SubscriptionPage() {
   const activeSubscription = subscriptions?.find(sub => sub.status === 'active');
 
   const isLoading = isUserLoading || isSubscriptionLoading || isSettingsLoading;
+  
+  const currencyFormatter = useMemo(() => {
+    return new Intl.NumberFormat(lang === 'bg' ? 'bg-BG' : 'en-US', { style: 'currency', currency: 'EUR' });
+  },[lang]);
 
   const handleCancelSubscription = async () => {
     if (!firestore || !activeSubscription) return;
@@ -220,7 +224,7 @@ export default function SubscriptionPage() {
                             <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
                             <CardDescription>{t('upgrade.planDescription')}</CardDescription>
                              <p className="text-4xl font-bold py-4">
-                                {isSettingsLoading ? <Loader2 className="mx-auto animate-spin" /> : appSettings?.matePlusMonthlyPriceId ? 'Price from Stripe' : 'Not Set'}
+                                {isSettingsLoading ? <Loader2 className="mx-auto animate-spin" /> : appSettings?.matePlusMonthlyPrice ? currencyFormatter.format(appSettings.matePlusMonthlyPrice) : t('upgrade.priceNotSet')}
                                 <span className="text-base font-normal text-muted-foreground">/month</span>
                             </p>
                         </CardHeader>
@@ -239,7 +243,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <CheckoutForm priceId={appSettings?.matePlusMonthlyPriceId} />
+                            <CheckoutForm amount={appSettings?.matePlusMonthlyPrice} interval="month" />
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -250,7 +254,7 @@ export default function SubscriptionPage() {
                             <CardDescription>{t('upgrade.yearlyPlanDescription')}</CardDescription>
                              <div className="flex items-center justify-center gap-4 py-4">
                                 <p className="text-4xl font-bold">
-                                     {isSettingsLoading ? <Loader2 className="mx-auto animate-spin" /> : appSettings?.matePlusYearlyPriceId ? 'Price from Stripe' : 'Not Set'}
+                                     {isSettingsLoading ? <Loader2 className="mx-auto animate-spin" /> : appSettings?.matePlusYearlyPrice ? currencyFormatter.format(appSettings.matePlusYearlyPrice) : t('upgrade.priceNotSet')}
                                     <span className="text-base font-normal text-muted-foreground">/year</span>
                                 </p>
                              </div>
@@ -270,7 +274,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                          <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <CheckoutForm priceId={appSettings?.matePlusYearlyPriceId} />
+                            <CheckoutForm amount={appSettings?.matePlusYearlyPrice} interval="year" />
                          </CardFooter>
                     </Card>
                 </TabsContent>
@@ -280,5 +284,3 @@ export default function SubscriptionPage() {
     </div>
   );
 }
-
-    
