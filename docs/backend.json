@@ -235,6 +235,50 @@
         "threadId"
       ]
     },
+    "Report": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Report",
+      "type": "object",
+      "description": "Represents a user-submitted report for a thread or comment.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Report entity."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["thread", "comment"],
+          "description": "The type of content being reported."
+        },
+        "contentId": {
+          "type": "string",
+          "description": "The ID of the reported thread or comment."
+        },
+        "threadId": {
+          "type": "string",
+          "description": "The ID of the parent thread, for easier lookup, especially for reported comments."
+        },
+        "reporterId": {
+          "type": "string",
+          "description": "The ID of the user who submitted the report."
+        },
+        "reason": {
+          "type": "string",
+          "description": "The reason for the report."
+        },
+        "createdDate": {
+          "type": "string",
+          "description": "The date and time the report was submitted.",
+          "format": "date-time"
+        },
+        "status": {
+            "type": "string",
+            "enum": ["pending", "resolved"],
+            "description": "The current status of the report."
+        }
+      },
+      "required": ["id", "type", "contentId", "threadId", "reporterId", "reason", "createdDate", "status"]
+    },
     "AppSettings": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "AppSettings",
@@ -405,6 +449,10 @@
       "schema": "ThreadCategory",
       "description": "Stores categories for community discussion threads."
     },
+    "/reports/{reportId}": {
+      "schema": "Report",
+      "description": "Stores user-submitted reports for community content."
+    },
     "/app_settings/general": {
       "schema": "AppSettings",
       "description": "Stores global application settings in a single document."
@@ -423,3 +471,5 @@
     }
   }
 }
+
+    

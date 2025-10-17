@@ -6,11 +6,11 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCollection, useFirestore, useMemoFirebase, useDoc } from '@/firebase';
-import { collection, query, orderBy, where, doc, setDoc, deleteDoc, writeBatch } from 'firebase/firestore';
+import { collection, query, orderBy, where, doc, setDoc, deleteDoc, writeBatch, updateDoc } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, Trash2, ChevronDown, MessageSquare, MoreHorizontal } from 'lucide-react';
+import { Loader2, PlusCircle, Trash2, ChevronDown, MessageSquare, MoreHorizontal, Flag, Eye, CheckCircle } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -386,6 +386,93 @@ function ThreadManager() {
     )
 }
 
+function ReportManager() {
+    const firestore = useFirestore();
+    const { t } = useTranslation('admin.community');
+    const { toast } = useToast();
+
+    const reportsQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'reports'), orderBy('createdDate', 'desc')) : null, [firestore]);
+    const { data: reports, isLoading } = useCollection(reportsQuery);
+
+    const handleResolveReport = async (reportId: string) => {
+        if (!firestore) return;
+        try {
+            await updateDoc(doc(firestore, 'reports', reportId), { status: 'resolved' });
+            toast({ title: t('toast.report.resolveSuccessTitle'), description: t('toast.report.resolveSuccessDescription') });
+        } catch (error: any) {
+            toast({ variant: 'destructive', title: t('toast.report.resolveErrorTitle'), description: error.message });
+        }
+    };
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>{t('reports.title')}</CardTitle>
+                <CardDescription>{t('reports.description')}</CardDescription>
+            </CardHeader>
+            <CardContent>
+                {isLoading ? (
+                    <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
+                ) : (
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>{t('reports.table.content')}</TableHead>
+                                <TableHead>{t('reports.table.type')}</TableHead>
+                                <TableHead>{t('reports.table.reason')}</TableHead>
+                                <TableHead>{t('reports.table.reporter')}</TableHead>
+                                <TableHead>{t('reports.table.date')}</TableHead>
+                                <TableHead>{t('reports.table.status')}</TableHead>
+                                <TableHead><span className="sr-only">{t('actions')}</span></TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {reports && reports.length > 0 ? (
+                                reports.map(report => (
+                                <TableRow key={report.id}>
+                                    <TableCell className="font-medium">
+                                        <Button variant="link" asChild className="p-0 h-auto">
+                                            <Link href={`/community/${report.threadId}`} target="_blank">{report.contentId}</Link>
+                                        </Button>
+                                    </TableCell>
+                                    <TableCell><Badge variant="secondary">{report.type}</Badge></TableCell>
+                                    <TableCell className="max-w-xs truncate">{report.reason}</TableCell>
+                                    <TableCell><AuthorCell authorId={report.reporterId} /></TableCell>
+                                    <TableCell>{report.createdDate ? new Date(report.createdDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
+                                    <TableCell><Badge variant={report.status === 'resolved' ? 'default' : 'destructive'}>{report.status}</Badge></TableCell>
+                                    <TableCell className="text-right">
+                                         <DropdownMenu>
+                                            <DropdownMenuTrigger asChild>
+                                                <Button variant="ghost" size="icon"><MoreHorizontal /></Button>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent>
+                                                <DropdownMenuItem asChild><Link href={`/community/${report.threadId}`} target="_blank"><Eye className="mr-2" />{t('reports.actions.viewContent')}</Link></DropdownMenuItem>
+                                                {report.status === 'pending' && (
+                                                    <DropdownMenuItem onClick={() => handleResolveReport(report.id)}>
+                                                        <CheckCircle className="mr-2" />
+                                                        {t('reports.actions.resolve')}
+                                                    </DropdownMenuItem>
+                                                )}
+                                            </DropdownMenuContent>
+                                         </DropdownMenu>
+                                    </TableCell>
+                                </TableRow>
+                            ))
+                            ) : (
+                                <TableRow>
+                                    <TableCell colSpan={7} className="h-24 text-center">
+                                        {t('reports.noReports')}
+                                    </TableCell>
+                                </TableRow>
+                            )}
+                        </TableBody>
+                    </Table>
+                )}
+            </CardContent>
+        </Card>
+    );
+}
+
 export default function AdminCommunityPage() {
   const { t } = useTranslation('admin.community');
   return (
@@ -393,6 +480,7 @@ export default function AdminCommunityPage() {
         <TabsList>
             <TabsTrigger value="categories">{t('categories')}</TabsTrigger>
             <TabsTrigger value="threads">{t('threads')}</TabsTrigger>
+            <TabsTrigger value="reports"><Flag className="mr-2"/>{t('reports.tab')}</TabsTrigger>
         </TabsList>
         <TabsContent value="categories" className="mt-4">
             <CategoryManager />
@@ -400,6 +488,11 @@ export default function AdminCommunityPage() {
         <TabsContent value="threads" className="mt-4">
             <ThreadManager />
         </TabsContent>
+        <TabsContent value="reports" className="mt-4">
+            <ReportManager />
+        </TabsContent>
     </Tabs>
   );
 }
+
+    

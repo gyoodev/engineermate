@@ -9,7 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
-import { Loader2, MessageSquare, Send, AlertCircle, User as UserIcon, ShieldCheck, Crown, Star } from 'lucide-react';
+import { Loader2, MessageSquare, Send, AlertCircle, User as UserIcon, ShieldCheck, Crown, Star, Flag } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -17,6 +17,96 @@ import { WithId } from '@/firebase/firestore/use-collection';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { MoreHorizontal } from 'lucide-react';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+
+
+const ReportFormSchema = z.object({
+  reason: z.string().min(1, 'Please select a reason.'),
+});
+
+function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { contentId: string, threadId: string, contentType: 'thread' | 'comment', onOpenChange: (open: boolean) => void }) {
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
+
+  const form = useForm<z.infer<typeof ReportFormSchema>>({
+    resolver: zodResolver(ReportFormSchema),
+  });
+
+  async function onSubmit(values: z.infer<typeof ReportFormSchema>) {
+    if (!user || !firestore) {
+      toast({ variant: 'destructive', title: 'Error', description: 'You must be logged in to report content.' });
+      return;
+    }
+    setLoading(true);
+    try {
+      const report = {
+        type: contentType,
+        contentId,
+        threadId,
+        reporterId: user.uid,
+        reason: values.reason,
+        createdDate: serverTimestamp(),
+        status: 'pending',
+      };
+      await addDoc(collection(firestore, 'reports'), report);
+      toast({ title: 'Report Submitted', description: 'Thank you for helping keep the community safe.' });
+      onOpenChange(false);
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not submit your report.' });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <DialogContent>
+      <DialogHeader>
+        <DialogTitle>Report Content</DialogTitle>
+        <DialogDescription>
+          Please select a reason for reporting this {contentType}. Your report will be reviewed by an administrator.
+        </DialogDescription>
+      </DialogHeader>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <FormField
+            control={form.control}
+            name="reason"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Reason</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger><SelectValue placeholder="Select a reason" /></SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="spam">Spam or Advertisement</SelectItem>
+                    <SelectItem value="hateful_conduct">Hate Speech or Harassment</SelectItem>
+                    <SelectItem value="inappropriate_content">Inappropriate Content</SelectItem>
+                    <SelectItem value="other">Other</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <Button type="submit" disabled={loading} className="w-full">
+            {loading ? <Loader2 className="animate-spin" /> : 'Submit Report'}
+          </Button>
+        </form>
+      </Form>
+    </DialogContent>
+  );
+}
+
 
 const roleColorMap: { [key: string]: string } = {
   'mate+': 'text-role-mateplus',
@@ -36,9 +126,10 @@ const roleIconMap: { [key: string]: React.ElementType } = {
 };
 
 
-function CommentItem({ comment }: { comment: any }) {
+function CommentItem({ comment, threadId }: { comment: any, threadId: string }) {
     const { user } = useUser();
     const firestore = useFirestore();
+    const [openReport, setOpenReport] = useState(false);
 
     const authorRef = useMemoFirebase(() => (firestore) ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId]);
     const { data: author, isLoading } = useDoc(authorRef);
@@ -70,19 +161,38 @@ function CommentItem({ comment }: { comment: any }) {
 
     return (
         <Card className="bg-muted/30">
-            <CardHeader className="flex-row gap-4 items-center">
-                 <Avatar>
-                    <AvatarImage src={(user && author) ? author.photoURL || `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
-                    <AvatarFallback>{authorInitial}</AvatarFallback>
-                </Avatar>
-                <div>
-                    <p className={cn("font-semibold", roleColorClass)}>{authorName}</p>
-                    <p className={cn("text-xs font-medium flex items-center gap-1", roleColorClass)}>
-                        <RoleIcon className="w-3 h-3" />
-                        {roleName}
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-1">{comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : 'Replying...'}</p>
+            <CardHeader className="flex-row gap-4 items-start justify-between">
+                <div className='flex items-center gap-4'>
+                    <Avatar>
+                        <AvatarImage src={(user && author) ? author.photoURL || `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
+                        <AvatarFallback>{authorInitial}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <p className={cn("font-semibold", roleColorClass)}>{authorName}</p>
+                        <p className={cn("text-xs font-medium flex items-center gap-1", roleColorClass)}>
+                            <RoleIcon className="w-3 h-3" />
+                            {roleName}
+                        </p>
+                        <p className="text-xs text-muted-foreground mt-1">{comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : 'Replying...'}</p>
+                    </div>
                 </div>
+                 {user && (
+                    <Dialog open={openReport} onOpenChange={setOpenReport}>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="icon"><MoreHorizontal className="w-4 h-4"/></Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent>
+                                <DialogTrigger asChild>
+                                    <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                                        <Flag className="mr-2 h-4 w-4"/> Report Comment
+                                    </DropdownMenuItem>
+                                </DialogTrigger>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                        <ReportDialog contentId={comment.id} threadId={threadId} contentType="comment" onOpenChange={setOpenReport} />
+                    </Dialog>
+                )}
             </CardHeader>
             <CardContent>
                 <p className="whitespace-pre-wrap">{comment.content}</p>
@@ -91,13 +201,13 @@ function CommentItem({ comment }: { comment: any }) {
     );
 }
 
-function CommentList({ comments }: { comments: any[] }) {
+function CommentList({ comments, threadId }: { comments: any[], threadId: string }) {
     if (!comments || comments.length === 0) {
         return <p className="text-muted-foreground text-center py-8">No comments yet. Be the first to reply!</p>
     }
     return (
         <div className="space-y-6 mt-8">
-            {comments.map(comment => <CommentItem key={comment.id} comment={comment} />)}
+            {comments.map(comment => <CommentItem key={comment.id} comment={comment} threadId={threadId}/>)}
         </div>
     )
 }
@@ -107,6 +217,7 @@ export default function ThreadDetailPage() {
     const { user, isUserLoading } = useUser();
     const firestore = useFirestore();
     const { toast } = useToast();
+    const [openReport, setOpenReport] = useState(false);
 
     const [thread, setThread] = useState<WithId<any> | null>(null);
     const [threadLoading, setThreadLoading] = useState(true);
@@ -190,25 +301,44 @@ export default function ThreadDetailPage() {
 
     return (
         <div className="container mx-auto px-4 py-8 max-w-4xl">
-            <PageHeader>
-                <div className="mb-4">
-                    <Link href="/community" className="text-sm text-primary hover:underline">
-                        &larr; Back to Community Forum
-                    </Link>
-                </div>
-                <PageHeaderTitle>{thread.title}</PageHeaderTitle>
-                <PageHeaderDescription>
-                    <div className="flex items-center gap-2 pt-2">
-                        <Avatar className="h-6 w-6">
-                            <AvatarImage src={(user && author && author.photoURL) || (user ? `https://picsum.photos/seed/${thread.authorId}/40/40` : '')} />
-                            <AvatarFallback>{authorInitial}</AvatarFallback>
-                        </Avatar>
-                        <span>
-                            Started by <span className={cn('font-semibold', roleColorClass)}>{authorName}</span> on {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}
-                        </span>
+            <div className="flex justify-between items-start">
+                <PageHeader>
+                    <div className="mb-4">
+                        <Link href="/community" className="text-sm text-primary hover:underline">
+                            &larr; Back to Community Forum
+                        </Link>
                     </div>
-                </PageHeaderDescription>
-            </PageHeader>
+                    <PageHeaderTitle>{thread.title}</PageHeaderTitle>
+                    <PageHeaderDescription>
+                        <div className="flex items-center gap-2 pt-2">
+                            <Avatar className="h-6 w-6">
+                                <AvatarImage src={(user && author && author.photoURL) || (user ? `https://picsum.photos/seed/${thread.authorId}/40/40` : '')} />
+                                <AvatarFallback>{authorInitial}</AvatarFallback>
+                            </Avatar>
+                            <span>
+                                Started by <span className={cn('font-semibold', roleColorClass)}>{authorName}</span> on {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}
+                            </span>
+                        </div>
+                    </PageHeaderDescription>
+                </PageHeader>
+                 {user && (
+                    <Dialog open={openReport} onOpenChange={setOpenReport}>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="icon" className="mt-8"><MoreHorizontal /></Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent>
+                                <DialogTrigger asChild>
+                                    <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                                        <Flag className="mr-2 h-4 w-4"/> Report Thread
+                                    </DropdownMenuItem>
+                                </DialogTrigger>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                        <ReportDialog contentId={thread.id} threadId={thread.id} contentType="thread" onOpenChange={setOpenReport} />
+                    </Dialog>
+                )}
+            </div>
             <Card>
                 <CardContent className="pt-6">
                     <p className="whitespace-pre-wrap">{thread.content}</p>
@@ -247,7 +377,9 @@ export default function ThreadDetailPage() {
                 </Alert>
             )}
             
-            {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} />}
+            {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} threadId={thread.id} />}
         </div>
     );
 }
+
+    
