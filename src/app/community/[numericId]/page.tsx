@@ -9,7 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
-import { Loader2, MessageSquare, Send, AlertCircle, User as UserIcon, ShieldCheck, Crown, Star, Flag } from 'lucide-react';
+import { Loader2, MessageSquare, Send, AlertCircle, User as UserIcon, ShieldCheck, Crown, Star, Flag, Eye, ThumbsUp } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -25,7 +25,6 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 
 const ReportFormSchema = z.object({
@@ -232,12 +231,19 @@ export default function ThreadDetailPage() {
 
     useEffect(() => {
         if (threads && threads.length > 0) {
-            setThread(threads[0]);
+            const currentThread = threads[0];
+            setThread(currentThread);
+            if (firestore) {
+              const threadRef = doc(firestore, 'community_threads', currentThread.id);
+              runTransaction(firestore, async (transaction) => {
+                transaction.update(threadRef, { viewCount: increment(1) });
+              });
+            }
         }
         if (threads !== null) { // This means query has run, even if it returned no results
             setThreadLoading(false);
         }
-    }, [threads]);
+    }, [threads, firestore]);
 
     const authorRef = useMemoFirebase(() => (firestore && thread?.authorId) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread?.authorId]);
     const { data: author, isLoading: authorLoading } = useDoc(authorRef);
@@ -285,6 +291,24 @@ export default function ThreadDetailPage() {
         } finally {
             setIsPosting(false);
         }
+    };
+    
+    const handleLike = async () => {
+      if (!user) {
+        toast({ variant: 'destructive', title: 'Not logged in', description: 'You need to be logged in to like a thread.' });
+        return;
+      }
+      if (!firestore || !thread) return;
+      
+      const threadRef = doc(firestore, 'community_threads', thread.id);
+      try {
+        await runTransaction(firestore, async (transaction) => {
+          transaction.update(threadRef, { likeCount: increment(1) });
+        });
+        toast({ title: 'Liked!', description: 'You liked this thread.' });
+      } catch (error: any) {
+        toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not like the thread.' });
+      }
     };
 
     const authorName = user && author ? (author.name || 'Loading...') : 'EngineerMate_User';
@@ -345,6 +369,16 @@ export default function ThreadDetailPage() {
                     <p className="whitespace-pre-wrap">{thread.content}</p>
                 </CardContent>
             </Card>
+
+            <div className="flex items-center gap-4 mt-4 text-sm text-muted-foreground">
+              <Button variant="outline" size="sm" onClick={handleLike} disabled={!user}>
+                <ThumbsUp className="mr-2 h-4 w-4"/> Like ({thread.likeCount || 0})
+              </Button>
+              <div className="flex items-center gap-1">
+                <Eye className="h-4 w-4"/>
+                <span>{thread.viewCount || 0} views</span>
+              </div>
+            </div>
 
             <h2 className="text-2xl font-bold mt-12 mb-4 flex items-center"><MessageSquare className="mr-2"/> Comments</h2>
             

@@ -158,6 +158,14 @@
         "commentCount": {
           "type": "number",
           "description": "The number of comments on the thread."
+        },
+        "viewCount": {
+          "type": "number",
+          "description": "The number of times the thread has been viewed."
+        },
+        "likeCount": {
+          "type": "number",
+          "description": "The number of likes the thread has received."
         }
       },
       "required": [
@@ -471,5 +479,3 @@
     }
   }
 }
-
-    

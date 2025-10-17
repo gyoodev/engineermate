@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
-import { Users, Zap, Cpu, Power, MessageSquare, Plus, Loader2, AlertCircle, Info, ChevronRight, Folder, Star, Crown, ShieldCheck } from 'lucide-react';
+import { Users, Zap, Cpu, Power, MessageSquare, Plus, Loader2, AlertCircle, Info, ChevronRight, Folder, Star, Crown, ShieldCheck, Eye, ThumbsUp } from 'lucide-react';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -20,7 +20,6 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
@@ -80,8 +79,10 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
         authorId: user.uid,
         createdDate: serverTimestamp(),
         commentCount: 0,
+        viewCount: 0,
+        likeCount: 0,
       };
-      await addDocumentNonBlocking(threadsCollection, newThread);
+      await addDoc(threadsCollection, newThread);
       toast({ title: 'Success!', description: 'Your discussion has been posted.' });
       onFormSubmit();
       form.reset();
@@ -276,7 +277,11 @@ function ThreadListItem({ thread }: { thread: any }) {
           </CardDescription>
         </CardHeader>
         <CardFooter className="text-sm text-muted-foreground flex justify-between">
-          <span><MessageSquare className="inline w-4 h-4 mr-1" />{thread.commentCount || 0} comments</span>
+          <div className="flex gap-4">
+            <span className="flex items-center gap-1"><MessageSquare className="inline w-4 h-4" />{thread.commentCount || 0}</span>
+            <span className="flex items-center gap-1"><ThumbsUp className="inline w-4 h-4" />{thread.likeCount || 0}</span>
+            <span className="flex items-center gap-1"><Eye className="inline w-4 h-4" />{thread.viewCount || 0}</span>
+          </div>
           <span>{thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}</span>
         </CardFooter>
       </Card>
