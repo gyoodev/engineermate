@@ -15,7 +15,6 @@ import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { PayPalScriptProvider, PayPalButtons, usePayPalScriptReducer } from '@paypal/react-paypal-js';
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -27,40 +26,6 @@ const premiumFeatures = [
     'power-factor',
     'pump-flow-efficiency',
 ];
-
-const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AUv1jsLuw7oWJ8n8LYvU8qZ6m4-p_mSJEsDsnfDDX3TFVA3UusKZIkE-2QTPyZ0x1hpTCR3w7AaMXGOb";
-const YEARLY_BUTTON_ID = "RACE4HLMMN522";
-
-
-const PayPalYearlyButton = () => {
-    const [{ isPending }] = usePayPalScriptReducer();
-
-    return (
-        <>
-            {isPending ? <div className="flex justify-center"><Loader2 className="animate-spin" /></div> :
-                <PayPalButtons
-                    hostedButtonId={YEARLY_BUTTON_ID}
-                    style={{ layout: "vertical", color: "blue", shape: "rect", label: "paypal" }}
-                    createOrder={(data, actions) => {
-                        return actions.order.create({
-                            purchase_units: [{
-                                amount: {
-                                    value: '59.99',
-                                    currency_code: 'EUR'
-                                }
-                            }]
-                        });
-                    }}
-                    onApprove={(data, actions) => {
-                        return actions.order!.capture().then((details) => {
-                            console.log('Payment successful', details);
-                        });
-                    }}
-                />
-            }
-        </>
-    );
-};
 
 const MonthlyPayPalButton = () => {
   return (
@@ -74,6 +39,20 @@ const MonthlyPayPalButton = () => {
     </div>
   )
 }
+
+const YearlyPayPalButton = () => {
+    return (
+        <div>
+            <style>{`.pp-RACE4HLMMN522{text-align:center;border:none;border-radius:0.25rem;min-width:11.625rem;padding:0 2rem;height:2.625rem;font-weight:bold;background-color:#FFD140;color:#000000;font-family:"Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.25rem;cursor:pointer;}`}</style>
+            <form action="https://www.paypal.com/ncp/payment/RACE4HLMMN522" method="post" target="_blank" style={{display: 'inline-grid', justifyItems: 'center', alignContent: 'start', gap: '0.5rem'}}>
+                <input className="pp-RACE4HLMMN522" type="submit" value="Pay Now" />
+                <img src="https://www.paypalobjects.com/images/Debit_Credit_APM.svg" alt="cards" />
+                <section style={{fontSize: '0.75rem'}}> Powered by <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="paypal" style={{height: '0.875rem', verticalAlign: 'middle'}} /></section>
+            </form>
+        </div>
+    );
+};
+
 
 export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
@@ -248,10 +227,8 @@ export default function SubscriptionPage() {
                                 </li>
                             </ul>
                         </CardContent>
-                        <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, components: "buttons", currency: "EUR" }}>
-                                <PayPalYearlyButton />
-                           </PayPalScriptProvider>
+                         <CardFooter className="flex-col items-center gap-4 pt-6">
+                            <YearlyPayPalButton />
                         </CardFooter>
                     </Card>
                 </TabsContent>
