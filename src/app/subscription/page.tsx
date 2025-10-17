@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -53,15 +52,20 @@ function CheckoutForm({ priceId }: { priceId: string }) {
             });
 
             if (!res.ok) {
-                const { error } = await res.json();
-                throw new Error(error || 'Failed to create checkout session.');
+                // Get error message from text body or default to status text
+                const errorText = await res.text();
+                throw new Error(errorText || res.statusText || 'Failed to create checkout session.');
+            }
+            
+            const session = await res.json();
+            if (!session.sessionId) {
+                throw new Error('Could not retrieve a session ID from the server.');
             }
 
-            const { sessionId } = await res.json();
             const stripe = await stripePromise;
             if (!stripe) throw new Error('Stripe.js has not loaded yet.');
 
-            const { error } = await stripe.redirectToCheckout({ sessionId });
+            const { error } = await stripe.redirectToCheckout({ sessionId: session.sessionId });
 
             if (error) {
                 throw new Error(error.message);
