@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { useUser, useFirestore, useDoc, useMemoFirebase, useCollection } from '@/firebase';
+import { useUser, useFirestore, useMemoFirebase, useCollection } from '@/firebase';
 import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
 import { Loader2, Crown, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
@@ -32,15 +32,12 @@ export default function SubscriptionPage() {
   const { t } = useTranslation('subscription');
   const { toast } = useToast();
   const [isCanceling, setIsCanceling] = useState(false);
-
-  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
-  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
   
-  const userSubscriptionQuery = useMemoFirebase(() => (user && firestore) ? query(collection(firestore, 'subscriptions'), where('userId', '==', user.uid)) : null, [user, firestore]);
+  const userSubscriptionQuery = useMemoFirebase(() => (user && firestore) ? query(collection(firestore, 'subscriptions'), where('userId', '==', user.uid), where('status', '==', 'active')) : null, [user, firestore]);
   const { data: subscriptions, isLoading: isSubscriptionLoading } = useCollection(userSubscriptionQuery);
   const subscription = subscriptions?.[0];
 
-  const isLoading = isUserLoading || isProfileLoading || isSubscriptionLoading;
+  const isLoading = isUserLoading || isSubscriptionLoading;
 
   const handleCancelSubscription = async () => {
     if (!firestore || !subscription) return;
@@ -94,7 +91,7 @@ export default function SubscriptionPage() {
     )
   }
 
-  const isPremiumUser = userProfile?.roleId === 'admin' || userProfile?.roleId === 'mate+';
+  const hasActiveSubscription = subscription && subscription.status === 'active';
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -106,7 +103,7 @@ export default function SubscriptionPage() {
             <PageHeaderDescription>{t('description')}</PageHeaderDescription>
         </PageHeader>
 
-        {isPremiumUser ? (
+        {hasActiveSubscription ? (
             <Card>
                 <CardHeader>
                     <CardTitle>{t('manage.title')}</CardTitle>
