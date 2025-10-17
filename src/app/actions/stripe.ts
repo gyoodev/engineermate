@@ -7,28 +7,21 @@ import { redirect } from 'next/navigation';
 import { getAuth } from 'firebase-admin/auth';
 import { initializeAdminApp } from '@/firebase/admin';
 
-// Ensure the admin app is initialized
-initializeAdminApp();
-
-const priceIds = {
-    monthly: 'price_1PcbGrRpK1A1VjZfW1g7hJ3S', 
-    yearly: 'price_1PcbGrRpK1A1VjZfP0y6nB5k'
-}
-
-type Plan = 'monthly' | 'yearly';
-
-export async function createCheckoutSession(plan: Plan) {
+// This is a placeholder for getting the current user's ID
+// In a real app, you would get this from your authentication session.
+// As we can't get the user on the server-side in the client session,
+// we will have to rethink how to get the user ID.
+// For now, let's assume it's passed into the function.
+export async function createCheckoutSession(plan: 'monthly' | 'yearly', userId: string) {
     const headersList = headers();
     const origin = headersList.get('origin');
     
-    // This is a placeholder for getting the current user's ID
-    // In a real app, you would get this from your authentication session
-    const auth = getAuth();
-    const user = auth.currentUser; //This is a placeholder, you should have a proper way to get user server-side
+    const priceIds = {
+        monthly: 'price_1PcbGrRpK1A1VjZfW1g7hJ3S', 
+        yearly: 'price_1PcbGrRpK1A1VjZfP0y6nB5k'
+    }
 
-     if (!user) {
-        // This should redirect to a login page if the user is not authenticated
-        // For simplicity, we're throwing an error here.
+    if (!userId) {
         throw new Error('User must be logged in to make a purchase.');
     }
 
@@ -42,8 +35,7 @@ export async function createCheckoutSession(plan: Plan) {
             mode: 'subscription',
             success_url: `${origin}/profile?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${origin}/subscription`,
-            // Pass the user's ID to the checkout session
-            client_reference_id: user.uid
+            client_reference_id: userId
         });
 
         if (session.url) {

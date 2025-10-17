@@ -7,7 +7,7 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';
 
 // Initialize Firebase Admin SDK
-initializeAdminApp();
+const { auth, firestore } = initializeAdminApp();
 
 export async function POST(req: NextRequest) {
   const payload = await req.text();
@@ -40,11 +40,8 @@ export async function POST(req: NextRequest) {
       }
 
       try {
-        const db = getFirestore();
-        const auth = getAuth();
-
         // Update user's role to 'mate+' in Firestore
-        await db.collection('users').doc(userId).update({
+        await firestore.collection('users').doc(userId).update({
           roleId: 'mate+'
         });
 
@@ -54,7 +51,7 @@ export async function POST(req: NextRequest) {
         // Optionally, create a subscription record in Firestore
         if (typeof subscriptionId === 'string') {
             const subscriptionData = await stripe.subscriptions.retrieve(subscriptionId);
-            await db.collection('subscriptions').doc(subscriptionId).set({
+            await firestore.collection('subscriptions').doc(subscriptionId).set({
                 userId: userId,
                 planId: subscriptionData.items.data[0]?.price.id,
                 status: subscriptionData.status,
@@ -75,11 +72,8 @@ export async function POST(req: NextRequest) {
         const customerId = subscription.customer as string;
 
         try {
-            const db = getFirestore();
-            const auth = getAuth();
-            
             // Find user by Stripe customer ID
-            const usersRef = db.collection('users');
+            const usersRef = firestore.collection('users');
             const snapshot = await usersRef.where('stripeCustomerId', '==', customerId).get();
 
             if (snapshot.empty) {
@@ -90,14 +84,14 @@ export async function POST(req: NextRequest) {
             const userId = snapshot.docs[0].id;
             
             if (subscription.status !== 'active') {
-                 await db.collection('users').doc(userId).update({
+                 await firestore.collection('users').doc(userId).update({
                     roleId: 'user'
                 });
                 await auth.setCustomUserClaims(userId, { role: 'user' });
             }
 
             // Update subscription record in Firestore
-             await db.collection('subscriptions').doc(subscription.id).update({
+             await firestore.collection('subscriptions').doc(subscription.id).update({
                 status: subscription.status,
                 endDate: new Date(subscription.current_period_end * 1000),
             });

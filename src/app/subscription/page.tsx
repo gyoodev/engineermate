@@ -31,13 +31,13 @@ const premiumFeatures = [
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
-function UpgradeButton({ plan, children }: { plan: 'monthly' | 'yearly', children: React.ReactNode }) {
+function UpgradeButton({ plan, userId }: { plan: 'monthly' | 'yearly', children: React.ReactNode, userId: string }) {
     const [isLoading, setIsLoading] = useState(false);
 
     const handleCheckout = async () => {
         setIsLoading(true);
         try {
-            await createCheckoutSession(plan);
+            await createCheckoutSession(plan, userId);
         } catch (error) {
             console.error('Error creating checkout session', error);
         } finally {
@@ -60,18 +60,18 @@ export default function SubscriptionPage() {
   const { toast } = useToast();
   const [isCanceling, setIsCanceling] = useState(false);
   
-  const userSubscriptionQuery = useMemoFirebase(() => (user && firestore) ? query(collection(firestore, 'subscriptions'), where('userId', '==', user.uid), where('status', '==', 'active')) : null, [user, firestore]);
+  const userSubscriptionQuery = useMemoFirebase(() => (user && firestore) ? query(collection(firestore, 'subscriptions'), where('userId', '==', user.uid)) : null, [user, firestore]);
   const { data: subscriptions, isLoading: isSubscriptionLoading } = useCollection(userSubscriptionQuery);
-  const subscription = subscriptions?.[0];
+  const activeSubscription = subscriptions?.find(sub => sub.status === 'active');
 
   const isLoading = isUserLoading || isSubscriptionLoading;
 
   const handleCancelSubscription = async () => {
-    if (!firestore || !subscription) return;
+    if (!firestore || !activeSubscription) return;
 
     setIsCanceling(true);
     try {
-        const subRef = doc(firestore, 'subscriptions', subscription.id);
+        const subRef = doc(firestore, 'subscriptions', activeSubscription.id);
         await updateDoc(subRef, { status: 'canceled' });
         toast({
             title: t('manage.cancelToast.successTitle'),
@@ -118,8 +118,6 @@ export default function SubscriptionPage() {
     )
   }
 
-  const hasActiveSubscription = subscription && subscription.status === 'active';
-
   return (
     <div className="container mx-auto px-4 py-8">
         <PageHeader>
@@ -130,7 +128,7 @@ export default function SubscriptionPage() {
             <PageHeaderDescription>{t('description')}</PageHeaderDescription>
         </PageHeader>
 
-        {hasActiveSubscription ? (
+        {activeSubscription ? (
             <Card>
                 <CardHeader>
                     <CardTitle>{t('manage.title')}</CardTitle>
@@ -139,13 +137,13 @@ export default function SubscriptionPage() {
                 <CardContent className="space-y-4">
                     <div className="flex items-center justify-between p-4 border rounded-lg">
                         <div>{t('manage.currentPlan')}: <Badge variant="secondary" className="bg-role-mateplus text-white">{t('manage.planName')}</Badge></div>
-                        {subscription && <div>{t('manage.status')}: <Badge variant={subscription.status === 'canceled' ? 'secondary' : 'default'}>{subscription.status}</Badge></div>}
+                        {activeSubscription && <div>{t('manage.status')}: <Badge variant={activeSubscription.status === 'canceled' ? 'secondary' : 'default'}>{activeSubscription.status}</Badge></div>}
                     </div>
-                     {subscription && (
+                     {activeSubscription && (
                         <div className="p-4 border rounded-lg">
                            <h3 className="font-semibold mb-2">{t('manage.period')}</h3>
                            <p className="text-sm text-muted-foreground">
-                            {subscription.startDate?.toDate().toLocaleDateString()} - {subscription.endDate?.toDate().toLocaleDateString()}
+                            {activeSubscription.startDate?.toDate().toLocaleDateString()} - {activeSubscription.endDate?.toDate().toLocaleDateString()}
                            </p>
                         </div>
                     )}
@@ -153,7 +151,7 @@ export default function SubscriptionPage() {
                 <CardFooter>
                     <AlertDialog>
                         <AlertDialogTrigger asChild>
-                            <Button variant="destructive" disabled={subscription?.status === 'canceled'}>{t('manage.cancelButton')}</Button>
+                            <Button variant="destructive" disabled={activeSubscription?.status === 'canceled'}>{t('manage.cancelButton')}</Button>
                         </AlertDialogTrigger>
                         <AlertDialogContent>
                             <AlertDialogHeader>
@@ -200,7 +198,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter>
-                            <UpgradeButton plan="monthly">{t('upgrade.upgradeButton')}</UpgradeButton>
+                            <UpgradeButton plan="monthly" userId={user.uid}>{t('upgrade.upgradeButton')}</UpgradeButton>
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -229,7 +227,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter>
-                            <UpgradeButton plan="yearly">{t('upgrade.upgradeButton')}</UpgradeButton>
+                            <UpgradeButton plan="yearly" userId={user.uid}>{t('upgrade.upgradeButton')}</UpgradeButton>
                         </CardFooter>
                     </Card>
                 </TabsContent>
