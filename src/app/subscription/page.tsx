@@ -15,7 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { PayPalButtons } from '@paypal/react-paypal-js';
+import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -28,6 +28,7 @@ const premiumFeatures = [
     'pump-flow-efficiency',
 ];
 
+const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AUv1jsLuw7oWJ8n8LYvU8qZ6m4-p_mSJEsDsnfDDX3TFVA3UusKZIkE-2QTPyZ0x1hpTCR3w7AaMXGOb";
 const MONTHLY_BUTTON_ID = "9H96S3J98U2RC";
 const YEARLY_BUTTON_ID = "RACE4HLMMN522";
 
@@ -38,6 +39,7 @@ export default function SubscriptionPage() {
   const { t } = useTranslation('subscription');
   const { toast } = useToast();
   const [isCanceling, setIsCanceling] = useState(false);
+  const [currentTab, setCurrentTab] = useState('yearly');
   
   const userSubscriptionQuery = useMemoFirebase(() => (user && firestore) ? query(collection(firestore, 'subscriptions'), where('userId', '==', user.uid)) : null, [user, firestore]);
   const { data: subscriptions, isLoading: isSubscriptionLoading } = useCollection(userSubscriptionQuery);
@@ -150,7 +152,15 @@ export default function SubscriptionPage() {
                 </CardFooter>
             </Card>
         ) : (
-             <Tabs defaultValue="yearly" className="max-w-md mx-auto">
+            <PayPalScriptProvider
+                key={currentTab}
+                options={{ 
+                    clientId: PAYPAL_CLIENT_ID,
+                    components: "hosted-buttons",
+                    currency: "EUR",
+                 }}
+            >
+             <Tabs defaultValue="yearly" value={currentTab} onValueChange={setCurrentTab} className="max-w-md mx-auto">
                 <TabsList className="grid w-full grid-cols-2">
                     <TabsTrigger value="monthly">{t('upgrade.monthlyTab')}</TabsTrigger>
                     <TabsTrigger value="yearly">{t('upgrade.yearlyTab')}</TabsTrigger>
@@ -179,7 +189,7 @@ export default function SubscriptionPage() {
                         <CardFooter className="flex-col items-center gap-4 pt-6">
                            <PayPalButtons
                                 hostedButtonId={MONTHLY_BUTTON_ID}
-                                style={{ layout: "vertical" }}
+                                style={{ layout: "vertical", color: "blue", shape: "rect", label: "paypal" }}
                            />
                         </CardFooter>
                     </Card>
@@ -211,12 +221,13 @@ export default function SubscriptionPage() {
                         <CardFooter className="flex-col items-center gap-4 pt-6">
                             <PayPalButtons
                                 hostedButtonId={YEARLY_BUTTON_ID}
-                                style={{ layout: "vertical" }}
+                                style={{ layout: "vertical", color: "blue", shape: "rect", label: "paypal" }}
                             />
                         </CardFooter>
                     </Card>
                 </TabsContent>
             </Tabs>
+            </PayPalScriptProvider>
         )}
     </div>
   );

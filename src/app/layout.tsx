@@ -6,14 +6,11 @@ import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
 import { LanguageProvider } from '@/hooks/use-translation';
 import { Analytics } from '@vercel/analytics/react';
-import { PayPalScriptProvider } from '@paypal/react-paypal-js';
 
 export const metadata: Metadata = {
   title: 'EngineerMate',
   description: 'Your all-in-one partner for engineering challenges.',
 };
-
-const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AUv1jsLuw7oWJ8n8LYvU8qZ6m4-p_mSJEsDsnfDDX3TFVA3UusKZIkE-2QTPyZ0x1hpTCR3w7AaMXGOb";
 
 export default function RootLayout({
   children,
@@ -28,7 +25,6 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet" />
       </head>
       <body>
-        <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, components: "hosted-buttons", currency: "EUR" }}>
           <LanguageProvider>
             <FirebaseClientProvider>
               <AppLayout>
@@ -36,7 +32,6 @@ export default function RootLayout({
               </AppLayout>
             </FirebaseClientProvider>
           </LanguageProvider>
-        </PayPalScriptProvider>
         <Toaster />
         <Analytics />
       </body>
