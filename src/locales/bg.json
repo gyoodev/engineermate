@@ -444,7 +444,12 @@
           "successToastTitle": "Настройките са запазени",
           "successToastDesc": "Вашите промени в настройките на сайта са запазени успешно.",
           "permissionDenied": "Достъп отказан",
-          "permissionDeniedDescription": "Нямате необходимите разрешения, за да видите тази страница."
+          "permissionDeniedDescription": "Нямате необходимите разрешения, за да видите тази страница.",
+          "subscription": {
+            "title": "Настройки на абонамента",
+            "monthlyPriceId": "Stripe Price ID за месечен план",
+            "yearlyPriceId": "Stripe Price ID за годишен план"
+          }
         },
         "calculators": {
             "title": "Управление на калкулатори и инструменти",

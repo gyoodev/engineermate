@@ -329,6 +329,14 @@
         "notificationMessage": {
           "type": "string",
           "description": "The content of the site-wide notification."
+        },
+        "matePlusMonthlyPriceId": {
+          "type": "string",
+          "description": "The Stripe Price ID for the monthly Mate+ subscription."
+        },
+        "matePlusYearlyPriceId": {
+          "type": "string",
+          "description": "The Stripe Price ID for the yearly Mate+ subscription."
         }
       },
       "required": [

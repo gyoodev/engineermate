@@ -13,7 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Loader2, AlertTriangle, Bell, AlertCircle } from 'lucide-react';
+import { Loader2, AlertTriangle, Bell, AlertCircle, CreditCard } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 import { useTranslation } from '@/hooks/use-translation';
@@ -29,6 +29,8 @@ const settingsSchema = z.object({
     maintenanceMode: z.boolean(),
     showNotification: z.boolean(),
     notificationMessage: z.string(),
+    matePlusMonthlyPriceId: z.string().optional(),
+    matePlusYearlyPriceId: z.string().optional(),
 });
 
 type SettingsFormValues = z.infer<typeof settingsSchema>;
@@ -60,6 +62,8 @@ export default function AdminSettingsPage() {
             maintenanceMode: false,
             showNotification: false,
             notificationMessage: '',
+            matePlusMonthlyPriceId: '',
+            matePlusYearlyPriceId: '',
         },
     });
 
@@ -125,6 +129,20 @@ export default function AdminSettingsPage() {
                                 )} />
                                 <FormField control={form.control} name="adminEmail" render={({ field }) => (
                                     <FormItem><FormLabel>{t('adminEmail')}</FormLabel><FormControl><Input type="email" {...field} /></FormControl><FormMessage /></FormItem>
+                                )} />
+                            </div>
+                        </div>
+
+                        <Separator />
+                        
+                        <div>
+                            <h3 className="text-lg font-medium mb-4">{t('subscription.title')}</h3>
+                            <div className="space-y-4">
+                                <FormField control={form.control} name="matePlusMonthlyPriceId" render={({ field }) => (
+                                    <FormItem><FormLabel>{t('subscription.monthlyPriceId')}</FormLabel><FormControl><Input placeholder="price_..." {...field} /></FormControl><FormMessage /></FormItem>
+                                )} />
+                                <FormField control={form.control} name="matePlusYearlyPriceId" render={({ field }) => (
+                                    <FormItem><FormLabel>{t('subscription.yearlyPriceId')}</FormLabel><FormControl><Input placeholder="price_..." {...field} /></FormControl><FormMessage /></FormItem>
                                 )} />
                             </div>
                         </div>

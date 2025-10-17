@@ -444,7 +444,12 @@
       "successToastTitle": "Settings Saved",
       "successToastDesc": "Your changes to the site settings have been saved successfully.",
       "permissionDenied": "Permission Denied",
-      "permissionDeniedDescription": "You do not have the required permissions to view this page."
+      "permissionDeniedDescription": "You do not have the required permissions to view this page.",
+      "subscription": {
+        "title": "Subscription Settings",
+        "monthlyPriceId": "Mate+ Monthly Stripe Price ID",
+        "yearlyPriceId": "Mate+ Yearly Stripe Price ID"
+      }
     },
     "calculators": {
       "title": "Manage Calculators & Tools",

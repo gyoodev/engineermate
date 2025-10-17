@@ -3,7 +3,7 @@
 
 import { useState, useMemo } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { useUser, useFirestore, useMemoFirebase, useCollection } from '@/firebase';
+import { useUser, useFirestore, useMemoFirebase, useCollection, useDoc } from '@/firebase';
 import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
 import { Loader2, Crown, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
@@ -82,7 +82,7 @@ function CheckoutForm({ priceId }: { priceId: string }) {
     };
 
     return (
-        <Button onClick={handleCheckout} disabled={loading} className="w-full">
+        <Button onClick={handleCheckout} disabled={loading || !priceId} className="w-full">
             {loading ? <Loader2 className="animate-spin" /> : t('upgrade.upgradeButton')}
         </Button>
     );
@@ -95,11 +95,14 @@ export default function SubscriptionPage() {
   const { toast } = useToast();
   const [isCanceling, setIsCanceling] = useState(false);
   
+  const appSettingsRef = useMemoFirebase(() => firestore ? doc(firestore, 'app_settings', 'general') : null, [firestore]);
+  const { data: appSettings, isLoading: isSettingsLoading } = useDoc(appSettingsRef);
+
   const userSubscriptionQuery = useMemoFirebase(() => (user && firestore) ? query(collection(firestore, 'subscriptions'), where('userId', '==', user.uid)) : null, [user, firestore]);
   const { data: subscriptions, isLoading: isSubscriptionLoading } = useCollection(userSubscriptionQuery);
   const activeSubscription = subscriptions?.find(sub => sub.status === 'active');
 
-  const isLoading = isUserLoading || isSubscriptionLoading;
+  const isLoading = isUserLoading || isSubscriptionLoading || isSettingsLoading;
 
   const handleCancelSubscription = async () => {
     if (!firestore || !activeSubscription) return;
@@ -233,7 +236,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <CheckoutForm priceId="price_1PgRjAEgKUn2Y9T7i6b2a0c8" />
+                            <CheckoutForm priceId={appSettings?.matePlusMonthlyPriceId} />
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -262,7 +265,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                          <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <CheckoutForm priceId="price_1PgRjAEgKUn2Y9T7v2q0b1d3" />
+                            <CheckoutForm priceId={appSettings?.matePlusYearlyPriceId} />
                          </CardFooter>
                     </Card>
                 </TabsContent>
