@@ -4,7 +4,7 @@
 import { useState, useEffect, memo } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useMemoFirebase, useCollection, useAuth } from '@/firebase';
-import { doc, collection, query, where, updateDoc, addDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
 import { Loader2, Crown, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -15,8 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import Script from 'next/script';
-
+import { PayPalScriptProvider, PayPalHostedFieldsProvider, PayPalHostedField, usePayPalHostedFields } from '@paypal/react-paypal-js';
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -33,34 +32,33 @@ interface PayPalHostedButtonProps {
     hostedButtonId: string;
 }
 
-const PayPalHostedButton: React.FC<PayPalHostedButtonProps> = memo(({ hostedButtonId }) => {
+const PAYPAL_CLIENT_ID = "ATVi3i4Mh63wrjNcrfDjTKCAjpiH9sViPzX0cqx_ETCYs6Iq52SUZLiq3x3FUCMJymngaQLVTxh2xYhY";
+
+const PayPalHostedButton: React.FC<PayPalHostedButtonProps> = ({ hostedButtonId }) => {
     const containerId = `paypal-container-${hostedButtonId}`;
-    
+
     useEffect(() => {
-        // @ts-ignore
-        if (window.paypal && typeof window.paypal.HostedButtons === 'function') {
-            // @ts-ignore
-            window.paypal.HostedButtons({
+        const paypal = (window as any).paypal;
+        if (paypal && paypal.HostedButtons) {
+            paypal.HostedButtons({
                 hostedButtonId: hostedButtonId,
             }).render(`#${containerId}`);
         }
     }, [hostedButtonId, containerId]);
 
     return <div id={containerId} className="w-full text-center" />;
-});
-PayPalHostedButton.displayName = 'PayPalHostedButton';
+};
 
 
 export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
-  const auth = useAuth();
   const firestore = useFirestore();
   const { t } = useTranslation('subscription');
   const { toast } = useToast();
   const [isCanceling, setIsCanceling] = useState(false);
   
   const userSubscriptionQuery = useMemoFirebase(() => (user && firestore) ? query(collection(firestore, 'subscriptions'), where('userId', '==', user.uid)) : null, [user, firestore]);
-  const { data: subscriptions, isLoading: isSubscriptionLoading, error: subscriptionError } = useCollection(userSubscriptionQuery);
+  const { data: subscriptions, isLoading: isSubscriptionLoading } = useCollection(userSubscriptionQuery);
   const activeSubscription = subscriptions?.find(sub => sub.status === 'active');
 
   const isLoading = isUserLoading || isSubscriptionLoading;
@@ -118,11 +116,7 @@ export default function SubscriptionPage() {
   }
 
   return (
-    <>
-    <Script 
-        src="https://www.paypal.com/sdk/js?client-id=ATVi3i4Mh63wrjNcrfDjTKCAjpiH9sViPzX0cqx_ETCYs6Iq52SUZLiq3x3FUCMJymngaQLVTxh2xYhY&components=hosted-buttons&disable-funding=venmo&currency=EUR"
-        strategy="beforeInteractive"
-    />
+    <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, components: "hosted-buttons", "disable-funding": "venmo", currency: "EUR" }}>
     <div className="container mx-auto px-4 py-8">
         <PageHeader>
             <PageHeaderTitle>
@@ -238,6 +232,6 @@ export default function SubscriptionPage() {
             </Tabs>
         )}
     </div>
-    </>
+    </PayPalScriptProvider>
   );
 }
