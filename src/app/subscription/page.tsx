@@ -15,7 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { PayPalScriptProvider } from '@paypal/react-paypal-js';
+import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -38,11 +38,19 @@ const PayPalHostedButton: React.FC<PayPalHostedButtonProps> = ({ hostedButtonId 
     const containerId = `paypal-container-${hostedButtonId}`;
 
     useEffect(() => {
-        const paypal = (window as any).paypal;
-        if (paypal && paypal.HostedButtons) {
-            paypal.HostedButtons({
-                hostedButtonId: hostedButtonId,
-            }).render(`#${containerId}`);
+        // Check if the PayPal script has been loaded
+        if ((window as any).paypal) {
+            const paypal = (window as any).paypal;
+            if (paypal.HostedButtons) {
+                // Clear the container before rendering to avoid duplicates
+                const container = document.getElementById(containerId);
+                if (container) {
+                    container.innerHTML = '';
+                }
+                paypal.HostedButtons({
+                    hostedButtonId: hostedButtonId,
+                }).render(`#${containerId}`);
+            }
         }
     }, [hostedButtonId, containerId]);
 
