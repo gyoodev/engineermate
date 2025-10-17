@@ -1,0 +1,59 @@
+
+import { NextRequest, NextResponse } from 'next/headers';
+import Stripe from 'stripe';
+import { adminDb } from '@/firebase/admin';
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '');
+
+export async function POST(req: NextRequest) {
+  try {
+    const { priceId, userId, userEmail } = await req.json();
+
+    if (!userId || !priceId || !userEmail) {
+      return NextResponse.json({ error: 'Missing required parameters: userId, priceId, userEmail' }, { status: 400 });
+    }
+
+    // Check if user exists in Firestore
+    const userRef = adminDb.collection('users').doc(userId);
+    const userDoc = await userRef.get();
+
+    if (!userDoc.exists) {
+        return NextResponse.json({ error: 'User not found in database.' }, { status: 404 });
+    }
+
+    let customerId = userDoc.data()?.stripeCustomerId;
+
+    // Create a new Stripe customer if one doesn't exist
+    if (!customerId) {
+        const customer = await stripe.customers.create({
+            email: userEmail,
+            metadata: { firebaseUID: userId },
+        });
+        customerId = customer.id;
+        await userRef.update({ stripeCustomerId: customerId });
+    }
+
+    const session = await stripe.checkout.sessions.create({
+      payment_method_types: ['card'],
+      mode: 'subscription',
+      customer: customerId,
+      line_items: [
+        {
+          price: priceId,
+          quantity: 1,
+        },
+      ],
+      success_url: `${req.nextUrl.origin}/profile?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${req.nextUrl.origin}/subscription`,
+      metadata: {
+        firebaseUID: userId,
+      }
+    });
+
+    return NextResponse.json({ sessionId: session.id });
+
+  } catch (err: any) {
+    console.error(err);
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+}

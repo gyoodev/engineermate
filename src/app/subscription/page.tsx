@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useMemoFirebase, useCollection } from '@/firebase';
 import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
@@ -15,6 +15,10 @@ import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { loadStripe } from '@stripe/stripe-js';
+import { Elements } from '@stripe/react-stripe-js';
+
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || '');
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -27,32 +31,58 @@ const premiumFeatures = [
     'pump-flow-efficiency',
 ];
 
-const MonthlyPayPalButton = () => {
-  return (
-    <div>
-      <style>{`.pp-9H96S3J98U2RC{text-align:center;border:none;border-radius:0.25rem;min-width:11.625rem;padding:0 2rem;height:2.625rem;font-weight:bold;background-color:#FFD140;color:#000000;font-family:"Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.25rem;cursor:pointer;}`}</style>
-      <form action="https://www.paypal.com/ncp/payment/9H96S3J98U2RC" method="post" target="_blank" style={{display: 'inline-grid', justifyItems: 'center', alignContent: 'start', gap: '0.5rem'}}>
-        <input className="pp-9H96S3J98U2RC" type="submit" value="Pay Now" />
-        <img src="https://www.paypalobjects.com/images/Debit_Credit_APM.svg" alt="cards" />
-        <section style={{fontSize: '0.75rem'}}> Powered by <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="paypal" style={{height: '0.875rem', verticalAlign: 'middle'}} /></section>
-      </form>
-    </div>
-  )
-}
+function CheckoutForm({ priceId }: { priceId: string }) {
+    const { user } = useUser();
+    const [loading, setLoading] = useState(false);
+    const { toast } = useToast();
+    const { t } = useTranslation('subscription');
 
-const YearlyPayPalButton = () => {
+    const handleCheckout = async () => {
+        setLoading(true);
+        if (!user) {
+            toast({ variant: "destructive", title: t('notLoggedIn.title') });
+            setLoading(false);
+            return;
+        }
+
+        try {
+            const res = await fetch('/api/stripe/checkout-sessions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ priceId, userId: user.uid, userEmail: user.email }),
+            });
+
+            if (!res.ok) {
+                const { error } = await res.json();
+                throw new Error(error || 'Failed to create checkout session.');
+            }
+
+            const { sessionId } = await res.json();
+            const stripe = await stripePromise;
+            if (!stripe) throw new Error('Stripe.js has not loaded yet.');
+
+            const { error } = await stripe.redirectToCheckout({ sessionId });
+
+            if (error) {
+                throw new Error(error.message);
+            }
+        } catch (error: any) {
+            toast({
+                variant: 'destructive',
+                title: 'Error',
+                description: error.message || 'Could not initiate checkout.',
+            });
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
-        <div>
-            <style>{`.pp-RACE4HLMMN522{text-align:center;border:none;border-radius:0.25rem;min-width:11.625rem;padding:0 2rem;height:2.625rem;font-weight:bold;background-color:#FFD140;color:#000000;font-family:"Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.25rem;cursor:pointer;}`}</style>
-            <form action="https://www.paypal.com/ncp/payment/RACE4HLMMN522" method="post" target="_blank" style={{display: 'inline-grid', justifyItems: 'center', alignContent: 'start', gap: '0.5rem'}}>
-                <input className="pp-RACE4HLMMN522" type="submit" value="Pay Now" />
-                <img src="https://www.paypalobjects.com/images/Debit_Credit_APM.svg" alt="cards" />
-                <section style={{fontSize: '0.75rem'}}> Powered by <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="paypal" style={{height: '0.875rem', verticalAlign: 'middle'}} /></section>
-            </form>
-        </div>
+        <Button onClick={handleCheckout} disabled={loading} className="w-full">
+            {loading ? <Loader2 className="animate-spin" /> : t('upgrade.upgradeButton')}
+        </Button>
     );
-};
-
+}
 
 export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
@@ -60,7 +90,6 @@ export default function SubscriptionPage() {
   const { t } = useTranslation('subscription');
   const { toast } = useToast();
   const [isCanceling, setIsCanceling] = useState(false);
-  const [currentTab, setCurrentTab] = useState('yearly');
   
   const userSubscriptionQuery = useMemoFirebase(() => (user && firestore) ? query(collection(firestore, 'subscriptions'), where('userId', '==', user.uid)) : null, [user, firestore]);
   const { data: subscriptions, isLoading: isSubscriptionLoading } = useCollection(userSubscriptionQuery);
@@ -172,7 +201,8 @@ export default function SubscriptionPage() {
                 </CardFooter>
             </Card>
         ) : (
-            <Tabs defaultValue="yearly" value={currentTab} onValueChange={setCurrentTab} className="max-w-md mx-auto">
+            <Elements stripe={stripePromise}>
+            <Tabs defaultValue="yearly" className="max-w-md mx-auto">
                 <TabsList className="grid w-full grid-cols-2">
                     <TabsTrigger value="monthly">{t('upgrade.monthlyTab')}</TabsTrigger>
                     <TabsTrigger value="yearly">{t('upgrade.yearlyTab')}</TabsTrigger>
@@ -199,7 +229,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <MonthlyPayPalButton />
+                            <CheckoutForm priceId="price_1PgRjAEgKUn2Y9T7i6b2a0c8" />
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -228,11 +258,12 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                          <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <YearlyPayPalButton />
-                        </CardFooter>
+                            <CheckoutForm priceId="price_1PgRjAEgKUn2Y9T7v2q0b1d3" />
+                         </CardFooter>
                     </Card>
                 </TabsContent>
             </Tabs>
+            </Elements>
         )}
     </div>
   );
