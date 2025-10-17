@@ -37,13 +37,14 @@ function PayPalButtonWrapper({ hostedButtonId }: { hostedButtonId: string }) {
 
     return (
         <>
-            {isPending && <div className="flex justify-center"><Loader2 className="animate-spin" /></div>}
-            <div style={{ display: isPending ? 'none' : 'block' }}>
+            {isPending ? (
+                <div className="flex justify-center"><Loader2 className="animate-spin" /></div>
+            ) : (
                 <PayPalButtons
                     hostedButtonId={hostedButtonId}
                     style={{ layout: "vertical", color: "blue", shape: "rect", label: "paypal" }}
                 />
-            </div>
+            )}
         </>
     );
 }
@@ -167,75 +168,86 @@ export default function SubscriptionPage() {
                 </CardFooter>
             </Card>
         ) : (
-            <PayPalScriptProvider
-                options={{
-                    clientId: PAYPAL_CLIENT_ID,
-                    components: "hosted-buttons",
-                    currency: "EUR",
-                }}
-            >
+            
              <Tabs defaultValue="yearly" value={currentTab} onValueChange={setCurrentTab} className="max-w-md mx-auto">
                 <TabsList className="grid w-full grid-cols-2">
                     <TabsTrigger value="monthly">{t('upgrade.monthlyTab')}</TabsTrigger>
                     <TabsTrigger value="yearly">{t('upgrade.yearlyTab')}</TabsTrigger>
                 </TabsList>
                 <TabsContent value="monthly">
-                    <Card>
-                        <CardHeader className="text-center">
-                            <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
-                            <CardDescription>{t('upgrade.planDescription')}</CardDescription>
-                            <p className="text-4xl font-bold py-4">€5.99<span className="text-base font-normal text-muted-foreground">/month</span></p>
-                        </CardHeader>
-                        <CardContent>
-                            <ul className="space-y-3">
-                                {premiumFeatures.map(feature => (
-                                     <li key={feature} className="flex items-center gap-2">
-                                        <CheckCircle className="h-5 w-5 text-green-500" />
-                                        <span>{t(`features.${feature}`)}</span>
+                    <PayPalScriptProvider
+                        key="monthly"
+                        options={{
+                            clientId: PAYPAL_CLIENT_ID,
+                            components: "hosted-buttons",
+                            currency: "EUR",
+                        }}
+                    >
+                        <Card>
+                            <CardHeader className="text-center">
+                                <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
+                                <CardDescription>{t('upgrade.planDescription')}</CardDescription>
+                                <p className="text-4xl font-bold py-4">€5.99<span className="text-base font-normal text-muted-foreground">/month</span></p>
+                            </CardHeader>
+                            <CardContent>
+                                <ul className="space-y-3">
+                                    {premiumFeatures.map(feature => (
+                                         <li key={feature} className="flex items-center gap-2">
+                                            <CheckCircle className="h-5 w-5 text-green-500" />
+                                            <span>{t(`features.${feature}`)}</span>
+                                        </li>
+                                    ))}
+                                     <li className="flex items-center gap-2 text-muted-foreground">
+                                        <XCircle className="h-5 w-5 text-muted-foreground/50" />
+                                        <span>{t('features.adFree')}</span>
                                     </li>
-                                ))}
-                                 <li className="flex items-center gap-2 text-muted-foreground">
-                                    <XCircle className="h-5 w-5 text-muted-foreground/50" />
-                                    <span>{t('features.adFree')}</span>
-                                </li>
-                            </ul>
-                        </CardContent>
-                        <CardFooter className="flex-col items-center gap-4 pt-6">
-                           <PayPalButtonWrapper hostedButtonId={MONTHLY_BUTTON_ID} />
-                        </CardFooter>
-                    </Card>
+                                </ul>
+                            </CardContent>
+                            <CardFooter className="flex-col items-center gap-4 pt-6">
+                               <PayPalButtonWrapper hostedButtonId={MONTHLY_BUTTON_ID} />
+                            </CardFooter>
+                        </Card>
+                    </PayPalScriptProvider>
                 </TabsContent>
                 <TabsContent value="yearly">
-                    <Card>
-                        <CardHeader className="text-center">
-                            <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
-                            <CardDescription>{t('upgrade.yearlyPlanDescription')}</CardDescription>
-                             <div className="flex items-center justify-center gap-4 py-4">
-                                <p className="text-4xl font-bold">€59.99<span className="text-base font-normal text-muted-foreground">/year</span></p>
-                                <p className="text-xl font-medium text-muted-foreground line-through">€71.88</p>
-                             </div>
-                        </CardHeader>
-                        <CardContent>
-                            <ul className="space-y-3">
-                                {premiumFeatures.map(feature => (
-                                     <li key={feature} className="flex items-center gap-2">
-                                        <CheckCircle className="h-5 w-5 text-green-500" />
-                                        <span>{t(`features.${feature}`)}</span>
+                    <PayPalScriptProvider
+                         key="yearly"
+                         options={{
+                            clientId: PAYPAL_CLIENT_ID,
+                            components: "hosted-buttons",
+                            currency: "EUR",
+                        }}
+                    >
+                        <Card>
+                            <CardHeader className="text-center">
+                                <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
+                                <CardDescription>{t('upgrade.yearlyPlanDescription')}</CardDescription>
+                                 <div className="flex items-center justify-center gap-4 py-4">
+                                    <p className="text-4xl font-bold">€59.99<span className="text-base font-normal text-muted-foreground">/year</span></p>
+                                    <p className="text-xl font-medium text-muted-foreground line-through">€71.88</p>
+                                 </div>
+                            </CardHeader>
+                            <CardContent>
+                                <ul className="space-y-3">
+                                    {premiumFeatures.map(feature => (
+                                         <li key={feature} className="flex items-center gap-2">
+                                            <CheckCircle className="h-5 w-5 text-green-500" />
+                                            <span>{t(`features.${feature}`)}</span>
+                                        </li>
+                                    ))}
+                                     <li className="flex items-center gap-2 text-muted-foreground">
+                                        <XCircle className="h-5 w-5 text-muted-foreground/50" />
+                                        <span>{t('features.adFree')}</span>
                                     </li>
-                                ))}
-                                 <li className="flex items-center gap-2 text-muted-foreground">
-                                    <XCircle className="h-5 w-5 text-muted-foreground/50" />
-                                    <span>{t('features.adFree')}</span>
-                                </li>
-                            </ul>
-                        </CardContent>
-                        <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <PayPalButtonWrapper hostedButtonId={YEARLY_BUTTON_ID} />
-                        </CardFooter>
-                    </Card>
+                                </ul>
+                            </CardContent>
+                            <CardFooter className="flex-col items-center gap-4 pt-6">
+                                <PayPalButtonWrapper hostedButtonId={YEARLY_BUTTON_ID} />
+                            </CardFooter>
+                        </Card>
+                    </PayPalScriptProvider>
                 </TabsContent>
             </Tabs>
-            </PayPalScriptProvider>
         )}
     </div>
   );
