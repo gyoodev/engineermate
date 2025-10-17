@@ -12,7 +12,7 @@ if (!admin.apps.length) {
     };
     
     if (!serviceAccount.projectId || !serviceAccount.clientEmail || !serviceAccount.privateKey) {
-      throw new Error("Firebase admin credentials are not set in environment variables.");
+      throw new Error("Firebase admin credentials are not set in environment variables. Please ensure FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, and FIREBASE_PRIVATE_KEY are set.");
     }
     
     admin.initializeApp({
