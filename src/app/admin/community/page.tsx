@@ -5,12 +5,12 @@ import { useState, useMemo, memo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useCollection, useFirestore, useMemoFirebase, useDoc } from '@/firebase';
+import { useCollection, useFirestore, useMemoFirebase, useDoc, useUser } from '@/firebase';
 import { collection, query, orderBy, where, doc, setDoc, deleteDoc, writeBatch, updateDoc } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, Trash2, ChevronDown, MessageSquare, MoreHorizontal, Flag, Eye, CheckCircle } from 'lucide-react';
+import { Loader2, PlusCircle, Trash2, ChevronDown, MessageSquare, MoreHorizontal, Flag, Eye, CheckCircle, AlertCircle } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -25,6 +25,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any[], onFormSubmit: () => void }) {
   const [loading, setLoading] = useState(false);
@@ -390,9 +391,20 @@ function ReportManager() {
     const firestore = useFirestore();
     const { t } = useTranslation('admin.community');
     const { toast } = useToast();
+    const { user } = useUser();
 
-    const reportsQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'reports'), orderBy('createdDate', 'desc')) : null, [firestore]);
-    const { data: reports, isLoading } = useCollection(reportsQuery);
+    // Check if the user has admin rights.
+    const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+    const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+    const isAdmin = userProfile?.roleId === 'admin';
+
+    // The query depends on the user being an admin.
+    const reportsQuery = useMemoFirebase(() => {
+        if (!firestore || !isAdmin) return null;
+        return query(collection(firestore, 'reports'), orderBy('createdDate', 'desc'));
+    }, [firestore, isAdmin]);
+
+    const { data: reports, isLoading, error } = useCollection(reportsQuery);
 
     const handleResolveReport = async (reportId: string) => {
         if (!firestore) return;
@@ -403,6 +415,37 @@ function ReportManager() {
             toast({ variant: 'destructive', title: t('toast.report.resolveErrorTitle'), description: error.message });
         }
     };
+    
+    // Loading state for permission check
+    if (isProfileLoading) {
+        return <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
+    }
+    
+    // If not an admin, show a permission denied message.
+    if (!isAdmin) {
+         return (
+            <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Permission Denied</AlertTitle>
+                <AlertDescription>
+                    You do not have permission to view reports.
+                </AlertDescription>
+            </Alert>
+        );
+    }
+    
+     // If there's an error fetching reports after confirming admin status.
+    if (error) {
+        return (
+            <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Error Loading Reports</AlertTitle>
+                <AlertDescription>
+                   There was an error fetching the reports. This might be a network issue or a problem with Firestore permissions for the admin role.
+                </AlertDescription>
+            </Alert>
+        );
+    }
 
     return (
         <Card>
@@ -494,5 +537,3 @@ export default function AdminCommunityPage() {
     </Tabs>
   );
 }
-
-    
