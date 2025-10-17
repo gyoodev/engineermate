@@ -12,8 +12,6 @@ if (!admin.apps.length) {
     });
   } catch (error: any) {
     console.error('Firebase admin initialization error', error);
-    // Throwing an error here is important to know if the initialization failed
-    // for reasons other than missing variables.
     if (error.code !== 'app/duplicate-app') {
        throw new Error(`Firebase admin initialization failed: ${error.message}`);
     }
