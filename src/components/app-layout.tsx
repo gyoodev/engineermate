@@ -14,28 +14,25 @@ import {
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from './ui/button';
-import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info, Crown, Users2 } from 'lucide-react';
+import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info, Crown } from 'lucide-react';
 import { SidebarNav } from './sidebar-nav';
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
-import { doc } from 'firebase/firestore';
+import { doc, setDoc, increment, getDoc, Timestamp } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter, usePathname } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { cn } from '@/lib/utils';
-import { Badge } from './ui/badge';
 import React, { useEffect } from 'react';
 import { AnimatedCodeIcon } from './animated-code-icon';
-
 
 function AppLogo() {
   return (
     <img src="/images/logo.png" alt="EngineerMate Logo" className="w-12 h-12" />
   );
 }
-
 
 function SidebarCloseButton() {
     const { setOpenMobile } = useSidebar();
@@ -202,12 +199,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <footer className="p-6 border-t">
           <div className="container mx-auto flex flex-col sm:flex-row justify-center items-center text-center text-sm text-muted-foreground gap-4">
             <p className="order-last sm:order-first">&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>
-            <Button asChild variant="outline" size="sm" className="rounded-full">
-              <a href="https://gkdev.org" target="_blank" rel="noopener noreferrer">
-                <AnimatedCodeIcon />
-                {t('developedBy')}
-              </a>
-            </Button>
+            <div className="animated-pill rounded-full p-px">
+              <Button asChild variant="outline" size="sm" className="rounded-full animated-pill-content">
+                <a href="https://gkdev.org" target="_blank" rel="noopener noreferrer">
+                  <AnimatedCodeIcon />
+                  {t('developedBy')}
+                </a>
+              </Button>
+            </div>
             <div className="flex gap-4">
               <Link href="/faq" className="hover:text-primary">{t('faq')}</Link>
               <Link href="/privacy" className="hover:text-primary">{t('privacyPolicy')}</Link>

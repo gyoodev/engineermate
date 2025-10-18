@@ -136,4 +136,40 @@
       opacity: 1;
     }
   }
+
+  /* Animated border for GKDEV button */
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animated-pill {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .animated-pill::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    padding-bottom: 200%;
+    border-radius: 9999px;
+    background: conic-gradient(
+      from 0deg,
+      transparent 50%,
+      hsl(var(--primary) / 0.5) 75%,
+      hsl(var(--primary)) 95%,
+      transparent 100%
+    );
+    animation: spin 3s linear infinite;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+  }
+
+  .animated-pill-content {
+    background-color: hsl(var(--background));
+  }
 }
