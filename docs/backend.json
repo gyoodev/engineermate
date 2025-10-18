@@ -350,6 +350,38 @@
         "id",
         "enabled"
       ]
+    },
+    "Payment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Payment",
+      "type": "object",
+      "description": "Represents a payment transaction for a subscription.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the payment." },
+        "userId": { "type": "string", "description": "The ID of the user who made the payment." },
+        "subscriptionId": { "type": "string", "description": "The ID of the subscription this payment is for." },
+        "amount": { "type": "number", "description": "The payment amount in the smallest currency unit (e.g., cents)." },
+        "currency": { "type": "string", "description": "The currency of the payment (e.g., 'eur')." },
+        "status": { "type": "string", "enum": ["succeeded", "pending", "failed"], "description": "The status of the payment." },
+        "gateway": { "type": "string", "description": "The payment gateway used (e.g., 'stripe', 'manual')." },
+        "createdDate": { "type": "string", "format": "date-time", "description": "The date and time the payment was created." }
+      },
+      "required": ["id", "userId", "amount", "currency", "status", "gateway", "createdDate"]
+    },
+    "Subscription": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Subscription",
+      "type": "object",
+      "description": "Represents a user's subscription to a premium plan.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the subscription." },
+        "userId": { "type": "string", "description": "The ID of the user this subscription belongs to." },
+        "planId": { "type": "string", "description": "The identifier for the subscription plan (e.g., 'mateplus')." },
+        "status": { "type": "string", "enum": ["active", "canceled", "past_due", "incomplete"], "description": "The status of the subscription." },
+        "startDate": { "type": "string", "format": "date-time", "description": "The start date of the current subscription period." },
+        "endDate": { "type": "string", "format": "date-time", "description": "The end date of the current subscription period." }
+      },
+      "required": ["id", "userId", "planId", "status", "startDate", "endDate"]
     }
   },
   "auth": {
@@ -393,6 +425,14 @@
     "/calculator_settings/{toolId}": {
       "schema": "CalculatorSetting",
       "description": "Stores visibility settings for individual calculators and tools."
+    },
+    "/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Stores all payment transaction records."
+    },
+    "/subscriptions/{subscriptionId}": {
+      "schema": "Subscription",
+      "description": "Stores user subscription information."
     }
   }
 }

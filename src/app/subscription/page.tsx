@@ -5,15 +5,17 @@ import React from 'react';
 
 import { useState, useMemo } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { useUser, useFirestore, useMemoFirebase, useDoc } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { useUser, useFirestore, useMemoFirebase, useDoc, useCollection } from '@/firebase';
+import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
 import { Loader2, Crown, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import Link from 'next/link';
 import { useTranslation } from "@/hooks/use-translation";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useToast } from '@/hooks/use-toast';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+
 
 const premiumFeatures = [
     'predictive-maintenance',
@@ -30,12 +32,28 @@ export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const { t } = useTranslation('subscription');
+  const { toast } = useToast();
   
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
-  const isLoading = isUserLoading || isProfileLoading;
+  const subsQuery = useMemoFirebase(() => (user ? query(collection(firestore, 'subscriptions'), where('userId', '==', user.uid), where('status', '==', 'active')) : null), [user, firestore]);
+  const { data: subscriptions, isLoading: subsLoading } = useCollection(subsQuery);
+  const activeSubscription = subscriptions?.[0];
+
+  const isLoading = isUserLoading || isProfileLoading || subsLoading;
   
+  const handleCancel = async () => {
+    if (!firestore || !activeSubscription || !user) return;
+    try {
+        await updateDoc(doc(firestore, 'subscriptions', activeSubscription.id), { status: 'canceled' });
+        await updateDoc(doc(firestore, 'users', user.uid), { roleId: 'user' });
+        toast({ title: t('manage.cancelToast.successTitle'), description: t('manage.cancelToast.successDescription')});
+    } catch(e: any) {
+        toast({ variant: 'destructive', title: t('manage.cancelToast.errorTitle'), description: e.message });
+    }
+  }
+
   if (isLoading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
@@ -77,15 +95,43 @@ export default function SubscriptionPage() {
             <PageHeaderDescription>{t('description')}</PageHeaderDescription>
         </PageHeader>
 
-        {isPremiumUser ? (
-            <Card>
+        {isPremiumUser && activeSubscription ? (
+            <Card className="max-w-xl mx-auto">
                 <CardHeader>
                     <CardTitle>{t('manage.title')}</CardTitle>
                     <CardDescription>{t('manage.description')}</CardDescription>
                 </CardHeader>
-                <CardContent>
-                    <p>You have an active Mate+ subscription. All premium features are unlocked.</p>
+                <CardContent className="space-y-4">
+                    <div className="flex justify-between items-center">
+                        <span className="text-muted-foreground">{t('manage.currentPlan')}</span>
+                        <span className="font-semibold text-primary">{t('manage.planName')}</span>
+                    </div>
+                     <div className="flex justify-between items-center">
+                        <span className="text-muted-foreground">{t('manage.status')}</span>
+                        <span className="font-semibold">{activeSubscription.status}</span>
+                    </div>
+                     <div className="flex justify-between items-center">
+                        <span className="text-muted-foreground">{t('manage.period')}</span>
+                        <span className="font-semibold">{activeSubscription.endDate ? new Date(activeSubscription.endDate.seconds * 1000).toLocaleDateString() : 'N/A'}</span>
+                    </div>
                 </CardContent>
+                <CardFooter>
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="destructive">{t('manage.cancelButton')}</Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>{t('manage.cancelDialog.title')}</AlertDialogTitle>
+                                <AlertDialogDescription>{t('manage.cancelDialog.description')}</AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>{t('manage.cancelDialog.cancel')}</AlertDialogCancel>
+                                <AlertDialogAction onClick={handleCancel}>{t('manage.cancelDialog.confirm')}</AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
+                </CardFooter>
             </Card>
         ) : (
             <Card className="max-w-md mx-auto">

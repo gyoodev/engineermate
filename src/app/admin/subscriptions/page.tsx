@@ -1,46 +1,227 @@
 
 'use client';
 
-import { useTranslation } from '@/hooks/use-translation';
+import { useState, useMemo } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { useCollection, useFirestore, useMemoFirebase, useUser, useDoc } from '@/firebase';
+import { collection, query, doc, updateDoc, addDoc, serverTimestamp, where, orderBy } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
-import { Info } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Loader2, PlusCircle, AlertCircle, Info, MoreHorizontal } from 'lucide-react';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from '@/hooks/use-translation';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+
+
+const addSubSchema = z.object({
+  userId: z.string().min(1, 'User ID is required.'),
+  duration: z.coerce.number().min(1, 'Duration must be at least 1 month.').max(24, 'Duration cannot exceed 24 months.'),
+});
+
+function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
+  const [loading, setLoading] = useState(false);
+  const firestore = useFirestore();
+  const { toast } = useToast();
+  const { t } = useTranslation('admin.subscriptions');
+
+  const form = useForm<z.infer<typeof addSubSchema>>({
+    resolver: zodResolver(addSubSchema),
+    defaultValues: { userId: '', duration: 12 },
+  });
+
+  async function onSubmit(values: z.infer<typeof addSubSchema>) {
+    if (!firestore) return;
+    setLoading(true);
+    try {
+      const userRef = doc(firestore, 'users', values.userId);
+      const subRef = collection(firestore, 'subscriptions');
+      const startDate = new Date();
+      const endDate = new Date();
+      endDate.setMonth(startDate.getMonth() + values.duration);
+
+      await updateDoc(userRef, { roleId: 'mate+' });
+      await addDoc(subRef, {
+        userId: values.userId,
+        planId: 'mateplus',
+        status: 'active',
+        startDate: serverTimestamp(),
+        endDate: endDate,
+      });
+
+      toast({ title: t('toast.successTitle'), description: t('toast.successDescription') });
+      onFormSubmit();
+      form.reset();
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: t('toast.errorTitle'), description: error.message || t('toast.errorDescription') });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField control={form.control} name="userId" render={({ field }) => (
+          <FormItem><FormLabel>{t('form.userId')}</FormLabel><FormControl><Input placeholder={t('form.userIdPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
+        <FormField control={form.control} name="duration" render={({ field }) => (
+          <FormItem><FormLabel>{t('form.duration')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
+        <Button type="submit" disabled={loading} className="w-full">
+          {loading ? <Loader2 className="animate-spin" /> : t('form.addButton')}
+        </Button>
+      </form>
+    </Form>
+  );
+}
 
 export default function AdminSubscriptionsPage() {
   const { t } = useTranslation('admin.subscriptions');
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+  const [openNewSub, setOpenNewSub] = useState(false);
+  const { toast } = useToast();
+
+  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+  const isAdmin = userProfile?.roleId === 'admin';
+  const isLoadingPermissions = isUserLoading || isProfileLoading;
+  
+  const subsQuery = useMemoFirebase(() => {
+    if (!firestore || !isAdmin) return null;
+    return query(collection(firestore, 'subscriptions'), orderBy('endDate', 'desc'));
+  }, [firestore, isAdmin]);
+  const { data: subscriptions, isLoading: subsLoading, error } = useCollection(subsQuery);
+
+  const handleFormSubmit = () => {
+    setOpenNewSub(false);
+  };
+  
+  const handleCancelSubscription = async (subId: string, userId: string) => {
+    if (!firestore) return;
+    try {
+        await updateDoc(doc(firestore, 'subscriptions', subId), { status: 'canceled' });
+        await updateDoc(doc(firestore, 'users', userId), { roleId: 'user' });
+        toast({ title: t('toast.cancelSuccessTitle'), description: t('toast.cancelSuccessDescription') });
+    } catch(e: any) {
+        toast({ variant: 'destructive', title: t('toast.cancelErrorTitle'), description: e.message });
+    }
+  }
+  
+  if (isLoadingPermissions) {
+    return <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>;
+  }
+
+  if (!isAdmin) {
+    return (
+      <Alert variant="destructive">
+        <AlertCircle className="h-4 w-4" />
+        <AlertTitle>{t('permissionDenied.title')}</AlertTitle>
+        <AlertDescription>{t('permissionDenied.description')}</AlertDescription>
+      </Alert>
+    );
+  }
+  
+  const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
+    active: 'default',
+    canceled: 'secondary',
+    past_due: 'destructive',
+  };
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>{t('title')}</CardTitle>
-        <CardDescription>{t('description')}</CardDescription>
+      <CardHeader className="flex-row items-center justify-between">
+        <div>
+            <CardTitle>{t('title')}</CardTitle>
+            <CardDescription>{t('description')}</CardDescription>
+        </div>
+        <Dialog open={openNewSub} onOpenChange={setOpenNewSub}>
+            <DialogTrigger asChild>
+                <Button size="sm"><PlusCircle className="mr-2"/> {t('addSubscriptionButton')}</Button>
+            </DialogTrigger>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>{t('dialog.title')}</DialogTitle>
+                    <DialogDescription>{t('dialog.description')}</DialogDescription>
+                </DialogHeader>
+                <NewSubscriptionForm onFormSubmit={handleFormSubmit} />
+            </DialogContent>
+        </Dialog>
       </CardHeader>
       <CardContent>
-          <Alert className="mb-4">
-              <Info className="h-4 w-4" />
-              <AlertTitle>Feature Not Implemented</AlertTitle>
-              <AlertDescription>
-                  Subscription management is not yet implemented. This is a placeholder page.
-              </AlertDescription>
-          </Alert>
-          <Table>
-              <TableHeader>
-                  <TableRow>
-                      <TableHead>{t('table.user')}</TableHead>
-                      <TableHead>{t('table.plan')}</TableHead>
-                      <TableHead>{t('table.status')}</TableHead>
-                      <TableHead>{t('table.currentPeriod')}</TableHead>
-                  </TableRow>
-              </TableHeader>
-              <TableBody>
-                  <TableRow>
-                      <TableCell colSpan={4} className="h-24 text-center">
-                          {t('noSubscriptions')}
-                      </TableCell>
-                  </TableRow>
-              </TableBody>
-          </Table>
+        {error && (
+            <Alert variant="destructive" className="mb-4">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>{t('errorLoadingTitle')}</AlertTitle>
+                <AlertDescription>{t('errorLoadingDescription')}</AlertDescription>
+            </Alert>
+        )}
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('table.user')}</TableHead>
+              <TableHead>{t('table.plan')}</TableHead>
+              <TableHead>{t('table.status')}</TableHead>
+              <TableHead>{t('table.currentPeriod')}</TableHead>
+              <TableHead><span className="sr-only">{t('actions')}</span></TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {subsLoading ? (
+              <TableRow><TableCell colSpan={5} className="h-24 text-center"><Loader2 className="animate-spin" /></TableCell></TableRow>
+            ) : subscriptions && subscriptions.length > 0 ? (
+                subscriptions.map((sub: any) => (
+                    <TableRow key={sub.id}>
+                        <TableCell className="font-medium truncate max-w-xs">{sub.userId}</TableCell>
+                        <TableCell><Badge>{t(`plans.${sub.planId}`)}</Badge></TableCell>
+                        <TableCell><Badge variant={statusVariantMap[sub.status]}>{t(`statuses.${sub.status}`)}</Badge></TableCell>
+                        <TableCell>{sub.endDate ? new Date(sub.endDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
+                        <TableCell className="text-right">
+                           <AlertDialog>
+                             <DropdownMenu>
+                                <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreHorizontal /></Button></DropdownMenuTrigger>
+                                <DropdownMenuContent>
+                                    <DropdownMenuItem>{t('viewDetails')}</DropdownMenuItem>
+                                    <DropdownMenuSeparator />
+                                    {sub.status === 'active' && (
+                                        <AlertDialogTrigger asChild>
+                                            <DropdownMenuItem className="text-destructive" onSelect={e => e.preventDefault()}>{t('cancelSubscription')}</DropdownMenuItem>
+                                        </AlertDialogTrigger>
+                                    )}
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                            <AlertDialogContent>
+                                <AlertDialogHeader>
+                                    <AlertDialogTitle>{t('cancelDialog.title')}</AlertDialogTitle>
+                                    <AlertDialogDescription>{t('cancelDialog.description')}</AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                    <AlertDialogCancel>{t('cancelDialog.cancel')}</AlertDialogCancel>
+                                    <AlertDialogAction onClick={() => handleCancelSubscription(sub.id, sub.userId)}>{t('cancelDialog.confirm')}</AlertDialogAction>
+                                </AlertDialogFooter>
+                            </AlertDialogContent>
+                           </AlertDialog>
+                        </TableCell>
+                    </TableRow>
+                ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={5} className="h-24 text-center">
+                  {t('noSubscriptions')}
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
       </CardContent>
     </Card>
   );
