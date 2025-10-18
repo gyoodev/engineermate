@@ -40,7 +40,15 @@ export default function AdminPage() {
         <AlertCircle className="h-4 w-4" />
         <AlertTitle>Welcome, Admin!</AlertTitle>
         <AlertDescription>
-          Use the navigation on the left to manage users, content, and site settings.
+            <p className="mb-2">This is your central hub for managing the EngineerMate application. Use the navigation on the left to access different sections:</p>
+            <ul className="list-disc pl-5 space-y-1">
+                <li><strong>Users:</strong> Search for and manage user accounts and roles.</li>
+                <li><strong>Community:</strong> Manage discussion categories, moderate threads, and review user reports.</li>
+                <li><strong>Content:</strong> Add or edit articles in the Reference Library.</li>
+                <li><strong>Settings:</strong> Configure global site settings, such as the site name and maintenance mode.</li>
+                <li><strong>Tools:</strong> Access administrative tools like enabling/disabling calculators.</li>
+                <li><strong>Payments & Subscriptions:</strong> View and manage all payment transactions and user subscriptions.</li>
+            </ul>
         </AlertDescription>
       </Alert>
     </div>
