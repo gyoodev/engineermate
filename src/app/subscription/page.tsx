@@ -1,7 +1,9 @@
 
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React from 'react';
+
+import { useState, useMemo, useEffect } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useMemoFirebase, useCollection, useDoc } from '@/firebase';
 import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
@@ -311,7 +313,7 @@ function SubscriptionPageContent() {
                                     </li>
                                 ))}
                                  <li className="flex items-center gap-2 text-muted-foreground">
-                                    <XCircle className="h-5 w-5 text-muted-foreground/50" />
+                                    <XCircle className="h-5 w-5 text-muted-foreground/fifty" />
                                     <span>{t('features.adFree')}</span>
                                 </li>
                             </ul>
