@@ -93,7 +93,11 @@ export async function POST(req: NextRequest) {
       const session = event.data.object as Stripe.Checkout.Session;
       await handleCheckoutSessionCompleted(session);
       break;
-    // Add other event types to handle here (e.g., invoice.payment_succeeded, customer.subscription.deleted)
+    case 'checkout.session.expired':
+      const expiredSession = event.data.object as Stripe.Checkout.Session;
+      console.log(`Checkout session expired for user: ${expiredSession.metadata?.firebaseUID}`);
+      // No action needed, but we acknowledge the event.
+      break;
     default:
       console.log(`Unhandled event type ${event.type}`);
   }
