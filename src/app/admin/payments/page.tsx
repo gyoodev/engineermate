@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, memo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -20,6 +20,7 @@ import { useTranslation } from '@/hooks/use-translation';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const paymentSchema = z.object({
     userId: z.string().min(1, 'User ID is required.'),
@@ -103,6 +104,31 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
         </Form>
     );
 }
+
+const UserCell = memo(({ userId }: { userId: string }) => {
+    const firestore = useFirestore();
+    const userRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', userId) : null, [firestore, userId]);
+    const { data: user, isLoading, error } = useDoc(userRef);
+
+    if (isLoading) {
+        return <div className="flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /></div>;
+    }
+    
+    if (error || !user) {
+        return <div className="flex items-center gap-2 font-code text-xs"><span>{userId}</span></div>;
+    }
+
+    return (
+        <div className="flex items-center gap-2">
+            <Avatar className="h-6 w-6">
+                <AvatarImage src={`https://picsum.photos/seed/${userId}/40/40`} />
+                <AvatarFallback>{user?.name?.charAt(0).toUpperCase() || 'U'}</AvatarFallback>
+            </Avatar>
+            <span>{user?.name || 'Unknown User'}</span>
+        </div>
+    )
+});
+UserCell.displayName = 'UserCell';
 
 export default function AdminPaymentsPage() {
     const { t } = useTranslation('admin.payments');
@@ -190,7 +216,9 @@ export default function AdminPaymentsPage() {
                         ) : payments && payments.length > 0 ? (
                             payments.map((p: any) => (
                                 <TableRow key={p.id}>
-                                    <TableCell className="font-medium truncate max-w-xs">{p.userId}</TableCell>
+                                    <TableCell className="font-medium">
+                                        <UserCell userId={p.userId} />
+                                    </TableCell>
                                     <TableCell>{(p.amount / 100).toFixed(2)} {p.currency.toUpperCase()}</TableCell>
                                     <TableCell><Badge variant={statusVariantMap[p.status]}>{t(`statuses.${p.status}`)}</Badge></TableCell>
                                     <TableCell>{p.createdDate ? new Date(p.createdDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>

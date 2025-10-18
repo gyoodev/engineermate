@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, memo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -26,6 +26,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
 
 type Subscription = {
   id: string;
@@ -226,6 +228,31 @@ function EditSubscriptionDialog({ subscription, onOpenChange }: { subscription: 
   );
 }
 
+const UserCell = memo(({ userId }: { userId: string }) => {
+    const firestore = useFirestore();
+    const userRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', userId) : null, [firestore, userId]);
+    const { data: user, isLoading, error } = useDoc(userRef);
+
+    if (isLoading) {
+        return <div className="flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /></div>;
+    }
+    
+    if (error || !user) {
+        return <div className="flex items-center gap-2 font-code text-xs"><span>{userId}</span></div>;
+    }
+
+    return (
+        <div className="flex items-center gap-2">
+            <Avatar className="h-6 w-6">
+                <AvatarImage src={`https://picsum.photos/seed/${userId}/40/40`} />
+                <AvatarFallback>{user?.name?.charAt(0).toUpperCase() || 'U'}</AvatarFallback>
+            </Avatar>
+            <span>{user?.name || 'Unknown User'}</span>
+        </div>
+    )
+});
+UserCell.displayName = 'UserCell';
+
 
 function SubscriptionTable({ subscriptions, isLoading }: { subscriptions: Subscription[], isLoading: boolean }) {
   const { t } = useTranslation('admin.subscriptions');
@@ -274,7 +301,9 @@ function SubscriptionTable({ subscriptions, isLoading }: { subscriptions: Subscr
           ) : subscriptions && subscriptions.length > 0 ? (
             subscriptions.map((sub: Subscription) => (
               <TableRow key={sub.id}>
-                <TableCell className="font-medium truncate max-w-xs">{sub.userId}</TableCell>
+                <TableCell className="font-medium">
+                    <UserCell userId={sub.userId} />
+                </TableCell>
                 <TableCell><Badge>{t(`plans.${sub.planId}`)}</Badge></TableCell>
                 <TableCell><Badge variant={statusVariantMap[sub.status]}>{t(`statuses.${sub.status}`)}</Badge></TableCell>
                 <TableCell>{sub.endDate ? new Date(sub.endDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
