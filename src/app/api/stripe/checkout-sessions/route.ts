@@ -16,9 +16,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'A valid userId and interval (month/year) are required.' }, { status: 400 });
   }
   
-  const { adminDb } = getFirebaseAdmin();
-
   try {
+    const { adminDb } = getFirebaseAdmin();
+
     const userRef = adminDb.collection('users').doc(userId);
     const userSnap = await userRef.get();
     if (!userSnap.exists) {
