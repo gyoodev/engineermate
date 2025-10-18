@@ -1,7 +1,7 @@
 
 import { NextRequest, NextResponse } from 'next/headers';
 import { stripe } from '@/lib/stripe';
-import { getOrCreateStripeCustomer, getOrCreateStripeProduct, createStripePrice } from '@/lib/stripe';
+import { getOrCreateStripeCustomer } from '@/lib/stripe';
 import { adminDb } from '@/firebase/admin';
 
 export async function POST(req: NextRequest) {
@@ -18,41 +18,34 @@ export async function POST(req: NextRequest) {
     if (!customerId) {
         throw new Error('Could not create or retrieve Stripe customer.');
     }
-    
-    const appSettingsRef = adminDb.collection('app_settings').doc('general');
-    
-    const productId = await getOrCreateStripeProduct('Mate+ Plan', appSettingsRef);
-    
-    if (!productId) {
-        throw new Error('Could not create or retrieve Stripe Product ID.');
-    }
-
-    // Use the amount from the request body directly. This amount will be the
-    // final price (e.g., discounted yearly price) calculated on the client.
-    const priceId = await createStripePrice(productId, amount, interval);
-    if (!priceId) {
-        throw new Error('Could not create Stripe Price.');
-    }
-    
 
     const successUrl = 'https://engineermate.vercel.app/profile?session_id={CHECKOUT_SESSION_ID}';
     const cancelUrl = 'https://engineermate.vercel.app/subscription';
 
+    // Create a one-time payment session
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
-      mode: 'subscription',
+      mode: 'payment', // Changed from 'subscription' to 'payment'
       customer: customerId,
       line_items: [
         {
-          price: priceId,
+          price_data: {
+            currency: 'eur',
+            product_data: {
+              name: `EngineerMate Mate+ (${interval})`,
+              description: `One-time payment for ${interval === 'month' ? '1-month' : '1-year'} access to Mate+ features.`,
+            },
+            unit_amount: Math.round(amount * 100), // Amount in cents
+          },
           quantity: 1,
         },
       ],
       success_url: successUrl,
       cancel_url: cancelUrl,
+      // Pass the interval and user ID in metadata to be used by the webhook
       metadata: {
         firebaseUID: userId,
-        priceId: priceId,
+        planInterval: interval, // 'month' or 'year'
       }
     });
 

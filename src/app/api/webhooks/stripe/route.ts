@@ -9,42 +9,48 @@ const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
 
 async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) {
     const userId = session.metadata?.firebaseUID;
-    const stripeSubscriptionId = session.subscription;
-    const stripeCustomerId = session.customer;
+    const planInterval = session.metadata?.planInterval as 'month' | 'year' | undefined;
+    const stripeCustomerId = typeof session.customer === 'string' ? session.customer : session.customer?.id;
 
-    if (!userId || typeof stripeSubscriptionId !== 'string' || typeof stripeCustomerId !== 'string') {
-        console.error('Webhook Error: Missing firebaseUID, subscription ID, or customer ID in session metadata.');
+    if (!userId || !planInterval || !stripeCustomerId) {
+        console.error('Webhook Error: Missing firebaseUID, planInterval, or customer ID in session metadata.');
         return;
     }
     
     try {
-        const subscription = await stripe.subscriptions.retrieve(stripeSubscriptionId);
-
         const userRef = adminDb.collection('users').doc(userId);
         const subscriptionRef = adminDb.collection('subscriptions').doc();
+
+        const startDate = new Date();
+        const endDate = new Date(startDate);
+        if (planInterval === 'month') {
+            endDate.setMonth(endDate.getMonth() + 1);
+        } else if (planInterval === 'year') {
+            endDate.setFullYear(endDate.getFullYear() + 1);
+        }
 
         // Update user's role to mate+
         await userRef.update({ roleId: 'mate+' });
 
         // Create a new subscription document in Firestore
         await subscriptionRef.set({
-            id: subscription.id,
+            id: session.payment_intent, // Use payment intent ID as a unique ID
             userId: userId,
-            planId: subscription.items.data[0].price.id,
-            status: subscription.status,
-            startDate: new Date(subscription.current_period_start * 1000),
-            endDate: new Date(subscription.current_period_end * 1000),
+            planId: `mateplus-${planInterval}`,
+            status: 'active',
+            startDate: startDate,
+            endDate: endDate,
             stripeCustomerId: stripeCustomerId,
         });
 
         // Optionally, create a payment record
         if (session.payment_intent && typeof session.payment_intent === 'string') {
           const paymentIntent = await stripe.paymentIntents.retrieve(session.payment_intent);
-          const paymentRef = adminDb.collection('payments').doc();
+          const paymentRef = adminDb.collection('payments').doc(paymentIntent.id);
           await paymentRef.set({
             id: paymentIntent.id,
             userId: userId,
-            subscriptionId: subscription.id,
+            subscriptionId: subscriptionRef.id,
             amount: paymentIntent.amount,
             currency: paymentIntent.currency,
             status: paymentIntent.status,
@@ -53,7 +59,7 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
           })
         }
 
-        console.log(`Successfully processed subscription for user ${userId}`);
+        console.log(`Successfully processed one-time payment and created subscription for user ${userId}`);
 
     } catch (error) {
         console.error(`Error processing subscription for user ${userId}:`, error);
