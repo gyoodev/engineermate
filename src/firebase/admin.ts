@@ -15,12 +15,10 @@ const serviceAccount = {
 };
 
 const getFirebaseAdminApp = (): App => {
-  // If the app is already initialized, return it.
   if (getApps().length > 0) {
     return getApp();
   }
 
-  // Otherwise, initialize the app.
   // In a deployed Google Cloud environment (like App Hosting), credentials are discovered automatically.
   // For local development, it falls back to the service account environment variables.
   try {
