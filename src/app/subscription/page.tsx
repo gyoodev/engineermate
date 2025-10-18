@@ -108,6 +108,9 @@ export default function SubscriptionPage() {
     return new Intl.NumberFormat(lang === 'bg' ? 'bg-BG' : 'en-US', { style: 'currency', currency: 'EUR' });
   },[lang]);
 
+  const yearlyPrice = appSettings?.matePlusYearlyPrice;
+  const discountedYearlyPrice = yearlyPrice ? yearlyPrice * 0.9 : 0;
+
   const handleCancelSubscription = async () => {
     if (!firestore || !activeSubscription) return;
 
@@ -252,12 +255,22 @@ export default function SubscriptionPage() {
                         <CardHeader className="text-center">
                             <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
                             <CardDescription>{t('upgrade.yearlyPlanDescription')}</CardDescription>
-                             <div className="flex items-center justify-center gap-4 py-4">
-                                <p className="text-4xl font-bold">
-                                     {isSettingsLoading ? <Loader2 className="mx-auto animate-spin" /> : appSettings?.matePlusYearlyPrice ? currencyFormatter.format(appSettings.matePlusYearlyPrice) : t('upgrade.priceNotSet')}
-                                    <span className="text-base font-normal text-muted-foreground">/year</span>
-                                </p>
+                             <div className="flex items-baseline justify-center gap-2 py-4">
+                                {isSettingsLoading ? <Loader2 className="mx-auto animate-spin" /> : yearlyPrice ? (
+                                    <>
+                                        <span className="text-2xl text-muted-foreground line-through">
+                                            {currencyFormatter.format(yearlyPrice)}
+                                        </span>
+                                        <span className="text-4xl font-bold">
+                                            {currencyFormatter.format(discountedYearlyPrice)}
+                                        </span>
+                                    </>
+                                ) : (
+                                    <span className="text-4xl font-bold">{t('upgrade.priceNotSet')}</span>
+                                )}
+                                <span className="text-base font-normal text-muted-foreground">/year</span>
                              </div>
+                             {yearlyPrice && <Badge variant="destructive" className="mx-auto">10% OFF</Badge>}
                         </CardHeader>
                         <CardContent>
                             <ul className="space-y-3">
@@ -274,7 +287,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                          <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <CheckoutForm amount={appSettings?.matePlusYearlyPrice} interval="year" />
+                            <CheckoutForm amount={discountedYearlyPrice} interval="year" />
                          </CardFooter>
                     </Card>
                 </TabsContent>
