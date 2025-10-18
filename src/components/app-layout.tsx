@@ -30,7 +30,7 @@ import { Badge } from './ui/badge';
 
 function AppLogo() {
   return (
-    <img src="/images/logo.png" alt="EngineerMate Logo" className="w-8 h-8" />
+    <img src="/images/logo.png" alt="EngineerMate Logo" className="w-12 h-12" />
   );
 }
 
@@ -129,7 +129,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               {isAdmin && (
                  <Link href="/admin" className="w-full">
                     <Button variant={pathname.startsWith('/admin') ? 'default' : 'ghost'} className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
-                        <Shield className="w-8 h-8" />
+                        <Shield className="w-10 h-10" />
                         <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
                             <span className="font-medium">{t('adminPanel')}</span>
                         </div>
@@ -138,7 +138,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               )}
                <Link href="/subscription" className="w-full">
                 <Button variant={pathname.startsWith('/subscription') ? 'default' : 'ghost'} className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
-                    <Crown className="w-8 h-8" />
+                    <Crown className="w-10 h-10" />
                     <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
                         <span className="font-medium">{t('subscription')}</span>
                     </div>
@@ -146,7 +146,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               </Link>
               <Link href="/profile" className="w-full">
                 <Button variant="ghost" className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
-                  <Avatar className="h-8 w-8">
+                  <Avatar className="h-10 w-10">
                     <AvatarImage src={user.photoURL || `https://picsum.photos/seed/${user.uid}/100/100`} alt="User Avatar" />
                     <AvatarFallback>
                       <User />
