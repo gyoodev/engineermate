@@ -1,6 +1,7 @@
+
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
-import { getFirebaseAdmin } from '@/firebase/admin';
+import { adminDb } from '@/firebase/admin';
 
 export async function POST(req: NextRequest) {
   let body;
@@ -17,8 +18,6 @@ export async function POST(req: NextRequest) {
   }
   
   try {
-    const { adminDb } = getFirebaseAdmin();
-
     const userRef = adminDb.collection('users').doc(userId);
     const userSnap = await userRef.get();
     if (!userSnap.exists) {
