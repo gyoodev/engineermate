@@ -15,7 +15,6 @@
     "maintenanceBanner": "Site is currently in maintenance mode. Some features may be unavailable.",
     "adminPanel": "Admin Panel",
     "subscription": "Subscription",
-    "totalVisitsToday": "total visits today",
     "logoutToast": {
       "title": "Logged Out",
       "description": "You have been successfully logged out.",
@@ -914,7 +913,7 @@
             "description": "Please upload an image before trying to recognize it."
           },
           "error": {
-            "title": "Recognition Error",
+            "title": "Error",
             "description": "An error occurred while processing your image. Please try again."
           }
         }

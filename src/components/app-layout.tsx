@@ -18,7 +18,7 @@ import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info, Crown, Users2 } fr
 import { SidebarNav } from './sidebar-nav';
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
-import { doc, getDoc, setDoc, increment, serverTimestamp } from 'firebase/firestore';
+import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter, usePathname } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
@@ -76,31 +76,6 @@ const getInitials = (name: string) => {
     return initials.toUpperCase();
 }
 
-
-function SiteStats() {
-  const firestore = useFirestore();
-  const { t } = useTranslation('common');
-  const today = new Date().toISOString().split('T')[0];
-  const dailyMetricsRef = useMemoFirebase(() => firestore ? doc(firestore, 'daily_metrics', today) : null, [firestore, today]);
-  const { data: dailyMetrics, isLoading } = useDoc(dailyMetricsRef);
-
-  const totalVisits = dailyMetrics?.totalVisits || 0;
-
-  return (
-    <div className="container mx-auto py-4">
-      <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
-        <div className="flex items-center gap-2">
-          <Users2 className="h-5 w-5" />
-          <span>
-            <span className="font-bold">{totalVisits}</span> {t('totalVisitsToday')}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
@@ -115,34 +90,6 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   const appSettingsRef = useMemoFirebase(() => firestore ? doc(firestore, 'app_settings', 'general') : null, [firestore]);
   const { data: appSettings } = useDoc(appSettingsRef);
-
-  useEffect(() => {
-    if (!firestore) return;
-
-    const today = new Date().toISOString().split('T')[0];
-    const visitorKey = `last_visit_${today}`;
-    const lastVisit = localStorage.getItem(visitorKey);
-
-    if (!lastVisit) {
-      const metricRef = doc(firestore, 'daily_metrics', today);
-
-      getDoc(metricRef).then(docSnap => {
-        const updateData = { totalVisits: increment(1) };
-        if (docSnap.exists()) {
-          setDoc(metricRef, updateData, { merge: true });
-        } else {
-          setDoc(metricRef, {
-            id: today,
-            date: serverTimestamp(),
-            totalVisits: 1,
-          });
-        }
-      });
-      
-      localStorage.setItem(visitorKey, 'true');
-    }
-
-  }, [firestore]);
 
   const isAdmin = userProfile?.roleId === 'admin';
 
@@ -251,7 +198,6 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <main className="flex-1">
           {children}
         </main>
-        <SiteStats />
         <footer className="p-6 border-t">
           <div className="container mx-auto flex flex-col sm:flex-row justify-center items-center text-center text-sm text-muted-foreground gap-4">
             <p className="order-last sm:order-first">&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>

@@ -27,18 +27,12 @@ export default function AdminPage() {
         return collection(firestore, 'users');
     }, [firestore, isAdmin]);
     
-    const dailyMetricsQuery = useMemoFirebase(() => {
-        if (!firestore || !isAdmin) return null;
-        return collection(firestore, 'daily_metrics');
-    }, [firestore, isAdmin]);
-
     const subscriptionsQuery = useMemoFirebase(() => {
         if (!firestore || !isAdmin) return null;
         return collection(firestore, 'subscriptions');
     }, [firestore, isAdmin]);
 
     const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
-    const { data: dailyMetrics, isLoading: metricsLoading } = useCollection(dailyMetricsQuery);
     const { data: subscriptions, isLoading: subsLoading } = useCollection(subscriptionsQuery);
 
     const { chartData, totalUsers, activeSubscriptions } = useMemo(() => {
@@ -48,29 +42,26 @@ export default function AdminPage() {
             return { month: d.getMonth(), year: d.getFullYear(), name: d.toLocaleString('default', { month: 'short' }) };
         }).reverse();
 
-        const data = months.map(m => ({ name: m.name, visits: 0, subscriptions: 0 }));
+        const data = months.map(m => ({ name: m.name, newUsers: 0, subscriptions: 0 }));
         let totalUsersCount = 0;
         let activeSubsCount = 0;
 
-        if (dailyMetrics) {
-            dailyMetrics.forEach(m => {
-                if (m.date) {
-                    const metricDate = m.date.toDate();
-                    const month = metricDate.getMonth();
-                    const year = metricDate.getFullYear();
+        if (users) {
+            totalUsersCount = users.length;
+            users.forEach(u => {
+                if (u.createdDate) { // Assuming users have a creation date
+                    const userDate = u.createdDate.toDate();
+                    const month = userDate.getMonth();
+                    const year = userDate.getFullYear();
                     const dataPoint = data.find(d => {
                         const monthInfo = months.find(mInfo => mInfo.name === d.name);
                         if (!monthInfo) return false;
                         const monthDate = new Date(monthInfo.year, monthInfo.month);
                         return monthDate.getMonth() === month && monthDate.getFullYear() === year;
                     });
-                     if (dataPoint) dataPoint.visits += m.totalVisits;
+                     if (dataPoint) dataPoint.newUsers++;
                 }
             });
-        }
-        
-        if (users) {
-            totalUsersCount = users.length;
         }
         
         if (subscriptions) {
@@ -94,7 +85,7 @@ export default function AdminPage() {
         }
 
         return { chartData: data, totalUsers: totalUsersCount, activeSubscriptions: activeSubsCount };
-    }, [users, subscriptions, dailyMetrics]);
+    }, [users, subscriptions]);
 
 
     if (isLoadingPermissions) {
@@ -169,7 +160,7 @@ export default function AdminPage() {
                             }}
                         />
                         <Legend />
-                        <Bar dataKey="visits" fill="hsl(var(--primary))" name={t('dailyVisits')} radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="newUsers" fill="hsl(var(--primary))" name={t('newUsers')} radius={[4, 4, 0, 0]} />
                         <Bar dataKey="subscriptions" fill="hsl(var(--secondary))" name={t('newSubscriptions')} radius={[4, 4, 0, 0]} />
                     </BarChart>
                 </ResponsiveContainer>
