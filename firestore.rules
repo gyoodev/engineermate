@@ -4,15 +4,17 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     
-    // Allow anyone to read and update the daily metrics for visitor counts.
-    // This is required for the client-side increment logic to work for guests.
+    // Allow public read and write access for the visitor counter.
+    // This is necessary for both guests and logged-in users to increment the daily count.
     match /daily_metrics/{dateId} {
       allow read, write: if true;
     }
-    
-    // Default-deny all other collections unless explicitly allowed.
-    match /{document=**} {
-      allow read, write: if false;
+
+    // Secure all other collections by default.
+    // Allow access only to authenticated users.
+    // Specific rules for other collections should be added below this line as needed.
+    match /{path=**}/documents/{document} {
+      allow read, write: if request.auth != null;
     }
   }
 }
