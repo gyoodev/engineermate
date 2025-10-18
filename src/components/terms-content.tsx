@@ -18,10 +18,16 @@ export function TermsContent() {
                     {t('section2_content')}
                 </p>
             </section>
-            <section>
+             <section>
                 <h2 className="text-2xl font-semibold text-foreground mb-2">{t('section3_title')}</h2>
                 <p>
-                    {t('section3_content')}
+                    {t('section3_content_p1')}
+                </p>
+                 <p className="mt-2">
+                    {t('section3_content_p2')}
+                </p>
+                 <p className="mt-2">
+                    {t('section3_content_p3')}
                 </p>
             </section>
             <section>
@@ -30,10 +36,22 @@ export function TermsContent() {
                     {t('section4_content')}
                 </p>
             </section>
-                <section>
+            <section>
                 <h2 className="text-2xl font-semibold text-foreground mb-2">{t('section5_title')}</h2>
                 <p>
                     {t('section5_content')}
+                </p>
+            </section>
+            <section>
+                <h2 className="text-2xl font-semibold text-foreground mb-2">{t('section6_title')}</h2>
+                <p>
+                    {t('section6_content')}
+                </p>
+            </section>
+            <section>
+                <h2 className="text-2xl font-semibold text-foreground mb-2">{t('section7_title')}</h2>
+                <p>
+                    {t('section7_content')}
                 </p>
             </section>
         </div>

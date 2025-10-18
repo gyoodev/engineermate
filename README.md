@@ -4,12 +4,21 @@ This is an all-in-one web application designed for electrical and maintenance en
 
 ## Features
 
-*   **Engineering Calculators:** A suite of tools for common calculations like Ohm's Law, cable sizing, motor current, and more.
-*   **Maintenance Utilities:** Tools for maintenance tasks such as belt & pulley speed, bearing life estimation, and vibration analysis.
-*   **Predictive Maintenance AI:** Leverage AI to analyze runtime data and predict potential equipment failures.
+### Standard Features (Free)
+
+*   **Engineering Calculators:** A core suite of tools for common calculations like Ohm's Law, cable sizing, and motor current.
+*   **Maintenance Utilities:** Essential tools for maintenance tasks such as belt & pulley speed and motor RPM.
 *   **Reference Library:** An offline-ready knowledge base with essential engineering data, schematics, and safety procedures.
 *   **Community Forum:** A place for engineers to connect, ask questions, and share knowledge.
-*   **Admin Panel:** A comprehensive dashboard for managing users, content, site settings, and community moderation.
+
+### Mate+ Premium Features
+
+Upgrade to Mate+ to unlock advanced diagnostics and AI-powered tools:
+
+*   **AI Part Recognizer:** Upload a photo of a component to identify it using AI.
+*   **AI Predictive Failure Analysis:** Leverage AI to analyze runtime data and predict potential equipment failures.
+*   **Advanced Calculators:** Access professional-grade tools for Vibration Analysis, Shaft Alignment, Power Factor Correction, and more.
+*   **Part Barcode Scanner:** Instantly get manufacturer and material info by scanning a part's barcode.
 
 ## Tech Stack
 
@@ -17,6 +26,7 @@ This is an all-in-one web application designed for electrical and maintenance en
 *   **UI:** React, TypeScript, Tailwind CSS, ShadCN UI
 *   **Backend & Database:** Firebase (Authentication, Firestore)
 *   **Generative AI:** Genkit
+*   **Payments:** Stripe
 
 ## Getting Started
 

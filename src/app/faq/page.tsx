@@ -28,6 +28,10 @@ export default function FaqPage() {
         {
             question: t('q5_question'),
             answer: t('q5_answer')
+        },
+        {
+            question: t('q6_question'),
+            answer: t('q6_answer')
         }
     ]
 
