@@ -107,7 +107,7 @@ export default function AdminPage() {
 
   return (
     <div className="space-y-6">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">{t('totalUsers')}</CardTitle>
@@ -130,16 +130,6 @@ export default function AdminPage() {
                         {subsLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : activeSubscriptions}
                     </div>
                      <p className="text-xs text-muted-foreground">{t('activeSubscriptionsDesc')}</p>
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">{t('referenceArticles')}</CardTitle>
-                    <BookOpen className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-2xl font-bold">12</div>
-                    <p className="text-xs text-muted-foreground">{t('referenceArticlesDesc')}</p>
                 </CardContent>
             </Card>
         </div>
