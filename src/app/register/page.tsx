@@ -159,6 +159,7 @@ export default function RegisterPage() {
     jobType: z.string({ required_error: t('formErrors.jobTypeRequired') }),
     area: z.string({ required_error: t('formErrors.areaRequired') }),
     country: z.string({ required_error: t('formErrors.countryRequired') }),
+    yearsOfExperience: z.coerce.number().min(0, { message: t('formErrors.experiencePositive') }).optional(),
     acceptTerms: z.boolean().refine((val) => val === true, {
       message: t('formErrors.acceptTermsRequired'),
     }),
@@ -198,6 +199,7 @@ export default function RegisterPage() {
         jobType: values.jobType,
         area: values.area,
         country: values.country,
+        yearsOfExperience: values.yearsOfExperience,
         roleId: 'user', // Default role
       });
 
@@ -338,6 +340,19 @@ export default function RegisterPage() {
                   </FormItem>
                 )}
               />
+              <FormField
+                control={form.control}
+                name="yearsOfExperience"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('yearsOfExperience')}</FormLabel>
+                    <FormControl>
+                      <Input type="number" placeholder="e.g., 5" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
                <FormField
                 control={form.control}
                 name="country"
@@ -468,3 +483,5 @@ export default function RegisterPage() {
     </div>
   );
 }
+
+    

@@ -58,6 +58,7 @@
     "workplace": "Workplace",
     "jobType": "Job Type",
     "areaOfExpertise": "Area of Expertise",
+    "yearsOfExperience": "Years of Experience",
     "country": "Country",
     "subscription": {
       "title": "Subscription",
@@ -709,6 +710,7 @@
     "jobTypePlaceholder": "Select your job type",
     "areaOfExpertise": "Area of Expertise",
     "areaOfExpertisePlaceholder": "Select your area of expertise",
+    "yearsOfExperience": "Years of Professional Experience",
     "country": "Country",
     "countryPlaceholder": "Select your country",
     "countrySearchPlaceholder": "Search country...",
@@ -748,7 +750,8 @@
       "jobTypeRequired": "Job type is required.",
       "areaRequired": "Area of expertise is required.",
       "countryRequired": "Country is required.",
-      "acceptTermsRequired": "You must accept the terms and conditions."
+      "acceptTermsRequired": "You must accept the terms and conditions.",
+      "experiencePositive": "Years of experience must be a positive number."
     },
     "toast": {
       "successTitle": "Registration Successful",
@@ -972,3 +975,5 @@
     }
   }
 }
+
+    

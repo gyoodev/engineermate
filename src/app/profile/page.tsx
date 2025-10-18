@@ -128,6 +128,7 @@ export default function ProfilePage() {
                     <p><strong>{t('workplace')}:</strong> {userProfile.workplace}</p>
                     <p><strong>{t('jobType')}:</strong> {userProfile.jobType}</p>
                     <p><strong>{t('areaOfExpertise')}:</strong> {userProfile.area}</p>
+                    {userProfile.yearsOfExperience !== undefined && <p><strong>{t('yearsOfExperience')}:</strong> {userProfile.yearsOfExperience}</p>}
                     <p><strong>{t('country')}:</strong> {userProfile.country}</p>
                 </div>
             </CardContent>
@@ -229,3 +230,5 @@ export default function ProfilePage() {
     </div>
   );
 }
+
+    

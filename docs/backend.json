@@ -36,6 +36,10 @@
           "type": "string",
           "description": "The user's country of residence."
         },
+        "yearsOfExperience": {
+          "type": "number",
+          "description": "The user's years of professional experience."
+        },
         "roleId": {
           "type": "string",
           "description": "The ID of the user's role (e.g., 'user', 'mateplus', 'admin')."
@@ -440,3 +444,5 @@
     }
   }
 }
+
+    

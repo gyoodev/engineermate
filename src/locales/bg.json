@@ -58,6 +58,7 @@
         "workplace": "Работно място",
         "jobType": "Тип на работата",
         "areaOfExpertise": "Област на експертиза",
+        "yearsOfExperience": "Години опит",
         "country": "Държава",
         "subscription": {
           "title": "Абонамент",
@@ -709,6 +710,7 @@
         "jobTypePlaceholder": "Изберете вашия тип работа",
         "areaOfExpertise": "Област на експертиза",
         "areaOfExpertisePlaceholder": "Изберете вашата област на експертиза",
+        "yearsOfExperience": "Години професионален опит",
         "country": "Държава",
         "countryPlaceholder": "Изберете вашата държава",
         "countrySearchPlaceholder": "Търсене на държава...",
@@ -748,7 +750,8 @@
             "jobTypeRequired": "Типът работа е задължителен.",
             "areaRequired": "Областта на експертиза е задължителна.",
             "countryRequired": "Държавата е задължителна.",
-            "acceptTermsRequired": "Трябва да приемете условията за ползване."
+            "acceptTermsRequired": "Трябва да приемете условията за ползване.",
+            "experiencePositive": "Годините опит трябва да са положително число."
         },
         "toast": {
             "successTitle": "Регистрацията е успешна",
@@ -972,3 +975,5 @@
       }
     }
 }
+
+    
