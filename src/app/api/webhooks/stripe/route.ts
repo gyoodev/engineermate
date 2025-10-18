@@ -13,13 +13,13 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
     const stripeCustomerId = typeof session.customer === 'string' ? session.customer : session.customer?.id;
 
     if (!userId || !planInterval || !stripeCustomerId) {
-        console.error('Webhook Error: Missing firebaseUID, planInterval, or customer ID in session metadata.');
+        console.error('Webhook Error: Missing firebaseUID, planInterval, or customer ID in session metadata.', { metadata: session.metadata });
         return;
     }
     
     try {
         const userRef = adminDb.collection('users').doc(userId);
-        const subscriptionRef = adminDb.collection('subscriptions').doc();
+        const subscriptionRef = adminDb.collection('subscriptions').doc(); // Auto-generate ID for the subscription
 
         const startDate = new Date();
         const endDate = new Date(startDate);
@@ -32,32 +32,40 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
         // Update user's role to mate+
         await userRef.update({ roleId: 'mate+' });
 
+        // Get the payment intent ID, whether it's a string or an object
+        const paymentIntentId = typeof session.payment_intent === 'string' 
+            ? session.payment_intent 
+            : session.payment_intent?.id;
+        
+        if (!paymentIntentId) {
+            throw new Error('Could not extract payment_intent ID from session.');
+        }
+
         // Create a new subscription document in Firestore
         await subscriptionRef.set({
-            id: session.payment_intent, // Use payment intent ID as a unique ID
+            id: subscriptionRef.id,
             userId: userId,
             planId: `mateplus-${planInterval}`,
             status: 'active',
             startDate: startDate,
             endDate: endDate,
             stripeCustomerId: stripeCustomerId,
+            stripePaymentIntentId: paymentIntentId,
         });
 
         // Optionally, create a payment record
-        if (session.payment_intent && typeof session.payment_intent === 'string') {
-          const paymentIntent = await stripe.paymentIntents.retrieve(session.payment_intent);
-          const paymentRef = adminDb.collection('payments').doc(paymentIntent.id);
-          await paymentRef.set({
-            id: paymentIntent.id,
-            userId: userId,
-            subscriptionId: subscriptionRef.id,
-            amount: paymentIntent.amount,
-            currency: paymentIntent.currency,
-            status: paymentIntent.status,
-            createdDate: new Date(paymentIntent.created * 1000),
-            gateway: 'stripe',
-          })
-        }
+        const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
+        const paymentRef = adminDb.collection('payments').doc(paymentIntent.id);
+        await paymentRef.set({
+          id: paymentIntent.id,
+          userId: userId,
+          subscriptionId: subscriptionRef.id,
+          amount: paymentIntent.amount,
+          currency: paymentIntent.currency,
+          status: paymentIntent.status,
+          createdDate: new Date(paymentIntent.created * 1000),
+          gateway: 'stripe',
+        })
 
         console.log(`Successfully processed one-time payment and created subscription for user ${userId}`);
 

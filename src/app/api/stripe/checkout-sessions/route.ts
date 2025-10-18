@@ -53,6 +53,8 @@ export async function POST(req: NextRequest) {
 
   } catch (err: any) {
     console.error('Error creating checkout session:', err);
-    return NextResponse.json({ error: 'Failed to create checkout session: ' + err.message }, { status: 500 });
+    // Add more detailed error logging
+    const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred';
+    return NextResponse.json({ error: 'Failed to create checkout session: ' + errorMessage }, { status: 500 });
   }
 }
