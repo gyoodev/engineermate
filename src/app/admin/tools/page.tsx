@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -40,10 +41,10 @@ export default function AdminToolsPage() {
                 </div>
                 <Button variant="outline"><DatabaseBackup className="mr-2"/> {t('createBackup')}</Button>
             </div>
-             <div className="flex items-center justify-between p-4 border rounded-lg bg-destructive/10 border-destructive/50">
+             <div className="flex items-center justify-between p-4 border rounded-lg border-destructive/50 text-destructive">
                 <div>
-                    <h3 className="font-semibold text-destructive">{t('clearCommunity')}</h3>
-                    <p className="text-sm text-destructive/80">{t('clearCommunityDesc')}</p>
+                    <h3 className="font-semibold">{t('clearCommunity')}</h3>
+                    <p className="text-sm text-destructive/90">{t('clearCommunityDesc')}</p>
                 </div>
                 <Button variant="destructive"><Trash2 className="mr-2"/> {t('clearData')}</Button>
             </div>
