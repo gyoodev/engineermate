@@ -29,8 +29,6 @@ const settingsSchema = z.object({
     maintenanceMode: z.boolean(),
     showNotification: z.boolean(),
     notificationMessage: z.string(),
-    matePlusMonthlyPrice: z.coerce.number().optional(),
-    matePlusYearlyPrice: z.coerce.number().optional(),
 });
 
 type SettingsFormValues = z.infer<typeof settingsSchema>;
@@ -62,8 +60,6 @@ export default function AdminSettingsPage() {
             maintenanceMode: false,
             showNotification: false,
             notificationMessage: '',
-            matePlusMonthlyPrice: 0,
-            matePlusYearlyPrice: 0,
         },
     });
 
@@ -132,21 +128,7 @@ export default function AdminSettingsPage() {
                                 )} />
                             </div>
                         </div>
-
-                        <Separator />
                         
-                        <div>
-                            <h3 className="text-lg font-medium mb-4">{t('subscription.title')}</h3>
-                            <div className="space-y-4">
-                                <FormField control={form.control} name="matePlusMonthlyPrice" render={({ field }) => (
-                                    <FormItem><FormLabel>{t('subscription.monthlyPrice')}</FormLabel><FormControl><Input type="number" step="0.01" placeholder="e.g., 5.99" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
-                                )} />
-                                <FormField control={form.control} name="matePlusYearlyPrice" render={({ field }) => (
-                                    <FormItem><FormLabel>{t('subscription.yearlyPrice')}</FormLabel><FormControl><Input type="number" step="0.01" placeholder="e.g., 59.99" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
-                                )} />
-                            </div>
-                        </div>
-
                         <Separator />
 
                         <div>
