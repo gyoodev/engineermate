@@ -406,16 +406,12 @@
           "description": "The timestamp for when this metric record was created.",
           "format": "date-time"
         },
-        "guests": {
+        "totalVisits": {
           "type": "number",
-          "description": "The number of unique anonymous visitors for the day."
-        },
-        "users": {
-          "type": "number",
-          "description": "The number of unique logged-in visitors for the day."
+          "description": "The total number of unique visitors (guests and users) for the day."
         }
       },
-      "required": ["id", "date", "guests", "users"]
+      "required": ["id", "date", "totalVisits"]
     }
   },
   "auth": {

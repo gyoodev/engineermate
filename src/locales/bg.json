@@ -15,6 +15,7 @@
         "maintenanceBanner": "Сайтът е в режим на поддръжка. Някои функции може да не са налични.",
         "adminPanel": "Админ Панел",
         "subscription": "Абонамент",
+        "totalVisitsToday": "общо посещения днес",
         "logoutToast": {
           "title": "Успешен изход",
           "description": "Вие излязохте успешно от профила си.",
@@ -295,6 +296,7 @@
             "referenceArticlesDesc": "Статии в библиотеката със съдържание",
             "growthOverview": "Преглед на растежа",
             "newUsers": "Нови потребители",
+            "dailyVisits": "Дневни посещения",
             "newSubscriptions": "Нови абонаменти",
             "permissionDenied": "Достъп отказан",
             "permissionDeniedDescription": "Нямате необходимите разрешения, за да видите тази страница."
@@ -975,5 +977,3 @@
       }
     }
 }
-
-    

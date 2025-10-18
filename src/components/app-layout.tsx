@@ -79,12 +79,12 @@ const getInitials = (name: string) => {
 
 function SiteStats() {
   const firestore = useFirestore();
+  const { t } = useTranslation('common');
   const today = new Date().toISOString().split('T')[0];
   const dailyMetricsRef = useMemoFirebase(() => firestore ? doc(firestore, 'daily_metrics', today) : null, [firestore, today]);
   const { data: dailyMetrics, isLoading } = useDoc(dailyMetricsRef);
 
-  const guestCount = dailyMetrics?.guests || 0;
-  const userCount = dailyMetrics?.users || 0;
+  const totalVisits = dailyMetrics?.totalVisits || 0;
 
   return (
     <div className="container mx-auto py-4">
@@ -92,7 +92,7 @@ function SiteStats() {
         <div className="flex items-center gap-2">
           <Users2 className="h-5 w-5" />
           <span>
-            <span className="font-bold">{guestCount + userCount}</span> members online today (<span className="font-bold">{userCount}</span> users, <span className="font-bold">{guestCount}</span> guests)
+            <span className="font-bold">{totalVisits}</span> {t('totalVisitsToday')}
           </span>
         </div>
       </div>
@@ -117,7 +117,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const { data: appSettings } = useDoc(appSettingsRef);
 
   useEffect(() => {
-    if (isUserLoading || !firestore) return;
+    if (!firestore) return;
 
     const today = new Date().toISOString().split('T')[0];
     const visitorKey = `last_visit_${today}`;
@@ -125,17 +125,16 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
     if (!lastVisit) {
       const metricRef = doc(firestore, 'daily_metrics', today);
-      const fieldToIncrement = user ? 'users' : 'guests';
 
       getDoc(metricRef).then(docSnap => {
+        const updateData = { totalVisits: increment(1) };
         if (docSnap.exists()) {
-          setDoc(metricRef, { [fieldToIncrement]: increment(1) }, { merge: true });
+          setDoc(metricRef, updateData, { merge: true });
         } else {
           setDoc(metricRef, {
             id: today,
             date: serverTimestamp(),
-            users: user ? 1 : 0,
-            guests: user ? 0 : 1,
+            totalVisits: 1,
           });
         }
       });
@@ -143,7 +142,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       localStorage.setItem(visitorKey, 'true');
     }
 
-  }, [isUserLoading, firestore, user]);
+  }, [firestore]);
 
   const isAdmin = userProfile?.roleId === 'admin';
 
@@ -209,8 +208,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <Link href="/profile" className="w-full">
                 <Button variant="ghost" className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
                   <Avatar className="h-10 w-10">
-                    {user.photoURL && <AvatarImage src={user.photoURL} alt={userProfile?.name || 'User Avatar'} />}
-                    <AvatarFallback>
+                    {userProfile?.photoURL && <AvatarImage src={userProfile.photoURL} alt={userProfile.name} />}
+                    <AvatarFallback className="text-xl">
                       {userProfile?.name ? getInitials(userProfile.name) : <User />}
                     </AvatarFallback>
                   </Avatar>

@@ -15,6 +15,7 @@
     "maintenanceBanner": "Site is currently in maintenance mode. Some features may be unavailable.",
     "adminPanel": "Admin Panel",
     "subscription": "Subscription",
+    "totalVisitsToday": "total visits today",
     "logoutToast": {
       "title": "Logged Out",
       "description": "You have been successfully logged out.",
@@ -295,6 +296,7 @@
       "referenceArticlesDesc": "Articles in the content library",
       "growthOverview": "Growth Overview",
       "newUsers": "New Users",
+      "dailyVisits": "Daily Visits",
       "newSubscriptions": "New Subscriptions",
       "permissionDenied": "Permission Denied",
       "permissionDeniedDescription": "You do not have the required permissions to view this page."
@@ -975,5 +977,3 @@
     }
   }
 }
-
-    
