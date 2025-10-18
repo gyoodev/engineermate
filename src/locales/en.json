@@ -286,14 +286,14 @@
     },
     "overview": {
       "totalUsers": "Total Users",
-      "userCountDisabled": "User count is disabled for performance reasons.",
-      "communityThreads": "Community Threads",
-      "communityThreadsDesc": "Total discussion threads started",
+      "userCountDisabled": "All registered users in the system.",
+      "activeSubscriptions": "Active Subscriptions",
+      "activeSubscriptionsDesc": "Total active Mate+ subscriptions.",
       "referenceArticles": "Reference Articles",
       "referenceArticlesDesc": "Articles in the content library",
       "growthOverview": "Growth Overview",
       "newUsers": "New Users",
-      "newThreads": "New Threads",
+      "newSubscriptions": "New Subscriptions",
       "permissionDenied": "Permission Denied",
       "permissionDeniedDescription": "You do not have the required permissions to view this page."
     },

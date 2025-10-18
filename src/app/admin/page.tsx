@@ -2,22 +2,13 @@
 'use client';
 
 import { useCollection, useFirestore, useMemoFirebase, useUser, useDoc } from '@/firebase';
-import { collection, doc } from 'firebase/firestore';
+import { collection, doc, query, where, Timestamp } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { MessageSquare, Users, BookOpen, Loader2, AlertCircle } from 'lucide-react';
+import { MessageSquare, Users, BookOpen, Loader2, AlertCircle, Crown } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-
-
-const data = [
-  { name: 'Jan', users: 400, threads: 240 },
-  { name: 'Feb', users: 300, threads: 139 },
-  { name: 'Mar', users: 200, threads: 980 },
-  { name: 'Apr', users: 278, threads: 390 },
-  { name: 'May', users: 189, threads: 480 },
-  { name: 'Jun', users: 239, threads: 380 },
-];
+import { useMemo } from 'react';
 
 
 export default function AdminPage() {
@@ -31,15 +22,69 @@ export default function AdminPage() {
     const isAdmin = userProfile?.roleId === 'admin';
     const isLoadingPermissions = isUserLoading || isProfileLoading;
 
-    const threadsQuery = useMemoFirebase(() => {
+    const usersQuery = useMemoFirebase(() => {
         if (!firestore || !isAdmin) return null;
-        return collection(firestore, 'community_threads');
+        return collection(firestore, 'users');
     }, [firestore, isAdmin]);
-    const { data: threads, isLoading: threadsLoading } = useCollection(threadsQuery);
-    
-    // The query for all users has been removed to prevent permission errors.
-    const usersLoading = false;
-    const users = null;
+
+    const subscriptionsQuery = useMemoFirebase(() => {
+        if (!firestore || !isAdmin) return null;
+        return collection(firestore, 'subscriptions');
+    }, [firestore, isAdmin]);
+
+    const { data: users, isLoading: usersLoading } = useCollection(usersQuery);
+    const { data: subscriptions, isLoading: subsLoading } = useCollection(subscriptionsQuery);
+
+    const { chartData, totalUsers, activeSubscriptions } = useMemo(() => {
+        const months = Array.from({ length: 6 }, (_, i) => {
+            const d = new Date();
+            d.setMonth(d.getMonth() - i);
+            return { month: d.getMonth(), year: d.getFullYear(), name: d.toLocaleString('default', { month: 'short' }) };
+        }).reverse();
+
+        const data = months.map(m => ({ name: m.name, users: 0, subscriptions: 0 }));
+        let totalUsersCount = 0;
+        let activeSubsCount = 0;
+
+        if (users) {
+            totalUsersCount = users.length;
+            users.forEach(u => {
+                if (u.createdDate) {
+                    const createdDate = u.createdDate.toDate();
+                    const month = createdDate.getMonth();
+                    const year = createdDate.getFullYear();
+                    const dataPoint = data.find(d => {
+                        const [m, y] = months.find(m => m.name === d.name)!;
+                        const monthDate = new Date(y, m);
+                        return monthDate.getMonth() === month && monthDate.getFullYear() === year;
+                    });
+                     if (dataPoint) dataPoint.users++;
+                }
+            });
+        }
+        
+        if (subscriptions) {
+            subscriptions.forEach(s => {
+                if (s.status === 'active') {
+                    activeSubsCount++;
+                }
+                if (s.startDate) {
+                    const startDate = s.startDate.toDate();
+                    const month = startDate.getMonth();
+                    const year = startDate.getFullYear();
+                    const dataPoint = data.find(d => {
+                        const [m, y] = months.find(m => m.name === d.name)!;
+                        const monthDate = new Date(y, m);
+                        return monthDate.getMonth() === month && monthDate.getFullYear() === year;
+                    });
+                     if (dataPoint) dataPoint.subscriptions++;
+                }
+            });
+        }
+
+        return { chartData: data, totalUsers: totalUsersCount, activeSubscriptions: activeSubsCount };
+    }, [users, subscriptions]);
+
 
     if (isLoadingPermissions) {
         return <div className="flex items-center justify-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
@@ -63,14 +108,26 @@ export default function AdminPage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">{t('communityThreads')}</CardTitle>
-                    <MessageSquare className="h-4 w-4 text-muted-foreground" />
+                    <CardTitle className="text-sm font-medium">{t('totalUsers')}</CardTitle>
+                    <Users className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">
-                        {threadsLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : threads?.length || 0}
+                        {usersLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : totalUsers}
                     </div>
-                    <p className="text-xs text-muted-foreground">{t('communityThreadsDesc')}</p>
+                     <p className="text-xs text-muted-foreground">{t('userCountDisabled')}</p>
+                </CardContent>
+            </Card>
+             <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">{t('activeSubscriptions')}</CardTitle>
+                    <Crown className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                    <div className="text-2xl font-bold">
+                        {subsLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : activeSubscriptions}
+                    </div>
+                     <p className="text-xs text-muted-foreground">{t('activeSubscriptionsDesc')}</p>
                 </CardContent>
             </Card>
             <Card>
@@ -90,7 +147,7 @@ export default function AdminPage() {
             </CardHeader>
             <CardContent className="pl-2">
                 <ResponsiveContainer width="100%" height={350}>
-                    <BarChart data={data}>
+                    <BarChart data={chartData}>
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
                         <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
@@ -102,7 +159,7 @@ export default function AdminPage() {
                         />
                         <Legend />
                         <Bar dataKey="users" fill="hsl(var(--primary))" name={t('newUsers')} radius={[4, 4, 0, 0]} />
-                        <Bar dataKey="threads" fill="hsl(var(--secondary))" name={t('newThreads')} radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="subscriptions" fill="hsl(var(--secondary))" name={t('newSubscriptions')} radius={[4, 4, 0, 0]} />
                     </BarChart>
                 </ResponsiveContainer>
             </CardContent>

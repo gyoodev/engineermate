@@ -286,14 +286,14 @@
         },
         "overview": {
             "totalUsers": "Общо потребители",
-            "userCountDisabled": "Броят на потребителите е деактивиран поради съображения за производителност.",
-            "communityThreads": "Теми в общността",
-            "communityThreadsDesc": "Общо започнати дискусионни теми",
+            "userCountDisabled": "Всички регистрирани потребители в системата.",
+            "activeSubscriptions": "Активни абонаменти",
+            "activeSubscriptionsDesc": "Общо активни Mate+ абонаменти.",
             "referenceArticles": "Референтни статии",
             "referenceArticlesDesc": "Статии в библиотеката със съдържание",
             "growthOverview": "Преглед на растежа",
             "newUsers": "Нови потребители",
-            "newThreads": "Нови теми",
+            "newSubscriptions": "Нови абонаменти",
             "permissionDenied": "Достъп отказан",
             "permissionDeniedDescription": "Нямате необходимите разрешения, за да видите тази страница."
         },
