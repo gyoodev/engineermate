@@ -48,15 +48,22 @@ function CheckoutButton({ interval }: { interval: 'month' | 'year' }) {
             const res = await fetch('/api/stripe/checkout-sessions', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ interval, userId: user.uid, userEmail: user.email }),
+                body: JSON.stringify({ interval, userId: user.uid }),
             });
 
+            const textResponse = await res.text();
+            
             if (!res.ok) {
-                const errorData = await res.json();
-                throw new Error(errorData.error || 'Failed to create checkout session.');
+                 try {
+                    const errorData = JSON.parse(textResponse);
+                    throw new Error(errorData.error || `Server responded with ${res.status}`);
+                } catch (e) {
+                    // If parsing fails, it's not JSON, so just throw the raw text
+                    throw new Error(`An error occurred: ${textResponse}`);
+                }
             }
             
-            const session = await res.json();
+            const session = JSON.parse(textResponse);
             if (!session.sessionId) {
                 throw new Error('Could not retrieve a session ID from the server.');
             }
@@ -108,7 +115,7 @@ export default function SubscriptionPage() {
   },[lang]);
 
   const yearlyPrice = appSettings?.matePlusYearlyPrice;
-  const discountedYearlyPrice = yearlyPrice ? yearlyPrice * 0.9 : 0;
+  const discountedYearlyPrice = yearlyPrice ? yearlyPrice : 0;
 
   const handleCancelSubscription = async () => {
     if (!firestore || !activeSubscription) return;
@@ -256,9 +263,6 @@ export default function SubscriptionPage() {
                              <div className="flex items-baseline justify-center gap-2 py-4">
                                 {isSettingsLoading ? <Loader2 className="mx-auto animate-spin" /> : yearlyPrice ? (
                                     <>
-                                        <span className="text-2xl text-muted-foreground line-through">
-                                            {currencyFormatter.format(yearlyPrice)}
-                                        </span>
                                         <span className="text-4xl font-bold">
                                             {currencyFormatter.format(discountedYearlyPrice)}
                                         </span>
@@ -268,7 +272,6 @@ export default function SubscriptionPage() {
                                 )}
                                 <span className="text-base font-normal text-muted-foreground">/year</span>
                              </div>
-                             {yearlyPrice && <Badge variant="destructive" className="mx-auto">10% OFF</Badge>}
                         </CardHeader>
                         <CardContent>
                             <ul className="space-y-3">

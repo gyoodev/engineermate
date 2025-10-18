@@ -6,14 +6,23 @@ import { adminDb } from '@/firebase/admin';
 
 export async function POST(req: NextRequest) {
   try {
-    const { userId, userEmail, interval } = await req.json();
+    const { userId, interval } = await req.json();
 
-    if (!userId || !userEmail || !interval || !['month', 'year'].includes(interval)) {
-      return NextResponse.json({ error: 'Missing or invalid required parameters: userId, userEmail, interval' }, { status: 400 });
+    if (!userId || !interval || !['month', 'year'].includes(interval)) {
+      return NextResponse.json({ error: 'Missing or invalid required parameters: userId, interval' }, { status: 400 });
     }
     
     const userRef = adminDb.collection('users').doc(userId);
-    const customerId = await getOrCreateStripeCustomer(userId, userEmail, userRef);
+    const userSnap = await userRef.get();
+    if (!userSnap.exists) {
+        throw new Error('User not found in Firestore.');
+    }
+    const userData = userSnap.data();
+    if (!userData || !userData.email) {
+        throw new Error('User email not found in Firestore.');
+    }
+
+    const customerId = await getOrCreateStripeCustomer(userId, userData.email, userRef);
     
     if (!customerId) {
         throw new Error('Could not create or retrieve Stripe customer.');
@@ -33,11 +42,10 @@ export async function POST(req: NextRequest) {
             throw new Error(`Price for the monthly plan is not correctly configured.`);
         }
     } else { // year
-        const yearlyPrice = appSettings.matePlusYearlyPrice;
-        if (yearlyPrice === undefined || typeof yearlyPrice !== 'number' || yearlyPrice <= 0) {
+        amount = appSettings.matePlusYearlyPrice;
+        if (amount === undefined || typeof amount !== 'number' || amount <= 0) {
              throw new Error(`Price for the yearly plan is not correctly configured.`);
         }
-        amount = yearlyPrice * 0.9; // Apply 10% discount
     }
 
     const successUrl = 'https://engineermate.vercel.app/profile?session_id={CHECKOUT_SESSION_ID}';
@@ -74,6 +82,7 @@ export async function POST(req: NextRequest) {
   } catch (err: any) {
     console.error('Error creating checkout session:', err);
     const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred';
+    // Return a valid JSON error response
     return NextResponse.json({ error: 'Failed to create checkout session: ' + errorMessage }, { status: 500 });
   }
 }
