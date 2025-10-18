@@ -1,5 +1,7 @@
 
 import { ImageResponse } from 'next/og'
+import * as fs from 'fs';
+import * as path from 'path';
 
 // Image metadata
 export const size = {
@@ -10,9 +12,8 @@ export const contentType = 'image/png'
 
 // Image generation
 export default async function Icon() {
-  const image = await fetch(new URL('../../public/images/logo.png', import.meta.url)).then((res) =>
-    res.arrayBuffer()
-  );
+  const imagePath = path.join(process.cwd(), 'public/images/logo.png');
+  const image = fs.readFileSync(imagePath);
 
   return new ImageResponse(
     (
