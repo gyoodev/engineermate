@@ -52,10 +52,15 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
   await userRef.set(userUpdatePayload, { merge: true });
   
   // 3. Set custom claims for Firebase Auth
-  if (adminAuth) {
-      await adminAuth.setCustomUserClaims(userId, { roleId: 'mate+' });
+  try {
+    if (adminAuth) {
+        await adminAuth.setCustomUserClaims(userId, { roleId: 'mate+' });
+    }
+    console.log(`Firestore: Successfully set user ${userId} to mate+ role.`);
+  } catch (claimError) {
+      console.error(`Failed to set custom claims for user ${userId}:`, claimError);
+      // Decide if this should be a fatal error for the webhook or just logged.
   }
-  console.log(`Firestore: Successfully set user ${userId} to mate+ role.`);
 
   // 4. Log the payment in the 'payments' collection
   await adminDb.collection('payments').add({
