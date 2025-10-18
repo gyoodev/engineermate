@@ -13,14 +13,15 @@ export const contentType = 'image/png'
 // Image generation
 export default async function Icon() {
   const imagePath = path.join(process.cwd(), 'public/images/logo.png');
-  const image = fs.readFileSync(imagePath);
+  const imageBuffer = fs.readFileSync(imagePath);
+  const imageArrayBuffer = imageBuffer.buffer.slice(imageBuffer.byteOffset, imageBuffer.byteOffset + imageBuffer.byteLength);
 
   return new ImageResponse(
     (
       <img
         width={size.width}
         height={size.height}
-        src={image as any}
+        src={imageArrayBuffer as any}
         alt="EngineerMate Logo"
       />
     ),
