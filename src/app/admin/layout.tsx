@@ -19,8 +19,8 @@ const adminNavLinks = [
   { href: '/admin/content', label: 'content', icon: Library },
   { href: '/admin/settings', label: 'settings', icon: Settings },
   { href: '/admin/tools', label: 'tools', icon: Wrench },
-  { href: '/admin/payments', label: 'payments', icon: CreditCard },
-  { href: '/admin/subscriptions', label: 'subscriptions', icon: Crown },
+  // { href: '/admin/payments', label: 'payments', icon: CreditCard },
+  // { href: '/admin/subscriptions', label: 'subscriptions', icon: Crown },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

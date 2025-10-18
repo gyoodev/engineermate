@@ -34,65 +34,11 @@ const premiumFeatures = [
 ];
 
 function CheckoutButton({ interval }: { interval: 'month' | 'year' }) {
-    const { user } = useUser();
-    const [loading, setLoading] = useState(false);
-    const { toast } = useToast();
     const { t } = useTranslation('subscription');
-
-    const handleCheckout = async () => {
-        setLoading(true);
-        if (!user) {
-            toast({ variant: "destructive", title: t('notLoggedIn.title') });
-            setLoading(false);
-            return;
-        }
-
-        try {
-            const res = await fetch('/api/stripe/checkout-sessions', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ interval, userId: user.uid }),
-            });
-
-            if (!res.ok) {
-                const errorBody = await res.text();
-                let errorData;
-                try {
-                   errorData = JSON.parse(errorBody);
-                } catch (e) {
-                   // Not a JSON response, use the raw text.
-                   throw new Error(errorBody || `Server responded with ${res.status}`);
-                }
-                throw new Error(errorData.error || `Server responded with ${res.status}`);
-            }
-            
-            const session = await res.json();
-            if (!session.sessionId) {
-                throw new Error('Could not retrieve a session ID from the server.');
-            }
-
-            const stripe = await stripePromise;
-            if (!stripe) throw new Error('Stripe.js has not loaded yet.');
-
-            const { error } = await stripe.redirectToCheckout({ sessionId: session.sessionId });
-
-            if (error) {
-                throw new Error(error.message);
-            }
-        } catch (error: any) {
-            toast({
-                variant: 'destructive',
-                title: 'Error',
-                description: error.message || 'Could not initiate checkout.',
-            });
-        } finally {
-            setLoading(false);
-        }
-    };
-
+    
     return (
-        <Button onClick={handleCheckout} disabled={loading} className="w-full">
-            {loading ? <Loader2 className="animate-spin" /> : t('upgrade.upgradeButton')}
+        <Button disabled={true} className="w-full">
+            {t('upgrade.upgradeButton')}
         </Button>
     );
 }
