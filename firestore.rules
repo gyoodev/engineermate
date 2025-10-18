@@ -1,232 +1,89 @@
-/**
- * @fileoverview Firestore Security Rules for EngineerMate application.
- *
- * Core Philosophy:
- * This ruleset employs a hybrid security model. User profiles are strictly controlled
- * by their respective owners. Public content (Equipment, Community Threads) is readable by everyone,
- * but writable only by authenticated users, and in some cases only by admins.
- * Payments and Subscriptions are also writable only by admins.
- *
- * Data Structure:
- * - /users/{userId}: User profiles, where {userId} matches the Firebase Auth UID.
- * - /roles/{roleId}: User roles (e.g., 'user', 'mateplus', 'admin').
- * - /equipment/{equipmentId}: Public equipment data.
- * - /community_threads/{threadId}: Public community discussion threads.
- * - /community_threads/{threadId}/comments/{commentId}: Comments for a thread.
- * - /thread_categories/{categoryId}: Categories for community threads.
- * - /reports/{reportId}: User-submitted reports for community content.
- * - /app_settings/general: Global application settings (single document).
- * - /calculator_settings/{toolId}: Settings for individual calculators.
- * - /subscriptions/{subscriptionId}: User subscription data.
- * - /payments/{paymentId}: Payment transaction history.
- *
- * Key Security Decisions:
- * - User listing is disabled to protect privacy.
- * - Public read access is granted to Equipment, Community Threads, and Thread Categories.
- * - App Settings are readable by all but writable only by admins.
- * - All write operations are authenticated.
- * - Payments and Subscriptions are writable only by admins.
- *
- * Denormalization for Authorization:
- *  - Currently not applicable. Considering adding an `authorId` field to CommunityThread to simplify ownership checks.
- *  - Consider adding an `adminIds` map to AppSettings for simplified admin role management.
- *
- * Structural Segregation:
- *  - Private user data is stored under /users/{userId}, separate from public content in top-level collections.
- */
+
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    /**
-     * @description Checks if the user is signed in.
-     */
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    /**
-     * @description Checks if the authenticated user's ID matches the provided userId.
-     */
-    function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
-    }
-
-    /**
-     * @description Checks if the authenticated user's ID matches the resource's owner id.
-     */
-    function isResourceOwner(resourceAuthorId) {
-      return isSignedIn() && request.auth.uid == resourceAuthorId;
-    }
-
-    /**
-     * @description Checks if the authenticated user's ID matches the provided userId and the document exists.
-     */
-    function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-    }
-
-    /**
-     * @description Checks if the user has the admin role.
-     *
-     * NOTE: This function currently returns `true` unconditionally.  In a production
-     * environment, implement logic to verify the user's admin status, such as by
-     * checking for a specific claim on the user's JWT or by querying a database of
-     * admin users.  The current implementation is insecure and MUST be updated before
-     * deploying to production.
-     */
+    // Helper function to check if user is an admin
     function isAdmin() {
-      return true; // TODO: Implement actual admin check.
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roleId == 'admin';
     }
 
-    /**
-     * @description User profile data.
-     * @path /users/{userId}
-     * @allow (create) - Authenticated user with matching {userId} creates their profile.
-     * @allow (get, update, delete) - Authenticated user with matching {userId} accesses or modifies their profile.
-     * @deny (create) - Authenticated user tries to create a profile with a mismatched {userId}.
-     * @deny (list) - Any user tries to list all user profiles.
-     * @principle Enforces document ownership for all operations on user profiles.
-     */
+    // Default deny all reads and writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Users: Can read/write their own profile. Admins can read/write any.
     match /users/{userId} {
-      allow get: if isOwner(userId);
-      allow list: if false; // Disable user listing for privacy.
-      allow create: if isOwner(userId) && request.resource.data.id == request.auth.uid;
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      allow delete: if isExistingOwner(userId);
+      allow read, update: if request.auth.uid == userId || isAdmin();
+      allow create: if request.auth.uid == userId;
     }
-
-    /**
-     * @description User roles (User, Mate+, Admin).
-     * @path /roles/{roleId}
-     * @allow (get, list) - Any user can read role definitions.
-     * @allow (create, update, delete) - Only admins can manage roles.
-     * @principle Restricts role management to administrators.
-     */
+    
+    // Roles: Read-only for authenticated users
     match /roles/{roleId} {
-      allow get, list: if true;
-      allow create, update, delete: if isAdmin();
+      allow read: if request.auth != null;
     }
 
-    /**
-     * @description Public equipment data.
-     * @path /equipment/{equipmentId}
-     * @allow (get, list) - Any user can read equipment data.
-     * @allow (create, update, delete) - Only authenticated users can manage equipment data.
-     * @principle Allows public read access to equipment data, but restricts writes to authenticated users.
-     */
+    // Equipment: Read-only for authenticated users, write for admins
     match /equipment/{equipmentId} {
-      allow get, list: if true;
-      allow create, update, delete: if isSignedIn();
+        allow read: if request.auth != null;
+        allow write: if isAdmin();
     }
 
-    /**
-     * @description Public community discussion threads.
-     * @path /community_threads/{threadId}
-     * @allow (get, list) - Any user can read community threads.
-     * @allow (create) - Any authenticated user can create a thread. The `authorId` must match their UID.
-     * @allow (update, delete) - Only the author or an admin can modify/delete a thread.
-     * @principle Allows public read access, but restricts writes to the thread author or admins.
-     */
+    // Community Threads: Authenticated users can read/create. Authors/Admins can update/delete.
     match /community_threads/{threadId} {
-      allow get, list: if true;
-      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      allow update: if isResourceOwner(resource.data.authorId) || isAdmin() && resource != null;
-      allow delete: if isResourceOwner(resource.data.authorId) || isAdmin() && resource != null;
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if resource.data.authorId == request.auth.uid || isAdmin();
     }
-
-    /**
-     * @description Comments for a specific community discussion thread.
-     * @path /community_threads/{threadId}/comments/{commentId}
-     * @allow (get, list) - Any user can read comments on a thread.
-     * @allow (create) - Any authenticated user can create a comment. The `authorId` must match their UID.
-     * @allow (update, delete) - Only the comment's author or an admin can modify/delete it.
-     * @principle Allows public read access, but restricts writes to the comment author or admins.
-     */
+    
+    // Thread Comments: Authenticated users can read/create. Authors/Admins can update/delete.
     match /community_threads/{threadId}/comments/{commentId} {
-      allow get, list: if true;
-      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      allow update: if isResourceOwner(resource.data.authorId) || isAdmin() && resource != null;
-      allow delete: if isResourceOwner(resource.data.authorId) || isAdmin() && resource != null;
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if resource.data.authorId == request.auth.uid || isAdmin();
     }
 
-    /**
-     * @description Categories for community discussion threads.
-     * @path /thread_categories/{categoryId}
-     * @allow (get, list) - Any user can read thread categories.
-     * @allow (create, update, delete) - Only admins can manage thread categories.
-     * @principle Allows public read access, but restricts writes to admins.
-     */
+    // Thread Categories: Read-only for everyone
     match /thread_categories/{categoryId} {
-      allow get, list: if true;
-      allow create, update, delete: if isAdmin();
+        allow read: if true;
     }
 
-    /**
-     * @description User-submitted reports for community content.
-     * @path /reports/{reportId}
-     * @allow (create) - Any authenticated user can create a report. The `reporterId` must match their UID.
-     * @allow (get, list, update, delete) - Only admins can manage reports.
-     * @principle Allows any user to submit a report, but restricts management to admins.
-     */
+    // Reports: Only authenticated users can create, only admins can read/update.
     match /reports/{reportId} {
-      allow create: if isSignedIn() && request.resource.data.reporterId == request.auth.uid;
-      allow get, list, update, delete: if isAdmin();
+        allow create: if request.auth != null && request.resource.data.reporterId == request.auth.uid;
+        allow read, update: if isAdmin();
     }
 
-    /**
-     * @description Global application settings (single document).
-     * @path /app_settings/general
-     * @allow (get) - Any user can read the app settings.
-     * @allow (update) - Only admins can modify the app settings.
-     * @principle Allows public read access, but restricts writes to admins.
-     */
+    // App Settings: Read-only for everyone, write for admins.
     match /app_settings/general {
-      allow get: if true;
-      allow create, update, delete: if isAdmin();
+        allow read: if true;
+        allow write: if isAdmin();
     }
 
-    /**
-     * @description Settings for individual calculators and tools.
-     * @path /calculator_settings/{toolId}
-     * @allow (get, list) - Any user can read calculator settings.
-     * @allow (create, update, delete) - Only admins can manage calculator settings.
-     * @principle Allows public read access, but restricts writes to admins.
-     */
+    // Calculator Settings: Read-only for everyone, write for admins.
     match /calculator_settings/{toolId} {
-      allow get, list: if true;
-      allow create, update, delete: if isAdmin();
+        allow read: if true;
+        allow write: if isAdmin();
     }
 
-    /**
-     * @description User subscription data.
-     * @path /subscriptions/{subscriptionId}
-     * @allow (get, list) - Only admins can read subscription data.
-     * @allow (create, update, delete) - Only admins can manage subscription data.
-     * @principle Restricts access and modification of subscription data to admins only.
-     */
-    match /subscriptions/{subscriptionId} {
-        allow get, list, create, update, delete: if isAdmin();
-    }
-
-    /**
-     * @description Payment transaction history.
-     * @path /payments/{paymentId}
-     * @allow (get, list) - Only admins can read payment data.
-     * @allow (create, update, delete) - Only admins can manage payment data.
-     * @principle Restricts access and modification of payment data to admins only.
-     */
+    // Payments: Read for admins, read for user who owns it. Create for admins.
     match /payments/{paymentId} {
-        allow get, list, create, update, delete: if isAdmin();
+        allow create: if isAdmin();
+        allow read: if isAdmin() || resource.data.userId == request.auth.uid;
     }
 
-    // Rules for listing collections.
-    // Admins can list all users and all subscriptions for the dashboard.
-        match /users/{userId} {
-         allow list: if isAdmin();
-      }
-        match /subscriptions/{subscriptionId} {
-         allow list: if isAdmin();
+    // Subscriptions: Read for admins, read for user who owns it. Write for admins.
+    match /subscriptions/{subscriptionId} {
+        allow write: if isAdmin();
+        allow read: if isAdmin() || resource.data.userId == request.auth.uid;
+    }
+    
+    // Daily Metrics: Public read, authenticated write (for incrementing)
+    match /daily_metrics/{dateId} {
+      allow read: if true;
+      allow write: if request.auth != null;
     }
   }
 }
