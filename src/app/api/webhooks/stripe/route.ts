@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/headers';
-import { buffer } from 'micro';
 import Stripe from 'stripe';
 import { adminDb, adminAuth } from '@/firebase/admin';
 import { Timestamp as AdminTimestamp } from 'firebase-admin/firestore';
@@ -11,115 +10,62 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 
-async function getSubscriptionPrices() {
-    if (!adminDb) {
-        console.error("Firebase Admin SDK not initialized for price fetching.");
-        return { monthlyPrice: 15, yearlyPrice: 162 };
-    }
-    try {
-        const settingsDoc = await adminDb.collection('settings').doc('websiteSettings').get();
-        if (settingsDoc.exists) {
-            const monthlyPrice = settingsDoc.data()?.businessPlusMonthlyPrice;
-            if (monthlyPrice) {
-                return {
-                    monthlyPrice: monthlyPrice,
-                    yearlyPrice: parseFloat((monthlyPrice * 12 * 0.9).toFixed(2)),
-                };
-            }
-        }
-    } catch(e) {
-        console.error("Error fetching prices in webhook, using fallbacks:", e);
-    }
-    return { monthlyPrice: 15, yearlyPrice: 162 };
-}
-
 async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) {
   if (!adminDb) throw new Error('Firebase Admin SDK not initialized.');
 
-  const { monthlyPrice, yearlyPrice } = await getSubscriptionPrices();
-
-  const promotionPackages = [
-    { id: '7days', name: 'Сребърен план', durationDays: 7, price: 5.00 },
-    { id: '30days', name: 'Златен план', durationDays: 30, price: 15.00 },
-    { id: '90days', name: 'Диамантен план', durationDays: 90, price: 35.00 },
-    { id: 'business_plus_monthly', name: 'Glaura Бизнес+ (месечно)', price: monthlyPrice, durationDays: 30 },
-    { id: 'business_plus_yearly', name: 'Glaura Бизнес+ (годишно)', price: yearlyPrice, durationDays: 365 },
-  ];
-
-  const { businessId, packageId, userId, ownerName, ownerEmail } = session.metadata || {};
+  const { userId, interval } = session.metadata || {};
   
-  if (!packageId || !userId) {
-      console.error('Webhook Error: Missing packageId or userId in session metadata.', session.metadata);
+  if (!userId || !interval) {
+      console.error('Webhook Error: Missing userId or interval in session metadata.', session.metadata);
       return;
   }
 
-  const chosenPackage = promotionPackages.find(p => p.id === packageId);
-  if (!chosenPackage || !chosenPackage.durationDays || chosenPackage.price === undefined) {
-    console.error(`Webhook Error: Invalid packageId "${packageId}" or missing details.`);
-    return;
-  }
-  
   const userRef = adminDb.collection('users').doc(userId);
   const now = new Date();
   
-  if (packageId.includes('business_plus')) {
-    // Handle Business+ plan payment
-    const expiryDate = addDays(now, chosenPackage.durationDays);
-    const userUpdatePayload: { role: 'business+', stripeCustomerId?: string, businessPlusExpiresAt: string } = {
-        role: 'business+',
-        businessPlusExpiresAt: expiryDate.toISOString(),
-    };
-    if (session.customer && typeof session.customer === 'string') {
-        userUpdatePayload.stripeCustomerId = session.customer;
-    }
-    
-    await userRef.set(userUpdatePayload, { merge: true });
-    if (adminAuth) {
-        await adminAuth.setCustomUserClaims(userId, { role: 'business+' });
-    }
-    console.log(`Firestore: Successfully set user ${userId} to business+ role with expiry.`);
+  const durationDays = interval === 'year' ? 365 : 30;
+  const expiryDate = addDays(now, durationDays);
 
-  } else {
-    // Handle one-time salon promotion
-    if (!businessId) {
-      console.error('Webhook Error: Missing businessId for one-time promotion payment.', session.metadata);
-      return;
-    }
-    const expiryDate = addDays(now, chosenPackage.durationDays);
-    const newPromotion = {
-      isActive: true,
-      packageId: chosenPackage.id,
-      packageName: chosenPackage.name,
-      purchasedAt: AdminTimestamp.fromDate(now),
-      expiresAt: expiryDate.toISOString(),
-      paymentMethod: 'stripe',
-      transactionId: session.payment_intent as string,
-      type: 'one_time',
-    };
-    
-    const salonRef = adminDb.collection('salons').doc(businessId);
-    await salonRef.set({ promotion: newPromotion }, { merge: true });
-    console.log(`Firestore: Successfully activated one-time promotion for salon ${businessId}`);
-  }
-
-  // Universal payment logging
-  const salonName = session.metadata?.salonName || 'N/A';
-
-  await adminDb.collection('promotionsPayments').add({
+  const subscriptionData = {
     userId: userId,
-    ownerName: ownerName || 'N/A', // Save owner name
-    ownerEmail: ownerEmail || 'N/A', // Save owner email
-    businessId: businessId || null,
-    businessName: salonName,
-    promotionId: chosenPackage.id,
-    promotionDetails: chosenPackage.name,
-    amount: chosenPackage.price,
-    currency: 'eur',
-    status: 'completed',
-    paymentMethod: 'stripe',
-    transactionId: session.id,
-    createdAt: AdminTimestamp.fromMillis(session.created * 1000),
-    type: packageId.includes('business_plus') ? 'subscription_payment' : 'one_time',
+    planId: 'mateplus',
+    status: 'active',
+    startDate: AdminTimestamp.fromDate(now),
+    endDate: AdminTimestamp.fromDate(expiryDate),
+    stripeSubscriptionId: session.subscription, // Can be null for one-time payments
+    stripeCustomerId: session.customer,
+  };
+
+  // 1. Create a new subscription document
+  const subscriptionRef = await adminDb.collection('subscriptions').add(subscriptionData);
+  console.log(`Firestore: Created subscription ${subscriptionRef.id} for user ${userId}.`);
+
+  // 2. Update the user's role to 'mate+' and set expiry
+  const userUpdatePayload: { roleId: 'mate+', stripeCustomerId?: string, matePlusExpiresAt?: AdminTimestamp } = {
+      roleId: 'mate+',
+  };
+  if (session.customer && typeof session.customer === 'string') {
+      userUpdatePayload.stripeCustomerId = session.customer;
+  }
+  userUpdatePayload.matePlusExpiresAt = AdminTimestamp.fromDate(expiryDate);
+  
+  await userRef.set(userUpdatePayload, { merge: true });
+  
+  // 3. Set custom claims for Firebase Auth
+  if (adminAuth) {
+      await adminAuth.setCustomUserClaims(userId, { roleId: 'mate+' });
+  }
+  console.log(`Firestore: Successfully set user ${userId} to mate+ role.`);
+
+  // 4. Log the payment in the 'payments' collection
+  await adminDb.collection('payments').add({
+    userId: userId,
+    subscriptionId: subscriptionRef.id,
+    amount: session.amount_total, // amount_total is in the smallest currency unit (e.g., cents)
+    currency: session.currency,
+    status: 'succeeded',
+    createdDate: AdminTimestamp.fromMillis(session.created * 1000),
+    stripePaymentId: session.payment_intent,
   });
   console.log(`Firestore: Successfully logged payment for user ${userId}.`);
 }
@@ -148,8 +94,8 @@ export async function POST(req: NextRequest) {
         console.log(`Unhandled Stripe event type: ${event.type}`);
     }
     return NextResponse.json({ received: true }, { status: 200 });
-  } catch (error) {
+  } catch (error: any) {
      console.error('Error handling Stripe webhook event:', error);
-     return NextResponse.json({ received: true, error: 'Internal server error while handling webhook.' }, { status: 500 });
+     return NextResponse.json({ received: true, error: error.message || 'Internal server error while handling webhook.' }, { status: 500 });
   }
 }
