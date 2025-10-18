@@ -107,55 +107,13 @@ export default function AdminPage() {
 
   return (
     <div className="space-y-6">
-        <div className="grid gap-4 md:grid-cols-2">
-            <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">{t('totalUsers')}</CardTitle>
-                    <Users className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-2xl font-bold">
-                        {usersLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : totalUsers}
-                    </div>
-                     <p className="text-xs text-muted-foreground">{t('userCountDisabled')}</p>
-                </CardContent>
-            </Card>
-             <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">{t('activeSubscriptions')}</CardTitle>
-                    <Crown className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-2xl font-bold">
-                        {subsLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : activeSubscriptions}
-                    </div>
-                     <p className="text-xs text-muted-foreground">{t('activeSubscriptionsDesc')}</p>
-                </CardContent>
-            </Card>
-        </div>
-        <Card>
-            <CardHeader>
-                <CardTitle>{t('growthOverview')}</CardTitle>
-            </CardHeader>
-            <CardContent className="pl-2">
-                <ResponsiveContainer width="100%" height={350}>
-                    <BarChart data={chartData}>
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                        <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                        <Tooltip
-                            contentStyle={{
-                                background: "hsl(var(--background))",
-                                border: "1px solid hsl(var(--border))",
-                            }}
-                        />
-                        <Legend />
-                        <Bar dataKey="newUsers" fill="hsl(var(--primary))" name={t('newUsers')} radius={[4, 4, 0, 0]} />
-                        <Bar dataKey="subscriptions" fill="hsl(var(--secondary))" name={t('newSubscriptions')} radius={[4, 4, 0, 0]} />
-                    </BarChart>
-                </ResponsiveContainer>
-            </CardContent>
-        </Card>
+      <Alert>
+        <AlertCircle className="h-4 w-4" />
+        <AlertTitle>Welcome, Admin!</AlertTitle>
+        <AlertDescription>
+          Use the navigation on the left to manage users, content, and site settings.
+        </AlertDescription>
+      </Alert>
     </div>
   );
 }
