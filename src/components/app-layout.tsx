@@ -14,11 +14,11 @@ import {
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from './ui/button';
-import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info, Crown } from 'lucide-react';
+import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info, Crown, Users2 } from 'lucide-react';
 import { SidebarNav } from './sidebar-nav';
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
-import { doc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, increment, serverTimestamp } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter, usePathname } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
@@ -26,6 +26,8 @@ import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { cn } from '@/lib/utils';
 import { Badge } from './ui/badge';
+import React, { useEffect } from 'react';
+
 
 function AppLogo() {
   return (
@@ -68,10 +70,36 @@ function SiteBanners({ settings }: { settings: any }) {
 }
 
 const getInitials = (name: string) => {
+    if (!name) return "";
     const names = name.split(' ');
     const initials = names.map(n => n[0]).join('');
     return initials.toUpperCase();
 }
+
+
+function SiteStats() {
+  const firestore = useFirestore();
+  const today = new Date().toISOString().split('T')[0];
+  const dailyMetricsRef = useMemoFirebase(() => firestore ? doc(firestore, 'daily_metrics', today) : null, [firestore, today]);
+  const { data: dailyMetrics, isLoading } = useDoc(dailyMetricsRef);
+
+  const guestCount = dailyMetrics?.guests || 0;
+  const userCount = dailyMetrics?.users || 0;
+
+  return (
+    <div className="container mx-auto py-4">
+      <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
+        <div className="flex items-center gap-2">
+          <Users2 className="h-5 w-5" />
+          <span>
+            <span className="font-bold">{guestCount + userCount}</span> members online today (<span className="font-bold">{userCount}</span> users, <span className="font-bold">{guestCount}</span> guests)
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, isUserLoading } = useUser();
@@ -87,6 +115,35 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   const appSettingsRef = useMemoFirebase(() => firestore ? doc(firestore, 'app_settings', 'general') : null, [firestore]);
   const { data: appSettings } = useDoc(appSettingsRef);
+
+  useEffect(() => {
+    if (isUserLoading || !firestore) return;
+
+    const today = new Date().toISOString().split('T')[0];
+    const visitorKey = `last_visit_${today}`;
+    const lastVisit = localStorage.getItem(visitorKey);
+
+    if (!lastVisit) {
+      const metricRef = doc(firestore, 'daily_metrics', today);
+      const fieldToIncrement = user ? 'users' : 'guests';
+
+      getDoc(metricRef).then(docSnap => {
+        if (docSnap.exists()) {
+          setDoc(metricRef, { [fieldToIncrement]: increment(1) }, { merge: true });
+        } else {
+          setDoc(metricRef, {
+            id: today,
+            date: serverTimestamp(),
+            users: user ? 1 : 0,
+            guests: user ? 0 : 1,
+          });
+        }
+      });
+      
+      localStorage.setItem(visitorKey, 'true');
+    }
+
+  }, [isUserLoading, firestore, user]);
 
   const isAdmin = userProfile?.roleId === 'admin';
 
@@ -152,7 +209,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <Link href="/profile" className="w-full">
                 <Button variant="ghost" className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
                   <Avatar className="h-10 w-10">
-                    {user.photoURL && <AvatarImage src={user.photoURL} alt="User Avatar" />}
+                    {user.photoURL && <AvatarImage src={user.photoURL} alt={userProfile?.name || 'User Avatar'} />}
                     <AvatarFallback>
                       {userProfile?.name ? getInitials(userProfile.name) : <User />}
                     </AvatarFallback>
@@ -195,6 +252,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <main className="flex-1">
           {children}
         </main>
+        <SiteStats />
         <footer className="p-6 border-t">
           <div className="container mx-auto flex flex-col sm:flex-row justify-center items-center text-center text-sm text-muted-foreground gap-4">
             <p className="order-last sm:order-first">&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>

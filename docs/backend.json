@@ -390,6 +390,32 @@
         "endDate": { "type": "string", "format": "date-time", "description": "The end date of the current subscription period." }
       },
       "required": ["id", "userId", "planId", "status", "startDate", "endDate"]
+    },
+    "DailyMetric": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "DailyMetric",
+      "type": "object",
+      "description": "Tracks daily visitor metrics for the site.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for the daily metric, formatted as 'YYYY-MM-DD'."
+        },
+        "date": {
+          "type": "string",
+          "description": "The timestamp for when this metric record was created.",
+          "format": "date-time"
+        },
+        "guests": {
+          "type": "number",
+          "description": "The number of unique anonymous visitors for the day."
+        },
+        "users": {
+          "type": "number",
+          "description": "The number of unique logged-in visitors for the day."
+        }
+      },
+      "required": ["id", "date", "guests", "users"]
     }
   },
   "auth": {
@@ -441,8 +467,10 @@
     "/subscriptions/{subscriptionId}": {
       "schema": "Subscription",
       "description": "Stores user subscription information."
+    },
+    "/daily_metrics/{dateId}": {
+      "schema": "DailyMetric",
+      "description": "Stores daily visitor counts (users and guests)."
     }
   }
 }
-
-    
