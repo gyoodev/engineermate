@@ -154,23 +154,24 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 200%;
-    padding-bottom: 200%;
+    width: 150%;
+    padding-bottom: 150%;
     border-radius: 9999px;
     background: conic-gradient(
-      from 0deg,
-      transparent 0%, 
-      transparent 50%, 
-      hsl(var(--primary)) 95%, 
-      hsl(0 0% 100% / 0.3),
-      hsl(var(--primary)) 100%
+      from 90deg at 50% 50%,
+      hsl(var(--primary) / 0.8),
+      hsl(var(--primary)),
+      hsl(var(--primary) / 0.8),
+      transparent 50%
     );
     animation: spin 3s linear infinite;
     transform: translate(-50%, -50%);
-    z-index: -1;
+    z-index: 1;
   }
 
   .animated-pill-content {
     background-color: hsl(var(--background));
+    position: relative;
+    z-index: 2;
   }
 }
