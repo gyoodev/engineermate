@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
-import { adminDb } from '@/firebase/admin';
-import { getOrCreateStripeCustomer } from '@/lib/stripe';
+import { getFirebaseAdmin } from '@/firebase/admin';
 
 export async function POST(req: NextRequest) {
   let body;
@@ -16,11 +15,8 @@ export async function POST(req: NextRequest) {
   if (!userId || !interval || !['month', 'year'].includes(interval)) {
     return NextResponse.json({ error: 'A valid userId and interval (month/year) are required.' }, { status: 400 });
   }
-
-  if (!adminDb) {
-    console.error("Stripe API Error: Firebase Admin SDK not initialized.");
-    return NextResponse.json({ error: 'The server is not configured correctly.' }, { status: 503 });
-  }
+  
+  const { adminDb } = getFirebaseAdmin();
 
   try {
     const userRef = adminDb.collection('users').doc(userId);
@@ -48,9 +44,9 @@ export async function POST(req: NextRequest) {
       throw new Error(`Price for the ${interval}ly plan is not correctly configured.`);
     }
     
-    const customerId = await getOrCreateStripeCustomer(userId, userEmail, userRef);
+    const customerId = userSnap.data()?.stripeCustomerId;
     if (!customerId) {
-        throw new Error('Could not create or retrieve Stripe customer.');
+        throw new Error('Could not retrieve Stripe customer ID.');
     }
 
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:9002';

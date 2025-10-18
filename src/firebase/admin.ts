@@ -1,8 +1,6 @@
-
 import admin from 'firebase-admin';
-import { App, getApp, getApps, initializeApp } from 'firebase-admin/app';
-import { getAuth } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
+import { getAuth, Auth } from 'firebase-admin/auth';
+import { getFirestore, Firestore } from 'firebase-admin/firestore';
 
 const serviceAccount = {
   projectId: process.env.FIREBASE_PROJECT_ID,
@@ -10,39 +8,36 @@ const serviceAccount = {
   privateKey: (process.env.FIREBASE_PRIVATE_KEY || '').replace(/\\n/g, '\n'),
 };
 
-function getFirebaseAdminApp(): App {
-  if (getApps().length > 0) {
-    return getApp();
-  }
-
-  // In a deployed Google Cloud environment, credentials are discovered automatically.
-  // For local development, it falls back to the service account environment variables.
-  if (process.env.NODE_ENV === 'production' && !process.env.FIREBASE_PRIVATE_KEY) {
-      try {
-        return initializeApp();
-      } catch (error: any) {
-        console.error('Firebase admin initialization failed in production without explicit credentials:', error);
-        throw new Error('Firebase Admin SDK initialization failed in production.');
-      }
-  } else {
-    if (serviceAccount.projectId && serviceAccount.clientEmail && serviceAccount.privateKey) {
-        return initializeApp({
-            credential: admin.credential.cert(serviceAccount),
-        });
-    } else {
-        console.warn("Could not find explicit Firebase Admin credentials for non-production environment. Attempting default initialization.");
-        try {
-            return initializeApp();
-        } catch(e) {
-             console.error('Firebase admin initialization failed. Check your server environment and credentials (e.g. .env file).');
-             throw new Error('Firebase Admin SDK initialization failed.');
-        }
-    }
-  }
+interface FirebaseAdminServices {
+    adminDb: Firestore;
+    adminAuth: Auth;
 }
 
-const adminApp = getFirebaseAdminApp();
-const adminDb = getFirestore(adminApp);
-const adminAuth = getAuth(adminApp);
+// This function initializes and returns the Firebase Admin SDK services,
+// ensuring it only happens once.
+export function getFirebaseAdmin(): FirebaseAdminServices {
+  if (admin.apps.length > 0) {
+    const app = admin.apps[0]!;
+    return {
+      adminDb: getFirestore(app),
+      adminAuth: getAuth(app),
+    };
+  }
 
-export { adminDb, adminAuth };
+  // If no app is initialized, create a new one.
+  const credential =
+    serviceAccount.projectId &&
+    serviceAccount.clientEmail &&
+    serviceAccount.privateKey
+      ? admin.credential.cert(serviceAccount)
+      // In a deployed Google Cloud environment (like App Hosting),
+      // the SDK will automatically discover credentials.
+      : admin.credential.applicationDefault();
+
+  const app = admin.initializeApp({ credential });
+
+  return {
+    adminDb: getFirestore(app),
+    adminAuth: getAuth(app),
+  };
+}

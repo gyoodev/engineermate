@@ -1,7 +1,6 @@
-
-import { NextRequest, NextResponse } from 'next/headers';
+import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
-import { adminDb, adminAuth } from '@/firebase/admin';
+import { getFirebaseAdmin } from '@/firebase/admin';
 import { Timestamp as AdminTimestamp } from 'firebase-admin/firestore';
 import { addDays } from 'date-fns';
 
@@ -12,7 +11,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 
 async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) {
-  if (!adminDb) throw new Error('Firebase Admin SDK not initialized.');
+  const { adminDb, adminAuth } = getFirebaseAdmin();
 
   const { userId, interval } = session.metadata || {};
   
@@ -57,10 +56,8 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
   
   // 3. Set custom claims for Firebase Auth to grant immediate access
   try {
-    if (adminAuth) {
-        await adminAuth.setCustomUserClaims(userId, { roleId: 'mate+' });
-        console.log(`Firebase Auth: Successfully set custom claims for user ${userId} to mate+ role.`);
-    }
+    await adminAuth.setCustomUserClaims(userId, { roleId: 'mate+' });
+    console.log(`Firebase Auth: Successfully set custom claims for user ${userId} to mate+ role.`);
   } catch (claimError) {
       console.error(`Failed to set custom claims for user ${userId}:`, claimError);
       // This is a critical failure, but we don't want to fail the entire webhook.

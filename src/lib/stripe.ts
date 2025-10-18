@@ -1,6 +1,5 @@
-
 import Stripe from 'stripe';
-import { adminDb } from '@/firebase/admin';
+import { getFirebaseAdmin } from '@/firebase/admin';
 import { DocumentReference } from 'firebase-admin/firestore';
 
 export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
@@ -17,6 +16,7 @@ export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
  * @returns The Stripe Customer ID.
  */
 export const getOrCreateStripeCustomer = async (userId: string, email: string, userRef: DocumentReference): Promise<string | null> => {
+  const { adminDb } = getFirebaseAdmin();
   try {
     const userSnapshot = await userRef.get();
     const userData = userSnapshot.data();
