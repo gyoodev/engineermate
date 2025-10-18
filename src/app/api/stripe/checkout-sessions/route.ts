@@ -8,8 +8,8 @@ export async function POST(req: NextRequest) {
   try {
     const { userId, userEmail, interval } = await req.json();
 
-    if (!userId || !userEmail || !interval) {
-      return NextResponse.json({ error: 'Missing required parameters: userId, userEmail, interval' }, { status: 400 });
+    if (!userId || !userEmail || !interval || !['month', 'year'].includes(interval)) {
+      return NextResponse.json({ error: 'Missing or invalid required parameters: userId, userEmail, interval' }, { status: 400 });
     }
     
     const userRef = adminDb.collection('users').doc(userId);
@@ -29,12 +29,15 @@ export async function POST(req: NextRequest) {
     let amount;
     if (interval === 'month') {
         amount = appSettings.matePlusMonthlyPrice;
+        if (amount === undefined || typeof amount !== 'number' || amount <= 0) {
+            throw new Error(`Price for the monthly plan is not correctly configured.`);
+        }
     } else { // year
-        amount = appSettings.matePlusYearlyPrice * 0.9; // Apply 10% discount
-    }
-
-    if (amount === undefined || typeof amount !== 'number' || amount <= 0) {
-        throw new Error(`Price for the ${interval}ly plan is not correctly configured.`);
+        const yearlyPrice = appSettings.matePlusYearlyPrice;
+        if (yearlyPrice === undefined || typeof yearlyPrice !== 'number' || yearlyPrice <= 0) {
+             throw new Error(`Price for the yearly plan is not correctly configured.`);
+        }
+        amount = yearlyPrice * 0.9; // Apply 10% discount
     }
 
     const successUrl = 'https://engineermate.vercel.app/profile?session_id={CHECKOUT_SESSION_ID}';
