@@ -20,14 +20,8 @@ export async function POST(req: NextRequest) {
     }
     
     const appSettingsRef = adminDb.collection('app_settings').doc('general');
-    const appSettingsSnap = await appSettingsRef.get();
-    let appSettings = appSettingsSnap.data();
-
-    let productId = appSettings?.stripeProductId;
     
-    if (!productId) {
-        productId = await getOrCreateStripeProduct('Mate+ Plan', appSettingsRef);
-    }
+    const productId = await getOrCreateStripeProduct('Mate+ Plan', appSettingsRef);
     
     if (!productId) {
         throw new Error('Could not create or retrieve Stripe Product ID.');
