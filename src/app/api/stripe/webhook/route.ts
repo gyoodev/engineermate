@@ -81,8 +81,19 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
 }
 
 export async function POST(req: NextRequest) {
-  const buf = await req.text();
+  let buf;
+  try {
+    buf = await req.text();
+  } catch (error) {
+    console.error('Error reading request body:', error);
+    return NextResponse.json({ error: 'Could not read request body.' }, { status: 400 });
+  }
+
   const sig = req.headers.get('stripe-signature')!;
+
+  if (!sig) {
+    return NextResponse.json({ error: 'Missing Stripe signature.' }, { status: 400 });
+  }
 
   let event: Stripe.Event;
 
