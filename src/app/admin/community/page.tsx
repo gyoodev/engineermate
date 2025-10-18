@@ -246,6 +246,12 @@ function CategoryManager() {
     );
 }
 
+const getInitials = (name: string) => {
+    const names = name.split(' ');
+    const initials = names.map(n => n[0]).join('');
+    return initials.toUpperCase();
+}
+
 // Memoized component to fetch and display author details
 const AuthorCell = memo(({ authorId }: { authorId: string }) => {
     const firestore = useFirestore();
@@ -264,8 +270,10 @@ const AuthorCell = memo(({ authorId }: { authorId: string }) => {
     return (
         <div className="flex items-center gap-2">
             <Avatar className="h-6 w-6">
-                <AvatarImage src={`https://picsum.photos/seed/${authorId}/40/40`} />
-                <AvatarFallback>{author?.name?.charAt(0).toUpperCase() || 'U'}</AvatarFallback>
+                {author?.photoURL && <AvatarImage src={author.photoURL} />}
+                <AvatarFallback className="text-xs">
+                    {author?.name ? getInitials(author.name) : 'U'}
+                </AvatarFallback>
             </Avatar>
             <span>{author?.name || t('unknownUser')}</span>
         </div>

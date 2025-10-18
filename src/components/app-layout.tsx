@@ -22,7 +22,6 @@ import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter, usePathname } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
-import { AnimatedCodeIcon } from './animated-code-icon';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { cn } from '@/lib/utils';
@@ -66,6 +65,12 @@ function SiteBanners({ settings }: { settings: any }) {
             )}
         </>
     );
+}
+
+const getInitials = (name: string) => {
+    const names = name.split(' ');
+    const initials = names.map(n => n[0]).join('');
+    return initials.toUpperCase();
 }
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
@@ -147,9 +152,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <Link href="/profile" className="w-full">
                 <Button variant="ghost" className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
                   <Avatar className="h-10 w-10">
-                    <AvatarImage src={user.photoURL || `https://picsum.photos/seed/${user.uid}/100/100`} alt="User Avatar" />
+                    {user.photoURL && <AvatarImage src={user.photoURL} alt="User Avatar" />}
                     <AvatarFallback>
-                      <User />
+                      {userProfile?.name ? getInitials(userProfile.name) : <User />}
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
@@ -195,7 +200,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <p className="order-last sm:order-first">&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>
             <Button asChild variant="outline" size="sm" className="rounded-full">
               <a href="https://gkdev.org" target="_blank" rel="noopener noreferrer">
-                <AnimatedCodeIcon />
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="inline-block mr-1">
+                    <path d="M12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22C17.523 22 22 17.523 22 12C22 6.477 17.523 2 12 2ZM12.636 17.364L9.101 13.829C8.847 13.575 8.719 13.231 8.719 12.871C8.719 12.512 8.847 12.168 9.101 11.914L11.018 9.997C11.526 9.489 12.343 9.489 12.851 9.997L13.518 10.664C14.026 11.172 14.026 11.989 13.518 12.497L12.636 13.379L14.899 15.642C15.407 16.15 15.407 16.967 14.899 17.475L14.111 18.263C13.603 18.771 12.786 18.771 12.278 18.263L10.828 16.813L12.636 17.364ZM14.899 9.101L17.475 6.525C17.983 6.017 18.8 6.017 19.308 6.525L20.096 7.313C20.604 7.821 20.604 8.638 20.096 9.146L17.52 11.722L14.899 9.101Z" fill="currentColor"/>
+                </svg>
                 {t('developedBy')}
               </a>
             </Button>

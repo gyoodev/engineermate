@@ -248,6 +248,12 @@ const roleIconMap: { [key: string]: React.ElementType } = {
   admin: ShieldCheck,
 };
 
+const getInitials = (name: string) => {
+    const names = name.split(' ');
+    const initials = names.map(n => n[0]).join('');
+    return initials.toUpperCase();
+}
+
 function ThreadListItem({ thread }: { thread: any }) {
   const { user } = useUser();
   const firestore = useFirestore();
@@ -255,10 +261,8 @@ function ThreadListItem({ thread }: { thread: any }) {
   const { data: author } = useDoc(authorRef);
   
   const authorName = user && author ? (author.name || 'Loading...') : 'EngineerMate_User';
-  const authorInitial = user && author ? (author.name?.charAt(0) || 'U') : 'E';
-  const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
   const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : null;
-
+  const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
 
   return (
     <Link href={`/community/${thread.numericId}`} key={thread.id}>
@@ -267,8 +271,10 @@ function ThreadListItem({ thread }: { thread: any }) {
           <CardTitle className="text-lg">{thread.title}</CardTitle>
           <CardDescription className="flex items-center gap-2 pt-1">
             <Avatar className="h-5 w-5">
-              <AvatarImage src={(user && author) ? author.photoURL || `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
-              <AvatarFallback>{authorInitial}</AvatarFallback>
+              {author?.photoURL && <AvatarImage src={author.photoURL} />}
+              <AvatarFallback className="text-xs">
+                {author?.name ? getInitials(author.name) : 'EM'}
+              </AvatarFallback>
             </Avatar>
             <div className="flex items-center gap-1">
                 {RoleIcon && <RoleIcon className={cn("w-3.5 h-3.5", roleColorClass)} />}

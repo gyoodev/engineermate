@@ -37,6 +37,12 @@ const roleColorMap: { [key: string]: string } = {
   admin: 'text-destructive',
 };
 
+const getInitials = (name: string) => {
+    const names = name.split(' ');
+    const initials = names.map(n => n[0]).join('');
+    return initials.toUpperCase();
+}
+
 export default function ProfilePage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
@@ -105,9 +111,9 @@ export default function ProfilePage() {
           <Card>
             <CardContent className="pt-6 flex flex-col items-center text-center">
               <Avatar className="h-24 w-24 mb-4">
-                <AvatarImage src={user.photoURL || `https://picsum.photos/seed/${user.uid}/200/200`} alt={userProfile.name} />
-                <AvatarFallback>
-                  <User className="h-12 w-12" />
+                {user.photoURL && <AvatarImage src={user.photoURL} alt={userProfile.name} />}
+                <AvatarFallback className="text-3xl">
+                  {userProfile.name ? getInitials(userProfile.name) : <User className="h-12 w-12" />}
                 </AvatarFallback>
               </Avatar>
               <h2 className={cn("text-2xl font-bold font-headline", roleColorClass)}>{userProfile.name}</h2>

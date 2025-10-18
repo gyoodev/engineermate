@@ -125,6 +125,11 @@ const roleIconMap: { [key: string]: React.ElementType } = {
   admin: ShieldCheck,
 };
 
+const getInitials = (name: string) => {
+    const names = name.split(' ');
+    const initials = names.map(n => n[0]).join('');
+    return initials.toUpperCase();
+}
 
 function CommentItem({ comment, threadId }: { comment: any, threadId: string }) {
     const { user } = useUser();
@@ -135,10 +140,9 @@ function CommentItem({ comment, threadId }: { comment: any, threadId: string }) 
     const { data: author, isLoading } = useDoc(authorRef);
     
     const authorName = user && author ? (author.name || 'Loading...') : 'EngineerMate_User';
-    const authorInitial = user && author ? (author.name?.charAt(0) || 'U') : 'E';
+    const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : UserIcon;
     const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
     const roleName = user && author ? roleNameMap[author.roleId] || 'User' : 'Member';
-    const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : UserIcon;
 
 
     if (isLoading && user) {
@@ -164,8 +168,10 @@ function CommentItem({ comment, threadId }: { comment: any, threadId: string }) 
             <CardHeader className="flex-row gap-4 items-start justify-between">
                 <div className='flex items-center gap-4'>
                     <Avatar>
-                        <AvatarImage src={(user && author) ? author.photoURL || `https://picsum.photos/seed/${author?.id}/40/40` : ``} />
-                        <AvatarFallback>{authorInitial}</AvatarFallback>
+                        {author?.photoURL && <AvatarImage src={author.photoURL} />}
+                        <AvatarFallback>
+                            {author?.name ? getInitials(author.name) : 'EM'}
+                        </AvatarFallback>
                     </Avatar>
                     <div>
                         <p className={cn("font-semibold", roleColorClass)}>{authorName}</p>
@@ -328,7 +334,6 @@ export default function ThreadDetailPage() {
     };
 
     const authorName = user && author ? (author.name || 'Loading...') : 'EngineerMate_User';
-    const authorInitial = user && author ? (author.name?.charAt(0) || 'U') : 'E';
     const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
 
     
@@ -353,8 +358,10 @@ export default function ThreadDetailPage() {
                     <PageHeaderDescription>
                         <div className="flex items-center gap-2 pt-2">
                             <Avatar className="h-6 w-6">
-                                <AvatarImage src={(user && author && author.photoURL) || (user ? `https://picsum.photos/seed/${liveThread.authorId}/40/40` : '')} />
-                                <AvatarFallback>{authorInitial}</AvatarFallback>
+                                {author?.photoURL && <AvatarImage src={author.photoURL} />}
+                                <AvatarFallback className="text-xs">
+                                    {author?.name ? getInitials(author.name) : 'EM'}
+                                </AvatarFallback>
                             </Avatar>
                             <span>
                                 Started by <span className={cn('font-semibold', roleColorClass)}>{authorName}</span> on {liveThread.createdDate ? new Date(liveThread.createdDate.seconds * 1000).toLocaleDateString() : ''}

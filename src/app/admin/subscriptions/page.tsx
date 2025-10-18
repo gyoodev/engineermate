@@ -228,6 +228,12 @@ function EditSubscriptionDialog({ subscription, onOpenChange }: { subscription: 
   );
 }
 
+const getInitials = (name: string) => {
+    const names = name.split(' ');
+    const initials = names.map(n => n[0]).join('');
+    return initials.toUpperCase();
+}
+
 const UserCell = memo(({ userId }: { userId: string }) => {
     const firestore = useFirestore();
     const userRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', userId) : null, [firestore, userId]);
@@ -244,8 +250,10 @@ const UserCell = memo(({ userId }: { userId: string }) => {
     return (
         <div className="flex items-center gap-2">
             <Avatar className="h-6 w-6">
-                <AvatarImage src={`https://picsum.photos/seed/${userId}/40/40`} />
-                <AvatarFallback>{user?.name?.charAt(0).toUpperCase() || 'U'}</AvatarFallback>
+                {user?.photoURL && <AvatarImage src={user.photoURL} />}
+                <AvatarFallback className="text-xs">
+                    {user?.name ? getInitials(user.name) : 'U'}
+                </AvatarFallback>
             </Avatar>
             <span>{user?.name || 'Unknown User'}</span>
         </div>
