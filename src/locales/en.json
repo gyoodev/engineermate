@@ -557,7 +557,7 @@
         "user": "User",
         "plan": "Plan",
         "status": "Status",
-        "currentPeriod": "Current Period"
+        "endDate": "End Date"
       },
       "plans": {
         "mateplus": "Mate+"
@@ -568,7 +568,6 @@
         "past_due": "Past Due"
       },
       "actions": "Actions",
-      "viewDetails": "View Details",
       "cancelSubscription": "Cancel Subscription",
       "addSubscriptionButton": "Add Subscription",
       "dialog": {
@@ -578,9 +577,7 @@
       "form": {
         "userId": "User ID",
         "userIdPlaceholder": "Enter the user's ID to grant subscription",
-        "plan": "Plan",
         "duration": "Duration (Months)",
-        "status": "Status",
         "addButton": "Add Subscription"
       },
       "formErrors": {
@@ -595,23 +592,27 @@
         "errorDescription": "Could not create the subscription.",
         "cancelSuccessTitle": "Subscription Canceled",
         "cancelSuccessDescription": "The subscription has been successfully marked as canceled.",
-        "cancelErrorTitle": "Error Canceling Subscription"
+        "cancelErrorTitle": "Error Canceling Subscription",
+        "updateSuccessTitle": "Subscription Updated",
+        "updateSuccessDescription": "The subscription details have been saved.",
+        "updateErrorTitle": "Error Updating Subscription",
+        "updateErrorDescription": "Could not save the subscription details."
       },
       "errorLoadingTitle": "Error Loading Subscriptions",
       "errorLoadingDescription": "Could not load subscriptions. You may not have the required permissions.",
       "noSubscriptions": "No subscriptions to display.",
+      "noSubscriptionsInStatus": "No subscriptions with this status.",
       "permissionDenied": {
         "title": "Permission Denied",
         "description": "You do not have the required permissions to view this page."
       },
       "details": {
-        "title": "Subscription Details",
-        "description": "Detailed view of the user's subscription.",
-        "subscriptionId": "Subscription ID",
-        "plan": "Plan",
-        "status": "Status",
+        "editTitle": "Edit Subscription",
+        "editDescription": "Modify the details for user: {{userId}}.",
         "startDate": "Start Date",
-        "endDate": "End Date"
+        "endDate": "End Date",
+        "pickDate": "Pick a date",
+        "saveChanges": "Save Changes"
       },
       "cancelDialog": {
         "title": "Are you sure?",

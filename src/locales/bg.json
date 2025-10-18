@@ -557,18 +557,17 @@
                 "user": "Потребител",
                 "plan": "План",
                 "status": "Статус",
-                "currentPeriod": "Текущ период"
+                "endDate": "Крайна дата"
             },
             "plans": {
                 "mateplus": "Mate+"
             },
             "statuses": {
-                "active": "Активен",
-                "canceled": "Отказан",
-                "past_due": "Просрочен"
+                "active": "Активни",
+                "canceled": "Отказани",
+                "past_due": "Просрочени"
             },
             "actions": "Действия",
-            "viewDetails": "Виж детайли",
             "cancelSubscription": "Отмяна на абонамент",
             "addSubscriptionButton": "Добави абонамент",
             "dialog": {
@@ -578,9 +577,7 @@
             "form": {
                 "userId": "ID на потребител",
                 "userIdPlaceholder": "Въведете ID на потребителя, за да му дадете абонамент",
-                "plan": "План",
                 "duration": "Продължителност (месеци)",
-                "status": "Статус",
                 "addButton": "Добави абонамент"
             },
             "formErrors": {
@@ -595,23 +592,27 @@
                 "errorDescription": "Неуспешно създаване на абонамента.",
                 "cancelSuccessTitle": "Абонаментът е отменен",
                 "cancelSuccessDescription": "Абонаментът беше успешно маркиран като отменен.",
-                "cancelErrorTitle": "Грешка при отмяна на абонамент"
+                "cancelErrorTitle": "Грешка при отмяна на абонамент",
+                "updateSuccessTitle": "Абонаментът е актуализиран",
+                "updateSuccessDescription": "Детайлите на абонамента са запазени.",
+                "updateErrorTitle": "Грешка при актуализиране на абонамента",
+                "updateErrorDescription": "Неуспешно запазване на детайлите на абонамента."
             },
             "errorLoadingTitle": "Грешка при зареждане на абонаменти",
             "errorLoadingDescription": "Неуспешно зареждане на абонаменти. Може да нямате необходимите разрешения.",
             "noSubscriptions": "Няма абонаменти за показване.",
+            "noSubscriptionsInStatus": "Няма абонаменти с този статус.",
             "permissionDenied": {
                 "title": "Достъп отказан",
                 "description": "Нямате необходимите разрешения, за да видите тази страница."
             },
             "details": {
-                "title": "Детайли за абонамента",
-                "description": "Подробен преглед на абонамента на потребителя.",
-                "subscriptionId": "ID на абонамент",
-                "plan": "План",
-                "status": "Статус",
+                "editTitle": "Редактирай абонамент",
+                "editDescription": "Променете детайлите за потребител: {{userId}}.",
                 "startDate": "Начална дата",
-                "endDate": "Крайна дата"
+                "endDate": "Крайна дата",
+                "pickDate": "Изберете дата",
+                "saveChanges": "Запази промените"
             },
             "cancelDialog": {
                 "title": "Сигурни ли сте?",
