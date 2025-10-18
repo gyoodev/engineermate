@@ -5,9 +5,16 @@ import { getOrCreateStripeCustomer } from '@/lib/stripe';
 import { adminDb } from '@/firebase/admin';
 
 export async function POST(req: NextRequest) {
+  let body;
   try {
-    const { userId, interval } = await req.json();
+    body = await req.json();
+  } catch (error) {
+    return NextResponse.json({ error: 'Invalid or empty JSON body' }, { status: 400 });
+  }
 
+  const { userId, interval } = body || {};
+
+  try {
     if (!userId || !interval || !['month', 'year'].includes(interval)) {
       return NextResponse.json({ error: 'Missing or invalid required parameters: userId, interval' }, { status: 400 });
     }
@@ -48,8 +55,8 @@ export async function POST(req: NextRequest) {
         }
     }
 
-    const successUrl = 'https://engineermate.vercel.app/profile?session_id={CHECKOUT_SESSION_ID}';
-    const cancelUrl = 'https://engineermate.vercel.app/subscription';
+    const successUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/profile?session_id={CHECKOUT_SESSION_ID}`;
+    const cancelUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/subscription`;
 
     // Create a one-time payment session
     const session = await stripe.checkout.sessions.create({
@@ -82,7 +89,6 @@ export async function POST(req: NextRequest) {
   } catch (err: any) {
     console.error('Error creating checkout session:', err);
     const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred';
-    // Return a valid JSON error response
     return NextResponse.json({ error: 'Failed to create checkout session: ' + errorMessage }, { status: 500 });
   }
 }

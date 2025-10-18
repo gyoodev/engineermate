@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useMemoFirebase, useCollection, useDoc } from '@/firebase';
 import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
@@ -16,6 +16,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { loadStripe } from '@stripe/stripe-js';
+import { useSearchParams } from 'next/navigation';
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || '');
 
@@ -51,19 +52,19 @@ function CheckoutButton({ interval }: { interval: 'month' | 'year' }) {
                 body: JSON.stringify({ interval, userId: user.uid }),
             });
 
-            const textResponse = await res.text();
-            
             if (!res.ok) {
-                 try {
-                    const errorData = JSON.parse(textResponse);
-                    throw new Error(errorData.error || `Server responded with ${res.status}`);
+                const errorBody = await res.text();
+                let errorData;
+                try {
+                   errorData = JSON.parse(errorBody);
                 } catch (e) {
-                    // If parsing fails, it's not JSON, so just throw the raw text
-                    throw new Error(`An error occurred: ${textResponse}`);
+                   // Not a JSON response, use the raw text.
+                   throw new Error(errorBody || `Server responded with ${res.status}`);
                 }
+                throw new Error(errorData.error || `Server responded with ${res.status}`);
             }
             
-            const session = JSON.parse(textResponse);
+            const session = await res.json();
             if (!session.sessionId) {
                 throw new Error('Could not retrieve a session ID from the server.');
             }
@@ -94,19 +95,33 @@ function CheckoutButton({ interval }: { interval: 'month' | 'year' }) {
     );
 }
 
-export default function SubscriptionPage() {
+function SuccessDisplay() {
+    const { t } = useTranslation('subscription');
+    return (
+        <Alert variant="default" className="border-green-500">
+            <CheckCircle className="h-4 w-4 text-green-500" />
+            <AlertTitle>{t('success.title')}</AlertTitle>
+            <AlertDescription>
+                {t('success.description')} <Link href="/profile" className="underline font-bold">{t('success.profileLink')}</Link>.
+            </AlertDescription>
+        </Alert>
+    )
+}
+
+function SubscriptionPageContent() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const { t, lang } = useTranslation('subscription');
   const { toast } = useToast();
+  const searchParams = useSearchParams();
   const [isCanceling, setIsCanceling] = useState(false);
   
   const appSettingsRef = useMemoFirebase(() => firestore ? doc(firestore, 'app_settings', 'general') : null, [firestore]);
   const { data: appSettings, isLoading: isSettingsLoading } = useDoc(appSettingsRef);
 
-  const userSubscriptionQuery = useMemoFirebase(() => (user && firestore) ? query(collection(firestore, 'subscriptions'), where('userId', '==', user.uid)) : null, [user, firestore]);
+  const userSubscriptionQuery = useMemoFirebase(() => (user && firestore) ? query(collection(firestore, 'subscriptions'), where('userId', '==', user.uid), where('status', '==', 'active')) : null, [user, firestore]);
   const { data: subscriptions, isLoading: isSubscriptionLoading } = useCollection(userSubscriptionQuery);
-  const activeSubscription = subscriptions?.find(sub => sub.status === 'active');
+  const activeSubscription = subscriptions?.[0];
 
   const isLoading = isUserLoading || isSubscriptionLoading || isSettingsLoading;
   
@@ -164,6 +179,20 @@ export default function SubscriptionPage() {
                     </Button>
                 </AlertDescription>
             </Alert>
+        </div>
+    )
+  }
+
+  if (searchParams.get('session_id')) {
+    return (
+        <div className="container mx-auto px-4 py-8">
+             <PageHeader>
+                <PageHeaderTitle>
+                    <Crown className="w-8 h-8 mr-2 inline-block text-role-mateplus" />
+                    {t('title')}
+                </PageHeaderTitle>
+            </PageHeader>
+            <SuccessDisplay />
         </div>
     )
   }
@@ -296,4 +325,13 @@ export default function SubscriptionPage() {
         )}
     </div>
   );
+}
+
+
+export default function SubscriptionPage() {
+    return (
+        <React.Suspense fallback={<div className="container mx-auto px-4 py-8 flex justify-center items-center h-96"><Loader2 className="animate-spin h-10 w-10" /></div>}>
+            <SubscriptionPageContent />
+        </React.Suspense>
+    )
 }

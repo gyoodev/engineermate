@@ -35,7 +35,7 @@ export const getOrCreateStripeCustomer = async (userId: string, email: string, u
     });
 
     // Save the new customer ID to the user's document in Firestore.
-    await userRef.set({ stripeCustomerId: customer.id }, { merge: true });
+    await userRef.update({ stripeCustomerId: customer.id });
 
     return customer.id;
   } catch (error) {

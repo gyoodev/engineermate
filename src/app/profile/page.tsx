@@ -132,13 +132,17 @@ export default function ProfilePage() {
             <CardContent>
                 <p className="text-muted-foreground mb-4 text-sm">{t('subscription.currentPlan', { plan: roleNameMap[userProfile.roleId] || 'User' })}</p>
                 {userProfile.roleId !== 'mate+' && userProfile.roleId !== 'admin' && (
-                    <Button className="w-full">
+                    <Button className="w-full" asChild>
+                      <Link href="/subscription">
                         <Crown className="mr-2"/>
                         {t('subscription.upgrade')}
+                      </Link>
                     </Button>
                 )}
                  {userProfile.roleId === 'mate+' && (
-                    <Button variant="outline" className="w-full">{t('subscription.manage')}</Button>
+                    <Button variant="outline" className="w-full" asChild>
+                      <Link href="/subscription">{t('subscription.manage')}</Link>
+                    </Button>
                 )}
             </CardContent>
            </Card>

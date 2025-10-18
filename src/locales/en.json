@@ -960,6 +960,11 @@
       "power-factor": "Power Factor Correction Calculator",
       "pump-flow-efficiency": "Pump Flow & Efficiency Calculator",
       "adFree": "Ad-free experience"
+    },
+    "success": {
+        "title": "Payment Successful!",
+        "description": "Your subscription to Mate+ is now active. You can manage your subscription from your",
+        "profileLink": "profile page"
     }
   }
 }
