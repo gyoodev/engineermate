@@ -27,6 +27,8 @@ export async function POST(req: NextRequest) {
         throw new Error('Could not create or retrieve Stripe Product ID.');
     }
 
+    // Use the amount from the request body directly. This amount will be the
+    // final price (e.g., discounted yearly price) calculated on the client.
     const priceId = await createStripePrice(productId, amount, interval);
     if (!priceId) {
         throw new Error('Could not create Stripe Price.');
