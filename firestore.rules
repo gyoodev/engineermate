@@ -80,23 +80,16 @@ service cloud.firestore {
         allow read: if isAdmin() || resource.data.userId == request.auth.uid;
     }
     
-    // Daily Metrics: Public read, authenticated write (for incrementing)
-    match /daily_metrics/{dateId} {
-      allow read: if true;
-      allow write: if request.auth != null;
-    }
-    // Allow anyone to read and update the daily metrics for visitor counts.
-        // This is permissive but necessary for the client-side increment logic to work for guests.
-            match /daily_metrics/{dateId} {
-                    allow read, write: if true;
-            }
+    // Allow anyone to read the daily metrics for visitor counts.
+        match /daily_metrics/{dateId} {
+                allow read: if true;
+        }
 
-                // Default secure rules: Deny all reads/writes to other collections by default.
-                    // You should create more specific rules for other collections like 'users', 'community_threads', etc. as you build out features.
-                        match /{document=**} {
-                                allow read, write: if false;
-                        }
-                        
-            
+
+    // Default secure rules: Deny all reads/writes to other collections by default.
+    // You should create more specific rules for other collections like 'users', 'community_threads', etc. as you build out features.
+        match /{document=**} {
+          allow read, write: if false;
+      }
   }
 }
