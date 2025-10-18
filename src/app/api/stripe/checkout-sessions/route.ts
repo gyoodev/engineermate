@@ -6,10 +6,10 @@ import { adminDb } from '@/firebase/admin';
 
 export async function POST(req: NextRequest) {
   try {
-    const { amount, interval, userId, userEmail } = await req.json();
+    const { userId, userEmail, interval } = await req.json();
 
-    if (!userId || !userEmail || amount === undefined || !interval) {
-      return NextResponse.json({ error: 'Missing required parameters: userId, userEmail, amount, interval' }, { status: 400 });
+    if (!userId || !userEmail || !interval) {
+      return NextResponse.json({ error: 'Missing required parameters: userId, userEmail, interval' }, { status: 400 });
     }
     
     const userRef = adminDb.collection('users').doc(userId);
@@ -17,6 +17,24 @@ export async function POST(req: NextRequest) {
     
     if (!customerId) {
         throw new Error('Could not create or retrieve Stripe customer.');
+    }
+
+    const appSettingsSnap = await adminDb.collection('app_settings').doc('general').get();
+    const appSettings = appSettingsSnap.data();
+
+    if (!appSettings) {
+        throw new Error("App settings are not configured in the admin panel.");
+    }
+    
+    let amount;
+    if (interval === 'month') {
+        amount = appSettings.matePlusMonthlyPrice;
+    } else { // year
+        amount = appSettings.matePlusYearlyPrice * 0.9; // Apply 10% discount
+    }
+
+    if (amount === undefined || typeof amount !== 'number' || amount <= 0) {
+        throw new Error(`Price for the ${interval}ly plan is not correctly configured.`);
     }
 
     const successUrl = 'https://engineermate.vercel.app/profile?session_id={CHECKOUT_SESSION_ID}';
@@ -33,7 +51,7 @@ export async function POST(req: NextRequest) {
             currency: 'eur',
             product_data: {
               name: `EngineerMate Mate+ (${interval})`,
-              description: `One-time payment for ${interval === 'month' ? '1-month' : '1-year'} access to Mate+ features.`,
+              description: `One-time payment for access to Mate+ features.`,
             },
             unit_amount: Math.round(amount * 100), // Amount in cents
           },
@@ -42,10 +60,9 @@ export async function POST(req: NextRequest) {
       ],
       success_url: successUrl,
       cancel_url: cancelUrl,
-      // Pass the interval and user ID in metadata to be used by the webhook
       metadata: {
         firebaseUID: userId,
-        planInterval: interval, // 'month' or 'year'
+        planInterval: interval,
       }
     });
 
@@ -53,7 +70,6 @@ export async function POST(req: NextRequest) {
 
   } catch (err: any) {
     console.error('Error creating checkout session:', err);
-    // Add more detailed error logging
     const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred';
     return NextResponse.json({ error: 'Failed to create checkout session: ' + errorMessage }, { status: 500 });
   }

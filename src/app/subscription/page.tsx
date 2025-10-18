@@ -16,7 +16,6 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { loadStripe } from '@stripe/stripe-js';
-import { Elements } from '@stripe/react-stripe-js';
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || '');
 
@@ -31,7 +30,7 @@ const premiumFeatures = [
     'pump-flow-efficiency',
 ];
 
-function CheckoutForm({ amount, interval }: { amount: number; interval: 'month' | 'year' }) {
+function CheckoutButton({ interval }: { interval: 'month' | 'year' }) {
     const { user } = useUser();
     const [loading, setLoading] = useState(false);
     const { toast } = useToast();
@@ -49,7 +48,7 @@ function CheckoutForm({ amount, interval }: { amount: number; interval: 'month' 
             const res = await fetch('/api/stripe/checkout-sessions', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ amount, interval, userId: user.uid, userEmail: user.email }),
+                body: JSON.stringify({ interval, userId: user.uid, userEmail: user.email }),
             });
 
             if (!res.ok) {
@@ -82,7 +81,7 @@ function CheckoutForm({ amount, interval }: { amount: number; interval: 'month' 
     };
 
     return (
-        <Button onClick={handleCheckout} disabled={loading || !amount} className="w-full">
+        <Button onClick={handleCheckout} disabled={loading} className="w-full">
             {loading ? <Loader2 className="animate-spin" /> : t('upgrade.upgradeButton')}
         </Button>
     );
@@ -215,7 +214,6 @@ export default function SubscriptionPage() {
                 </CardFooter>
             </Card>
         ) : (
-            <Elements stripe={stripePromise}>
             <Tabs defaultValue="yearly" className="max-w-md mx-auto">
                 <TabsList className="grid w-full grid-cols-2">
                     <TabsTrigger value="monthly">{t('upgrade.monthlyTab')}</TabsTrigger>
@@ -246,7 +244,7 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                         <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <CheckoutForm amount={appSettings?.matePlusMonthlyPrice} interval="month" />
+                            <CheckoutButton interval="month" />
                         </CardFooter>
                     </Card>
                 </TabsContent>
@@ -287,12 +285,11 @@ export default function SubscriptionPage() {
                             </ul>
                         </CardContent>
                          <CardFooter className="flex-col items-center gap-4 pt-6">
-                            <CheckoutForm amount={discountedYearlyPrice} interval="year" />
+                            <CheckoutButton interval="year" />
                          </CardFooter>
                     </Card>
                 </TabsContent>
             </Tabs>
-            </Elements>
         )}
     </div>
   );
