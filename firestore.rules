@@ -219,5 +219,14 @@ service cloud.firestore {
     match /payments/{paymentId} {
         allow get, list, create, update, delete: if isAdmin();
     }
+
+    // Rules for listing collections.
+    // Admins can list all users and all subscriptions for the dashboard.
+        match /users/{userId} {
+         allow list: if isAdmin();
+      }
+        match /subscriptions/{subscriptionId} {
+         allow list: if isAdmin();
+    }
   }
 }
