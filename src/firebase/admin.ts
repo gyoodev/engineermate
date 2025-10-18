@@ -1,40 +1,39 @@
 
 import admin from 'firebase-admin';
-import { getAuth, Auth } from 'firebase-admin/auth';
-import { getFirestore, Firestore } from 'firebase-admin/firestore';
+import { getAuth } from 'firebase-admin/auth';
+import { getFirestore } from 'firebase-admin/firestore';
 
-interface FirebaseAdminServices {
-    adminDb: Firestore;
-    adminAuth: Auth;
-}
+if (!admin.apps.length) {
+  try {
+    // Try service-account from env
+    const projectId = process.env.FIREBASE_PROJECT_ID;
+    const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
+    const privateKeyRaw = process.env.FIREBASE_PRIVATE_KEY;
 
-let adminInstance: FirebaseAdminServices | null = null;
-
-// This singleton pattern ensures that the Firebase Admin SDK is initialized only once.
-function initializeAdmin() {
-  if (admin.apps.length > 0) {
-    const app = admin.apps[0]!;
-    return {
-      adminDb: getFirestore(app),
-      adminAuth: getAuth(app),
-    };
+    if (projectId && clientEmail && privateKeyRaw) {
+      const privateKey = privateKeyRaw.replace(/\\n/g, '\n');
+      admin.initializeApp({
+        credential: admin.credential.cert({
+          projectId,
+          clientEmail,
+          privateKey,
+        } as any),
+      });
+      console.log('Firebase admin initialized with service account.');
+    } else {
+      // Fallback to ADC (useful when running on GCP with default service account)
+      admin.initializeApp({
+        credential: admin.credential.applicationDefault(),
+      });
+      console.log('Firebase admin initialized with application default credentials.');
+    }
+  } catch (err: any) {
+    console.error('Firebase admin initialization error:', err);
+    if (err.code !== 'app/duplicate-app') {
+      throw new Error(`Firebase admin initialization failed: ${err.message}`);
+    }
   }
-
-  // If no app is initialized, initialize one.
-  // In a deployed Google Cloud environment (like App Hosting), the SDK will automatically
-  // discover credentials. For local development, it relies on GOOGLE_APPLICATION_CREDENTIALS
-  // or the Firebase Admin config environment variables.
-  const app = admin.initializeApp();
-  
-  return {
-    adminDb: getFirestore(app),
-    adminAuth: getAuth(app),
-  };
 }
 
-export function getFirebaseAdmin(): FirebaseAdminServices {
-  if (!adminInstance) {
-    adminInstance = initializeAdmin();
-  }
-  return adminInstance;
-}
+export const adminDb = getFirestore();
+export const adminAuth = getAuth();
