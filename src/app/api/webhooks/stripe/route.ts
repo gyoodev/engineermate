@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from 'next/headers';
 import Stripe from 'stripe';
 import { adminDb, adminAuth } from '@/firebase/admin';
@@ -17,18 +18,20 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
   
   if (!userId || !interval) {
       console.error('Webhook Error: Missing userId or interval in session metadata.', session.metadata);
+      // Return a successful response to Stripe to prevent retries for this malformed event.
       return;
   }
 
   const userRef = adminDb.collection('users').doc(userId);
   const now = new Date();
   
+  // Determine subscription duration based on the interval from metadata
   const durationDays = interval === 'year' ? 365 : 30;
   const expiryDate = addDays(now, durationDays);
 
   const subscriptionData = {
     userId: userId,
-    planId: 'mateplus',
+    planId: 'mateplus', // Hardcoded as this is the only plan
     status: 'active',
     startDate: AdminTimestamp.fromDate(now),
     endDate: AdminTimestamp.fromDate(expiryDate),
@@ -36,30 +39,32 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
     stripeCustomerId: session.customer,
   };
 
-  // 1. Create a new subscription document
+  // 1. Create a new subscription document in the 'subscriptions' collection
   const subscriptionRef = await adminDb.collection('subscriptions').add(subscriptionData);
   console.log(`Firestore: Created subscription ${subscriptionRef.id} for user ${userId}.`);
 
-  // 2. Update the user's role to 'mate+' and set expiry
+  // 2. Update the user's role to 'mate+' in the 'users' collection
   const userUpdatePayload: { roleId: 'mate+', stripeCustomerId?: string, matePlusExpiresAt?: AdminTimestamp } = {
       roleId: 'mate+',
   };
   if (session.customer && typeof session.customer === 'string') {
       userUpdatePayload.stripeCustomerId = session.customer;
   }
+  // Store an expiry date on the user document for quick checks if needed
   userUpdatePayload.matePlusExpiresAt = AdminTimestamp.fromDate(expiryDate);
   
   await userRef.set(userUpdatePayload, { merge: true });
   
-  // 3. Set custom claims for Firebase Auth
+  // 3. Set custom claims for Firebase Auth to grant immediate access
   try {
     if (adminAuth) {
         await adminAuth.setCustomUserClaims(userId, { roleId: 'mate+' });
+        console.log(`Firebase Auth: Successfully set custom claims for user ${userId} to mate+ role.`);
     }
-    console.log(`Firestore: Successfully set user ${userId} to mate+ role.`);
   } catch (claimError) {
       console.error(`Failed to set custom claims for user ${userId}:`, claimError);
-      // Decide if this should be a fatal error for the webhook or just logged.
+      // This is a critical failure, but we don't want to fail the entire webhook.
+      // The user might have to log out and log back in to see the changes.
   }
 
   // 4. Log the payment in the 'payments' collection
