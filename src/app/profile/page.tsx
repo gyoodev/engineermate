@@ -129,7 +129,7 @@ function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: any, on
       jobType: userProfile.jobType || undefined,
       area: userProfile.area || undefined,
       country: userProfile.country || undefined,
-      yearsOfExperience: userProfile.yearsOfExperience || undefined,
+      yearsOfExperience: userProfile.yearsOfExperience ?? '',
     },
   });
 
@@ -438,7 +438,7 @@ export default function ProfilePage() {
                     <DialogTrigger asChild>
                        <Button variant="outline">{t('settings.editProfile')}</Button>
                     </DialogTrigger>
-                    <EditProfileDialog userProfile={userProfile} onOpenChange={setIsEditDialogOpen} />
+                    {userProfile && <EditProfileDialog userProfile={userProfile} onOpenChange={setIsEditDialogOpen} />}
                 </Dialog>
                  <p className="text-sm text-muted-foreground">
                   {t('settings.editProfileDescription')}
