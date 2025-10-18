@@ -155,6 +155,7 @@ export default function RegisterPage() {
       .string()
       .min(6, { message: t('formErrors.passwordLength') }),
     confirmPassword: z.string(),
+    workplace: z.string().optional(),
     jobType: z.string({ required_error: t('formErrors.jobTypeRequired') }),
     area: z.string({ required_error: t('formErrors.areaRequired') }),
     country: z.string({ required_error: t('formErrors.countryRequired') }),
@@ -174,6 +175,7 @@ export default function RegisterPage() {
       email: '',
       password: '',
       confirmPassword: '',
+      workplace: '',
       acceptTerms: false,
     },
   });
@@ -192,6 +194,7 @@ export default function RegisterPage() {
         id: user.uid,
         name: values.name,
         email: values.email,
+        workplace: values.workplace,
         jobType: values.jobType,
         area: values.area,
         country: values.country,
@@ -277,6 +280,19 @@ export default function RegisterPage() {
                     <FormLabel>{t('confirmPassword')}</FormLabel>
                     <FormControl>
                       <Input type="password" placeholder="********" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="workplace"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('workplace')}</FormLabel>
+                    <FormControl>
+                      <Input placeholder={t('workplacePlaceholder')} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

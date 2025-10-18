@@ -20,6 +20,10 @@
           "description": "The user's email address.",
           "format": "email"
         },
+        "workplace": {
+          "type": "string",
+          "description": "The user's company or factory name."
+        },
         "jobType": {
           "type": "string",
           "description": "The user's job title or type of engineering role."

@@ -125,6 +125,7 @@ export default function ProfilePage() {
             </CardContent>
              <CardContent>
                 <div className="text-sm space-y-2 text-left">
+                    <p><strong>{t('workplace')}:</strong> {userProfile.workplace}</p>
                     <p><strong>{t('jobType')}:</strong> {userProfile.jobType}</p>
                     <p><strong>{t('areaOfExpertise')}:</strong> {userProfile.area}</p>
                     <p><strong>{t('country')}:</strong> {userProfile.country}</p>
