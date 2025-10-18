@@ -31,7 +31,6 @@ const settingsSchema = z.object({
     notificationMessage: z.string(),
     matePlusMonthlyPrice: z.coerce.number().optional(),
     matePlusYearlyPrice: z.coerce.number().optional(),
-    stripeProductId: z.string().optional(),
 });
 
 type SettingsFormValues = z.infer<typeof settingsSchema>;
@@ -65,7 +64,6 @@ export default function AdminSettingsPage() {
             notificationMessage: '',
             matePlusMonthlyPrice: 0,
             matePlusYearlyPrice: 0,
-            stripeProductId: '',
         },
     });
 
@@ -145,9 +143,6 @@ export default function AdminSettingsPage() {
                                 )} />
                                 <FormField control={form.control} name="matePlusYearlyPrice" render={({ field }) => (
                                     <FormItem><FormLabel>{t('subscription.yearlyPrice')}</FormLabel><FormControl><Input type="number" step="0.01" placeholder="e.g., 59.99" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
-                                )} />
-                                <FormField control={form.control} name="stripeProductId" render={({ field }) => (
-                                    <FormItem><FormLabel>{t('subscription.productId')}</FormLabel><FormControl><Input placeholder="prod_..." {...field} /></FormControl><FormMessage /></FormItem>
                                 )} />
                             </div>
                         </div>

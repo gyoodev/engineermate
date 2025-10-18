@@ -337,10 +337,6 @@
         "matePlusYearlyPrice": {
           "type": "number",
           "description": "The numeric price for the yearly Mate+ subscription (e.g., 59.99)."
-        },
-        "stripeProductId": {
-          "type": "string",
-          "description": "The Stripe Product ID for the 'Mate+ Plan'."
         }
       },
       "required": [
