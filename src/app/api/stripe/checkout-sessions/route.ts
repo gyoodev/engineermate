@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     // Create a one-time payment session
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
-      mode: 'payment', // Changed from 'subscription' to 'payment'
+      mode: 'payment',
       customer: customerId,
       line_items: [
         {
