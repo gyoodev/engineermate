@@ -43,9 +43,16 @@ export async function POST(req: NextRequest) {
       throw new Error(`Price for the ${interval}ly plan is not correctly configured.`);
     }
     
-    const customerId = userSnap.data()?.stripeCustomerId;
+    let customerId = userSnap.data()?.stripeCustomerId;
     if (!customerId) {
-        throw new Error('Could not retrieve Stripe customer ID.');
+        const customer = await stripe.customers.create({
+            email: userEmail,
+            metadata: {
+                firebaseUID: userId,
+            },
+        });
+        customerId = customer.id;
+        await userRef.update({ stripeCustomerId: customerId });
     }
 
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:9002';
@@ -54,17 +61,20 @@ export async function POST(req: NextRequest) {
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
-      mode: 'payment',
+      mode: 'subscription',
       customer: customerId,
       line_items: [
         {
           price_data: {
             currency: 'eur',
             product_data: {
-              name: `EngineerMate Mate+ (${interval})`,
-              description: `Full access to all premium features of EngineerMate for one ${interval}.`,
+              name: `EngineerMate Mate+`,
+              description: `Full access to all premium features of EngineerMate`,
             },
             unit_amount: Math.round(priceAmount * 100), // Convert to cents
+            recurring: {
+                interval: interval,
+            },
           },
           quantity: 1,
         },
@@ -73,7 +83,6 @@ export async function POST(req: NextRequest) {
       cancel_url,
       metadata: {
         userId,
-        interval,
       },
     });
 
