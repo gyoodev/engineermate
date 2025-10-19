@@ -22,6 +22,88 @@
           "errorDescription": "Възникна проблем при излизане от профила."
         }
     },
+    "community": {
+        "title": "Форум на общността",
+        "description": "Свържете се с колеги инженери, споделяйте диаграми и решавайте проблеми заедно.",
+        "startDiscussion": "Започнете нова дискусия",
+        "startDiscussionDescription": "Споделете знанията си или задайте въпрос на общността. Моля, публикувайте в подкатегория.",
+        "startDiscussionGuestTitle": "Гостите могат само да четат",
+        "startDiscussionGuestDescription": "Ако искате да започнете дискусия, моля",
+        "loginLink": "влезте в профила си",
+        "or": "или",
+        "registerLink": "се регистрирайте",
+        "noCategories": "Няма намерени категории в общността. Администратор трябва да ги създаде, преди да могат да се започват дискусии.",
+        "backToForum": "Обратно към главния форум",
+        "backToCategory": "Обратно към {{categoryName}}",
+        "categoryThreadsTitle": "{{categoryName}} Теми",
+        "noThreads": "Все още няма дискусии в тази категория.",
+        "form": {
+            "title": "Заглавие",
+            "titlePlaceholder": "Въведете описателно заглавие за вашата дискусия",
+            "category": "Категория",
+            "categoryPlaceholder": "Изберете категория за вашата тема",
+            "content": "Съдържание",
+            "contentPlaceholder": "Обяснете темата си в детайли...",
+            "submit": "Публикувай дискусия"
+        },
+        "toast": {
+            "authRequired": "Изисква се удостоверяване",
+            "authRequiredDescription": "Трябва да сте влезли, за да създадете тема.",
+            "successTitle": "Успех!",
+            "successDescription": "Вашата дискусия е публикувана.",
+            "errorTitle": "Грешка",
+            "errorDescription": "Неуспешно публикуване на вашата дискусия."
+        },
+        "latestPost": "Последна публикация:",
+        "newPost": "Нова",
+        "noNewPosts": "Няма нови публикации днес",
+        "thread": {
+            "backToCommunity": "Обратно към форума на общността",
+            "startedBy": "Започната от",
+            "onDate": "на",
+            "replyTitle": "Публикувай отговор",
+            "replyPlaceholder": "Напишете коментара си тук...",
+            "postReply": "Публикувай коментар",
+            "commentsTitle": "Коментари",
+            "noComments": "Все още няма коментари. Бъдете първият, който ще отговори!",
+            "guestReplyTitle": "Гостите могат само да четат",
+            "guestReplyDescription": "за да публикувате коментар.",
+            "reportThread": "Докладвай тема",
+            "reportComment": "Докладвай коментар",
+            "reportDialog": {
+                "title": "Докладвай съдържание",
+                "description": "Моля, изберете причина за докладване на този/тази {{contentType}}. Вашият доклад ще бъде прегледан от администратор.",
+                "reasonLabel": "Причина",
+                "reasonPlaceholder": "Изберете причина",
+                "reasons": {
+                    "spam": "Спам или реклама",
+                    "hateful": "Реч на омразата или тормоз",
+                    "inappropriate": "Неподходящо съдържание",
+                    "other": "Друго"
+                },
+                "submit": "Изпрати доклад"
+            },
+            "reportToast": {
+                "loginError": "Трябва да сте влезли, за да докладвате съдържание.",
+                "successTitle": "Докладът е изпратен",
+                "successDescription": "Благодарим ви, че помагате за безопасността на общността.",
+                "errorTitle": "Грешка",
+                "errorDescription": "Неуспешно изпращане на вашия доклад."
+            },
+            "like": "Харесай",
+            "likeError": "Трябва да сте влезли, за да харесате тема.",
+            "likeSuccess": "Харесахте тази тема.",
+            "views": "преглеждания",
+            "threadNotFound": "Темата не е намерена.",
+            "deletedUser": "Изтрит потребител",
+            "loadingUser": "Зареждане...",
+            "userRole": "Потребител",
+            "mateplusRole": "Mate+",
+            "adminRole": "Админ",
+            "memberRole": "Член",
+            "replying": "Отговаряне..."
+        }
+    },
     "calculators": {
       "title": "Инженерни калкулатори",
       "description": "Бързи и точни инструменти за ежедневните ви инженерни задачи.",
@@ -52,7 +134,15 @@
         "lubricationReminders": "Напомняния за смазване",
         "setAndManageSchedules": "Задаване и управление на графици",
         "inspectionChecklists": "Контролни листове за инспекция",
-        "standardizeInspections": "Стандартизиране на инспекциите"
+        "standardizeInspections": "Стандартизиране на инспекциите",
+        "pumpFlowAndEfficiency": "Дебит и ефективност на помпа",
+        "analyzePumpPerformance": "Анализ на производителността на помпата",
+        "bearingLife": "Живот на лагера (L10)",
+        "estimateBearingLifespan": "Оценка на живота на лагера",
+        "vibrationAnalysis": "Вибрационен анализ",
+        "identifyPotentialIssues": "Идентифициране на потенциални проблеми",
+        "shaftAlignment": "Центровка на валове",
+        "calculateAndCorrectMisalignment": "Изчисляване и коригиране на разместване"
     },
     "profile": {
         "title": "Потребителски профил",
@@ -991,3 +1081,5 @@
       }
     }
 }
+
+    

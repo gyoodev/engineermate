@@ -22,6 +22,88 @@
       "errorDescription": "There was a problem logging out."
     }
   },
+  "community": {
+    "title": "Community Forum",
+    "description": "Connect with fellow engineers, share diagrams, and solve problems together.",
+    "startDiscussion": "Start New Discussion",
+    "startDiscussionDescription": "Share your knowledge or ask a question to the community. Please post in a subcategory.",
+    "startDiscussionGuestTitle": "Guests can read only",
+    "startDiscussionGuestDescription": "If you want to start a discussion, please",
+    "loginLink": "login",
+    "or": "or",
+    "registerLink": "register",
+    "noCategories": "No community categories found. An administrator needs to create them before discussions can be started.",
+    "backToForum": "Back to Main Forum",
+    "backToCategory": "Back to {{categoryName}}",
+    "categoryThreadsTitle": "{{categoryName}} Threads",
+    "noThreads": "No discussions in this category yet.",
+    "form": {
+        "title": "Title",
+        "titlePlaceholder": "Enter a descriptive title for your discussion",
+        "category": "Category",
+        "categoryPlaceholder": "Select a category for your thread",
+        "content": "Content",
+        "contentPlaceholder": "Explain your topic in detail...",
+        "submit": "Post Discussion"
+    },
+    "toast": {
+        "authRequired": "Authentication required",
+        "authRequiredDescription": "You must be logged in to create a thread.",
+        "successTitle": "Success!",
+        "successDescription": "Your discussion has been posted.",
+        "errorTitle": "Error",
+        "errorDescription": "Could not post your discussion."
+    },
+    "latestPost": "Latest:",
+    "newPost": "New",
+    "noNewPosts": "No new posts today",
+    "thread": {
+        "backToCommunity": "Back to Community Forum",
+        "startedBy": "Started by",
+        "onDate": "on",
+        "replyTitle": "Post a Reply",
+        "replyPlaceholder": "Type your comment here.",
+        "postReply": "Post Comment",
+        "commentsTitle": "Comments",
+        "noComments": "No comments yet. Be the first to reply!",
+        "guestReplyTitle": "Guests can read only",
+        "guestReplyDescription": "to post a comment.",
+        "reportThread": "Report Thread",
+        "reportComment": "Report Comment",
+        "reportDialog": {
+            "title": "Report Content",
+            "description": "Please select a reason for reporting this {{contentType}}. Your report will be reviewed by an administrator.",
+            "reasonLabel": "Reason",
+            "reasonPlaceholder": "Select a reason",
+            "reasons": {
+                "spam": "Spam or Advertisement",
+                "hateful": "Hate Speech or Harassment",
+                "inappropriate": "Inappropriate Content",
+                "other": "Other"
+            },
+            "submit": "Submit Report"
+        },
+        "reportToast": {
+            "loginError": "You must be logged in to report content.",
+            "successTitle": "Report Submitted",
+            "successDescription": "Thank you for helping keep the community safe.",
+            "errorTitle": "Error",
+            "errorDescription": "Could not submit your report."
+        },
+        "like": "Like",
+        "likeError": "You need to be logged in to like a thread.",
+        "likeSuccess": "You liked this thread.",
+        "views": "views",
+        "threadNotFound": "Thread not found.",
+        "deletedUser": "Deleted User",
+        "loadingUser": "Loading...",
+        "userRole": "User",
+        "mateplusRole": "Mate+",
+        "adminRole": "Admin",
+        "memberRole": "Member",
+        "replying": "Replying..."
+    }
+  },
   "calculators": {
     "title": "Engineering Calculators",
     "description": "Quick and accurate tools for your daily engineering tasks.",
@@ -52,7 +134,15 @@
     "lubricationReminders": "Lubrication Reminders",
     "setAndManageSchedules": "Set and manage schedules",
     "inspectionChecklists": "Inspection Checklists",
-    "standardizeInspections": "Standardize inspections"
+    "standardizeInspections": "Standardize inspections",
+    "pumpFlowAndEfficiency": "Pump Flow & Efficiency",
+    "analyzePumpPerformance": "Analyze pump performance",
+    "bearingLife": "Bearing Life (L10)",
+    "estimateBearingLifespan": "Estimate bearing lifespan",
+    "vibrationAnalysis": "Vibration Analysis",
+    "identifyPotentialIssues": "Identify potential issues",
+    "shaftAlignment": "Shaft Alignment",
+    "calculateAndCorrectMisalignment": "Calculate and correct misalignment"
   },
   "profile": {
     "title": "User Profile",
@@ -992,3 +1082,5 @@
     }
   }
 }
+
+    
