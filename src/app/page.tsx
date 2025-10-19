@@ -77,9 +77,9 @@ export default function HomePage() {
     <div ref={mainContainerRef} className="container mx-auto px-4 py-8 opacity-0">
       <div ref={headerRef}>
         <PageHeader className="items-center text-center">
-          <PageHeaderTitle>
+          <PageHeaderTitle className="flex-col">
             {t('welcome')}
-            <span className="text-primary animate-glow ml-2">
+            <span className="text-primary animate-glow">
               {t('appName')}
             </span>
           </PageHeaderTitle>
