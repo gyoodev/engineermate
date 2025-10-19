@@ -154,17 +154,20 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 150%;
-    padding-bottom: 150%;
+    width: 200%;
+    padding-bottom: 200%;
     border-radius: 9999px;
     background: conic-gradient(
-      from 90deg at 50% 50%,
-      hsl(var(--primary) / 0.8),
-      hsl(var(--primary)),
-      hsl(var(--primary) / 0.8),
-      transparent 50%
+      from 180deg at 50% 50%,
+      transparent 0deg,
+      transparent 260deg,
+      hsl(var(--primary)) 270deg,
+      hsl(var(--primary)) 280deg,
+      transparent 290deg,
+      transparent 360deg
     );
     animation: spin 3s linear infinite;
+    transform-origin: center center;
     transform: translate(-50%, -50%);
     z-index: 1;
   }
