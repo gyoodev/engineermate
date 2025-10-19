@@ -1,15 +1,10 @@
 
 'use client';
 
+import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
 import {
   Calculator,
-  Bolt,
-  Cable,
-  Scaling,
-  Gauge,
-  Cpu,
-  Repeat,
-  Zap,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -20,23 +15,44 @@ import { calculators } from '@/lib/app-data';
 
 export default function HomePage() {
   const { t } = useTranslation('calculators');
+  const headerRef = useRef(null);
+  const gridRef = useRef(null);
+
+  useEffect(() => {
+    gsap.from(headerRef.current, {
+      duration: 0.8,
+      y: 30,
+      opacity: 0,
+      ease: 'power3.out',
+    });
+
+    gsap.from(gridRef.current.children, {
+      duration: 0.8,
+      y: 30,
+      opacity: 0,
+      stagger: 0.1,
+      ease: 'power3.out',
+      delay: 0.2,
+    });
+  }, []);
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <PageHeader className="animate__animated animate__fadeInUp">
-        <PageHeaderTitle>
-          <Calculator className="w-8 h-8 mr-2 inline-block" />
-          {t('title')}
-        </PageHeaderTitle>
-        <PageHeaderDescription>{t('description')}</PageHeaderDescription>
-      </PageHeader>
+      <div ref={headerRef}>
+        <PageHeader>
+          <PageHeaderTitle>
+            <Calculator className="w-8 h-8 mr-2 inline-block" />
+            {t('title')}
+          </PageHeaderTitle>
+          <PageHeaderDescription>{t('description')}</PageHeaderDescription>
+        </PageHeader>
+      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate__animated animate__fadeIn">
+      <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {calculators.map((calculator, index) => (
           <Link href={calculator.href} key={calculator.name}>
             <Card 
               className="hover:border-primary/80 hover:shadow-lg transition-all duration-300 cursor-pointer group"
-              style={{ animationDelay: `${index * 100}ms` }}
             >
               <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-lg font-medium">{t(calculator.name)}</CardTitle>
