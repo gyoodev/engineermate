@@ -199,14 +199,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <footer className="p-6 border-t">
           <div className="container mx-auto flex flex-col sm:flex-row justify-center items-center text-center text-sm text-muted-foreground gap-4">
             <p className="order-last sm:order-first">&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>
-            <div className="animated-pill rounded-full p-px">
-              <Button asChild variant="outline" size="sm" className="rounded-full animated-pill-content">
-                <a href="https://gkdev.org" target="_blank" rel="noopener noreferrer">
-                  <AnimatedCodeIcon />
-                  {t('developedBy')}
-                </a>
-              </Button>
-            </div>
+            <span className="inline-flex items-center gap-2">
+              <a href="https://gkdev.org" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                <AnimatedCodeIcon />
+                {t('developedBy')}
+              </a>
+            </span>
             <div className="flex gap-4">
               <Link href="/faq" className="hover:text-primary">{t('faq')}</Link>
               <Link href="/privacy" className="hover:text-primary">{t('privacyPolicy')}</Link>
