@@ -122,7 +122,11 @@
     "powerFactor": "Power Factor Correction",
     "improveSystemEfficiency": "Improve system efficiency",
     "plcTimerConverter": "PLC Timer Converter",
-    "convertPresetToDuration": "Convert timer preset to duration"
+    "convertPresetToDuration": "Convert timer preset to duration",
+    "resistorColorCode": "Resistor Color Code",
+    "readResistorValues": "Read values from color bands",
+    "seriesParallelCalculator": "Series/Parallel Calculator",
+    "calculateCombinedResistance": "Calculate combined R/C values"
   },
   "maintenance": {
     "title": "Maintenance Utilities",
@@ -142,7 +146,13 @@
     "vibrationAnalysis": "Vibration Analysis",
     "identifyPotentialIssues": "Identify potential issues",
     "shaftAlignment": "Shaft Alignment",
-    "calculateAndCorrectMisalignment": "Calculate and correct misalignment"
+    "calculateAndCorrectMisalignment": "Calculate and correct misalignment",
+    "torqueConverter": "Torque Converter",
+    "convertTorqueUnits": "Convert torque units (Nm, lbf·ft)",
+    "beltLengthCalculator": "Belt Length Calculator",
+    "calculateBeltLength": "Calculate belt length for two pulleys",
+    "thermalExpansion": "Thermal Expansion",
+    "calculateThermalExpansion": "Calculate linear thermal expansion"
   },
   "profile": {
     "title": "User Profile",
@@ -369,6 +379,60 @@
       "addShims": "Add Shims",
       "removeShims": "Remove Shims",
       "disclaimer": "This calculator is for vertical alignment only and assumes TIR readings. Consult professional alignment services for critical machinery."
+    },
+    "resistorColorCode": {
+      "title": "Resistor Color Code Calculator",
+      "description": "Determine the resistance value based on the selected color bands.",
+      "bands": "Number of Bands",
+      "band1": "1st Band (1st Digit)",
+      "band2": "2nd Band (2nd Digit)",
+      "band3": "3rd Band (Multiplier)",
+      "band4": "Tolerance",
+      "resistanceValue": "Resistance Value"
+    },
+    "seriesParallelCalculator": {
+      "title": "Series/Parallel Calculator",
+      "description": "Calculate the total resistance or capacitance for components in series or parallel.",
+      "componentType": "Component Type",
+      "resistor": "Resistor",
+      "capacitor": "Capacitor",
+      "configuration": "Configuration",
+      "series": "Series",
+      "parallel": "Parallel",
+      "values": "Component Values (comma-separated)",
+      "valuesPlaceholder": "e.g., 100, 220, 470",
+      "totalResistance": "Total Resistance",
+      "totalCapacitance": "Total Capacitance"
+    },
+    "torqueConverter": {
+        "title": "Torque Conversion Tool",
+        "description": "Convert between Newton-meters (Nm), pound-foot (lbf·ft), and kilogram-force meter (kgf·m).",
+        "value": "Value",
+        "fromUnit": "From",
+        "toUnit": "To",
+        "result": "Converted Value"
+    },
+    "beltLengthCalculator": {
+        "title": "Belt Length Calculator",
+        "description": "Calculate the required belt length for a two-pulley system.",
+        "pulley1Diameter": "Pulley 1 Diameter",
+        "pulley2Diameter": "Pulley 2 Diameter",
+        "centerDistance": "Center Distance Between Pulleys",
+        "beltLength": "Calculated Belt Length"
+    },
+    "thermalExpansion": {
+        "title": "Linear Thermal Expansion Calculator",
+        "description": "Calculate the change in length of a material due to a change in temperature.",
+        "initialLength": "Initial Length",
+        "tempChange": "Temperature Change (°C or °F)",
+        "material": "Material (Select for Coefficient)",
+        "customCoefficient": "Or Enter Custom Coefficient (α)",
+        "changeInLength": "Change in Length",
+        "materials": {
+            "steel": "Steel",
+            "aluminum": "Aluminum",
+            "copper": "Copper"
+        }
     }
   },
   "admin": {
@@ -1082,5 +1146,3 @@
     }
   }
 }
-
-    
