@@ -10,7 +10,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Torque, ArrowRightLeft } from 'lucide-react';
+import { RotateCw, ArrowRightLeft } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Button } from '@/components/ui/button';
 
@@ -66,7 +66,7 @@ export default function TorqueConverterPage() {
     <div className="container mx-auto px-4 py-8">
       <PageHeader>
         <PageHeaderTitle>
-          <Torque className="w-8 h-8 mr-2 inline-block" />
+          <RotateCw className="w-8 h-8 mr-2 inline-block" />
           {t('torqueConverter.title')}
         </PageHeaderTitle>
         <PageHeaderDescription>{t('torqueConverter.description')}</PageHeaderDescription>

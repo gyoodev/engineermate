@@ -18,7 +18,7 @@ import {
   Timer,
   Palette,
   Combine,
-  Torque,
+  RotateCw,
   Thermometer,
   Ruler,
 } from 'lucide-react';
@@ -44,7 +44,7 @@ export const maintenanceUtilities = [
   { name: 'motorRPMCalculator', icon: Zap, description: 'determineMotorSpeed', href: '/tools/motor-rpm' },
   { name: 'vibrationAnalysis', icon: Activity, description: 'identifyPotentialIssues', href: '/tools/vibration-analysis' },
   { name: 'shaftAlignment', icon: GitCommitHorizontal, description: 'calculateAndCorrectMisalignment', href: '/tools/shaft-alignment' },
-  { name: 'torqueConverter', icon: Torque, description: 'convertTorqueUnits', href: '/tools/torque-converter' },
+  { name: 'torqueConverter', icon: RotateCw, description: 'convertTorqueUnits', href: '/tools/torque-converter' },
   { name: 'beltLengthCalculator', icon: Ruler, description: 'calculateBeltLength', href: '/tools/belt-length-calculator' },
   { name: 'thermalExpansion', icon: Thermometer, description: 'calculateThermalExpansion', href: '/tools/thermal-expansion' },
   { name: 'lubricationReminders', icon: BellRing, description: 'setAndManageSchedules', href: '#' },
