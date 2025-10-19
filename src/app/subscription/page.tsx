@@ -23,9 +23,9 @@ const premiumFeatures = [
     'barcode-scanner',
     'vibration-analysis',
     'shaft-alignment',
-    'bearing-life',
     'power-factor',
-    'pump-flow-efficiency',
+    'all-calculators',
+    'ad-free',
 ];
 
 export default function SubscriptionPage() {
@@ -147,10 +147,6 @@ export default function SubscriptionPage() {
                                 <span>{t(`features.${feature}`)}</span>
                             </li>
                         ))}
-                         <li className="flex items-center gap-2 text-muted-foreground">
-                            <XCircle className="h-5 w-5 text-muted-foreground/50" />
-                            <span>{t('features.adFree')}</span>
-                        </li>
                     </ul>
                 </CardContent>
                  <CardFooter className="flex-col items-center gap-4 pt-6">
