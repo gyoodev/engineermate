@@ -15,29 +15,35 @@ import { electricalCalculators } from '@/lib/app-data';
 
 export default function ElectricalPage() {
   const { t } = useTranslation('calculators');
+  const mainContainerRef = useRef(null);
   const headerRef = useRef(null);
   const gridRef = useRef(null);
 
   useEffect(() => {
-    gsap.from(headerRef.current, {
-      duration: 0.8,
-      y: 30,
-      opacity: 0,
-      ease: 'power3.out',
-    });
+    const ctx = gsap.context(() => {
+      gsap.to(mainContainerRef.current, { autoAlpha: 1, duration: 0.5 });
+      gsap.from(headerRef.current, {
+        duration: 0.8,
+        y: 30,
+        autoAlpha: 0,
+        ease: 'power3.out',
+        delay: 0.2
+      });
 
-    gsap.from(gridRef.current.children, {
-      duration: 0.8,
-      y: 30,
-      opacity: 0,
-      stagger: 0.1,
-      ease: 'power3.out',
-      delay: 0.2,
-    });
+      gsap.from(gridRef.current.children, {
+        duration: 0.8,
+        y: 30,
+        autoAlpha: 0,
+        stagger: 0.1,
+        ease: 'power3.out',
+        delay: 0.4,
+      });
+    }, mainContainerRef);
+    return () => ctx.revert();
   }, []);
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div ref={mainContainerRef} className="container mx-auto px-4 py-8 opacity-0">
       <div ref={headerRef}>
         <PageHeader>
           <PageHeaderTitle>
