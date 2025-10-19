@@ -84,11 +84,15 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Equipment",
       "type": "object",
-      "description": "Represents a piece of equipment tracked in the equipment database.",
+      "description": "Represents a piece of equipment tracked in a user's equipment database.",
       "properties": {
         "id": {
           "type": "string",
           "description": "Unique identifier for the Equipment entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who owns this equipment entry."
         },
         "name": {
           "type": "string",
@@ -118,14 +122,29 @@
         "location": {
           "type": "string",
           "description": "The physical location of the equipment."
+        },
+        "maintenancePeriods": {
+          "type": "string",
+          "description": "Information on required maintenance intervals (e.g., 'Every 6 months')."
+        },
+        "lubricants": {
+          "type": "string",
+          "description": "Details about the lubricants used for this equipment."
+        },
+        "maintenanceParts": {
+          "type": "string",
+          "description": "A list of regular maintenance parts."
+        },
+        "criticalParts": {
+          "type": "string",
+          "description": "A list of critical spare parts to have on hand."
         }
       },
       "required": [
         "id",
+        "userId",
         "name",
-        "type",
-        "manufacturer",
-        "model"
+        "type"
       ]
     },
     "CommunityThread": {
@@ -402,13 +421,13 @@
       "schema": "UserProfile",
       "description": "Stores user profile data."
     },
+    "/users/{userId}/equipment/{equipmentId}": {
+      "schema": "Equipment",
+      "description": "Stores equipment data for a specific user."
+    },
     "/roles/{roleId}": {
       "schema": "UserRole",
       "description": "Stores user roles (User, Mate+, Admin)."
-    },
-    "/equipment/{equipmentId}": {
-      "schema": "Equipment",
-      "description": "Stores equipment data."
     },
     "/community_threads/{threadId}": {
       "schema": "CommunityThread",

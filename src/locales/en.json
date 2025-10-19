@@ -105,7 +105,7 @@
     }
   },
   "calculators": {
-    "title": "Engineering Calculators",
+    "title": "Electrical Engineering",
     "description": "Quick and accurate tools for your daily engineering tasks.",
     "ohmsLaw": "Ohm's Law",
     "voltageCurrentResistance": "Voltage, current & resistance",
@@ -815,8 +815,8 @@
   "equipment": {
     "title": "Equipment Database",
     "description": "Manage and track all your equipment in one centralized location.",
-    "allEquipment": "All Equipment",
-    "allEquipmentDescription": "A list of all registered equipment.",
+    "allEquipment": "My Equipment",
+    "allEquipmentDescription": "A list of all your registered equipment.",
     "scanQr": "Scan QR",
     "generateReport": "Generate Report",
     "addEquipment": "Add Equipment",
@@ -825,14 +825,18 @@
       "id": "Equipment ID",
       "name": "Name",
       "type": "Type",
-      "lastMaintenance": "Last Maintenance",
-      "status": "Status",
+      "manufacturer": "Manufacturer",
+      "model": "Model",
       "actions": "Actions"
     },
-    "statuses": {
-      "Operational": "Operational",
-      "Warning": "Warning",
-      "MaintenanceDue": "Maintenance Due"
+    "noEquipment": {
+      "title": "Welcome to Your Equipment Database!",
+      "description": "You haven't added any equipment yet. Click the 'Add Equipment' button to start building your inventory."
+    },
+    "loginRequired": {
+      "title": "Login to View Your Equipment",
+      "description": "Please log in to manage your personal equipment database.",
+      "loginButton": "Login"
     }
   },
   "faq": {
