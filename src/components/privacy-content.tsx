@@ -63,7 +63,13 @@ export function PrivacyContent() {
             <section>
                 <h2 className="text-2xl font-semibold text-foreground mb-2">{t('section8_title')}</h2>
                 <p>
-                    {t('section8_content')} <Link href="/contact" className="text-primary hover:underline">{t('contactUs')}</Link>.
+                    {t('section8_content')}
+                </p>
+            </section>
+            <section>
+                <h2 className="text-2xl font-semibold text-foreground mb-2">{t('section9_title')}</h2>
+                <p>
+                    {t('section9_content')}
                 </p>
             </section>
         </div>

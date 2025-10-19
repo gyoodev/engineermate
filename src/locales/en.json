@@ -23,7 +23,7 @@
     }
   },
   "home": {
-    "welcome": "Welcome to ",
+    "welcome": "Welcome to",
     "appName": "EngineerMate",
     "description": "Your all-in-one partner for engineering challenges. Access calculators, maintenance utilities, a reference library, and a community of experts.",
     "login": "Login",
@@ -1044,11 +1044,12 @@
     "stripePrivacyPolicy": "Stripe's Privacy Policy",
     "section6_title": "6. Data Security",
     "section6_content": "We use administrative, technical, and physical security measures to help protect your personal information. While we have taken reasonable steps to secure the personal information you provide to us, please be aware that despite our efforts, no security measures are perfect or impenetrable.",
-    "section7_title": "7. Changes to This Policy",
-    "section7_content": "We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. You are advised to review this Privacy Policy periodically for any changes.",
-    "section8_title": "8. Contact Us",
-    "section8_content": "If you have any questions about this Privacy Policy, please",
-    "contactUs": "contact us"
+    "section7_title": "7. Third-Party Links",
+    "section7_content": "Our application may contain links to other websites that are not operated by us. If you click on a third-party link, you will be directed to that third party's site. We strongly advise you to review the Privacy Policy of every site you visit.",
+    "section8_title": "8. Changes to This Policy",
+    "section8_content": "We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. You are advised to review this Privacy Policy periodically for any changes.",
+    "section9_title": "9. Contact Us",
+    "section9_content": "If you have any questions about this Privacy Policy, please contact us via our contact page."
   },
   "terms": {
     "title": "Terms of Use",
@@ -1056,7 +1057,10 @@
     "section1_title": "1. Acceptance of Terms",
     "section1_content": "By accessing and using EngineerMate (the \"Service\"), you accept and agree to be bound by the terms and provision of this agreement.",
     "section2_title": "2. User Conduct",
-    "section2_content": "You agree not to use the Service to post any content that is unlawful, harmful, threatening, abusive, harassing, defamatory, vulgar, obscene, or otherwise objectionable. You are responsible for all content you post in the community forums.",
+    "section2_content_p1": "You agree not to use the Service to post any content that is unlawful, harmful, threatening, abusive, harassing, defamatory, vulgar, obscene, or otherwise objectionable. You are responsible for all content you post in the community forums.",
+    "section2_list_item1": "Do not impersonate any person or entity.",
+    "section2_list_item2": "Do not post any unsolicited or unauthorized advertising, promotional materials, or any other form of solicitation.",
+    "section2_list_item3": "Do not infringe upon the intellectual property rights of others.",
     "section3_title": "3. Subscriptions and Payments",
     "section3_content_p1": "Our 'Mate+' subscription is offered on a monthly or yearly basis. Payments are processed as one-time transactions for the chosen period through our third-party payment processor, Stripe. By purchasing a subscription, you agree to pay the fees specified for that plan.",
     "section3_content_p2": "All payments are final and non-refundable, except as required by law. Your access to premium features will be granted upon successful payment and will last for the duration of the purchased term (e.g., one month or one year). We do not offer automatic renewals; you will need to purchase a new subscription period to continue access.",
@@ -1067,8 +1071,12 @@
     "section5_content": "The tools, calculators, and AI-generated information provided on EngineerMate are for informational and estimation purposes only. They are not a substitute for professional engineering judgment, physical measurements, or manufacturer specifications. We make no warranties regarding the accuracy, reliability, or completeness of any information provided. You agree that your use of the Service is at your sole risk and you are responsible for verifying all results.",
     "section6_title": "6. Limitation of Liability",
     "section6_content": "In no event shall EngineerMate, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the Service.",
-    "section7_title": "7. Changes to Terms",
-    "section7_content": "We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will provide notice of any changes by posting the new Terms of Use on this page."
+    "section7_title": "7. Termination",
+    "section7_content": "We may terminate or suspend your account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms. Upon termination, your right to use the Service will immediately cease.",
+    "section8_title": "8. Governing Law",
+    "section8_content": "These Terms shall be governed and construed in accordance with the laws of the jurisdiction in which our company is based, without regard to its conflict of law provisions.",
+    "section9_title": "9. Changes to Terms",
+    "section9_content": "We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will provide notice of any changes by posting the new Terms of Use on this page."
   },
   "mateplus": {
     "title": "Mate+ Premium Tools",
