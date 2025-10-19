@@ -4,7 +4,7 @@ import * as React from "react"
 import * as ToastPrimitives from "@radix-ui/react-toast"
 import { cva, type VariantProps } from "class-variance-authority"
 import { X } from "lucide-react"
-
+import { Progress } from "@/components/ui/progress"
 import { cn } from "@/lib/utils"
 
 const ToastProvider = ToastPrimitives.Provider
@@ -45,12 +45,39 @@ const Toast = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof ToastPrimitives.Root> &
     VariantProps<typeof toastVariants>
 >(({ className, variant, ...props }, ref) => {
+  const [progress, setProgress] = React.useState(100);
+
+  React.useEffect(() => {
+    if (props.duration) {
+      const interval = setInterval(() => {
+        setProgress(prev => {
+          const newProgress = prev - 100 / (props.duration! / 100);
+          if (newProgress <= 0) {
+            clearInterval(interval);
+            return 0;
+          }
+          return newProgress;
+        });
+      }, 100);
+
+      return () => clearInterval(interval);
+    }
+  }, [props.duration]);
+  
   return (
     <ToastPrimitives.Root
       ref={ref}
       className={cn(toastVariants({ variant }), className)}
       {...props}
-    />
+    >
+      <div className="flex-1">{props.children}</div>
+       {props.duration && (
+        <Progress
+          value={progress}
+          className="absolute bottom-0 left-0 h-1 w-full bg-transparent"
+        />
+      )}
+    </ToastPrimitives.Root>
   )
 })
 Toast.displayName = ToastPrimitives.Root.displayName
