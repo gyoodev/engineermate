@@ -78,7 +78,7 @@ export default function HomePage() {
       <div ref={headerRef}>
         <PageHeader className="items-center text-center">
           <PageHeaderTitle>
-            {t('title')}
+            {t('welcome')} <span className="text-primary">EngineerMate</span>
           </PageHeaderTitle>
           <PageHeaderDescription>{t('description')}</PageHeaderDescription>
              {!user && (
