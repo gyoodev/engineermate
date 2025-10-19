@@ -23,7 +23,7 @@ export default function HomePage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <PageHeader>
+      <PageHeader className="animate__animated animate__fadeInUp">
         <PageHeaderTitle>
           <Calculator className="w-8 h-8 mr-2 inline-block" />
           {t('title')}
@@ -31,10 +31,13 @@ export default function HomePage() {
         <PageHeaderDescription>{t('description')}</PageHeaderDescription>
       </PageHeader>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {calculators.map((calculator) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate__animated animate__fadeIn">
+        {calculators.map((calculator, index) => (
           <Link href={calculator.href} key={calculator.name}>
-            <Card className="hover:border-primary/80 hover:shadow-lg transition-all duration-300 cursor-pointer group">
+            <Card 
+              className="hover:border-primary/80 hover:shadow-lg transition-all duration-300 cursor-pointer group"
+              style={{ animationDelay: `${index * 100}ms` }}
+            >
               <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-lg font-medium">{t(calculator.name)}</CardTitle>
                 <calculator.icon className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
