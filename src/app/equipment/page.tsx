@@ -290,23 +290,6 @@ export default function EquipmentPage() {
         </Alert>
       ) : (
         <>
-        <Dialog open={openAdd} onOpenChange={(isOpen) => { if(!isOpen) setSelectedEquipment(null); setOpenAdd(isOpen); }}>
-          <DialogContent className="max-w-3xl">
-            <DialogHeader>
-              <DialogTitle>{selectedEquipment?.id ? 'Edit Equipment' : 'Add New Equipment'}</DialogTitle>
-              <DialogDescription>Fill in the details for your equipment.</DialogDescription>
-            </DialogHeader>
-            <EquipmentForm equipment={selectedEquipment} onFormSubmit={handleFormSubmit}/>
-          </DialogContent>
-        </Dialog>
-
-        <Dialog open={openScan} onOpenChange={setOpenScan}>
-            <DialogContent>
-                <DialogHeader><DialogTitle>Scan Barcode to Add</DialogTitle></DialogHeader>
-                <BarcodeScanner onScan={handleScanAdd} />
-            </DialogContent>
-        </Dialog>
-        
         <Dialog open={!!selectedEquipment && !openAdd} onOpenChange={(isOpen) => { if(!isOpen) setSelectedEquipment(null) }}>
           <DialogContent className="max-w-2xl">
             <DialogHeader>
@@ -347,7 +330,12 @@ export default function EquipmentPage() {
                 <DialogTrigger asChild>
                   <Button variant="outline" size="sm"><QrCode /> {t('scanQr')}</Button>
                 </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader><DialogTitle>Scan Barcode to Add</DialogTitle></DialogHeader>
+                  <BarcodeScanner onScan={handleScanAdd} />
+                </DialogContent>
               </Dialog>
+
               <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                       <Button variant="outline" size="sm"><FileText /> {t('generateReport')}</Button>
@@ -359,9 +347,19 @@ export default function EquipmentPage() {
                       <DropdownMenuItem onClick={exportPDF}><FileText className="mr-2 h-4 w-4"/>Export as PDF</DropdownMenuItem>
                   </DropdownMenuContent>
               </DropdownMenu>
-              <DialogTrigger asChild>
-                <Button size="sm" onClick={() => setOpenAdd(true)}><PlusCircle /> {t('addEquipment')}</Button>
-              </DialogTrigger>
+
+              <Dialog open={openAdd} onOpenChange={(isOpen) => { if(!isOpen) setSelectedEquipment(null); setOpenAdd(isOpen); }}>
+                <DialogTrigger asChild>
+                  <Button size="sm"><PlusCircle /> {t('addEquipment')}</Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-3xl">
+                  <DialogHeader>
+                    <DialogTitle>{selectedEquipment?.id ? 'Edit Equipment' : 'Add New Equipment'}</DialogTitle>
+                    <DialogDescription>Fill in the details for your equipment.</DialogDescription>
+                  </DialogHeader>
+                  <EquipmentForm equipment={selectedEquipment} onFormSubmit={handleFormSubmit}/>
+                </DialogContent>
+              </Dialog>
             </div>
           </CardHeader>
           <CardContent>
@@ -406,5 +404,7 @@ export default function EquipmentPage() {
     </div>
   );
 }
+
+    
 
     
