@@ -640,7 +640,12 @@
         "bearingLife": "Bearing Life (L10)",
         "motorRPMCalculator": "Motor RPM Calculator",
         "vibrationAnalysis": "Vibration Analysis",
-        "shaftAlignment": "Shaft Alignment"
+        "shaftAlignment": "Shaft Alignment",
+        "torqueConverter": "Torque Converter",
+        "beltLengthCalculator": "Belt Length Calculator",
+        "thermalExpansion": "Thermal Expansion",
+        "lubricationReminders": "Lubrication Reminders",
+        "inspectionChecklists": "Inspection Checklists"
       },
       "calculatorDescriptions": {
         "voltageCurrentResistance": "Ohm's Law calculator.",
@@ -656,7 +661,12 @@
         "estimateBearingLifespan": "Bearing L10 life estimation.",
         "determineMotorSpeed": "Motor RPM calculation.",
         "identifyPotentialIssues": "Vibration analysis tool.",
-        "calculateAndCorrectMisalignment": "Shaft alignment calculation."
+        "calculateAndCorrectMisalignment": "Shaft alignment calculation.",
+        "convertTorqueUnits": "Torque unit conversion.",
+        "calculateBeltLength": "Belt length calculation.",
+        "calculateThermalExpansion": "Thermal expansion calculation.",
+        "setAndManageSchedules": "Lubrication schedule management.",
+        "standardizeInspections": "Standardized inspection checklists."
       },
       "toast": {
         "successTitle": "Setting Saved",
@@ -837,6 +847,59 @@
       "title": "Login to View Your Equipment",
       "description": "Please log in to manage your personal equipment database.",
       "loginButton": "Login"
+    },
+    "form": {
+      "editTitle": "Edit Equipment",
+      "addTitle": "Add New Equipment",
+      "description": "Fill in the details for your equipment.",
+      "name": "Name*",
+      "type": "Type",
+      "typePlaceholder": "e.g., AC Motor",
+      "manufacturer": "Manufacturer",
+      "manufacturerPlaceholder": "e.g., Siemens",
+      "model": "Model",
+      "serialNumber": "Serial Number",
+      "location": "Location",
+      "locationPlaceholder": "e.g., Line 3, Panel 5",
+      "maintenancePeriods": "Maintenance Periods",
+      "maintenancePeriodsPlaceholder": "e.g., 6-month inspection, yearly overhaul",
+      "lubricants": "Lubricants",
+      "lubricantsPlaceholder": "e.g., ISO VG 46 Hydraulic Oil",
+      "maintenanceParts": "Regular Maintenance Parts",
+      "maintenancePartsPlaceholder": "e.g., Filters (Part #123), Seals (Part #456)",
+      "criticalParts": "Critical Spare Parts",
+      "criticalPartsPlaceholder": "e.g., Main contactor (Part #789), Drive belt (Part #012)",
+      "saveButton": "Save Changes",
+      "addButton": "Add Equipment",
+      "toast": {
+        "updateSuccess": "Equipment Updated",
+        "updateSuccessDescription": "The equipment details have been updated.",
+        "addSuccess": "Equipment Added",
+        "addSuccessDescription": "The new equipment has been added to your database.",
+        "error": "Error",
+        "deleteSuccess": "Equipment Deleted",
+        "deleteSuccessDescription": "The equipment has been removed from your database."
+      }
+    },
+    "detailsDialog": {
+      "maintenanceAlerts": "Enable Maintenance Alerts (Experimental)",
+      "delete": "Delete",
+      "edit": "Edit"
+    },
+    "barcodeScanner": {
+      "title": "Scan Barcode to Add",
+      "videoError": "Camera error:",
+      "scanning": "Scanning...",
+      "simulateScan": "Simulate Scan"
+    },
+    "reports": {
+      "json": "Export as JSON",
+      "csv": "Export as CSV",
+      "excel": "Export as Excel",
+      "pdf": "Export as PDF",
+      "comingSoon": "Coming Soon",
+      "comingSoonDescription": "Excel export functionality is under development.",
+      "comingSoonPdf": "PDF export functionality is under development."
     }
   },
   "faq": {

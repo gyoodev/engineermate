@@ -11,6 +11,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 export default function AdminPage() {
     const firestore = useFirestore();
     const { user, isUserLoading } = useUser();
+    const {t} = useTranslation('admin.overview');
     const [currentTime, setCurrentTime] = useState(new Date());
 
     const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
@@ -34,9 +35,9 @@ export default function AdminPage() {
         return (
             <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Permission Denied</AlertTitle>
+                <AlertTitle>{t('permissionDenied')}</AlertTitle>
                 <AlertDescription>
-                    You do not have the required permissions to view this page.
+                    {t('permissionDeniedDescription')}
                 </AlertDescription>
             </Alert>
         );

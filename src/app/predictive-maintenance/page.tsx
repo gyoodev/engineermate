@@ -28,7 +28,7 @@ export default function PredictiveMaintenancePage() {
 
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
-  const { t } = useTranslation('common');
+  const { t } = useTranslation('mateplus');
 
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
@@ -86,16 +86,16 @@ export default function PredictiveMaintenancePage() {
     return (
       <div className="container mx-auto px-4 py-8">
         <PageHeader>
-          <PageHeaderTitle><BrainCircuit className="w-8 h-8 mr-2 inline-block" /> Predictive Failure Analysis</PageHeaderTitle>
-          <PageHeaderDescription>Leverage AI to anticipate equipment failures and identify potential failure modes.</PageHeaderDescription>
+          <PageHeaderTitle><BrainCircuit className="w-8 h-8 mr-2 inline-block" /> {t('tools.predictive-maintenance.title')}</PageHeaderTitle>
+          <PageHeaderDescription>{t('tools.predictive-maintenance.description')}</PageHeaderDescription>
         </PageHeader>
         <Alert variant="destructive">
           <Crown className="h-4 w-4" />
-          <AlertTitle>Mate+ Feature</AlertTitle>
+          <AlertTitle>{t('notSubscribedTitle')}</AlertTitle>
           <AlertDescription>
-            This is a premium feature available only to Mate+ subscribers. Upgrade your account to use the AI-powered predictive analysis tools.
+            {t('notSubscribedDescription')}
             <Button asChild className="mt-4">
-              <Link href="/profile">Upgrade to Mate+</Link>
+              <Link href="/profile">{t('upgradeButton')}</Link>
             </Button>
           </AlertDescription>
         </Alert>
@@ -108,9 +108,9 @@ export default function PredictiveMaintenancePage() {
       <PageHeader>
         <PageHeaderTitle>
           <BrainCircuit className="w-8 h-8 mr-2 inline-block" />
-          Predictive Failure Analysis
+          {t('tools.predictive-maintenance.title')}
         </PageHeaderTitle>
-        <PageHeaderDescription>Leverage AI to anticipate equipment failures and identify potential failure modes.</PageHeaderDescription>
+        <PageHeaderDescription>{t('tools.predictive-maintenance.description')}</PageHeaderDescription>
       </PageHeader>
       
       <div className="grid lg:grid-cols-2 gap-8">

@@ -463,7 +463,7 @@ export default function ProfilePage() {
           </Card>
            <Card>
             <CardHeader>
-              <CardTitle className="flex items-center"><MessageSquare className="mr-2"/> My Community Posts</CardTitle>
+              <CardTitle className="flex items-center"><MessageSquare className="mr-2"/>{t('myPosts')}</CardTitle>
             </CardHeader>
             <CardContent>
                 {threadsLoading ? (
@@ -485,7 +485,7 @@ export default function ProfilePage() {
                     </ul>
                   </ScrollArea>
                 ) : (
-                  <p className="text-muted-foreground text-center">You haven't posted any threads yet.</p>
+                  <p className="text-muted-foreground text-center">{t('noPosts')}</p>
                 )}
             </CardContent>
            </Card>

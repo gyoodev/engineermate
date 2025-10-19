@@ -462,6 +462,7 @@
             "referenceArticlesDesc": "Статии в библиотеката със съдържание",
             "growthOverview": "Преглед на растежа",
             "newUsers": "Нови потребители",
+            "dailyVisits": "Дневни посещения",
             "newSubscriptions": "Нови абонаменти",
             "permissionDenied": "Достъп отказан",
             "permissionDeniedDescription": "Нямате необходимите разрешения, за да видите тази страница."
@@ -639,7 +640,12 @@
                 "bearingLife": "Живот на лагер (L10)",
                 "motorRPMCalculator": "Калкулатор на обороти на двигател",
                 "vibrationAnalysis": "Вибрационен анализ",
-                "shaftAlignment": "Центровка на валове"
+                "shaftAlignment": "Центровка на валове",
+                "torqueConverter": "Конвертор на въртящ момент",
+                "beltLengthCalculator": "Калкулатор за дължина на ремък",
+                "thermalExpansion": "Термично разширение",
+                "lubricationReminders": "Напомняния за смазване",
+                "inspectionChecklists": "Контролни листове за инспекция"
             },
             "calculatorDescriptions": {
                 "voltageCurrentResistance": "Калкулатор по закона на Ом.",
@@ -655,7 +661,12 @@
                 "estimateBearingLifespan": "Оценка на живота L10 на лагер.",
                 "determineMotorSpeed": "Изчисляване на обороти на двигател.",
                 "identifyPotentialIssues": "Инструмент за вибрационен анализ.",
-                "calculateAndCorrectMisalignment": "Изчисляване на центровка на валове."
+                "calculateAndCorrectMisalignment": "Изчисляване на центровка на валове.",
+                "convertTorqueUnits": "Преобразуване на единици за въртящ момент.",
+                "calculateBeltLength": "Изчисляване на дължина на ремък.",
+                "calculateThermalExpansion": "Изчисляване на термично разширение.",
+                "setAndManageSchedules": "Управление на графици за смазване.",
+                "standardizeInspections": "Стандартизирани контролни листове за инспекция."
             },
             "toast": {
                 "successTitle": "Настройката е запазена",
@@ -836,6 +847,59 @@
             "title": "Влезте, за да видите вашето оборудване",
             "description": "Моля, влезте, за да управлявате вашата лична база данни с оборудване.",
             "loginButton": "Вход"
+        },
+        "form": {
+            "editTitle": "Редактирай оборудване",
+            "addTitle": "Добави ново оборудване",
+            "description": "Попълнете данните за вашето оборудване.",
+            "name": "Име*",
+            "type": "Тип",
+            "typePlaceholder": "напр. АС мотор",
+            "manufacturer": "Производител",
+            "manufacturerPlaceholder": "напр. Siemens",
+            "model": "Модел",
+            "serialNumber": "Сериен номер",
+            "location": "Местоположение",
+            "locationPlaceholder": "напр. Линия 3, Панел 5",
+            "maintenancePeriods": "Периоди на поддръжка",
+            "maintenancePeriodsPlaceholder": "напр. 6-месечна инспекция, годишен основен ремонт",
+            "lubricants": "Смазочни материали",
+            "lubricantsPlaceholder": "напр. ISO VG 46 хидравлично масло",
+            "maintenanceParts": "Части за редовна поддръжка",
+            "maintenancePartsPlaceholder": "напр. Филтри (част №123), уплътнения (част №456)",
+            "criticalParts": "Критични резервни части",
+            "criticalPartsPlaceholder": "напр. Главен контактор (част №789), задвижващ ремък (част №012)",
+            "saveButton": "Запази промените",
+            "addButton": "Добави оборудване",
+            "toast": {
+                "updateSuccess": "Оборудването е актуализирано",
+                "updateSuccessDescription": "Данните за оборудването са актуализирани.",
+                "addSuccess": "Оборудването е добавено",
+                "addSuccessDescription": "Новото оборудване е добавено към вашата база данни.",
+                "error": "Грешка",
+                "deleteSuccess": "Оборудването е изтрито",
+                "deleteSuccessDescription": "Оборудването е премахнато от вашата база данни."
+            }
+        },
+        "detailsDialog": {
+            "maintenanceAlerts": "Активирай известия за поддръжка (експериментално)",
+            "delete": "Изтрий",
+            "edit": "Редактирай"
+        },
+        "barcodeScanner": {
+            "title": "Сканирай баркод за добавяне",
+            "videoError": "Грешка с камерата:",
+            "scanning": "Сканиране...",
+            "simulateScan": "Симулирай сканиране"
+        },
+        "reports": {
+            "json": "Експортирай като JSON",
+            "csv": "Експортирай като CSV",
+            "excel": "Експортирай като Excel",
+            "pdf": "Експортирай като PDF",
+            "comingSoon": "Очаквайте скоро",
+            "comingSoonDescription": "Функцията за експорт в Excel е в процес на разработка.",
+            "comingSoonPdf": "Функцията за експорт в PDF е в процес на разработка."
         }
     },
     "faq": {
@@ -1087,7 +1151,7 @@
                   "description": "Моля, качете изображение, преди да се опитате да го разпознаете."
                 },
                 "error": {
-                  "title": "Грешка при разпознаване",
+                  "title": "Грешка",
                   "description": "Възникна грешка при обработката на вашето изображение. Моля, опитайте отново."
                 }
               }

@@ -1,4 +1,3 @@
-
 'use client';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
@@ -44,6 +43,7 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
+  const { t } = useTranslation('equipment.form');
   const [loading, setLoading] = useState(false);
   const isEditMode = !!equipment;
 
@@ -71,18 +71,18 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
       if (isEditMode && equipment) {
         const equipRef = doc(firestore, `users/${user.uid}/equipment`, equipment.id);
         await updateDoc(equipRef, values);
-        toast({ title: "Equipment Updated", description: "The equipment details have been updated." });
+        toast({ title: t('toast.updateSuccess'), description: t('toast.updateSuccessDescription') });
       } else {
         await addDoc(collection(firestore, `users/${user.uid}/equipment`), {
           ...values,
           addedDate: serverTimestamp(),
         });
-        toast({ title: "Equipment Added", description: "The new equipment has been added to your database." });
+        toast({ title: t('toast.addSuccess'), description: t('toast.addSuccessDescription') });
       }
       onFormSubmit();
       form.reset();
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Error', description: error.message });
+      toast({ variant: 'destructive', title: t('toast.error'), description: error.message });
     } finally {
       setLoading(false);
     }
@@ -93,38 +93,38 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 max-h-[70vh] overflow-y-auto p-1 pr-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <FormField control={form.control} name="name" render={({ field }) => (
-            <FormItem><FormLabel>Name*</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('name')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
           )} />
           <FormField control={form.control} name="type" render={({ field }) => (
-            <FormItem><FormLabel>Type</FormLabel><FormControl><Input placeholder="e.g., AC Motor" {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('type')}</FormLabel><FormControl><Input placeholder={t('typePlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
           )} />
           <FormField control={form.control} name="manufacturer" render={({ field }) => (
-            <FormItem><FormLabel>Manufacturer</FormLabel><FormControl><Input placeholder="e.g., Siemens" {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('manufacturer')}</FormLabel><FormControl><Input placeholder={t('manufacturerPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
           )} />
           <FormField control={form.control} name="model" render={({ field }) => (
-            <FormItem><FormLabel>Model</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('model')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
           )} />
           <FormField control={form.control} name="serialNumber" render={({ field }) => (
-            <FormItem><FormLabel>Serial Number</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('serialNumber')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
           )} />
           <FormField control={form.control} name="location" render={({ field }) => (
-            <FormItem><FormLabel>Location</FormLabel><FormControl><Input placeholder="e.g., Line 3, Panel 5" {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('location')}</FormLabel><FormControl><Input placeholder={t('locationPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
           )} />
         </div>
         <FormField control={form.control} name="maintenancePeriods" render={({ field }) => (
-          <FormItem><FormLabel>Maintenance Periods</FormLabel><FormControl><Textarea placeholder="e.g., 6-month inspection, yearly overhaul" {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('maintenancePeriods')}</FormLabel><FormControl><Textarea placeholder={t('maintenancePeriodsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="lubricants" render={({ field }) => (
-          <FormItem><FormLabel>Lubricants</FormLabel><FormControl><Textarea placeholder="e.g., ISO VG 46 Hydraulic Oil" {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('lubricants')}</FormLabel><FormControl><Textarea placeholder={t('lubricantsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="maintenanceParts" render={({ field }) => (
-          <FormItem><FormLabel>Regular Maintenance Parts</FormLabel><FormControl><Textarea placeholder="e.g., Filters (Part #123), Seals (Part #456)" {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('maintenanceParts')}</FormLabel><FormControl><Textarea placeholder={t('maintenancePartsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="criticalParts" render={({ field }) => (
-          <FormItem><FormLabel>Critical Spare Parts</FormLabel><FormControl><Textarea placeholder="e.g., Main contactor (Part #789), Drive belt (Part #012)" {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('criticalParts')}</FormLabel><FormControl><Textarea placeholder={t('criticalPartsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <Button type="submit" disabled={loading} className="w-full">
-          {loading ? <Loader2 className="animate-spin" /> : (isEditMode ? 'Save Changes' : 'Add Equipment')}
+          {loading ? <Loader2 className="animate-spin" /> : (isEditMode ? t('saveButton') : t('addButton'))}
         </Button>
       </form>
     </Form>
@@ -132,6 +132,7 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
 }
 
 function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
+  const { t } = useTranslation('equipment.barcodeScanner');
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isScanning, setIsScanning] = useState(false);
   
@@ -143,7 +144,7 @@ function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
           videoRef.current.srcObject = stream;
         }
       } catch (err) {
-        console.error("Camera error:", err);
+        console.error(t('videoError'), err);
       }
     }
     setupCamera();
@@ -153,7 +154,7 @@ function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
         stream.getTracks().forEach(track => track.stop());
       }
     };
-  }, []);
+  }, [t]);
 
   const handleScan = () => {
     setIsScanning(true);
@@ -176,7 +177,7 @@ function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
       </div>
       <Button onClick={handleScan} disabled={isScanning} className="w-full">
         {isScanning ? <Loader2 className="animate-spin" /> : <QrCode className="mr-2"/>}
-        {isScanning ? 'Scanning...' : 'Simulate Scan'}
+        {isScanning ? t('scanning') : t('simulateScan')}
       </Button>
     </div>
   )
@@ -185,6 +186,10 @@ function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
 
 export default function EquipmentPage() {
   const { t } = useTranslation('equipment');
+  const { t: tForm } = useTranslation('equipment.form');
+  const { t: tDetails } = useTranslation('equipment.detailsDialog');
+  const { t: tBarcode } = useTranslation('equipment.barcodeScanner');
+  const { t: tReports } = useTranslation('equipment.reports');
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -220,9 +225,9 @@ export default function EquipmentPage() {
     setIsDeleting(true);
     try {
         await deleteDoc(doc(firestore, `users/${user.uid}/equipment`, id));
-        toast({ title: "Equipment Deleted", description: "The equipment has been removed from your database." });
+        toast({ title: tForm('toast.deleteSuccess'), description: tForm('toast.deleteSuccessDescription') });
     } catch (error: any) {
-        toast({ variant: 'destructive', title: "Error", description: error.message });
+        toast({ variant: 'destructive', title: tForm('toast.error'), description: error.message });
     } finally {
         setIsDeleting(false);
         setSelectedEquipment(null);
@@ -258,11 +263,11 @@ export default function EquipmentPage() {
   }
 
   const exportExcel = () => {
-    toast({ title: "Coming Soon", description: "Excel export functionality is under development." });
+    toast({ title: tReports('comingSoon'), description: tReports('comingSoonDescription') });
   }
 
   const exportPDF = () => {
-    toast({ title: "Coming Soon", description: "PDF export functionality is under development." });
+    toast({ title: tReports('comingSoon'), description: tReports('comingSoonPdf') });
   }
 
   return (
@@ -305,20 +310,34 @@ export default function EquipmentPage() {
               ))}
               <div className="flex items-center space-x-2 pt-4">
                   <Switch id="maintenance-alerts" />
-                  <Label htmlFor="maintenance-alerts">Enable Maintenance Alerts (Experimental)</Label>
+                  <Label htmlFor="maintenance-alerts">{tDetails('maintenanceAlerts')}</Label>
               </div>
             </div>
             <div className="flex justify-end gap-2 mt-4">
                 <Button variant="destructive" onClick={() => handleDelete(selectedEquipment!.id)} disabled={isDeleting}>
-                  {isDeleting ? <Loader2 className="animate-spin"/> : <Trash2/>} Delete
+                  {isDeleting ? <Loader2 className="animate-spin"/> : <Trash2/>} {tDetails('delete')}
                 </Button>
                 <Button variant="outline" onClick={() => { setOpenAdd(true); }}>
-                  <Edit /> Edit
+                  <Edit /> {tDetails('edit')}
                 </Button>
             </div>
           </DialogContent>
         </Dialog>
-
+        <Dialog open={openAdd} onOpenChange={(isOpen) => { if(!isOpen) setSelectedEquipment(null); setOpenAdd(isOpen); }}>
+          <DialogContent className="max-w-3xl">
+            <DialogHeader>
+              <DialogTitle>{selectedEquipment?.id ? tForm('editTitle') : tForm('addTitle')}</DialogTitle>
+              <DialogDescription>{tForm('description')}</DialogDescription>
+            </DialogHeader>
+            <EquipmentForm equipment={selectedEquipment} onFormSubmit={handleFormSubmit}/>
+          </DialogContent>
+        </Dialog>
+        <Dialog open={openScan} onOpenChange={setOpenScan}>
+          <DialogContent>
+            <DialogHeader><DialogTitle>{tBarcode('title')}</DialogTitle></DialogHeader>
+            <BarcodeScanner onScan={handleScanAdd} />
+          </DialogContent>
+        </Dialog>
         <Card>
           <CardHeader className="flex-row items-center justify-between">
             <div>
@@ -326,40 +345,24 @@ export default function EquipmentPage() {
               <CardDescription>{t('allEquipmentDescription')}</CardDescription>
             </div>
             <div className="flex items-center gap-2">
-              <Dialog open={openScan} onOpenChange={setOpenScan}>
-                <DialogTrigger asChild>
-                  <Button variant="outline" size="sm"><QrCode /> {t('scanQr')}</Button>
-                </DialogTrigger>
-                <DialogContent>
-                  <DialogHeader><DialogTitle>Scan Barcode to Add</DialogTitle></DialogHeader>
-                  <BarcodeScanner onScan={handleScanAdd} />
-                </DialogContent>
-              </Dialog>
+              <DialogTrigger asChild>
+                 <Button variant="outline" size="sm" onClick={() => setOpenScan(true)}><QrCode /> {t('scanQr')}</Button>
+              </DialogTrigger>
 
               <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                       <Button variant="outline" size="sm"><FileText /> {t('generateReport')}</Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                      <DropdownMenuItem onClick={exportJSON}><FileText className="mr-2 h-4 w-4"/>Export as JSON</DropdownMenuItem>
-                      <DropdownMenuItem onClick={exportCSV}><FileText className="mr-2 h-4 w-4"/>Export as CSV</DropdownMenuItem>
-                      <DropdownMenuItem onClick={exportExcel}><FileSpreadsheet className="mr-2 h-4 w-4"/>Export as Excel</DropdownMenuItem>
-                      <DropdownMenuItem onClick={exportPDF}><FileText className="mr-2 h-4 w-4"/>Export as PDF</DropdownMenuItem>
+                      <DropdownMenuItem onClick={exportJSON}><FileText className="mr-2 h-4 w-4"/>{tReports('json')}</DropdownMenuItem>
+                      <DropdownMenuItem onClick={exportCSV}><FileText className="mr-2 h-4 w-4"/>{tReports('csv')}</DropdownMenuItem>
+                      <DropdownMenuItem onClick={exportExcel}><FileSpreadsheet className="mr-2 h-4 w-4"/>{tReports('excel')}</DropdownMenuItem>
+                      <DropdownMenuItem onClick={exportPDF}><FileText className="mr-2 h-4 w-4"/>{tReports('pdf')}</DropdownMenuItem>
                   </DropdownMenuContent>
               </DropdownMenu>
-
-              <Dialog open={openAdd} onOpenChange={(isOpen) => { if(!isOpen) setSelectedEquipment(null); setOpenAdd(isOpen); }}>
-                <DialogTrigger asChild>
-                  <Button size="sm"><PlusCircle /> {t('addEquipment')}</Button>
-                </DialogTrigger>
-                <DialogContent className="max-w-3xl">
-                  <DialogHeader>
-                    <DialogTitle>{selectedEquipment?.id ? 'Edit Equipment' : 'Add New Equipment'}</DialogTitle>
-                    <DialogDescription>Fill in the details for your equipment.</DialogDescription>
-                  </DialogHeader>
-                  <EquipmentForm equipment={selectedEquipment} onFormSubmit={handleFormSubmit}/>
-                </DialogContent>
-              </Dialog>
+              <DialogTrigger asChild>
+                <Button size="sm" onClick={() => setOpenAdd(true)}><PlusCircle /> {t('addEquipment')}</Button>
+              </DialogTrigger>
             </div>
           </CardHeader>
           <CardContent>
@@ -404,7 +407,3 @@ export default function EquipmentPage() {
     </div>
   );
 }
-
-    
-
-    
