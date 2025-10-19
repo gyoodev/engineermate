@@ -82,6 +82,10 @@
         "latestPost": "Последна публикация:",
         "newPost": "Нова",
         "noNewPosts": "Няма нови публикации днес",
+        "threadCount": {
+          "one": "тема",
+          "other": "теми"
+        },
         "thread": {
             "backToCommunity": "Обратно към форума на общността",
             "startedBy": "Започната от",

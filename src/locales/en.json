@@ -82,6 +82,10 @@
     "latestPost": "Latest:",
     "newPost": "New",
     "noNewPosts": "No new posts today",
+    "threadCount": {
+      "one": "thread",
+      "other": "threads"
+    },
     "thread": {
         "backToCommunity": "Back to Community Forum",
         "startedBy": "Started by",

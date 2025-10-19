@@ -205,7 +205,7 @@ function CategoryCard({ category, subCategories, threads, threadCounts }: { cate
                         <CategoryIcon categoryId={category.id} />
                         <span className="text-xl">{category.name}</span>
                     </div>
-                    <Badge variant="outline">{totalThreads} threads</Badge>
+                    <Badge variant="outline">{totalThreads} {totalThreads === 1 ? t('threadCount.one') : t('threadCount.other')}</Badge>
                 </CardTitle>
                 <CardDescription>{category.description}</CardDescription>
             </CardHeader>
