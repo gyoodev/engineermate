@@ -1,10 +1,7 @@
 
 import {
-  Calculator,
   Bolt,
   Cable,
-  Scaling,
-  Gauge,
   Cpu,
   Repeat,
   Zap,
@@ -17,17 +14,14 @@ import {
   Activity,
   GitCommitHorizontal,
   Database,
-  BrainCircuit,
-  Book,
-  Users
 } from 'lucide-react';
 
 
-export const calculators = [
+export const electricalCalculators = [
   { name: "ohmsLaw", icon: Bolt, description: 'voltageCurrentResistance', href: '/tools/ohms-law' },
   { name: 'cableSizing', icon: Cable, description: 'calculateRequiredCableGauge', href: '/tools/cable-sizing' },
   { name: 'threePhasePower', icon: Zap, description: 'kwKvaAndPowerCalculations', href: '/tools/three-phase-power' },
-  { name: 'motorCurrent', icon: Gauge, description: 'fullLoadCurrentEstimations', href: '/tools/motor-current' },
+  { name: 'motorCurrent', icon: Cpu, description: 'fullLoadCurrentEstimations', href: '/tools/motor-current' },
   { name: 'plcIoAddressing', icon: Cpu, description: 'convertAddressesFormats', href: '/tools/plc-io' },
   { name: 'unitConverter', icon: Repeat, description: 'pressureLengthTempMore', href: '/tools/unit-converter' },
 ];

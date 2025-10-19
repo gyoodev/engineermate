@@ -15,7 +15,7 @@ import {
   Activity,
   GitCommitHorizontal,
   Crown,
-  Calculator
+  CircuitBoard
 } from 'lucide-react';
 import {
   SidebarMenu,
@@ -78,13 +78,13 @@ export function SidebarNav() {
        <SidebarMenuItem>
         <SidebarMenuButton
           asChild
-          isActive={pathname.startsWith('/calculators')}
-          tooltip={t('calculators')}
+          isActive={pathname.startsWith('/electrical')}
+          tooltip={t('electrical')}
           onClick={handleLinkClick}
         >
-          <Link href="/calculators">
-            <Calculator />
-            <span>{t('calculators')}</span>
+          <Link href="/electrical">
+            <CircuitBoard />
+            <span>{t('electrical')}</span>
           </Link>
         </SidebarMenuButton>
       </SidebarMenuItem>
