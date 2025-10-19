@@ -70,7 +70,7 @@ export default function HomePage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div ref={headerRef}>
-        <PageHeader>
+        <PageHeader className="items-center text-center">
           <PageHeaderTitle>
             Welcome to EngineerMate
           </PageHeaderTitle>
