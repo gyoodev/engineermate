@@ -16,39 +16,39 @@ import { useTranslation } from '@/hooks/use-translation';
 import { Button } from '@/components/ui/button';
 import { useUser } from '@/firebase';
 
-const features = [
-    {
-        name: 'Calculators',
-        description: 'Access a suite of essential electrical engineering calculators.',
-        icon: Calculator,
-        href: '/electrical',
-    },
-    {
-        name: 'Maintenance Utilities',
-        description: 'Find tools to streamline your maintenance workflow.',
-        icon: Wrench,
-        href: '/maintenance',
-    },
-    {
-        name: 'Community Forum',
-        description: 'Connect with peers, ask questions, and share solutions.',
-        icon: Users,
-        href: '/community',
-    },
-     {
-        name: 'Reference Library',
-        description: 'Browse articles on electrical, PLC, and safety topics.',
-        icon: Book,
-        href: '/reference',
-    }
-]
-
 export default function HomePage() {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation('home');
   const { user } = useUser();
   const mainContainerRef = useRef(null);
   const headerRef = useRef(null);
   const gridRef = useRef(null);
+
+  const features = [
+      {
+          name: t('features.calculators.name'),
+          description: t('features.calculators.description'),
+          icon: Calculator,
+          href: '/electrical',
+      },
+      {
+          name: t('features.maintenance.name'),
+          description: t('features.maintenance.description'),
+          icon: Wrench,
+          href: '/maintenance',
+      },
+      {
+          name: t('features.community.name'),
+          description: t('features.community.description'),
+          icon: Users,
+          href: '/community',
+      },
+      {
+          name: t('features.reference.name'),
+          description: t('features.reference.description'),
+          icon: Book,
+          href: '/reference',
+      }
+  ]
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -78,9 +78,9 @@ export default function HomePage() {
       <div ref={headerRef}>
         <PageHeader className="items-center text-center">
           <PageHeaderTitle>
-            Welcome to EngineerMate
+            {t('title')}
           </PageHeaderTitle>
-          <PageHeaderDescription>Your all-in-one partner for engineering challenges. Access calculators, maintenance utilities, a reference library, and a community of experts.</PageHeaderDescription>
+          <PageHeaderDescription>{t('description')}</PageHeaderDescription>
              {!user && (
                 <div className="flex gap-4 mt-4">
                     <Button asChild>
