@@ -25,6 +25,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 
 
 const ReportFormSchema = z.object({
@@ -269,6 +270,9 @@ export default function ThreadDetailPage() {
 
     const authorRef = useMemoFirebase(() => (firestore && liveThread?.authorId) ? doc(firestore, 'users', liveThread.authorId) : null, [firestore, liveThread?.authorId]);
     const { data: author, isLoading: authorLoading } = useDoc(authorRef);
+
+    const categoryRef = useMemoFirebase(() => (firestore && liveThread?.categoryId) ? doc(firestore, 'thread_categories', liveThread.categoryId) : null, [firestore, liveThread?.categoryId]);
+    const { data: category } = useDoc(categoryRef);
     
     const commentsQuery = useMemoFirebase(() => firestore && liveThread?.id ? query(collection(firestore, `community_threads/${liveThread.id}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, liveThread?.id]);
     const { data: comments, isLoading: commentsLoading } = useCollection(commentsQuery);
@@ -347,13 +351,31 @@ export default function ThreadDetailPage() {
 
     return (
         <div className="container mx-auto px-4 py-8 max-w-4xl">
+             <Breadcrumb className="mb-4">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink asChild>
+                            <Link href="/community">Community Forum</Link>
+                        </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    {category && (
+                        <>
+                            <BreadcrumbSeparator />
+                            <BreadcrumbItem>
+                                <BreadcrumbLink asChild>
+                                    <Link href={`/community?category=${category.id}`}>{category.name}</Link>
+                                </BreadcrumbLink>
+                            </BreadcrumbItem>
+                        </>
+                    )}
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>{liveThread.title}</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </Breadcrumb>
             <div className="flex justify-between items-start">
-                <PageHeader>
-                    <div className="mb-4">
-                        <Link href="/community" className="text-sm text-primary hover:underline">
-                            &larr; Back to Community Forum
-                        </Link>
-                    </div>
+                <PageHeader className="py-0">
                     <PageHeaderTitle>{liveThread.title}</PageHeaderTitle>
                     <PageHeaderDescription>
                         <div className="flex items-center gap-2 pt-2">
@@ -387,7 +409,7 @@ export default function ThreadDetailPage() {
                     </Dialog>
                 )}
             </div>
-            <Card>
+            <Card className="mt-4">
                 <CardContent className="pt-6">
                     <p className="whitespace-pre-wrap">{liveThread.content}</p>
                 </CardContent>

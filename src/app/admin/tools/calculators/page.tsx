@@ -12,6 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
 import { calculators as calcList, maintenanceUtilities } from '@/lib/app-data';
 import Link from 'next/link';
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 
 const allTools = [...calcList, ...maintenanceUtilities].filter(tool => tool.href !== '#');
 
@@ -70,12 +71,26 @@ export default function AdminCalculatorsPage() {
     
     return (
         <div>
-            <PageHeader>
-                 <div className="mb-4">
-                    <Link href="/admin/tools" className="text-sm text-primary hover:underline">
-                        &larr; {t('backToTools')}
-                    </Link>
-                </div>
+            <Breadcrumb className="mb-4">
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink asChild>
+                            <Link href="/admin">Admin</Link>
+                        </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbLink asChild>
+                            <Link href="/admin/tools">Tools</Link>
+                        </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>Calculators</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </Breadcrumb>
+            <PageHeader className="pt-0 mt-0">
                 <PageHeaderTitle>{t('title')}</PageHeaderTitle>
                 <PageHeaderDescription>{t('description')}</PageHeaderDescription>
             </PageHeader>

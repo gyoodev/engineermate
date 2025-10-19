@@ -25,6 +25,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 
 
 const newThreadSchema = z.object({
@@ -386,16 +387,29 @@ function CommunityPageContent() {
     if (categoryParam) {
         return (
             <div>
-                 <div className="mb-4">
-                    <Link href="/community" className="text-sm text-primary hover:underline flex items-center">
-                        &larr; Back to Main Forum
-                    </Link>
-                    {parentCategory && (
-                         <Link href={`/community`} className="text-sm text-primary hover:underline flex items-center mt-1">
-                            &larr; Back to {parentCategory.name}
-                        </Link>
-                    )}
-                </div>
+                 <Breadcrumb className="mb-4">
+                    <BreadcrumbList>
+                        <BreadcrumbItem>
+                            <BreadcrumbLink asChild>
+                                <Link href="/community">Community Forum</Link>
+                            </BreadcrumbLink>
+                        </BreadcrumbItem>
+                        {parentCategory && (
+                            <>
+                                <BreadcrumbSeparator />
+                                <BreadcrumbItem>
+                                     <BreadcrumbLink asChild>
+                                        <Link href="/community">{parentCategory.name}</Link>
+                                    </BreadcrumbLink>
+                                </BreadcrumbItem>
+                            </>
+                        )}
+                         <BreadcrumbSeparator />
+                        <BreadcrumbItem>
+                            <BreadcrumbPage>{selectedCategory?.name}</BreadcrumbPage>
+                        </BreadcrumbItem>
+                    </BreadcrumbList>
+                </Breadcrumb>
                 <h2 className="text-2xl font-bold mb-4">{selectedCategory?.name} Threads</h2>
                 <ThreadList categoryId={categoryParam || null} />
             </div>
