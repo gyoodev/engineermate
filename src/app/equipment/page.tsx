@@ -4,7 +4,7 @@ import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Database, PlusCircle, FileText, QrCode, Loader2, AlertCircle, Info, MoreHorizontal, Bell, Trash2, Edit, X } from "lucide-react";
+import { Database, PlusCircle, FileText, QrCode, Loader2, AlertCircle, Info, MoreHorizontal, Bell, Trash2, Edit, X, FileSpreadsheet } from "lucide-react";
 import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
 import { collection, query, addDoc, serverTimestamp, doc, deleteDoc, updateDoc } from 'firebase/firestore';
 import { useTranslation } from "@/hooks/use-translation";
@@ -257,6 +257,14 @@ export default function EquipmentPage() {
     linkElement.click();
   }
 
+  const exportExcel = () => {
+    toast({ title: "Coming Soon", description: "Excel export functionality is under development." });
+  }
+
+  const exportPDF = () => {
+    toast({ title: "Coming Soon", description: "PDF export functionality is under development." });
+  }
+
   return (
     <div className="container mx-auto px-4 py-8">
       <PageHeader>
@@ -345,15 +353,15 @@ export default function EquipmentPage() {
                       <Button variant="outline" size="sm"><FileText /> {t('generateReport')}</Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                      <DropdownMenuItem onClick={exportJSON}>Export as JSON</DropdownMenuItem>
-                      <DropdownMenuItem onClick={exportCSV}>Export as CSV</DropdownMenuItem>
+                      <DropdownMenuItem onClick={exportJSON}><FileText className="mr-2 h-4 w-4"/>Export as JSON</DropdownMenuItem>
+                      <DropdownMenuItem onClick={exportCSV}><FileText className="mr-2 h-4 w-4"/>Export as CSV</DropdownMenuItem>
+                      <DropdownMenuItem onClick={exportExcel}><FileSpreadsheet className="mr-2 h-4 w-4"/>Export as Excel</DropdownMenuItem>
+                      <DropdownMenuItem onClick={exportPDF}><FileText className="mr-2 h-4 w-4"/>Export as PDF</DropdownMenuItem>
                   </DropdownMenuContent>
               </DropdownMenu>
-              <Dialog open={openAdd} onOpenChange={setOpenAdd}>
-                <DialogTrigger asChild>
-                  <Button size="sm"><PlusCircle /> {t('addEquipment')}</Button>
-                </DialogTrigger>
-              </Dialog>
+              <DialogTrigger asChild>
+                <Button size="sm" onClick={() => setOpenAdd(true)}><PlusCircle /> {t('addEquipment')}</Button>
+              </DialogTrigger>
             </div>
           </CardHeader>
           <CardContent>
@@ -398,3 +406,5 @@ export default function EquipmentPage() {
     </div>
   );
 }
+
+    
