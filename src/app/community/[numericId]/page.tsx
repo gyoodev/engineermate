@@ -7,7 +7,7 @@ import { useCollection, useUser, useFirestore, useMemoFirebase, useDoc } from '@
 import { doc, collection, addDoc, serverTimestamp, query, orderBy, where, getDocs, runTransaction, increment, onSnapshot } from 'firebase/firestore';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
 import { Loader2, MessageSquare, Send, AlertCircle, User as UserIcon, ShieldCheck, Crown, Star, Flag, Eye, ThumbsUp } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
@@ -27,6 +27,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { useTranslation } from '@/hooks/use-translation';
+import { Separator } from '@/components/ui/separator';
 
 
 const ReportFormSchema = z.object({
@@ -379,43 +380,45 @@ export default function ThreadDetailPage() {
                     </BreadcrumbItem>
                 </BreadcrumbList>
             </Breadcrumb>
-            <div className="flex justify-between items-start">
-                <PageHeader className="py-0">
-                    <PageHeaderTitle>{liveThread.title}</PageHeaderTitle>
-                    <PageHeaderDescription>
-                        <div className="flex items-center gap-2 pt-2">
-                            <Avatar className="h-6 w-6">
-                                {author?.photoURL && <AvatarImage src={author.photoURL} />}
-                                <AvatarFallback className="text-xs">
-                                    {author?.name ? getInitials(author.name) : 'EM'}
-                                </AvatarFallback>
-                            </Avatar>
-                            <span>
-                                {t('thread.startedBy')} <span className={cn('font-semibold', roleColorClass)}>{authorName}</span> {t('thread.onDate')} {liveThread.createdDate ? new Date(liveThread.createdDate.seconds * 1000).toLocaleDateString() : ''}
-                            </span>
-                        </div>
-                    </PageHeaderDescription>
-                </PageHeader>
-                 {user && (
-                    <Dialog open={openReport} onOpenChange={setOpenReport}>
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon" className="mt-8"><MoreHorizontal /></Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent>
-                                <DialogTrigger asChild>
-                                    <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                                        <Flag className="mr-2 h-4 w-4"/> {t('thread.reportThread')}
-                                    </DropdownMenuItem>
-                                </DialogTrigger>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-                        <ReportDialog contentId={liveThread.id} threadId={liveThread.id} contentType="thread" onOpenChange={setOpenReport} />
-                    </Dialog>
-                )}
-            </div>
+            
             <Card className="mt-4">
-                <CardContent className="pt-6">
+                 <CardHeader>
+                    <div className="flex justify-between items-start">
+                        <div className="flex-1">
+                            <CardTitle className="text-2xl lg:text-3xl">{liveThread.title}</CardTitle>
+                            <CardDescription className="pt-2 flex items-center gap-2">
+                                <Avatar className="h-6 w-6">
+                                    {author?.photoURL && <AvatarImage src={author.photoURL} />}
+                                    <AvatarFallback className="text-xs">
+                                        {author?.name ? getInitials(author.name) : 'EM'}
+                                    </AvatarFallback>
+                                </Avatar>
+                                <span>
+                                    {t('thread.startedBy')} <span className={cn('font-semibold', roleColorClass)}>{authorName}</span> {t('thread.onDate')} {liveThread.createdDate ? new Date(liveThread.createdDate.seconds * 1000).toLocaleDateString() : ''}
+                                </span>
+                            </CardDescription>
+                        </div>
+                        {user && (
+                            <Dialog open={openReport} onOpenChange={setOpenReport}>
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                        <Button variant="ghost" size="icon" className="mt-1"><MoreHorizontal /></Button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent>
+                                        <DialogTrigger asChild>
+                                            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                                                <Flag className="mr-2 h-4 w-4"/> {t('thread.reportThread')}
+                                            </DropdownMenuItem>
+                                        </DialogTrigger>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                                <ReportDialog contentId={liveThread.id} threadId={liveThread.id} contentType="thread" onOpenChange={setOpenReport} />
+                            </Dialog>
+                        )}
+                    </div>
+                </CardHeader>
+                <CardContent className="pt-2">
+                    <Separator className="mb-6"/>
                     <p className="whitespace-pre-wrap">{liveThread.content}</p>
                 </CardContent>
             </Card>
