@@ -29,11 +29,6 @@ export default function BearingLifePage() {
   const { t } = useTranslation('tools');
   const [l10LifeHours, setL10LifeHours] = useState<number | null>(null);
 
-  const { user, isUserLoading } = useUser();
-  const firestore = useFirestore();
-  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
-  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -50,37 +45,6 @@ export default function BearingLifePage() {
     const l10Revolutions = Math.pow((dynamicLoadRating / equivalentDynamicLoad), p) * 1_000_000;
     const l10Hours = l10Revolutions / (speed * 60);
     setL10LifeHours(l10Hours);
-  }
-
-  if (isUserLoading || isProfileLoading) {
-    return (
-      <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
-        <Loader2 className="animate-spin h-10 w-10" />
-      </div>
-    );
-  }
-
-  const isPremiumUser = userProfile?.roleId === 'admin' || userProfile?.roleId === 'mate+';
-
-  if (!isPremiumUser) {
-    return (
-      <div className="container mx-auto px-4 py-8">
-        <PageHeader>
-          <PageHeaderTitle><CircleDot className="w-8 h-8 mr-2 inline-block" /> {t('bearingLife.title')}</PageHeaderTitle>
-          <PageHeaderDescription>{t('bearingLife.description')}</PageHeaderDescription>
-        </PageHeader>
-        <Alert variant="destructive">
-          <Crown className="h-4 w-4" />
-          <AlertTitle>Mate+ Feature</AlertTitle>
-          <AlertDescription>
-            This is a premium feature available only to Mate+ subscribers. Upgrade your account to use the Bearing Life calculator.
-            <Button asChild className="mt-4">
-              <Link href="/profile">Upgrade to Mate+</Link>
-            </Button>
-          </AlertDescription>
-        </Alert>
-      </div>
-    );
   }
 
   return (

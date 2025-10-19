@@ -28,29 +28,9 @@ const premiumTools = [
         icon: Barcode,
     },
     {
-        name: 'vibration-analysis',
-        href: '/tools/vibration-analysis',
-        icon: Activity,
-    },
-    {
-        name: 'shaft-alignment',
-        href: '/tools/shaft-alignment',
-        icon: GitCommitHorizontal,
-    },
-    {
-        name: 'bearing-life',
-        href: '/tools/bearing-life',
-        icon: CircleDot,
-    },
-    {
         name: 'power-factor',
         href: '/tools/power-factor',
         icon: Scaling,
-    },
-    {
-        name: 'pump-flow-efficiency',
-        href: '/tools/pump-flow',
-        icon: Droplets,
     },
 ]
 
