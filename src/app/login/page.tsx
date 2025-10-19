@@ -61,11 +61,19 @@ export default function LoginPage() {
       router.push('/');
     } catch (error: any) {
       console.error('Login Error:', error);
-      toast({
-        variant: 'destructive',
-        title: t('toast.errorTitle'),
-        description: error.message || t('toast.errorDescription'),
-      });
+      if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
+        toast({
+            variant: 'destructive',
+            title: t('toast.errorTitle'),
+            description: t('toast.invalidCredentials'),
+        });
+      } else {
+        toast({
+            variant: 'destructive',
+            title: t('toast.errorTitle'),
+            description: error.message || t('toast.errorDescription'),
+        });
+      }
     } finally {
       setLoading(false);
     }

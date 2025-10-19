@@ -869,7 +869,8 @@
       "successTitle": "Login Successful",
       "successDescription": "Welcome back!",
       "errorTitle": "Login Failed",
-      "errorDescription": "An unexpected error occurred. Please try again."
+      "errorDescription": "An unexpected error occurred. Please try again.",
+      "invalidCredentials": "Invalid credentials. Please check your email and password."
     }
   },
   "register": {
