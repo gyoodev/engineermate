@@ -629,7 +629,8 @@
         "accept": "Приемам"
     },
     "sidebar": {
-      "dashboard": "Табло",
+      "home": "Начало",
+      "calculators": "Калкулатори",
       "maintenance": "Поддръжка",
       "utilities": "Инструменти",
       "equipmentDb": "База данни оборудване",

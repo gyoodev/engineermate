@@ -630,7 +630,8 @@
     "accept": "Accept"
   },
   "sidebar": {
-    "dashboard": "Dashboard",
+    "home": "Home",
+    "calculators": "Calculators",
     "maintenance": "Maintenance",
     "utilities": "Utilities",
     "equipmentDb": "Equipment DB",

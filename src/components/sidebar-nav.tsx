@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  LayoutDashboard,
+  Home,
   Wrench,
   Database,
   BrainCircuit,
@@ -15,6 +15,7 @@ import {
   Activity,
   GitCommitHorizontal,
   Crown,
+  Calculator
 } from 'lucide-react';
 import {
   SidebarMenu,
@@ -64,12 +65,26 @@ export function SidebarNav() {
         <SidebarMenuButton
           asChild
           isActive={pathname === '/'}
-          tooltip={t('dashboard')}
+          tooltip={t('home')}
           onClick={handleLinkClick}
         >
           <Link href="/">
-            <LayoutDashboard />
-            <span>{t('dashboard')}</span>
+            <Home />
+            <span>{t('home')}</span>
+          </Link>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+      
+       <SidebarMenuItem>
+        <SidebarMenuButton
+          asChild
+          isActive={pathname.startsWith('/calculators')}
+          tooltip={t('calculators')}
+          onClick={handleLinkClick}
+        >
+          <Link href="/calculators">
+            <Calculator />
+            <span>{t('calculators')}</span>
           </Link>
         </SidebarMenuButton>
       </SidebarMenuItem>
