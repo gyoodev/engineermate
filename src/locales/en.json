@@ -36,7 +36,11 @@
     "plcIoAddressing": "PLC I/O Addressing",
     "convertAddressesFormats": "Convert addresses formats",
     "unitConverter": "Unit Converter",
-    "pressureLengthTempMore": "Pressure, length, temp & more"
+    "pressureLengthTempMore": "Pressure, length, temp & more",
+    "powerFactor": "Power Factor Correction",
+    "improveSystemEfficiency": "Improve system efficiency",
+    "plcTimerConverter": "PLC Timer Converter",
+    "convertPresetToDuration": "Convert timer preset to duration"
   },
   "maintenance": {
     "title": "Maintenance Utilities",
@@ -93,6 +97,7 @@
     "result": "Result",
     "disclaimer": "Disclaimer",
     "hours": "Hours",
+    "seconds": "Seconds",
     "beltAndPulley": {
       "title": "Belt & Pulley Speed Calculator",
       "description": "Calculate the speed of a driven pulley based on the driver's speed and pulley diameters.",
@@ -175,6 +180,14 @@
       "decimal": "Decimal",
       "hexadecimal": "Hexadecimal",
       "binary": "Binary"
+    },
+    "plcTimerConverter": {
+        "title": "PLC Timer Converter",
+        "description": "Calculate the actual time duration from a timer's preset value and timebase.",
+        "inputParameters": "Input Parameters",
+        "presetValue": "Preset Value",
+        "timebase": "Timebase",
+        "calculatedDuration": "Calculated Duration"
     },
     "powerFactor": {
       "title": "Power Factor Correction Calculator",
@@ -466,6 +479,7 @@
         "threePhasePower": "Three-Phase Power",
         "motorCurrent": "Motor Current",
         "plcIoAddressing": "PLC I/O Addressing",
+        "plcTimerConverter": "PLC Timer Converter",
         "unitConverter": "Unit Converter",
         "beltAndPulley": "Belt & Pulley Speed",
         "pumpFlowAndEfficiency": "Pump Flow & Efficiency",
@@ -481,6 +495,7 @@
         "kwKvaAndPowerCalculations": "Three-phase power calculations.",
         "fullLoadCurrentEstimations": "Motor full load current estimation.",
         "convertAddressesFormats": "PLC address format converter.",
+        "convertPresetToDuration": "PLC timer preset to duration converter.",
         "pressureLengthTempMore": "General unit converter.",
         "calculateSpeedAndRatios": "Belt and pulley speed calculations.",
         "analyzePumpPerformance": "Pump flow and efficiency analysis.",

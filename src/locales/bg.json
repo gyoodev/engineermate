@@ -36,7 +36,11 @@
       "plcIoAddressing": "Адресиране на PLC I/O",
       "convertAddressesFormats": "Преобразуване на формати на адреси",
       "unitConverter": "Конвертор на единици",
-      "pressureLengthTempMore": "Налягане, дължина, температура и др."
+      "pressureLengthTempMore": "Налягане, дължина, температура и др.",
+      "powerFactor": "Корекция на фактор на мощността",
+      "improveSystemEfficiency": "Подобрете ефективността на системата",
+      "plcTimerConverter": "PLC Конвертор на таймери",
+      "convertPresetToDuration": "Преобразувайте предварително зададена стойност на таймер в продължителност"
     },
     "maintenance": {
         "title": "Инструменти за поддръжка",
@@ -93,6 +97,7 @@
       "result": "Резултат",
       "disclaimer": "Отказ от отговорност",
       "hours": "часа",
+      "seconds": "секунди",
       "beltAndPulley": {
         "title": "Калкулатор за скорост на ремък и ролка",
         "description": "Изчислете скоростта на задвижваната ролка въз основа на скоростта на задвижващата и диаметрите на ролките.",
@@ -175,6 +180,14 @@
           "decimal": "Десетичен",
           "hexadecimal": "Шестнадесетичен",
           "binary": "Двоичен"
+      },
+      "plcTimerConverter": {
+        "title": "PLC Конвертор на таймери",
+        "description": "Изчислете действителната продължителност от предварително зададена стойност на таймер и времева база.",
+        "inputParameters": "Входни параметри",
+        "presetValue": "Предварително зададена стойност",
+        "timebase": "Времева база",
+        "calculatedDuration": "Изчислена продължителност"
       },
       "powerFactor": {
           "title": "Калкулатор за корекция на фактора на мощността",
@@ -465,6 +478,7 @@
                 "threePhasePower": "Трифазна мощност",
                 "motorCurrent": "Ток на двигателя",
                 "plcIoAddressing": "Адресиране на PLC I/O",
+                "plcTimerConverter": "PLC Конвертор на таймери",
                 "unitConverter": "Конвертор на единици",
                 "beltAndPulley": "Скорост на ремък и ролка",
                 "pumpFlowAndEfficiency": "Дебит и ефективност на помпа",
@@ -480,6 +494,7 @@
                 "kwKvaAndPowerCalculations": "Изчисления на трифазна мощност.",
                 "fullLoadCurrentEstimations": "Оценка на тока при пълно натоварване на двигател.",
                 "convertAddressesFormats": "Конвертор на формати на PLC адреси.",
+                "convertPresetToDuration": "Конвертор на предварително зададена стойност на таймер в продължителност.",
                 "pressureLengthTempMore": "Общ конвертор на единици.",
                 "calculateSpeedAndRatios": "Изчисления на скоростта на ремък и ролка.",
                 "analyzePumpPerformance": "Анализ на дебит и ефективност на помпа.",

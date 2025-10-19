@@ -15,6 +15,7 @@ import {
   GitCommitHorizontal,
   Database,
   Scaling,
+  Timer,
 } from 'lucide-react';
 
 
@@ -25,6 +26,7 @@ export const electricalCalculators = [
   { name: 'motorCurrent', icon: Cpu, description: 'fullLoadCurrentEstimations', href: '/tools/motor-current' },
   { name: 'powerFactor', icon: Scaling, description: 'improveSystemEfficiency', href: '/tools/power-factor' },
   { name: 'plcIoAddressing', icon: Cpu, description: 'convertAddressesFormats', href: '/tools/plc-io' },
+  { name: 'plcTimerConverter', icon: Timer, description: 'convertPresetToDuration', href: '/tools/plc-timer-converter' },
   { name: 'unitConverter', icon: Repeat, description: 'pressureLengthTempMore', href: '/tools/unit-converter' },
 ];
 
