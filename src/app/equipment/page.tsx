@@ -335,9 +335,11 @@ export default function EquipmentPage() {
               <CardDescription>{t('allEquipmentDescription')}</CardDescription>
             </div>
             <div className="flex items-center gap-2">
-              <DialogTrigger asChild>
-                <Button variant="outline" size="sm" onClick={() => setOpenScan(true)}><QrCode /> {t('scanQr')}</Button>
-              </DialogTrigger>
+              <Dialog open={openScan} onOpenChange={setOpenScan}>
+                <DialogTrigger asChild>
+                  <Button variant="outline" size="sm"><QrCode /> {t('scanQr')}</Button>
+                </DialogTrigger>
+              </Dialog>
               <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                       <Button variant="outline" size="sm"><FileText /> {t('generateReport')}</Button>
@@ -347,9 +349,11 @@ export default function EquipmentPage() {
                       <DropdownMenuItem onClick={exportCSV}>Export as CSV</DropdownMenuItem>
                   </DropdownMenuContent>
               </DropdownMenu>
-              <DialogTrigger asChild>
-                <Button size="sm" onClick={() => setOpenAdd(true)}><PlusCircle /> {t('addEquipment')}</Button>
-              </DialogTrigger>
+              <Dialog open={openAdd} onOpenChange={setOpenAdd}>
+                <DialogTrigger asChild>
+                  <Button size="sm"><PlusCircle /> {t('addEquipment')}</Button>
+                </DialogTrigger>
+              </Dialog>
             </div>
           </CardHeader>
           <CardContent>
