@@ -26,6 +26,7 @@ import { Separator } from '@/components/ui/separator';
 import { useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
+import { useTranslation } from '@/hooks/use-translation';
 
 
 const newThreadSchema = z.object({
@@ -39,6 +40,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
+  const { t } = useTranslation('community');
 
   const form = useForm<z.infer<typeof newThreadSchema>>({
     resolver: zodResolver(newThreadSchema),
@@ -66,7 +68,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
 
   async function onSubmit(values: z.infer<typeof newThreadSchema>) {
     if (!user) {
-      toast({ variant: 'destructive', title: 'Authentication required', description: 'You must be logged in to create a thread.' });
+      toast({ variant: 'destructive', title: t('toast.authRequired'), description: t('toast.authRequiredDescription') });
       return;
     }
     setLoading(true);
@@ -84,11 +86,11 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
         likeCount: 0,
       };
       await addDoc(threadsCollection, newThread);
-      toast({ title: 'Success!', description: 'Your discussion has been posted.' });
+      toast({ title: t('toast.successTitle'), description: t('toast.successDescription') });
       onFormSubmit();
       form.reset();
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not post your discussion.' });
+      toast({ variant: 'destructive', title: t('toast.errorTitle'), description: error.message || t('toast.errorDescription') });
     } finally {
       setLoading(false);
     }
@@ -102,9 +104,9 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
           name="title"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Title</FormLabel>
+              <FormLabel>{t('form.title')}</FormLabel>
               <FormControl>
-                <Input placeholder="Enter a descriptive title for your discussion" {...field} />
+                <Input placeholder={t('form.titlePlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -115,11 +117,11 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
           name="categoryId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Category</FormLabel>
+              <FormLabel>{t('form.category')}</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select a category for your thread" />
+                    <SelectValue placeholder={t('form.categoryPlaceholder')} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -144,16 +146,16 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
           name="content"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Content</FormLabel>
+              <FormLabel>{t('form.content')}</FormLabel>
               <FormControl>
-                <Textarea placeholder="Explain your topic in detail..." rows={6} {...field} />
+                <Textarea placeholder={t('form.contentPlaceholder')} rows={6} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
         <Button type="submit" disabled={loading} className="w-full">
-          {loading ? <Loader2 className="animate-spin" /> : 'Post Discussion'}
+          {loading ? <Loader2 className="animate-spin" /> : t('form.submit')}
         </Button>
       </form>
     </Form>
@@ -177,6 +179,7 @@ function isToday(date: Date) {
 }
 
 function CategoryCard({ category, subCategories, threads, threadCounts }: { category: any, subCategories: any[], threads: any[], threadCounts: Map<string, number> }) {
+    const { t } = useTranslation('community');
     const latestThread = useMemo(() => {
         if (!threads || !subCategories) return null;
         
@@ -223,15 +226,15 @@ function CategoryCard({ category, subCategories, threads, threadCounts }: { cate
                         <Separator />
                         <Link href={`/community/${latestThread.numericId}`} className="flex items-center justify-between p-2 -mx-2 rounded-md hover:bg-muted">
                             <div className="flex items-center truncate">
-                                <span className="text-sm text-muted-foreground mr-2 shrink-0">Latest:</span>
+                                <span className="text-sm text-muted-foreground mr-2 shrink-0">{t('latestPost')}</span>
                                 <span className="truncate text-sm font-medium">{latestThread.title}</span>
                             </div>
-                            <Badge variant="destructive">New</Badge>
+                            <Badge variant="destructive">{t('newPost')}</Badge>
                         </Link>
                     </>
                 )}
                  {!latestThread && subCategories.length > 0 && (
-                     <p className="text-sm text-muted-foreground text-center pt-2">No new posts today</p>
+                     <p className="text-sm text-muted-foreground text-center pt-2">{t('noNewPosts')}</p>
                 )}
             </CardContent>
         </Card>
@@ -298,6 +301,7 @@ function ThreadListItem({ thread }: { thread: any }) {
 
 function ThreadList({ categoryId }: { categoryId: string | null }) {
     const firestore = useFirestore();
+    const { t } = useTranslation('community');
     const threadsQuery = useMemoFirebase(() => {
         if (!firestore || !categoryId) return null;
         return query(collection(firestore, 'community_threads'), where('categoryId', '==', categoryId));
@@ -310,7 +314,7 @@ function ThreadList({ categoryId }: { categoryId: string | null }) {
     }
 
     if (!threads || threads.length === 0) {
-        return <p className="text-muted-foreground text-center py-8">No discussions in this category yet.</p>;
+        return <p className="text-muted-foreground text-center py-8">{t('noThreads')}</p>;
     }
   return (
     <div className="space-y-4">
@@ -327,6 +331,7 @@ function CommunityPageContent() {
   const firestore = useFirestore();
   const { user } = useUser();
   const [openNewThread, setOpenNewThread] = useState(false);
+  const { t } = useTranslation('community');
 
   const categoriesQuery = useMemoFirebase(() => firestore ? collection(firestore, 'thread_categories') : null, [firestore]);
   const { data: categories, isLoading: categoriesLoading } = useCollection(categoriesQuery);
@@ -378,7 +383,7 @@ function CommunityPageContent() {
         <Alert>
           <Info className="h-4 w-4" />
           <AlertDescription>
-            No community categories found. An administrator needs to create them before discussions can be started.
+            {t('noCategories')}
           </AlertDescription>
         </Alert>
       );
@@ -391,7 +396,7 @@ function CommunityPageContent() {
                     <BreadcrumbList>
                         <BreadcrumbItem>
                             <BreadcrumbLink asChild>
-                                <Link href="/community">Community Forum</Link>
+                                <Link href="/community">{t('backToForum')}</Link>
                             </BreadcrumbLink>
                         </BreadcrumbItem>
                         {parentCategory && (
@@ -410,7 +415,7 @@ function CommunityPageContent() {
                         </BreadcrumbItem>
                     </BreadcrumbList>
                 </Breadcrumb>
-                <h2 className="text-2xl font-bold mb-4">{selectedCategory?.name} Threads</h2>
+                <h2 className="text-2xl font-bold mb-4">{t('categoryThreadsTitle', { categoryName: selectedCategory?.name })}</h2>
                 <ThreadList categoryId={categoryParam || null} />
             </div>
         )
@@ -430,9 +435,9 @@ function CommunityPageContent() {
       <PageHeader>
         <PageHeaderTitle>
           <Users className="w-8 h-8 mr-2 inline-block" />
-          Community Forum
+          {t('title')}
         </PageHeaderTitle>
-        <PageHeaderDescription>Connect with fellow engineers, share diagrams, and solve problems together.</PageHeaderDescription>
+        <PageHeaderDescription>{t('description')}</PageHeaderDescription>
       </PageHeader>
       
       <div className="flex justify-end mb-4">
@@ -440,14 +445,14 @@ function CommunityPageContent() {
           <Dialog open={openNewThread} onOpenChange={setOpenNewThread}>
             <DialogTrigger asChild>
               <Button disabled={!categories || categories.length === 0}>
-                <Plus className="mr-2" /> Start New Discussion
+                <Plus className="mr-2" /> {t('startDiscussion')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Start a New Discussion</DialogTitle>
+                <DialogTitle>{t('startDiscussion')}</DialogTitle>
                 <DialogDescription>
-                  Share your knowledge or ask a question to the community. Please post in a subcategory.
+                  {t('startDiscussionDescription')}
                 </DialogDescription>
               </DialogHeader>
               {categories && <NewThreadForm categories={categories} onFormSubmit={handleFormSubmit} />}
@@ -456,9 +461,10 @@ function CommunityPageContent() {
         ) : (
           <Alert>
             <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Guests can read only</AlertTitle>
+            <AlertTitle>{t('startDiscussionGuestTitle')}</AlertTitle>
             <AlertDescription>
-              If you want to start a discussion, please <Link href="/login" className="font-semibold text-primary hover:underline">login</Link> or <Link href="/register" className="font-semibold text-primary hover:underline">register</Link>.
+              {t('startDiscussionGuestDescription')}{' '}
+              <Link href="/login" className="font-semibold text-primary hover:underline">{t('loginLink')}</Link> {t('or')} <Link href="/register" className="font-semibold text-primary hover:underline">{t('registerLink')}</Link>.
             </AlertDescription>
           </Alert>
         )}

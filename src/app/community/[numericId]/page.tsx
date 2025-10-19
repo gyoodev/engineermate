@@ -26,6 +26,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
+import { useTranslation } from '@/hooks/use-translation';
 
 
 const ReportFormSchema = z.object({
@@ -37,6 +38,7 @@ function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { cont
   const firestore = useFirestore();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const { t } = useTranslation('community');
 
   const form = useForm<z.infer<typeof ReportFormSchema>>({
     resolver: zodResolver(ReportFormSchema),
@@ -44,7 +46,7 @@ function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { cont
 
   async function onSubmit(values: z.infer<typeof ReportFormSchema>) {
     if (!user || !firestore) {
-      toast({ variant: 'destructive', title: 'Error', description: 'You must be logged in to report content.' });
+      toast({ variant: 'destructive', title: t('thread.reportToast.errorTitle'), description: t('thread.reportToast.loginError') });
       return;
     }
     setLoading(true);
@@ -59,10 +61,10 @@ function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { cont
         status: 'pending',
       };
       await addDoc(collection(firestore, 'reports'), report);
-      toast({ title: 'Report Submitted', description: 'Thank you for helping keep the community safe.' });
+      toast({ title: t('thread.reportToast.successTitle'), description: t('thread.reportToast.successDescription') });
       onOpenChange(false);
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not submit your report.' });
+      toast({ variant: 'destructive', title: t('thread.reportToast.errorTitle'), description: error.message || t('thread.reportToast.errorDescription') });
     } finally {
       setLoading(false);
     }
@@ -71,9 +73,9 @@ function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { cont
   return (
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>Report Content</DialogTitle>
+        <DialogTitle>{t('thread.reportDialog.title')}</DialogTitle>
         <DialogDescription>
-          Please select a reason for reporting this {contentType}. Your report will be reviewed by an administrator.
+          {t('thread.reportDialog.description', {contentType: contentType})}
         </DialogDescription>
       </DialogHeader>
       <Form {...form}>
@@ -83,16 +85,16 @@ function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { cont
             name="reason"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Reason</FormLabel>
+                <FormLabel>{t('thread.reportDialog.reasonLabel')}</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
-                    <SelectTrigger><SelectValue placeholder="Select a reason" /></SelectTrigger>
+                    <SelectTrigger><SelectValue placeholder={t('thread.reportDialog.reasonPlaceholder')} /></SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="spam">Spam or Advertisement</SelectItem>
-                    <SelectItem value="hateful_conduct">Hate Speech or Harassment</SelectItem>
-                    <SelectItem value="inappropriate_content">Inappropriate Content</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
+                    <SelectItem value="spam">{t('thread.reportDialog.reasons.spam')}</SelectItem>
+                    <SelectItem value="hateful_conduct">{t('thread.reportDialog.reasons.hateful')}</SelectItem>
+                    <SelectItem value="inappropriate_content">{t('thread.reportDialog.reasons.inappropriate')}</SelectItem>
+                    <SelectItem value="other">{t('thread.reportDialog.reasons.other')}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -100,7 +102,7 @@ function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { cont
             )}
           />
           <Button type="submit" disabled={loading} className="w-full">
-            {loading ? <Loader2 className="animate-spin" /> : 'Submit Report'}
+            {loading ? <Loader2 className="animate-spin" /> : t('thread.reportDialog.submit')}
           </Button>
         </form>
       </Form>
@@ -136,14 +138,15 @@ function CommentItem({ comment, threadId }: { comment: any, threadId: string }) 
     const { user } = useUser();
     const firestore = useFirestore();
     const [openReport, setOpenReport] = useState(false);
+    const { t } = useTranslation('community');
 
     const authorRef = useMemoFirebase(() => (firestore) ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId]);
     const { data: author, isLoading } = useDoc(authorRef);
     
-    const authorName = user && author ? (author.name || 'Loading...') : 'EngineerMate_User';
+    const authorName = user && author ? (author.name || t('thread.loadingUser')) : 'EngineerMate_User';
     const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : UserIcon;
     const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
-    const roleName = user && author ? roleNameMap[author.roleId] || 'User' : 'Member';
+    const roleName = user && author ? t(`thread.${author.roleId}Role`) : t('thread.memberRole');
 
 
     if (isLoading && user) {
@@ -180,7 +183,7 @@ function CommentItem({ comment, threadId }: { comment: any, threadId: string }) 
                             <RoleIcon className="w-3 h-3" />
                             {roleName}
                         </p>
-                        <p className="text-xs text-muted-foreground mt-1">{comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : 'Replying...'}</p>
+                        <p className="text-xs text-muted-foreground mt-1">{comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : t('thread.replying')}</p>
                     </div>
                 </div>
                  {user && (
@@ -192,7 +195,7 @@ function CommentItem({ comment, threadId }: { comment: any, threadId: string }) 
                             <DropdownMenuContent>
                                 <DialogTrigger asChild>
                                     <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                                        <Flag className="mr-2 h-4 w-4"/> Report Comment
+                                        <Flag className="mr-2 h-4 w-4"/> {t('thread.reportComment')}
                                     </DropdownMenuItem>
                                 </DialogTrigger>
                             </DropdownMenuContent>
@@ -209,8 +212,9 @@ function CommentItem({ comment, threadId }: { comment: any, threadId: string }) 
 }
 
 function CommentList({ comments, threadId }: { comments: any[], threadId: string }) {
+    const { t } = useTranslation('community');
     if (!comments || comments.length === 0) {
-        return <p className="text-muted-foreground text-center py-8">No comments yet. Be the first to reply!</p>
+        return <p className="text-muted-foreground text-center py-8">{t('thread.noComments')}</p>
     }
     return (
         <div className="space-y-6 mt-8">
@@ -225,6 +229,7 @@ export default function ThreadDetailPage() {
     const firestore = useFirestore();
     const { toast } = useToast();
     const [openReport, setOpenReport] = useState(false);
+    const { t } = useTranslation('community');
 
     const [thread, setThread] = useState<WithId<any> | null>(null);
     const [threadLoading, setThreadLoading] = useState(true);
@@ -282,7 +287,7 @@ export default function ThreadDetailPage() {
 
     const handlePostComment = async () => {
         if (!user) {
-            toast({ variant: 'destructive', title: 'Not logged in', description: 'You need to be logged in to comment.' });
+            toast({ variant: 'destructive', title: t('toast.authRequired'), description: t('thread.reportToast.loginError') });
             return;
         }
         if (!firestore || !liveThread) return;
@@ -311,9 +316,9 @@ export default function ThreadDetailPage() {
             });
 
             setNewComment('');
-            toast({ title: 'Success', description: 'Your comment has been posted.' });
+            toast({ title: t('toast.successTitle'), description: t('toast.successDescription') });
         } catch (error: any) {
-            toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not post your comment.' });
+            toast({ variant: 'destructive', title: t('toast.errorTitle'), description: error.message || 'Could not post your comment.' });
         } finally {
             setIsPosting(false);
         }
@@ -321,7 +326,7 @@ export default function ThreadDetailPage() {
     
     const handleLike = async () => {
       if (!user) {
-        toast({ variant: 'destructive', title: 'Not logged in', description: 'You need to be logged in to like a thread.' });
+        toast({ variant: 'destructive', title: t('toast.authRequired'), description: t('thread.likeError') });
         return;
       }
       if (!firestore || !liveThread) return;
@@ -331,13 +336,13 @@ export default function ThreadDetailPage() {
         await runTransaction(firestore, async (transaction) => {
           transaction.update(threadRef, { likeCount: increment(1) });
         });
-        toast({ title: 'Liked!', description: 'You liked this thread.' });
+        toast({ title: t('thread.likeSuccess') });
       } catch (error: any) {
-        toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not like the thread.' });
+        toast({ variant: 'destructive', title: t('toast.errorTitle'), description: error.message || 'Could not like the thread.' });
       }
     };
 
-    const authorName = user && author ? (author.name || 'Loading...') : 'EngineerMate_User';
+    const authorName = user && author ? (author.name || t('thread.loadingUser')) : 'EngineerMate_User';
     const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
 
     
@@ -346,7 +351,7 @@ export default function ThreadDetailPage() {
     }
 
     if (!liveThread) {
-        return <div className="container mx-auto px-4 py-8 text-center"><p>Thread not found.</p></div>;
+        return <div className="container mx-auto px-4 py-8 text-center"><p>{t('thread.threadNotFound')}</p></div>;
     }
 
     return (
@@ -355,7 +360,7 @@ export default function ThreadDetailPage() {
                 <BreadcrumbList>
                     <BreadcrumbItem>
                         <BreadcrumbLink asChild>
-                            <Link href="/community">Community Forum</Link>
+                            <Link href="/community">{t('thread.backToCommunity')}</Link>
                         </BreadcrumbLink>
                     </BreadcrumbItem>
                     {category && (
@@ -386,7 +391,7 @@ export default function ThreadDetailPage() {
                                 </AvatarFallback>
                             </Avatar>
                             <span>
-                                Started by <span className={cn('font-semibold', roleColorClass)}>{authorName}</span> on {liveThread.createdDate ? new Date(liveThread.createdDate.seconds * 1000).toLocaleDateString() : ''}
+                                {t('thread.startedBy')} <span className={cn('font-semibold', roleColorClass)}>{authorName}</span> {t('thread.onDate')} {liveThread.createdDate ? new Date(liveThread.createdDate.seconds * 1000).toLocaleDateString() : ''}
                             </span>
                         </div>
                     </PageHeaderDescription>
@@ -400,7 +405,7 @@ export default function ThreadDetailPage() {
                             <DropdownMenuContent>
                                 <DialogTrigger asChild>
                                     <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                                        <Flag className="mr-2 h-4 w-4"/> Report Thread
+                                        <Flag className="mr-2 h-4 w-4"/> {t('thread.reportThread')}
                                     </DropdownMenuItem>
                                 </DialogTrigger>
                             </DropdownMenuContent>
@@ -417,32 +422,32 @@ export default function ThreadDetailPage() {
 
             <div className="flex items-center gap-4 mt-4 text-sm text-muted-foreground">
               <Button variant="outline" size="sm" onClick={handleLike} disabled={!user}>
-                <ThumbsUp className="mr-2 h-4 w-4"/> Like ({liveThread.likeCount || 0})
+                <ThumbsUp className="mr-2 h-4 w-4"/> {t('thread.like')} ({liveThread.likeCount || 0})
               </Button>
               <div className="flex items-center gap-1">
                 <Eye className="h-4 w-4"/>
-                <span>{liveThread.viewCount || 0} views</span>
+                <span>{liveThread.viewCount || 0} {t('thread.views')}</span>
               </div>
             </div>
 
-            <h2 className="text-2xl font-bold mt-12 mb-4 flex items-center"><MessageSquare className="mr-2"/> Comments</h2>
+            <h2 className="text-2xl font-bold mt-12 mb-4 flex items-center"><MessageSquare className="mr-2"/> {t('thread.commentsTitle')}</h2>
             
             {user ? (
                 <Card className="mb-8">
                     <CardHeader>
-                        <CardTitle>Post a Reply</CardTitle>
+                        <CardTitle>{t('thread.replyTitle')}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div className="grid w-full gap-2">
                             <Textarea 
                                 value={newComment}
                                 onChange={(e) => setNewComment(e.target.value)}
-                                placeholder="Type your comment here." 
+                                placeholder={t('thread.replyPlaceholder')}
                                 rows={4}
                             />
                             <Button onClick={handlePostComment} disabled={isPosting}>
                                 {isPosting ? <Loader2 className="animate-spin mr-2" /> : <Send className="mr-2" />}
-                                Post Comment
+                                {t('thread.postReply')}
                             </Button>
                         </div>
                     </CardContent>
@@ -450,9 +455,9 @@ export default function ThreadDetailPage() {
             ) : (
                  <Alert className="mb-8">
                     <AlertCircle className="h-4 w-4" />
-                    <AlertTitle>Guests can read only</AlertTitle>
+                    <AlertTitle>{t('thread.guestReplyTitle')}</AlertTitle>
                     <AlertDescription>
-                        <Link href="/login" className="text-primary underline">Log in</Link> or <Link href="/register" className="text-primary underline">register</Link> to post a comment.
+                        <Link href="/login" className="text-primary underline">{t('loginLink')}</Link> {t('or')} <Link href="/register" className="text-primary underline">{t('registerLink')}</Link> {t('thread.guestReplyDescription')}
                     </AlertDescription>
                 </Alert>
             )}
