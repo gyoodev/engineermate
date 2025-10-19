@@ -14,6 +14,7 @@ import {
   Activity,
   GitCommitHorizontal,
   Database,
+  Scaling,
 } from 'lucide-react';
 
 
@@ -22,6 +23,7 @@ export const electricalCalculators = [
   { name: 'cableSizing', icon: Cable, description: 'calculateRequiredCableGauge', href: '/tools/cable-sizing' },
   { name: 'threePhasePower', icon: Zap, description: 'kwKvaAndPowerCalculations', href: '/tools/three-phase-power' },
   { name: 'motorCurrent', icon: Cpu, description: 'fullLoadCurrentEstimations', href: '/tools/motor-current' },
+  { name: 'powerFactor', icon: Scaling, description: 'improveSystemEfficiency', href: '/tools/power-factor' },
   { name: 'plcIoAddressing', icon: Cpu, description: 'convertAddressesFormats', href: '/tools/plc-io' },
   { name: 'unitConverter', icon: Repeat, description: 'pressureLengthTempMore', href: '/tools/unit-converter' },
 ];

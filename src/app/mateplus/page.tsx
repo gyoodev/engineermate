@@ -27,11 +27,6 @@ const premiumTools = [
         href: '/tools/barcode-scanner',
         icon: Barcode,
     },
-    {
-        name: 'power-factor',
-        href: '/tools/power-factor',
-        icon: Scaling,
-    },
 ]
 
 export default function MatePlusPage() {
