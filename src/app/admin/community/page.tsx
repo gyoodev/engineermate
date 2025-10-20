@@ -51,7 +51,7 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
   async function onSubmit(values: z.infer<typeof newCategorySchema>) {
     setLoading(true);
     if (!firestore) {
-      toast({ variant: 'destructive', title: 'Error', description: 'Firestore is not available.' });
+      toast({ variant: 'destructive', title: t('toast.category.errorTitle'), description: 'Firestore is not available.' });
       setLoading(false);
       return;
     }
@@ -434,10 +434,8 @@ function ReportManager() {
          return (
             <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Permission Denied</AlertTitle>
-                <AlertDescription>
-                    You do not have permission to view reports.
-                </AlertDescription>
+                <AlertTitle>{t('permissionDenied.title')}</AlertTitle>
+                <AlertDescription>{t('permissionDenied.description')}</AlertDescription>
             </Alert>
         );
     }
@@ -447,10 +445,8 @@ function ReportManager() {
         return (
             <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Error Loading Reports</AlertTitle>
-                <AlertDescription>
-                   There was an error fetching the reports. This might be a network issue or a problem with Firestore permissions for the admin role.
-                </AlertDescription>
+                <AlertTitle>{t('reports.errorLoadingTitle')}</AlertTitle>
+                <AlertDescription>{t('reports.errorLoadingDescription')}</AlertDescription>
             </Alert>
         );
     }
@@ -531,7 +527,7 @@ export default function AdminCommunityPage() {
         <TabsList>
             <TabsTrigger value="categories">{t('categories')}</TabsTrigger>
             <TabsTrigger value="threads">{t('threads')}</TabsTrigger>
-            <TabsTrigger value="reports"><Flag className="mr-2"/>Reports</TabsTrigger>
+            <TabsTrigger value="reports"><Flag className="mr-2"/>{t('reports.tabTitle')}</TabsTrigger>
         </TabsList>
         <TabsContent value="categories" className="mt-4">
             <CategoryManager />

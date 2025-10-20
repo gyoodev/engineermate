@@ -119,7 +119,8 @@ function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: any, on
   const firestore = useFirestore();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
-  const { t } = useTranslation('register'); // Use register translations for fields
+  const { t } = useTranslation('register');
+  const { t: tProfile } = useTranslation('profile');
 
   const form = useForm<z.infer<typeof profileSchema>>({
     resolver: zodResolver(profileSchema),
@@ -141,15 +142,15 @@ function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: any, on
       const userDocRef = doc(firestore, "users", user.uid);
       await updateDoc(userDocRef, values);
       toast({
-        title: "Profile Updated",
-        description: "Your profile information has been successfully updated.",
+        title: tProfile('editDialog.toast.successTitle'),
+        description: tProfile('editDialog.toast.successDescription'),
       });
       onOpenChange(false);
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Error",
-        description: error.message || "Could not update your profile.",
+        title: tProfile('editDialog.toast.errorTitle'),
+        description: error.message || tProfile('editDialog.toast.errorDescription'),
       });
     } finally {
       setLoading(false);
@@ -159,9 +160,9 @@ function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: any, on
   return (
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>Edit Profile</DialogTitle>
+        <DialogTitle>{tProfile('editDialog.title')}</DialogTitle>
         <DialogDescription>
-          Make changes to your profile here. Click save when you're done.
+          {tProfile('editDialog.description')}
         </DialogDescription>
       </DialogHeader>
       <Form {...form}>
@@ -280,7 +281,7 @@ function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: any, on
             )}
           />
           <Button type="submit" disabled={loading} className="w-full">
-            {loading ? <Loader2 className="animate-spin" /> : "Save Changes"}
+            {loading ? <Loader2 className="animate-spin" /> : tProfile('editDialog.saveButton')}
           </Button>
         </form>
       </Form>

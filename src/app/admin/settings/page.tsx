@@ -75,9 +75,9 @@ export default function AdminSettingsPage() {
 
         try {
             await setDoc(settingsRef, values, { merge: true });
-            toast({ title: t('successToastTitle'), description: t('successToastDesc') });
+            toast({ title: t('toast.successTitle'), description: t('toast.successDescription') });
         } catch (error: any) {
-            toast({ variant: 'destructive', title: 'Error', description: error.message || 'Could not save settings.' });
+            toast({ variant: 'destructive', title: t('toast.errorTitle'), description: error.message || t('toast.errorDescription') });
         } finally {
             setLoading(false);
         }
@@ -91,10 +91,8 @@ export default function AdminSettingsPage() {
         return (
             <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Permission Denied</AlertTitle>
-                <AlertDescription>
-                    You do not have the required permissions to view this page.
-                </AlertDescription>
+                <AlertTitle>{t('permissionDenied.title')}</AlertTitle>
+                <AlertDescription>{t('permissionDenied.description')}</AlertDescription>
             </Alert>
         );
     }
@@ -109,22 +107,22 @@ export default function AdminSettingsPage() {
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                         <div>
-                            <h3 className="text-lg font-medium mb-4">{t('generalTitle')}</h3>
+                            <h3 className="text-lg font-medium mb-4">{t('general.title')}</h3>
                             <div className="space-y-4">
                                 <FormField control={form.control} name="siteName" render={({ field }) => (
-                                    <FormItem><FormLabel>{t('siteName')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                                    <FormItem><FormLabel>{t('general.siteName')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                                 )} />
                                 <FormField control={form.control} name="description" render={({ field }) => (
-                                    <FormItem><FormLabel>{t('siteDescription')}</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>
+                                    <FormItem><FormLabel>{t('general.siteDescription')}</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>
                                 )} />
                                 <FormField control={form.control} name="metaTags" render={({ field }) => (
-                                    <FormItem><FormLabel>{t('metaTags')}</FormLabel><FormControl><Input placeholder={t('metaTagsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+                                    <FormItem><FormLabel>{t('general.metaTags')}</FormLabel><FormControl><Input placeholder={t('general.metaTagsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
                                 )} />
                                 <FormField control={form.control} name="siteAuthor" render={({ field }) => (
-                                    <FormItem><FormLabel>{t('siteAuthor')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                                    <FormItem><FormLabel>{t('general.siteAuthor')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                                 )} />
                                 <FormField control={form.control} name="adminEmail" render={({ field }) => (
-                                    <FormItem><FormLabel>{t('adminEmail')}</FormLabel><FormControl><Input type="email" {...field} /></FormControl><FormMessage /></FormItem>
+                                    <FormItem><FormLabel>{t('general.adminEmail')}</FormLabel><FormControl><Input type="email" {...field} /></FormControl><FormMessage /></FormItem>
                                 )} />
                             </div>
                         </div>
@@ -132,12 +130,12 @@ export default function AdminSettingsPage() {
                         <Separator />
 
                         <div>
-                            <h3 className="text-lg font-medium mb-4">{t('maintenanceTitle')}</h3>
+                            <h3 className="text-lg font-medium mb-4">{t('banners.title')}</h3>
                              <FormField control={form.control} name="maintenanceMode" render={({ field }) => (
                                 <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                                     <div className="space-y-0.5">
-                                        <FormLabel className="text-base flex items-center"><AlertTriangle className="mr-2"/>{t('maintenanceMode')}</FormLabel>
-                                        <p className="text-sm text-muted-foreground">{t('maintenanceModeDesc')}</p>
+                                        <FormLabel className="text-base flex items-center"><AlertTriangle className="mr-2"/>{t('banners.maintenanceMode')}</FormLabel>
+                                        <p className="text-sm text-muted-foreground">{t('banners.maintenanceModeDesc')}</p>
                                     </div>
                                     <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} /></FormControl>
                                 </FormItem>
@@ -147,19 +145,19 @@ export default function AdminSettingsPage() {
                         <Separator />
 
                         <div>
-                            <h3 className="text-lg font-medium mb-4">{t('notificationTitle')}</h3>
+                            <h3 className="text-lg font-medium mb-4">{t('notification.title')}</h3>
                             <div className="space-y-4">
                                 <FormField control={form.control} name="showNotification" render={({ field }) => (
                                     <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                                         <div className="space-y-0.5">
-                                            <FormLabel className="text-base flex items-center"><Bell className="mr-2"/>{t('showNotification')}</FormLabel>
-                                            <p className="text-sm text-muted-foreground">{t('showNotificationDesc')}</p>
+                                            <FormLabel className="text-base flex items-center"><Bell className="mr-2"/>{t('notification.showNotification')}</FormLabel>
+                                            <p className="text-sm text-muted-foreground">{t('notification.showNotificationDesc')}</p>
                                         </div>
                                         <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} /></FormControl>
                                     </FormItem>
                                 )} />
                                 <FormField control={form.control} name="notificationMessage" render={({ field }) => (
-                                    <FormItem><FormLabel>{t('notificationMessage')}</FormLabel><FormControl><Textarea placeholder={t('notificationMessagePlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+                                    <FormItem><FormLabel>{t('notification.notificationMessage')}</FormLabel><FormControl><Textarea placeholder={t('notification.notificationMessagePlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
                                 )} />
                             </div>
                         </div>

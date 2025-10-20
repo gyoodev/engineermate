@@ -219,7 +219,18 @@
       "errorTitle": "Error Sending Reset Email"
     },
     "myPosts": "My Community Posts",
-    "noPosts": "You haven't posted any threads yet."
+    "noPosts": "You haven't posted any threads yet.",
+    "editDialog": {
+      "title": "Edit Profile",
+      "description": "Make changes to your profile here. Click save when you're done.",
+      "saveButton": "Save Changes",
+      "toast": {
+        "successTitle": "Profile Updated",
+        "successDescription": "Your profile information has been successfully updated.",
+        "errorTitle": "Error",
+        "errorDescription": "Could not update your profile."
+      }
+    }
   },
   "tools": {
     "calculate": "Calculate",
@@ -519,6 +530,7 @@
       "categories": "Categories",
       "threads": "Threads",
       "reports": {
+        "tabTitle": "Reports",
         "title": "Content Reports",
         "description": "Review user-submitted reports for threads and comments.",
         "noReports": "No pending reports found.",
@@ -533,7 +545,9 @@
         "actions": {
           "viewContent": "View Content",
           "resolve": "Mark as Resolved"
-        }
+        },
+        "errorLoadingTitle": "Error Loading Reports",
+        "errorLoadingDescription": "There was an error fetching the reports. This might be a network issue or a problem with Firestore permissions for the admin role."
       },
       "manageCategories": "Manage Categories",
       "manageCategoriesDesc": "Add, edit, or remove main and sub-categories for discussions.",
@@ -597,6 +611,10 @@
         "category": "Category",
         "comments": "Comments",
         "created": "Created"
+      },
+      "permissionDenied": {
+        "title": "Permission Denied",
+        "description": "You do not have permission to view reports."
       }
     },
     "content": {
@@ -624,26 +642,38 @@
     "settings": {
       "title": "Site Settings",
       "description": "Manage global site settings, metadata, and notifications.",
-      "generalTitle": "General Settings",
-      "siteName": "Site Name",
-      "siteDescription": "Site Description",
-      "metaTags": "Meta Tags (comma-separated)",
-      "metaTagsPlaceholder": "e.g., engineering, electrical, maintenance",
-      "siteAuthor": "Site Author",
-      "adminEmail": "Administrator Email",
-      "maintenanceTitle": "Site Banners",
-      "maintenanceMode": "Enable Maintenance Mode",
-      "maintenanceModeDesc": "Displays a site-wide banner informing users of maintenance.",
-      "notificationTitle": "Site-wide Notification",
-      "showNotification": "Show Site Notification",
-      "showNotificationDesc": "Displays a dismissible notification banner at the top of the site.",
-      "notificationMessage": "Notification Message",
-      "notificationMessagePlaceholder": "Enter a short message for the notification banner...",
+      "general": {
+        "title": "General Settings",
+        "siteName": "Site Name",
+        "siteDescription": "Site Description",
+        "metaTags": "Meta Tags (comma-separated)",
+        "metaTagsPlaceholder": "e.g., engineering, electrical, maintenance",
+        "siteAuthor": "Site Author",
+        "adminEmail": "Administrator Email"
+      },
+      "banners": {
+        "title": "Site Banners",
+        "maintenanceMode": "Enable Maintenance Mode",
+        "maintenanceModeDesc": "Displays a site-wide banner informing users of maintenance."
+      },
+      "notification": {
+        "title": "Site-wide Notification",
+        "showNotification": "Show Site Notification",
+        "showNotificationDesc": "Displays a dismissible notification banner at the top of the site.",
+        "notificationMessage": "Notification Message",
+        "notificationMessagePlaceholder": "Enter a short message for the notification banner..."
+      },
       "saveChanges": "Save Changes",
-      "successToastTitle": "Settings Saved",
-      "successToastDesc": "Your changes to the site settings have been saved successfully.",
-      "permissionDenied": "Permission Denied",
-      "permissionDeniedDescription": "You do not have the required permissions to view this page.",
+      "toast": {
+        "successTitle": "Settings Saved",
+        "successDescription": "Your changes to the site settings have been saved successfully.",
+        "errorTitle": "Error",
+        "errorDescription": "Could not save settings."
+      },
+      "permissionDenied": {
+        "title": "Permission Denied",
+        "description": "You do not have the required permissions to view this page."
+      },
       "subscription": {
         "title": "Subscription Settings",
         "monthlyPrice": "Mate+ Monthly Price (EUR)",
