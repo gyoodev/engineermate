@@ -74,8 +74,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="relative isolate">
-      <div className="home-background" />
+    <div>
       <div ref={mainContainerRef} className="container mx-auto px-4 py-8 opacity-0">
         <div ref={headerRef}>
           <PageHeader className="items-center text-center">
@@ -103,7 +102,7 @@ export default function HomePage() {
           {features.map((feature) => (
             <Link href={feature.href} key={feature.name}>
               <Card 
-                className="hover:border-primary/80 hover:shadow-lg transition-all duration-300 cursor-pointer group h-full flex flex-col bg-card/80 backdrop-blur-sm"
+                className="hover:border-primary/80 hover:shadow-lg transition-all duration-300 cursor-pointer group h-full flex flex-col"
               >
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                   <CardTitle className="text-lg font-medium">{feature.name}</CardTitle>
