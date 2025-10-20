@@ -89,7 +89,7 @@
 
   .home-background {
     @apply absolute inset-0 -z-10 h-full w-full bg-cover bg-center;
-    background-image: url('https://picsum.photos/seed/homepage/1920/1080');
+    background-image: url('/images/site_bg.webp');
     filter: blur(8px) brightness(0.7);
     transform: scale(1.05);
   }
