@@ -87,6 +87,13 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  .home-background {
+    @apply absolute inset-0 -z-10 h-full w-full bg-cover bg-center;
+    background-image: url('https://picsum.photos/seed/homepage/1920/1080');
+    filter: blur(8px) brightness(0.7);
+    transform: scale(1.05);
+  }
+
   .lord-icon-code .lord-icon-path-1 {
     transform-origin: center;
     transition: transform 0.3s ease-in-out;

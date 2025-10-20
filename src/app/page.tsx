@@ -74,45 +74,48 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div ref={mainContainerRef} className="container mx-auto px-4 py-8 opacity-0">
-      <div ref={headerRef}>
-        <PageHeader className="items-center text-center">
-          <PageHeaderTitle className="flex-col">
-            {t('welcome')}
-            <span className="text-primary animate-glow">
-              {t('appName')}
-            </span>
-          </PageHeaderTitle>
-          <PageHeaderDescription>{t('description')}</PageHeaderDescription>
-             {!user && (
-                <div className="flex gap-4 mt-4">
-                    <Button asChild>
-                        <Link href="/login">{t('login')}</Link>
-                    </Button>
-                    <Button variant="outline" asChild>
-                         <Link href="/register">{t('register')}</Link>
-                    </Button>
-                </div>
-            )}
-        </PageHeader>
-      </div>
+    <div className="relative isolate">
+      <div className="home-background" />
+      <div ref={mainContainerRef} className="container mx-auto px-4 py-8 opacity-0">
+        <div ref={headerRef}>
+          <PageHeader className="items-center text-center">
+            <PageHeaderTitle className="flex-col">
+              {t('welcome')}
+              <span className="text-primary animate-glow">
+                {t('appName')}
+              </span>
+            </PageHeaderTitle>
+            <PageHeaderDescription>{t('description')}</PageHeaderDescription>
+              {!user && (
+                  <div className="flex gap-4 mt-4">
+                      <Button asChild>
+                          <Link href="/login">{t('login')}</Link>
+                      </Button>
+                      <Button variant="outline" asChild>
+                          <Link href="/register">{t('register')}</Link>
+                      </Button>
+                  </div>
+              )}
+          </PageHeader>
+        </div>
 
-      <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {features.map((feature) => (
-          <Link href={feature.href} key={feature.name}>
-            <Card 
-              className="hover:border-primary/80 hover:shadow-lg transition-all duration-300 cursor-pointer group h-full flex flex-col"
-            >
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-lg font-medium">{feature.name}</CardTitle>
-                <feature.icon className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <p className="text-sm text-muted-foreground">{feature.description}</p>
-              </CardContent>
-            </Card>
-          </Link>
-        ))}
+        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {features.map((feature) => (
+            <Link href={feature.href} key={feature.name}>
+              <Card 
+                className="hover:border-primary/80 hover:shadow-lg transition-all duration-300 cursor-pointer group h-full flex flex-col bg-card/80 backdrop-blur-sm"
+              >
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-lg font-medium">{feature.name}</CardTitle>
+                  <feature.icon className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <p className="text-sm text-muted-foreground">{feature.description}</p>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   );
