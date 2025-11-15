@@ -7,10 +7,9 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
   apiVersion: '2024-06-20',
 });
 
-// Note: This is a placeholder price ID.
 // In a real application, you would create a product and price in your Stripe dashboard
-// and use the price ID here. For example, a monthly subscription for Mate+.
-const MATE_PLUS_PRICE_ID = 'price_1PKOE5A3X4Yq6A5aQY6Z7W8E'; // Replace with your actual price ID
+// and use the price ID here from an environment variable.
+const MATE_PLUS_PRICE_ID = process.env.NEXT_PUBLIC_STRIPE_MATE_PLUS_PRICE_ID || '';
 
 export async function createCheckoutSession(userId: string, email: string): Promise<{ sessionId: string } | { error: string }> {
   const headersList = headers();
@@ -18,6 +17,11 @@ export async function createCheckoutSession(userId: string, email: string): Prom
   
   if (!origin) {
     return { error: 'Could not determine the request origin.' };
+  }
+  
+  if (!MATE_PLUS_PRICE_ID) {
+    console.error("Stripe Price ID is not configured. Please set NEXT_PUBLIC_STRIPE_MATE_PLUS_PRICE_ID environment variable.");
+    return { error: 'The subscription plan is not configured correctly. Please contact support.' };
   }
 
   try {
