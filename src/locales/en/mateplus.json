@@ -1,0 +1,110 @@
+{
+    "title": "Mate+ Premium Tools",
+    "description": "Unlock advanced diagnostics and AI-powered tools.",
+    "notSubscribedTitle": "This is a Mate+ Premium Feature",
+    "notSubscribedDescription": "This tool is exclusive to Mate+ subscribers. Your current plan does not include access.",
+    "upgradeButton": "Upgrade to Mate+",
+    "tools": {
+        "predictive-maintenance": {
+            "title": "Predictive Failure Analysis",
+            "description": "Leverage AI to analyze runtime data and predict potential equipment failures."
+        },
+        "part-recognizer": {
+            "title": "AI Part Recognizer",
+            "description": "Upload a photo of a component to identify it using AI.",
+            "premiumFeature": {
+                "title": "This is a Mate+ Premium Feature",
+                "description": "This tool is exclusive to Mate+ subscribers. Your current plan does not include access.",
+                "upgradeButton": "Upgrade to Mate+"
+            },
+            "input": {
+                "imageLabel": "Component Image",
+                "uploadInstruction": "Click to upload or drag & drop an image.",
+                "descriptionLabel": "Additional Notes (Optional)",
+                "descriptionPlaceholder": "e.g., 'This part is making a rattling noise.' or 'From a 2005 model conveyor.'",
+                "recognizeButton": "Recognize Part",
+                "recognizingButton": "Recognizing..."
+            },
+            "results": {
+                "title": "Recognition Result",
+                "loading": "Analyzing image...",
+                "errorTitle": "Recognition Failed",
+                "partName": "Part Name/Model",
+                "materials": "Likely Materials",
+                "description": "Description & Application",
+                "manufacturerUrl": "Manufacturer Website",
+                "visitManufacturer": "Visit Manufacturer",
+                "productUrl": "Product/Datasheet URL",
+                "viewProductPage": "View Product Page",
+                "noResults": "No results yet. Upload an image and click 'Recognize Part' to start."
+            },
+            "toast": {
+                "noImage": {
+                    "title": "No Image Selected",
+                    "description": "Please upload an image of the part before recognizing."
+                },
+                "error": {
+                    "title": "Recognition Failed",
+                    "description": "An unknown error occurred during recognition."
+                }
+            }
+        },
+        "barcode-scanner": {
+            "title": "Part Barcode Scanner",
+            "description": "Instantly get manufacturer and material info by scanning a part's barcode.",
+            "premiumFeature": {
+                "title": "This is a Mate+ Premium Feature",
+                "description": "This tool is exclusive to Mate+ subscribers. Your current plan does not include access.",
+                "upgradeButton": "Upgrade to Mate+"
+            },
+            "toast": {
+                "cameraError": {
+                    "title": "Camera Access Denied",
+                    "description": "Please enable camera permissions in your browser settings to use this app."
+                },
+                "scanSuccess": {
+                    "title": "Part Found",
+                    "description": "Found info for Part ID: {{partId}}."
+                }
+            },
+            "scanner": {
+                "title": "Scanner",
+                "liveScanTab": "Live Scan",
+                "uploadTab": "Upload Image",
+                "requestingPermission": "Requesting camera permission...",
+                "permissionDenied": "Camera permission was denied. Please enable it in your browser settings to use the live scanner.",
+                "scanningButton": "Scanning...",
+                "scanButton": "Scan Barcode",
+                "uploadInstruction": "Click to upload an image of a barcode.",
+                "chooseImageButton": "Choose Image",
+                "rescanButton": "Scan Again"
+            },
+            "results": {
+                "title": "Scan Result",
+                "partId": "Part ID",
+                "manufacturer": "Manufacturer",
+                "materialInfo": "Material Info",
+                "description": "Description",
+                "scanning": "Scanning for part information...",
+                "noScan": "No scan results yet."
+            }
+        },
+        "vibration-analysis": {
+            "title": "Vibration Analysis",
+            "description": "Assess machine health based on vibration severity standards."
+        },
+        "shaft-alignment": {
+            "title": "Shaft Alignment",
+            "description": "Calculate shimming requirements for machinery alignment."
+        },
+        "power-factor": {
+            "title": "Power Factor Correction",
+            "description": "Calculate kVAR needed to improve system efficiency."
+        }
+    },
+    "premiumFeature": {
+        "title": "This is a Mate+ Premium Feature",
+        "description": "This tool is exclusive to Mate+ subscribers. Your current plan does not include access.",
+        "upgradeButton": "Upgrade to Mate+"
+    }
+}

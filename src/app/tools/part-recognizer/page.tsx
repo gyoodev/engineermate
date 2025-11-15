@@ -18,7 +18,7 @@ import { Label } from '@/components/ui/label';
 import { recognizePart, RecognizePartOutput } from '@/ai/flows/recognize-part-flow';
 
 export default function PartRecognizerPage() {
-  const { t } = useTranslation('mateplus.tools.part-recognizer');
+  const { t } = useTranslation('mateplus');
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<RecognizePartOutput | null>(null);
@@ -47,8 +47,8 @@ export default function PartRecognizerPage() {
     if (!uploadedImage) {
       toast({
         variant: 'destructive',
-        title: t('toast.noImage.title'),
-        description: t('toast.noImage.description'),
+        title: t('tools.part-recognizer.toast.noImage.title'),
+        description: t('tools.part-recognizer.toast.noImage.description'),
       });
       return;
     }
@@ -67,8 +67,8 @@ export default function PartRecognizerPage() {
       setError(e.message || 'An unknown error occurred during recognition.');
       toast({
         variant: 'destructive',
-        title: t('toast.error.title'),
-        description: e.message || t('toast.error.description'),
+        title: t('tools.part-recognizer.toast.error.title'),
+        description: e.message || t('tools.part-recognizer.toast.error.description'),
       });
     } finally {
       setIsLoading(false);
@@ -89,16 +89,16 @@ export default function PartRecognizerPage() {
     return (
       <div className="container mx-auto px-4 py-8">
         <PageHeader>
-          <PageHeaderTitle><Eye className="w-8 h-8 mr-2 inline-block" /> {t('title')}</PageHeaderTitle>
-          <PageHeaderDescription>{t('description')}</PageHeaderDescription>
+          <PageHeaderTitle><Eye className="w-8 h-8 mr-2 inline-block" /> {t('tools.part-recognizer.title')}</PageHeaderTitle>
+          <PageHeaderDescription>{t('tools.part-recognizer.description')}</PageHeaderDescription>
         </PageHeader>
         <Alert variant="destructive">
           <Crown className="h-4 w-4" />
-          <AlertTitle>{t('premiumFeature.title')}</AlertTitle>
+          <AlertTitle>{t('tools.part-recognizer.premiumFeature.title')}</AlertTitle>
           <AlertDescription>
-            {t('premiumFeature.description')}
+            {t('tools.part-recognizer.premiumFeature.description')}
             <Button asChild className="mt-4">
-              <Link href="/profile">{t('premiumFeature.upgradeButton')}</Link>
+              <Link href="/profile">{t('tools.part-recognizer.premiumFeature.upgradeButton')}</Link>
             </Button>
           </AlertDescription>
         </Alert>
@@ -111,9 +111,9 @@ export default function PartRecognizerPage() {
       <PageHeader>
         <PageHeaderTitle>
           <Eye className="w-8 h-8 mr-2 inline-block" />
-          {t('title')}
+          {t('tools.part-recognizer.title')}
         </PageHeaderTitle>
-        <PageHeaderDescription>{t('description')}</PageHeaderDescription>
+        <PageHeaderDescription>{t('tools.part-recognizer.description')}</PageHeaderDescription>
       </PageHeader>
 
       <form onSubmit={handleSubmit}>
@@ -121,7 +121,7 @@ export default function PartRecognizerPage() {
           <Card>
             <CardContent className="space-y-4 pt-6">
               <div>
-                <Label htmlFor="image-upload" className="mb-2 block">{t('input.imageLabel')}</Label>
+                <Label htmlFor="image-upload" className="mb-2 block">{t('tools.part-recognizer.input.imageLabel')}</Label>
                 <div 
                   className="flex flex-col items-center justify-center h-64 bg-muted rounded-md border-2 border-dashed cursor-pointer"
                   onClick={() => fileInputRef.current?.click()}
@@ -131,18 +131,18 @@ export default function PartRecognizerPage() {
                   ) : (
                     <div className="text-center">
                       <ImageIcon className="mx-auto h-12 w-12 text-muted-foreground" />
-                      <p className="mt-2 text-muted-foreground">{t('input.uploadInstruction')}</p>
+                      <p className="mt-2 text-muted-foreground">{t('tools.part-recognizer.input.uploadInstruction')}</p>
                     </div>
                   )}
                 </div>
                 <Input ref={fileInputRef} id="image-upload" type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
               </div>
               <div>
-                <Label htmlFor="description">{t('input.descriptionLabel')}</Label>
+                <Label htmlFor="description">{t('tools.part-recognizer.input.descriptionLabel')}</Label>
                 <Textarea 
                   id="description" 
                   name="description"
-                  placeholder={t('input.descriptionPlaceholder')} 
+                  placeholder={t('tools.part-recognizer.input.descriptionPlaceholder')} 
                   rows={4}
                   className="mt-2"
                 />
@@ -153,12 +153,12 @@ export default function PartRecognizerPage() {
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    {t('input.recognizingButton')}
+                    {t('tools.part-recognizer.input.recognizingButton')}
                   </>
                 ) : (
                   <>
                     <Eye className="mr-2 h-4 w-4" />
-                    {t('input.recognizeButton')}
+                    {t('tools.part-recognizer.input.recognizeButton')}
                   </>
                 )}
               </Button>
@@ -167,54 +167,54 @@ export default function PartRecognizerPage() {
           
           <Card>
             <CardHeader>
-              <CardTitle>{t('results.title')}</CardTitle>
+              <CardTitle>{t('tools.part-recognizer.results.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
                 <div className="flex items-center justify-center h-full text-muted-foreground">
                   <Loader2 className="h-8 w-8 animate-spin mr-2"/>
-                  <p>{t('results.loading')}</p>
+                  <p>{t('tools.part-recognizer.results.loading')}</p>
                 </div>
               ) : error ? (
                 <Alert variant="destructive">
                   <AlertTriangle className="h-4 w-4" />
-                  <AlertTitle>{t('results.errorTitle')}</AlertTitle>
+                  <AlertTitle>{t('tools.part-recognizer.results.errorTitle')}</AlertTitle>
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
               ) : result ? (
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-sm font-medium text-muted-foreground">{t('results.partName')}</h3>
+                    <h3 className="text-sm font-medium text-muted-foreground">{t('tools.part-recognizer.results.partName')}</h3>
                     <p className="font-semibold text-primary text-lg">{result.partName}</p>
                   </div>
                   <div>
-                    <h3 className="text-sm font-medium text-muted-foreground">{t('results.materials')}</h3>
+                    <h3 className="text-sm font-medium text-muted-foreground">{t('tools.part-recognizer.results.materials')}</h3>
                     <p className="font-semibold text-lg">{result.materials}</p>
                   </div>
                   <div>
-                    <h3 className="text-sm font-medium text-muted-foreground">{t('results.description')}</h3>
+                    <h3 className="text-sm font-medium text-muted-foreground">{t('tools.part-recognizer.results.description')}</h3>
                     <p className="text-muted-foreground text-base">{result.partDescription}</p>
                   </div>
                   {result.manufacturerUrl && (
                     <div>
-                      <h3 className="text-sm font-medium text-muted-foreground">{t('results.manufacturerUrl')}</h3>
+                      <h3 className="text-sm font-medium text-muted-foreground">{t('tools.part-recognizer.results.manufacturerUrl')}</h3>
                       <a href={result.manufacturerUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1">
-                        {t('results.visitManufacturer')} <ExternalLink className="w-4 h-4" />
+                        {t('tools.part-recognizer.results.visitManufacturer')} <ExternalLink className="w-4 h-4" />
                       </a>
                     </div>
                   )}
                   {result.productUrl && (
                     <div>
-                      <h3 className="text-sm font-medium text-muted-foreground">{t('results.productUrl')}</h3>
+                      <h3 className="text-sm font-medium text-muted-foreground">{t('tools.part-recognizer.results.productUrl')}</h3>
                       <a href={result.productUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1">
-                        {t('results.viewProductPage')} <ExternalLink className="w-4 h-4" />
+                        {t('tools.part-recognizer.results.viewProductPage')} <ExternalLink className="w-4 h-4" />
                       </a>
                     </div>
                   )}
                 </div>
               ) : (
                 <div className="flex items-center justify-center h-full text-muted-foreground">
-                  <p>{t('results.noResults')}</p>
+                  <p>{t('tools.part-recognizer.results.noResults')}</p>
                 </div>
               )}
             </CardContent>

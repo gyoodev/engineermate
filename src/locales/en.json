@@ -520,44 +520,6 @@
             "ad-free": "Ad-Free Experience"
         }
     },
-    "mateplus": {
-        "title": "Mate+ Premium Tools",
-        "description": "Unlock advanced diagnostics and AI-powered tools.",
-        "notSubscribedTitle": "This is a Mate+ Premium Feature",
-        "notSubscribedDescription": "This tool is exclusive to Mate+ subscribers. Your current plan does not include access.",
-        "upgradeButton": "Upgrade to Mate+",
-        "tools": {
-            "predictive-maintenance": {
-                "title": "Predictive Failure Analysis",
-                "description": "Leverage AI to analyze runtime data and predict potential equipment failures."
-            },
-            "part-recognizer": {
-                "title": "AI Part Recognizer",
-                "description": "Upload a photo of a component to identify it using AI."
-            },
-            "barcode-scanner": {
-                "title": "Part Barcode Scanner",
-                "description": "Instantly get manufacturer and material info by scanning a part's barcode."
-            },
-            "vibration-analysis": {
-                "title": "Vibration Analysis",
-                "description": "Assess machine health based on vibration severity standards."
-            },
-            "shaft-alignment": {
-                "title": "Shaft Alignment",
-                "description": "Calculate shimming requirements for machinery alignment."
-            },
-            "power-factor": {
-                "title": "Power Factor Correction",
-                "description": "Calculate kVAR needed to improve system efficiency."
-            }
-        },
-        "premiumFeature": {
-            "title": "This is a Mate+ Premium Feature",
-            "description": "This tool is exclusive to Mate+ subscribers. Your current plan does not include access.",
-            "upgradeButton": "Upgrade to Mate+"
-        }
-    },
     "faq": {
         "title": "Frequently Asked Questions (FAQ)",
         "description": "Find answers to common questions about EngineerMate.",

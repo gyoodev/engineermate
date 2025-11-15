@@ -38,7 +38,7 @@ const mockPartDatabase: { [key: string]: PartInfo } = {
 }
 
 export default function BarcodeScannerPage() {
-  const { t } = useTranslation('mateplus.tools.barcode-scanner');
+  const { t } = useTranslation('mateplus');
   const { toast } = useToast();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
@@ -68,8 +68,8 @@ export default function BarcodeScannerPage() {
         setHasCameraPermission(false);
         toast({
           variant: 'destructive',
-          title: t('toast.cameraError.title'),
-          description: t('toast.cameraError.description'),
+          title: t('tools.barcode-scanner.toast.cameraError.title'),
+          description: t('tools.barcode-scanner.toast.cameraError.description'),
         });
       }
     };
@@ -111,8 +111,8 @@ export default function BarcodeScannerPage() {
       setScannedPart(part);
       setIsScanning(false);
       toast({
-        title: t('toast.scanSuccess.title'),
-        description: t('toast.scanSuccess.description', { partId: part.id }),
+        title: t('tools.barcode-scanner.toast.scanSuccess.title'),
+        description: t('tools.barcode-scanner.toast.scanSuccess.description', { partId: part.id }),
       })
     }, 2000);
   };
@@ -131,16 +131,16 @@ export default function BarcodeScannerPage() {
     return (
       <div className="container mx-auto px-4 py-8">
         <PageHeader>
-          <PageHeaderTitle><Barcode className="w-8 h-8 mr-2 inline-block" /> {t('title')}</PageHeaderTitle>
-          <PageHeaderDescription>{t('description')}</PageHeaderDescription>
+          <PageHeaderTitle><Barcode className="w-8 h-8 mr-2 inline-block" /> {t('tools.barcode-scanner.title')}</PageHeaderTitle>
+          <PageHeaderDescription>{t('tools.barcode-scanner.description')}</PageHeaderDescription>
         </PageHeader>
         <Alert variant="destructive">
           <Crown className="h-4 w-4" />
-          <AlertTitle>{t('premiumFeature.title')}</AlertTitle>
+          <AlertTitle>{t('tools.barcode-scanner.premiumFeature.title')}</AlertTitle>
           <AlertDescription>
-            {t('premiumFeature.description')}
+            {t('tools.barcode-scanner.premiumFeature.description')}
             <Button asChild className="mt-4">
-              <Link href="/profile">{t('premiumFeature.upgradeButton')}</Link>
+              <Link href="/profile">{t('tools.barcode-scanner.premiumFeature.upgradeButton')}</Link>
             </Button>
           </AlertDescription>
         </Alert>
@@ -153,19 +153,19 @@ export default function BarcodeScannerPage() {
       <PageHeader>
         <PageHeaderTitle>
           <Barcode className="w-8 h-8 mr-2 inline-block" />
-          {t('title')}
+          {t('tools.barcode-scanner.title')}
         </PageHeaderTitle>
-        <PageHeaderDescription>{t('description')}</PageHeaderDescription>
+        <PageHeaderDescription>{t('tools.barcode-scanner.description')}</PageHeaderDescription>
       </PageHeader>
 
       <div className="grid md:grid-cols-2 gap-8">
         <Card>
             <Tabs value={scanMode} onValueChange={setScanMode} className="w-full">
                 <CardHeader>
-                    <CardTitle>{t('scanner.title')}</CardTitle>
+                    <CardTitle>{t('tools.barcode-scanner.scanner.title')}</CardTitle>
                     <TabsList className="grid w-full grid-cols-2 mt-2">
-                        <TabsTrigger value="live">{t('scanner.liveScanTab')}</TabsTrigger>
-                        <TabsTrigger value="upload">{t('scanner.uploadTab')}</TabsTrigger>
+                        <TabsTrigger value="live">{t('tools.barcode-scanner.scanner.liveScanTab')}</TabsTrigger>
+                        <TabsTrigger value="upload">{t('tools.barcode-scanner.scanner.uploadTab')}</TabsTrigger>
                     </TabsList>
                 </CardHeader>
                 <TabsContent value="live">
@@ -173,7 +173,7 @@ export default function BarcodeScannerPage() {
                     {hasCameraPermission === null ? (
                         <div className="flex flex-col items-center justify-center h-64 bg-muted rounded-md">
                         <Loader2 className="animate-spin h-8 w-8 text-muted-foreground" />
-                        <p className="mt-2 text-muted-foreground">{t('scanner.requestingPermission')}</p>
+                        <p className="mt-2 text-muted-foreground">{t('tools.barcode-scanner.scanner.requestingPermission')}</p>
                         </div>
                     ) : hasCameraPermission ? (
                         <div className="relative aspect-video bg-black rounded-md overflow-hidden">
@@ -187,7 +187,7 @@ export default function BarcodeScannerPage() {
                     ) : (
                         <div className="flex flex-col items-center justify-center h-64 bg-muted rounded-md">
                         <CameraOff className="h-12 w-12 text-muted-foreground" />
-                        <p className="mt-4 text-center text-muted-foreground max-w-sm">{t('scanner.permissionDenied')}</p>
+                        <p className="mt-4 text-center text-muted-foreground max-w-sm">{t('tools.barcode-scanner.scanner.permissionDenied')}</p>
                         </div>
                     )}
                     </CardContent>
@@ -196,12 +196,12 @@ export default function BarcodeScannerPage() {
                             {isScanning ? (
                                 <>
                                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                    {t('scanner.scanningButton')}
+                                    {t('tools.barcode-scanner.scanner.scanningButton')}
                                 </>
                             ) : (
                                 <>
                                     <ScanLine className="mr-2 h-4 w-4" />
-                                    {t('scanner.scanButton')}
+                                    {t('tools.barcode-scanner.scanner.scanButton')}
                                 </>
                             )}
                         </Button>
@@ -215,7 +215,7 @@ export default function BarcodeScannerPage() {
                         ) : (
                              <div className="text-center">
                                 <Upload className="mx-auto h-12 w-12 text-muted-foreground" />
-                                <p className="mt-2 text-muted-foreground">{t('scanner.uploadInstruction')}</p>
+                                <p className="mt-2 text-muted-foreground">{t('tools.barcode-scanner.scanner.uploadInstruction')}</p>
                             </div>
                         )}
                         </div>
@@ -225,14 +225,14 @@ export default function BarcodeScannerPage() {
                         <Button asChild className="w-full">
                            <label htmlFor="image-upload">
                              <Upload className="mr-2 h-4 w-4" />
-                             {t('scanner.chooseImageButton')}
+                             {t('tools.barcode-scanner.scanner.chooseImageButton')}
                            </label>
                         </Button>
                          {uploadedImage && <Button onClick={handleScan} disabled={isScanning} className="w-full">
                              {isScanning ? (
-                                 <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{t('scanner.scanningButton')}</>
+                                 <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{t('tools.barcode-scanner.scanner.scanningButton')}</>
                              ) : (
-                                 <><ScanLine className="mr-2 h-4 w-4" />{t('scanner.rescanButton')}</>
+                                 <><ScanLine className="mr-2 h-4 w-4" />{t('tools.barcode-scanner.scanner.rescanButton')}</>
                              )}
                          </Button>}
                     </CardFooter>
@@ -242,31 +242,31 @@ export default function BarcodeScannerPage() {
         
         <Card>
             <CardHeader>
-                <CardTitle>{t('results.title')}</CardTitle>
+                <CardTitle>{t('tools.barcode-scanner.results.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               {scannedPart ? (
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-sm font-medium text-muted-foreground">{t('results.partId')}</h3>
+                    <h3 className="text-sm font-medium text-muted-foreground">{t('tools.barcode-scanner.results.partId')}</h3>
                     <p className="font-semibold font-code text-lg">{scannedPart.id}</p>
                   </div>
                    <div>
-                    <h3 className="text-sm font-medium text-muted-foreground">{t('results.manufacturer')}</h3>
+                    <h3 className="text-sm font-medium text-muted-foreground">{t('tools.barcode-scanner.results.manufacturer')}</h3>
                     <p className="font-semibold text-lg">{scannedPart.manufacturer}</p>
                   </div>
                    <div>
-                    <h3 className="text-sm font-medium text-muted-foreground">{t('results.materialInfo')}</h3>
+                    <h3 className="text-sm font-medium text-muted-foreground">{t('tools.barcode-scanner.results.materialInfo')}</h3>
                     <p className="font-semibold text-lg">{scannedPart.material}</p>
                   </div>
                    <div>
-                    <h3 className="text-sm font-medium text-muted-foreground">{t('results.description')}</h3>
+                    <h3 className="text-sm font-medium text-muted-foreground">{t('tools.barcode-scanner.results.description')}</h3>
                     <p className="text-muted-foreground text-base">{scannedPart.description}</p>
                   </div>
                 </div>
               ) : (
                 <div className="flex items-center justify-center h-full text-muted-foreground">
-                    <p>{isScanning ? t('results.scanning') : t('results.noScan')}</p>
+                    <p>{isScanning ? t('tools.barcode-scanner.results.scanning') : t('tools.barcode-scanner.results.noScan')}</p>
                 </div>
               )}
             </CardContent>
