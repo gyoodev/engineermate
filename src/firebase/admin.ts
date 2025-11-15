@@ -5,32 +5,26 @@ import { getFirestore } from 'firebase-admin/firestore';
 
 if (!admin.apps.length) {
   try {
-    // Try service-account from env
-    const projectId = process.env.FIREBASE_PROJECT_ID;
-    const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
-    const privateKeyRaw = process.env.FIREBASE_PRIVATE_KEY;
+    // Check for explicit service account credentials in environment variables
+    const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
+      ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
+      : null;
 
-    if (projectId && clientEmail && privateKeyRaw) {
-      const privateKey = privateKeyRaw.replace(/\\n/g, '\n');
+    if (serviceAccount) {
       admin.initializeApp({
-        credential: admin.credential.cert({
-          projectId,
-          clientEmail,
-          privateKey,
-        } as any),
+        credential: admin.credential.cert(serviceAccount),
       });
-      console.log('Firebase admin initialized with service account.');
+      console.log('Firebase admin initialized with service account from env.');
     } else {
-      // Fallback to ADC (useful when running on GCP with default service account)
+      // Fallback to Application Default Credentials
       admin.initializeApp({
         credential: admin.credential.applicationDefault(),
       });
-      console.log('Firebase admin initialized with application default credentials.');
+      console.log('Firebase admin initialized with Application Default Credentials.');
     }
   } catch (err: any) {
-    console.error('Firebase admin initialization error:', err);
     if (err.code !== 'app/duplicate-app') {
-      throw new Error(`Firebase admin initialization failed: ${err.message}`);
+      console.error('Firebase admin initialization error:', err);
     }
   }
 }
