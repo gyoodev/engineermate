@@ -313,7 +313,7 @@
                 "updateErrorTitle": "Update Failed",
                 "updateErrorDescription": "Could not update the subscription.",
                 "cancelSuccessTitle": "Subscription Canceled",
-                "cancelSuccessDescription": "The user's subscription has been canceled and their role reverted.",
+                "cancelSuccessDescription": "The user's subscription will not renew.",
                 "cancelErrorTitle": "Cancellation Failed"
             },
             "table": {
@@ -627,116 +627,6 @@
         "section8_content": "We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will provide notice of any changes by posting the new Terms of Use on this page.",
         "section9_title": "9. Contact Us",
         "section9_content": "If you have any questions about these Terms, please contact us."
-    },
-    "equipment": {
-        "title": "Equipment Database",
-        "description": "Manage and track all your equipment, maintenance schedules, and critical parts in one place.",
-        "loginRequired": {
-            "title": "Login Required",
-            "description": "You must be logged in to manage your equipment database.",
-            "loginButton": "Go to Login"
-        },
-        "allEquipment": "All Equipment",
-        "allEquipmentDescription": "A list of all equipment in your database.",
-        "scanQr": "Scan QR/Barcode",
-        "generateReport": "Generate Report",
-        "addEquipment": "Add Equipment",
-        "details": "Details",
-        "table": {
-            "name": "Name",
-            "type": "Type",
-            "manufacturer": "Manufacturer",
-            "model": "Model",
-            "actions": "Actions"
-        },
-        "noEquipment": {
-            "title": "No Equipment Found",
-            "description": "Get started by adding your first piece of equipment to the database."
-        },
-        "form": {
-            "editTitle": "Edit Equipment",
-            "addTitle": "Add New Equipment",
-            "description": "Fill in the details for your piece of equipment. Only name is required.",
-            "name": "Equipment Name",
-            "type": "Equipment Type",
-            "typePlaceholder": "e.g., Pump, Motor, VFD",
-            "manufacturer": "Manufacturer",
-            "manufacturerPlaceholder": "e.g., Siemens, SKF",
-            "model": "Model Number",
-            "serialNumber": "Serial Number",
-            "location": "Location",
-            "locationPlaceholder": "e.g., Production Line 3",
-            "maintenancePeriods": "Maintenance Periods",
-            "maintenancePeriodsPlaceholder": "e.g., 'Check bearings every 6 months'",
-            "lubricants": "Lubricants",
-            "lubricantsPlaceholder": "e.g., 'ISO VG 46 Hydraulic Oil'",
-            "maintenanceParts": "Regular Maintenance Parts",
-            "maintenancePartsPlaceholder": "e.g., 'Filter P/N 12345'",
-            "criticalParts": "Critical Spare Parts",
-            "criticalPartsPlaceholder": "e.g., 'Main contactor P/N 67890'",
-            "addButton": "Add Equipment",
-            "saveButton": "Save Changes",
-            "toast": {
-                "addSuccess": "Equipment Added",
-                "addSuccessDescription": "The new equipment has been saved to your database.",
-                "updateSuccess": "Equipment Updated",
-                "updateSuccessDescription": "The equipment details have been saved.",
-                "deleteSuccess": "Equipment Deleted",
-                "deleteSuccessDescription": "The equipment has been removed from your database.",
-                "error": "An Error Occurred"
-            }
-        },
-        "detailsDialog": {
-            "maintenanceAlerts": "Enable maintenance alerts for this item",
-            "delete": "Delete",
-            "edit": "Edit"
-        },
-        "barcodeScanner": {
-            "title": "Scan Barcode",
-            "videoError": "Error accessing camera:",
-            "scanning": "Scanning...",
-            "simulateScan": "Simulate Scan",
-            "toast": {
-                "cameraError": {
-                    "title": "Camera Access Denied",
-                    "description": "Please enable camera permissions in your browser settings to use this app."
-                },
-                "scanSuccess": {
-                    "title": "Part Found",
-                    "description": "Found info for Part ID: {{partId}}."
-                }
-            },
-            "scanner": {
-                "title": "Scanner",
-                "liveScanTab": "Live Scan",
-                "uploadTab": "Upload Image",
-                "requestingPermission": "Requesting camera permission...",
-                "permissionDenied": "Camera permission was denied. Please enable it in your browser settings to use the live scanner.",
-                "scanningButton": "Scanning...",
-                "scanButton": "Scan Barcode",
-                "uploadInstruction": "Click to upload an image of a barcode.",
-                "chooseImageButton": "Choose Image",
-                "rescanButton": "Scan Again"
-            },
-            "results": {
-                "title": "Scan Result",
-                "partId": "Part ID",
-                "manufacturer": "Manufacturer",
-                "materialInfo": "Material Info",
-                "description": "Description",
-                "scanning": "Scanning for part information...",
-                "noScan": "No scan results yet."
-            }
-        },
-        "reports": {
-            "json": "Export as JSON",
-            "csv": "Export as CSV",
-            "excel": "Export as Excel (XLSX)",
-            "pdf": "Export as PDF",
-            "comingSoon": "Feature Coming Soon",
-            "comingSoonDescription": "Excel exporting will be available in a future update.",
-            "comingSoonPdf": "PDF exporting will be available in a future update."
-        }
     },
     "community": {
         "title": "Community Forum",
