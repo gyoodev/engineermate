@@ -323,15 +323,6 @@ export default function EquipmentPage() {
             </div>
           </DialogContent>
         </Dialog>
-        <Dialog open={openAdd} onOpenChange={(isOpen) => { if(!isOpen) setSelectedEquipment(null); setOpenAdd(isOpen); }}>
-          <DialogContent className="max-w-3xl">
-            <DialogHeader>
-              <DialogTitle>{selectedEquipment?.id ? tForm('editTitle') : tForm('addTitle')}</DialogTitle>
-              <DialogDescription>{tForm('description')}</DialogDescription>
-            </DialogHeader>
-            <EquipmentForm equipment={selectedEquipment} onFormSubmit={handleFormSubmit}/>
-          </DialogContent>
-        </Dialog>
         
         <Card>
           <CardHeader className="flex-row items-center justify-between">
@@ -361,9 +352,19 @@ export default function EquipmentPage() {
                       <DropdownMenuItem onClick={exportPDF}><FileText className="mr-2 h-4 w-4"/>{tReports('pdf')}</DropdownMenuItem>
                   </DropdownMenuContent>
               </DropdownMenu>
-              <DialogTrigger asChild>
-                <Button size="sm" onClick={() => setOpenAdd(true)}><PlusCircle /> {t('addEquipment')}</Button>
-              </DialogTrigger>
+
+              <Dialog open={openAdd} onOpenChange={(isOpen) => { if(!isOpen) setSelectedEquipment(null); setOpenAdd(isOpen); }}>
+                <DialogTrigger asChild>
+                  <Button size="sm" onClick={() => setOpenAdd(true)}><PlusCircle /> {t('addEquipment')}</Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-3xl">
+                  <DialogHeader>
+                    <DialogTitle>{selectedEquipment?.id ? tForm('editTitle') : tForm('addTitle')}</DialogTitle>
+                    <DialogDescription>{tForm('description')}</DialogDescription>
+                  </DialogHeader>
+                  <EquipmentForm equipment={selectedEquipment} onFormSubmit={handleFormSubmit}/>
+                </DialogContent>
+              </Dialog>
             </div>
           </CardHeader>
           <CardContent>
