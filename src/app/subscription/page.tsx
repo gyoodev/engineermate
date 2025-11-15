@@ -168,7 +168,7 @@ export default function SubscriptionPage() {
         ) : (
             <Card className="max-w-md mx-auto">
                 <CardHeader className="text-center">
-                    <CardTitle className="text-3xl font-bold font-headline">{t('upgrade.planName')}</CardTitle>
+                    <CardTitle className="text-3xl font-bold font-headline text-primary">{t('upgrade.planName')}</CardTitle>
                     <CardDescription>{t('upgrade.planDescription')}</CardDescription>
                 </CardHeader>
                 <CardContent>
