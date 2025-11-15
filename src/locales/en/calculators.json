@@ -1,0 +1,22 @@
+{
+    "title": "Electrical Calculators",
+    "description": "A collection of essential calculators for electrical engineers and technicians.",
+    "ohmsLaw": "Ohm's Law & Power",
+    "voltageCurrentResistance": "Voltage, current, resistance & power.",
+    "cableSizing": "Cable Sizing",
+    "calculateRequiredCableGauge": "Calculate required cable gauge.",
+    "threePhasePower": "3-Phase Power",
+    "kwKvaAndPowerCalculations": "kW, kVA, and power calculations.",
+    "motorCurrent": "Motor Current",
+    "fullLoadCurrentEstimations": "Full-load current estimations.",
+    "plcIoAddressing": "PLC I/O Addressing",
+    "convertAddressesFormats": "Convert between different address formats.",
+    "plcTimerConverter": "PLC Timer Converter",
+    "convertPresetToDuration": "Convert PLC timer preset to duration.",
+    "resistorColorCode": "Resistor Color Code",
+    "readResistorValues": "Read 4-band resistor values.",
+    "seriesParallelCalculator": "Series/Parallel",
+    "calculateCombinedResistance": "Calculate combined resistance/capacitance.",
+    "unitConverter": "Unit Converter",
+    "pressureLengthTempMore": "Convert pressure, length, temp, & more."
+}

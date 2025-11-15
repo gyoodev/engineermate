@@ -1,0 +1,22 @@
+{
+    "title": "Електрически калкулатори",
+    "description": "Колекция от основни калкулатори за електроинженери и техници.",
+    "ohmsLaw": "Закон на Ом и мощност",
+    "voltageCurrentResistance": "Напрежение, ток, съпротивление и мощност.",
+    "cableSizing": "Оразмеряване на кабели",
+    "calculateRequiredCableGauge": "Изчислете необходимото сечение на кабела.",
+    "threePhasePower": "3-фазна мощност",
+    "kwKvaAndPowerCalculations": "Изчисления на kW, kVA и мощност.",
+    "motorCurrent": "Ток на двигател",
+    "fullLoadCurrentEstimations": "Оценки на тока при пълно натоварване.",
+    "plcIoAddressing": "PLC I/O адресиране",
+    "convertAddressesFormats": "Преобразувайте между различни адресни формати.",
+    "plcTimerConverter": "PLC конвертор за таймери",
+    "convertPresetToDuration": "Преобразувайте предварително зададена стойност на PLC таймер в продължителност.",
+    "resistorColorCode": "Цветен код на резистори",
+    "readResistorValues": "Разчетете стойностите на резистори с 4 ленти.",
+    "seriesParallelCalculator": "Серийно/Паралелно",
+    "calculateCombinedResistance": "Изчислете комбинирано съпротивление/капацитет.",
+    "unitConverter": "Конвертор на единици",
+    "pressureLengthTempMore": "Преобразувайте налягане, дължина, температура и др."
+}
