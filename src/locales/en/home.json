@@ -1,0 +1,25 @@
+{
+  "welcome": "Welcome to",
+  "appName": "EngineerMate",
+  "description": "Your all-in-one partner for engineering challenges. Access calculators, maintenance utilities, a reference library, and a community of experts.",
+  "login": "Login",
+  "register": "Register",
+  "features": {
+    "calculators": {
+      "name": "Calculators",
+      "description": "Access a suite of essential electrical engineering calculators."
+    },
+    "maintenance": {
+      "name": "Maintenance Utilities",
+      "description": "Find tools to streamline your maintenance workflow."
+    },
+    "community": {
+      "name": "Community Forum",
+      "description": "Connect with peers, ask questions, and share solutions."
+    },
+    "reference": {
+      "name": "Reference Library",
+      "description": "Browse articles on electrical, PLC, and safety topics."
+    }
+  }
+}
