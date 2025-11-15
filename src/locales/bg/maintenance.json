@@ -1,0 +1,22 @@
+{
+    "title": "Инструменти за поддръжка",
+    "description": "Колекция от основни инструменти за задачи по поддръжка.",
+    "beltAndPulley": "Скорост на ремък и ролка",
+    "calculateSpeedAndRatios": "Изчислете скорост и съотношения.",
+    "pumpFlowAndEfficiency": "Дебит и ефективност на помпа",
+    "analyzePumpPerformance": "Анализирайте производителността на помпата.",
+    "bearingLife": "Живот на лагер L10",
+    "estimateBearingLifespan": "Оценете живота на лагера.",
+    "motorRPMCalculator": "Калкулатор на обороти на двигател",
+    "determineMotorSpeed": "Определете скоростта на двигателя.",
+    "torqueConverter": "Конвертор на въртящ момент",
+    "convertTorqueUnits": "Преобразувайте единици за въртящ момент.",
+    "beltLengthCalculator": "Калкулатор за дължина на ремък",
+    "calculateBeltLength": "Изчислете дължината на ремъка.",
+    "thermalExpansion": "Термично разширение",
+    "calculateThermalExpansion": "Изчислете термичното разширение.",
+    "lubricationReminders": "Напомняния за смазване",
+    "setAndManageSchedules": "Задайте и управлявайте графици.",
+    "inspectionChecklists": "Контролни листове за инспекция",
+    "standardizeInspections": "Стандартизирайте инспекциите."
+}

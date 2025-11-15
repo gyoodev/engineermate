@@ -1,0 +1,22 @@
+{
+    "title": "Maintenance Utilities",
+    "description": "A collection of essential tools for maintenance tasks.",
+    "beltAndPulley": "Belt & Pulley Speed",
+    "calculateSpeedAndRatios": "Calculate speed and ratios.",
+    "pumpFlowAndEfficiency": "Pump Flow & Efficiency",
+    "analyzePumpPerformance": "Analyze pump performance.",
+    "bearingLife": "Bearing L10 Life",
+    "estimateBearingLifespan": "Estimate bearing lifespan.",
+    "motorRPMCalculator": "Motor RPM Calculator",
+    "determineMotorSpeed": "Determine motor speed.",
+    "torqueConverter": "Torque Converter",
+    "convertTorqueUnits": "Convert torque units.",
+    "beltLengthCalculator": "Belt Length Calculator",
+    "calculateBeltLength": "Calculate belt length.",
+    "thermalExpansion": "Thermal Expansion",
+    "calculateThermalExpansion": "Calculate thermal expansion.",
+    "lubricationReminders": "Lubrication Reminders",
+    "setAndManageSchedules": "Set and manage schedules.",
+    "inspectionChecklists": "Inspection Checklists",
+    "standardizeInspections": "Standardize inspections."
+}

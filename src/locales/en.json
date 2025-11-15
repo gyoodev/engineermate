@@ -1,2 +1,877 @@
-
-{}
+{
+    "admin": {
+        "layout": {
+            "adminPanel": "Admin Panel",
+            "adminPanelDescription": "Manage users, content, and settings for the entire application.",
+            "accessDenied": "Access Denied",
+            "accessDeniedDescription": "You do not have permission to view this page. Please contact an administrator if you believe this is an error.",
+            "goToDashboard": "Go to Dashboard",
+            "nav": {
+                "overview": "Overview",
+                "users": "Users",
+                "community": "Community",
+                "content": "Content",
+                "settings": "Settings",
+                "tools": "Tools",
+                "payments": "Payments",
+                "subscriptions": "Subscriptions"
+            }
+        },
+        "overview": {
+            "permissionDenied": "Permission Denied",
+            "permissionDeniedDescription": "You must be an administrator to view this page."
+        },
+        "community": {
+            "categories": "Categories",
+            "threads": "Threads",
+            "reports": {
+                "tabTitle": "Reports",
+                "title": "Reported Content",
+                "description": "Review and manage user-submitted reports for community threads and comments.",
+                "table": {
+                    "content": "Content",
+                    "type": "Type",
+                    "reason": "Reason",
+                    "reporter": "Reporter",
+                    "date": "Date",
+                    "status": "Status"
+                },
+                "actions": {
+                    "viewContent": "View Content",
+                    "resolve": "Mark as Resolved"
+                },
+                "noReports": "No pending or resolved reports found.",
+                "errorLoadingTitle": "Error Loading Reports",
+                "errorLoadingDescription": "There was an issue fetching the reports. Please try again later."
+            },
+            "manageCategories": "Manage Categories",
+            "manageCategoriesDesc": "Add, edit, or delete community discussion categories.",
+            "newCategory": "New Category",
+            "newCategoryTitle": "Create a New Category",
+            "newCategoryDesc": "Categories help organize discussions. You can create main categories or sub-categories.",
+            "formErrors": {
+                "nameLength": "Name must be at least 2 characters.",
+                "descriptionLength": "Description must be at least 10 characters."
+            },
+            "categoryName": "Category Name",
+            "categoryNamePlaceholder": "e.g., Motors & Drives",
+            "categoryDescription": "Category Description",
+            "categoryDescriptionPlaceholder": "Discussions about AC/DC motors, VFDs, etc.",
+            "parentCategory": "Parent Category (Optional)",
+            "parentCategoryPlaceholder": "Select a parent category",
+            "noneParentCategory": "None (This is a main category)",
+            "createCategory": "Create Category",
+            "toast": {
+                "category": {
+                    "successTitle": "Category Created",
+                    "successDescription": "The new category has been successfully added.",
+                    "errorTitle": "Error Creating Category",
+                    "errorDescription": "An unexpected error occurred."
+                },
+                "thread": {
+                    "deleteSuccessTitle": "Thread Deleted",
+                    "deleteSuccessDescription": "The thread has been removed.",
+                    "deleteErrorTitle": "Error Deleting Thread",
+                    "deleteErrorDescription": "Could not delete the thread."
+                },
+                "report": {
+                    "resolveSuccessTitle": "Report Resolved",
+                    "resolveSuccessDescription": "The report has been marked as resolved.",
+                    "resolveErrorTitle": "Error Resolving Report"
+                }
+            },
+            "edit": "Edit",
+            "delete": "Delete",
+            "noSubcategories": "No sub-categories in this section.",
+            "deletedUser": "Deleted User",
+            "unknownUser": "Unknown User",
+            "threadManagementTitle": "Thread Management",
+            "threadManagementDesc": "View and manage all community threads.",
+            "table": {
+                "title": "Title",
+                "author": "Author",
+                "category": "Category",
+                "comments": "Comments",
+                "created": "Created"
+            },
+            "actions": "Actions",
+            "unknownCategory": "Uncategorized",
+            "viewThread": "View Thread",
+            "deleteThread": "Delete Thread",
+            "confirmDelete": {
+                "title": "Are you sure?",
+                "description": "This will permanently delete the thread. This action cannot be undone.",
+                "cancel": "Cancel",
+                "confirm": "Delete"
+            },
+            "noThreadsFound": "No threads have been created yet.",
+            "permissionDenied": {
+                "title": "Permission Denied",
+                "description": "You do not have the required permissions to view this section."
+            }
+        },
+        "content": {
+            "title": "Content Management",
+            "description": "Manage articles and items in the Reference Library.",
+            "addArticle": "Add New Article",
+            "editSection": "Edit Section"
+        },
+        "settings": {
+            "title": "Application Settings",
+            "description": "Configure global settings for the site.",
+            "general": {
+                "title": "General Settings",
+                "siteName": "Site Name",
+                "siteDescription": "Site Description (for SEO)",
+                "metaTags": "Meta Keywords (comma-separated)",
+                "metaTagsPlaceholder": "engineering, electrical, maintenance",
+                "siteAuthor": "Site Author",
+                "adminEmail": "Administrator Email"
+            },
+            "banners": {
+                "title": "Site-wide Banners",
+                "maintenanceMode": "Maintenance Mode",
+                "maintenanceModeDesc": "Display a banner indicating the site is down for maintenance."
+            },
+            "notification": {
+                "title": "Site-wide Notification",
+                "showNotification": "Show Notification Banner",
+                "showNotificationDesc": "Display a custom message banner across the top of the site.",
+                "notificationMessage": "Notification Message",
+                "notificationMessagePlaceholder": "e.g., New features available now!"
+            },
+            "saveChanges": "Save Settings",
+            "toast": {
+                "successTitle": "Settings Saved",
+                "successDescription": "Your changes have been successfully applied.",
+                "errorTitle": "Error Saving Settings",
+                "errorDescription": "An unexpected error occurred."
+            },
+             "permissionDenied": {
+                "title": "Permission Denied",
+                "description": "You do not have the required permissions to view this section."
+            }
+        },
+        "tools": {
+            "title": "Administrative Tools",
+            "description": "Access tools for site management and maintenance.",
+            "calculatorManagement": "Calculator Management",
+            "calculatorManagementDesc": "Enable or disable specific calculators and tools for all users.",
+            "manage": "Manage",
+            "bulkEmail": "Bulk Email Users",
+            "bulkEmailDesc": "Send an email to all registered users.",
+            "sendEmail": "Send Email",
+            "databaseBackup": "Database Backup",
+            "databaseBackupDesc": "Create a full backup of the Firestore database.",
+            "createBackup": "Create Backup",
+            "clearCommunity": "Clear Community Data",
+            "clearCommunityDesc": "Permanently delete all community threads and comments. This action cannot be undone.",
+            "clearData": "Clear Data"
+        },
+        "calculators": {
+            "title": "Manage Calculators & Tools",
+            "description": "Enable or disable calculators and tools across the application.",
+            "toast": {
+                "successTitle": "Setting Updated",
+                "successDescription": "{{toolName}} has been {{status}}.",
+                "enabled": "enabled",
+                "disabled": "disabled",
+                "errorTitle": "Update Failed",
+                "errorDescription": "Could not update the tool setting."
+            },
+            "calculatorNames": {
+                "ohmsLaw": "Ohm's Law",
+                "cableSizing": "Cable Sizing",
+                "threePhasePower": "Three-Phase Power",
+                "motorCurrent": "Motor Current",
+                "plcIoAddressing": "PLC I/O Addressing",
+                "plcTimerConverter": "PLC Timer Converter",
+                "resistorColorCode": "Resistor Color Code",
+                "seriesParallelCalculator": "Series/Parallel Calculator",
+                "unitConverter": "Unit Converter",
+                "beltAndPulley": "Belt & Pulley Speed",
+                "pumpFlowAndEfficiency": "Pump Flow & Efficiency",
+                "bearingLife": "Bearing Life",
+                "motorRPMCalculator": "Motor RPM Calculator",
+                "torqueConverter": "Torque Converter",
+                "beltLengthCalculator": "Belt Length Calculator",
+                "thermalExpansion": "Thermal Expansion"
+            },
+            "calculatorDescriptions": {
+                "voltageCurrentResistance": "Calculates voltage, current, resistance, or power.",
+                "calculateRequiredCableGauge": "Determines required cable gauge for a circuit.",
+                "kwKvaAndPowerCalculations": "Calculates kW, kVA, and power factor.",
+                "fullLoadCurrentEstimations": "Estimates the full-load amperage for an AC motor.",
+                "convertAddressesFormats": "Converts PLC addresses between number systems.",
+                "convertPresetToDuration": "Calculates a timer's duration from its preset and timebase.",
+                "readResistorValues": "Decodes resistor values from color bands.",
+                "calculateCombinedResistance": "Finds total resistance or capacitance for series/parallel circuits.",
+                "pressureLengthTempMore": "Converts various engineering units.",
+                "calculateSpeedAndRatios": "Calculates speed and ratios for belt-driven systems.",
+                "analyzePumpPerformance": "Analyzes pump performance metrics.",
+                "estimateBearingLifespan": "Estimates the L10 lifespan of a bearing.",
+                "determineMotorSpeed": "Determines the synchronous speed of an AC motor.",
+                "convertTorqueUnits": "Converts between different units of torque.",
+                "calculateBeltLength": "Calculates the required belt length for a two-pulley system.",
+                "calculateThermalExpansion": "Calculates length change due to temperature."
+            }
+        },
+        "users": {
+            "title": "User Management",
+            "description": "Search for, view, and manage user accounts and roles.",
+            "permissionDenied": "Permission Denied",
+            "permissionDeniedDescription": "You do not have the required permissions to view user data.",
+            "errorTitle": "Error Loading Users",
+            "errorDescription": "There was an issue fetching the user list. Please try again.",
+            "userManagement": "User Management is Search-Based",
+            "searchForUser": "To manage a user, please use a search function (to be implemented) to find their profile. Listing all users is disabled for performance and security.",
+            "user": "User",
+            "email": "Email",
+            "role": "Role",
+            "jobType": "Job Type",
+            "actions": "Actions",
+            "userListingDisabled": "User listing is disabled. Please use search to find a user."
+        },
+        "payments": {
+            "title": "Payment History",
+            "description": "View and manage all payment transactions.",
+            "addPaymentButton": "Add Manual Payment",
+            "dialog": {
+                "title": "Add a Manual Payment Record",
+                "description": "This is for administrative use to manually record payments made outside of Stripe."
+            },
+            "form": {
+                "userId": "User ID",
+                "userIdPlaceholder": "Firebase UID of the user",
+                "subscriptionId": "Subscription ID (Optional)",
+                "subscriptionIdPlaceholder": "Associated subscription ID",
+                "amount": "Amount (in cents)",
+                "amountPlaceholder": "e.g., 1000 for €10.00",
+                "currency": "Currency",
+                "status": "Status",
+                "gateway": "Gateway",
+                "gatewayPlaceholder": "e.g., manual, stripe",
+                "addButton": "Add Payment Record"
+            },
+            "statuses": {
+                "succeeded": "Succeeded",
+                "pending": "Pending",
+                "failed": "Failed"
+            },
+            "toast": {
+                "successTitle": "Payment Added",
+                "successDescription": "The manual payment record was created.",
+                "errorTitle": "Error",
+                "errorDescription": "Could not create payment record."
+            },
+            "table": {
+                "user": "User",
+                "amount": "Amount",
+                "status": "Status",
+                "date": "Date",
+                "transactionId": "Transaction ID"
+            },
+            "noPayments": "No payment records found.",
+            "viewDetails": "View Details",
+            "issueRefund": "Issue Refund",
+            "permissionDenied": {
+                "title": "Permission Denied",
+                "description": "You do not have the required permissions to view this section."
+            },
+            "errorLoadingTitle": "Error Loading Payments",
+            "errorLoadingDescription": "There was an issue fetching payments. Please try again."
+        },
+        "subscriptions": {
+            "title": "User Subscriptions",
+            "description": "Manage Mate+ subscriptions for all users.",
+            "addSubscriptionButton": "Add Manual Subscription",
+            "dialog": {
+                "title": "Add a Manual Subscription",
+                "description": "Manually grant a user a Mate+ subscription for a specified duration."
+            },
+            "form": {
+                "userId": "User ID",
+                "userIdPlaceholder": "Firebase UID of the user to upgrade",
+                "duration": "Duration (in months)",
+                "addButton": "Grant Subscription"
+            },
+            "plans": {
+                "mateplus": "Mate+"
+            },
+            "statuses": {
+                "active": "Active",
+                "canceled": "Canceled",
+                "past_due": "Past Due"
+            },
+            "toast": {
+                "successTitle": "Subscription Added",
+                "successDescription": "The user has been upgraded to Mate+.",
+                "errorTitle": "Error",
+                "errorDescription": "Could not grant the subscription.",
+                "updateSuccessTitle": "Subscription Updated",
+                "updateSuccessDescription": "The subscription details have been saved.",
+                "updateErrorTitle": "Update Failed",
+                "updateErrorDescription": "Could not update the subscription.",
+                "cancelSuccessTitle": "Subscription Canceled",
+                "cancelSuccessDescription": "The user's subscription has been canceled and their role reverted.",
+                "cancelErrorTitle": "Cancellation Failed"
+            },
+            "table": {
+                "user": "User",
+                "plan": "Plan",
+                "status": "Status",
+                "endDate": "End Date"
+            },
+            "cancelSubscription": "Cancel Subscription",
+            "details": {
+                "editTitle": "Edit Subscription",
+                "editDescription": "Modify the details for subscription belonging to user {{userId}}.",
+                "startDate": "Start Date",
+                "endDate": "End Date",
+                "pickDate": "Pick a date",
+                "saveChanges": "Save Changes"
+            },
+            "cancelDialog": {
+                "title": "Cancel Subscription?",
+                "description": "This will immediately revoke the user's Mate+ access and revert them to a standard user. This action can be reversed by editing the subscription.",
+                "cancel": "Back",
+                "confirm": "Yes, Cancel Subscription"
+            },
+            "noSubscriptionsInStatus": "No subscriptions in this status category.",
+            "permissionDenied": {
+                "title": "Permission Denied",
+                "description": "You do not have the required permissions to view this section."
+            },
+            "errorLoadingTitle": "Error Loading Subscriptions",
+            "errorLoadingDescription": "There was an issue fetching subscriptions. Please try again."
+        }
+    },
+    "login": {
+        "title": "Welcome Back",
+        "description": "Log in to your EngineerMate account.",
+        "email": "Email",
+        "password": "Password",
+        "signIn": "Sign In",
+        "noAccount": "Don't have an account?",
+        "signUp": "Sign up",
+        "emailInvalid": "Please enter a valid email address.",
+        "passwordRequired": "Password is required.",
+        "toast": {
+            "successTitle": "Login Successful",
+            "successDescription": "Welcome back!",
+            "errorTitle": "Login Failed",
+            "invalidCredentials": "Invalid email or password. Please try again.",
+            "errorDescription": "An unexpected error occurred. Please try again later."
+        }
+    },
+    "register": {
+        "title": "Create an Account",
+        "description": "Join EngineerMate to access powerful tools and a community of experts.",
+        "fullName": "Full Name",
+        "email": "Email",
+        "password": "Password",
+        "confirmPassword": "Confirm Password",
+        "workplace": "Workplace (Optional)",
+        "workplacePlaceholder": "e.g., ACME Industries",
+        "jobType": "Job Type",
+        "jobTypePlaceholder": "Select your primary role",
+        "jobTypes": {
+            "ElectricalEngineer": "Electrical Engineer",
+            "MaintenanceEngineer": "Maintenance Engineer",
+            "AutomationEngineer": "Automation Engineer",
+            "ControlSystemsEngineer": "Control Systems Engineer",
+            "ProjectEngineer": "Project Engineer",
+            "FieldServiceEngineer": "Field Service Engineer",
+            "MaintenanceTechnician": "Maintenance Technician",
+            "Other": "Other"
+        },
+        "areaOfExpertise": "Area of Expertise",
+        "areaOfExpertisePlaceholder": "Select your main area",
+        "areas": {
+            "Automation": "Automation",
+            "PowerSystems": "Power Systems",
+            "ControlSystems": "Control Systems",
+            "PLCProgramming": "PLC Programming",
+            "Robotics": "Robotics",
+            "MaintenanceAndRepair": "Maintenance & Repair",
+            "IndustrialMachinery": "Industrial Machinery",
+            "Other": "Other"
+        },
+        "yearsOfExperience": "Years of Experience (Optional)",
+        "country": "Country",
+        "countryPlaceholder": "Select your country",
+        "countrySearchPlaceholder": "Search country...",
+        "countryNoResult": "No country found.",
+        "iAgreeToThe": "I agree to the",
+        "termsOfUse": "Terms of Use",
+        "and": "and",
+        "privacyPolicy": "Privacy Policy",
+        "createAccount": "Create Account",
+        "alreadyHaveAccount": "Already have an account?",
+        "signIn": "Sign in",
+        "formErrors": {
+            "nameRequired": "Name is required.",
+            "emailInvalid": "Please enter a valid email.",
+            "passwordLength": "Password must be at least 6 characters.",
+            "passwordsMismatch": "Passwords do not match.",
+            "jobTypeRequired": "Please select your job type.",
+            "areaRequired": "Please select your area of expertise.",
+            "countryRequired": "Please select your country.",
+            "experiencePositive": "Years of experience must be a positive number.",
+            "acceptTermsRequired": "You must accept the terms and privacy policy."
+        },
+        "toast": {
+            "successTitle": "Account Created",
+            "successDescription": "Welcome to EngineerMate! You can now log in.",
+            "errorTitle": "Registration Failed",
+            "errorDescription": "An unexpected error occurred. Please try again."
+        }
+    },
+    "profile": {
+        "title": "My Profile",
+        "description": "View and manage your account details and preferences.",
+        "notLoggedIn": "You are not logged in.",
+        "login": "Go to Login",
+        "workplace": "Workplace",
+        "jobType": "Job Type",
+        "areaOfExpertise": "Area of Expertise",
+        "yearsOfExperience": "Years of Experience",
+        "country": "Country",
+        "subscription": {
+            "title": "My Subscription",
+            "currentPlan": "Your current plan: {{plan}}",
+            "upgrade": "Upgrade to Mate+",
+            "manage": "Manage Subscription"
+        },
+        "settings": {
+            "title": "Settings",
+            "description": "Manage your account and site preferences.",
+            "editProfile": "Edit Profile",
+            "editProfileDescription": "Update your personal and professional information.",
+            "language": "Language",
+            "languageDescription": "Choose your preferred language for the interface."
+        },
+        "myPosts": "My Community Posts",
+        "noPosts": "You have not created any posts yet.",
+        "security": {
+            "title": "Account Security",
+            "description": "Manage your account security settings.",
+            "requestPasswordReset": "Request Password Reset",
+            "requestPasswordResetDescription": "An email with a reset link will be sent to your address."
+        },
+        "passwordReset": {
+            "successTitle": "Password Reset Email Sent",
+            "successDescription": "Please check your inbox for instructions to reset your password.",
+            "errorTitle": "Error Sending Reset Email"
+        },
+        "editDialog": {
+            "title": "Edit Your Profile",
+            "description": "Make changes to your personal and professional information.",
+            "saveButton": "Save Changes",
+            "toast": {
+                "successTitle": "Profile Updated",
+                "successDescription": "Your information has been successfully saved.",
+                "errorTitle": "Update Failed",
+                "errorDescription": "There was a problem updating your profile."
+            }
+        }
+    },
+    "subscription": {
+        "title": "Mate+ Subscription",
+        "description": "Unlock premium features to supercharge your engineering workflow.",
+        "notLoggedIn": {
+            "title": "Please Log In",
+            "description": "You need to be logged in to manage your subscription.",
+            "loginButton": "Log In"
+        },
+        "manage": {
+            "title": "Your Mate+ Subscription",
+            "description": "You are currently subscribed to the Mate+ plan.",
+            "currentPlan": "Current Plan",
+            "planName": "Mate+",
+            "status": "Status",
+            "period": "Renews/Expires on",
+            "cancelButton": "Cancel Subscription",
+            "cancelDialog": {
+                "title": "Are you sure you want to cancel?",
+                "description": "Your Mate+ benefits will remain active until the end of the current period. You can re-subscribe at any time.",
+                "cancel": "Keep Subscription",
+                "confirm": "Yes, Cancel"
+            },
+            "cancelToast": {
+                "successTitle": "Subscription Canceled",
+                "successDescription": "Your subscription will not renew.",
+                "errorTitle": "Cancellation Failed"
+            }
+        },
+        "upgrade": {
+            "planName": "Mate+ Pro",
+            "planDescription": "Everything you need for professional engineering.",
+            "upgradeButton": "Upgrade Now (Payments Coming Soon)"
+        },
+        "features": {
+            "predictive-maintenance": "AI Predictive Failure Analysis",
+            "part-recognizer": "AI Part Recognizer",
+            "barcode-scanner": "Barcode Part Scanner & Inventory",
+            "vibration-analysis": "Advanced Vibration Analysis",
+            "shaft-alignment": "Shaft Alignment Calculator",
+            "power-factor": "Power Factor Correction Calculator",
+            "all-calculators": "Access to ALL Calculators",
+            "ad-free": "Ad-Free Experience"
+        }
+    },
+    "mateplus": {
+        "title": "Mate+ Premium Tools",
+        "description": "Unlock advanced diagnostics and AI-powered tools.",
+        "notSubscribedTitle": "This is a Mate+ Premium Feature",
+        "notSubscribedDescription": "This tool is exclusive to Mate+ subscribers. Your current plan does not include access.",
+        "upgradeButton": "Upgrade to Mate+",
+        "tools": {
+            "predictive-maintenance": {
+                "title": "Predictive Failure Analysis",
+                "description": "Leverage AI to analyze runtime data and predict potential equipment failures."
+            },
+            "part-recognizer": {
+                "title": "AI Part Recognizer",
+                "description": "Upload a photo of a component to identify it using AI."
+            },
+            "barcode-scanner": {
+                "title": "Part Barcode Scanner",
+                "description": "Instantly get manufacturer and material info by scanning a part's barcode."
+            },
+            "vibration-analysis": {
+                "title": "Vibration Analysis",
+                "description": "Assess machine health based on vibration severity standards."
+            },
+            "shaft-alignment": {
+                "title": "Shaft Alignment",
+                "description": "Calculate shimming requirements for machinery alignment."
+            },
+            "power-factor": {
+                "title": "Power Factor Correction",
+                "description": "Calculate kVAR needed to improve system efficiency."
+            }
+        },
+        "premiumFeature": {
+            "title": "This is a Mate+ Premium Feature",
+            "description": "This tool is exclusive to Mate+ subscribers. Your current plan does not include access.",
+            "upgradeButton": "Upgrade to Mate+"
+        }
+    },
+    "faq": {
+        "title": "Frequently Asked Questions (FAQ)",
+        "description": "Find answers to common questions about EngineerMate.",
+        "q1_question": "What is EngineerMate?",
+        "q1_answer": "EngineerMate is an all-in-one web application for electrical and maintenance engineers, providing calculators, maintenance utilities, a reference library, and a community forum to support your daily work.",
+        "q2_question": "Is EngineerMate free to use?",
+        "q2_answer": "Yes, EngineerMate offers a robust set of free features, including standard calculators, maintenance utilities, and access to the community forum. We also offer a premium subscription, Mate+, for advanced AI-powered tools and professional-grade features.",
+        "q3_question": "What is Mate+?",
+        "q3_answer": "Mate+ is our premium subscription plan designed for professionals. It unlocks advanced features like the AI Part Recognizer, Predictive Failure Analysis, and exclusive professional-grade calculators.",
+        "q4_question": "How does the AI Part Recognizer work?",
+        "q4_answer": "As a Mate+ subscriber, you can upload a photo of an engineering component. Our AI model will analyze the image to identify the part, its likely materials, and provide a brief description of its function.",
+        "q5_question": "Can I use EngineerMate offline?",
+        "q5_answer": "Yes, our Reference Library is designed for offline access, ensuring you always have critical information, schematics, and safety procedures at your fingertips, even without an internet connection.",
+        "q6_question": "Is my data secure?",
+        "q6_answer": "Yes, we take data security very seriously. Your personal information and any data you store in your Equipment Database are protected using industry-standard security measures. For more details, please review our Privacy Policy."
+    },
+    "privacy": {
+        "title": "Privacy Policy",
+        "lastUpdated": "Last Updated",
+        "section1_title": "1. Introduction",
+        "section1_content": "Welcome to EngineerMate. We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our application.",
+        "section2_title": "2. Information We Collect",
+        "section2_content": "We may collect information about you in a variety of ways. The information we may collect on the Service includes:",
+        "section2_list_item1": "Personal Data: Personally identifiable information, such as your name, email address, job type, and country, that you voluntarily give to us when you register with the Service.",
+        "section2_list_item2": "Derivative Data: Information our servers automatically collect when you access the Service, such as your IP address, your browser type, and the dates and times you access the Service.",
+        "section2_list_item3": "User Content: Data related to your use of the application, such as equipment entered into your database and posts made in the community forum.",
+        "section3_title": "3. Use of Your Information",
+        "section3_content": "Having accurate information about you permits us to provide you with a smooth, efficient, and customized experience. Specifically, we may use information collected about you via the Service to create and manage your account, email you regarding your account or order, and improve the functionality of the application.",
+        "section4_title": "4. Disclosure of Your Information",
+        "section4_content": "We do not share your personal information with third parties except as described in this Privacy Policy. We may share information with vendors, consultants, and other third-party service providers who need access to such information to carry out work on our behalf.",
+        "section5_title": "5. Third-Party Services",
+        "section5_content_p1": "We use Firebase for backend services, including authentication and database management. Their privacy policy can be found on the Google website.",
+        "section5_content_p2": "We use Stripe for payment processing. We do not store your credit card information. Please review the",
+        "stripePrivacyPolicy": "Stripe Privacy Policy",
+        "section6_title": "6. Security of Your Information",
+        "section6_content": "We use administrative, technical, and physical security measures to help protect your personal information. While we have taken reasonable steps to secure the personal information you provide to us, please be aware that despite our efforts, no security measures are perfect or impenetrable.",
+        "section7_title": "7. Policy for Children",
+        "section7_content": "We do not knowingly solicit information from or market to children under the age of 13. If you become aware of any data we have collected from children under age 13, please contact us using the contact information provided below.",
+        "section8_title": "8. Changes to This Privacy Policy",
+        "section8_content": "We may update this Privacy Policy from time to time in order to reflect, for example, changes to our practices or for other operational, legal, or regulatory reasons. We will notify you of any changes by posting the new Privacy Policy on this page.",
+        "section9_title": "9. Contact Us",
+        "section9_content": "If you have questions or comments about this Privacy Policy, please contact us."
+    },
+    "terms": {
+        "title": "Terms of Use",
+        "lastUpdated": "Last Updated",
+        "section1_title": "1. Acceptance of Terms",
+        "section1_content": "By accessing and using EngineerMate ('the Service'), you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by these terms, please do not use this Service.",
+        "section2_title": "2. User Conduct",
+        "section2_content_p1": "You agree that you will not use the Service for any purpose that is illegal or prohibited by these terms. You are responsible for all of your activity in connection with the Service. Prohibited conduct includes, but is not limited to:",
+        "section2_list_item1": "Posting or transmitting any communication or solicitation designed to obtain password, account, or private information from any other user.",
+        "section2_list_item2": "Posting content that is abusive, threatening, obscene, defamatory, or libelous.",
+        "section2_list_item3": "Engaging in any activity that interferes with or disrupts the Service.",
+        "section3_title": "3. User Accounts",
+        "section3_content_p1": "To access certain features of the Service, you must register for an account. You must provide accurate and complete information and keep your account information updated.",
+        "section3_content_p2": "You are solely responsible for the activity that occurs on your account, and you must keep your account password secure. You must notify us immediately of any breach of security or unauthorized use of your account.",
+        "section3_content_p3": "We reserve the right to terminate your account at our sole discretion without notice or liability.",
+        "section4_title": "4. Intellectual Property",
+        "section4_content": "The Service and its original content, features, and functionality are and will remain the exclusive property of EngineerMate and its licensors. Our trademarks may not be used in connection with any product or service without our prior written consent.",
+        "section5_title": "5. Disclaimer of Warranties",
+        "section5_content": "The Service is provided on an 'AS IS' and 'AS AVAILABLE' basis. The tools and information provided are for informational purposes only and should not be used as a substitute for professional engineering judgment, standards, or codes. We make no warranties, expressed or implied, regarding the accuracy, reliability, or completeness of the content.",
+        "section6_title": "6. Limitation of Liability",
+        "section6_content": "In no event shall EngineerMate, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the Service.",
+        "section7_title": "7. Governing Law",
+        "section7_content": "These Terms shall be governed and construed in accordance with the laws of the jurisdiction in which the company is based, without regard to its conflict of law provisions.",
+        "section8_title": "8. Changes to Terms",
+        "section8_content": "We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will provide notice of any changes by posting the new Terms of Use on this page.",
+        "section9_title": "9. Contact Us",
+        "section9_content": "If you have any questions about these Terms, please contact us."
+    },
+    "equipment": {
+        "title": "Equipment Database",
+        "description": "Manage and track all your equipment, maintenance schedules, and critical parts in one place.",
+        "loginRequired": {
+            "title": "Login Required",
+            "description": "You must be logged in to manage your equipment database.",
+            "loginButton": "Go to Login"
+        },
+        "allEquipment": "All Equipment",
+        "allEquipmentDescription": "A list of all equipment in your database.",
+        "scanQr": "Scan QR/Barcode",
+        "generateReport": "Generate Report",
+        "addEquipment": "Add Equipment",
+        "details": "Details",
+        "table": {
+            "name": "Name",
+            "type": "Type",
+            "manufacturer": "Manufacturer",
+            "model": "Model",
+            "actions": "Actions"
+        },
+        "noEquipment": {
+            "title": "No Equipment Found",
+            "description": "Get started by adding your first piece of equipment to the database."
+        },
+        "form": {
+            "editTitle": "Edit Equipment",
+            "addTitle": "Add New Equipment",
+            "description": "Fill in the details for your piece of equipment. Only name is required.",
+            "name": "Equipment Name",
+            "type": "Equipment Type",
+            "typePlaceholder": "e.g., Pump, Motor, VFD",
+            "manufacturer": "Manufacturer",
+            "manufacturerPlaceholder": "e.g., Siemens, SKF",
+            "model": "Model Number",
+            "serialNumber": "Serial Number",
+            "location": "Location",
+            "locationPlaceholder": "e.g., Production Line 3",
+            "maintenancePeriods": "Maintenance Periods",
+            "maintenancePeriodsPlaceholder": "e.g., 'Check bearings every 6 months'",
+            "lubricants": "Lubricants",
+            "lubricantsPlaceholder": "e.g., 'ISO VG 46 Hydraulic Oil'",
+            "maintenanceParts": "Regular Maintenance Parts",
+            "maintenancePartsPlaceholder": "e.g., 'Filter P/N 12345'",
+            "criticalParts": "Critical Spare Parts",
+            "criticalPartsPlaceholder": "e.g., 'Main contactor P/N 67890'",
+            "addButton": "Add Equipment",
+            "saveButton": "Save Changes",
+            "toast": {
+                "addSuccess": "Equipment Added",
+                "addSuccessDescription": "The new equipment has been saved to your database.",
+                "updateSuccess": "Equipment Updated",
+                "updateSuccessDescription": "The equipment details have been saved.",
+                "deleteSuccess": "Equipment Deleted",
+                "deleteSuccessDescription": "The equipment has been removed from your database.",
+                "error": "An Error Occurred"
+            }
+        },
+        "detailsDialog": {
+            "maintenanceAlerts": "Enable maintenance alerts for this item",
+            "delete": "Delete",
+            "edit": "Edit"
+        },
+        "barcodeScanner": {
+            "title": "Scan Barcode",
+            "videoError": "Error accessing camera:",
+            "scanning": "Scanning...",
+            "simulateScan": "Simulate Scan",
+            "toast": {
+                "cameraError": {
+                    "title": "Camera Access Denied",
+                    "description": "Please enable camera permissions in your browser settings to use this app."
+                },
+                "scanSuccess": {
+                    "title": "Part Found",
+                    "description": "Found info for Part ID: {{partId}}."
+                }
+            },
+            "scanner": {
+                "title": "Scanner",
+                "liveScanTab": "Live Scan",
+                "uploadTab": "Upload Image",
+                "requestingPermission": "Requesting camera permission...",
+                "permissionDenied": "Camera permission was denied. Please enable it in your browser settings to use the live scanner.",
+                "scanningButton": "Scanning...",
+                "scanButton": "Scan Barcode",
+                "uploadInstruction": "Click to upload an image of a barcode.",
+                "chooseImageButton": "Choose Image",
+                "rescanButton": "Scan Again"
+            },
+            "results": {
+                "title": "Scan Result",
+                "partId": "Part ID",
+                "manufacturer": "Manufacturer",
+                "materialInfo": "Material Info",
+                "description": "Description",
+                "scanning": "Scanning for part information...",
+                "noScan": "No scan results yet."
+            }
+        },
+        "reports": {
+            "json": "Export as JSON",
+            "csv": "Export as CSV",
+            "excel": "Export as Excel (XLSX)",
+            "pdf": "Export as PDF",
+            "comingSoon": "Feature Coming Soon",
+            "comingSoonDescription": "Excel exporting will be available in a future update.",
+            "comingSoonPdf": "PDF exporting will be available in a future update."
+        }
+    },
+    "community": {
+        "title": "Community Forum",
+        "description": "Connect with fellow engineers, ask questions, and share your expertise.",
+        "startDiscussion": "Start a New Discussion",
+        "startDiscussionDescription": "Share your question or idea with the community.",
+        "startDiscussionGuestTitle": "Join the Discussion",
+        "startDiscussionGuestDescription": "to start a new thread.",
+        "loginLink": "Log in",
+        "or": "or",
+        "registerLink": "register",
+        "backToForum": "Forum Home",
+        "categoryThreadsTitle": "Threads in {{categoryName}}",
+        "noThreads": "There are no threads in this category yet. Why not start one?",
+        "noCategories": "No discussion categories have been set up by the administrator yet.",
+        "toast": {
+            "authRequired": "Authentication Required",
+            "authRequiredDescription": "You must be logged in to create a thread.",
+            "successTitle": "Thread Posted",
+            "successDescription": "Your discussion has been successfully started.",
+            "errorTitle": "Error",
+            "errorDescription": "An unexpected error occurred while posting your thread."
+        },
+        "form": {
+            "title": "Thread Title",
+            "titlePlaceholder": "e.g., 'Best practices for VFD maintenance?'",
+            "category": "Category",
+            "categoryPlaceholder": "Select a category for your post",
+            "content": "Content",
+            "contentPlaceholder": "Explain your question or topic in detail...",
+            "submit": "Post Discussion"
+        },
+        "threadCount": {
+            "one": "Thread",
+            "other": "Threads"
+        },
+        "latestPost": "Latest:",
+        "newPost": "New",
+        "noNewPosts": "No new posts today in this category.",
+        "thread": {
+            "backToCommunity": "Community",
+            "threadNotFound": "Thread not found or has been removed.",
+            "loadingUser": "Loading user...",
+            "startedBy": "Started by",
+            "onDate": "on",
+            "reportThread": "Report Thread",
+            "reportComment": "Report Comment",
+            "commentsTitle": "Comments",
+            "replyTitle": "Join the Discussion",
+            "replyPlaceholder": "Write your reply here...",
+            "postReply": "Post Reply",
+            "guestReplyTitle": "Want to reply?",
+            "guestReplyDescription": "to join the conversation.",
+            "noComments": "Be the first to comment on this thread.",
+            "like": "Like",
+            "likeError": "You must be logged in to like a post.",
+            "likeSuccess": "Thread liked!",
+            "views": "Views",
+            "userRole": "User",
+            "mate+Role": "Mate+",
+            "adminRole": "Admin",
+            "memberRole": "Member",
+            "replying": "Replying...",
+            "reportDialog": {
+                "title": "Report Content",
+                "description": "Why are you reporting this {{contentType}}? Your report will be reviewed by an administrator.",
+                "reasonLabel": "Reason for reporting",
+                "reasonPlaceholder": "Select a reason",
+                "reasons": {
+                    "spam": "Spam or self-promotion",
+                    "hateful": "Hateful or abusive content",
+                    "inappropriate": "Inappropriate content",
+                    "other": "Other"
+                },
+                "submit": "Submit Report"
+            },
+            "reportToast": {
+                "errorTitle": "Error",
+                "loginError": "You must be logged in to report content.",
+                "successTitle": "Report Submitted",
+                "successDescription": "Thank you. An administrator will review your report.",
+                "errorDescription": "An unexpected error occurred."
+            }
+        }
+    },
+    "reference": {
+        "title": "Reference Library",
+        "description": "A collection of essential engineering data, schematics, and procedures.",
+        "tabs": {
+            "electrical": "Electrical",
+            "plc": "PLC",
+            "safety": "Safety",
+            "mechanical": "Mechanical"
+        },
+        "items": {
+            "electrical": {
+                "title": "Electrical Engineering Principles",
+                "content": "Fundamental concepts, formulas, and data for electrical engineers.",
+                "item1_title": "Electrical Symbols",
+                "item1_content": "A comprehensive chart of common electrical symbols used in schematics, including resistors, capacitors, inductors, transistors, and logic gates.",
+                "item2_title": "Motor Starter Wiring Diagrams",
+                "item2_content": "Standard wiring diagrams for Direct-On-Line (DOL), Star-Delta, and soft starters. Includes control and power circuit examples for various motor types.",
+                "item3_title": "Fuse & Circuit Breaker Sizing Charts",
+                "item3_content": "Tables for selecting appropriate fuse or circuit breaker ratings based on load current, wire gauge, and temperature, compliant with NEC/IEC standards."
+            },
+            "plc": {
+                "title": "PLC Basics & Programming",
+                "content": "Core concepts for understanding and programming PLCs.",
+                "item1_title": "PLC Basics",
+                "item1_content": "Introduction to Programmable Logic Controllers (PLCs), their architecture (CPU, I/O, memory), and role in industrial automation.",
+                "item2_title": "Ladder Logic Fundamentals",
+                "item2_content": "An overview of ladder logic programming, including contacts (Normally Open, Normally Closed), coils, timers, counters, and basic branching instructions.",
+                "item3_title": "Common PLC Troubleshooting Steps",
+                "item3_content": "A guide to diagnosing PLC issues, including checking I/O status lights, verifying power supply, checking communication links, and understanding fault codes."
+            },
+            "safety": {
+                "title": "Electrical Safety Procedures",
+                "content": "Critical safety guidelines for working with electrical equipment.",
+                "item1_title": "Lockout/Tagout (LOTO) Procedure",
+                "item1_content": "Step-by-step guide for safely de-energizing machinery before maintenance, including preparation, shutdown, isolation, LOTO application, stored energy check, and verification.",
+                "item2_title": "Arc Flash Safety (NFPA 70E)",
+                "item2_content": "Summary of NFPA 70E standards, including arc flash boundaries, personal protective equipment (PPE) categories, and risk assessment procedures.",
+                "item3_title": "First Aid for Electric Shock",
+                "item3_content": "Immediate response procedures for an electric shock incident. Do not touch the victim if they are still in contact with the source. Shut off the power source. Call for emergency medical help. Check for breathing and pulse."
+            },
+            "mechanical": {
+                "title": "Mechanical Reference Data",
+                "content": "Charts and data for mechanical maintenance tasks.",
+                "item1_title": "Bolt Torque Chart (Metric)",
+                "item1_content": "A chart showing recommended torque values in Newton-meters (Nm) for common metric bolt sizes (M6, M8, M10, M12, etc.) and property classes (8.8, 10.9, 12.9).",
+                "item2_title": "Bearing Clearance Chart (ISO)",
+                "item2_content": "Tables for cylindrical roller bearing radial internal clearance values (CN, C3, C4) based on bearing bore diameter.",
+                "item3_title": "Standard V-Belt Cross-Sections",
+                "item3_content": "A visual guide and dimension table for standard V-belt profiles (e.g., Z, A, B, C, SPZ, SPA, SPB)."
+            }
+        }
+    }
+}
