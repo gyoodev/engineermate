@@ -11,7 +11,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Activity, ChevronsRight, Crown, Loader2 } from 'lucide-react';
+import { Activity, ChevronsRight, Crown, Loader2, AlertTriangle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -207,7 +207,8 @@ export default function VibrationAnalysisPage() {
                   </CardContent>
                 </Card>
               )}
-              <Alert variant="destructive">
+              <Alert>
+                <AlertTriangle className="h-4 w-4" />
                 <AlertTitle>{t('disclaimer')}</AlertTitle>
                 <AlertDescription>{t('vibrationAnalysis.disclaimer')}</AlertDescription>
               </Alert>

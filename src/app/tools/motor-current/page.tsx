@@ -11,7 +11,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Gauge, ChevronsRight } from 'lucide-react';
+import { Gauge, ChevronsRight, AlertTriangle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
@@ -182,7 +182,8 @@ export default function MotorCurrentPage() {
                   </CardContent>
                 </Card>
               )}
-               <Alert variant="destructive">
+               <Alert>
+                  <AlertTriangle className="h-4 w-4" />
                   <AlertTitle>{t('disclaimer')}</AlertTitle>
                   <AlertDescription>{t('motorCurrent.disclaimer')}</AlertDescription>
                 </Alert>

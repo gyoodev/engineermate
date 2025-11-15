@@ -10,7 +10,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/componen
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { GitCommitHorizontal, Loader2, Crown } from 'lucide-react';
+import { GitCommitHorizontal, Loader2, Crown, AlertTriangle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Separator } from '@/components/ui/separator';
@@ -159,7 +159,8 @@ export default function ShaftAlignmentPage() {
                   </CardContent>
                 </Card>
               )}
-               <Alert variant="destructive">
+               <Alert>
+                <AlertTriangle className="h-4 w-4" />
                 <AlertTitle>{t('disclaimer')}</AlertTitle>
                 <AlertDescription>{t('shaftAlignment.disclaimer')}</AlertDescription>
               </Alert>

@@ -11,7 +11,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Cable, ChevronsRight } from 'lucide-react';
+import { Cable, ChevronsRight, AlertTriangle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
@@ -183,7 +183,8 @@ export default function CableSizingPage() {
                   </CardContent>
                 </Card>
               )}
-               <Alert variant="destructive">
+               <Alert>
+                  <AlertTriangle className="h-4 w-4" />
                   <AlertTitle>{t('disclaimer')}</AlertTitle>
                   <AlertDescription>{t('cableSizing.disclaimer')}</AlertDescription>
                 </Alert>

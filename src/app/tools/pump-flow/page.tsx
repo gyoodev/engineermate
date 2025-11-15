@@ -10,7 +10,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/componen
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Droplets, ChevronsRight, Crown, Loader2 } from 'lucide-react';
+import { Droplets, ChevronsRight, Crown, Loader2, AlertTriangle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -135,7 +135,8 @@ export default function PumpFlowPage() {
                   </CardContent>
                 </Card>
               )}
-              <Alert variant="destructive">
+              <Alert>
+                  <AlertTriangle className="h-4 w-4" />
                   <AlertTitle>{t('disclaimer')}</AlertTitle>
                   <AlertDescription>{t('pumpFlow.disclaimer')}</AlertDescription>
                 </Alert>
