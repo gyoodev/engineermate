@@ -1,4 +1,3 @@
-
 {
     "title": "Mate+ Subscription",
     "description": "Unlock premium features to supercharge your engineering workflow.",
@@ -28,7 +27,7 @@
         }
     },
     "upgrade": {
-        "planName": "Mate+ Pro",
+        "planName": "Mate+",
         "planDescription": "Everything you need for professional engineering.",
         "upgradeButton": "Upgrade Now"
     },
