@@ -19,5 +19,15 @@
       "description": "You have been successfully logged out.",
       "errorTitle": "Logout Failed",
       "errorDescription": "There was a problem logging out."
+    },
+    "sidebar": {
+        "home": "Home",
+        "electrical": "Electrical",
+        "maintenance": "Maintenance",
+        "utilities": "Utilities",
+        "equipmentDb": "Equipment DB",
+        "mateplus": "Mate+",
+        "referenceLibrary": "Reference Library",
+        "community": "Community"
     }
 }

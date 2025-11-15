@@ -19,5 +19,15 @@
       "description": "Вие излязохте успешно от профила си.",
       "errorTitle": "Грешка при изход",
       "errorDescription": "Възникна проблем при излизане от профила."
+    },
+    "sidebar": {
+        "home": "Начало",
+        "electrical": "Електро",
+        "maintenance": "Поддръжка",
+        "utilities": "Инструменти",
+        "equipmentDb": "База данни",
+        "mateplus": "Mate+",
+        "referenceLibrary": "Библиотека",
+        "community": "Общност"
     }
 }
