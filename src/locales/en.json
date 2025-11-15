@@ -61,24 +61,6 @@
             }
         }
     },
-    "login": {
-        "title": "Welcome Back",
-        "description": "Log in to your EngineerMate account.",
-        "email": "Email",
-        "password": "Password",
-        "signIn": "Sign In",
-        "noAccount": "Don't have an account?",
-        "signUp": "Sign up",
-        "emailInvalid": "Please enter a valid email address.",
-        "passwordRequired": "Password is required.",
-        "toast": {
-            "successTitle": "Login Successful",
-            "successDescription": "Welcome back!",
-            "errorTitle": "Login Failed",
-            "invalidCredentials": "Invalid email or password. Please try again.",
-            "errorDescription": "An unexpected error occurred. Please try again later."
-        }
-    },
     "faq": {
         "title": "Frequently Asked Questions (FAQ)",
         "description": "Find answers to common questions about EngineerMate.",
