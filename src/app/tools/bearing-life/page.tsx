@@ -61,7 +61,7 @@ export default function BearingLifePage() {
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <CardHeader>
-              <CardTitle>{t('bearingLife.inputParameters')}</CardTitle>
+              <CardTitle>{t('inputParameters')}</CardTitle>
             </CardHeader>
             <CardContent className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               <FormField

@@ -63,7 +63,7 @@ export default function ThreePhasePowerPage() {
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <CardHeader>
-              <CardTitle>{t('threePhasePower.inputParameters')}</CardTitle>
+              <CardTitle>{t('inputParameters')}</CardTitle>
             </CardHeader>
             <CardContent className="grid sm:grid-cols-3 gap-6">
               <FormField

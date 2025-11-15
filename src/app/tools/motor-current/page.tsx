@@ -69,7 +69,7 @@ export default function MotorCurrentPage() {
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <CardHeader>
-              <CardTitle>{t('motorCurrent.inputParameters')}</CardTitle>
+              <CardTitle>{t('inputParameters')}</CardTitle>
             </CardHeader>
             <CardContent className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               <div className="flex gap-2">

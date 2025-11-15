@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -53,7 +54,7 @@ export default function BeltPulleySpeedPage() {
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <CardHeader>
-              <CardTitle>{t('beltAndPulley.inputParameters')}</CardTitle>
+              <CardTitle>{t('inputParameters')}</CardTitle>
             </CardHeader>
             <CardContent className="grid sm:grid-cols-3 gap-6">
               <FormField

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -107,7 +108,7 @@ export default function ShaftAlignmentPage() {
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <CardHeader>
-              <CardTitle>{t('shaftAlignment.inputParameters')}</CardTitle>
+              <CardTitle>{t('inputParameters')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
                 <div>
