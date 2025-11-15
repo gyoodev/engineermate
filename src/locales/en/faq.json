@@ -1,0 +1,17 @@
+
+{
+    "title": "Frequently Asked Questions (FAQ)",
+    "description": "Find answers to common questions about EngineerMate.",
+    "q1_question": "What is EngineerMate?",
+    "q1_answer": "EngineerMate is an all-in-one web application for electrical and maintenance engineers, providing calculators, maintenance utilities, a reference library, and a community forum to support your daily work.",
+    "q2_question": "Is EngineerMate free to use?",
+    "q2_answer": "Yes, EngineerMate offers a robust set of free features, including standard calculators, maintenance utilities, and access to the community forum. We also offer a premium subscription, Mate+, for advanced AI-powered tools and professional-grade features.",
+    "q3_question": "What is Mate+?",
+    "q3_answer": "Mate+ is our premium subscription plan designed for professionals. It unlocks advanced features like the AI Part Recognizer, Predictive Failure Analysis, and exclusive professional-grade calculators.",
+    "q4_question": "How does the AI Part Recognizer work?",
+    "q4_answer": "As a Mate+ subscriber, you can upload a photo of an engineering component. Our AI model will analyze the image to identify the part, its likely materials, and provide a brief description of its function.",
+    "q5_question": "Can I use EngineerMate offline?",
+    "q5_answer": "Yes, our Reference Library is designed for offline access, ensuring you always have critical information, schematics, and safety procedures at your fingertips, even without an internet connection.",
+    "q6_question": "Is my data secure?",
+    "q6_answer": "Yes, we take data security very seriously. Your personal information and any data you store in your Equipment Database are protected using industry-standard security measures. For more details, please review our Privacy Policy."
+}
