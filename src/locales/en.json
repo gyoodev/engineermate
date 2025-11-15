@@ -365,69 +365,6 @@
             "errorDescription": "An unexpected error occurred. Please try again later."
         }
     },
-    "register": {
-        "title": "Create an Account",
-        "description": "Join EngineerMate to access powerful tools and a community of experts.",
-        "fullName": "Full Name",
-        "email": "Email",
-        "password": "Password",
-        "confirmPassword": "Confirm Password",
-        "workplace": "Workplace (Optional)",
-        "workplacePlaceholder": "e.g., ACME Industries",
-        "jobType": "Job Type",
-        "jobTypePlaceholder": "Select your primary role",
-        "jobTypes": {
-            "ElectricalEngineer": "Electrical Engineer",
-            "MaintenanceEngineer": "Maintenance Engineer",
-            "AutomationEngineer": "Automation Engineer",
-            "ControlSystemsEngineer": "Control Systems Engineer",
-            "ProjectEngineer": "Project Engineer",
-            "FieldServiceEngineer": "Field Service Engineer",
-            "MaintenanceTechnician": "Maintenance Technician",
-            "Other": "Other"
-        },
-        "areaOfExpertise": "Area of Expertise",
-        "areaOfExpertisePlaceholder": "Select your main area",
-        "areas": {
-            "Automation": "Automation",
-            "PowerSystems": "Power Systems",
-            "ControlSystems": "Control Systems",
-            "PLCProgramming": "PLC Programming",
-            "Robotics": "Robotics",
-            "MaintenanceAndRepair": "Maintenance & Repair",
-            "IndustrialMachinery": "Industrial Machinery",
-            "Other": "Other"
-        },
-        "yearsOfExperience": "Years of Experience (Optional)",
-        "country": "Country",
-        "countryPlaceholder": "Select your country",
-        "countrySearchPlaceholder": "Search country...",
-        "countryNoResult": "No country found.",
-        "iAgreeToThe": "I agree to the",
-        "termsOfUse": "Terms of Use",
-        "and": "and",
-        "privacyPolicy": "Privacy Policy",
-        "createAccount": "Create Account",
-        "alreadyHaveAccount": "Already have an account?",
-        "signIn": "Sign in",
-        "formErrors": {
-            "nameRequired": "Name is required.",
-            "emailInvalid": "Please enter a valid email.",
-            "passwordLength": "Password must be at least 6 characters.",
-            "passwordsMismatch": "Passwords do not match.",
-            "jobTypeRequired": "Please select your job type.",
-            "areaRequired": "Please select your area of expertise.",
-            "countryRequired": "Please select your country.",
-            "experiencePositive": "Years of experience must be a positive number.",
-            "acceptTermsRequired": "You must accept the terms and privacy policy."
-        },
-        "toast": {
-            "successTitle": "Account Created",
-            "successDescription": "Welcome to EngineerMate! You can now log in.",
-            "errorTitle": "Registration Failed",
-            "errorDescription": "An unexpected error occurred. Please try again."
-        }
-    },
     "faq": {
         "title": "Frequently Asked Questions (FAQ)",
         "description": "Find answers to common questions about EngineerMate.",

@@ -1,0 +1,64 @@
+
+{
+    "title": "Създайте акаунт",
+    "description": "Присъединете се към EngineerMate, за да получите достъп до мощни инструменти и общност от експерти.",
+    "fullName": "Пълно име",
+    "email": "Имейл",
+    "password": "Парола",
+    "confirmPassword": "Потвърдете паролата",
+    "workplace": "Работно място (по избор)",
+    "workplacePlaceholder": "напр. ACME Industries",
+    "jobType": "Тип работа",
+    "jobTypePlaceholder": "Изберете основната си роля",
+    "jobTypes": {
+        "ElectricalEngineer": "Електроинженер",
+        "MaintenanceEngineer": "Инженер по поддръжката",
+        "AutomationEngineer": "Инженер по автоматизация",
+        "ControlSystemsEngineer": "Инженер по системи за управление",
+        "ProjectEngineer": "Проектов инженер",
+        "FieldServiceEngineer": "Инженер по полева поддръжка",
+        "MaintenanceTechnician": "Техник по поддръжката",
+        "Other": "Друго"
+    },
+    "areaOfExpertise": "Област на експертиза",
+    "areaOfExpertisePlaceholder": "Изберете основната си област",
+    "areas": {
+        "Automation": "Автоматизация",
+        "PowerSystems": "Енергийни системи",
+        "ControlSystems": "Системи за управление",
+        "PLCProgramming": "PLC програмиране",
+        "Robotics": "Роботика",
+        "MaintenanceAndRepair": "Поддръжка и ремонт",
+        "IndustrialMachinery": "Индустриални машини",
+        "Other": "Друго"
+    },
+    "yearsOfExperience": "Години опит (по избор)",
+    "country": "Държава",
+    "countryPlaceholder": "Изберете вашата държава",
+    "countrySearchPlaceholder": "Търсене на държава...",
+    "countryNoResult": "Не е намерена държава.",
+    "iAgreeToThe": "Съгласен съм с",
+    "termsOfUse": "Условията за ползване",
+    "and": "и",
+    "privacyPolicy": "Политиката за поверителност",
+    "createAccount": "Създай акаунт",
+    "alreadyHaveAccount": "Вече имате акаунт?",
+    "signIn": "Вход",
+    "formErrors": {
+        "nameRequired": "Името е задължително.",
+        "emailInvalid": "Моля, въведете валиден имейл.",
+        "passwordLength": "Паролата трябва да е поне 6 знака.",
+        "passwordsMismatch": "Паролите не съвпадат.",
+        "jobTypeRequired": "Моля, изберете типа си работа.",
+        "areaRequired": "Моля, изберете вашата област на експертиза.",
+        "countryRequired": "Моля, изберете вашата държава.",
+        "experiencePositive": "Годините опит трябва да са положително число.",
+        "acceptTermsRequired": "Трябва да приемете условията и политиката за поверителност."
+    },
+    "toast": {
+        "successTitle": "Акаунтът е създаден",
+        "successDescription": "Добре дошли в EngineerMate! Вече можете да влезете.",
+        "errorTitle": "Регистрацията е неуспешна",
+        "errorDescription": "Възникна неочаквана грешка. Моля, опитайте отново."
+    }
+}
