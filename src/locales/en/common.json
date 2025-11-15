@@ -1,0 +1,23 @@
+
+{
+    "viewProfile": "View Profile",
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register",
+    "allRightsReserved": "All rights reserved.",
+    "developedBy": "Developed by GKDEV",
+    "faq": "FAQ",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfUse": "Terms of Use",
+    "closeSidebar": "Close Sidebar",
+    "toggleSidebar": "Toggle Sidebar",
+    "maintenanceBanner": "Site is currently in maintenance mode. Some features may be unavailable.",
+    "adminPanel": "Admin Panel",
+    "subscription": "Subscription",
+    "logoutToast": {
+      "title": "Logged Out",
+      "description": "You have been successfully logged out.",
+      "errorTitle": "Logout Failed",
+      "errorDescription": "There was a problem logging out."
+    }
+}

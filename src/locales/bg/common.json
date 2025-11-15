@@ -1,0 +1,23 @@
+
+{
+    "viewProfile": "Преглед на профил",
+    "logout": "Изход",
+    "login": "Вход",
+    "register": "Регистрация",
+    "allRightsReserved": "Всички права запазени.",
+    "developedBy": "Разработено от GKDEV",
+    "faq": "ЧЗВ",
+    "privacyPolicy": "Политика за поверителност",
+    "termsOfUse": "Условия за ползване",
+    "closeSidebar": "Затвори страничната лента",
+    "toggleSidebar": "Превключи страничната лента",
+    "maintenanceBanner": "Сайтът е в режим на поддръжка. Някои функции може да не са налични.",
+    "adminPanel": "Админ Панел",
+    "subscription": "Абонамент",
+    "logoutToast": {
+      "title": "Успешен изход",
+      "description": "Вие излязохте успешно от профила си.",
+      "errorTitle": "Грешка при изход",
+      "errorDescription": "Възникна проблем при излизане от профила."
+    }
+}

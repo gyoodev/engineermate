@@ -1,27 +1,5 @@
 
 {
-  "common": {
-    "viewProfile": "View Profile",
-    "logout": "Logout",
-    "login": "Login",
-    "register": "Register",
-    "allRightsReserved": "All rights reserved.",
-    "developedBy": "Developed by GKDEV",
-    "faq": "FAQ",
-    "privacyPolicy": "Privacy Policy",
-    "termsOfUse": "Terms of Use",
-    "closeSidebar": "Close Sidebar",
-    "toggleSidebar": "Toggle Sidebar",
-    "maintenanceBanner": "Site is currently in maintenance mode. Some features may be unavailable.",
-    "adminPanel": "Admin Panel",
-    "subscription": "Subscription",
-    "logoutToast": {
-      "title": "Logged Out",
-      "description": "You have been successfully logged out.",
-      "errorTitle": "Logout Failed",
-      "errorDescription": "There was a problem logging out."
-    }
-  },
   "community": {
     "title": "Community Forum",
     "description": "Connect with fellow engineers, share diagrams, and solve problems together.",
@@ -677,6 +655,357 @@
         "item4_title": "Material Properties",
         "item4_content": "Key properties to consider when selecting materials: \n- Strength: Ability to withstand an applied load without failure. (Tensile, Compressive, Shear strength)\n- Hardness: Resistance to localized plastic deformation such as scratching or indentation.\n- Toughness: Ability to absorb energy and plastically deform without fracturing. It is the opposite of brittleness.\n- Ductility: Ability to deform under tensile stress (e.g., be drawn into a wire). Measured by percent elongation."
       }
+    }
+  },
+  "admin": {
+    "overview": {
+        "permissionDenied": "Permission Denied",
+        "permissionDeniedDescription": "You do not have the required permissions to access this page."
+    },
+    "layout": {
+        "adminPanel": "Admin Panel",
+        "adminPanelDescription": "Manage users, content, and settings from here.",
+        "accessDenied": "Access Denied",
+        "accessDeniedDescription": "You do not have permission to access the admin panel. Contact an administrator if you believe this is a mistake.",
+        "goToDashboard": "Go to Dashboard",
+        "nav": {
+            "overview": "Overview",
+            "users": "Users",
+            "community": "Community",
+            "content": "Content",
+            "settings": "Settings",
+            "tools": "Tools",
+            "payments": "Payments",
+            "subscriptions": "Subscriptions"
+        }
+    },
+    "users": {
+        "title": "User Management",
+        "description": "Search, view, and manage user accounts and roles.",
+        "permissionDenied": "Permission Denied",
+        "permissionDeniedDescription": "You do not have rights to view this page.",
+        "errorTitle": "Error Loading Users",
+        "errorDescription": "There was a problem fetching user data. Please try again later.",
+        "userManagement": "User Management",
+        "searchForUser": "As user listing is disallowed for privacy, please use a search tool to find a specific user by email or UID.",
+        "user": "User",
+        "email": "Email",
+        "role": "Role",
+        "jobType": "Job Type",
+        "actions": "Actions",
+        "userListingDisabled": "User listing is disabled for privacy. Use search to find a user."
+    },
+    "community": {
+        "categories": "Categories",
+        "threads": "Threads",
+        "reports": {
+            "tabTitle": "Reports",
+            "title": "Report Management",
+            "description": "Review and manage user-submitted content reports.",
+            "table": {
+                "content": "Content",
+                "type": "Type",
+                "reason": "Reason",
+                "reporter": "Reporter",
+                "date": "Date",
+                "status": "Status"
+            },
+            "noReports": "No pending reports. All clear!",
+            "actions": {
+                "viewContent": "View Content",
+                "resolve": "Mark as Resolved"
+            },
+            "errorLoadingTitle": "Error Loading Reports",
+            "errorLoadingDescription": "There was a problem retrieving community reports."
+        },
+        "manageCategories": "Manage Categories",
+        "manageCategoriesDesc": "Add, edit, or remove forum categories.",
+        "newCategory": "New Category",
+        "newCategoryTitle": "Create New Category",
+        "newCategoryDesc": "Organize community discussions by adding a new category.",
+        "formErrors": {
+            "nameLength": "Name must be at least 2 characters.",
+            "descriptionLength": "Description must be at least 10 characters."
+        },
+        "toast": {
+            "category": {
+                "errorTitle": "Error",
+                "successTitle": "Success",
+                "successDescription": "Category created successfully.",
+                "errorDescription": "Failed to create category."
+            },
+            "thread": {
+                "deleteSuccessTitle": "Thread Deleted",
+                "deleteSuccessDescription": "The thread has been removed.",
+                "deleteErrorTitle": "Deletion Error",
+                "deleteErrorDescription": "Failed to delete the thread."
+            },
+            "report": {
+                "resolveSuccessTitle": "Report Resolved",
+                "resolveSuccessDescription": "The report has been marked as resolved.",
+                "resolveErrorTitle": "Error"
+            }
+        },
+        "categoryName": "Category Name",
+        "categoryNamePlaceholder": "e.g., Electric Motors",
+        "categoryDescription": "Description",
+        "categoryDescriptionPlaceholder": "A brief description of what the category is for.",
+        "parentCategory": "Parent Category (Optional)",
+        "parentCategoryPlaceholder": "Select a parent category",
+        "noneParentCategory": "None (Top-Level Category)",
+        "createCategory": "Create Category",
+        "edit": "Edit",
+        "delete": "Delete",
+        "noSubcategories": "No subcategories exist.",
+        "deletedUser": "Deleted User",
+        "unknownUser": "Unknown User",
+        "threadManagementTitle": "Thread Management",
+        "threadManagementDesc": "View and moderate all community threads.",
+        "table": {
+            "title": "Title",
+            "author": "Author",
+            "category": "Category",
+            "comments": "Comments",
+            "created": "Created"
+        },
+        "actions": "Actions",
+        "unknownCategory": "Unknown",
+        "viewThread": "View Thread",
+        "deleteThread": "Delete Thread",
+        "confirmDelete": {
+            "title": "Are you sure?",
+            "description": "This action cannot be undone. This will permanently delete the thread (comments will not be deleted).",
+            "cancel": "Cancel",
+            "confirm": "Delete"
+        },
+        "noThreadsFound": "No threads found.",
+        "permissionDenied": {
+            "title": "Permission Denied",
+            "description": "You do not have permission to access this resource."
+        }
+    },
+    "content": {
+        "title": "Content Management",
+        "description": "Add, edit, or remove articles in the Reference Library.",
+        "addArticle": "Add Article",
+        "editSection": "Edit Section"
+    },
+    "settings": {
+        "title": "General Settings",
+        "description": "Configure global site settings and notification banners.",
+        "saveChanges": "Save Changes",
+        "toast": {
+            "successTitle": "Settings Saved",
+            "successDescription": "Your changes have been updated successfully.",
+            "errorTitle": "Error",
+            "errorDescription": "Failed to save settings."
+        },
+        "permissionDenied": {
+            "title": "Permission Denied",
+            "description": "You do not have rights to view or change these settings."
+        },
+        "general": {
+            "title": "General",
+            "siteName": "Site Name",
+            "siteDescription": "Site Description (for SEO)",
+            "metaTags": "Meta Tags (comma-separated)",
+            "metaTagsPlaceholder": "engineering, electrical, maintenance",
+            "siteAuthor": "Site Author",
+            "adminEmail": "Admin Email"
+        },
+        "banners": {
+            "title": "Site Banners",
+            "maintenanceMode": "Maintenance Mode",
+            "maintenanceModeDesc": "Displays a site-wide maintenance banner and may restrict certain functions."
+        },
+        "notification": {
+            "title": "Notification",
+            "showNotification": "Show Site-wide Notification",
+            "showNotificationDesc": "Displays a custom notification banner at the top of the site.",
+            "notificationMessage": "Notification Message",
+            "notificationMessagePlaceholder": "e.g. New features! Check out our AI part recognizer."
+        }
+    },
+    "tools": {
+        "title": "Admin Tools",
+        "description": "Access site management tools and actions.",
+        "calculatorManagement": "Calculator Management",
+        "calculatorManagementDesc": "Enable or disable individual calculators and tools.",
+        "manage": "Manage",
+        "bulkEmail": "Bulk Email",
+        "bulkEmailDesc": "Send an email to all registered users.",
+        "sendEmail": "Send Email",
+        "databaseBackup": "Database Backup",
+        "databaseBackupDesc": "Create a backup of the Firestore database.",
+        "createBackup": "Create Backup",
+        "clearCommunity": "Clear Community Data",
+        "clearCommunityDesc": "Permanently delete all threads and comments. This action cannot be undone.",
+        "clearData": "Clear Data"
+    },
+    "calculators": {
+        "title": "Calculator Management",
+        "description": "Enable or disable calculators and utilities across the application.",
+        "toast": {
+            "successTitle": "Setting Updated",
+            "successDescription": "The '{{toolName}}' calculator has been {{status}}.",
+            "enabled": "enabled",
+            "disabled": "disabled",
+            "errorTitle": "Update Error"
+        },
+        "calculatorNames": {
+            "ohmsLaw": "Ohm's Law",
+            "cableSizing": "Cable Sizing",
+            "threePhasePower": "Three-Phase Power",
+            "motorCurrent": "Motor Current",
+            "plcIoAddressing": "PLC I/O Addressing",
+            "plcTimerConverter": "PLC Timer Converter",
+            "resistorColorCode": "Resistor Color Code",
+            "seriesParallelCalculator": "Series/Parallel Calculator",
+            "unitConverter": "Unit Converter",
+            "beltAndPulley": "Belt & Pulley Speed",
+            "pumpFlowAndEfficiency": "Pump Flow & Efficiency",
+            "bearingLife": "Bearing Life (L10)",
+            "motorRPMCalculator": "Motor RPM Calculator",
+            "torqueConverter": "Torque Converter",
+            "beltLengthCalculator": "Belt Length Calculator",
+            "thermalExpansion": "Thermal Expansion",
+            "lubricationReminders": "Lubrication Reminders",
+            "inspectionChecklists": "Inspection Checklists"
+        },
+        "calculatorDescriptions": {
+            "voltageCurrentResistance": "Voltage, current & resistance",
+            "calculateRequiredCableGauge": "Calculate required cable gauge",
+            "kwKvaAndPowerCalculations": "KW, KVA, and power calculations",
+            "fullLoadCurrentEstimations": "Full load current estimations",
+            "convertAddressesFormats": "Convert addresses formats",
+            "convertPresetToDuration": "Convert timer preset to duration",
+            "readResistorValues": "Read values from color bands",
+            "calculateCombinedResistance": "Calculate combined R/C values",
+            "pressureLengthTempMore": "Pressure, length, temp & more",
+            "calculateSpeedAndRatios": "Calculate speed and ratios",
+            "analyzePumpPerformance": "Analyze pump performance",
+            "estimateBearingLifespan": "Estimate bearing lifespan",
+            "determineMotorSpeed": "Determine motor speed",
+            "convertTorqueUnits": "Convert torque units (Nm, lbf·ft)",
+            "calculateBeltLength": "Calculate belt length for two pulleys",
+            "calculateThermalExpansion": "Calculate linear thermal expansion",
+            "setAndManageSchedules": "Set and manage schedules",
+            "standardizeInspections": "Standardize inspections"
+        }
+    },
+    "payments": {
+        "title": "Payment Management",
+        "description": "View and manage all transactions.",
+        "addPaymentButton": "Add Payment",
+        "permissionDenied": {
+            "title": "Permission Denied",
+            "description": "You do not have rights to view this page."
+        },
+        "errorLoadingTitle": "Error Loading Payments",
+        "errorLoadingDescription": "There was a problem fetching payment data.",
+        "noPayments": "No payments found.",
+        "viewDetails": "View Details",
+        "issueRefund": "Issue Refund",
+        "table": {
+            "user": "User",
+            "amount": "Amount",
+            "status": "Status",
+            "date": "Date",
+            "transactionId": "Transaction ID"
+        },
+        "statuses": {
+            "succeeded": "Succeeded",
+            "pending": "Pending",
+            "failed": "Failed"
+        },
+        "dialog": {
+            "title": "Manually Add Payment",
+            "description": "Manually add a payment record. This will not process an actual payment."
+        },
+        "form": {
+            "userId": "User ID",
+            "userIdPlaceholder": "User's UID from Firebase",
+            "subscriptionId": "Subscription ID (Optional)",
+            "subscriptionIdPlaceholder": "Subscription ID if applicable",
+            "amount": "Amount (in cents)",
+            "amountPlaceholder": "e.g., 1000 for 10.00 USD",
+            "currency": "Currency",
+            "status": "Status",
+            "gateway": "Gateway",
+            "gatewayPlaceholder": "e.g., manual, stripe",
+            "addButton": "Add Payment Record"
+        },
+        "toast": {
+            "successTitle": "Payment Added",
+            "successDescription": "The payment record has been created.",
+            "errorTitle": "Error",
+            "errorDescription": "Could not add payment record."
+        }
+    },
+    "subscriptions": {
+        "title": "Subscription Management",
+        "description": "View, edit, and manage user subscriptions.",
+        "addSubscriptionButton": "Add Subscription",
+        "permissionDenied": {
+            "title": "Permission Denied",
+            "description": "You do not have rights to view this page."
+        },
+        "errorLoadingTitle": "Error Loading Subscriptions",
+        "errorLoadingDescription": "There was a problem fetching subscription data.",
+        "noSubscriptionsInStatus": "No subscriptions with this status.",
+        "cancelSubscription": "Cancel Subscription",
+        "actions": "Actions",
+        "dialog": {
+            "title": "Manually Add Subscription",
+            "description": "Manually grant a Mate+ subscription to a user. This will change their role."
+        },
+        "form": {
+            "userId": "User ID",
+            "userIdPlaceholder": "User's UID from Firebase",
+            "duration": "Duration (in months)",
+            "addButton": "Add Subscription"
+        },
+        "table": {
+            "user": "User",
+            "plan": "Plan",
+            "status": "Status",
+            "endDate": "End Date"
+        },
+        "plans": {
+            "mateplus": "Mate+"
+        },
+        "statuses": {
+            "active": "Active",
+            "canceled": "Canceled",
+            "past_due": "Past Due"
+        },
+        "toast": {
+            "successTitle": "Subscription Added",
+            "successDescription": "The user has been upgraded to Mate+.",
+            "errorTitle": "Error",
+            "errorDescription": "Could not add subscription.",
+            "updateSuccessTitle": "Subscription Updated",
+            "updateSuccessDescription": "The subscription details have been saved.",
+            "updateErrorTitle": "Update Error",
+            "updateErrorDescription": "Failed to update subscription.",
+            "cancelSuccessTitle": "Subscription Canceled",
+            "cancelSuccessDescription": "The subscription will be deactivated at the end of the period.",
+            "cancelErrorTitle": "Error"
+        },
+        "cancelDialog": {
+            "title": "Are you sure?",
+            "description": "This will immediately cancel the user's subscription and revert their role to 'user'.",
+            "cancel": "Go Back",
+            "confirm": "Yes, Cancel"
+        },
+        "details": {
+            "editTitle": "Edit Subscription",
+            "editDescription": "Modify the status or dates of the subscription for user {{userId}}.",
+            "startDate": "Start Date",
+            "endDate": "End Date",
+            "pickDate": "Pick a date",
+            "saveChanges": "Save Changes"
+        }
     }
   }
 }

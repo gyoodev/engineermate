@@ -1,27 +1,5 @@
 
 {
-    "common": {
-        "viewProfile": "Преглед на профил",
-        "logout": "Изход",
-        "login": "Вход",
-        "register": "Регистрация",
-        "allRightsReserved": "Всички права запазени.",
-        "developedBy": "Разработено от GKDEV",
-        "faq": "ЧЗВ",
-        "privacyPolicy": "Политика за поверителност",
-        "termsOfUse": "Условия за ползване",
-        "closeSidebar": "Затвори страничната лента",
-        "toggleSidebar": "Превключи страничната лента",
-        "maintenanceBanner": "Сайтът е в режим на поддръжка. Някои функции може да не са налични.",
-        "adminPanel": "Админ Панел",
-        "subscription": "Абонамент",
-        "logoutToast": {
-          "title": "Успешен изход",
-          "description": "Вие излязохте успешно от профила си.",
-          "errorTitle": "Грешка при изход",
-          "errorDescription": "Възникна проблем при излизане от профила."
-        }
-    },
     "community": {
         "title": "Форум на общността",
         "description": "Свържете се с колеги инженери, споделяйте диаграми и решавайте проблеми заедно.",
@@ -676,6 +654,357 @@
                 "item3_content": "Хидравликата използва несвиваеми течности (като масло) за предаване на сила, предлагайки висока плътност на мощността, голяма сила и прецизен контрол. Използва се в тежка техника.\nПневматиката използва свиваем газ (като въздух), който е по-бърз, по-чист и по-евтин, но по-малко прецизен и мощен поради свиваемостта на газа. Използва се в заводската автоматизация.",
                 "item4_title": "Свойства на материалите",
                 "item4_content": "Ключови свойства, които трябва да се имат предвид при избора на материали: \n- Якост: Способност да издържа на приложено натоварване без разрушаване. (Якост на опън, натиск, срязване)\n- Твърдост: Устойчивост на локална пластична деформация като надраскване или вдлъбване.\n- Жилавост: Способност да абсорбира енергия и да се деформира пластично без разрушаване. Противоположното на крехкост.\n- Пластичност: Способност да се деформира при напрежение на опън (напр. да се изтегли в жица). Измерва се с процентно удължение."
+            }
+        }
+    },
+    "admin": {
+        "overview": {
+            "permissionDenied": "Достъпът е отказан",
+            "permissionDeniedDescription": "Нямате необходимите разрешения за достъп до тази страница."
+        },
+        "layout": {
+            "adminPanel": "Админ панел",
+            "adminPanelDescription": "Управлявайте потребители, съдържание и настройки оттук.",
+            "accessDenied": "Достъпът е отказан",
+            "accessDeniedDescription": "Нямате разрешение за достъп до административния панел. Свържете се с администратор, ако смятате, че това е грешка.",
+            "goToDashboard": "Към таблото за управление",
+            "nav": {
+                "overview": "Преглед",
+                "users": "Потребители",
+                "community": "Общност",
+                "content": "Съдържание",
+                "settings": "Настройки",
+                "tools": "Инструменти",
+                "payments": "Плащания",
+                "subscriptions": "Абонаменти"
+            }
+        },
+        "users": {
+            "title": "Управление на потребители",
+            "description": "Търсете, преглеждайте и управлявайте потребителски акаунти и роли.",
+            "permissionDenied": "Достъпът е отказан",
+            "permissionDeniedDescription": "Нямате права за преглед на тази страница.",
+            "errorTitle": "Грешка при зареждане на потребители",
+            "errorDescription": "Възникна проблем при извличането на потребителски данни. Моля, опитайте отново по-късно.",
+            "userManagement": "Управление на потребители",
+            "searchForUser": "Тъй като списъкът с потребители е забранен от съображения за поверителност, моля, използвайте търсачка, за да намерите конкретен потребител по имейл или UID.",
+            "user": "Потребител",
+            "email": "Имейл",
+            "role": "Роля",
+            "jobType": "Длъжност",
+            "actions": "Действия",
+            "userListingDisabled": "Списъкът с потребители е деактивиран от съображения за поверителност. Използвайте търсене, за да намерите потребител."
+        },
+        "community": {
+            "categories": "Категории",
+            "threads": "Теми",
+            "reports": {
+                "tabTitle": "Доклади",
+                "title": "Управление на доклади",
+                "description": "Преглеждайте и управлявайте доклади за съдържание, изпратени от потребители.",
+                "table": {
+                    "content": "Съдържание",
+                    "type": "Тип",
+                    "reason": "Причина",
+                    "reporter": "Докладващ",
+                    "date": "Дата",
+                    "status": "Статус"
+                },
+                "noReports": "Няма чакащи доклади. Всичко е наред!",
+                "actions": {
+                    "viewContent": "Преглед на съдържанието",
+                    "resolve": "Маркирай като разрешен"
+                },
+                "errorLoadingTitle": "Грешка при зареждане на доклади",
+                "errorLoadingDescription": "Възникна проблем при извличането на доклади от общността."
+            },
+            "manageCategories": "Управление на категории",
+            "manageCategoriesDesc": "Добавяне, редактиране или премахване на категории във форума.",
+            "newCategory": "Нова категория",
+            "newCategoryTitle": "Създаване на нова категория",
+            "newCategoryDesc": "Организирайте дискусиите в общността чрез добавяне на нова категория.",
+            "formErrors": {
+                "nameLength": "Името трябва да бъде поне 2 знака.",
+                "descriptionLength": "Описанието трябва да бъде поне 10 знака."
+            },
+            "toast": {
+                "category": {
+                    "errorTitle": "Грешка",
+                    "successTitle": "Успех",
+                    "successDescription": "Категорията е създадена успешно.",
+                    "errorDescription": "Неуспешно създаване на категория."
+                },
+                "thread": {
+                    "deleteSuccessTitle": "Темата е изтрита",
+                    "deleteSuccessDescription": "Темата е премахната.",
+                    "deleteErrorTitle": "Грешка при изтриване",
+                    "deleteErrorDescription": "Неуспешно изтриване на темата."
+                },
+                "report": {
+                    "resolveSuccessTitle": "Докладът е разрешен",
+                    "resolveSuccessDescription": "Докладът е маркиран като разрешен.",
+                    "resolveErrorTitle": "Грешка"
+                }
+            },
+            "categoryName": "Име на категорията",
+            "categoryNamePlaceholder": "напр. Електродвигатели",
+            "categoryDescription": "Описание",
+            "categoryDescriptionPlaceholder": "Кратко описание на това, за което е категорията.",
+            "parentCategory": "Главна категория (по избор)",
+            "parentCategoryPlaceholder": "Изберете главна категория",
+            "noneParentCategory": "Няма (Главна категория)",
+            "createCategory": "Създай категория",
+            "edit": "Редактирай",
+            "delete": "Изтрий",
+            "noSubcategories": "Няма подкатегории.",
+            "deletedUser": "Изтрит потребител",
+            "unknownUser": "Неизвестен потребител",
+            "threadManagementTitle": "Управление на теми",
+            "threadManagementDesc": "Преглеждайте и модерирайте всички теми в общността.",
+            "table": {
+                "title": "Заглавие",
+                "author": "Автор",
+                "category": "Категория",
+                "comments": "Коментари",
+                "created": "Създадена на"
+            },
+            "actions": "Действия",
+            "unknownCategory": "Неизвестна",
+            "viewThread": "Преглед на темата",
+            "deleteThread": "Изтрий темата",
+            "confirmDelete": {
+                "title": "Сигурни ли сте?",
+                "description": "Това действие не може да бъде отменено. Това ще изтрие темата за постоянно (коментарите няма да бъдат изтрити).",
+                "cancel": "Отказ",
+                "confirm": "Изтрий"
+            },
+            "noThreadsFound": "Няма намерени теми.",
+            "permissionDenied": {
+                "title": "Достъпът е отказан",
+                "description": "Нямате разрешение за достъп до този ресурс."
+            }
+        },
+        "content": {
+            "title": "Управление на съдържанието",
+            "description": "Добавяне, редактиране или премахване на статии в справочната библиотека.",
+            "addArticle": "Добави статия",
+            "editSection": "Редактирай раздел"
+        },
+        "settings": {
+            "title": "Общи настройки",
+            "description": "Конфигурирайте глобални настройки и банери за известия за сайта.",
+            "saveChanges": "Запази промените",
+            "toast": {
+                "successTitle": "Настройките са запазени",
+                "successDescription": "Вашите промени са актуализирани успешно.",
+                "errorTitle": "Грешка",
+                "errorDescription": "Неуспешно запазване на настройките."
+            },
+            "permissionDenied": {
+                "title": "Достъпът е отказан",
+                "description": "Нямате права за преглед или промяна на тези настройки."
+            },
+            "general": {
+                "title": "Общи",
+                "siteName": "Име на сайта",
+                "siteDescription": "Описание на сайта (за SEO)",
+                "metaTags": "Мета тагове (разделени със запетая)",
+                "metaTagsPlaceholder": "инженерство, електричество, поддръжка",
+                "siteAuthor": "Автор на сайта",
+                "adminEmail": "Имейл на администратора"
+            },
+            "banners": {
+                "title": "Банери за сайта",
+                "maintenanceMode": "Режим на поддръжка",
+                "maintenanceModeDesc": "Показва банер за поддръжка в целия сайт и може да ограничи някои функции."
+            },
+            "notification": {
+                "title": "Известие",
+                "showNotification": "Покажи известие за целия сайт",
+                "showNotificationDesc": "Показва персонализиран банер за известия в горната част на сайта.",
+                "notificationMessage": "Съобщение за известие",
+                "notificationMessagePlaceholder": "напр. Нови функции! Проверете нашия AI инструмент за разпознаване на части."
+            }
+        },
+        "tools": {
+            "title": "Административни инструменти",
+            "description": "Достъп до инструменти и действия за управление на сайта.",
+            "calculatorManagement": "Управление на калкулатори",
+            "calculatorManagementDesc": "Активирайте или деактивирайте отделни калкулатори и инструменти.",
+            "manage": "Управление",
+            "bulkEmail": "Масово изпращане на имейли",
+            "bulkEmailDesc": "Изпратете имейл до всички регистрирани потребители.",
+            "sendEmail": "Изпрати имейл",
+            "databaseBackup": "Архивиране на база данни",
+            "databaseBackupDesc": "Създайте архивно копие на базата данни на Firestore.",
+            "createBackup": "Създай архив",
+            "clearCommunity": "Изчистване на данните на общността",
+            "clearCommunityDesc": "Изтрийте за постоянно всички теми и коментари. Това действие не може да бъде отменено.",
+            "clearData": "Изчисти данните"
+        },
+        "calculators": {
+            "title": "Управление на калкулатори",
+            "description": "Активирайте или деактивирайте калкулатори и помощни програми в цялото приложение.",
+            "toast": {
+                "successTitle": "Настройката е актуализирана",
+                "successDescription": "Калкулаторът '{{toolName}}' беше {{status}}.",
+                "enabled": "активиран",
+                "disabled": "деактивиран",
+                "errorTitle": "Грешка при актуализация"
+            },
+            "calculatorNames": {
+                "ohmsLaw": "Закон на Ом",
+                "cableSizing": "Оразмеряване на кабели",
+                "threePhasePower": "Трифазна мощност",
+                "motorCurrent": "Ток на двигателя",
+                "plcIoAddressing": "Адресиране на PLC I/O",
+                "plcTimerConverter": "PLC Конвертор на таймери",
+                "resistorColorCode": "Цветов код на резистор",
+                "seriesParallelCalculator": "Сериен/Паралелен калкулатор",
+                "unitConverter": "Конвертор на единици",
+                "beltAndPulley": "Скорост на ремък и ролка",
+                "pumpFlowAndEfficiency": "Дебит и ефективност на помпа",
+                "bearingLife": "Живот на лагера (L10)",
+                "motorRPMCalculator": "Калкулатор на обороти на двигател",
+                "torqueConverter": "Конвертор на въртящ момент",
+                "beltLengthCalculator": "Калкулатор за дължина на ремък",
+                "thermalExpansion": "Термично разширение",
+                "lubricationReminders": "Напомняния за смазване",
+                "inspectionChecklists": "Контролни листове за инспекция"
+            },
+             "calculatorDescriptions": {
+                "voltageCurrentResistance": "Напрежение, ток и съпротивление",
+                "calculateRequiredCableGauge": "Изчислете необходимото сечение на кабела",
+                "kwKvaAndPowerCalculations": "Изчисления на KW, KVA и мощност",
+                "fullLoadCurrentEstimations": "Оценки на тока при пълно натоварване",
+                "convertAddressesFormats": "Преобразуване на формати на адреси",
+                "convertPresetToDuration": "Преобразувайте предварително зададена стойност на таймер в продължителност",
+                "readResistorValues": "Разчитане на стойности по цветови ленти",
+                "calculateCombinedResistance": "Изчисляване на общо R/C",
+                "pressureLengthTempMore": "Налягане, дължина, температура и др.",
+                "calculateSpeedAndRatios": "Изчисляване на скорост и предавателни числа",
+                "analyzePumpPerformance": "Анализ на производителността на помпата",
+                "estimateBearingLifespan": "Оценка на живота на лагера",
+                "determineMotorSpeed": "Определяне на скоростта на двигателя",
+                "convertTorqueUnits": "Преобразуване на единици (Nm, lbf·ft)",
+                "calculateBeltLength": "Изчисляване на дължина за две ролки",
+                "calculateThermalExpansion": "Изчисляване на линейно разширение",
+                "setAndManageSchedules": "Задаване и управление на графици",
+                "standardizeInspections": "Стандартизиране на инспекциите"
+            }
+        },
+        "payments": {
+            "title": "Управление на плащания",
+            "description": "Преглеждайте и управлявайте всички трансакции.",
+            "addPaymentButton": "Добави плащане",
+            "permissionDenied": {
+                "title": "Достъпът е отказан",
+                "description": "Нямате права за преглед на тази страница."
+            },
+            "errorLoadingTitle": "Грешка при зареждане на плащания",
+            "errorLoadingDescription": "Възникна проблем при извличането на данни за плащанията.",
+            "noPayments": "Няма намерени плащания.",
+            "viewDetails": "Преглед на детайли",
+            "issueRefund": "Възстановяване на сума",
+            "table": {
+                "user": "Потребител",
+                "amount": "Сума",
+                "status": "Статус",
+                "date": "Дата",
+                "transactionId": "ID на трансакцията"
+            },
+            "statuses": {
+                "succeeded": "Успешно",
+                "pending": "В изчакване",
+                "failed": "Неуспешно"
+            },
+            "dialog": {
+                "title": "Ръчно добавяне на плащане",
+                "description": "Добавете ръчно запис за плащане. Това няма да обработи действително плащане."
+            },
+            "form": {
+                "userId": "Потребителски ID",
+                "userIdPlaceholder": "UID на потребителя от Firebase",
+                "subscriptionId": "ID на абонамент (по избор)",
+                "subscriptionIdPlaceholder": "ID на абонамента, ако е приложимо",
+                "amount": "Сума (в стотинки/центове)",
+                "amountPlaceholder": "напр. 1000 за 10.00 EUR",
+                "currency": "Валута",
+                "status": "Статус",
+                "gateway": "Платежна система",
+                "gatewayPlaceholder": "напр. manual, stripe",
+                "addButton": "Добави запис за плащане"
+            },
+            "toast": {
+                "successTitle": "Плащането е добавено",
+                "successDescription": "Записът за плащане е създаден.",
+                "errorTitle": "Грешка",
+                "errorDescription": "Неуспешно добавяне на запис за плащане."
+            }
+        },
+        "subscriptions": {
+            "title": "Управление на абонаменти",
+            "description": "Преглеждайте, редактирайте и управлявайте абонаментите на потребителите.",
+            "addSubscriptionButton": "Добави абонамент",
+            "permissionDenied": {
+                "title": "Достъпът е отказан",
+                "description": "Нямате права за преглед на тази страница."
+            },
+            "errorLoadingTitle": "Грешка при зареждане на абонаменти",
+            "errorLoadingDescription": "Възникна проблем при извличането на данни за абонаментите.",
+            "noSubscriptionsInStatus": "Няма абонаменти с този статус.",
+            "cancelSubscription": "Отмени абонамент",
+            "actions": "Действия",
+            "dialog": {
+                "title": "Ръчно добавяне на абонамент",
+                "description": "Предоставете ръчно абонамент за Mate+ на потребител. Това ще промени ролята му."
+            },
+            "form": {
+                "userId": "Потребителски ID",
+                "userIdPlaceholder": "UID на потребителя от Firebase",
+                "duration": "Продължителност (в месеци)",
+                "addButton": "Добави абонамент"
+            },
+            "table": {
+                "user": "Потребител",
+                "plan": "План",
+                "status": "Статус",
+                "endDate": "Крайна дата"
+            },
+            "plans": {
+                "mateplus": "Mate+"
+            },
+            "statuses": {
+                "active": "Активен",
+                "canceled": "Отменен",
+                "past_due": "Просрочен"
+            },
+            "toast": {
+                "successTitle": "Абонаментът е добавен",
+                "successDescription": "Потребителят е надграден до Mate+.",
+                "errorTitle": "Грешка",
+                "errorDescription": "Неуспешно добавяне на абонамент.",
+                "updateSuccessTitle": "Абонаментът е актуализиран",
+                "updateSuccessDescription": "Детайлите на абонамента са запазени.",
+                "updateErrorTitle": "Грешка при актуализация",
+                "updateErrorDescription": "Неуспешно актуализиране на абонамента.",
+                "cancelSuccessTitle": "Абонаментът е отменен",
+                "cancelSuccessDescription": "Абонаментът ще бъде деактивиран в края на периода.",
+                "cancelErrorTitle": "Грешка"
+            },
+            "cancelDialog": {
+                "title": "Сигурни ли сте?",
+                "description": "Това незабавно ще отмени абонамента на потребителя и ще върне ролята му на 'user'.",
+                "cancel": "Отказ",
+                "confirm": "Да, отмени"
+            },
+            "details": {
+                "editTitle": "Редактирай абонамент",
+                "editDescription": "Променете статуса или датите на абонамента за потребител {{userId}}.",
+                "startDate": "Начална дата",
+                "endDate": "Крайна дата",
+                "pickDate": "Изберете дата",
+                "saveChanges": "Запази промените"
             }
         }
     }
