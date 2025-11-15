@@ -477,50 +477,6 @@
             }
         }
     },
-    "subscription": {
-        "title": "Mate+ Subscription",
-        "description": "Unlock premium features to supercharge your engineering workflow.",
-        "notLoggedIn": {
-            "title": "Please Log In",
-            "description": "You need to be logged in to manage your subscription.",
-            "loginButton": "Log In"
-        },
-        "manage": {
-            "title": "Your Mate+ Subscription",
-            "description": "You are currently subscribed to the Mate+ plan.",
-            "currentPlan": "Current Plan",
-            "planName": "Mate+",
-            "status": "Status",
-            "period": "Renews/Expires on",
-            "cancelButton": "Cancel Subscription",
-            "cancelDialog": {
-                "title": "Are you sure you want to cancel?",
-                "description": "Your Mate+ benefits will remain active until the end of the current period. You can re-subscribe at any time.",
-                "cancel": "Keep Subscription",
-                "confirm": "Yes, Cancel"
-            },
-            "cancelToast": {
-                "successTitle": "Subscription Canceled",
-                "successDescription": "Your subscription will not renew.",
-                "errorTitle": "Cancellation Failed"
-            }
-        },
-        "upgrade": {
-            "planName": "Mate+ Pro",
-            "planDescription": "Everything you need for professional engineering.",
-            "upgradeButton": "Upgrade Now (Payments Coming Soon)"
-        },
-        "features": {
-            "predictive-maintenance": "AI Predictive Failure Analysis",
-            "part-recognizer": "AI Part Recognizer",
-            "barcode-scanner": "Barcode Part Scanner & Inventory",
-            "vibration-analysis": "Advanced Vibration Analysis",
-            "shaft-alignment": "Shaft Alignment Calculator",
-            "power-factor": "Power Factor Correction Calculator",
-            "all-calculators": "Access to ALL Calculators",
-            "ad-free": "Ad-Free Experience"
-        }
-    },
     "faq": {
         "title": "Frequently Asked Questions (FAQ)",
         "description": "Find answers to common questions about EngineerMate.",
