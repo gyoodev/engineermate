@@ -35,7 +35,7 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
     const [loading, setLoading] = useState(false);
     const firestore = useFirestore();
     const { toast } = useToast();
-    const { t } = useTranslation('admin.payments');
+    const { t } = useTranslation('admin');
 
     const form = useForm<z.infer<typeof paymentSchema>>({
         resolver: zodResolver(paymentSchema),
@@ -57,11 +57,11 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
                 ...values,
                 createdDate: serverTimestamp(),
             });
-            toast({ title: t('toast.successTitle'), description: t('toast.successDescription') });
+            toast({ title: t('payments.toast.successTitle'), description: t('payments.toast.successDescription') });
             onFormSubmit();
             form.reset();
         } catch (error: any) {
-            toast({ variant: 'destructive', title: t('toast.errorTitle'), description: error.message || t('toast.errorDescription') });
+            toast({ variant: 'destructive', title: t('payments.toast.errorTitle'), description: error.message || t('payments.toast.errorDescription') });
         } finally {
             setLoading(false);
         }
@@ -71,34 +71,34 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
         <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <FormField control={form.control} name="userId" render={({ field }) => (
-                    <FormItem><FormLabel>{t('form.userId')}</FormLabel><FormControl><Input placeholder={t('form.userIdPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>{t('payments.form.userId')}</FormLabel><FormControl><Input placeholder={t('payments.form.userIdPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="subscriptionId" render={({ field }) => (
-                    <FormItem><FormLabel>{t('form.subscriptionId')}</FormLabel><FormControl><Input placeholder={t('form.subscriptionIdPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>{t('payments.form.subscriptionId')}</FormLabel><FormControl><Input placeholder={t('payments.form.subscriptionIdPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="amount" render={({ field }) => (
-                    <FormItem><FormLabel>{t('form.amount')}</FormLabel><FormControl><Input type="number" placeholder={t('form.amountPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>{t('payments.form.amount')}</FormLabel><FormControl><Input type="number" placeholder={t('payments.form.amountPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="currency" render={({ field }) => (
-                    <FormItem><FormLabel>{t('form.currency')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>{t('payments.form.currency')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
                  <FormField control={form.control} name="status" render={({ field }) => (
-                    <FormItem><FormLabel>{t('form.status')}</FormLabel>
+                    <FormItem><FormLabel>{t('payments.form.status')}</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl><SelectTrigger><SelectValue/></SelectTrigger></FormControl>
                             <SelectContent>
-                                <SelectItem value="succeeded">{t('statuses.succeeded')}</SelectItem>
-                                <SelectItem value="pending">{t('statuses.pending')}</SelectItem>
-                                <SelectItem value="failed">{t('statuses.failed')}</SelectItem>
+                                <SelectItem value="succeeded">{t('payments.statuses.succeeded')}</SelectItem>
+                                <SelectItem value="pending">{t('payments.statuses.pending')}</SelectItem>
+                                <SelectItem value="failed">{t('payments.statuses.failed')}</SelectItem>
                             </SelectContent>
                         </Select>
                     <FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="gateway" render={({ field }) => (
-                    <FormItem><FormLabel>{t('form.gateway')}</FormLabel><FormControl><Input placeholder={t('form.gatewayPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>{t('payments.form.gateway')}</FormLabel><FormControl><Input placeholder={t('payments.form.gatewayPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
                 <Button type="submit" disabled={loading} className="w-full">
-                    {loading ? <Loader2 className="animate-spin" /> : t('form.addButton')}
+                    {loading ? <Loader2 className="animate-spin" /> : t('payments.form.addButton')}
                 </Button>
             </form>
         </Form>
@@ -139,7 +139,7 @@ const UserCell = memo(({ userId }: { userId: string }) => {
 UserCell.displayName = 'UserCell';
 
 export default function AdminPaymentsPage() {
-    const { t } = useTranslation('admin.payments');
+    const { t } = useTranslation('admin');
     const { user, isUserLoading } = useUser();
     const firestore = useFirestore();
     const [openNewPayment, setOpenNewPayment] = useState(false);
@@ -167,8 +167,8 @@ export default function AdminPaymentsPage() {
         return (
             <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle>{t('permissionDenied.title')}</AlertTitle>
-                <AlertDescription>{t('permissionDenied.description')}</AlertDescription>
+                <AlertTitle>{t('payments.permissionDenied.title')}</AlertTitle>
+                <AlertDescription>{t('payments.permissionDenied.description')}</AlertDescription>
             </Alert>
         );
     }
@@ -183,17 +183,17 @@ export default function AdminPaymentsPage() {
         <Card>
             <CardHeader className="flex-row items-center justify-between">
                 <div>
-                    <CardTitle>{t('title')}</CardTitle>
-                    <CardDescription>{t('description')}</CardDescription>
+                    <CardTitle>{t('payments.title')}</CardTitle>
+                    <CardDescription>{t('payments.description')}</CardDescription>
                 </div>
                  <Dialog open={openNewPayment} onOpenChange={setOpenNewPayment}>
                     <DialogTrigger asChild>
-                        <Button size="sm"><PlusCircle className="mr-2"/> {t('addPaymentButton')}</Button>
+                        <Button size="sm"><PlusCircle className="mr-2"/> {t('payments.addPaymentButton')}</Button>
                     </DialogTrigger>
                     <DialogContent>
                         <DialogHeader>
-                            <DialogTitle>{t('dialog.title')}</DialogTitle>
-                            <DialogDescription>{t('dialog.description')}</DialogDescription>
+                            <DialogTitle>{t('payments.dialog.title')}</DialogTitle>
+                            <DialogDescription>{t('payments.dialog.description')}</DialogDescription>
                         </DialogHeader>
                         <NewPaymentForm onFormSubmit={handleFormSubmit} />
                     </DialogContent>
@@ -203,19 +203,19 @@ export default function AdminPaymentsPage() {
                  {error && (
                     <Alert variant="destructive" className="mb-4">
                         <AlertCircle className="h-4 w-4" />
-                        <AlertTitle>{t('errorLoadingTitle')}</AlertTitle>
-                        <AlertDescription>{t('errorLoadingDescription')}</AlertDescription>
+                        <AlertTitle>{t('payments.errorLoadingTitle')}</AlertTitle>
+                        <AlertDescription>{t('payments.errorLoadingDescription')}</AlertDescription>
                     </Alert>
                 )}
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>{t('table.user')}</TableHead>
-                            <TableHead>{t('table.amount')}</TableHead>
-                            <TableHead>{t('table.status')}</TableHead>
-                            <TableHead>{t('table.date')}</TableHead>
-                            <TableHead>{t('table.transactionId')}</TableHead>
-                            <TableHead><span className="sr-only">{t('actions')}</span></TableHead>
+                            <TableHead>{t('payments.table.user')}</TableHead>
+                            <TableHead>{t('payments.table.amount')}</TableHead>
+                            <TableHead>{t('payments.table.status')}</TableHead>
+                            <TableHead>{t('payments.table.date')}</TableHead>
+                            <TableHead>{t('payments.table.transactionId')}</TableHead>
+                            <TableHead><span className="sr-only">{t('payments.actions')}</span></TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -228,15 +228,15 @@ export default function AdminPaymentsPage() {
                                         <UserCell userId={p.userId} />
                                     </TableCell>
                                     <TableCell>{(p.amount / 100).toFixed(2)} {p.currency.toUpperCase()}</TableCell>
-                                    <TableCell><Badge variant={statusVariantMap[p.status]}>{t(`statuses.${p.status}`)}</Badge></TableCell>
+                                    <TableCell><Badge variant={statusVariantMap[p.status]}>{t(`payments.statuses.${p.status}`)}</Badge></TableCell>
                                     <TableCell>{p.createdDate ? new Date(p.createdDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
                                     <TableCell className="font-code truncate max-w-xs">{p.id}</TableCell>
                                     <TableCell className="text-right">
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreHorizontal /></Button></DropdownMenuTrigger>
                                             <DropdownMenuContent>
-                                                <DropdownMenuItem>{t('viewDetails')}</DropdownMenuItem>
-                                                <DropdownMenuItem>{t('issueRefund')}</DropdownMenuItem>
+                                                <DropdownMenuItem>{t('payments.viewDetails')}</DropdownMenuItem>
+                                                <DropdownMenuItem>{t('payments.issueRefund')}</DropdownMenuItem>
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </TableCell>
@@ -245,7 +245,7 @@ export default function AdminPaymentsPage() {
                         ) : (
                          <TableRow>
                             <TableCell colSpan={6} className="h-24 text-center">
-                                {t('noPayments')}
+                                {t('payments.noPayments')}
                             </TableCell>
                         </TableRow>
                         )}

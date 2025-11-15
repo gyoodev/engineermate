@@ -47,7 +47,7 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
   const [loading, setLoading] = useState(false);
   const firestore = useFirestore();
   const { toast } = useToast();
-  const { t } = useTranslation('admin.subscriptions');
+  const { t } = useTranslation('admin');
 
   const form = useForm<z.infer<typeof addSubSchema>>({
     resolver: zodResolver(addSubSchema),
@@ -73,11 +73,11 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
         endDate: endDate,
       });
 
-      toast({ title: t('toast.successTitle'), description: t('toast.successDescription') });
+      toast({ title: t('subscriptions.toast.successTitle'), description: t('subscriptions.toast.successDescription') });
       onFormSubmit();
       form.reset();
     } catch (error: any) {
-      toast({ variant: 'destructive', title: t('toast.errorTitle'), description: error.message || t('toast.errorDescription') });
+      toast({ variant: 'destructive', title: t('subscriptions.toast.errorTitle'), description: error.message || t('subscriptions.toast.errorDescription') });
     } finally {
       setLoading(false);
     }
@@ -87,13 +87,13 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField control={form.control} name="userId" render={({ field }) => (
-          <FormItem><FormLabel>{t('form.userId')}</FormLabel><FormControl><Input placeholder={t('form.userIdPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('subscriptions.form.userId')}</FormLabel><FormControl><Input placeholder={t('subscriptions.form.userIdPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="duration" render={({ field }) => (
-          <FormItem><FormLabel>{t('form.duration')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('subscriptions.form.duration')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <Button type="submit" disabled={loading} className="w-full">
-          {loading ? <Loader2 className="animate-spin" /> : t('form.addButton')}
+          {loading ? <Loader2 className="animate-spin" /> : t('subscriptions.form.addButton')}
         </Button>
       </form>
     </Form>
@@ -110,7 +110,7 @@ function EditSubscriptionDialog({ subscription, onOpenChange }: { subscription: 
   const [loading, setLoading] = useState(false);
   const firestore = useFirestore();
   const { toast } = useToast();
-  const { t } = useTranslation('admin.subscriptions');
+  const { t } = useTranslation('admin');
 
   const form = useForm<z.infer<typeof editSubSchema>>({
     resolver: zodResolver(editSubSchema),
@@ -138,10 +138,10 @@ function EditSubscriptionDialog({ subscription, onOpenChange }: { subscription: 
          await updateDoc(doc(firestore, 'users', subscription.userId), { roleId: 'mate+' });
       }
       
-      toast({ title: t('toast.updateSuccessTitle'), description: t('toast.updateSuccessDescription') });
+      toast({ title: t('subscriptions.toast.updateSuccessTitle'), description: t('subscriptions.toast.updateSuccessDescription') });
       onOpenChange(false);
     } catch (error: any) {
-      toast({ variant: 'destructive', title: t('toast.updateErrorTitle'), description: error.message || t('toast.updateErrorDescription') });
+      toast({ variant: 'destructive', title: t('subscriptions.toast.updateErrorTitle'), description: error.message || t('subscriptions.toast.updateErrorDescription') });
     } finally {
       setLoading(false);
     }
@@ -150,8 +150,8 @@ function EditSubscriptionDialog({ subscription, onOpenChange }: { subscription: 
   return (
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>{t('details.editTitle')}</DialogTitle>
-        <DialogDescription>{t('details.editDescription', { userId: subscription.userId })}</DialogDescription>
+        <DialogTitle>{t('subscriptions.details.editTitle')}</DialogTitle>
+        <DialogDescription>{t('subscriptions.details.editDescription', { userId: subscription.userId })}</DialogDescription>
       </DialogHeader>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -160,13 +160,13 @@ function EditSubscriptionDialog({ subscription, onOpenChange }: { subscription: 
             name="status"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('table.status')}</FormLabel>
+                <FormLabel>{t('subscriptions.table.status')}</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl><SelectTrigger><SelectValue/></SelectTrigger></FormControl>
                   <SelectContent>
-                    <SelectItem value="active">{t('statuses.active')}</SelectItem>
-                    <SelectItem value="canceled">{t('statuses.canceled')}</SelectItem>
-                    <SelectItem value="past_due">{t('statuses.past_due')}</SelectItem>
+                    <SelectItem value="active">{t('subscriptions.statuses.active')}</SelectItem>
+                    <SelectItem value="canceled">{t('subscriptions.statuses.canceled')}</SelectItem>
+                    <SelectItem value="past_due">{t('subscriptions.statuses.past_due')}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -178,12 +178,12 @@ function EditSubscriptionDialog({ subscription, onOpenChange }: { subscription: 
             name="startDate"
             render={({ field }) => (
               <FormItem className="flex flex-col">
-                <FormLabel>{t('details.startDate')}</FormLabel>
+                <FormLabel>{t('subscriptions.details.startDate')}</FormLabel>
                 <Popover>
                   <PopoverTrigger asChild>
                     <FormControl>
                       <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
-                        {field.value ? format(field.value, "PPP") : <span>{t('details.pickDate')}</span>}
+                        {field.value ? format(field.value, "PPP") : <span>{t('subscriptions.details.pickDate')}</span>}
                         <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                       </Button>
                     </FormControl>
@@ -201,12 +201,12 @@ function EditSubscriptionDialog({ subscription, onOpenChange }: { subscription: 
             name="endDate"
             render={({ field }) => (
               <FormItem className="flex flex-col">
-                <FormLabel>{t('details.endDate')}</FormLabel>
+                <FormLabel>{t('subscriptions.details.endDate')}</FormLabel>
                 <Popover>
                   <PopoverTrigger asChild>
                     <FormControl>
                       <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
-                        {field.value ? format(field.value, "PPP") : <span>{t('details.pickDate')}</span>}
+                        {field.value ? format(field.value, "PPP") : <span>{t('subscriptions.details.pickDate')}</span>}
                         <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                       </Button>
                     </FormControl>
@@ -220,7 +220,7 @@ function EditSubscriptionDialog({ subscription, onOpenChange }: { subscription: 
             )}
           />
           <Button type="submit" disabled={loading} className="w-full">
-            {loading ? <Loader2 className="animate-spin" /> : t('details.saveChanges')}
+            {loading ? <Loader2 className="animate-spin" /> : t('subscriptions.details.saveChanges')}
           </Button>
         </form>
       </Form>
@@ -263,7 +263,7 @@ UserCell.displayName = 'UserCell';
 
 
 function SubscriptionTable({ subscriptions, isLoading }: { subscriptions: Subscription[], isLoading: boolean }) {
-  const { t } = useTranslation('admin.subscriptions');
+  const { t } = useTranslation('admin');
   const { toast } = useToast();
   const firestore = useFirestore();
   const [openEdit, setOpenEdit] = useState(false);
@@ -274,9 +274,9 @@ function SubscriptionTable({ subscriptions, isLoading }: { subscriptions: Subscr
     try {
       await updateDoc(doc(firestore, 'subscriptions', subId), { status: 'canceled' });
       await updateDoc(doc(firestore, 'users', userId), { roleId: 'user' });
-      toast({ title: t('toast.cancelSuccessTitle'), description: t('toast.cancelSuccessDescription') });
+      toast({ title: t('subscriptions.toast.cancelSuccessTitle'), description: t('subscriptions.toast.cancelSuccessDescription') });
     } catch (e: any) {
-      toast({ variant: 'destructive', title: t('toast.cancelErrorTitle'), description: e.message });
+      toast({ variant: 'destructive', title: t('subscriptions.toast.cancelErrorTitle'), description: e.message });
     }
   };
 
@@ -296,11 +296,11 @@ function SubscriptionTable({ subscriptions, isLoading }: { subscriptions: Subscr
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>{t('table.user')}</TableHead>
-            <TableHead>{t('table.plan')}</TableHead>
-            <TableHead>{t('table.status')}</TableHead>
-            <TableHead>{t('table.endDate')}</TableHead>
-            <TableHead><span className="sr-only">{t('actions')}</span></TableHead>
+            <TableHead>{t('subscriptions.table.user')}</TableHead>
+            <TableHead>{t('subscriptions.table.plan')}</TableHead>
+            <TableHead>{t('subscriptions.table.status')}</TableHead>
+            <TableHead>{t('subscriptions.table.endDate')}</TableHead>
+            <TableHead><span className="sr-only">{t('layout.nav.actions')}</span></TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -312,31 +312,31 @@ function SubscriptionTable({ subscriptions, isLoading }: { subscriptions: Subscr
                 <TableCell className="font-medium">
                     <UserCell userId={sub.userId} />
                 </TableCell>
-                <TableCell><Badge>{t(`plans.${sub.planId}`)}</Badge></TableCell>
-                <TableCell><Badge variant={statusVariantMap[sub.status]}>{t(`statuses.${sub.status}`)}</Badge></TableCell>
+                <TableCell><Badge>{t(`subscriptions.plans.${sub.planId}`)}</Badge></TableCell>
+                <TableCell><Badge variant={statusVariantMap[sub.status]}>{t(`subscriptions.statuses.${sub.status}`)}</Badge></TableCell>
                 <TableCell>{sub.endDate ? new Date(sub.endDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
                 <TableCell className="text-right">
                   <AlertDialog>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreHorizontal /></Button></DropdownMenuTrigger>
                       <DropdownMenuContent>
-                        <DropdownMenuItem onClick={() => handleEditClick(sub)}>{t('details.editTitle')}</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleEditClick(sub)}>{t('subscriptions.details.editTitle')}</DropdownMenuItem>
                         <DropdownMenuSeparator />
                         {sub.status === 'active' && (
                           <AlertDialogTrigger asChild>
-                            <DropdownMenuItem className="text-destructive" onSelect={e => e.preventDefault()}>{t('cancelSubscription')}</DropdownMenuItem>
+                            <DropdownMenuItem className="text-destructive" onSelect={e => e.preventDefault()}>{t('subscriptions.cancelSubscription')}</DropdownMenuItem>
                           </AlertDialogTrigger>
                         )}
                       </DropdownMenuContent>
                     </DropdownMenu>
                     <AlertDialogContent>
                       <AlertDialogHeader>
-                        <AlertDialogTitle>{t('cancelDialog.title')}</AlertDialogTitle>
-                        <AlertDialogDescription>{t('cancelDialog.description')}</AlertDialogDescription>
+                        <AlertDialogTitle>{t('subscriptions.cancelDialog.title')}</AlertDialogTitle>
+                        <AlertDialogDescription>{t('subscriptions.cancelDialog.description')}</AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel>{t('cancelDialog.cancel')}</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => handleCancelSubscription(sub.id, sub.userId)}>{t('cancelDialog.confirm')}</AlertDialogAction>
+                        <AlertDialogCancel>{t('subscriptions.cancelDialog.cancel')}</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => handleCancelSubscription(sub.id, sub.userId)}>{t('subscriptions.cancelDialog.confirm')}</AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
                   </AlertDialog>
@@ -345,7 +345,7 @@ function SubscriptionTable({ subscriptions, isLoading }: { subscriptions: Subscr
             ))
           ) : (
             <TableRow>
-              <TableCell colSpan={5} className="h-24 text-center">{t('noSubscriptionsInStatus')}</TableCell>
+              <TableCell colSpan={5} className="h-24 text-center">{t('subscriptions.noSubscriptionsInStatus')}</TableCell>
             </TableRow>
           )}
         </TableBody>
@@ -360,7 +360,7 @@ function SubscriptionTable({ subscriptions, isLoading }: { subscriptions: Subscr
 }
 
 export default function AdminSubscriptionsPage() {
-  const { t } = useTranslation('admin.subscriptions');
+  const { t } = useTranslation('admin');
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const [openNewSub, setOpenNewSub] = useState(false);
@@ -413,8 +413,8 @@ export default function AdminSubscriptionsPage() {
     return (
       <Alert variant="destructive">
         <AlertCircle className="h-4 w-4" />
-        <AlertTitle>{t('permissionDenied.title')}</AlertTitle>
-        <AlertDescription>{t('permissionDenied.description')}</AlertDescription>
+        <AlertTitle>{t('subscriptions.permissionDenied.title')}</AlertTitle>
+        <AlertDescription>{t('subscriptions.permissionDenied.description')}</AlertDescription>
       </Alert>
     );
   }
@@ -423,17 +423,17 @@ export default function AdminSubscriptionsPage() {
     <Card>
       <CardHeader className="flex-row items-center justify-between">
         <div>
-          <CardTitle>{t('title')}</CardTitle>
-          <CardDescription>{t('description')}</CardDescription>
+          <CardTitle>{t('subscriptions.title')}</CardTitle>
+          <CardDescription>{t('subscriptions.description')}</CardDescription>
         </div>
         <Dialog open={openNewSub} onOpenChange={setOpenNewSub}>
           <DialogTrigger asChild>
-            <Button size="sm"><PlusCircle className="mr-2" /> {t('addSubscriptionButton')}</Button>
+            <Button size="sm"><PlusCircle className="mr-2" /> {t('subscriptions.addSubscriptionButton')}</Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{t('dialog.title')}</DialogTitle>
-              <DialogDescription>{t('dialog.description')}</DialogDescription>
+              <DialogTitle>{t('subscriptions.dialog.title')}</DialogTitle>
+              <DialogDescription>{t('subscriptions.dialog.description')}</DialogDescription>
             </DialogHeader>
             <NewSubscriptionForm onFormSubmit={handleFormSubmit} />
           </DialogContent>
@@ -443,15 +443,15 @@ export default function AdminSubscriptionsPage() {
         {error && (
           <Alert variant="destructive" className="mb-4">
             <AlertCircle className="h-4 w-4" />
-            <AlertTitle>{t('errorLoadingTitle')}</AlertTitle>
-            <AlertDescription>{t('errorLoadingDescription')}</AlertDescription>
+            <AlertTitle>{t('subscriptions.errorLoadingTitle')}</AlertTitle>
+            <AlertDescription>{t('subscriptions.errorLoadingDescription')}</AlertDescription>
           </Alert>
         )}
         <Tabs defaultValue="active">
           <TabsList>
-            <TabsTrigger value="active">{t('statuses.active')}</TabsTrigger>
-            <TabsTrigger value="canceled">{t('statuses.canceled')}</TabsTrigger>
-            <TabsTrigger value="past_due">{t('statuses.past_due')}</TabsTrigger>
+            <TabsTrigger value="active">{t('subscriptions.statuses.active')}</TabsTrigger>
+            <TabsTrigger value="canceled">{t('subscriptions.statuses.canceled')}</TabsTrigger>
+            <TabsTrigger value="past_due">{t('subscriptions.statuses.past_due')}</TabsTrigger>
           </TabsList>
           <TabsContent value="active" className="mt-4">
             <SubscriptionTable subscriptions={activeSubs} isLoading={subsLoading} />

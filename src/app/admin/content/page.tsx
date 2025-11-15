@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -9,16 +10,16 @@ import { useTranslation } from '@/hooks/use-translation';
 
 export default function AdminContentPage() {
   const { electrical, plc, safety } = referenceLibrary;
-  const { t } = useTranslation('admin.content');
+  const { t } = useTranslation('admin');
   
   return (
     <Card>
         <CardHeader className="flex-row items-center justify-between">
             <div>
-                <CardTitle>{t('title')}</CardTitle>
-                <CardDescription>{t('description')}</CardDescription>
+                <CardTitle>{t('content.title')}</CardTitle>
+                <CardDescription>{t('content.description')}</CardDescription>
             </div>
-            <Button size="sm"><PlusCircle className="mr-2"/> {t('addArticle')}</Button>
+            <Button size="sm"><PlusCircle className="mr-2"/> {t('content.addArticle')}</Button>
         </CardHeader>
         <CardContent>
             <Accordion type="single" collapsible className="w-full">
@@ -32,7 +33,7 @@ export default function AdminContentPage() {
                             {electrical.items.map(item => <li key={item.title}>{item.title}</li>)}
                         </ul>
                          <div className="mt-4">
-                            <Button variant="outline" size="sm">{t('editSection')}</Button>
+                            <Button variant="outline" size="sm">{t('content.editSection')}</Button>
                         </div>
                     </AccordionContent>
                 </AccordionItem>
@@ -46,7 +47,7 @@ export default function AdminContentPage() {
                             {plc.items.map(item => <li key={item.title}>{item.title}</li>)}
                         </ul>
                         <div className="mt-4">
-                            <Button variant="outline" size="sm">{t('editSection')}</Button>
+                            <Button variant="outline" size="sm">{t('content.editSection')}</Button>
                         </div>
                     </AccordionContent>
                 </AccordionItem>
@@ -60,7 +61,7 @@ export default function AdminContentPage() {
                             {safety.items.map(item => <li key={item.title}>{item.title}</li>)}
                         </ul>
                          <div className="mt-4">
-                            <Button variant="outline" size="sm">{t('editSection')}</Button>
+                            <Button variant="outline" size="sm">{t('content.editSection')}</Button>
                         </div>
                     </AccordionContent>
                 </AccordionItem>

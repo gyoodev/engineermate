@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -10,7 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
-import { calculators as calcList, maintenanceUtilities } from '@/lib/app-data';
+import { electricalCalculators as calcList, maintenanceUtilities } from '@/lib/app-data';
 import Link from 'next/link';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 
@@ -20,7 +21,7 @@ const allTools = [...calcList, ...maintenanceUtilities].filter(tool => tool.href
 export default function AdminCalculatorsPage() {
     const firestore = useFirestore();
     const { toast } = useToast();
-    const { t } = useTranslation('admin.calculators');
+    const { t } = useTranslation('admin');
 
     const settingsQuery = useMemoFirebase(() => firestore ? collection(firestore, 'calculator_settings') : null, [firestore]);
     const { data: settings, isLoading } = useCollection(settingsQuery);
@@ -55,14 +56,14 @@ export default function AdminCalculatorsPage() {
             const settingRef = doc(firestore, 'calculator_settings', toolName);
             await setDoc(settingRef, { id: toolName, enabled: enabled, name: toolName });
             toast({
-                title: t('toast.successTitle'),
-                description: t('toast.successDescription', { toolName: t(`calculatorNames.${toolName}`), status: enabled ? t('toast.enabled') : t('toast.disabled') }),
+                title: t('calculators.toast.successTitle'),
+                description: t('calculators.toast.successDescription', { toolName: t(`calculators.calculatorNames.${toolName}`), status: enabled ? t('calculators.toast.enabled') : t('calculators.toast.disabled') }),
             });
         } catch (error: any) {
             toast({
                 variant: 'destructive',
-                title: t('toast.errorTitle'),
-                description: error.message || t('toast.errorDescription'),
+                title: t('calculators.toast.errorTitle'),
+                description: error.message || t('calculators.toast.errorDescription'),
             });
             // Revert optimistic update on error
             setToolSettings(toolSettings);
@@ -91,8 +92,8 @@ export default function AdminCalculatorsPage() {
                 </BreadcrumbList>
             </Breadcrumb>
             <PageHeader className="pt-0 mt-0">
-                <PageHeaderTitle>{t('title')}</PageHeaderTitle>
-                <PageHeaderDescription>{t('description')}</PageHeaderDescription>
+                <PageHeaderTitle>{t('calculators.title')}</PageHeaderTitle>
+                <PageHeaderDescription>{t('calculators.description')}</PageHeaderDescription>
             </PageHeader>
             <Card>
                 <CardContent className="pt-6">
@@ -103,14 +104,14 @@ export default function AdminCalculatorsPage() {
                             {allTools.map((tool) => (
                                 <div key={tool.name} className="flex items-center justify-between p-4 border rounded-lg">
                                     <div>
-                                        <h3 className="font-semibold text-base">{t(`calculatorNames.${tool.name}`)}</h3>
-                                        <p className="text-sm text-muted-foreground">{t(`calculatorDescriptions.${tool.description}`)}</p>
+                                        <h3 className="font-semibold text-base">{t(`calculators.calculatorNames.${tool.name}`)}</h3>
+                                        <p className="text-sm text-muted-foreground">{t(`calculators.calculatorDescriptions.${tool.description}`)}</p>
                                     </div>
                                     <Switch
                                         id={tool.name}
                                         checked={toolSettings[tool.name] ?? true}
                                         onCheckedChange={(checked) => handleToggle(tool.name, checked)}
-                                        aria-label={`Toggle ${t(`calculatorNames.${tool.name}`)}`}
+                                        aria-label={`Toggle ${t(`calculators.calculatorNames.${tool.name}`)}`}
                                     />
                                 </div>
                             ))}

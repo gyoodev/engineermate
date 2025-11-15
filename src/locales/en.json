@@ -1,350 +1,64 @@
 
 {
-    "admin": {
-        "layout": {
-            "adminPanel": "Admin Panel",
-            "adminPanelDescription": "Manage users, content, and settings for the entire application.",
-            "accessDenied": "Access Denied",
-            "accessDeniedDescription": "You do not have permission to view this page. Please contact an administrator if you believe this is an error.",
-            "goToDashboard": "Go to Dashboard",
-            "nav": {
-                "overview": "Overview",
-                "users": "Users",
-                "community": "Community",
-                "content": "Content",
-                "settings": "Settings",
-                "tools": "Tools",
-                "payments": "Payments",
-                "subscriptions": "Subscriptions"
+    "common": {
+        "viewProfile": "View Profile",
+        "logout": "Logout",
+        "login": "Login",
+        "register": "Register",
+        "allRightsReserved": "All rights reserved.",
+        "developedBy": "Developed by GKDEV",
+        "faq": "FAQ",
+        "privacyPolicy": "Privacy Policy",
+        "termsOfUse": "Terms of Use",
+        "closeSidebar": "Close Sidebar",
+        "toggleSidebar": "Toggle Sidebar",
+        "maintenanceBanner": "Site is currently in maintenance mode. Some features may be unavailable.",
+        "adminPanel": "Admin Panel",
+        "subscription": "Subscription",
+        "logoutToast": {
+          "title": "Logged Out",
+          "description": "You have been successfully logged out.",
+          "errorTitle": "Logout Failed",
+          "errorDescription": "There was a problem logging out."
+        },
+        "sidebar": {
+            "home": "Home",
+            "electrical": "Electrical",
+            "maintenance": "Maintenance",
+            "utilities": "Utilities",
+            "equipmentDb": "Equipment DB",
+            "mateplus": "Mate+",
+            "referenceLibrary": "Reference Library",
+            "community": "Community"
+        }
+    },
+    "cookies": {
+        "consent": "This website uses cookies to ensure you get the best experience. By continuing to use this site, you consent to our use of cookies.",
+        "accept": "Accept"
+    },
+    "home": {
+        "welcome": "Welcome to",
+        "appName": "EngineerMate",
+        "description": "Your all-in-one partner for engineering challenges. Access calculators, maintenance utilities, a reference library, and a community of experts.",
+        "login": "Login",
+        "register": "Register",
+        "features": {
+            "calculators": {
+                "name": "Calculators",
+                "description": "Access a suite of essential electrical engineering calculators."
+            },
+            "maintenance": {
+                "name": "Maintenance Utilities",
+                "description": "Find tools to streamline your maintenance workflow."
+            },
+            "community": {
+                "name": "Community Forum",
+                "description": "Connect with peers, ask questions, and share solutions."
+            },
+            "reference": {
+                "name": "Reference Library",
+                "description": "Browse articles on electrical, PLC, and safety topics."
             }
-        },
-        "overview": {
-            "permissionDenied": "Permission Denied",
-            "permissionDeniedDescription": "You must be an administrator to view this page."
-        },
-        "community": {
-            "categories": "Categories",
-            "threads": "Threads",
-            "reports": {
-                "tabTitle": "Reports",
-                "title": "Reported Content",
-                "description": "Review and manage user-submitted reports for community threads and comments.",
-                "table": {
-                    "content": "Content",
-                    "type": "Type",
-                    "reason": "Reason",
-                    "reporter": "Reporter",
-                    "date": "Date",
-                    "status": "Status"
-                },
-                "actions": {
-                    "viewContent": "View Content",
-                    "resolve": "Mark as Resolved"
-                },
-                "noReports": "No pending or resolved reports found.",
-                "errorLoadingTitle": "Error Loading Reports",
-                "errorLoadingDescription": "There was an issue fetching the reports. Please try again later."
-            },
-            "manageCategories": "Manage Categories",
-            "manageCategoriesDesc": "Add, edit, or delete community discussion categories.",
-            "newCategory": "New Category",
-            "newCategoryTitle": "Create a New Category",
-            "newCategoryDesc": "Categories help organize discussions. You can create main categories or sub-categories.",
-            "formErrors": {
-                "nameLength": "Name must be at least 2 characters.",
-                "descriptionLength": "Description must be at least 10 characters."
-            },
-            "categoryName": "Category Name",
-            "categoryNamePlaceholder": "e.g., Motors & Drives",
-            "categoryDescription": "Category Description",
-            "categoryDescriptionPlaceholder": "Discussions about AC/DC motors, VFDs, etc.",
-            "parentCategory": "Parent Category (Optional)",
-            "parentCategoryPlaceholder": "Select a parent category",
-            "noneParentCategory": "None (This is a main category)",
-            "createCategory": "Create Category",
-            "toast": {
-                "category": {
-                    "successTitle": "Category Created",
-                    "successDescription": "The new category has been successfully added.",
-                    "errorTitle": "Error Creating Category",
-                    "errorDescription": "An unexpected error occurred."
-                },
-                "thread": {
-                    "deleteSuccessTitle": "Thread Deleted",
-                    "deleteSuccessDescription": "The thread has been removed.",
-                    "deleteErrorTitle": "Error Deleting Thread",
-                    "deleteErrorDescription": "Could not delete the thread."
-                },
-                "report": {
-                    "resolveSuccessTitle": "Report Resolved",
-                    "resolveSuccessDescription": "The report has been marked as resolved.",
-                    "resolveErrorTitle": "Error Resolving Report"
-                }
-            },
-            "edit": "Edit",
-            "delete": "Delete",
-            "noSubcategories": "No sub-categories in this section.",
-            "deletedUser": "Deleted User",
-            "unknownUser": "Unknown User",
-            "threadManagementTitle": "Thread Management",
-            "threadManagementDesc": "View and manage all community threads.",
-            "table": {
-                "title": "Title",
-                "author": "Author",
-                "category": "Category",
-                "comments": "Comments",
-                "created": "Created"
-            },
-            "actions": "Actions",
-            "unknownCategory": "Uncategorized",
-            "viewThread": "View Thread",
-            "deleteThread": "Delete Thread",
-            "confirmDelete": {
-                "title": "Are you sure?",
-                "description": "This will permanently delete the thread. This action cannot be undone.",
-                "cancel": "Cancel",
-                "confirm": "Delete"
-            },
-            "noThreadsFound": "No threads have been created yet.",
-            "permissionDenied": {
-                "title": "Permission Denied",
-                "description": "You do not have the required permissions to view this section."
-            }
-        },
-        "content": {
-            "title": "Content Management",
-            "description": "Manage articles and items in the Reference Library.",
-            "addArticle": "Add New Article",
-            "editSection": "Edit Section"
-        },
-        "settings": {
-            "title": "Application Settings",
-            "description": "Configure global settings for the site.",
-            "general": {
-                "title": "General Settings",
-                "siteName": "Site Name",
-                "siteDescription": "Site Description (for SEO)",
-                "metaTags": "Meta Keywords (comma-separated)",
-                "metaTagsPlaceholder": "engineering, electrical, maintenance",
-                "siteAuthor": "Site Author",
-                "adminEmail": "Administrator Email"
-            },
-            "banners": {
-                "title": "Site-wide Banners",
-                "maintenanceMode": "Maintenance Mode",
-                "maintenanceModeDesc": "Display a banner indicating the site is down for maintenance."
-            },
-            "notification": {
-                "title": "Site-wide Notification",
-                "showNotification": "Show Notification Banner",
-                "showNotificationDesc": "Display a custom message banner across the top of the site.",
-                "notificationMessage": "Notification Message",
-                "notificationMessagePlaceholder": "e.g., New features available now!"
-            },
-            "saveChanges": "Save Settings",
-            "toast": {
-                "successTitle": "Settings Saved",
-                "successDescription": "Your changes have been successfully applied.",
-                "errorTitle": "Error Saving Settings",
-                "errorDescription": "An unexpected error occurred."
-            },
-             "permissionDenied": {
-                "title": "Permission Denied",
-                "description": "You do not have the required permissions to view this section."
-            }
-        },
-        "tools": {
-            "title": "Administrative Tools",
-            "description": "Access tools for site management and maintenance.",
-            "calculatorManagement": "Calculator Management",
-            "calculatorManagementDesc": "Enable or disable specific calculators and tools for all users.",
-            "manage": "Manage",
-            "bulkEmail": "Bulk Email Users",
-            "bulkEmailDesc": "Send an email to all registered users.",
-            "sendEmail": "Send Email",
-            "databaseBackup": "Database Backup",
-            "databaseBackupDesc": "Create a full backup of the Firestore database.",
-            "createBackup": "Create Backup",
-            "clearCommunity": "Clear Community Data",
-            "clearCommunityDesc": "Permanently delete all community threads and comments. This action cannot be undone.",
-            "clearData": "Clear Data"
-        },
-        "calculators": {
-            "title": "Manage Calculators & Tools",
-            "description": "Enable or disable calculators and tools across the application.",
-            "toast": {
-                "successTitle": "Setting Updated",
-                "successDescription": "{{toolName}} has been {{status}}.",
-                "enabled": "enabled",
-                "disabled": "disabled",
-                "errorTitle": "Update Failed",
-                "errorDescription": "Could not update the tool setting."
-            },
-            "calculatorNames": {
-                "ohmsLaw": "Ohm's Law",
-                "cableSizing": "Cable Sizing",
-                "threePhasePower": "Three-Phase Power",
-                "motorCurrent": "Motor Current",
-                "plcIoAddressing": "PLC I/O Addressing",
-                "plcTimerConverter": "PLC Timer Converter",
-                "resistorColorCode": "Resistor Color Code",
-                "seriesParallelCalculator": "Series/Parallel Calculator",
-                "unitConverter": "Unit Converter",
-                "beltAndPulley": "Belt & Pulley Speed",
-                "pumpFlowAndEfficiency": "Pump Flow & Efficiency",
-                "bearingLife": "Bearing Life",
-                "motorRPMCalculator": "Motor RPM Calculator",
-                "torqueConverter": "Torque Converter",
-                "beltLengthCalculator": "Belt Length Calculator",
-                "thermalExpansion": "Thermal Expansion"
-            },
-            "calculatorDescriptions": {
-                "voltageCurrentResistance": "Calculates voltage, current, resistance, or power.",
-                "calculateRequiredCableGauge": "Determines required cable gauge for a circuit.",
-                "kwKvaAndPowerCalculations": "Calculates kW, kVA, and power factor.",
-                "fullLoadCurrentEstimations": "Estimates the full-load amperage for an AC motor.",
-                "convertAddressesFormats": "Converts PLC addresses between number systems.",
-                "convertPresetToDuration": "Calculates a timer's duration from its preset and timebase.",
-                "readResistorValues": "Decodes resistor values from color bands.",
-                "calculateCombinedResistance": "Finds total resistance or capacitance for series/parallel circuits.",
-                "pressureLengthTempMore": "Converts various engineering units.",
-                "calculateSpeedAndRatios": "Calculates speed and ratios for belt-driven systems.",
-                "analyzePumpPerformance": "Analyzes pump performance metrics.",
-                "estimateBearingLifespan": "Estimates the L10 lifespan of a bearing.",
-                "determineMotorSpeed": "Determines the synchronous speed of an AC motor.",
-                "convertTorqueUnits": "Converts between different units of torque.",
-                "calculateBeltLength": "Calculates the required belt length for a two-pulley system.",
-                "calculateThermalExpansion": "Calculates length change due to temperature."
-            }
-        },
-        "users": {
-            "title": "User Management",
-            "description": "Search for, view, and manage user accounts and roles.",
-            "permissionDenied": "Permission Denied",
-            "permissionDeniedDescription": "You do not have the required permissions to view user data.",
-            "errorTitle": "Error Loading Users",
-            "errorDescription": "There was an issue fetching the user list. Please try again.",
-            "userManagement": "User Management is Search-Based",
-            "searchForUser": "To manage a user, please use a search function (to be implemented) to find their profile. Listing all users is disabled for performance and security.",
-            "user": "User",
-            "email": "Email",
-            "role": "Role",
-            "jobType": "Job Type",
-            "actions": "Actions",
-            "userListingDisabled": "User listing is disabled. Please use search to find a user."
-        },
-        "payments": {
-            "title": "Payment History",
-            "description": "View and manage all payment transactions.",
-            "addPaymentButton": "Add Manual Payment",
-            "dialog": {
-                "title": "Add a Manual Payment Record",
-                "description": "This is for administrative use to manually record payments made outside of Stripe."
-            },
-            "form": {
-                "userId": "User ID",
-                "userIdPlaceholder": "Firebase UID of the user",
-                "subscriptionId": "Subscription ID (Optional)",
-                "subscriptionIdPlaceholder": "Associated subscription ID",
-                "amount": "Amount (in cents)",
-                "amountPlaceholder": "e.g., 1000 for €10.00",
-                "currency": "Currency",
-                "status": "Status",
-                "gateway": "Gateway",
-                "gatewayPlaceholder": "e.g., manual, stripe",
-                "addButton": "Add Payment Record"
-            },
-            "statuses": {
-                "succeeded": "Succeeded",
-                "pending": "Pending",
-                "failed": "Failed"
-            },
-            "toast": {
-                "successTitle": "Payment Added",
-                "successDescription": "The manual payment record was created.",
-                "errorTitle": "Error",
-                "errorDescription": "Could not create payment record."
-            },
-            "table": {
-                "user": "User",
-                "amount": "Amount",
-                "status": "Status",
-                "date": "Date",
-                "transactionId": "Transaction ID"
-            },
-            "noPayments": "No payment records found.",
-            "viewDetails": "View Details",
-            "issueRefund": "Issue Refund",
-            "permissionDenied": {
-                "title": "Permission Denied",
-                "description": "You do not have the required permissions to view this section."
-            },
-            "errorLoadingTitle": "Error Loading Payments",
-            "errorLoadingDescription": "There was an issue fetching payments. Please try again."
-        },
-        "subscriptions": {
-            "title": "User Subscriptions",
-            "description": "Manage Mate+ subscriptions for all users.",
-            "addSubscriptionButton": "Add Manual Subscription",
-            "dialog": {
-                "title": "Add a Manual Subscription",
-                "description": "Manually grant a user a Mate+ subscription for a specified duration."
-            },
-            "form": {
-                "userId": "User ID",
-                "userIdPlaceholder": "Firebase UID of the user to upgrade",
-                "duration": "Duration (in months)",
-                "addButton": "Grant Subscription"
-            },
-            "plans": {
-                "mateplus": "Mate+"
-            },
-            "statuses": {
-                "active": "Active",
-                "canceled": "Canceled",
-                "past_due": "Past Due"
-            },
-            "toast": {
-                "successTitle": "Subscription Added",
-                "successDescription": "The user has been upgraded to Mate+.",
-                "errorTitle": "Error",
-                "errorDescription": "Could not grant the subscription.",
-                "updateSuccessTitle": "Subscription Updated",
-                "updateSuccessDescription": "The subscription details have been saved.",
-                "updateErrorTitle": "Update Failed",
-                "updateErrorDescription": "Could not update the subscription.",
-                "cancelSuccessTitle": "Subscription Canceled",
-                "cancelSuccessDescription": "The user's subscription will not renew.",
-                "cancelErrorTitle": "Cancellation Failed"
-            },
-            "table": {
-                "user": "User",
-                "plan": "Plan",
-                "status": "Status",
-                "endDate": "End Date"
-            },
-            "cancelSubscription": "Cancel Subscription",
-            "details": {
-                "editTitle": "Edit Subscription",
-                "editDescription": "Modify the details for subscription belonging to user {{userId}}.",
-                "startDate": "Start Date",
-                "endDate": "End Date",
-                "pickDate": "Pick a date",
-                "saveChanges": "Save Changes"
-            },
-            "cancelDialog": {
-                "title": "Cancel Subscription?",
-                "description": "This will immediately revoke the user's Mate+ access and revert them to a standard user. This action can be reversed by editing the subscription.",
-                "cancel": "Back",
-                "confirm": "Yes, Cancel Subscription"
-            },
-            "noSubscriptionsInStatus": "No subscriptions in this status category.",
-            "permissionDenied": {
-                "title": "Permission Denied",
-                "description": "You do not have the required permissions to view this section."
-            },
-            "errorLoadingTitle": "Error Loading Subscriptions",
-            "errorLoadingDescription": "There was an issue fetching subscriptions. Please try again."
         }
     },
     "login": {

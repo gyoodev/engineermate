@@ -35,7 +35,7 @@ const roleNameMap: { [key: string]: string } = {
 
 
 export default function AdminUsersPage() {
-    const { t } = useTranslation('admin.users');
+    const { t } = useTranslation('admin');
     const { user, isUserLoading } = useUser();
     const firestore = useFirestore();
 
@@ -54,9 +54,9 @@ export default function AdminUsersPage() {
     return (
         <Alert variant="destructive">
             <AlertCircle className="h-4 w-4" />
-            <AlertTitle>{t('permissionDenied')}</AlertTitle>
+            <AlertTitle>{t('users.permissionDenied')}</AlertTitle>
             <AlertDescription>
-                {t('permissionDeniedDescription')}
+                {t('users.permissionDeniedDescription')}
             </AlertDescription>
         </Alert>
     );
@@ -65,40 +65,40 @@ export default function AdminUsersPage() {
   return (
     <Card>
         <CardHeader>
-            <CardTitle>{t('title')}</CardTitle>
-            <CardDescription>{t('description')}</CardDescription>
+            <CardTitle>{t('users.title')}</CardTitle>
+            <CardDescription>{t('users.description')}</CardDescription>
         </CardHeader>
         <CardContent>
              {error && (
                 <Alert variant="destructive" className="mb-4">
                     <AlertCircle className="h-4 w-4" />
-                    <AlertTitle>{t('errorTitle')}</AlertTitle>
+                    <AlertTitle>{t('users.errorTitle')}</AlertTitle>
                     <AlertDescription>
-                        {t('errorDescription')}
+                        {t('users.errorDescription')}
                     </AlertDescription>
                 </Alert>
             )}
              <Alert className="mb-4">
                 <Info className="h-4 w-4" />
-                <AlertTitle>{t('userManagement')}</AlertTitle>
+                <AlertTitle>{t('users.userManagement')}</AlertTitle>
                 <AlertDescription>
-                    {t('searchForUser')}
+                    {t('users.searchForUser')}
                 </AlertDescription>
             </Alert>
             <Table>
                 <TableHeader>
                     <TableRow>
-                        <TableHead>{t('user')}</TableHead>
-                        <TableHead>{t('email')}</TableHead>
-                        <TableHead>{t('role')}</TableHead>
-                        <TableHead>{t('jobType')}</TableHead>
-                        <TableHead><span className="sr-only">{t('actions')}</span></TableHead>
+                        <TableHead>{t('users.user')}</TableHead>
+                        <TableHead>{t('users.email')}</TableHead>
+                        <TableHead>{t('users.role')}</TableHead>
+                        <TableHead>{t('users.jobType')}</TableHead>
+                        <TableHead><span className="sr-only">{t('users.actions')}</span></TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
                     <TableRow>
                         <TableCell colSpan={5} className="h-24 text-center">
-                            {t('userListingDisabled')}
+                            {t('users.userListingDisabled')}
                         </TableCell>
                     </TableRow>
                 </TableBody>
