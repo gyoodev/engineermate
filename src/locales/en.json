@@ -428,55 +428,6 @@
             "errorDescription": "An unexpected error occurred. Please try again."
         }
     },
-    "profile": {
-        "title": "My Profile",
-        "description": "View and manage your account details and preferences.",
-        "notLoggedIn": "You are not logged in.",
-        "login": "Go to Login",
-        "workplace": "Workplace",
-        "jobType": "Job Type",
-        "areaOfExpertise": "Area of Expertise",
-        "yearsOfExperience": "Years of Experience",
-        "country": "Country",
-        "subscription": {
-            "title": "My Subscription",
-            "currentPlan": "Your current plan: {{plan}}",
-            "upgrade": "Upgrade to Mate+",
-            "manage": "Manage Subscription"
-        },
-        "settings": {
-            "title": "Settings",
-            "description": "Manage your account and site preferences.",
-            "editProfile": "Edit Profile",
-            "editProfileDescription": "Update your personal and professional information.",
-            "language": "Language",
-            "languageDescription": "Choose your preferred language for the interface."
-        },
-        "myPosts": "My Community Posts",
-        "noPosts": "You have not created any posts yet.",
-        "security": {
-            "title": "Account Security",
-            "description": "Manage your account security settings.",
-            "requestPasswordReset": "Request Password Reset",
-            "requestPasswordResetDescription": "An email with a reset link will be sent to your address."
-        },
-        "passwordReset": {
-            "successTitle": "Password Reset Email Sent",
-            "successDescription": "Please check your inbox for instructions to reset your password.",
-            "errorTitle": "Error Sending Reset Email"
-        },
-        "editDialog": {
-            "title": "Edit Your Profile",
-            "description": "Make changes to your personal and professional information.",
-            "saveButton": "Save Changes",
-            "toast": {
-                "successTitle": "Profile Updated",
-                "successDescription": "Your information has been successfully saved.",
-                "errorTitle": "Update Failed",
-                "errorDescription": "There was a problem updating your profile."
-            }
-        }
-    },
     "faq": {
         "title": "Frequently Asked Questions (FAQ)",
         "description": "Find answers to common questions about EngineerMate.",
