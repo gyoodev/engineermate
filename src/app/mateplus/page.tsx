@@ -1,4 +1,3 @@
-
 'use client';
 
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
@@ -26,6 +25,21 @@ const premiumTools = [
         name: 'barcode-scanner',
         href: '/tools/barcode-scanner',
         icon: Barcode,
+    },
+    {
+        name: 'vibration-analysis',
+        href: '/tools/vibration-analysis',
+        icon: Activity,
+    },
+    {
+        name: 'shaft-alignment',
+        href: '/tools/shaft-alignment',
+        icon: GitCommitHorizontal,
+    },
+    {
+        name: 'power-factor',
+        href: '/tools/power-factor',
+        icon: Scaling,
     },
 ]
 
