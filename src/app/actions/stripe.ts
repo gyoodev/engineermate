@@ -1,3 +1,4 @@
+
 'use server';
 
 import { headers } from 'next/headers';
@@ -7,10 +8,6 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
   apiVersion: '2024-06-20',
 });
 
-// In a real application, you would create a product and price in your Stripe dashboard
-// and use the price ID here from an environment variable.
-const MATE_PLUS_PRICE_ID = process.env.NEXT_PUBLIC_STRIPE_MATE_PLUS_PRICE_ID || '';
-
 export async function createCheckoutSession(userId: string, email: string): Promise<{ sessionId: string } | { error: string }> {
   const headersList = headers();
   const origin = headersList.get('origin');
@@ -19,17 +16,22 @@ export async function createCheckoutSession(userId: string, email: string): Prom
     return { error: 'Could not determine the request origin.' };
   }
   
-  if (!MATE_PLUS_PRICE_ID) {
-    console.error("Stripe Price ID is not configured. Please set NEXT_PUBLIC_STRIPE_MATE_PLUS_PRICE_ID environment variable.");
-    return { error: 'The subscription plan is not configured correctly. Please contact support.' };
-  }
-
   try {
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: [
         {
-          price: MATE_PLUS_PRICE_ID,
+          price_data: {
+            currency: 'eur',
+            product_data: {
+              name: 'Mate+ Subscription',
+              description: 'Full access to all premium features on EngineerMate.',
+            },
+            unit_amount: 999, // 9.99 EUR in cents
+            recurring: {
+              interval: 'month',
+            },
+          },
           quantity: 1,
         },
       ],
