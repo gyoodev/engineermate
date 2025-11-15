@@ -1,3 +1,4 @@
+
 {
   "common": {
     "viewProfile": "View Profile",
@@ -36,6 +37,10 @@
     "backToCategory": "Back to {{categoryName}}",
     "categoryThreadsTitle": "{{categoryName}} Threads",
     "noThreads": "No discussions in this category yet.",
+    "threadCount": {
+      "one": "thread",
+      "other": "threads"
+    },
     "form": {
         "title": "Title",
         "titlePlaceholder": "Enter a descriptive title for your discussion",
@@ -56,10 +61,6 @@
     "latestPost": "Latest:",
     "newPost": "New",
     "noNewPosts": "No new posts today",
-    "threadCount": {
-      "one": "thread",
-      "other": "threads"
-    },
     "thread": {
         "backToCommunity": "Back to Community Forum",
         "startedBy": "Started by",
@@ -205,24 +206,6 @@
         "errorDescription": "Could not update your profile."
       }
     }
-  },
-  "cookies": {
-    "consent": "This website uses cookies to ensure you get the best experience. By continuing to use this site, you consent to our use of cookies.",
-    "accept": "Accept"
-  },
-  "sidebar": {
-    "home": "Home",
-    "electrical": "Electrical",
-    "maintenance": "Maintenance",
-    "utilities": "Utilities",
-    "equipmentDb": "Equipment DB",
-    "predictiveAi": "Predictive AI",
-    "vibrationAnalysis": "Vibration Analysis",
-    "shaftAlignment": "Shaft Alignment",
-    "referenceLibrary": "Reference Library",
-    "community": "Community",
-    "adminPanel": "Admin Panel",
-    "mateplus": "Mate+"
   },
   "equipment": {
     "title": "Equipment Database",

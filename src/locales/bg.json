@@ -1,3 +1,4 @@
+
 {
     "common": {
         "viewProfile": "Преглед на профил",
@@ -36,6 +37,10 @@
         "backToCategory": "Обратно към {{categoryName}}",
         "categoryThreadsTitle": "Теми в {{categoryName}}",
         "noThreads": "Все още няма дискусии в тази категория.",
+        "threadCount": {
+          "one": "тема",
+          "other": "теми"
+        },
         "form": {
             "title": "Заглавие",
             "titlePlaceholder": "Въведете описателно заглавие за вашата дискусия",
@@ -56,10 +61,6 @@
         "latestPost": "Последна публикация:",
         "newPost": "Нова",
         "noNewPosts": "Няма нови публикации днес",
-        "threadCount": {
-          "one": "тема",
-          "other": "теми"
-        },
         "thread": {
             "backToCommunity": "Обратно към форума на общността",
             "startedBy": "Започната от",
@@ -205,24 +206,6 @@
             "errorDescription": "Неуспешно актуализиране на вашия профил."
           }
         }
-    },
-    "cookies": {
-        "consent": "Този уебсайт използва бисквитки, за да гарантира, че получавате най-доброто изживяване. Продължавайки да използвате този сайт, вие се съгласявате с използването на бисквитки от наша страна.",
-        "accept": "Приемам"
-    },
-    "sidebar": {
-      "home": "Начало",
-      "electrical": "Електротехника",
-      "maintenance": "Поддръжка",
-      "utilities": "Инструменти",
-      "equipmentDb": "База данни оборудване",
-      "predictiveAi": "Предсказващ AI",
-      "vibrationAnalysis": "Вибрационен анализ",
-      "shaftAlignment": "Центровка на валове",
-      "referenceLibrary": "Справочна библиотека",
-      "community": "Общност",
-      "adminPanel": "Админ панел",
-      "mateplus": "Mate+"
     },
     "equipment": {
         "title": "База данни с оборудване",
