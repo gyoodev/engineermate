@@ -1,0 +1,28 @@
+
+{
+    "title": "Privacy Policy",
+    "lastUpdated": "Last Updated",
+    "section1_title": "1. Introduction",
+    "section1_content": "Welcome to EngineerMate. We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our application.",
+    "section2_title": "2. Information We Collect",
+    "section2_content": "We may collect information about you in a variety of ways. The information we may collect on the Service includes:",
+    "section2_list_item1": "Personal Data: Personally identifiable information, such as your name, email address, job type, and country, that you voluntarily give to us when you register with the Service.",
+    "section2_list_item2": "Derivative Data: Information our servers automatically collect when you access the Service, such as your IP address, your browser type, and the dates and times you access the Service.",
+    "section2_list_item3": "User Content: Data related to your use of the application, such as equipment entered into your database and posts made in the community forum.",
+    "section3_title": "3. Use of Your Information",
+    "section3_content": "Having accurate information about you permits us to provide you with a smooth, efficient, and customized experience. Specifically, we may use information collected about you via the Service to create and manage your account, email you regarding your account or order, and improve the functionality of the application.",
+    "section4_title": "4. Disclosure of Your Information",
+    "section4_content": "We do not share your personal information with third parties except as described in this Privacy Policy. We may share information with vendors, consultants, and other third-party service providers who need access to such information to carry out work on our behalf.",
+    "section5_title": "5. Third-Party Services",
+    "section5_content_p1": "We use Firebase for backend services, including authentication and database management. Their privacy policy can be found on the Google website.",
+    "section5_content_p2": "We use Stripe for payment processing. We do not store your credit card information. Please review the",
+    "stripePrivacyPolicy": "Stripe Privacy Policy",
+    "section6_title": "6. Security of Your Information",
+    "section6_content": "We use administrative, technical, and physical security measures to help protect your personal information. While we have taken reasonable steps to secure the personal information you provide to us, please be aware that despite our efforts, no security measures are perfect or impenetrable.",
+    "section7_title": "7. Policy for Children",
+    "section7_content": "We do not knowingly solicit information from or market to children under the age of 13. If you become aware of any data we have collected from children under age 13, please contact us using the contact information provided below.",
+    "section8_title": "8. Changes to This Privacy Policy",
+    "section8_content": "We may update this Privacy Policy from time to time in order to reflect, for example, changes to our practices or for other operational, legal, or regulatory reasons. We will notify you of any changes by posting the new Privacy Policy on this page.",
+    "section9_title": "9. Contact Us",
+    "section9_content": "If you have questions or comments about this Privacy Policy, please contact us."
+}
