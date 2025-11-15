@@ -332,12 +332,7 @@ export default function EquipmentPage() {
             <EquipmentForm equipment={selectedEquipment} onFormSubmit={handleFormSubmit}/>
           </DialogContent>
         </Dialog>
-        <Dialog open={openScan} onOpenChange={setOpenScan}>
-          <DialogContent>
-            <DialogHeader><DialogTitle>{tBarcode('title')}</DialogTitle></DialogHeader>
-            <BarcodeScanner onScan={handleScanAdd} />
-          </DialogContent>
-        </Dialog>
+        
         <Card>
           <CardHeader className="flex-row items-center justify-between">
             <div>
@@ -345,9 +340,15 @@ export default function EquipmentPage() {
               <CardDescription>{t('allEquipmentDescription')}</CardDescription>
             </div>
             <div className="flex items-center gap-2">
-              <DialogTrigger asChild>
-                 <Button variant="outline" size="sm" onClick={() => setOpenScan(true)}><QrCode /> {t('scanQr')}</Button>
-              </DialogTrigger>
+              <Dialog open={openScan} onOpenChange={setOpenScan}>
+                <DialogTrigger asChild>
+                   <Button variant="outline" size="sm"><QrCode /> {t('scanQr')}</Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader><DialogTitle>{tBarcode('title')}</DialogTitle></DialogHeader>
+                  <BarcodeScanner onScan={handleScanAdd} />
+                </DialogContent>
+              </Dialog>
 
               <DropdownMenu>
                   <DropdownMenuTrigger asChild>
