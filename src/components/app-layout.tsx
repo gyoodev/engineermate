@@ -198,7 +198,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </main>
         <footer className="p-6 border-t">
           <div className="container mx-auto flex flex-col sm:flex-row justify-center items-center text-center text-sm text-muted-foreground gap-4">
-            <p className="order-last sm:order-first">&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')} | <a href="https://gkdev.org" target="_blank" rel="noopener noreferrer" className="hover:text-primary underline">Developed by GKDEV</a></p>
+            <p className="order-last sm:order-first">&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')} | Developed by <a href="https://gkdev.org" target="_blank" rel="noopener noreferrer" className="hover:text-primary underline">GKDEV</a></p>
              <div className="animated-pill">
               <div className="animated-pill-content">
                 <Button variant="outline" size="sm" asChild className="rounded-full">
