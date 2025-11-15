@@ -2,52 +2,46 @@
 'use client';
 
 import * as React from 'react';
-import en from '@/locales/en.json';
-import bg from '@/locales/bg.json';
 
-const translations: { [key: string]: any } = { en, bg };
-
-type LanguageContextType = {
+const LanguageContext = React.createContext<{
   language: string;
   setLanguage: (language: string) => void;
-  t: (key: string, namespace?: string) => string;
-};
+} | undefined>(undefined);
 
-const LanguageContext = React.createContext<LanguageContextType | undefined>(undefined);
+const loadedTranslations: { [key: string]: any } = {};
+
+async function loadTranslations(lang: string, namespace: string) {
+  const key = `${lang}-${namespace}`;
+  if (!loadedTranslations[key]) {
+    try {
+      const module = await import(`@/locales/${lang}/${namespace}.json`);
+      loadedTranslations[key] = module.default;
+    } catch (e) {
+      console.error(`Could not load translations for ${lang}/${namespace}`, e);
+      loadedTranslations[key] = {}; // Avoid trying to load again
+    }
+  }
+  return loadedTranslations[key];
+}
+
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = React.useState('en');
 
   React.useEffect(() => {
     const storedLang = localStorage.getItem('language');
-    if (storedLang && translations[storedLang]) {
+    if (storedLang) {
       setLanguageState(storedLang);
     }
   }, []);
-
-  const setLanguage = React.useCallback((lang: string) => {
-    if (translations[lang]) {
-      localStorage.setItem('language', lang);
-      setLanguageState(lang);
-    }
-  }, []);
-
-  const t = React.useCallback((key: string, namespace: string = 'common') => {
-    const keyParts = key.split('.');
-    let translation = translations[language]?.[namespace];
-    try {
-        for(const part of keyParts) {
-            translation = translation[part];
-        }
-        return translation || key;
-    } catch (error) {
-        return key;
-    }
-  }, [language]);
-
+  
+  const setLanguage = (lang: string) => {
+    localStorage.setItem('language', lang);
+    setLanguageState(lang);
+  };
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider value={{ language, setLanguage }}>
       {children}
     </LanguageContext.Provider>
   );
@@ -67,30 +61,38 @@ export function useTranslation(namespace: string) {
         throw new Error('useTranslation must be used within a LanguageProvider');
     }
 
-    const getTranslationValue = (lang: string, fullKey: string) => {
-        const keyParts = fullKey.split('.');
-        let translation = translations[lang];
-        try {
-            for (const part of keyParts) {
-                translation = translation[part];
+    const [translations, setTranslations] = React.useState<any>({});
+    const [isLoading, setIsLoading] = React.useState(true);
+
+    React.useEffect(() => {
+        let active = true;
+
+        async function loadAndSetTranslations() {
+            setIsLoading(true);
+            const primaryTranslations = await loadTranslations(context.language, namespace);
+            const fallbackTranslations = context.language !== 'en' ? await loadTranslations('en', namespace) : primaryTranslations;
+            
+            if (active) {
+                setTranslations({ primary: primaryTranslations, fallback: fallbackTranslations });
+                setIsLoading(false);
             }
-            return translation;
-        } catch (error) {
-            return undefined;
         }
-    };
+
+        loadAndSetTranslations();
+        return () => { active = false; }
+
+    }, [context.language, namespace]);
     
-    const t = (key: string, options?: { [key: string]: string | number }) => {
-        const fullKey = `${namespace}.${key}`;
+    const t = React.useCallback((key: string, options?: { [key: string]: string | number }) => {
+        const keyParts = key.split('.');
         
-        let translation = getTranslationValue(context.language, fullKey);
+        let translation = keyParts.reduce((obj, part) => obj && obj[part], translations.primary);
 
-        // Fallback to English if translation is missing in the current language
-        if (translation === undefined && context.language !== 'en') {
-            translation = getTranslationValue('en', fullKey);
+        if (translation === undefined) {
+            translation = keyParts.reduce((obj, part) => obj && obj[part], translations.fallback);
         }
 
-        const finalTranslation = translation || fullKey;
+        const finalTranslation = translation || `${namespace}.${key}`;
 
         if (options && typeof finalTranslation === 'string') {
             return Object.entries(options).reduce((acc, [optKey, value]) => {
@@ -99,7 +101,7 @@ export function useTranslation(namespace: string) {
         }
 
         return finalTranslation;
-    }
+    }, [namespace, translations]);
 
-    return { t, lang: context.language };
+    return { t, lang: context.language, isLoading };
 }

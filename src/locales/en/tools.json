@@ -1,0 +1,235 @@
+
+{
+    "calculate": "Calculate",
+    "result": "Result",
+    "disclaimer": "Disclaimer",
+    "hours": "Hours",
+    "seconds": "Seconds",
+    "inputParameters": "Input Parameters",
+    "beltAndPulley": {
+      "title": "Belt & Pulley Speed Calculator",
+      "description": "Calculate the speed of a driven pulley based on the driver's speed and pulley diameters.",
+      "driverRpm": "Driver Speed (RPM)",
+      "driverDiameter": "Driver Pulley Diameter",
+      "drivenDiameter": "Driven Pulley Diameter",
+      "drivenRpmResult": "Driven Pulley Speed"
+    },
+    "bearingLife": {
+        "title": "Bearing L10 Life Calculator",
+        "description": "Estimate the L10 life of a bearing in hours based on load and speed.",
+        "dynamicLoadRating": "Dynamic Load Rating (C)",
+        "equivalentDynamicLoad": "Equivalent Dynamic Load (P)",
+        "speed": "Rotational Speed (RPM)",
+        "bearingType": "Bearing Type",
+        "ballBearing": "Ball Bearing",
+        "rollerBearing": "Roller Bearing",
+        "l10Life": "Calculated L10 Life"
+    },
+    "cableSizing": {
+        "title": "Cable Sizing Calculator",
+        "description": "Determine the appropriate American Wire Gauge (AWG) for a circuit based on voltage drop.",
+        "voltage": "Voltage (V)",
+        "current": "Current (A)",
+        "distance": "Distance (ft)",
+        "voltageDrop": "Allowed Voltage Drop (%)",
+        "phase": "Phase",
+        "singlePhase": "Single-Phase",
+        "threePhase": "Three-Phase",
+        "requiredSize": "Required Conductor Size",
+        "actualVoltageDrop": "Actual Voltage Drop",
+        "disclaimer": "This calculator is for estimation only and does not replace NEC guidelines or a qualified electrician's judgment."
+    },
+    "motorCurrent": {
+        "title": "Motor Full-Load Current Calculator",
+        "description": "Estimate the full-load amperage (FLA) for an AC motor.",
+        "power": "Motor Power",
+        "voltage": "Voltage (V)",
+        "phase": "Phase",
+        "singlePhase": "Single-Phase",
+        "threePhase": "Three-Phase",
+        "efficiency": "Efficiency (%)",
+        "powerFactor": "Power Factor (0-1)",
+        "fullLoadCurrent": "Full-Load Current (FLA)",
+        "disclaimer": "This is an estimation. Always refer to the motor's nameplate for precise FLA."
+    },
+    "motorRpm": {
+        "title": "AC Motor RPM Calculator",
+        "description": "Calculate the synchronous speed of an AC induction motor.",
+        "poles": "Number of Poles",
+        "frequency": "Frequency (Hz)",
+        "synchronousSpeed": "Synchronous Speed",
+        "note": "Actual speed will be slightly lower due to slip."
+    },
+    "ohmsLaw": {
+        "title": "Ohm's Law & Power Calculator",
+        "description": "Solve for voltage, current, resistance, or power given two other values.",
+        "calculator": "Calculator",
+        "calculateFor": "Value to Calculate",
+        "voltage": "Voltage",
+        "current": "Current",
+        "resistance": "Resistance",
+        "power": "Power",
+        "insufficientInputs": "Please provide at least two values to calculate.",
+        "calculatedValue": "Calculated Value"
+    },
+    "plcIo": {
+        "title": "PLC I/O Address Converter",
+        "description": "Convert between decimal, hexadecimal, and binary number systems.",
+        "inputAddress": "Input Address",
+        "addressLabel": "Address (Decimal, 0xHex, or 0bBinary)",
+        "convert": "Convert",
+        "invalidInput": "Invalid input format.",
+        "conversionError": "Could not convert the provided value.",
+        "decimal": "Decimal",
+        "hexadecimal": "Hexadecimal",
+        "binary": "Binary"
+    },
+    "plcTimerConverter": {
+      "title": "PLC Timer Converter",
+      "description": "Calculate the actual time duration from a timer's preset value and timebase.",
+      "presetValue": "Preset Value",
+      "timebase": "Timebase",
+      "calculatedDuration": "Calculated Duration"
+    },
+    "powerFactor": {
+        "title": "Power Factor Correction Calculator",
+        "description": "Calculate the required kVAR to improve your power factor.",
+        "realPower": "Real Power (kW)",
+        "currentPf": "Current Power Factor",
+        "targetPf": "Target Power Factor",
+        "requiredKvar": "Required Capacitor Bank",
+        "disclaimer": "This is a simplified calculation. Consult a professional for system design."
+    },
+    "pumpFlow": {
+        "title": "Pump Power & Efficiency Calculator",
+        "description": "Calculate Water Horsepower (WHP) and Brake Horsepower (BHP) for a pump.",
+        "flowRate": "Flow Rate (m³/h)",
+        "head": "Head (m)",
+        "fluidDensity": "Fluid Density (kg/m³)",
+        "pumpEfficiency": "Pump Efficiency (%)",
+        "waterHorsepower": "Water Horsepower (WHP)",
+        "brakeHorsepower": "Brake Horsepower (BHP)",
+        "disclaimer": "This calculation is for estimation purposes. Always consult manufacturer specifications."
+    },
+    "threePhasePower": {
+        "title": "Three-Phase Power Calculator",
+        "description": "Calculate real, apparent, and reactive power for a three-phase system.",
+        "lineVoltage": "Line-to-Line Voltage (V)",
+        "lineCurrent": "Line Current (A)",
+        "powerFactor": "Power Factor",
+        "realPower": "Real Power",
+        "apparentPower": "Apparent Power",
+        "reactivePower": "Reactive Power"
+    },
+    "unitConverter": {
+      "title": "Engineering Unit Converter",
+      "description": "Convert common engineering units for length, pressure, temperature, and more.",
+      "category": "Conversion Category",
+      "categories": {
+        "length": "Length",
+        "pressure": "Pressure",
+        "temperature": "Temperature",
+        "area": "Area",
+        "volume": "Volume",
+        "mass": "Mass",
+        "speed": "Speed",
+        "power": "Power",
+        "flow": "Flow Rate"
+      },
+      "value": "Value",
+      "from": "From",
+      "to": "To",
+      "convert": "Convert"
+    },
+    "vibrationAnalysis": {
+      "title": "Vibration Analysis Calculator",
+      "description": "Assess machine health based on vibration severity standards (ISO 10816).",
+      "frequency": "Frequency (Hz)",
+      "amplitude": "Vibration Amplitude",
+      "unit": "Unit",
+      "machineType": "Machine Type",
+      "pump": "Pump",
+      "motor": "Motor",
+      "fan": "Fan",
+      "compressor": "Compressor",
+      "severity": "Severity Level",
+      "unsupportedUnit": "Calculation for this unit is not yet supported. Please use mm/s.",
+      "good": "Machine is in good condition.",
+      "satisfactory": "Machine is acceptable for long-term operation.",
+      "unsatisfactory": "Machine is not acceptable for long-term continuous operation.",
+      "unacceptable": "Vibration is severe. Machine may suffer damage.",
+      "disclaimer": "Based on ISO 10816 for non-rotating parts of machines from 15 to 300 kW. For evaluation purposes only."
+    },
+    "shaftAlignment": {
+      "title": "Shaft Alignment Calculator",
+      "description": "Calculate vertical shimming required using the rim and face dial indicator method.",
+      "dialReadings": "Dial Indicator Readings (at 12 o'clock)",
+      "dialA": "Dial 'A' (Face)",
+      "dialB": "Dial 'B' (Rim)",
+      "dimensions": "Machine Dimensions",
+      "dimC": "Dimension C (Dial Indicator Span)",
+      "dimD": "Dimension D (Coupling to Front Feet)",
+      "dimE": "Dimension E (Between Front & Back Feet)",
+      "verticalMoves": "Required Vertical Moves",
+      "frontFeet": "Front Feet",
+      "backFeet": "Back Feet",
+      "addShims": "Add Shims",
+      "removeShims": "Remove Shims",
+      "disclaimer": "This calculator is for vertical alignment only and assumes TIR readings. Consult professional alignment services for critical machinery."
+    },
+    "resistorColorCode": {
+      "title": "Resistor Color Code Calculator",
+      "description": "Determine the resistance value based on the selected color bands.",
+      "bands": "Number of Bands",
+      "band1": "1st Band (1st Digit)",
+      "band2": "2nd Band (2nd Digit)",
+      "band3": "3rd Band (Multiplier)",
+      "band4": "Tolerance",
+      "resistanceValue": "Resistance Value"
+    },
+    "seriesParallelCalculator": {
+      "title": "Series/Parallel Calculator",
+      "description": "Calculate the total resistance or capacitance for components in series or parallel.",
+      "componentType": "Component Type",
+      "resistor": "Resistor",
+      "capacitor": "Capacitor",
+      "configuration": "Configuration",
+      "series": "Series",
+      "parallel": "Parallel",
+      "values": "Component Values (comma-separated)",
+      "valuesPlaceholder": "e.g., 100, 220, 470",
+      "totalResistance": "Total Resistance",
+      "totalCapacitance": "Total Capacitance"
+    },
+    "torqueConverter": {
+      "title": "Torque Conversion Tool",
+      "description": "Convert between Newton-meters (Nm), pound-foot (lbf·ft), and kilogram-force meter (kgf·m).",
+      "value": "Value",
+      "fromUnit": "From",
+      "toUnit": "To",
+      "result": "Converted Value"
+    },
+    "beltLengthCalculator": {
+      "title": "Belt Length Calculator",
+      "description": "Calculate the required belt length for a two-pulley system.",
+      "pulley1Diameter": "Pulley 1 Diameter",
+      "pulley2Diameter": "Pulley 2 Diameter",
+      "centerDistance": "Center Distance Between Pulleys",
+      "beltLength": "Calculated Belt Length"
+    },
+    "thermalExpansion": {
+      "title": "Linear Thermal Expansion Calculator",
+      "description": "Calculate the change in length of a material due to a change in temperature.",
+      "initialLength": "Initial Length",
+      "tempChange": "Temperature Change (°C or °F)",
+      "material": "Material (Select for Coefficient)",
+      "customCoefficient": "Or Enter Custom Coefficient (α)",
+      "changeInLength": "Change in Length",
+      "materials": {
+        "steel": "Steel",
+        "aluminum": "Aluminum",
+        "copper": "Copper"
+      }
+    }
+  }
+}
