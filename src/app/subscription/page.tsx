@@ -15,6 +15,8 @@ import { useTranslation } from "@/hooks/use-translation";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { useToast } from '@/hooks/use-toast';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import { createCheckoutSession } from '@/app/actions/stripe';
+import { loadStripe } from '@stripe/stripe-js';
 
 
 const premiumFeatures = [
@@ -28,11 +30,15 @@ const premiumFeatures = [
     'ad-free',
 ];
 
+// Ensure you have this in your environment variables
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || '');
+
 export default function SubscriptionPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const { t } = useTranslation('subscription');
   const { toast } = useToast();
+  const [isUpgrading, setIsUpgrading] = useState(false);
   
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
@@ -52,6 +58,32 @@ export default function SubscriptionPage() {
     } catch(e: any) {
         toast({ variant: 'destructive', title: t('manage.cancelToast.errorTitle'), description: e.message });
     }
+  }
+
+  const handleUpgrade = async () => {
+      if (!user || !user.email) {
+          toast({ variant: 'destructive', title: 'User not found', description: 'Please log in to upgrade.' });
+          return;
+      }
+      setIsUpgrading(true);
+      const { sessionId, error } = await createCheckoutSession(user.uid, user.email);
+
+      if (error) {
+          toast({ variant: 'destructive', title: 'Error', description: error });
+          setIsUpgrading(false);
+          return;
+      }
+
+      if (sessionId) {
+          const stripe = await stripePromise;
+          if (stripe) {
+              const { error: stripeError } = await stripe.redirectToCheckout({ sessionId });
+              if (stripeError) {
+                  toast({ variant: 'destructive', title: 'Redirect Error', description: stripeError.message });
+              }
+          }
+      }
+      setIsUpgrading(false);
   }
 
   if (isLoading) {
@@ -150,10 +182,10 @@ export default function SubscriptionPage() {
                     </ul>
                 </CardContent>
                  <CardFooter className="flex-col items-center gap-4 pt-6">
-                    <Button disabled={true} className="w-full">
+                    <Button onClick={handleUpgrade} disabled={isUpgrading} className="w-full">
+                        {isUpgrading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Crown className="mr-2"/>}
                         {t('upgrade.upgradeButton')}
                     </Button>
-                    <p className="text-xs text-muted-foreground">Payment processing is temporarily disabled.</p>
                  </CardFooter>
             </Card>
         )}
