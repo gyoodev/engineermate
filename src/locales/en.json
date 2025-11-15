@@ -673,57 +673,5 @@
                 "errorDescription": "An unexpected error occurred."
             }
         }
-    },
-    "reference": {
-        "title": "Reference Library",
-        "description": "A collection of essential engineering data, schematics, and procedures.",
-        "tabs": {
-            "electrical": "Electrical",
-            "plc": "PLC",
-            "safety": "Safety",
-            "mechanical": "Mechanical"
-        },
-        "items": {
-            "electrical": {
-                "title": "Electrical Engineering Principles",
-                "content": "Fundamental concepts, formulas, and data for electrical engineers.",
-                "item1_title": "Electrical Symbols",
-                "item1_content": "A comprehensive chart of common electrical symbols used in schematics, including resistors, capacitors, inductors, transistors, and logic gates.",
-                "item2_title": "Motor Starter Wiring Diagrams",
-                "item2_content": "Standard wiring diagrams for Direct-On-Line (DOL), Star-Delta, and soft starters. Includes control and power circuit examples for various motor types.",
-                "item3_title": "Fuse & Circuit Breaker Sizing Charts",
-                "item3_content": "Tables for selecting appropriate fuse or circuit breaker ratings based on load current, wire gauge, and temperature, compliant with NEC/IEC standards."
-            },
-            "plc": {
-                "title": "PLC Basics & Programming",
-                "content": "Core concepts for understanding and programming PLCs.",
-                "item1_title": "PLC Basics",
-                "item1_content": "Introduction to Programmable Logic Controllers (PLCs), their architecture (CPU, I/O, memory), and role in industrial automation.",
-                "item2_title": "Ladder Logic Fundamentals",
-                "item2_content": "An overview of ladder logic programming, including contacts (Normally Open, Normally Closed), coils, timers, counters, and basic branching instructions.",
-                "item3_title": "Common PLC Troubleshooting Steps",
-                "item3_content": "A guide to diagnosing PLC issues, including checking I/O status lights, verifying power supply, checking communication links, and understanding fault codes."
-            },
-            "safety": {
-                "title": "Electrical Safety Procedures",
-                "content": "Critical safety guidelines for working with electrical equipment.",
-                "item1_title": "Lockout/Tagout (LOTO) Procedure",
-                "item1_content": "Step-by-step guide for safely de-energizing machinery before maintenance, including preparation, shutdown, isolation, LOTO application, stored energy check, and verification.",
-                "item2_title": "Arc Flash Safety (NFPA 70E)",
-                "item2_content": "Summary of NFPA 70E standards, including arc flash boundaries, personal protective equipment (PPE) categories, and risk assessment procedures.",
-                "item3_title": "First Aid for Electric Shock",
-                "item3_content": "Immediate response procedures for an electric shock incident. Do not touch the victim if they are still in contact with the source. Shut off the power source. Call for emergency medical help. Check for breathing and pulse."
-            },
-            "mechanical": {
-                "title": "Mechanical Reference Data",
-                "content": "Charts and data for mechanical maintenance tasks.",
-                "item1_title": "Bolt Torque Chart (Metric)",
-                "item1_content": "A chart showing recommended torque values in Newton-meters (Nm) for common metric bolt sizes (M6, M8, M10, M12, etc.) and property classes (8.8, 10.9, 12.9).",
-                "item2_title": "Bearing Clearance Chart (ISO)",
-                "item2_content": "Tables for cylindrical roller bearing radial internal clearance values (CN, C3, C4) based on bearing bore diameter.",
-                "item3_title": "Standard V-Belt Cross-Sections",
-                "item3_content": "A visual guide and dimension table for standard V-belt profiles (e.g., Z, A, B, C, SPZ, SPA, SPB)."
-            }
-        }
     }
 }
