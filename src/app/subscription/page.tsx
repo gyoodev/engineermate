@@ -182,10 +182,14 @@ export default function SubscriptionPage() {
                     </ul>
                 </CardContent>
                  <CardFooter className="flex-col items-center gap-4 pt-6">
-                    <Button onClick={handleUpgrade} disabled={isUpgrading} className="w-full">
-                        {isUpgrading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Crown className="mr-2"/>}
-                        {t('upgrade.upgradeButton')}
-                    </Button>
+                    <div className="animated-pill w-full">
+                        <div className="animated-pill-content w-full rounded-md">
+                            <Button onClick={handleUpgrade} disabled={isUpgrading} className="w-full">
+                                {isUpgrading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Crown className="mr-2"/>}
+                                {t('upgrade.upgradeButton')}
+                            </Button>
+                        </div>
+                    </div>
                  </CardFooter>
             </Card>
         )}

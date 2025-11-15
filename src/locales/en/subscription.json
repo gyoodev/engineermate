@@ -1,3 +1,4 @@
+
 {
     "title": "Mate+ Subscription",
     "description": "Unlock premium features to supercharge your engineering workflow.",
@@ -29,7 +30,7 @@
     "upgrade": {
         "planName": "Mate+ Pro",
         "planDescription": "Everything you need for professional engineering.",
-        "upgradeButton": "Upgrade Now (Payments Coming Soon)"
+        "upgradeButton": "Upgrade Now"
     },
     "features": {
         "predictive-maintenance": "AI Predictive Failure Analysis",
