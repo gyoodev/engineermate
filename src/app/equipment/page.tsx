@@ -1,3 +1,4 @@
+
 'use client';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
@@ -43,7 +44,7 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
-  const { t } = useTranslation('equipment.form');
+  const { t } = useTranslation('equipment');
   const [loading, setLoading] = useState(false);
   const isEditMode = !!equipment;
 
@@ -71,18 +72,18 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
       if (isEditMode && equipment) {
         const equipRef = doc(firestore, `users/${user.uid}/equipment`, equipment.id);
         await updateDoc(equipRef, values);
-        toast({ title: t('toast.updateSuccess'), description: t('toast.updateSuccessDescription') });
+        toast({ title: t('form.toast.updateSuccess'), description: t('form.toast.updateSuccessDescription') });
       } else {
         await addDoc(collection(firestore, `users/${user.uid}/equipment`), {
           ...values,
           addedDate: serverTimestamp(),
         });
-        toast({ title: t('toast.addSuccess'), description: t('toast.addSuccessDescription') });
+        toast({ title: t('form.toast.addSuccess'), description: t('form.toast.addSuccessDescription') });
       }
       onFormSubmit();
       form.reset();
     } catch (error: any) {
-      toast({ variant: 'destructive', title: t('toast.error'), description: error.message });
+      toast({ variant: 'destructive', title: t('form.toast.error'), description: error.message });
     } finally {
       setLoading(false);
     }
@@ -93,38 +94,38 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 max-h-[70vh] overflow-y-auto p-1 pr-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <FormField control={form.control} name="name" render={({ field }) => (
-            <FormItem><FormLabel>{t('name')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('form.name')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
           )} />
           <FormField control={form.control} name="type" render={({ field }) => (
-            <FormItem><FormLabel>{t('type')}</FormLabel><FormControl><Input placeholder={t('typePlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('form.type')}</FormLabel><FormControl><Input placeholder={t('form.typePlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
           )} />
           <FormField control={form.control} name="manufacturer" render={({ field }) => (
-            <FormItem><FormLabel>{t('manufacturer')}</FormLabel><FormControl><Input placeholder={t('manufacturerPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('form.manufacturer')}</FormLabel><FormControl><Input placeholder={t('form.manufacturerPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
           )} />
           <FormField control={form.control} name="model" render={({ field }) => (
-            <FormItem><FormLabel>{t('model')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('form.model')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
           )} />
           <FormField control={form.control} name="serialNumber" render={({ field }) => (
-            <FormItem><FormLabel>{t('serialNumber')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('form.serialNumber')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
           )} />
           <FormField control={form.control} name="location" render={({ field }) => (
-            <FormItem><FormLabel>{t('location')}</FormLabel><FormControl><Input placeholder={t('locationPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+            <FormItem><FormLabel>{t('form.location')}</FormLabel><FormControl><Input placeholder={t('form.locationPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
           )} />
         </div>
         <FormField control={form.control} name="maintenancePeriods" render={({ field }) => (
-          <FormItem><FormLabel>{t('maintenancePeriods')}</FormLabel><FormControl><Textarea placeholder={t('maintenancePeriodsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('form.maintenancePeriods')}</FormLabel><FormControl><Textarea placeholder={t('form.maintenancePeriodsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="lubricants" render={({ field }) => (
-          <FormItem><FormLabel>{t('lubricants')}</FormLabel><FormControl><Textarea placeholder={t('lubricantsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('form.lubricants')}</FormLabel><FormControl><Textarea placeholder={t('form.lubricantsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="maintenanceParts" render={({ field }) => (
-          <FormItem><FormLabel>{t('maintenanceParts')}</FormLabel><FormControl><Textarea placeholder={t('maintenancePartsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('form.maintenanceParts')}</FormLabel><FormControl><Textarea placeholder={t('form.maintenancePartsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="criticalParts" render={({ field }) => (
-          <FormItem><FormLabel>{t('criticalParts')}</FormLabel><FormControl><Textarea placeholder={t('criticalPartsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('form.criticalParts')}</FormLabel><FormControl><Textarea placeholder={t('form.criticalPartsPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <Button type="submit" disabled={loading} className="w-full">
-          {loading ? <Loader2 className="animate-spin" /> : (isEditMode ? t('saveButton') : t('addButton'))}
+          {loading ? <Loader2 className="animate-spin" /> : (isEditMode ? t('form.saveButton') : t('form.addButton'))}
         </Button>
       </form>
     </Form>
@@ -132,7 +133,7 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
 }
 
 function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
-  const { t } = useTranslation('equipment.barcodeScanner');
+  const { t } = useTranslation('equipment');
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isScanning, setIsScanning] = useState(false);
   
@@ -144,7 +145,7 @@ function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
           videoRef.current.srcObject = stream;
         }
       } catch (err) {
-        console.error(t('videoError'), err);
+        console.error(t('barcodeScanner.videoError'), err);
       }
     }
     setupCamera();
@@ -177,7 +178,7 @@ function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
       </div>
       <Button onClick={handleScan} disabled={isScanning} className="w-full">
         {isScanning ? <Loader2 className="animate-spin" /> : <QrCode className="mr-2"/>}
-        {isScanning ? t('scanning') : t('simulateScan')}
+        {isScanning ? t('barcodeScanner.scanning') : t('barcodeScanner.simulateScan')}
       </Button>
     </div>
   )
@@ -186,10 +187,6 @@ function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
 
 export default function EquipmentPage() {
   const { t } = useTranslation('equipment');
-  const { t: tForm } = useTranslation('equipment.form');
-  const { t: tDetails } = useTranslation('equipment.detailsDialog');
-  const { t: tBarcode } = useTranslation('equipment.barcodeScanner');
-  const { t: tReports } = useTranslation('equipment.reports');
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -225,9 +222,9 @@ export default function EquipmentPage() {
     setIsDeleting(true);
     try {
         await deleteDoc(doc(firestore, `users/${user.uid}/equipment`, id));
-        toast({ title: tForm('toast.deleteSuccess'), description: tForm('toast.deleteSuccessDescription') });
+        toast({ title: t('form.toast.deleteSuccess'), description: t('form.toast.deleteSuccessDescription') });
     } catch (error: any) {
-        toast({ variant: 'destructive', title: tForm('toast.error'), description: error.message });
+        toast({ variant: 'destructive', title: t('form.toast.error'), description: error.message });
     } finally {
         setIsDeleting(false);
         setSelectedEquipment(null);
@@ -263,11 +260,11 @@ export default function EquipmentPage() {
   }
 
   const exportExcel = () => {
-    toast({ title: tReports('comingSoon'), description: tReports('comingSoonDescription') });
+    toast({ title: t('reports.comingSoon'), description: t('reports.comingSoonDescription') });
   }
 
   const exportPDF = () => {
-    toast({ title: tReports('comingSoon'), description: tReports('comingSoonPdf') });
+    toast({ title: t('reports.comingSoon'), description: t('reports.comingSoonPdf') });
   }
 
   return (
@@ -310,15 +307,15 @@ export default function EquipmentPage() {
               ))}
               <div className="flex items-center space-x-2 pt-4">
                   <Switch id="maintenance-alerts" />
-                  <Label htmlFor="maintenance-alerts">{tDetails('maintenanceAlerts')}</Label>
+                  <Label htmlFor="maintenance-alerts">{t('detailsDialog.maintenanceAlerts')}</Label>
               </div>
             </div>
             <div className="flex justify-end gap-2 mt-4">
                 <Button variant="destructive" onClick={() => handleDelete(selectedEquipment!.id)} disabled={isDeleting}>
-                  {isDeleting ? <Loader2 className="animate-spin"/> : <Trash2/>} {tDetails('delete')}
+                  {isDeleting ? <Loader2 className="animate-spin"/> : <Trash2/>} {t('detailsDialog.delete')}
                 </Button>
                 <Button variant="outline" onClick={() => { setOpenAdd(true); }}>
-                  <Edit /> {tDetails('edit')}
+                  <Edit /> {t('detailsDialog.edit')}
                 </Button>
             </div>
           </DialogContent>
@@ -336,7 +333,7 @@ export default function EquipmentPage() {
                    <Button variant="outline" size="sm"><QrCode /> {t('scanQr')}</Button>
                 </DialogTrigger>
                 <DialogContent>
-                  <DialogHeader><DialogTitle>{tBarcode('title')}</DialogTitle></DialogHeader>
+                  <DialogHeader><DialogTitle>{t('barcodeScanner.title')}</DialogTitle></DialogHeader>
                   <BarcodeScanner onScan={handleScanAdd} />
                 </DialogContent>
               </Dialog>
@@ -346,10 +343,10 @@ export default function EquipmentPage() {
                       <Button variant="outline" size="sm"><FileText /> {t('generateReport')}</Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                      <DropdownMenuItem onClick={exportJSON}><FileText className="mr-2 h-4 w-4"/>{tReports('json')}</DropdownMenuItem>
-                      <DropdownMenuItem onClick={exportCSV}><FileText className="mr-2 h-4 w-4"/>{tReports('csv')}</DropdownMenuItem>
-                      <DropdownMenuItem onClick={exportExcel}><FileSpreadsheet className="mr-2 h-4 w-4"/>{tReports('excel')}</DropdownMenuItem>
-                      <DropdownMenuItem onClick={exportPDF}><FileText className="mr-2 h-4 w-4"/>{tReports('pdf')}</DropdownMenuItem>
+                      <DropdownMenuItem onClick={exportJSON}><FileText className="mr-2 h-4 w-4"/>{t('reports.json')}</DropdownMenuItem>
+                      <DropdownMenuItem onClick={exportCSV}><FileText className="mr-2 h-4 w-4"/>{t('reports.csv')}</DropdownMenuItem>
+                      <DropdownMenuItem onClick={exportExcel}><FileSpreadsheet className="mr-2 h-4 w-4"/>{t('reports.excel')}</DropdownMenuItem>
+                      <DropdownMenuItem onClick={exportPDF}><FileText className="mr-2 h-4 w-4"/>{t('reports.pdf')}</DropdownMenuItem>
                   </DropdownMenuContent>
               </DropdownMenu>
 
@@ -359,8 +356,8 @@ export default function EquipmentPage() {
                 </DialogTrigger>
                 <DialogContent className="max-w-3xl">
                   <DialogHeader>
-                    <DialogTitle>{selectedEquipment?.id ? tForm('editTitle') : tForm('addTitle')}</DialogTitle>
-                    <DialogDescription>{tForm('description')}</DialogDescription>
+                    <DialogTitle>{selectedEquipment?.id ? t('form.editTitle') : t('form.addTitle')}</DialogTitle>
+                    <DialogDescription>{t('form.description')}</DialogDescription>
                   </DialogHeader>
                   <EquipmentForm equipment={selectedEquipment} onFormSubmit={handleFormSubmit}/>
                 </DialogContent>
