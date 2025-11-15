@@ -1,3 +1,4 @@
+
 {
     "admin": {
         "layout": {
@@ -589,89 +590,5 @@
         "section8_content": "We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will provide notice of any changes by posting the new Terms of Use on this page.",
         "section9_title": "9. Contact Us",
         "section9_content": "If you have any questions about these Terms, please contact us."
-    },
-    "community": {
-        "title": "Community Forum",
-        "description": "Connect with fellow engineers, ask questions, and share your expertise.",
-        "startDiscussion": "Start a New Discussion",
-        "startDiscussionDescription": "Share your question or idea with the community.",
-        "startDiscussionGuestTitle": "Join the Discussion",
-        "startDiscussionGuestDescription": "to start a new thread.",
-        "loginLink": "Log in",
-        "or": "or",
-        "registerLink": "register",
-        "backToForum": "Forum Home",
-        "categoryThreadsTitle": "Threads in {{categoryName}}",
-        "noThreads": "There are no threads in this category yet. Why not start one?",
-        "noCategories": "No discussion categories have been set up by the administrator yet.",
-        "toast": {
-            "authRequired": "Authentication Required",
-            "authRequiredDescription": "You must be logged in to create a thread.",
-            "successTitle": "Thread Posted",
-            "successDescription": "Your discussion has been successfully started.",
-            "errorTitle": "Error",
-            "errorDescription": "An unexpected error occurred while posting your thread."
-        },
-        "form": {
-            "title": "Thread Title",
-            "titlePlaceholder": "e.g., 'Best practices for VFD maintenance?'",
-            "category": "Category",
-            "categoryPlaceholder": "Select a category for your post",
-            "content": "Content",
-            "contentPlaceholder": "Explain your question or topic in detail...",
-            "submit": "Post Discussion"
-        },
-        "threadCount": {
-            "one": "Thread",
-            "other": "Threads"
-        },
-        "latestPost": "Latest:",
-        "newPost": "New",
-        "noNewPosts": "No new posts today in this category.",
-        "thread": {
-            "backToCommunity": "Community",
-            "threadNotFound": "Thread not found or has been removed.",
-            "loadingUser": "Loading user...",
-            "startedBy": "Started by",
-            "onDate": "on",
-            "reportThread": "Report Thread",
-            "reportComment": "Report Comment",
-            "commentsTitle": "Comments",
-            "replyTitle": "Join the Discussion",
-            "replyPlaceholder": "Write your reply here...",
-            "postReply": "Post Reply",
-            "guestReplyTitle": "Want to reply?",
-            "guestReplyDescription": "to join the conversation.",
-            "noComments": "Be the first to comment on this thread.",
-            "like": "Like",
-            "likeError": "You must be logged in to like a post.",
-            "likeSuccess": "Thread liked!",
-            "views": "Views",
-            "userRole": "User",
-            "mate+Role": "Mate+",
-            "adminRole": "Admin",
-            "memberRole": "Member",
-            "replying": "Replying...",
-            "reportDialog": {
-                "title": "Report Content",
-                "description": "Why are you reporting this {{contentType}}? Your report will be reviewed by an administrator.",
-                "reasonLabel": "Reason for reporting",
-                "reasonPlaceholder": "Select a reason",
-                "reasons": {
-                    "spam": "Spam or self-promotion",
-                    "hateful": "Hateful or abusive content",
-                    "inappropriate": "Inappropriate content",
-                    "other": "Other"
-                },
-                "submit": "Submit Report"
-            },
-            "reportToast": {
-                "errorTitle": "Error",
-                "loginError": "You must be logged in to report content.",
-                "successTitle": "Report Submitted",
-                "successDescription": "Thank you. An administrator will review your report.",
-                "errorDescription": "An unexpected error occurred."
-            }
-        }
     }
 }

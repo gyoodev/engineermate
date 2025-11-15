@@ -1,0 +1,85 @@
+
+{
+    "title": "Форум на общността",
+    "description": "Свържете се с колеги инженери, задавайте въпроси и споделяйте своя опит.",
+    "startDiscussion": "Започнете нова дискусия",
+    "startDiscussionDescription": "Споделете своя въпрос или идея с общността.",
+    "startDiscussionGuestTitle": "Присъединете се към дискусията",
+    "startDiscussionGuestDescription": ", за да започнете нова тема.",
+    "loginLink": "Влезте",
+    "or": "или",
+    "registerLink": "се регистрирайте",
+    "backToForum": "Начало на форума",
+    "categoryThreadsTitle": "Теми в {{categoryName}}",
+    "noThreads": "Все още няма теми в тази категория. Защо не започнете една?",
+    "noCategories": "Все още няма създадени категории за дискусии от администратора.",
+    "toast": {
+        "authRequired": "Изисква се удостоверяване",
+        "authRequiredDescription": "Трябва да сте влезли, за да създадете тема.",
+        "successTitle": "Темата е публикувана",
+        "successDescription": "Вашата дискусия е започната успешно.",
+        "errorTitle": "Грешка",
+        "errorDescription": "Възникна неочаквана грешка при публикуването на вашата тема."
+    },
+    "form": {
+        "title": "Заглавие на темата",
+        "titlePlaceholder": "напр. „Най-добри практики за поддръжка на VFD?“",
+        "category": "Категория",
+        "categoryPlaceholder": "Изберете категория за вашата публикация",
+        "content": "Съдържание",
+        "contentPlaceholder": "Обяснете подробно своя въпрос или тема...",
+        "submit": "Публикувай дискусия"
+    },
+    "threadCount": {
+        "one": "Тема",
+        "other": "Теми"
+    },
+    "latestPost": "Последна:",
+    "newPost": "Нова",
+    "noNewPosts": "Няма нови публикации днес в тази категория.",
+    "thread": {
+        "backToCommunity": "Общност",
+        "threadNotFound": "Темата не е намерена или е премахната.",
+        "loadingUser": "Зареждане на потребител...",
+        "startedBy": "Започната от",
+        "onDate": "на",
+        "reportThread": "Докладвай темата",
+        "reportComment": "Докладвай коментара",
+        "commentsTitle": "Коментари",
+        "replyTitle": "Присъединете се към дискусията",
+        "replyPlaceholder": "Напишете своя отговор тук...",
+        "postReply": "Публикувай отговор",
+        "guestReplyTitle": "Искате ли да отговорите?",
+        "guestReplyDescription": ", за да се присъедините към разговора.",
+        "noComments": "Бъдете първият, който коментира тази тема.",
+        "like": "Харесай",
+        "likeError": "Трябва да сте влезли, за да харесате публикация.",
+        "likeSuccess": "Темата е харесана!",
+        "views": "Преглеждания",
+        "userRole": "Потребител",
+        "mate+Role": "Mate+",
+        "adminRole": "Админ",
+        "memberRole": "Член",
+        "replying": "Отговаряне...",
+        "reportDialog": {
+            "title": "Докладвай съдържание",
+            "description": "Защо докладвате този {{contentType}}? Вашият доклад ще бъде прегледан от администратор.",
+            "reasonLabel": "Причина за докладване",
+            "reasonPlaceholder": "Изберете причина",
+            "reasons": {
+                "spam": "Спам или самореклама",
+                "hateful": "Обидно или злоупотребяващо съдържание",
+                "inappropriate": "Неподходящо съдържание",
+                "other": "Друго"
+            },
+            "submit": "Изпрати доклад"
+        },
+        "reportToast": {
+            "errorTitle": "Грешка",
+            "loginError": "Трябва да сте влезли, за да докладвате съдържание.",
+            "successTitle": "Докладът е изпратен",
+            "successDescription": "Благодарим ви. Администратор ще прегледа вашия доклад.",
+            "errorDescription": "Възникна неочаквана грешка."
+        }
+    }
+}
