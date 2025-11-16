@@ -1,3 +1,4 @@
+
 /**
  * @file Firestore Security Rules
  * @description This ruleset enforces a user-ownership model for user-specific data,
@@ -235,6 +236,43 @@ service cloud.firestore {
     match /sessions/{sessionId} {
       allow read, write: if true;
       allow delete: if false;
+    }
+
+    /**
+     * @description Rules for reference library sections.
+     * @path /reference_sections/{sectionId}
+     * @allow (read) Anyone can read reference sections.
+     * @deny (write) Only admins can manage sections.
+     * @principle Public read, admin write.
+     */
+    match /reference_sections/{sectionId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    /**
+     * @description Rules for reference library articles.
+     * @path /reference_sections/{sectionId}/articles/{articleId}
+     * @allow (read) Anyone can read articles.
+     * @deny (write) Only admins can manage articles.
+     * @principle Public read, admin write.
+     */
+    match /reference_sections/{sectionId}/articles/{articleId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    /**
+     * @description Rules for reference library files.
+     * @path /reference_files/{fileId}
+     * @allow (read) Signed-in users can read/download files.
+     * @deny (read) Guests cannot access files.
+     * @deny (write) Only admins can upload/manage files.
+     * @principle Signed-in read, admin write.
+     */
+    match /reference_files/{fileId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
     }
   }
 }

@@ -1,72 +1,263 @@
 
 'use client';
 
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { useState, useMemo } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection, doc, setDoc, deleteDoc, addDoc, orderBy, query } from 'firebase/firestore';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { PlusCircle, FileText, Book } from 'lucide-react';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { referenceLibrary } from '@/lib/placeholder-data';
+import { Loader2, PlusCircle, Trash2, Edit, FileText, Upload } from 'lucide-react';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
+// Schemas
+const sectionSchema = z.object({
+  name: z.string().min(2),
+  description: z.string().min(10),
+  icon: z.string().min(2),
+  order: z.coerce.number(),
+});
+
+const articleSchema = z.object({
+  title: z.string().min(3),
+  content: z.string().min(10),
+  order: z.coerce.number(),
+  fileId: z.string().optional(),
+});
+
+
+// Article Form
+function ArticleForm({ article, sectionId, onFormSubmit }: { article?: any, sectionId: string, onFormSubmit: () => void }) {
+  const { t } = useTranslation('admin');
+  const firestore = useFirestore();
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
+  const isEditMode = !!article;
+
+  const form = useForm<z.infer<typeof articleSchema>>({
+    resolver: zodResolver(articleSchema),
+    defaultValues: article || { title: '', content: '', order: 0 },
+  });
+
+  async function onSubmit(values: z.infer<typeof articleSchema>) {
+    if (!firestore) return;
+    setLoading(true);
+    try {
+      const collectionPath = `reference_sections/${sectionId}/articles`;
+      if (isEditMode) {
+        await setDoc(doc(firestore, collectionPath, article.id), values);
+        toast({ title: t('content.toast.articleUpdated') });
+      } else {
+        const id = values.title.toLowerCase().replace(/\s+/g, '-');
+        await setDoc(doc(firestore, collectionPath, id), { ...values, id, sectionId });
+        toast({ title: t('content.toast.articleCreated') });
+      }
+      onFormSubmit();
+    } catch (e: any) {
+      toast({ variant: 'destructive', title: 'Error', description: e.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField control={form.control} name="title" render={({ field }) => (
+          <FormItem><FormLabel>{t('content.articleTitle')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
+        <FormField control={form.control} name="content" render={({ field }) => (
+          <FormItem><FormLabel>{t('content.articleContent')}</FormLabel><FormControl><Textarea rows={8} {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
+        <FormField control={form.control} name="order" render={({ field }) => (
+          <FormItem><FormLabel>{t('content.order')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
+        <div className="space-y-2">
+            <FormLabel>{t('content.attachFile')}</FormLabel>
+            <Button type="button" variant="outline" className="w-full"><Upload className="mr-2"/> {t('content.uploadFile')}</Button>
+            <p className="text-xs text-muted-foreground">{t('content.uploadFileDesc')}</p>
+        </div>
+        <Button type="submit" disabled={loading} className="w-full">
+          {loading ? <Loader2 className="animate-spin" /> : isEditMode ? t('content.saveChanges') : t('content.createArticle')}
+        </Button>
+      </form>
+    </Form>
+  );
+}
+
+
+// Section Form
+function SectionForm({ section, onFormSubmit }: { section?: any, onFormSubmit: () => void }) {
+  const { t } = useTranslation('admin');
+  const firestore = useFirestore();
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
+  const isEditMode = !!section;
+
+  const form = useForm<z.infer<typeof sectionSchema>>({
+    resolver: zodResolver(sectionSchema),
+    defaultValues: section || { name: '', description: '', icon: '', order: 0 },
+  });
+
+  async function onSubmit(values: z.infer<typeof sectionSchema>) {
+    if (!firestore) return;
+    setLoading(true);
+    try {
+      const id = values.name.toLowerCase().replace(/\s+/g, '-');
+      const docRef = doc(firestore, 'reference_sections', isEditMode ? section.id : id);
+      await setDoc(docRef, { ...values, id: isEditMode ? section.id : id });
+      toast({ title: isEditMode ? t('content.toast.sectionUpdated') : t('content.toast.sectionCreated') });
+      onFormSubmit();
+    } catch (e: any) {
+      toast({ variant: 'destructive', title: 'Error', description: e.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField control={form.control} name="name" render={({ field }) => (
+          <FormItem><FormLabel>{t('content.sectionName')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
+        <FormField control={form.control} name="description" render={({ field }) => (
+          <FormItem><FormLabel>{t('content.sectionDescription')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
+        <FormField control={form.control} name="icon" render={({ field }) => (
+          <FormItem><FormLabel>{t('content.iconName')}</FormLabel><FormControl><Input placeholder="e.g., CircuitBoard" {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
+        <FormField control={form.control} name="order" render={({ field }) => (
+          <FormItem><FormLabel>{t('content.order')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+        )} />
+        <Button type="submit" disabled={loading} className="w-full">
+          {loading ? <Loader2 className="animate-spin" /> : isEditMode ? t('content.saveChanges') : t('content.createSection')}
+        </Button>
+      </form>
+    </Form>
+  );
+}
+
+// Section Item
+function SectionItem({ section }: { section: any }) {
+  const firestore = useFirestore();
+  const { t } = useTranslation('admin');
+  const { toast } = useToast();
+
+  const articlesQuery = useMemoFirebase(() => 
+    firestore ? query(collection(firestore, `reference_sections/${section.id}/articles`), orderBy('order')) : null
+  , [firestore, section.id]);
+  const { data: articles, isLoading: articlesLoading } = useCollection(articlesQuery);
+  
+  const [isSectionFormOpen, setSectionFormOpen] = useState(false);
+  const [isArticleFormOpen, setArticleFormOpen] = useState(false);
+  const [selectedArticle, setSelectedArticle] = useState<any | null>(null);
+
+  const deleteItem = async (path: string, type: 'section' | 'article') => {
+    if(!firestore || !window.confirm(t('content.confirmDelete'))) return;
+    try {
+      await deleteDoc(doc(firestore, path));
+      toast({ title: type === 'section' ? t('content.toast.sectionDeleted') : t('content.toast.articleDeleted') });
+    } catch(e: any) {
+       toast({ variant: 'destructive', title: 'Error', description: e.message });
+    }
+  }
+
+  return (
+    <AccordionItem value={section.id}>
+      <AccordionTrigger className="hover:no-underline">
+        <h3 className="text-lg font-semibold flex items-center"><FileText className="mr-2" /> {section.name}</h3>
+      </AccordionTrigger>
+      <AccordionContent className="pl-6 space-y-4">
+        <p className="text-muted-foreground">{section.description}</p>
+        <div className="flex gap-2">
+            <Dialog open={isSectionFormOpen} onOpenChange={setSectionFormOpen}>
+                <DialogTrigger asChild><Button variant="outline" size="sm">{t('content.editSection')}</Button></DialogTrigger>
+                <DialogContent>
+                    <DialogHeader><DialogTitle>{t('content.editSection')}</DialogTitle></DialogHeader>
+                    <SectionForm section={section} onFormSubmit={() => setSectionFormOpen(false)} />
+                </DialogContent>
+            </Dialog>
+            <Button variant="destructive" size="sm" onClick={() => deleteItem(`reference_sections/${section.id}`, 'section')}>
+                <Trash2 className="w-4 h-4 mr-2"/> {t('content.deleteSection')}
+            </Button>
+        </div>
+        <Card>
+            <CardHeader>
+                <CardTitle>{t('content.articles')}</CardTitle>
+                 <Dialog open={isArticleFormOpen} onOpenChange={(open) => { if (!open) setSelectedArticle(null); setArticleFormOpen(open);}}>
+                    <DialogTrigger asChild>
+                        <Button size="sm" className="mt-2"><PlusCircle className="mr-2"/> {t('content.addArticle')}</Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                        <DialogHeader><DialogTitle>{selectedArticle ? t('content.editArticle') : t('content.addArticle')}</DialogTitle></DialogHeader>
+                        <ArticleForm article={selectedArticle} sectionId={section.id} onFormSubmit={() => setArticleFormOpen(false)} />
+                    </DialogContent>
+                </Dialog>
+            </CardHeader>
+            <CardContent>
+              {articlesLoading ? <Loader2 className="animate-spin" /> : (
+                <ul className="space-y-2">
+                  {articles?.map(article => (
+                    <li key={article.id} className="flex justify-between items-center p-2 rounded hover:bg-muted">
+                      <span>{article.title}</span>
+                      <div className="flex gap-2">
+                        <Button variant="ghost" size="icon" onClick={() => { setSelectedArticle(article); setArticleFormOpen(true); }}><Edit className="w-4 h-4"/></Button>
+                        <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => deleteItem(`reference_sections/${section.id}/articles/${article.id}`, 'article')}><Trash2 className="w-4 h-4"/></Button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+        </Card>
+      </AccordionContent>
+    </AccordionItem>
+  );
+}
 
 export default function AdminContentPage() {
-  const { electrical, plc, safety } = referenceLibrary;
   const { t } = useTranslation('admin');
-  
+  const firestore = useFirestore();
+  const [isSectionFormOpen, setSectionFormOpen] = useState(false);
+
+  const sectionsQuery = useMemoFirebase(() => 
+    firestore ? query(collection(firestore, 'reference_sections'), orderBy('order')) : null
+  , [firestore]);
+  const { data: sections, isLoading } = useCollection(sectionsQuery);
+
   return (
     <Card>
-        <CardHeader className="flex-row items-center justify-between">
-            <div>
-                <CardTitle>{t('content.title')}</CardTitle>
-                <CardDescription>{t('content.description')}</CardDescription>
-            </div>
-            <Button size="sm"><PlusCircle className="mr-2"/> {t('content.addArticle')}</Button>
-        </CardHeader>
-        <CardContent>
-            <Accordion type="single" collapsible className="w-full">
-                <AccordionItem value="electrical">
-                    <AccordionTrigger>
-                        <h3 className="text-lg font-semibold flex items-center"><FileText className="mr-2"/> {electrical.title}</h3>
-                    </AccordionTrigger>
-                    <AccordionContent className="pl-6">
-                        <p className="text-muted-foreground mb-4">{electrical.content}</p>
-                        <ul className="list-disc pl-5 space-y-2">
-                            {electrical.items.map(item => <li key={item.title}>{item.title}</li>)}
-                        </ul>
-                         <div className="mt-4">
-                            <Button variant="outline" size="sm">{t('content.editSection')}</Button>
-                        </div>
-                    </AccordionContent>
-                </AccordionItem>
-                 <AccordionItem value="plc">
-                    <AccordionTrigger>
-                        <h3 className="text-lg font-semibold flex items-center"><Book className="mr-2"/> {plc.title}</h3>
-                    </AccordionTrigger>
-                    <AccordionContent className="pl-6">
-                        <p className="text-muted-foreground mb-4">{plc.content}</p>
-                        <ul className="list-disc pl-5 space-y-2">
-                            {plc.items.map(item => <li key={item.title}>{item.title}</li>)}
-                        </ul>
-                        <div className="mt-4">
-                            <Button variant="outline" size="sm">{t('content.editSection')}</Button>
-                        </div>
-                    </AccordionContent>
-                </AccordionItem>
-                 <AccordionItem value="safety">
-                    <AccordionTrigger>
-                        <h3 className="text-lg font-semibold flex items-center"><FileText className="mr-2"/> {safety.title}</h3>
-                    </AccordionTrigger>
-                    <AccordionContent className="pl-6">
-                        <p className="text-muted-foreground mb-4">{safety.content}</p>
-                        <ul className="list-disc pl-5 space-y-2">
-                            {safety.items.map(item => <li key={item.title}>{item.title}</li>)}
-                        </ul>
-                         <div className="mt-4">
-                            <Button variant="outline" size="sm">{t('content.editSection')}</Button>
-                        </div>
-                    </AccordionContent>
-                </AccordionItem>
-            </Accordion>
-        </CardContent>
+      <CardHeader className="flex-row items-center justify-between">
+        <div>
+          <CardTitle>{t('content.title')}</CardTitle>
+          <CardDescription>{t('content.description')}</CardDescription>
+        </div>
+        <Dialog open={isSectionFormOpen} onOpenChange={setSectionFormOpen}>
+            <DialogTrigger asChild>
+                <Button size="sm"><PlusCircle className="mr-2" /> {t('content.addSection')}</Button>
+            </DialogTrigger>
+            <DialogContent>
+                <DialogHeader><DialogTitle>{t('content.addSection')}</DialogTitle></DialogHeader>
+                <SectionForm onFormSubmit={() => setSectionFormOpen(false)}/>
+            </DialogContent>
+        </Dialog>
+      </CardHeader>
+      <CardContent>
+        {isLoading ? <Loader2 className="animate-spin h-8 w-8" /> : (
+          <Accordion type="multiple" className="w-full">
+            {sections?.map(section => <SectionItem key={section.id} section={section} />)}
+          </Accordion>
+        )}
+      </CardContent>
     </Card>
   );
 }

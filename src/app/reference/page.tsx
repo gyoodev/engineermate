@@ -1,45 +1,112 @@
 
 'use client';
 
+import { useMemo, useState } from 'react';
+import { useCollection, useFirestore, useMemoFirebase, useUser } from '@/firebase';
+import { collection, query, orderBy, where } from 'firebase/firestore';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { Book, CircuitBoard, Shield, Key, Wrench, Library, FileText, Search } from "lucide-react";
+import { Book, CircuitBoard, Shield, Key, Wrench, Library, FileText, Search, Download, AlertTriangle } from "lucide-react";
+import * as LucideIcons from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslation } from "@/hooks/use-translation";
 import { Input } from "@/components/ui/input";
+import { Loader2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+
+
+function ArticleItem({ article }: { article: any }) {
+    const { user } = useUser();
+
+    return (
+        <AccordionItem value={article.id}>
+            <AccordionTrigger>{article.title}</AccordionTrigger>
+            <AccordionContent className="space-y-4">
+                <p className="whitespace-pre-wrap">{article.content}</p>
+                {article.fileId && (
+                    user ? (
+                        <Button asChild size="sm">
+                            <Link href={`/api/download/${article.fileId}`} target="_blank">
+                                <Download className="mr-2 h-4 w-4"/> Download Document
+                            </Link>
+                        </Button>
+                    ) : (
+                        <Alert variant="destructive">
+                            <AlertTriangle className="h-4 w-4" />
+                            <AlertDescription>
+                                You must be logged in to download documents. <Link href="/login" className="font-bold underline">Login here</Link>.
+                            </AlertDescription>
+                        </Alert>
+                    )
+                )}
+            </AccordionContent>
+        </AccordionItem>
+    )
+}
+
+function ReferenceSectionContent({ section }: { section: any }) {
+    const firestore = useFirestore();
+    const { t } = useTranslation('reference');
+    const [searchTerm, setSearchTerm] = useState('');
+
+    const articlesQuery = useMemoFirebase(() => 
+        firestore ? query(collection(firestore, `reference_sections/${section.id}/articles`), orderBy('order')) : null
+    , [firestore, section.id]);
+    const { data: articles, isLoading } = useCollection(articlesQuery);
+
+    const filteredArticles = useMemo(() => {
+        if (!articles) return [];
+        if (!searchTerm) return articles;
+        return articles.filter(article => 
+            article.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
+            article.content.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+    }, [articles, searchTerm]);
+    
+    if (isLoading) {
+        return <div className="flex justify-center p-8"><Loader2 className="animate-spin h-8 w-8"/></div>
+    }
+    
+    const isSearchable = section.id === 'manuals' || section.id === 'technicals';
+    
+    return (
+        <div>
+            <h2 className="text-2xl font-headline mb-2">{section.name}</h2>
+            <p className="text-muted-foreground mb-4">{section.description}</p>
+            
+            {isSearchable ? (
+                <div className="relative mb-4">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <Input 
+                        placeholder={t(`items.${section.id}.searchPlaceholder`)}
+                        className="pl-10" 
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                </div>
+            ) : null}
+
+            <Accordion type="single" collapsible className="w-full">
+                {filteredArticles.map((item: any) => <ArticleItem key={item.id} article={item} />)}
+            </Accordion>
+        </div>
+    );
+}
 
 export default function ReferencePage() {
   const { t } = useTranslation('reference');
+  const firestore = useFirestore();
+  
+  const sectionsQuery = useMemoFirebase(() => 
+    firestore ? query(collection(firestore, 'reference_sections'), orderBy('order')) : null
+  , [firestore]);
+  const { data: sections, isLoading } = useCollection(sectionsQuery);
 
-  const sections = ['electrical', 'plc', 'safety', 'mechanical', 'manuals', 'technicals'];
-  const icons: { [key: string]: React.ElementType } = {
-    electrical: CircuitBoard,
-    plc: Key,
-    safety: Shield,
-    mechanical: Wrench,
-    manuals: Library,
-    technicals: FileText,
-  };
-
-  const getSectionItems = (section: string) => {
-    // This assumes items are named item1_title, item1_content, etc. in the JSON
-    const items = [];
-    let i = 1;
-    while (true) {
-      const titleKey = `items.${section}.item${i}_title`;
-      const contentKey = `items.${section}.item${i}_content`;
-      const title = t(titleKey);
-      const content = t(contentKey);
-      
-      // If the key is returned, it means the translation was not found.
-      if (title === `reference.${titleKey}` || content === `reference.${contentKey}`) {
-        break;
-      }
-      items.push({ title, content });
-      i++;
-    }
-    return items;
-  };
+  if (isLoading) {
+    return <div className="container mx-auto px-4 py-8 flex justify-center items-center"><Loader2 className="animate-spin h-10 w-10"/></div>
+  }
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -51,39 +118,29 @@ export default function ReferencePage() {
         <PageHeaderDescription>{t('description')}</PageHeaderDescription>
       </PageHeader>
       
-      <Tabs defaultValue="electrical" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-          {sections.map(section => {
-            const Icon = icons[section];
-            return (
-              <TabsTrigger key={section} value={section}>
-                <Icon className="mr-2" /> {t(`tabs.${section}`)}
-              </TabsTrigger>
-            );
-          })}
-        </TabsList>
-        {sections.map(section => (
-          <TabsContent key={section} value={section} className="mt-6">
-            <h2 className="text-2xl font-headline mb-2">{t(`items.${section}.title`)}</h2>
-            <p className="text-muted-foreground mb-4">{t(`items.${section}.content`)}</p>
-            {section === 'manuals' || section === 'technicals' ? (
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input placeholder={t(`items.${section}.searchPlaceholder`)} className="pl-10" />
-              </div>
-            ) : (
-              <Accordion type="single" collapsible className="w-full">
-                {getSectionItems(section).map((item, index) => (
-                  <AccordionItem value={`item-${index}`} key={index}>
-                    <AccordionTrigger>{item.title}</AccordionTrigger>
-                    <AccordionContent><p className="whitespace-pre-wrap">{item.content}</p></AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            )}
-          </TabsContent>
-        ))}
-      </Tabs>
+      {sections && sections.length > 0 ? (
+        <Tabs defaultValue={sections[0].id} className="w-full">
+            <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-6 h-auto">
+            {sections.map(section => {
+                // @ts-ignore
+                const Icon = LucideIcons[section.icon] || FileText;
+                return (
+                <TabsTrigger key={section.id} value={section.id} className="flex-col h-16">
+                    <Icon className="mb-1" /> 
+                    <span className="truncate">{section.name}</span>
+                </TabsTrigger>
+                );
+            })}
+            </TabsList>
+            {sections.map(section => (
+            <TabsContent key={section.id} value={section.id} className="mt-6">
+                <ReferenceSectionContent section={section}/>
+            </TabsContent>
+            ))}
+        </Tabs>
+      ) : (
+        <p className="text-center text-muted-foreground">{t('noContent')}</p>
+      )}
     </div>
   );
 }

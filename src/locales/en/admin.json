@@ -1,3 +1,4 @@
+
 {
     "layout": {
         "adminPanel": "Admin Panel",
@@ -125,8 +126,33 @@
     "content": {
         "title": "Content Management",
         "description": "Manage articles and items in the Reference Library.",
+        "addSection": "Add New Section",
+        "editSection": "Edit Section",
+        "deleteSection": "Delete Section",
+        "sectionName": "Section Name",
+        "sectionDescription": "Section Description",
+        "iconName": "Icon Name (from lucide-react)",
+        "order": "Display Order",
+        "createSection": "Create Section",
+        "saveChanges": "Save Changes",
+        "articles": "Articles",
         "addArticle": "Add New Article",
-        "editSection": "Edit Section"
+        "editArticle": "Edit Article",
+        "articleTitle": "Article Title",
+        "articleContent": "Article Content (Markdown supported)",
+        "createArticle": "Create Article",
+        "attachFile": "Attach Document",
+        "uploadFile": "Upload File",
+        "uploadFileDesc": "Upload a PDF or other document for this article. (Functionality coming soon)",
+        "confirmDelete": "Are you sure you want to delete this? This cannot be undone.",
+        "toast": {
+            "sectionCreated": "Section created successfully.",
+            "sectionUpdated": "Section updated successfully.",
+            "sectionDeleted": "Section has been deleted.",
+            "articleCreated": "Article created successfully.",
+            "articleUpdated": "Article updated successfully.",
+            "articleDeleted": "Article has been deleted."
+        }
     },
     "settings": {
         "title": "Application Settings",

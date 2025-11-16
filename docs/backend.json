@@ -450,6 +450,49 @@
         "createdDate",
         "lastActivityDate"
       ]
+    },
+    "ReferenceSection": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ReferenceSection",
+      "type": "object",
+      "description": "Represents a main category/tab in the reference library.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the section." },
+        "name": { "type": "string", "description": "The display name of the section." },
+        "description": { "type": "string", "description": "A short description of the section's content." },
+        "icon": { "type": "string", "description": "The name of the lucide-react icon to display." },
+        "order": { "type": "number", "description": "The display order of the section." }
+      },
+      "required": ["id", "name", "description", "icon", "order"]
+    },
+    "ReferenceArticle": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ReferenceArticle",
+      "type": "object",
+      "description": "Represents a single article or item within a reference section.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the article." },
+        "title": { "type": "string", "description": "The title of the article." },
+        "content": { "type": "string", "description": "The main content of the article (can be markdown)." },
+        "sectionId": { "type": "string", "description": "The ID of the parent ReferenceSection." },
+        "order": { "type": "number", "description": "The display order of the article within its section." },
+        "fileId": { "type": "string", "description": "Reference to an uploaded file in the 'reference_files' collection." }
+      },
+      "required": ["id", "title", "content", "sectionId", "order"]
+    },
+    "ReferenceFile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ReferenceFile",
+      "type": "object",
+      "description": "Represents a file uploaded for a reference article.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the file, often the Cloud Storage path." },
+        "fileName": { "type": "string", "description": "The original name of the uploaded file." },
+        "fileUrl": { "type": "string", "format": "uri", "description": "The public download URL for the file." },
+        "fileType": { "type": "string", "description": "The MIME type of the file (e.g., 'application/pdf')." },
+        "uploadedDate": { "type": "string", "format": "date-time", "description": "The date the file was uploaded." }
+      },
+      "required": ["id", "fileName", "fileUrl", "fileType", "uploadedDate"]
     }
   },
   "auth": {
@@ -505,6 +548,18 @@
     "/sessions/{sessionId}": {
       "schema": "Session",
       "description": "Stores session data for both registered users and guests."
+    },
+    "/reference_sections/{sectionId}": {
+      "schema": "ReferenceSection",
+      "description": "Stores the main sections/tabs of the reference library."
+    },
+    "/reference_sections/{sectionId}/articles/{articleId}": {
+      "schema": "ReferenceArticle",
+      "description": "Stores individual articles within a reference section."
+    },
+    "/reference_files/{fileId}": {
+      "schema": "ReferenceFile",
+      "description": "Stores metadata about uploaded files for the reference library."
     }
   }
 }

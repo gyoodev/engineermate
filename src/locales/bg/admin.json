@@ -1,3 +1,4 @@
+
 {
     "layout": {
         "adminPanel": "Админ Панел",
@@ -125,8 +126,33 @@
     "content": {
         "title": "Управление на съдържанието",
         "description": "Управлявайте статии и елементи в Справочната библиотека.",
+        "addSection": "Добави нов раздел",
+        "editSection": "Редактирай раздел",
+        "deleteSection": "Изтрий раздел",
+        "sectionName": "Име на раздел",
+        "sectionDescription": "Описание на раздел",
+        "iconName": "Име на икона (от lucide-react)",
+        "order": "Ред на показване",
+        "createSection": "Създай раздел",
+        "saveChanges": "Запази промените",
+        "articles": "Статии",
         "addArticle": "Добави нова статия",
-        "editSection": "Редактирай раздел"
+        "editArticle": "Редактирай статия",
+        "articleTitle": "Заглавие на статия",
+        "articleContent": "Съдържание на статия (поддържа се Markdown)",
+        "createArticle": "Създай статия",
+        "attachFile": "Прикачи документ",
+        "uploadFile": "Качи файл",
+        "uploadFileDesc": "Качете PDF или друг документ за тази статия. (Функционалността предстои скоро)",
+        "confirmDelete": "Сигурни ли сте, че искате да изтриете това? Действието е необратимо.",
+        "toast": {
+            "sectionCreated": "Разделът е създаден успешно.",
+            "sectionUpdated": "Разделът е актуализиран успешно.",
+            "sectionDeleted": "Разделът е изтрит.",
+            "articleCreated": "Статията е създадена успешно.",
+            "articleUpdated": "Статията е актуализирана успешно.",
+            "articleDeleted": "Статията е изтрита."
+        }
     },
     "settings": {
         "title": "Настройки на приложението",
