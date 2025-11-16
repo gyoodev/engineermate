@@ -52,8 +52,7 @@ const iconList = [
 const IconPicker = ({ value, onChange, onOpenChange }: { value?: string, onChange: (value: string) => void, onOpenChange: (open: boolean) => void }) => {
     const { t } = useTranslation('admin');
     const [open, setOpen] = useState(false);
-    // @ts-ignore
-    const SelectedIcon = (value && LucideIcons[value]) ? LucideIcons[value] as React.ElementType : null;
+    const SelectedIcon = value ? ((LucideIcons as any)[value] as React.ElementType) : null;
 
     return (
         <Popover open={open} onOpenChange={(isOpen) => {setOpen(isOpen); onOpenChange(isOpen);}}>
@@ -73,8 +72,7 @@ const IconPicker = ({ value, onChange, onOpenChange }: { value?: string, onChang
                         <CommandEmpty>No icon found.</CommandEmpty>
                         <CommandGroup>
                             {iconList.map((iconName) => {
-                                // @ts-ignore
-                                const Icon = LucideIcons[iconName] as React.ElementType;
+                                const Icon = (LucideIcons as any)[iconName] as React.ElementType;
                                 return (
                                     <CommandItem
                                         key={iconName}
@@ -262,8 +260,8 @@ function SectionItem({ section }: { section: any }) {
        toast({ variant: 'destructive', title: 'Error', description: e.message });
     }
   }
-  // @ts-ignore
-  const SectionIcon = (section.icon && LucideIcons[section.icon]) ? LucideIcons[section.icon] : FileText;
+  
+  const SectionIcon = (section.icon && (LucideIcons as any)[section.icon]) ? (LucideIcons as any)[section.icon] : FileText;
 
 
   return (
