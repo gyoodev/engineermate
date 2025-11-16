@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -143,6 +143,7 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [passwordStrength, setPasswordStrength] = useState(0);
   const auth = useAuth();
   const firestore = useFirestore();
   const router = useRouter();
@@ -155,7 +156,16 @@ export default function RegisterPage() {
     email: z.string().email({ message: t('formErrors.emailInvalid') }),
     password: z
       .string()
-      .min(6, { message: t('formErrors.passwordLength') }),
+      .min(8, { message: "Password must be at least 8 characters." })
+      .refine((password) => /[A-Z]/.test(password), {
+        message: "Password must contain at least one uppercase letter.",
+      })
+      .refine((password) => /[0-9]/.test(password), {
+        message: "Password must contain at least one number.",
+      })
+      .refine((password) => /[^A-Za-z0-9]/.test(password), {
+        message: "Password must contain at least one special character.",
+      }),
     confirmPassword: z.string(),
     workplace: z.string().optional(),
     jobType: z.string({ required_error: t('formErrors.jobTypeRequired') }),
@@ -182,6 +192,25 @@ export default function RegisterPage() {
       acceptTerms: false,
     },
   });
+
+  const passwordValue = form.watch('password');
+
+  useEffect(() => {
+    let score = 0;
+    if (!passwordValue) {
+      setPasswordStrength(0);
+      return;
+    }
+    if (passwordValue.length >= 8) score++;
+    if (/[A-Z]/.test(passwordValue)) score++;
+    if (/[0-9]/.test(passwordValue)) score++;
+    if (/[^A-Za-z0-9]/.test(passwordValue)) score++;
+    
+    if (score <= 1) setPasswordStrength(1);
+    else if (score <= 3) setPasswordStrength(2);
+    else setPasswordStrength(3);
+
+  }, [passwordValue]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setLoading(true);
@@ -221,6 +250,9 @@ export default function RegisterPage() {
       setLoading(false);
     }
   }
+
+  const strengthColors = ['bg-muted', 'bg-red-500', 'bg-yellow-500', 'bg-green-500'];
+  const strengthLabels = ['', 'Weak', 'Medium', 'Strong'];
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
@@ -283,6 +315,16 @@ export default function RegisterPage() {
                         {showPassword ? <EyeOff /> : <Eye />}
                       </Button>
                     </div>
+                    {passwordValue && (
+                      <div className="flex items-center gap-2 mt-2">
+                        <div className="flex-1 h-2 rounded-full bg-muted flex gap-1">
+                          <div className={cn("h-full rounded-full transition-all", strengthColors[passwordStrength >= 1 ? passwordStrength : 0], passwordStrength >= 1 ? 'w-1/3' : 'w-0')}></div>
+                          <div className={cn("h-full rounded-full transition-all", strengthColors[passwordStrength >= 2 ? passwordStrength : 0], passwordStrength >= 2 ? 'w-1/3' : 'w-0')}></div>
+                          <div className={cn("h-full rounded-full transition-all", strengthColors[passwordStrength >= 3 ? passwordStrength : 0], passwordStrength >= 3 ? 'w-1/3' : 'w-0')}></div>
+                        </div>
+                        <span className="text-xs w-16 text-right font-medium text-muted-foreground">{strengthLabels[passwordStrength]}</span>
+                      </div>
+                    )}
                     <FormMessage />
                   </FormItem>
                 )}
@@ -506,6 +548,5 @@ export default function RegisterPage() {
       </Card>
     </div>
   );
-}
 
     
