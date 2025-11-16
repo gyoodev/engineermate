@@ -9,7 +9,8 @@ import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, doc, setDoc, deleteDoc, addDoc, orderBy, query } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, Trash2, Edit, FileText, Upload } from 'lucide-react';
+import { Loader2, PlusCircle, Trash2, Edit, FileText, Upload, ChevronsUpDown, Check } from 'lucide-react';
+import * as LucideIcons from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -17,6 +18,63 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { cn } from '@/lib/utils';
+
+
+const iconList = Object.keys(LucideIcons).filter(key => key !== 'createLucideIcon' && key !== 'icons' && key.match(/^[A-Z]/));
+
+const IconPicker = ({ value, onChange, onOpenChange }: { value?: string, onChange: (value: string) => void, onOpenChange: (open: boolean) => void }) => {
+    const { t } = useTranslation('admin');
+    const [open, setOpen] = useState(false);
+    // @ts-ignore
+    const SelectedIcon = value ? LucideIcons[value] as React.ElementType : null;
+
+    return (
+        <Popover open={open} onOpenChange={(isOpen) => {setOpen(isOpen); onOpenChange(isOpen);}}>
+            <PopoverTrigger asChild>
+                <Button variant="outline" role="combobox" aria-expanded={open} className="w-full justify-between">
+                    <div className="flex items-center gap-2">
+                        {SelectedIcon ? <SelectedIcon className="h-4 w-4" /> : null}
+                        {value || "Select icon..."}
+                    </div>
+                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
+                <Command>
+                    <CommandInput placeholder="Search icons..." />
+                    <CommandList>
+                        <CommandEmpty>No icon found.</CommandEmpty>
+                        <CommandGroup>
+                            {iconList.map((iconName) => {
+                                // @ts-ignore
+                                const Icon = LucideIcons[iconName] as React.ElementType;
+                                return (
+                                    <CommandItem
+                                        key={iconName}
+                                        value={iconName}
+                                        onSelect={(currentValue) => {
+                                            onChange(currentValue === value ? '' : currentValue);
+                                            setOpen(false);
+                                            onOpenChange(false);
+                                        }}
+                                    >
+                                        <Check className={cn("mr-2 h-4 w-4", value === iconName ? "opacity-100" : "opacity-0")} />
+                                        <Icon className="mr-2 h-4 w-4" />
+                                        {iconName}
+                                    </CommandItem>
+                                );
+                            })}
+                        </CommandGroup>
+                    </CommandList>
+                </Command>
+            </PopoverContent>
+        </Popover>
+    );
+}
+
 
 // Schemas
 const sectionSchema = z.object({
@@ -100,11 +158,12 @@ function SectionForm({ section, onFormSubmit }: { section?: any, onFormSubmit: (
   const firestore = useFirestore();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [isIconPickerOpen, setIsIconPickerOpen] = useState(false);
   const isEditMode = !!section;
 
   const form = useForm<z.infer<typeof sectionSchema>>({
     resolver: zodResolver(sectionSchema),
-    defaultValues: section || { name: '', description: '', icon: '', order: 0 },
+    defaultValues: section || { name: '', description: '', icon: 'FileText', order: 0 },
   });
 
   async function onSubmit(values: z.infer<typeof sectionSchema>) {
@@ -133,12 +192,21 @@ function SectionForm({ section, onFormSubmit }: { section?: any, onFormSubmit: (
           <FormItem><FormLabel>{t('content.sectionDescription')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="icon" render={({ field }) => (
-          <FormItem><FormLabel>{t('content.iconName')}</FormLabel><FormControl><Input placeholder="e.g., CircuitBoard" {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('content.iconName')}</FormLabel>
+            <FormControl>
+                <IconPicker 
+                    value={field.value} 
+                    onChange={field.onChange}
+                    onOpenChange={setIsIconPickerOpen}
+                />
+            </FormControl>
+          <FormMessage />
+          </FormItem>
         )} />
         <FormField control={form.control} name="order" render={({ field }) => (
           <FormItem><FormLabel>{t('content.order')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
         )} />
-        <Button type="submit" disabled={loading} className="w-full">
+        <Button type="submit" disabled={loading || isIconPickerOpen} className="w-full">
           {loading ? <Loader2 className="animate-spin" /> : isEditMode ? t('content.saveChanges') : t('content.createSection')}
         </Button>
       </form>
@@ -170,11 +238,13 @@ function SectionItem({ section }: { section: any }) {
        toast({ variant: 'destructive', title: 'Error', description: e.message });
     }
   }
+  // @ts-ignore
+  const SectionIcon = LucideIcons[section.icon] || FileText;
 
   return (
     <AccordionItem value={section.id}>
       <AccordionTrigger className="hover:no-underline">
-        <h3 className="text-lg font-semibold flex items-center"><FileText className="mr-2" /> {section.name}</h3>
+        <h3 className="text-lg font-semibold flex items-center"><SectionIcon className="mr-2" /> {section.name}</h3>
       </AccordionTrigger>
       <AccordionContent className="pl-6 space-y-4">
         <p className="text-muted-foreground">{section.description}</p>
@@ -261,3 +331,4 @@ export default function AdminContentPage() {
     </Card>
   );
 }
+
