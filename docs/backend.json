@@ -414,6 +414,42 @@
         "endDate": { "type": "string", "format": "date-time", "description": "The end date of the current subscription period." }
       },
       "required": ["id", "userId", "planId", "status", "startDate", "endDate"]
+    },
+    "Session": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Session",
+      "type": "object",
+      "description": "Represents a user or guest session in the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Session entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the logged-in user, if applicable. Null for guest sessions."
+        },
+        "isGuest": {
+          "type": "boolean",
+          "description": "True if the session belongs to a guest, false for a registered user."
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the session was initiated."
+        },
+        "lastActivityDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp of the last recorded activity for this session."
+        }
+      },
+      "required": [
+        "id",
+        "isGuest",
+        "createdDate",
+        "lastActivityDate"
+      ]
     }
   },
   "auth": {
@@ -465,6 +501,10 @@
     "/subscriptions/{subscriptionId}": {
       "schema": "Subscription",
       "description": "Stores user subscription information."
+    },
+    "/sessions/{sessionId}": {
+      "schema": "Session",
+      "description": "Stores session data for both registered users and guests."
     }
   }
 }

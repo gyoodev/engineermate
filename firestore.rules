@@ -225,5 +225,19 @@ service cloud.firestore {
         allow update: if isExistingOwner(resource.data.userId);
         allow delete: if false;
       }
+      
+    /**
+     * @description Rules for user and guest sessions.
+     * @path /sessions/{sessionId}
+     * @allow (create) Anyone can create a session document.
+     * @principle Allows tracking of both guest and logged-in user activity.
+     */
+    match /sessions/{sessionId} {
+      allow get: if false;
+      allow list: if false;
+      allow create: if request.resource.data.id == sessionId;
+      allow update: if false;
+      allow delete: if false;
+    }
   }
 }
