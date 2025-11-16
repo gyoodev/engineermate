@@ -54,7 +54,7 @@ service cloud.firestore {
      * @description Checks if the authenticated user has the 'admin' role.
      */
     function isAdmin() {
-        return false;
+        return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roleId == 'admin';
     }
 
     /**
@@ -66,11 +66,11 @@ service cloud.firestore {
      * @principle Enforces document ownership for writes, restricts read access to the owner.
      */
     match /users/{userId} {
-      allow get: if isOwner(userId);
-      allow list: if false;
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
       allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      allow delete: if isExistingOwner(userId);
+      allow update: if isOwner(userId) || isAdmin();
+      allow delete: if isOwner(userId) || isAdmin();
     }
 
     /**
@@ -116,8 +116,8 @@ service cloud.firestore {
         allow get: if true;
         allow list: if true;
         allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-        allow update: if isExistingOwner(resource.data.authorId);
-        allow delete: if isExistingOwner(resource.data.authorId);
+        allow update: if isExistingOwner(resource.data.authorId) || isAdmin();
+        allow delete: if isExistingOwner(resource.data.authorId) || isAdmin();
     }
 
     /**
@@ -132,8 +132,8 @@ service cloud.firestore {
       allow get: if true;
       allow list: if true;
       allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      allow update: if isExistingOwner(resource.data.authorId);
-      allow delete: if isExistingOwner(resource.data.authorId);
+      allow update: if isExistingOwner(resource.data.authorId) || isAdmin();
+      allow delete: if isExistingOwner(resource.data.authorId) || isAdmin();
     }
 
     /**
@@ -146,9 +146,9 @@ service cloud.firestore {
     match /thread_categories/{categoryId} {
       allow get: if true;
       allow list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
     }
 
     /**
@@ -163,8 +163,8 @@ service cloud.firestore {
       allow get: if isAdmin();
       allow list: if isAdmin();
       allow create: if isSignedIn() && request.resource.data.reporterId == request.auth.uid;
-      allow update: if false;
-      allow delete: if false;
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
     }
 
     /**
@@ -178,7 +178,7 @@ service cloud.firestore {
       allow get: if true;
       allow list: if false;
       allow create: if false;
-      allow update: if false;
+      allow update: if isAdmin();
       allow delete: if false;
     }
 
@@ -192,8 +192,8 @@ service cloud.firestore {
     match /calculator_settings/{toolId} {
       allow get: if true;
       allow list: if true;
-      allow create: if false;
-      allow update: if false;
+      allow create: if isAdmin();
+      allow update: if isAdmin();
       allow delete: if false;
     }
 
@@ -204,10 +204,10 @@ service cloud.firestore {
        * @deny (create) No one can create payment info through the client.
        */
       match /payments/{paymentId} {
-        allow get: if isSignedIn() && resource.data.userId == request.auth.uid;
-        allow list: if false;
-        allow create: if false;
-        allow update: if false;
+        allow get: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
+        allow list: if isAdmin();
+        allow create: if isAdmin();
+        allow update: if isAdmin();
         allow delete: if false;
       }
 
@@ -220,10 +220,10 @@ service cloud.firestore {
        * @deny (create) No one can create subscription info through the client.
        */
       match /subscriptions/{subscriptionId} {
-        allow get: if isSignedIn() && resource.data.userId == request.auth.uid;
-        allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
-        allow create: if false;
-        allow update: if isExistingOwner(resource.data.userId);
+        allow get: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
+        allow list: if isAdmin();
+        allow create: if isAdmin();
+        allow update: if (isExistingOwner(resource.data.userId)) || isAdmin();
         allow delete: if false;
       }
       
