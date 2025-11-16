@@ -129,6 +129,7 @@
         "addSection": "Add New Section",
         "editSection": "Edit Section",
         "deleteSection": "Delete Section",
+        "seedContent": "Seed Content",
         "sectionName": "Section Name",
         "sectionDescription": "Section Description",
         "iconName": "Icon Name (from lucide-react)",

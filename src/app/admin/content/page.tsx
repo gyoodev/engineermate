@@ -387,7 +387,7 @@ export default function AdminContentPage() {
             {sections && sections.length === 0 && !isLoading && (
                  <Button size="sm" variant="outline" onClick={seedInitialContent} disabled={isSeeding}>
                     {isSeeding ? <Loader2 className="mr-2 animate-spin"/> : <DatabaseZap className="mr-2" />} 
-                    Seed Content
+                    {t('content.seedContent')}
                  </Button>
             )}
             <Dialog open={isSectionFormOpen} onOpenChange={setSectionFormOpen}>

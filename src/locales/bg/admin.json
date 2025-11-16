@@ -129,6 +129,7 @@
         "addSection": "Добави нов раздел",
         "editSection": "Редактирай раздел",
         "deleteSection": "Изтрий раздел",
+        "seedContent": "Зареди съдържание",
         "sectionName": "Име на раздел",
         "sectionDescription": "Описание на раздел",
         "iconName": "Име на икона (от lucide-react)",
