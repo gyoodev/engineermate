@@ -119,10 +119,10 @@ const roleColorMap: { [key: string]: string } = {
 };
 
 const roleNameMap: { [key: string]: string } = {
-  user: 'User',
-  'mate+': 'Mate+',
-  moderator: 'Moderator',
-  admin: 'Admin',
+    user: 'User',
+    'mate+': 'Mate+',
+    moderator: 'Moderator',
+    admin: 'Admin',
 };
 
 const roleIconMap: { [key: string]: React.ElementType } = {
@@ -150,7 +150,7 @@ function CommentItem({ comment, threadId }: { comment: any, threadId: string }) 
     const authorName = user && author ? (author.name || t('thread.loadingUser')) : 'EngineerMate_User';
     const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : UserIcon;
     const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
-    const roleName = user && author ? t(`thread.${author.roleId}Role`) : t('thread.memberRole');
+    const roleName = user && author ? t(`thread.${author.roleId.replace('+', '')}Role`) : t('thread.memberRole');
 
 
     if (isLoading && user) {

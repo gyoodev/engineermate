@@ -57,8 +57,9 @@
         "likeSuccess": "Thread liked!",
         "views": "Views",
         "userRole": "User",
-        "mate+Role": "Mate+",
+        "mateRole": "Mate+",
         "adminRole": "Admin",
+        "moderatorRole": "Moderator",
         "memberRole": "Member",
         "replying": "Replying...",
         "reportDialog": {

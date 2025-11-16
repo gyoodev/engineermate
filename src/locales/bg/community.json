@@ -57,8 +57,9 @@
         "likeSuccess": "Темата е харесана!",
         "views": "Преглеждания",
         "userRole": "Потребител",
-        "mate+Role": "Mate+",
+        "mateRole": "Mate+",
         "adminRole": "Админ",
+        "moderatorRole": "Модератор",
         "memberRole": "Член",
         "replying": "Отговаряне...",
         "reportDialog": {
