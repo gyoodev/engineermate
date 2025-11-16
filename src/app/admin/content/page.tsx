@@ -9,7 +9,7 @@ import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, doc, setDoc, deleteDoc, writeBatch, orderBy, query } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, Trash2, Edit, FileText, Upload, ChevronsUpDown, Check, DatabaseZap } from 'lucide-react';
+import { Loader2, PlusCircle, Trash2, Edit, FileText, Upload, ChevronsUpDown, Check, DatabaseZap, Cpu, Shield, Wrench, Book, Library } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -46,7 +46,7 @@ const iconList = [
   "Table", "Tag", "Target", "Terminal", "Thermometer", "ThumbsUp", "Timer", "ToggleLeft",
   "Tool", "Train", "Trash", "TrendingUp", "Triangle", "Truck", "Tv", "Type", "Umbrella",
   "Underline", "Unlock", "Upload", "User", "Users", "Video", "Volume", "Wallet",
-  "Watch", "Wifi", "Wind", "Wrench", "X", "Youtube", "Zap"
+  "Watch", "Wifi", "Wind", "Wrench", "X", "Youtube", "Zap", "Cpu"
 ];
 
 
@@ -74,6 +74,7 @@ const IconPicker = ({ value, onChange, onOpenChange }: { value?: string, onChang
                         <CommandGroup>
                             {iconList.map((iconName) => {
                                 const Icon = (LucideIcons as any)[iconName] as React.ElementType;
+                                if (!Icon) return null;
                                 return (
                                     <CommandItem
                                         key={iconName}
@@ -85,7 +86,7 @@ const IconPicker = ({ value, onChange, onOpenChange }: { value?: string, onChang
                                         }}
                                     >
                                         <Check className={cn("mr-2 h-4 w-4", value === iconName ? "opacity-100" : "opacity-0")} />
-                                        {Icon ? <Icon className="mr-2 h-4 w-4" /> : null}
+                                        <Icon className="mr-2 h-4 w-4" />
                                         {iconName}
                                     </CommandItem>
                                 );
@@ -343,7 +344,7 @@ export default function AdminContentPage() {
       { id: 'technicals', name: 'Technicals Center', description: 'Access a searchable database of technical datasheets and specifications.', icon: 'Library', order: 6 },
     ];
     
-    const initialArticles = {
+    const initialArticles: { [key: string]: any[] } = {
         'electrical': [
             { id: 'electrical-symbols', title: 'Electrical Symbols', content: 'Common electrical symbols used in schematics.', order: 1 },
             { id: 'motor-starter-wiring', title: 'Motor Starter Wiring Diagrams', content: 'Wiring diagrams for DOL, Star-Delta, and other common starters.', order: 2 },
@@ -410,3 +411,5 @@ export default function AdminContentPage() {
     </Card>
   );
 }
+
+    
