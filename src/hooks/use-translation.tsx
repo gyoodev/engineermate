@@ -2,6 +2,8 @@
 'use client';
 
 import * as React from 'react';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc, updateDoc } from 'firebase/firestore';
 
 const LanguageContext = React.createContext<{
   language: string;
@@ -24,20 +26,37 @@ async function loadTranslations(lang: string, namespace: string) {
   return loadedTranslations[key];
 }
 
+interface LanguageProviderProps {
+    children: React.ReactNode;
+    userProfile: any; 
+}
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+export function LanguageProvider({ children, userProfile }: LanguageProviderProps) {
   const [language, setLanguageState] = React.useState('en');
+  const { user } = useUser();
+  const firestore = useFirestore();
 
   React.useEffect(() => {
     const storedLang = localStorage.getItem('language');
-    if (storedLang) {
+    if (userProfile?.language) {
+        setLanguageState(userProfile.language);
+    } else if (storedLang) {
       setLanguageState(storedLang);
     }
-  }, []);
+  }, [userProfile]);
   
-  const setLanguage = (lang: string) => {
+  const setLanguage = async (lang: string) => {
     localStorage.setItem('language', lang);
     setLanguageState(lang);
+
+    if (user && firestore) {
+      try {
+        const userDocRef = doc(firestore, 'users', user.uid);
+        await updateDoc(userDocRef, { language: lang });
+      } catch (error) {
+        console.error("Could not save language preference:", error);
+      }
+    }
   };
 
   return (

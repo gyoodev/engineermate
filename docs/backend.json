@@ -43,6 +43,11 @@
         "roleId": {
           "type": "string",
           "description": "The ID of the user's role (e.g., 'user', 'mateplus', 'admin')."
+        },
+        "language": {
+            "type": "string",
+            "description": "The user's preferred language code (e.g., 'en', 'bg').",
+            "enum": ["en", "bg"]
         }
       },
       "required": [

@@ -1,11 +1,10 @@
 
 import type { Metadata } from 'next';
 import './globals.css';
-import { AppLayout } from '@/components/app-layout';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
-import { LanguageProvider } from '@/hooks/use-translation';
 import { Analytics } from '@vercel/analytics/react';
+import React from 'react';
 
 export const metadata: Metadata = {
   title: 'EngineerMate',
@@ -25,13 +24,9 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet" />
       </head>
       <body>
-          <LanguageProvider>
-            <FirebaseClientProvider>
-              <AppLayout>
-                {children}
-              </AppLayout>
-            </FirebaseClientProvider>
-          </LanguageProvider>
+          <FirebaseClientProvider>
+            {children}
+          </FirebaseClientProvider>
         <Toaster />
         <Analytics />
       </body>
