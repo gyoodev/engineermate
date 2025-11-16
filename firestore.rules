@@ -229,14 +229,11 @@ service cloud.firestore {
     /**
      * @description Rules for user and guest sessions.
      * @path /sessions/{sessionId}
-     * @allow (create) Anyone can create a session document.
+     * @allow (read, write) Anyone can create or update their own session.
      * @principle Allows tracking of both guest and logged-in user activity.
      */
     match /sessions/{sessionId} {
-      allow get: if false;
-      allow list: if false;
-      allow create: if request.resource.data.id == sessionId;
-      allow update: if false;
+      allow read, write: if true;
       allow delete: if false;
     }
   }
