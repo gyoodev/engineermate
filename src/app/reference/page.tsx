@@ -2,20 +2,23 @@
 'use client';
 
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { Book, CircuitBoard, Shield, Key, Wrench } from "lucide-react";
+import { Book, CircuitBoard, Shield, Key, Wrench, Library, FileText, Search } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTranslation } from "@/hooks/use-translation";
+import { Input } from "@/components/ui/input";
 
 export default function ReferencePage() {
   const { t } = useTranslation('reference');
 
-  const sections = ['electrical', 'plc', 'safety', 'mechanical'];
+  const sections = ['electrical', 'plc', 'safety', 'mechanical', 'manuals', 'technicals'];
   const icons: { [key: string]: React.ElementType } = {
     electrical: CircuitBoard,
     plc: Key,
     safety: Shield,
     mechanical: Wrench,
+    manuals: Library,
+    technicals: FileText,
   };
 
   const getSectionItems = (section: string) => {
@@ -49,7 +52,7 @@ export default function ReferencePage() {
       </PageHeader>
       
       <Tabs defaultValue="electrical" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
           {sections.map(section => {
             const Icon = icons[section];
             return (
@@ -63,14 +66,21 @@ export default function ReferencePage() {
           <TabsContent key={section} value={section} className="mt-6">
             <h2 className="text-2xl font-headline mb-2">{t(`items.${section}.title`)}</h2>
             <p className="text-muted-foreground mb-4">{t(`items.${section}.content`)}</p>
-            <Accordion type="single" collapsible className="w-full">
-              {getSectionItems(section).map((item, index) => (
-                <AccordionItem value={`item-${index}`} key={index}>
-                  <AccordionTrigger>{item.title}</AccordionTrigger>
-                  <AccordionContent><p className="whitespace-pre-wrap">{item.content}</p></AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            {section === 'manuals' || section === 'technicals' ? (
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input placeholder={t(`items.${section}.searchPlaceholder`)} className="pl-10" />
+              </div>
+            ) : (
+              <Accordion type="single" collapsible className="w-full">
+                {getSectionItems(section).map((item, index) => (
+                  <AccordionItem value={`item-${index}`} key={index}>
+                    <AccordionTrigger>{item.title}</AccordionTrigger>
+                    <AccordionContent><p className="whitespace-pre-wrap">{item.content}</p></AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            )}
           </TabsContent>
         ))}
       </Tabs>

@@ -1,3 +1,4 @@
+
 {
     "title": "Reference Library",
     "description": "A collection of essential engineering data, schematics, and procedures.",
@@ -5,7 +6,9 @@
         "electrical": "Electrical",
         "plc": "PLC",
         "safety": "Safety",
-        "mechanical": "Mechanical"
+        "mechanical": "Mechanical",
+        "manuals": "Manuals Center",
+        "technicals": "Technicals Center"
     },
     "items": {
         "electrical": {
@@ -47,6 +50,16 @@
             "item2_content": "Tables for cylindrical roller bearing radial internal clearance values (CN, C3, C4) based on bearing bore diameter.",
             "item3_title": "Standard V-Belt Cross-Sections",
             "item3_content": "A visual guide and dimension table for standard V-belt profiles (e.g., Z, A, B, C, SPZ, SPA, SPB)."
+        },
+        "manuals": {
+            "title": "Manuals Center",
+            "content": "Find and search through technical manuals for a wide range of equipment.",
+            "searchPlaceholder": "Search manuals by model or manufacturer..."
+        },
+        "technicals": {
+            "title": "Technicals Center",
+            "content": "Access a searchable database of technical datasheets and specifications.",
+            "searchPlaceholder": "Search datasheets by part number..."
         }
     }
 }
