@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, isValidElement, ComponentType } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -23,7 +23,15 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { cn } from '@/lib/utils';
 
 
-const iconList = Object.keys(LucideIcons).filter(key => key !== 'createLucideIcon' && key !== 'icons' && key.match(/^[A-Z]/));
+const iconList = Object.entries(LucideIcons)
+  .filter(([key, value]) => 
+    typeof value === 'function' && 
+    key[0] === key[0].toUpperCase() && 
+    key !== 'createLucideIcon' && 
+    key !== 'icons'
+  )
+  .map(([key]) => key);
+
 
 const IconPicker = ({ value, onChange, onOpenChange }: { value?: string, onChange: (value: string) => void, onOpenChange: (open: boolean) => void }) => {
     const { t } = useTranslation('admin');
@@ -331,4 +339,3 @@ export default function AdminContentPage() {
     </Card>
   );
 }
-
