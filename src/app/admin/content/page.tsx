@@ -6,10 +6,10 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, doc, setDoc, deleteDoc, addDoc, orderBy, query } from 'firebase/firestore';
+import { collection, doc, setDoc, deleteDoc, writeBatch, orderBy, query } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, Trash2, Edit, FileText, Upload, ChevronsUpDown, Check } from 'lucide-react';
+import { Loader2, PlusCircle, Trash2, Edit, FileText, Upload, ChevronsUpDown, Check, DatabaseZap } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -49,6 +49,7 @@ const iconList = [
   "Watch", "Wifi", "Wind", "Wrench", "X", "Youtube", "Zap"
 ];
 
+
 const IconPicker = ({ value, onChange, onOpenChange }: { value?: string, onChange: (value: string) => void, onOpenChange: (open: boolean) => void }) => {
     const { t } = useTranslation('admin');
     const [open, setOpen] = useState(false);
@@ -84,7 +85,7 @@ const IconPicker = ({ value, onChange, onOpenChange }: { value?: string, onChang
                                         }}
                                     >
                                         <Check className={cn("mr-2 h-4 w-4", value === iconName ? "opacity-100" : "opacity-0")} />
-                                        <Icon className="mr-2 h-4 w-4" />
+                                        {Icon ? <Icon className="mr-2 h-4 w-4" /> : null}
                                         {iconName}
                                     </CommandItem>
                                 );
@@ -320,12 +321,59 @@ function SectionItem({ section }: { section: any }) {
 export default function AdminContentPage() {
   const { t } = useTranslation('admin');
   const firestore = useFirestore();
+  const { toast } = useToast();
   const [isSectionFormOpen, setSectionFormOpen] = useState(false);
+  const [isSeeding, setIsSeeding] = useState(false);
 
   const sectionsQuery = useMemoFirebase(() => 
     firestore ? query(collection(firestore, 'reference_sections'), orderBy('order')) : null
   , [firestore]);
   const { data: sections, isLoading } = useCollection(sectionsQuery);
+
+  const seedInitialContent = async () => {
+    if (!firestore) return;
+    setIsSeeding(true);
+
+    const initialSections = [
+      { id: 'electrical', name: 'Electrical', description: 'Fundamental concepts, formulas, and data for electrical engineers.', icon: 'CircuitBoard', order: 1 },
+      { id: 'plc', name: 'PLC', description: 'Core concepts for understanding and programming PLCs.', icon: 'Cpu', order: 2 },
+      { id: 'safety', name: 'Safety', description: 'Critical safety guidelines for working with electrical equipment.', icon: 'Shield', order: 3 },
+      { id: 'mechanical', name: 'Mechanical', description: 'Charts and data for mechanical maintenance tasks.', icon: 'Wrench', order: 4 },
+      { id: 'manuals', name: 'Manuals Center', description: 'Find and search through technical manuals for a wide range of equipment.', icon: 'Book', order: 5 },
+      { id: 'technicals', name: 'Technicals Center', description: 'Access a searchable database of technical datasheets and specifications.', icon: 'Library', order: 6 },
+    ];
+    
+    const initialArticles = {
+        'electrical': [
+            { id: 'electrical-symbols', title: 'Electrical Symbols', content: 'Common electrical symbols used in schematics.', order: 1 },
+            { id: 'motor-starter-wiring', title: 'Motor Starter Wiring Diagrams', content: 'Wiring diagrams for DOL, Star-Delta, and other common starters.', order: 2 },
+            { id: 'fuse-breaker-charts', title: 'Fuse & Breaker Sizing Charts', content: 'Reference charts for selecting appropriate protection devices.', order: 3 },
+        ]
+    };
+
+    try {
+      const batch = writeBatch(firestore);
+
+      initialSections.forEach(section => {
+        const sectionRef = doc(firestore, 'reference_sections', section.id);
+        batch.set(sectionRef, section);
+      });
+      
+       Object.entries(initialArticles).forEach(([sectionId, articles]) => {
+          articles.forEach(article => {
+            const articleRef = doc(firestore, `reference_sections/${sectionId}/articles`, article.id);
+            batch.set(articleRef, { ...article, sectionId });
+          })
+       });
+
+      await batch.commit();
+      toast({ title: "Content Seeded", description: "The initial reference library content has been added." });
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: "Seeding Failed", description: error.message });
+    } finally {
+      setIsSeeding(false);
+    }
+  };
 
   return (
     <Card>
@@ -334,15 +382,23 @@ export default function AdminContentPage() {
           <CardTitle>{t('content.title')}</CardTitle>
           <CardDescription>{t('content.description')}</CardDescription>
         </div>
-        <Dialog open={isSectionFormOpen} onOpenChange={setSectionFormOpen}>
-            <DialogTrigger asChild>
-                <Button size="sm"><PlusCircle className="mr-2" /> {t('content.addSection')}</Button>
-            </DialogTrigger>
-            <DialogContent>
-                <DialogHeader><DialogTitle>{t('content.addSection')}</DialogTitle></DialogHeader>
-                <SectionForm onFormSubmit={() => setSectionFormOpen(false)}/>
-            </DialogContent>
-        </Dialog>
+        <div className="flex gap-2">
+            {sections && sections.length === 0 && !isLoading && (
+                 <Button size="sm" variant="outline" onClick={seedInitialContent} disabled={isSeeding}>
+                    {isSeeding ? <Loader2 className="mr-2 animate-spin"/> : <DatabaseZap className="mr-2" />} 
+                    Seed Content
+                 </Button>
+            )}
+            <Dialog open={isSectionFormOpen} onOpenChange={setSectionFormOpen}>
+                <DialogTrigger asChild>
+                    <Button size="sm"><PlusCircle className="mr-2" /> {t('content.addSection')}</Button>
+                </DialogTrigger>
+                <DialogContent>
+                    <DialogHeader><DialogTitle>{t('content.addSection')}</DialogTitle></DialogHeader>
+                    <SectionForm onFormSubmit={() => setSectionFormOpen(false)}/>
+                </DialogContent>
+            </Dialog>
+        </div>
       </CardHeader>
       <CardContent>
         {isLoading ? <Loader2 className="animate-spin h-8 w-8" /> : (
