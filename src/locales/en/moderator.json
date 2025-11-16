@@ -1,0 +1,54 @@
+
+{
+    "layout": {
+        "title": "Moderator Panel",
+        "description": "Manage community content and user interactions.",
+        "accessDenied": "Access Denied",
+        "accessDeniedDescription": "You do not have permission to view this page. Please contact an administrator if you believe this is an error.",
+        "goToDashboard": "Go to Dashboard",
+        "nav": {
+            "reports": "Content Reports",
+            "warnings": "User Warnings"
+        }
+    },
+    "reports": {
+        "title": "Reported Content",
+        "description": "Review and manage user-submitted reports for community threads and comments.",
+        "deletedUser": "Deleted User",
+        "unknownUser": "Unknown User",
+        "table": {
+            "content": "Content",
+            "type": "Type",
+            "reason": "Reason",
+            "reporter": "Reporter",
+            "date": "Date",
+            "status": "Status"
+        },
+        "actions": {
+            "title": "Actions",
+            "viewContent": "View Content",
+            "resolve": "Mark as Resolved"
+        },
+        "noReports": "No pending or resolved reports found.",
+        "errorLoadingTitle": "Error Loading Reports",
+        "errorLoadingDescription": "There was an issue fetching the reports. Please try again later.",
+        "toast": {
+            "resolveSuccessTitle": "Report Resolved",
+            "resolveSuccessDescription": "The report has been marked as resolved.",
+            "resolveErrorTitle": "Error Resolving Report"
+        }
+    },
+    "warnings": {
+        "title": "User Warning History",
+        "description": "A log of all warnings issued to users by the moderation team.",
+        "unknownUser": "Unknown User",
+        "noWarnings": "No warnings have been issued yet.",
+        "table": {
+            "user": "User Warned",
+            "moderator": "Issued By",
+            "reason": "Reason",
+            "date": "Date Issued",
+            "relatedContent": "Related Content"
+        }
+    }
+}

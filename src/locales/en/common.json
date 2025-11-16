@@ -12,6 +12,7 @@
     "toggleSidebar": "Toggle Sidebar",
     "maintenanceBanner": "Site is currently in maintenance mode. Some features may be unavailable.",
     "adminPanel": "Admin Panel",
+    "moderatorPanel": "Moderator Panel",
     "subscription": "Subscription",
     "logoutToast": {
       "title": "Logged Out",

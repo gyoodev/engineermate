@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from './ui/button';
-import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info, Crown } from 'lucide-react';
+import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info, Crown, ShieldQuestion } from 'lucide-react';
 import { SidebarNav } from './sidebar-nav';
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
@@ -97,6 +97,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const { data: appSettings } = useDoc(appSettingsRef);
 
   const isAdmin = userProfile?.roleId === 'admin';
+  const isModerator = userProfile?.roleId === 'moderator';
 
   const handleLogout = async () => {
     try {
@@ -146,6 +147,16 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                         <Shield className="w-10 h-10" />
                         <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
                             <span className="font-medium">{t('adminPanel')}</span>
+                        </div>
+                    </Button>
+                </Link>
+              )}
+               {(isModerator && !isAdmin) && (
+                 <Link href="/moderator" className="w-full">
+                    <Button variant={pathname.startsWith('/moderator') ? 'default' : 'ghost'} className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
+                        <ShieldQuestion className="w-10 h-10" />
+                        <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
+                            <span className="font-medium">{t('moderatorPanel')}</span>
                         </div>
                     </Button>
                 </Link>

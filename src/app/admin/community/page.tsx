@@ -395,131 +395,6 @@ function ThreadManager() {
     )
 }
 
-function ReportManager() {
-    const firestore = useFirestore();
-    const { t } = useTranslation('admin');
-    const { toast } = useToast();
-    const { user } = useUser();
-
-    // Check if the user has admin rights.
-    const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
-    const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
-    const hasAccess = userProfile?.roleId === 'admin' || userProfile?.roleId === 'moderator';
-
-    // The query depends on the user being an admin.
-    const reportsQuery = useMemoFirebase(() => {
-        if (!firestore || !hasAccess) return null;
-        return query(collection(firestore, 'reports'), orderBy('createdDate', 'desc'));
-    }, [firestore, hasAccess]);
-
-    const { data: reports, isLoading, error } = useCollection(reportsQuery);
-
-    const handleResolveReport = async (reportId: string) => {
-        if (!firestore) return;
-        try {
-            await updateDoc(doc(firestore, 'reports', reportId), { status: 'resolved' });
-            toast({ title: t('community.toast.report.resolveSuccessTitle'), description: t('community.toast.report.resolveSuccessDescription') });
-        } catch (error: any) {
-            toast({ variant: 'destructive', title: t('community.toast.report.resolveErrorTitle'), description: error.message });
-        }
-    };
-    
-    // Loading state for permission check
-    if (isProfileLoading) {
-        return <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
-    }
-    
-    // If not an admin, show a permission denied message.
-    if (!hasAccess) {
-         return (
-            <Alert variant="destructive">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>{t('community.permissionDenied.title')}</AlertTitle>
-                <AlertDescription>{t('community.permissionDenied.description')}</AlertDescription>
-            </Alert>
-        );
-    }
-    
-     // If there's an error fetching reports after confirming admin status.
-    if (error) {
-        return (
-            <Alert variant="destructive">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>{t('community.reports.errorLoadingTitle')}</AlertTitle>
-                <AlertDescription>{t('community.reports.errorLoadingDescription')}</AlertDescription>
-            </Alert>
-        );
-    }
-
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle>{t('community.reports.title')}</CardTitle>
-                <CardDescription>{t('community.reports.description')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-                {isLoading ? (
-                    <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
-                ) : (
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>{t('community.reports.table.content')}</TableHead>
-                                <TableHead>{t('community.reports.table.type')}</TableHead>
-                                <TableHead>{t('community.reports.table.reason')}</TableHead>
-                                <TableHead>{t('community.reports.table.reporter')}</TableHead>
-                                <TableHead>{t('community.reports.table.date')}</TableHead>
-                                <TableHead>{t('community.reports.table.status')}</TableHead>
-                                <TableHead><span className="sr-only">{t('community.actions')}</span></TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {reports && reports.length > 0 ? (
-                                reports.map(report => (
-                                <TableRow key={report.id}>
-                                    <TableCell className="font-medium">
-                                        <Button variant="link" asChild className="p-0 h-auto">
-                                            <Link href={`/community/${report.threadId}`} target="_blank">{report.contentId}</Link>
-                                        </Button>
-                                    </TableCell>
-                                    <TableCell><Badge variant="secondary">{report.type}</Badge></TableCell>
-                                    <TableCell className="max-w-xs truncate">{report.reason}</TableCell>
-                                    <TableCell><AuthorCell authorId={report.reporterId} /></TableCell>
-                                    <TableCell>{report.createdDate ? new Date(report.createdDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
-                                    <TableCell><Badge variant={report.status === 'resolved' ? 'default' : 'destructive'}>{report.status}</Badge></TableCell>
-                                    <TableCell className="text-right">
-                                         <DropdownMenu>
-                                            <DropdownMenuTrigger asChild>
-                                                <Button variant="ghost" size="icon"><MoreHorizontal /></Button>
-                                            </DropdownMenuTrigger>
-                                            <DropdownMenuContent>
-                                                <DropdownMenuItem asChild><Link href={`/community/${report.threadId}`} target="_blank"><Eye className="mr-2" />{t('community.reports.actions.viewContent')}</Link></DropdownMenuItem>
-                                                {report.status === 'pending' && (
-                                                    <DropdownMenuItem onClick={() => handleResolveReport(report.id)}>
-                                                        <CheckCircle className="mr-2" />
-                                                        {t('community.reports.actions.resolve')}
-                                                    </DropdownMenuItem>
-                                                )}
-                                            </DropdownMenuContent>
-                                         </DropdownMenu>
-                                    </TableCell>
-                                </TableRow>
-                            ))
-                            ) : (
-                                <TableRow>
-                                    <TableCell colSpan={7} className="h-24 text-center">
-                                        {t('community.reports.noReports')}
-                                    </TableCell>
-                                </TableRow>
-                            )}
-                        </TableBody>
-                    </Table>
-                )}
-            </CardContent>
-        </Card>
-    );
-}
-
 export default function AdminCommunityPage() {
   const { t } = useTranslation('admin');
   return (
@@ -527,16 +402,12 @@ export default function AdminCommunityPage() {
         <TabsList>
             <TabsTrigger value="categories">{t('community.categories')}</TabsTrigger>
             <TabsTrigger value="threads">{t('community.threads')}</TabsTrigger>
-            <TabsTrigger value="reports"><Flag className="mr-2"/>{t('community.reports.tabTitle')}</TabsTrigger>
         </TabsList>
         <TabsContent value="categories" className="mt-4">
             <CategoryManager />
         </TabsContent>
         <TabsContent value="threads" className="mt-4">
             <ThreadManager />
-        </TabsContent>
-        <TabsContent value="reports" className="mt-4">
-            <ReportManager />
         </TabsContent>
     </Tabs>
   );

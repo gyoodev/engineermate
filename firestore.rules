@@ -99,6 +99,14 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    /**
+      * @description Rules for listing warnings across all users (for moderators).
+      * This allows a collection group query on 'warnings'.
+      */
+    match /{path=**}/warnings/{warningId} {
+      allow get, list: if isAdmin() || isModerator();
+    }
+
 
     /**
      * @description Rules for user roles (read-only).

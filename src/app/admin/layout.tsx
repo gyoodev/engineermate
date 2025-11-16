@@ -15,7 +15,7 @@ import { useTranslation } from '@/hooks/use-translation';
 const adminNavLinks = [
   { href: '/admin', label: 'overview', icon: Shield, adminOnly: false },
   { href: '/admin/users', label: 'users', icon: Users, adminOnly: true },
-  { href: '/admin/community', label: 'community', icon: MessageSquare, adminOnly: false },
+  { href: '/admin/community', label: 'community', icon: MessageSquare, adminOnly: true },
   { href: '/admin/content', label: 'content', icon: Library, adminOnly: true },
   { href: '/admin/settings', label: 'settings', icon: Settings, adminOnly: true },
   { href: '/admin/tools', label: 'tools', icon: Wrench, adminOnly: true },
@@ -33,7 +33,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
   
-  const hasAccess = userProfile?.roleId === 'admin' || userProfile?.roleId === 'moderator';
+  const hasAccess = userProfile?.roleId === 'admin';
   const isAdmin = userProfile?.roleId === 'admin';
 
   if (isUserLoading || isProfileLoading) {

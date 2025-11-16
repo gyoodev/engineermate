@@ -12,6 +12,7 @@
     "toggleSidebar": "Превключи страничната лента",
     "maintenanceBanner": "Сайтът е в режим на поддръжка. Някои функции може да не са налични.",
     "adminPanel": "Админ Панел",
+    "moderatorPanel": "Модераторски панел",
     "subscription": "Абонамент",
     "logoutToast": {
       "title": "Успешен изход",
