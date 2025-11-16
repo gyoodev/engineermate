@@ -252,7 +252,7 @@ export default function RegisterPage() {
   }
 
   const strengthColors = ['bg-muted', 'bg-red-500', 'bg-yellow-500', 'bg-green-500'];
-  const strengthLabels = ['', 'Weak', 'Medium', 'Strong'];
+  const strengthLabels = ['', t('passwordStrength.weak'), t('passwordStrength.medium'), t('passwordStrength.strong')];
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">

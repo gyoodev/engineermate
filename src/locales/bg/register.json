@@ -47,7 +47,7 @@
     "formErrors": {
         "nameRequired": "Името е задължително.",
         "emailInvalid": "Моля, въведете валиден имейл.",
-        "passwordLength": "Паролата трябва да е поне 6 знака.",
+        "passwordLength": "Паролата трябва да е поне 8 знака.",
         "passwordsMismatch": "Паролите не съвпадат.",
         "jobTypeRequired": "Моля, изберете типа си работа.",
         "areaRequired": "Моля, изберете вашата област на експертиза.",
@@ -60,5 +60,10 @@
         "successDescription": "Добре дошли в EngineerMate! Вече можете да влезете.",
         "errorTitle": "Регистрацията е неуспешна",
         "errorDescription": "Възникна неочаквана грешка. Моля, опитайте отново."
+    },
+    "passwordStrength": {
+        "weak": "Слаба",
+        "medium": "Средна",
+        "strong": "Силна"
     }
 }

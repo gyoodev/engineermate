@@ -47,7 +47,7 @@
     "formErrors": {
         "nameRequired": "Name is required.",
         "emailInvalid": "Please enter a valid email.",
-        "passwordLength": "Password must be at least 6 characters.",
+        "passwordLength": "Password must be at least 8 characters.",
         "passwordsMismatch": "Passwords do not match.",
         "jobTypeRequired": "Please select your job type.",
         "areaRequired": "Please select your area of expertise.",
@@ -60,5 +60,10 @@
         "successDescription": "Welcome to EngineerMate! You can now log in.",
         "errorTitle": "Registration Failed",
         "errorDescription": "An unexpected error occurred. Please try again."
+    },
+    "passwordStrength": {
+        "weak": "Weak",
+        "medium": "Medium",
+        "strong": "Strong"
     }
 }
