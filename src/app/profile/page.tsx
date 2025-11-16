@@ -293,17 +293,20 @@ function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: any, on
 const roleIconMap: { [key: string]: React.ElementType } = {
   user: Star,
   'mate+': Crown,
+  moderator: ShieldCheck,
   admin: ShieldCheck,
 };
 
 const roleNameMap: { [key: string]: string } = {
   user: 'User',
   'mate+': 'Mate+',
+  moderator: 'Moderator',
   admin: 'Admin',
 };
 
 const roleColorMap: { [key: string]: string } = {
   'mate+': 'text-role-mateplus',
+  moderator: 'text-primary',
   admin: 'text-destructive',
 };
 
@@ -390,7 +393,7 @@ export default function ProfilePage() {
               </Avatar>
               <h2 className={cn("text-2xl font-bold font-headline", roleColorClass)}>{userProfile.name}</h2>
               <p className="text-muted-foreground">{userProfile.email}</p>
-              <Badge variant={userProfile.roleId === 'admin' ? 'destructive' : 'default'} className={cn("mt-2", userProfile.roleId === 'mate+' && 'bg-role-mateplus text-white hover:bg-role-mateplus/90')}>
+              <Badge variant={userProfile.roleId === 'admin' ? 'destructive' : 'default'} className={cn("mt-2", userProfile.roleId === 'mate+' && 'bg-role-mateplus text-white hover:bg-role-mateplus/90', userProfile.roleId === 'moderator' && 'bg-primary text-primary-foreground hover:bg-primary/90')}>
                 <RoleIcon className="w-3 h-3 mr-1" />
                 {roleNameMap[userProfile.roleId] || 'User'}
               </Badge>

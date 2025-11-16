@@ -404,13 +404,13 @@ function ReportManager() {
     // Check if the user has admin rights.
     const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
     const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
-    const isAdmin = userProfile?.roleId === 'admin';
+    const hasAccess = userProfile?.roleId === 'admin' || userProfile?.roleId === 'moderator';
 
     // The query depends on the user being an admin.
     const reportsQuery = useMemoFirebase(() => {
-        if (!firestore || !isAdmin) return null;
+        if (!firestore || !hasAccess) return null;
         return query(collection(firestore, 'reports'), orderBy('createdDate', 'desc'));
-    }, [firestore, isAdmin]);
+    }, [firestore, hasAccess]);
 
     const { data: reports, isLoading, error } = useCollection(reportsQuery);
 
@@ -430,7 +430,7 @@ function ReportManager() {
     }
     
     // If not an admin, show a permission denied message.
-    if (!isAdmin) {
+    if (!hasAccess) {
          return (
             <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />

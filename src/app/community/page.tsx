@@ -243,12 +243,14 @@ function CategoryCard({ category, subCategories, threads, threadCounts }: { cate
 
 const roleColorMap: { [key: string]: string } = {
   'mate+': 'text-role-mateplus',
+  moderator: 'text-primary',
   admin: 'text-destructive',
 };
 
 const roleIconMap: { [key: string]: React.ElementType } = {
   user: Star,
   'mate+': Crown,
+  moderator: ShieldCheck,
   admin: ShieldCheck,
 };
 

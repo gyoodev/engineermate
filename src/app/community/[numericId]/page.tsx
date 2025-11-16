@@ -114,18 +114,21 @@ function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { cont
 
 const roleColorMap: { [key: string]: string } = {
   'mate+': 'text-role-mateplus',
+  moderator: 'text-primary',
   admin: 'text-destructive',
 };
 
 const roleNameMap: { [key: string]: string } = {
   user: 'User',
   'mate+': 'Mate+',
+  moderator: 'Moderator',
   admin: 'Admin',
 };
 
 const roleIconMap: { [key: string]: React.ElementType } = {
   user: Star,
   'mate+': Crown,
+  moderator: ShieldCheck,
   admin: ShieldCheck,
 };
 
