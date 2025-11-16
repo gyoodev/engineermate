@@ -1,8 +1,9 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
 import { useFirestore, useUser } from '@/firebase';
-import { doc, setDoc, serverTimestamp, getDoc } from 'firebase/firestore';
+import { doc, setDoc, serverTimestamp, getDoc, collection } from 'firebase/firestore';
 import { useToast } from './use-toast';
 import { useTranslation } from './use-translation';
 
