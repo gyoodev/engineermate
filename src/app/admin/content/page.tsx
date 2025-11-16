@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useState, useMemo, isValidElement, ComponentType } from 'react';
@@ -188,7 +187,7 @@ function ArticleForm({ article, sectionId, onFormSubmit }: { article?: any, sect
           </FormItem>
         )} />
         <FormField control={form.control} name="order" render={({ field }) => (
-          <FormItem><FormLabel>{t('content.order')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('content.order')}</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? 0} /></FormControl><FormMessage /></FormItem>
         )} />
         <div className="space-y-2">
             <FormLabel>{t('content.attachFile')}</FormLabel>
@@ -287,7 +286,7 @@ function SectionForm({ section, onFormSubmit }: { section?: any, onFormSubmit: (
           </FormItem>
         )} />
         <FormField control={form.control} name="order" render={({ field }) => (
-          <FormItem><FormLabel>{t('content.order')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>{t('content.order')}</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? 0} /></FormControl><FormMessage /></FormItem>
         )} />
         <Button type="submit" disabled={loading || isIconPickerOpen} className="w-full">
           {loading ? <Loader2 className="animate-spin" /> : isEditMode ? t('content.saveChanges') : t('content.createSection')}
@@ -437,12 +436,12 @@ export default function AdminContentPage() {
 
   return (
     <Card>
-      <CardHeader className="flex-row items-center justify-between">
+      <CardHeader>
         <div>
           <CardTitle>{t('content.title')}</CardTitle>
           <CardDescription>{t('content.description')}</CardDescription>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 pt-4">
             {sections && sections.length === 0 && !isLoading && (
                  <Button size="sm" variant="outline" onClick={seedInitialContent} disabled={isSeeding}>
                     {isSeeding ? <Loader2 className="mr-2 animate-spin"/> : <DatabaseZap className="mr-2" />} 
@@ -471,3 +470,7 @@ export default function AdminContentPage() {
   );
 }
 
+
+    
+
+    
