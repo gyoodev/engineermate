@@ -458,8 +458,24 @@
       "description": "Represents a main category/tab in the reference library.",
       "properties": {
         "id": { "type": "string", "description": "Unique identifier for the section." },
-        "name": { "type": "string", "description": "The display name of the section." },
-        "description": { "type": "string", "description": "A short description of the section's content." },
+        "name": { 
+            "type": "object", 
+            "description": "The translated display name of the section.",
+            "properties": {
+                "en": { "type": "string" },
+                "bg": { "type": "string" }
+            },
+            "required": ["en", "bg"]
+        },
+        "description": { 
+            "type": "object", 
+            "description": "A short, translated description of the section's content.",
+            "properties": {
+                "en": { "type": "string" },
+                "bg": { "type": "string" }
+            },
+            "required": ["en", "bg"]
+        },
         "icon": { "type": "string", "description": "The name of the lucide-react icon to display." },
         "order": { "type": "number", "description": "The display order of the section." }
       },
@@ -472,8 +488,24 @@
       "description": "Represents a single article or item within a reference section.",
       "properties": {
         "id": { "type": "string", "description": "Unique identifier for the article." },
-        "title": { "type": "string", "description": "The title of the article." },
-        "content": { "type": "string", "description": "The main content of the article (can be markdown)." },
+        "title": { 
+            "type": "object", 
+            "description": "The translated title of the article.",
+            "properties": {
+                "en": { "type": "string" },
+                "bg": { "type": "string" }
+            },
+            "required": ["en", "bg"]
+        },
+        "content": { 
+            "type": "object", 
+            "description": "The translated main content of the article (can be markdown).",
+            "properties": {
+                "en": { "type": "string" },
+                "bg": { "type": "string" }
+            },
+            "required": ["en", "bg"]
+        },
         "sectionId": { "type": "string", "description": "The ID of the parent ReferenceSection." },
         "order": { "type": "number", "description": "The display order of the article within its section." },
         "fileId": { "type": "string", "description": "Reference to an uploaded file in the 'reference_files' collection." }

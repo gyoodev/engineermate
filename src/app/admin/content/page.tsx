@@ -9,7 +9,7 @@ import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, doc, setDoc, deleteDoc, writeBatch, orderBy, query } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, Trash2, Edit, FileText, Upload, ChevronsUpDown, Check, DatabaseZap, Cpu, Shield, Wrench, Book, Library } from 'lucide-react';
+import { Loader2, PlusCircle, Trash2, Edit, FileText, Upload, ChevronsUpDown, Check, DatabaseZap, Cpu, Shield, Wrench, Book, Library, Activity, Airplay, AlarmClock, AlertCircle, AlertOctagon, AlertTriangle, Archive, ArrowDown, ArrowUp, Award, Axe, Banknote, Battery, Beaker, Bell, Bike, Binary, Bookmark, Briefcase, Brush, Bug, Building, Bus, Calculator, Calendar, Camera, Car, Cast, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircuitBoard, Clipboard, Clock, Cloud, Code, Cog, Compass, Component, Contact, CreditCard, Crown, Database, Download, Droplet, ExternalLink, Eye, Factory, File, Film, Filter, Flag, Flame, Flashlight, Folder, Fuel, FunctionSquare, Gauge, Gem, Gift, GitBranch, Globe, GraduationCap, Grid, Hammer, HardDrive, HardHat, Heart, HelpCircle, Home, Image, Inbox, Info, Key, Keyboard, Landmark, Layers, Layout, LifeBuoy, Lightbulb, Link, List, Lock, LogIn, LogOut, Mail, Map, MapPin, Maximize, Menu, MessageCircle, Mic, Minimize, Monitor, Moon, MoreHorizontal, MousePointer, Move, Music, Navigation, Newspaper, Package, Palette, Paperclip, Pause, Pen, Pencil, Percent, Phone, PieChart, Pin, Play, Plug, Plus, Power, Printer, Puzzle, QrCode, Quote, Radio, Recycle, RefreshCcw, Reply, Rocket, Rss, Save, Scale, Scan, Scissors, Search, Send, Server, Settings, Share, Sheet, Ship, ShoppingCart, Signal, Siren, Sliders, Smartphone, Speaker, Star, Sun, SwitchCamera, Table, Tag, Target, Terminal, Thermometer, ThumbsUp, Timer, ToggleLeft, Tool, Train, Trash, TrendingUp, Triangle, Truck, Tv, Type, Umbrella, Underline, Unlock, User, Users, Video, Volume, Wallet, Watch, Wifi, Wind, X, Youtube, Zap } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -21,6 +21,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { cn } from '@/lib/utils';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 
 const iconList = [
@@ -35,7 +36,7 @@ const iconList = [
   "FunctionSquare", "Gauge", "Gem", "Gift", "GitBranch", "Globe", "GraduationCap",
   "Grid", "Hammer", "HardDrive", "HardHat", "Heart", "HelpCircle", "Home", "Image",
   "Inbox", "Info", "Key", "Keyboard", "Landmark", "Layers", "Layout", "Library", "LifeBuoy",
-  "Lightbulb", "Link", "List", "Loader", "Lock", "LogIn", "LogOut", "Mail", "Map",
+  "Lightbulb", "Link", "List", "Loader2", "Lock", "LogIn", "LogOut", "Mail", "Map",
   "MapPin", "Maximize", "Menu", "MessageCircle", "Mic", "Minimize", "Monitor", "Moon",
   "MoreHorizontal", "MousePointer", "Move", "Music", "Navigation", "Newspaper", "Package",
   "Palette", "Paperclip", "Pause", "Pen", "Pencil", "Percent", "Phone", "PieChart",
@@ -48,7 +49,6 @@ const iconList = [
   "Underline", "Unlock", "Upload", "User", "Users", "Video", "Volume", "Wallet",
   "Watch", "Wifi", "Wind", "Wrench", "X", "Youtube", "Zap", "Cpu"
 ];
-
 
 const IconPicker = ({ value, onChange, onOpenChange }: { value?: string, onChange: (value: string) => void, onOpenChange: (open: boolean) => void }) => {
     const { t } = useTranslation('admin');
@@ -99,18 +99,19 @@ const IconPicker = ({ value, onChange, onOpenChange }: { value?: string, onChang
     );
 }
 
+const translatedObjectSchema = z.object({ en: z.string().min(1), bg: z.string().min(1) });
 
 // Schemas
 const sectionSchema = z.object({
-  name: z.string().min(2),
-  description: z.string().min(10),
+  name: translatedObjectSchema,
+  description: translatedObjectSchema,
   icon: z.string().min(2),
   order: z.coerce.number(),
 });
 
 const articleSchema = z.object({
-  title: z.string().min(3),
-  content: z.string().min(10),
+  title: translatedObjectSchema,
+  content: translatedObjectSchema,
   order: z.coerce.number(),
   fileId: z.string().optional(),
 });
@@ -126,7 +127,11 @@ function ArticleForm({ article, sectionId, onFormSubmit }: { article?: any, sect
 
   const form = useForm<z.infer<typeof articleSchema>>({
     resolver: zodResolver(articleSchema),
-    defaultValues: article || { title: '', content: '', order: 0 },
+    defaultValues: article || { 
+        title: { en: '', bg: '' }, 
+        content: { en: '', bg: '' }, 
+        order: 0 
+    },
   });
 
   async function onSubmit(values: z.infer<typeof articleSchema>) {
@@ -134,14 +139,10 @@ function ArticleForm({ article, sectionId, onFormSubmit }: { article?: any, sect
     setLoading(true);
     try {
       const collectionPath = `reference_sections/${sectionId}/articles`;
-      if (isEditMode) {
-        await setDoc(doc(firestore, collectionPath, article.id), values);
-        toast({ title: t('content.toast.articleUpdated') });
-      } else {
-        const id = values.title.toLowerCase().replace(/\s+/g, '-');
-        await setDoc(doc(firestore, collectionPath, id), { ...values, id, sectionId });
-        toast({ title: t('content.toast.articleCreated') });
-      }
+      const id = isEditMode ? article.id : values.title.en.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+
+      await setDoc(doc(firestore, collectionPath, id), { ...values, id, sectionId }, { merge: true });
+      toast({ title: isEditMode ? t('content.toast.articleUpdated') : t('content.toast.articleCreated') });
       onFormSubmit();
     } catch (e: any) {
       toast({ variant: 'destructive', title: 'Error', description: e.message });
@@ -153,11 +154,31 @@ function ArticleForm({ article, sectionId, onFormSubmit }: { article?: any, sect
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        <FormField control={form.control} name="title" render={({ field }) => (
-          <FormItem><FormLabel>{t('content.articleTitle')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+        <FormField control={form.control} name="title" render={() => (
+          <FormItem>
+            <FormLabel>{t('content.articleTitle')}</FormLabel>
+            <div className="grid grid-cols-2 gap-2">
+                <FormField control={form.control} name="title.en" render={({ field }) => (
+                    <FormItem><FormLabel className="text-xs text-muted-foreground">EN</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                 <FormField control={form.control} name="title.bg" render={({ field }) => (
+                    <FormItem><FormLabel className="text-xs text-muted-foreground">BG</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+            </div>
+          </FormItem>
         )} />
-        <FormField control={form.control} name="content" render={({ field }) => (
-          <FormItem><FormLabel>{t('content.articleContent')}</FormLabel><FormControl><Textarea rows={8} {...field} /></FormControl><FormMessage /></FormItem>
+         <FormField control={form.control} name="content" render={() => (
+          <FormItem>
+            <FormLabel>{t('content.articleContent')}</FormLabel>
+             <div className="grid grid-cols-2 gap-2">
+                <FormField control={form.control} name="content.en" render={({ field }) => (
+                    <FormItem><FormLabel className="text-xs text-muted-foreground">EN</FormLabel><FormControl><Textarea rows={8} {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                 <FormField control={form.control} name="content.bg" render={({ field }) => (
+                    <FormItem><FormLabel className="text-xs text-muted-foreground">BG</FormLabel><FormControl><Textarea rows={8} {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+            </div>
+          </FormItem>
         )} />
         <FormField control={form.control} name="order" render={({ field }) => (
           <FormItem><FormLabel>{t('content.order')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
@@ -187,16 +208,21 @@ function SectionForm({ section, onFormSubmit }: { section?: any, onFormSubmit: (
 
   const form = useForm<z.infer<typeof sectionSchema>>({
     resolver: zodResolver(sectionSchema),
-    defaultValues: section || { name: '', description: '', icon: 'FileText', order: 0 },
+    defaultValues: section || { 
+        name: { en: '', bg: '' }, 
+        description: { en: '', bg: '' }, 
+        icon: 'FileText', 
+        order: 0 
+    },
   });
 
   async function onSubmit(values: z.infer<typeof sectionSchema>) {
     if (!firestore) return;
     setLoading(true);
     try {
-      const id = values.name.toLowerCase().replace(/\s+/g, '-');
-      const docRef = doc(firestore, 'reference_sections', isEditMode ? section.id : id);
-      await setDoc(docRef, { ...values, id: isEditMode ? section.id : id });
+      const id = isEditMode ? section.id : values.name.en.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+      const docRef = doc(firestore, 'reference_sections', id);
+      await setDoc(docRef, { ...values, id }, { merge: true });
       toast({ title: isEditMode ? t('content.toast.sectionUpdated') : t('content.toast.sectionCreated') });
       onFormSubmit();
     } catch (e: any) {
@@ -209,11 +235,31 @@ function SectionForm({ section, onFormSubmit }: { section?: any, onFormSubmit: (
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        <FormField control={form.control} name="name" render={({ field }) => (
-          <FormItem><FormLabel>{t('content.sectionName')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+        <FormField control={form.control} name="name" render={() => (
+          <FormItem>
+            <FormLabel>{t('content.sectionName')}</FormLabel>
+            <div className="grid grid-cols-2 gap-2">
+                <FormField control={form.control} name="name.en" render={({ field }) => (
+                    <FormItem><FormLabel className="text-xs text-muted-foreground">EN</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                 <FormField control={form.control} name="name.bg" render={({ field }) => (
+                    <FormItem><FormLabel className="text-xs text-muted-foreground">BG</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+            </div>
+          </FormItem>
         )} />
-        <FormField control={form.control} name="description" render={({ field }) => (
-          <FormItem><FormLabel>{t('content.sectionDescription')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+        <FormField control={form.control} name="description" render={() => (
+          <FormItem>
+            <FormLabel>{t('content.sectionDescription')}</FormLabel>
+            <div className="grid grid-cols-2 gap-2">
+                <FormField control={form.control} name="description.en" render={({ field }) => (
+                    <FormItem><FormLabel className="text-xs text-muted-foreground">EN</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                 <FormField control={form.control} name="description.bg" render={({ field }) => (
+                    <FormItem><FormLabel className="text-xs text-muted-foreground">BG</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+            </div>
+          </FormItem>
         )} />
         <FormField control={form.control} name="icon" render={({ field }) => (
           <FormItem><FormLabel>{t('content.iconName')}</FormLabel>
@@ -241,7 +287,7 @@ function SectionForm({ section, onFormSubmit }: { section?: any, onFormSubmit: (
 // Section Item
 function SectionItem({ section }: { section: any }) {
   const firestore = useFirestore();
-  const { t } = useTranslation('admin');
+  const { t, lang } = useTranslation('admin');
   const { toast } = useToast();
 
   const articlesQuery = useMemoFirebase(() => 
@@ -269,10 +315,10 @@ function SectionItem({ section }: { section: any }) {
   return (
     <AccordionItem value={section.id}>
       <AccordionTrigger className="hover:no-underline">
-        <h3 className="text-lg font-semibold flex items-center"><SectionIcon className="mr-2" /> {section.name}</h3>
+        <h3 className="text-lg font-semibold flex items-center"><SectionIcon className="mr-2" /> {section.name[lang] || section.name['en']}</h3>
       </AccordionTrigger>
       <AccordionContent className="pl-6 space-y-4">
-        <p className="text-muted-foreground">{section.description}</p>
+        <p className="text-muted-foreground">{section.description[lang] || section.description['en']}</p>
         <div className="flex gap-2">
             <Dialog open={isSectionFormOpen} onOpenChange={setSectionFormOpen}>
                 <DialogTrigger asChild><Button variant="outline" size="sm">{t('content.editSection')}</Button></DialogTrigger>
@@ -303,7 +349,7 @@ function SectionItem({ section }: { section: any }) {
                 <ul className="space-y-2">
                   {articles?.map(article => (
                     <li key={article.id} className="flex justify-between items-center p-2 rounded hover:bg-muted">
-                      <span>{article.title}</span>
+                      <span>{article.title[lang] || article.title['en']}</span>
                       <div className="flex gap-2">
                         <Button variant="ghost" size="icon" onClick={() => { setSelectedArticle(article); setArticleFormOpen(true); }}><Edit className="w-4 h-4"/></Button>
                         <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => deleteItem(`reference_sections/${section.id}/articles/${article.id}`, 'article')}><Trash2 className="w-4 h-4"/></Button>
@@ -336,19 +382,19 @@ export default function AdminContentPage() {
     setIsSeeding(true);
 
     const initialSections = [
-      { id: 'electrical', name: 'Electrical', description: 'Fundamental concepts, formulas, and data for electrical engineers.', icon: 'CircuitBoard', order: 1 },
-      { id: 'plc', name: 'PLC', description: 'Core concepts for understanding and programming PLCs.', icon: 'Cpu', order: 2 },
-      { id: 'safety', name: 'Safety', description: 'Critical safety guidelines for working with electrical equipment.', icon: 'Shield', order: 3 },
-      { id: 'mechanical', name: 'Mechanical', description: 'Charts and data for mechanical maintenance tasks.', icon: 'Wrench', order: 4 },
-      { id: 'manuals', name: 'Manuals Center', description: 'Find and search through technical manuals for a wide range of equipment.', icon: 'Book', order: 5 },
-      { id: 'technicals', name: 'Technicals Center', description: 'Access a searchable database of technical datasheets and specifications.', icon: 'Library', order: 6 },
+      { id: 'electrical', name: {en: 'Electrical', bg: 'Електро'}, description: {en: 'Fundamental concepts, formulas, and data for electrical engineers.', bg: 'Основни концепции, формули и данни за електроинженери.'}, icon: 'CircuitBoard', order: 1 },
+      { id: 'plc', name: {en: 'PLC', bg: 'ПЛК'}, description: {en: 'Core concepts for understanding and programming PLCs.', bg: 'Основни концепции за разбиране и програмиране на ПЛК.'}, icon: 'Cpu', order: 2 },
+      { id: 'safety', name: {en: 'Safety', bg: 'Безопасност'}, description: {en: 'Critical safety guidelines for working with electrical equipment.', bg: 'Критични указания за безопасност при работа с електрическо оборудване.'}, icon: 'Shield', order: 3 },
+      { id: 'mechanical', name: {en: 'Mechanical', bg: 'Механика'}, description: {en: 'Charts and data for mechanical maintenance tasks.', bg: 'Таблици и данни за задачи по механична поддръжка.'}, icon: 'Wrench', order: 4 },
+      { id: 'manuals', name: {en: 'Manuals Center', bg: 'Център за ръководства'}, description: {en: 'Find and search through technical manuals for a wide range of equipment.', bg: 'Намерете и търсете в технически ръководства за широк спектър от оборудване.'}, icon: 'Book', order: 5 },
+      { id: 'technicals', name: {en: 'Technicals Center', bg: 'Технически център'}, description: {en: 'Access a searchable database of technical datasheets and specifications.', bg: 'Достъп до база данни с технически спецификации и характеристики с възможност за търсене.'}, icon: 'Library', order: 6 },
     ];
     
     const initialArticles: { [key: string]: any[] } = {
         'electrical': [
-            { id: 'electrical-symbols', title: 'Electrical Symbols', content: 'Common electrical symbols used in schematics.', order: 1 },
-            { id: 'motor-starter-wiring', title: 'Motor Starter Wiring Diagrams', content: 'Wiring diagrams for DOL, Star-Delta, and other common starters.', order: 2 },
-            { id: 'fuse-breaker-charts', title: 'Fuse & Breaker Sizing Charts', content: 'Reference charts for selecting appropriate protection devices.', order: 3 },
+            { id: 'electrical-symbols', title: {en: 'Electrical Symbols', bg: 'Електрически символи'}, content: {en: 'Common electrical symbols used in schematics.', bg: 'Често използвани електрически символи в схеми.'}, order: 1 },
+            { id: 'motor-starter-wiring', title: {en: 'Motor Starter Wiring Diagrams', bg: 'Схеми на свързване на пускатели за двигатели'}, content: {en: 'Wiring diagrams for DOL, Star-Delta, and other common starters.', bg: 'Схеми на свързване за директно пускане, звезда-триъгълник и други често срещани пускатели.'}, order: 2 },
+            { id: 'fuse-breaker-charts', title: {en: 'Fuse & Breaker Sizing Charts', bg: 'Таблици за оразмеряване на предпазители и прекъсвачи'}, content: {en: 'Reference charts for selecting appropriate protection devices.', bg: 'Справочни таблици за избор на подходящи защитни устройства.'}, order: 3 },
         ]
     };
 
@@ -411,5 +457,3 @@ export default function AdminContentPage() {
     </Card>
   );
 }
-
-    

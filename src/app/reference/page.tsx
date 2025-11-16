@@ -19,12 +19,13 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 
 function ArticleItem({ article }: { article: any }) {
     const { user } = useUser();
+    const { lang } = useTranslation('reference');
 
     return (
         <AccordionItem value={article.id}>
-            <AccordionTrigger>{article.title}</AccordionTrigger>
+            <AccordionTrigger>{article.title[lang] || article.title['en']}</AccordionTrigger>
             <AccordionContent className="space-y-4">
-                <p className="whitespace-pre-wrap">{article.content}</p>
+                <p className="whitespace-pre-wrap">{article.content[lang] || article.content['en']}</p>
                 {article.fileId && (
                     user ? (
                         <Button asChild size="sm">
@@ -48,7 +49,7 @@ function ArticleItem({ article }: { article: any }) {
 
 function ReferenceSectionContent({ section }: { section: any }) {
     const firestore = useFirestore();
-    const { t } = useTranslation('reference');
+    const { t, lang } = useTranslation('reference');
     const [searchTerm, setSearchTerm] = useState('');
 
     const articlesQuery = useMemoFirebase(() => 
@@ -60,10 +61,10 @@ function ReferenceSectionContent({ section }: { section: any }) {
         if (!articles) return [];
         if (!searchTerm) return articles;
         return articles.filter(article => 
-            article.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
-            article.content.toLowerCase().includes(searchTerm.toLowerCase())
+            (article.title[lang] || article.title['en']).toLowerCase().includes(searchTerm.toLowerCase()) || 
+            (article.content[lang] || article.content['en']).toLowerCase().includes(searchTerm.toLowerCase())
         );
-    }, [articles, searchTerm]);
+    }, [articles, searchTerm, lang]);
     
     if (isLoading) {
         return <div className="flex justify-center p-8"><Loader2 className="animate-spin h-8 w-8"/></div>
@@ -73,8 +74,8 @@ function ReferenceSectionContent({ section }: { section: any }) {
     
     return (
         <div>
-            <h2 className="text-2xl font-headline mb-2">{section.name}</h2>
-            <p className="text-muted-foreground mb-4">{section.description}</p>
+            <h2 className="text-2xl font-headline mb-2">{section.name[lang] || section.name['en']}</h2>
+            <p className="text-muted-foreground mb-4">{section.description[lang] || section.description['en']}</p>
             
             {isSearchable ? (
                 <div className="relative mb-4">
@@ -96,7 +97,7 @@ function ReferenceSectionContent({ section }: { section: any }) {
 }
 
 export default function ReferencePage() {
-  const { t } = useTranslation('reference');
+  const { t, lang } = useTranslation('reference');
   const firestore = useFirestore();
   
   const sectionsQuery = useMemoFirebase(() => 
@@ -122,12 +123,11 @@ export default function ReferencePage() {
         <Tabs defaultValue={sections[0].id} className="w-full">
             <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-6 h-auto">
             {sections.map(section => {
-                // @ts-ignore
-                const Icon = LucideIcons[section.icon] || FileText;
+                const Icon = (LucideIcons as any)[section.icon] || FileText;
                 return (
                 <TabsTrigger key={section.id} value={section.id} className="flex-col h-16">
                     <Icon className="mb-1" /> 
-                    <span className="truncate">{section.name}</span>
+                    <span className="truncate">{section.name[lang] || section.name['en']}</span>
                 </TabsTrigger>
                 );
             })}
