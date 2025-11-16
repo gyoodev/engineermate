@@ -23,14 +23,9 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { cn } from '@/lib/utils';
 
 
-const iconList = Object.entries(LucideIcons)
-  .filter(([key, value]) => 
-    typeof value === 'function' && 
-    key[0] === key[0].toUpperCase() && 
-    key !== 'createLucideIcon' && 
-    key !== 'icons'
-  )
-  .map(([key]) => key);
+const iconList = Object.keys(LucideIcons).filter(
+  (key) => key[0] === key[0].toUpperCase() && key !== 'createLucideIcon' && key !== 'icons'
+);
 
 
 const IconPicker = ({ value, onChange, onOpenChange }: { value?: string, onChange: (value: string) => void, onOpenChange: (open: boolean) => void }) => {
