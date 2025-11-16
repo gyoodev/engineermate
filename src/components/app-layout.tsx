@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -18,7 +17,7 @@ import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info, Crown } from 'luci
 import { SidebarNav } from './sidebar-nav';
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
-import { doc, setDoc, increment, getDoc, Timestamp } from 'firebase/firestore';
+import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter, usePathname } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
@@ -28,7 +27,12 @@ import { cn } from '@/lib/utils';
 import React, { useEffect } from 'react';
 import { AnimatedCodeIcon } from './animated-code-icon';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { useSession } from '@/hooks/use-session';
 
+function SessionManager() {
+    useSession(); // Initialize and manage the user session
+    return null; // This component renders nothing.
+}
 
 function AppLogo() {
   return (
@@ -113,6 +117,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <SidebarProvider>
+      <SessionManager />
       <Sidebar>
         <SidebarHeader className="border-b border-sidebar-border">
           <div className="flex items-center justify-between p-1">

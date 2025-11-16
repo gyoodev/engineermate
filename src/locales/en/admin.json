@@ -19,7 +19,19 @@
     },
     "overview": {
         "permissionDenied": "Permission Denied",
-        "permissionDeniedDescription": "You must be an administrator to view this page."
+        "permissionDeniedDescription": "You must be an administrator to view this page.",
+        "activeUsers": "Active Users Online",
+        "activeUsersDescription": "Users active in the last 5 minutes.",
+        "welcome": "Welcome, {{name}}!",
+        "hubDescription": "This is your central hub for managing the EngineerMate application. Use the navigation on the left to access different sections:",
+        "hubNav": {
+            "users": "Search for and manage user accounts and roles.",
+            "community": "Manage discussion categories, moderate threads, and review user reports.",
+            "content": "Add or edit articles in the Reference Library.",
+            "settings": "Configure global site settings, such as the site name and maintenance mode.",
+            "tools": "Access administrative tools like enabling/disabling calculators.",
+            "payments": "View and manage all payment transactions and user subscriptions."
+        }
     },
     "community": {
         "categories": "Categories",
