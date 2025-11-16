@@ -24,7 +24,7 @@ import { cn } from '@/lib/utils';
 
 
 const iconList = Object.keys(LucideIcons).filter(
-  (key) => typeof LucideIcons[key as keyof typeof LucideIcons] === 'object' && key[0] === key[0].toUpperCase()
+  (key) => typeof LucideIcons[key as keyof typeof LucideIcons] !== 'function' && key !== 'createLucideIcon' && key !== 'icons'
 );
 
 
