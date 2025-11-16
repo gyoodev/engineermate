@@ -22,11 +22,13 @@ import { doc, setDoc, increment, getDoc, Timestamp } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter, usePathname } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
-import { useTranslation } from '@/hooks/use-translation';
+import { useTranslation, useLanguage } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { cn } from '@/lib/utils';
 import React, { useEffect } from 'react';
 import { AnimatedCodeIcon } from './animated-code-icon';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+
 
 function AppLogo() {
   return (
@@ -82,6 +84,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const { t } = useTranslation('common');
+  const { language, setLanguage } = useLanguage();
 
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile } = useDoc(userProfileRef);
@@ -197,8 +200,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           {children}
         </main>
         <footer className="p-6 border-t">
-          <div className="container mx-auto flex flex-col sm:flex-row justify-center items-center text-center text-sm text-muted-foreground gap-4">
-            <p className="order-last sm:order-first">&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>
+          <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center text-center text-sm text-muted-foreground gap-4">
+            <p>&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>
              <div className="animated-pill">
               <div className="animated-pill-content">
                 <Button variant="outline" size="sm" asChild className="rounded-full">
@@ -209,10 +212,19 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 </Button>
               </div>
             </div>
-            <div className="flex gap-4">
+            <div className="flex items-center gap-4">
               <Link href="/faq" className="hover:text-primary">{t('faq')}</Link>
               <Link href="/privacy" className="hover:text-primary">{t('privacyPolicy')}</Link>
               <Link href="/terms" className="hover:text-primary">{t('termsOfUse')}</Link>
+               <Select value={language} onValueChange={setLanguage}>
+                <SelectTrigger className="w-[120px] h-8 text-xs">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="en">English</SelectItem>
+                  <SelectItem value="bg">Български</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </div>
         </footer>
