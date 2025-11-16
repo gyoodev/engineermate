@@ -181,6 +181,17 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               </Link>
             </div>
           )}
+          <div className="w-full group-data-[collapsible=icon]:hidden pt-2">
+            <Select value={language} onValueChange={setLanguage}>
+              <SelectTrigger className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="en">English</SelectItem>
+                <SelectItem value="bg">Български</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
@@ -216,15 +227,6 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <Link href="/faq" className="hover:text-primary">{t('faq')}</Link>
               <Link href="/privacy" className="hover:text-primary">{t('privacyPolicy')}</Link>
               <Link href="/terms" className="hover:text-primary">{t('termsOfUse')}</Link>
-               <Select value={language} onValueChange={setLanguage}>
-                <SelectTrigger className="w-[120px] h-8 text-xs">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="en">English</SelectItem>
-                  <SelectItem value="bg">Български</SelectItem>
-                </SelectContent>
-              </Select>
             </div>
           </div>
         </footer>
