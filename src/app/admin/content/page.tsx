@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useMemo, isValidElement, ComponentType } from 'react';
@@ -127,10 +128,16 @@ function ArticleForm({ article, sectionId, onFormSubmit }: { article?: any, sect
 
   const form = useForm<z.infer<typeof articleSchema>>({
     resolver: zodResolver(articleSchema),
-    defaultValues: article || { 
-        title: { en: '', bg: '' }, 
-        content: { en: '', bg: '' }, 
-        order: 0 
+    defaultValues: { 
+        title: { 
+            en: article?.title?.en || '', 
+            bg: article?.title?.bg || '' 
+        }, 
+        content: { 
+            en: article?.content?.en || '', 
+            bg: article?.content?.bg || '' 
+        }, 
+        order: article?.order ?? 0 
     },
   });
 
@@ -208,11 +215,17 @@ function SectionForm({ section, onFormSubmit }: { section?: any, onFormSubmit: (
 
   const form = useForm<z.infer<typeof sectionSchema>>({
     resolver: zodResolver(sectionSchema),
-    defaultValues: section || { 
-        name: { en: '', bg: '' }, 
-        description: { en: '', bg: '' }, 
-        icon: 'FileText', 
-        order: 0 
+    defaultValues: { 
+        name: { 
+            en: section?.name?.en || '', 
+            bg: section?.name?.bg || '' 
+        }, 
+        description: { 
+            en: section?.description?.en || '', 
+            bg: section?.description?.bg || '' 
+        }, 
+        icon: section?.icon || 'FileText', 
+        order: section?.order ?? 0 
     },
   });
 
@@ -457,3 +470,4 @@ export default function AdminContentPage() {
     </Card>
   );
 }
+
