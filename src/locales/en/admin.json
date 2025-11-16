@@ -2,7 +2,9 @@
 {
     "layout": {
         "adminPanel": "Admin Panel",
+        "moderatorPanel": "Moderator Panel",
         "adminPanelDescription": "Manage users, content, and settings for the entire application.",
+        "moderatorPanelDescription": "Manage community content and user interactions.",
         "accessDenied": "Access Denied",
         "accessDeniedDescription": "You do not have permission to view this page. Please contact an administrator if you believe this is an error.",
         "goToDashboard": "Go to Dashboard",
@@ -126,10 +128,10 @@
     "content": {
         "title": "Content Management",
         "description": "Manage articles and items in the Reference Library.",
+        "seedContent": "Seed Initial Content",
         "addSection": "Add New Section",
         "editSection": "Edit Section",
         "deleteSection": "Delete Section",
-        "seedContent": "Seed Content",
         "sectionName": "Section Name",
         "sectionDescription": "Section Description",
         "iconName": "Icon Name (from lucide-react)",
@@ -262,14 +264,31 @@
         "permissionDeniedDescription": "You do not have the required permissions to view user data.",
         "errorTitle": "Error Loading Users",
         "errorDescription": "There was an issue fetching the user list. Please try again.",
-        "userManagement": "User Management is Search-Based",
-        "searchForUser": "To manage a user, please use a search function (to be implemented) to find their profile. Listing all users is disabled for performance and security.",
+        "searchPlaceholder": "Search for a user by email...",
+        "searchButton": "Search",
         "user": "User",
         "email": "Email",
         "role": "Role",
         "jobType": "Job Type",
         "actions": "Actions",
-        "userListingDisabled": "User listing is disabled. Please use search to find a user."
+        "userListingDisabled": "Enter an email and click search to find a user.",
+        "issueWarning": "Issue Warning",
+        "issueWarningTo": "Issue Warning to {{name}}",
+        "issueWarningDescription": "This will add a formal warning to the user's record.",
+        "warningReason": "Reason for Warning",
+        "warningReasonPlaceholder": "Describe the reason for this warning...",
+        "submitWarning": "Submit Warning",
+        "setRoleUser": "Set Role to User",
+        "setRoleModerator": "Set Role to Moderator",
+        "setRoleAdmin": "Set Role to Admin",
+        "toast": {
+            "roleUpdateSuccessTitle": "Role Updated",
+            "roleUpdateSuccessDescription": "{{name}}'s role has been updated to {{role}}.",
+            "roleUpdateErrorTitle": "Role Update Failed",
+            "warningSuccessTitle": "Warning Issued",
+            "warningSuccessDescription": "A warning has been recorded for {{name}}.",
+            "warningErrorTitle": "Failed to Issue Warning"
+        }
     },
     "payments": {
         "title": "Payment History",

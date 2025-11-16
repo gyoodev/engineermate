@@ -13,14 +13,14 @@ import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/hooks/use-translation';
 
 const adminNavLinks = [
-  { href: '/admin', label: 'overview', icon: Shield },
-  { href: '/admin/users', label: 'users', icon: Users },
-  { href: '/admin/community', label: 'community', icon: MessageSquare },
-  { href: '/admin/content', label: 'content', icon: Library },
-  { href: '/admin/settings', label: 'settings', icon: Settings },
-  { href: '/admin/tools', label: 'tools', icon: Wrench },
-  { href: '/admin/payments', label: 'payments', icon: CreditCard },
-  { href: '/admin/subscriptions', label: 'subscriptions', icon: Crown },
+  { href: '/admin', label: 'overview', icon: Shield, adminOnly: false },
+  { href: '/admin/users', label: 'users', icon: Users, adminOnly: true },
+  { href: '/admin/community', label: 'community', icon: MessageSquare, adminOnly: false },
+  { href: '/admin/content', label: 'content', icon: Library, adminOnly: true },
+  { href: '/admin/settings', label: 'settings', icon: Settings, adminOnly: true },
+  { href: '/admin/tools', label: 'tools', icon: Wrench, adminOnly: true },
+  { href: '/admin/payments', label: 'payments', icon: CreditCard, adminOnly: true },
+  { href: '/admin/subscriptions', label: 'subscriptions', icon: Crown, adminOnly: true },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -33,6 +33,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
   
+  const hasAccess = userProfile?.roleId === 'admin' || userProfile?.roleId === 'moderator';
   const isAdmin = userProfile?.roleId === 'admin';
 
   if (isUserLoading || isProfileLoading) {
@@ -43,7 +44,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     );
   }
 
-  if (!user || !isAdmin) {
+  if (!user || !hasAccess) {
     return (
       <div className="container mx-auto px-4 py-8">
         <Alert variant="destructive">
@@ -58,20 +59,22 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     );
   }
 
+  const visibleNavLinks = adminNavLinks.filter(link => !link.adminOnly || isAdmin);
+
   return (
     <div className="container mx-auto px-4 py-8">
     <PageHeader>
         <PageHeaderTitle>
         <Shield className="w-8 h-8 mr-2 inline-block" />
-        {t('layout.adminPanel')}
+        {isAdmin ? t('layout.adminPanel') : t('layout.moderatorPanel')}
         </PageHeaderTitle>
-        <PageHeaderDescription>{t('layout.adminPanelDescription')}</PageHeaderDescription>
+        <PageHeaderDescription>{isAdmin ? t('layout.adminPanelDescription') : t('layout.moderatorPanelDescription')}</PageHeaderDescription>
     </PageHeader>
     
     <div className="flex flex-col lg:flex-row gap-8">
         <aside className="lg:w-1/4 xl:w-1/5">
         <nav className="flex flex-col gap-2">
-            {adminNavLinks.map(link => {
+            {visibleNavLinks.map(link => {
                 const isActive = pathname === link.href;
                 return (
                     <Link href={link.href} key={link.href}>

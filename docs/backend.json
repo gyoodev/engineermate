@@ -42,7 +42,7 @@
         },
         "roleId": {
           "type": "string",
-          "description": "The ID of the user's role (e.g., 'user', 'mateplus', 'admin')."
+          "description": "The ID of the user's role (e.g., 'user', 'mateplus', 'moderator', 'admin')."
         },
         "language": {
             "type": "string",
@@ -64,15 +64,15 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "UserRole",
       "type": "object",
-      "description": "Represents the role of a user in the system (e.g., User, Mate+, Admin).",
+      "description": "Represents the role of a user in the system (e.g., User, Mate+, Moderator, Admin).",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the UserRole entity (e.g., 'user', 'mateplus', 'admin')."
+          "description": "Unique identifier for the UserRole entity (e.g., 'user', 'mateplus', 'moderator', 'admin')."
         },
         "name": {
           "type": "string",
-          "description": "The name of the role (e.g., User, Mate+, Admin)."
+          "description": "The name of the role (e.g., User, Mate+, Moderator, Admin)."
         },
         "description": {
           "type": "string",
@@ -84,6 +84,21 @@
         "name",
         "description"
       ]
+    },
+    "UserWarning": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "UserWarning",
+        "type": "object",
+        "description": "Represents a warning issued to a user by a moderator or admin.",
+        "properties": {
+            "id": { "type": "string", "description": "Unique identifier for the warning." },
+            "userId": { "type": "string", "description": "The ID of the user receiving the warning." },
+            "moderatorId": { "type": "string", "description": "The ID of the moderator/admin who issued the warning." },
+            "reason": { "type": "string", "description": "The reason for the warning." },
+            "relatedContentPath": { "type": "string", "description": "A Firestore path to the content that triggered the warning, if any." },
+            "createdDate": { "type": "string", "format": "date-time", "description": "The timestamp when the warning was issued." }
+        },
+        "required": ["id", "userId", "moderatorId", "reason", "createdDate"]
     },
     "Equipment": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -541,9 +556,13 @@
       "schema": "Equipment",
       "description": "Stores equipment data for a specific user."
     },
+    "/users/{userId}/warnings/{warningId}": {
+        "schema": "UserWarning",
+        "description": "Stores warnings issued to a specific user."
+    },
     "/roles/{roleId}": {
       "schema": "UserRole",
-      "description": "Stores user roles (User, Mate+, Admin)."
+      "description": "Stores user roles (User, Mate+, Moderator, Admin)."
     },
     "/community_threads/{threadId}": {
       "schema": "CommunityThread",

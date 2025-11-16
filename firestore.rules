@@ -3,25 +3,25 @@
  * @file Firestore Security Rules
  * @description This ruleset enforces a user-ownership model for user-specific data,
  *              while allowing public read access to community content. Administrative
- *              functions are secured using role-based access control.
+ *              and moderation functions are secured using role-based access control.
  *
  * Data Structure:
- * - User profiles and equipment data are nested under /users/{userId}.
+ * - User profiles, equipment, and warnings are nested under /users/{userId}.
  * - Community threads, categories, comments, and reports are stored in top-level collections.
  * - Application settings and calculator settings are stored in top-level collections with specific document IDs.
  *
  * Key Security Decisions:
  * - User data is strictly controlled by the owning user.
  * - Community content is publicly readable but writable only by authorized users (owners).
- * - Administrative actions (e.g., report management) are restricted to users with the "admin" role.
+ * - Administrative actions (e.g., report management) are restricted to users with 'admin' or 'moderator' roles.
  * - User listing is disallowed for privacy.
  *
  * Denormalization for Authorization:
- * - To avoid costly `get()` calls, documents such as Equipment include the `userId` field,
- *   allowing rules to directly verify ownership without additional reads.
+ * - The user's role is stored in their profile document at /users/{userId}.
+ *   Helper functions like `isAdmin()` and `isModerator()` use `get()` to check this role.
  *
  * Structural Segregation:
- * - Private user data (equipment) is stored under user-specific subcollections,
+ * - Private user data is stored under user-specific subcollections,
  *   while public community content is stored in top-level collections. This simplifies
  *   read/write rules and improves query performance.
  */
@@ -58,28 +58,28 @@ service cloud.firestore {
     }
 
     /**
+     * @description Checks if the authenticated user has the 'moderator' role.
+     */
+    function isModerator() {
+        return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roleId == 'moderator';
+    }
+
+
+    /**
      * @description Rules for user profiles.
      * @path /users/{userId}
-     * @allow (create) User with UID 'user123' creates their profile with matching ID.
-     * @allow (get) User with UID 'user123' reads their profile.
-     * @deny (create) User with UID 'user456' tries to create a profile for 'user123'.
-     * @principle Enforces document ownership for writes, restricts read access to the owner.
      */
     match /users/{userId} {
       allow get: if isOwner(userId) || isAdmin();
       allow list: if isAdmin();
       allow create: if isOwner(userId) && request.resource.data.id == userId;
       allow update: if isOwner(userId) || isAdmin();
-      allow delete: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
     }
 
     /**
      * @description Rules for user equipment data.
      * @path /users/{userId}/equipment/{equipmentId}
-     * @allow (create) User with UID 'user123' creates equipment with matching userId.
-     * @allow (get) User with UID 'user123' reads their equipment.
-     * @deny (create) User with UID 'user456' tries to create equipment for 'user123'.
-     * @principle Enforces document ownership for writes, restricts read access to the owner.
      */
     match /users/{userId}/equipment/{equipmentId} {
       allow get: if isOwner(userId);
@@ -88,13 +88,21 @@ service cloud.firestore {
       allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
       allow delete: if isExistingOwner(userId);
     }
+    
+    /**
+     * @description Rules for user warnings.
+     * @path /users/{userId}/warnings/{warningId}
+     */
+    match /users/{userId}/warnings/{warningId} {
+      allow get, list: if isOwner(userId) || isAdmin() || isModerator();
+      allow create: if (isAdmin() || isModerator()) && request.resource.data.moderatorId == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
 
     /**
      * @description Rules for user roles (read-only).
      * @path /roles/{roleId}
-     * @allow (get) Any signed-in user can read roles.
-     * @deny (create) No one can create roles through the client.
-     * @principle Roles are read-only and managed server-side.
      */
     match /roles/{roleId} {
       allow get: if isSignedIn();
@@ -107,72 +115,49 @@ service cloud.firestore {
     /**
      * @description Rules for community threads.
      * @path /community_threads/{threadId}
-     * @allow (get) Anyone can read community threads.
-     * @allow (create) Any signed-in user can create a community thread.
-     * @deny (update) Only the owner can update community threads.
-     * @principle Public read access with owner-only writes.
      */
     match /community_threads/{threadId} {
         allow get: if true;
         allow list: if true;
         allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-        allow update: if isExistingOwner(resource.data.authorId) || isAdmin();
-        allow delete: if isExistingOwner(resource.data.authorId) || isAdmin();
+        allow update, delete: if isExistingOwner(resource.data.authorId) || isAdmin() || isModerator();
     }
 
     /**
      * @description Rules for thread comments.
      * @path /community_threads/{threadId}/comments/{commentId}
-     * @allow (get) Anyone can read thread comments.
-     * @allow (create) Any signed-in user can create a comment.
-     * @deny (update) Only the owner can update the comment.
-     * @principle Public read access with owner-only writes.
      */
     match /community_threads/{threadId}/comments/{commentId} {
       allow get: if true;
       allow list: if true;
       allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      allow update: if isExistingOwner(resource.data.authorId) || isAdmin();
-      allow delete: if isExistingOwner(resource.data.authorId) || isAdmin();
+      allow update, delete: if isExistingOwner(resource.data.authorId) || isAdmin() || isModerator();
     }
 
     /**
      * @description Rules for thread categories.
      * @path /thread_categories/{categoryId}
-     * @allow (get) Anyone can read thread categories.
-     * @deny (create) No one can create categories through the client.
-     * @principle Thread categories are read-only and managed server-side.
      */
     match /thread_categories/{categoryId} {
       allow get: if true;
       allow list: if true;
-      allow create: if isAdmin();
-      allow update: if isAdmin();
-      allow delete: if isAdmin();
+      allow create, update, delete: if isAdmin();
     }
 
     /**
      * @description Rules for reports.
      * @path /reports/{reportId}
-     * @allow (create) Any signed-in user can create a report.
-     * @allow (get) Only admins can read reports.
-     * @deny (update) No one can update reports through the client.
-     * @principle Restricts report management to admins.
      */
     match /reports/{reportId} {
-      allow get: if isAdmin();
-      allow list: if isAdmin();
+      allow get, list: if isAdmin() || isModerator();
       allow create: if isSignedIn() && request.resource.data.reporterId == request.auth.uid;
-      allow update: if isAdmin();
+      allow update: if isAdmin() || isModerator();
       allow delete: if isAdmin();
     }
 
     /**
      * @description Rules for application settings (single document).
      * @path /app_settings/general
-     * @allow (get) Anyone can read the application settings.
-     * @deny (create) No one can create app settings through the client.
-     * @principle App settings are read-only and managed server-side.
      */
     match /app_settings/general {
       allow get: if true;
@@ -185,23 +170,17 @@ service cloud.firestore {
     /**
      * @description Rules for calculator settings.
      * @path /calculator_settings/{toolId}
-     * @allow (get) Anyone can read calculator settings.
-     * @deny (create) No one can create calculator settings through the client.
-     * @principle Calculator settings are read-only and managed server-side.
      */
     match /calculator_settings/{toolId} {
       allow get: if true;
       allow list: if true;
-      allow create: if isAdmin();
-      allow update: if isAdmin();
+      allow create, update: if isAdmin();
       allow delete: if false;
     }
 
       /**
        * @description Rules for payments.
        * @path /payments/{paymentId}
-       * @allow (get) Signed-in user can only get a payment if they are the owner.
-       * @deny (create) No one can create payment info through the client.
        */
       match /payments/{paymentId} {
         allow get: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
@@ -214,10 +193,6 @@ service cloud.firestore {
       /**
        * @description Rules for subscriptions.
        * @path /subscriptions/{subscriptionId}
-       * @allow (get) Signed-in user can only get a subscription if they are the owner.
-       * @allow (list) Signed-in user can list subscriptions if they are the owner.
-       * @allow (update) Signed-in user can update their own subscription.
-       * @deny (create) No one can create subscription info through the client.
        */
       match /subscriptions/{subscriptionId} {
         allow get: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
@@ -230,8 +205,6 @@ service cloud.firestore {
     /**
      * @description Rules for user and guest sessions.
      * @path /sessions/{sessionId}
-     * @allow (read, write) Anyone can create or update their own session.
-     * @principle Allows tracking of both guest and logged-in user activity.
      */
     match /sessions/{sessionId} {
       allow read, write: if true;
@@ -241,9 +214,6 @@ service cloud.firestore {
     /**
      * @description Rules for reference library sections.
      * @path /reference_sections/{sectionId}
-     * @allow (read) Anyone can read reference sections.
-     * @deny (write) Only admins can manage sections.
-     * @principle Public read, admin write.
      */
     match /reference_sections/{sectionId} {
       allow read: if true;
@@ -253,9 +223,6 @@ service cloud.firestore {
     /**
      * @description Rules for reference library articles.
      * @path /reference_sections/{sectionId}/articles/{articleId}
-     * @allow (read) Anyone can read articles.
-     * @deny (write) Only admins can manage articles.
-     * @principle Public read, admin write.
      */
     match /reference_sections/{sectionId}/articles/{articleId} {
       allow read: if true;
@@ -265,10 +232,6 @@ service cloud.firestore {
     /**
      * @description Rules for reference library files.
      * @path /reference_files/{fileId}
-     * @allow (read) Signed-in users can read/download files.
-     * @deny (read) Guests cannot access files.
-     * @deny (write) Only admins can upload/manage files.
-     * @principle Signed-in read, admin write.
      */
     match /reference_files/{fileId} {
       allow read: if isSignedIn();
