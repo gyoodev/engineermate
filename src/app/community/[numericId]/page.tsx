@@ -9,7 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
-import { Loader2, MessageSquare, Send, AlertCircle, User as UserIcon, ShieldCheck, Crown, Star, Flag, Eye, ThumbsUp } from 'lucide-react';
+import { Loader2, MessageSquare, Send, AlertCircle, User as UserIcon, ShieldCheck, Crown, Star, Flag, Eye, ThumbsUp, Quote } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -138,7 +138,7 @@ const getInitials = (name: string) => {
     return initials.toUpperCase();
 }
 
-function CommentItem({ comment, threadId }: { comment: any, threadId: string }) {
+function CommentItem({ comment, threadId, onQuote }: { comment: any, threadId: string, onQuote: (text: string, author: string) => void }) {
     const { user } = useUser();
     const firestore = useFirestore();
     const [openReport, setOpenReport] = useState(false);
@@ -152,6 +152,9 @@ function CommentItem({ comment, threadId }: { comment: any, threadId: string }) 
     const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
     const roleName = user && author ? t(`thread.${author.roleId.replace('+', '')}Role`) : t('thread.memberRole');
 
+    const handleQuote = () => {
+        onQuote(comment.content, authorName);
+    };
 
     if (isLoading && user) {
         return (
@@ -197,6 +200,9 @@ function CommentItem({ comment, threadId }: { comment: any, threadId: string }) 
                                 <Button variant="ghost" size="icon"><MoreHorizontal className="w-4 h-4"/></Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent>
+                                <DropdownMenuItem onSelect={handleQuote}>
+                                    <Quote className="mr-2 h-4 w-4"/> {t('thread.quote')}
+                                </DropdownMenuItem>
                                 <DialogTrigger asChild>
                                     <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
                                         <Flag className="mr-2 h-4 w-4"/> {t('thread.reportComment')}
@@ -215,14 +221,14 @@ function CommentItem({ comment, threadId }: { comment: any, threadId: string }) 
     );
 }
 
-function CommentList({ comments, threadId }: { comments: any[], threadId: string }) {
+function CommentList({ comments, threadId, onQuote }: { comments: any[], threadId: string, onQuote: (text: string, author: string) => void }) {
     const { t } = useTranslation('community');
     if (!comments || comments.length === 0) {
         return <p className="text-muted-foreground text-center py-8">{t('thread.noComments')}</p>
     }
     return (
         <div className="space-y-6 mt-8">
-            {comments.map(comment => <CommentItem key={comment.id} comment={comment} threadId={threadId}/>)}
+            {comments.map(comment => <CommentItem key={comment.id} comment={comment} threadId={threadId} onQuote={onQuote}/>)}
         </div>
     )
 }
@@ -345,6 +351,17 @@ export default function ThreadDetailPage() {
         toast({ variant: 'destructive', title: t('toast.errorTitle'), description: error.message || 'Could not like the thread.' });
       }
     };
+    
+    const handleQuote = (text: string, author: string) => {
+        const quotedText = `> ${author} wrote:\n> ${text.replace(/\n/g, '\n> ')}\n\n`;
+        setNewComment(prev => `${quotedText}${prev}`);
+        
+        // Focus the textarea
+        const textarea = document.getElementById('comment-textarea');
+        if (textarea) {
+            textarea.focus();
+        }
+    };
 
     const authorName = user && author ? (author.name || t('thread.loadingUser')) : 'EngineerMate_User';
     const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
@@ -446,6 +463,7 @@ export default function ThreadDetailPage() {
                     <CardContent>
                         <div className="grid w-full gap-2">
                             <Textarea 
+                                id="comment-textarea"
                                 value={newComment}
                                 onChange={(e) => setNewComment(e.target.value)}
                                 placeholder={t('thread.replyPlaceholder')}
@@ -468,7 +486,7 @@ export default function ThreadDetailPage() {
                 </Alert>
             )}
             
-            {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} threadId={liveThread.id} />}
+            {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} threadId={liveThread.id} onQuote={handleQuote} />}
         </div>
     );
 }
