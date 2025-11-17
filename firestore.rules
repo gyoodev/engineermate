@@ -101,17 +101,12 @@ service cloud.firestore {
     }
 
     /**
-     * @description Rules for listing warnings across all users (for moderators).
-     * This allows a collection group query on 'warnings'.
+     * @description Rules for listing warnings and reports across all users (for moderators).
+     * This allows collection group queries.
      */
     match /{path=**}/warnings/{warningId} {
       allow get, list: if isAdmin() || isModerator();
     }
-
-    /**
-     * @description Rules for listing reports across all users (for moderators).
-     * This allows a collection group query on 'reports'.
-     */
     match /{path=**}/reports/{reportId} {
         allow get, list: if isAdmin() || isModerator();
     }
