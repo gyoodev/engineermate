@@ -55,13 +55,16 @@
         "title": "User Warning History",
         "description": "A log of all warnings issued to users by the moderation team.",
         "unknownUser": "Unknown User",
-        "noWarnings": "No warnings have been issued yet.",
+        "noWarnings": "This user has not been issued any warnings yet.",
         "table": {
             "user": "User Warned",
             "moderator": "Issued By",
             "reason": "Reason",
             "date": "Date Issued",
-            "relatedContent": "Related Content"
+            "relatedContent": "Related Content",
+            "issuedBy": "Issued By"
         }
     }
 }
+
+    
