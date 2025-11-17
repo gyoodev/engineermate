@@ -489,9 +489,7 @@ export default function ThreadDetailPage() {
                 </Alert>
             )}
             
-            {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} threadId={liveThread.id} onQuote={onQuote} />}
+            {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} threadId={liveThread.id} onQuote={handleQuote} />}
         </div>
     );
 }
-
-    
