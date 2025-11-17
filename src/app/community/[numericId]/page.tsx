@@ -425,6 +425,9 @@ export default function ThreadDetailPage() {
                                         <Button variant="ghost" size="icon" className="mt-1"><MoreHorizontal /></Button>
                                     </DropdownMenuTrigger>
                                     <DropdownMenuContent>
+                                        <DropdownMenuItem onSelect={() => handleQuote(liveThread.content, authorName)}>
+                                            <Quote className="mr-2 h-4 w-4"/> {t('thread.quote')}
+                                        </DropdownMenuItem>
                                         <DialogTrigger asChild>
                                             <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
                                                 <Flag className="mr-2 h-4 w-4"/> {t('thread.reportThread')}
@@ -486,7 +489,9 @@ export default function ThreadDetailPage() {
                 </Alert>
             )}
             
-            {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} threadId={liveThread.id} onQuote={handleQuote} />}
+            {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} threadId={liveThread.id} onQuote={onQuote} />}
         </div>
     );
 }
+
+    
