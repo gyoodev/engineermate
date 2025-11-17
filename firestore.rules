@@ -73,8 +73,7 @@ service cloud.firestore {
       allow get: if isOwner(userId) || isAdmin() || isModerator();
       allow list: if isAdmin() || isModerator();
       allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isOwner(userId) || isAdmin() || isModerator();
-      allow delete: if isAdmin() || isModerator();
+      allow update, delete: if isAdmin() || isModerator();
     }
 
     /**
