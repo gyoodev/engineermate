@@ -3,60 +3,48 @@
 
 import { useState, useMemo, memo } from 'react';
 import { useCollection, useFirestore, useMemoFirebase, useDoc } from '@/firebase';
-import { collectionGroup, query, orderBy, doc } from 'firebase/firestore';
+import { collectionGroup, query, orderBy, doc, collection } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Loader2 } from 'lucide-react';
+import { Loader2, MoreHorizontal } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Link from 'next/link';
 import { useTranslation } from '@/hooks/use-translation';
+import { Badge } from '@/components/ui/badge';
 
 
 const getInitials = (name: string) => {
+    if (!name) return "";
     const names = name.split(' ');
     const initials = names.map(n => n[0]).join('');
     return initials.toUpperCase();
 }
 
-const UserCell = memo(({ userId }: { userId: string }) => {
-    const firestore = useFirestore();
-    const { t } = useTranslation('moderator');
-    const userRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', userId) : null, [firestore, userId]);
-    const { data: user, isLoading, error } = useDoc(userRef);
+const roleVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
+  user: 'secondary',
+  'mate+': 'default',
+  moderator: 'default',
+  admin: 'destructive',
+};
 
-    if (isLoading) {
-        return <div className="flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /></div>;
-    }
-    
-    if (error || !user) {
-        return <div className="flex items-center gap-2"><span>{t('warnings.unknownUser')}</span></div>;
-    }
-
-    return (
-        <div className="flex items-center gap-2">
-            <Avatar className="h-6 w-6">
-                {user?.photoURL && <AvatarImage src={user.photoURL} />}
-                <AvatarFallback className="text-xs">
-                    {user?.name ? getInitials(user.name) : 'U'}
-                </AvatarFallback>
-            </Avatar>
-            <span>{user?.name || t('warnings.unknownUser')}</span>
-        </div>
-    )
-});
-UserCell.displayName = 'UserCell';
+const roleNameMap: { [key: string]: string } = {
+    user: 'User',
+    'mate+': 'Mate+',
+    moderator: 'Moderator',
+    admin: 'Admin',
+};
 
 export default function WarningsPage() {
     const { t } = useTranslation('moderator');
     const firestore = useFirestore();
 
-    const warningsQuery = useMemoFirebase(() => {
+    const usersQuery = useMemoFirebase(() => {
         if (!firestore) return null;
-        return query(collectionGroup(firestore, 'warnings'), orderBy('createdDate', 'desc'));
+        return query(collection(firestore, 'users'), orderBy('name'));
     }, [firestore]);
 
-    const { data: warnings, isLoading } = useCollection(warningsQuery);
+    const { data: allUsers, isLoading } = useCollection(usersQuery);
     
     return (
         <Card>
@@ -71,34 +59,36 @@ export default function WarningsPage() {
                      <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>{t('warnings.table.user')}</TableHead>
-                                <TableHead>{t('warnings.table.moderator')}</TableHead>
-                                <TableHead>{t('warnings.table.reason')}</TableHead>
-                                <TableHead>{t('warnings.table.date')}</TableHead>
-                                <TableHead>{t('warnings.table.relatedContent')}</TableHead>
+                                <TableHead>User</TableHead>
+                                <TableHead>Email</TableHead>
+                                <TableHead>Role</TableHead>
+                                <TableHead><span className="sr-only">Actions</span></TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {warnings && warnings.length > 0 ? (
-                                warnings.map(warning => (
-                                    <TableRow key={warning.id}>
-                                        <TableCell><UserCell userId={warning.userId} /></TableCell>
-                                        <TableCell><UserCell userId={warning.moderatorId} /></TableCell>
-                                        <TableCell className="max-w-xs truncate">{warning.reason}</TableCell>
-                                        <TableCell>{warning.createdDate ? new Date(warning.createdDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
+                            {allUsers && allUsers.length > 0 ? (
+                                allUsers.map(user => (
+                                    <TableRow key={user.id}>
                                         <TableCell>
-                                            {warning.relatedContentPath && (
-                                                <Button asChild variant="link">
-                                                    <Link href={warning.relatedContentPath} target="_blank">View</Link>
-                                                </Button>
-                                            )}
+                                            <div className="flex items-center gap-2">
+                                                <Avatar className="h-8 w-8">
+                                                    <AvatarImage src={user.photoURL} />
+                                                    <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
+                                                </Avatar>
+                                                <span>{user.name}</span>
+                                            </div>
+                                        </TableCell>
+                                        <TableCell>{user.email}</TableCell>
+                                        <TableCell><Badge variant={roleVariantMap[user.roleId] || 'secondary'}>{roleNameMap[user.roleId] || 'User'}</Badge></TableCell>
+                                        <TableCell className="text-right">
+                                            <Button variant="ghost" size="sm">View Warnings</Button>
                                         </TableCell>
                                     </TableRow>
                                 ))
                             ) : (
                                  <TableRow>
-                                    <TableCell colSpan={5} className="h-24 text-center">
-                                        {t('warnings.noWarnings')}
+                                    <TableCell colSpan={4} className="h-24 text-center">
+                                        No users found.
                                     </TableCell>
                                 </TableRow>
                             )}
