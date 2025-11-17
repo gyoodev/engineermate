@@ -3,6 +3,25 @@
     "title": "Reference Library",
     "description": "A collection of essential engineering data, schematics, and procedures.",
     "noContent": "No reference content has been added by the administrator yet.",
+    "requestButton": "Request Information",
+    "uploadButton": "Upload Information",
+    "uploadDialog": {
+        "title": "Upload to the Library",
+        "description": "Submit your document for review. If approved, it will be added to the library.",
+        "form": {
+            "title": "Document Title",
+            "category": "Category",
+            "categoryPlaceholder": "Select a category",
+            "description": "Brief Description",
+            "descriptionPlaceholder": "What is this document about?",
+            "file": "File",
+            "submit": "Submit for Review"
+        },
+        "toast": {
+            "successTitle": "Upload Submitted",
+            "successDescription": "Thank you! Your submission will be reviewed by an admin."
+        }
+    },
     "tabs": {
         "electrical": "Electrical",
         "plc": "PLC",

@@ -3,9 +3,9 @@
 
 import { useMemo, useState } from 'react';
 import { useCollection, useFirestore, useMemoFirebase, useUser } from '@/firebase';
-import { collection, query, orderBy, where } from 'firebase/firestore';
+import { collection, query, orderBy, where, addDoc, serverTimestamp } from 'firebase/firestore';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { Book, CircuitBoard, Shield, Key, Wrench, Library, FileText, Search, Download, AlertTriangle } from "lucide-react";
+import { Book, CircuitBoard, Shield, Key, Wrench, Library, FileText, Search, Download, AlertTriangle, Upload, HelpCircle, FileUp } from "lucide-react";
 import * as LucideIcons from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -15,6 +15,92 @@ import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useForm } from 'react-hook-form';
+import * as z from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useToast } from '@/hooks/use-toast';
+
+
+const uploadSchema = z.object({
+    title: z.string().min(5, 'Title must be at least 5 characters long.'),
+    description: z.string().min(10, 'Please provide a brief description.'),
+    categoryId: z.string({ required_error: 'Please select a category.' }),
+});
+
+function UploadDialog({ sections, onOpenChange }: { sections: any[], onOpenChange: (open: boolean) => void }) {
+    const { t } = useTranslation('reference');
+    const { user } = useUser();
+    const { toast } = useToast();
+    const [loading, setLoading] = useState(false);
+    
+    const form = useForm<z.infer<typeof uploadSchema>>({
+        resolver: zodResolver(uploadSchema),
+        defaultValues: { title: '', description: '' },
+    });
+
+    async function onSubmit(values: z.infer<typeof uploadSchema>) {
+        if (!user) {
+            toast({ variant: "destructive", title: "Authentication required" });
+            return;
+        }
+        setLoading(true);
+        // In a real application, you would handle file upload to Firebase Storage here
+        // and then save the metadata to a 'pending_uploads' collection in Firestore.
+        setTimeout(() => {
+            console.log("Simulating upload:", values);
+            toast({
+                title: t('uploadDialog.toast.successTitle'),
+                description: t('uploadDialog.toast.successDescription'),
+            });
+            setLoading(false);
+            onOpenChange(false);
+            form.reset();
+        }, 1500);
+    }
+    
+    return (
+        <DialogContent>
+            <DialogHeader>
+                <DialogTitle>{t('uploadDialog.title')}</DialogTitle>
+                <DialogDescription>{t('uploadDialog.description')}</DialogDescription>
+            </DialogHeader>
+            <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    <FormField control={form.control} name="title" render={({ field }) => (
+                        <FormItem><FormLabel>{t('uploadDialog.form.title')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                    )} />
+                     <FormField control={form.control} name="categoryId" render={({ field }) => (
+                        <FormItem><FormLabel>{t('uploadDialog.form.category')}</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl><SelectTrigger><SelectValue placeholder={t('uploadDialog.form.categoryPlaceholder')} /></SelectTrigger></FormControl>
+                                <SelectContent>
+                                    {sections.map(section => (
+                                        <SelectItem key={section.id} value={section.id}>{section.name.en || section.name}</SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        <FormMessage /></FormItem>
+                    )} />
+                    <FormField control={form.control} name="description" render={({ field }) => (
+                        <FormItem><FormLabel>{t('uploadDialog.form.description')}</FormLabel><FormControl><Textarea placeholder={t('uploadDialog.form.descriptionPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+                    )} />
+                    <FormItem>
+                        <FormLabel>{t('uploadDialog.form.file')}</FormLabel>
+                        <FormControl><Input type="file" /></FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    <Button type="submit" disabled={loading} className="w-full">
+                        {loading ? <Loader2 className="animate-spin" /> : t('uploadDialog.form.submit')}
+                    </Button>
+                </form>
+            </Form>
+        </DialogContent>
+    );
+}
 
 
 function ArticleItem({ article }: { article: any }) {
@@ -99,6 +185,7 @@ function ReferenceSectionContent({ section }: { section: any }) {
 export default function ReferencePage() {
   const { t, lang } = useTranslation('reference');
   const firestore = useFirestore();
+  const [isUploadOpen, setIsUploadOpen] = useState(false);
   
   const sectionsQuery = useMemoFirebase(() => 
     firestore ? query(collection(firestore, 'reference_sections'), orderBy('order')) : null
@@ -112,11 +199,24 @@ export default function ReferencePage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <PageHeader>
-        <PageHeaderTitle>
-          <Book className="w-8 h-8 mr-2 inline-block" />
-          {t('title')}
-        </PageHeaderTitle>
-        <PageHeaderDescription>{t('description')}</PageHeaderDescription>
+        <div className='flex flex-wrap items-center justify-between gap-4'>
+            <div>
+                <PageHeaderTitle>
+                <Book className="w-8 h-8 mr-2 inline-block" />
+                {t('title')}
+                </PageHeaderTitle>
+                <PageHeaderDescription>{t('description')}</PageHeaderDescription>
+            </div>
+            <div className="flex gap-2">
+                <Button variant="outline"><HelpCircle className="mr-2 h-4 w-4"/> {t('requestButton')}</Button>
+                <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
+                    <DialogTrigger asChild>
+                        <Button><FileUp className="mr-2 h-4 w-4"/> {t('uploadButton')}</Button>
+                    </DialogTrigger>
+                    {sections && <UploadDialog sections={sections} onOpenChange={setIsUploadOpen} />}
+                </Dialog>
+            </div>
+        </div>
       </PageHeader>
       
       {sections && sections.length > 0 ? (
