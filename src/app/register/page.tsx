@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -40,11 +41,11 @@ import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { cn } from '@/lib/utils';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { TermsContent } from '@/components/terms-content';
-import { PrivacyContent } from '@/components/privacy-content';
+import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { useTranslation } from '@/hooks/use-translation';
+
+const TermsDialogContent = dynamic(() => import('@/components/register/terms-dialog').then(mod => mod.TermsDialogContent));
+const PrivacyDialogContent = dynamic(() => import('@/components/register/privacy-dialog').then(mod => mod.PrivacyDialogContent));
 
 
 const jobTypes = [
@@ -148,7 +149,7 @@ export default function RegisterPage() {
   const firestore = useFirestore();
   const router = useRouter();
   const { toast } = useToast();
-  const { t } = useTranslation('register');
+  const { t, isLoading: isTranslationsLoading } = useTranslation('register');
 
   const formSchema = z
   .object({
@@ -253,6 +254,14 @@ export default function RegisterPage() {
 
   const strengthColors = ['bg-muted', 'bg-red-500', 'bg-yellow-500', 'bg-green-500'];
   const strengthLabels = ['', t('passwordStrength.weak'), t('passwordStrength.medium'), t('passwordStrength.strong')];
+  
+  if (isTranslationsLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background p-4">
+        <Loader2 className="animate-spin h-10 w-10" />
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
@@ -497,28 +506,14 @@ export default function RegisterPage() {
                             <DialogTrigger asChild>
                                 <span className="underline hover:text-primary cursor-pointer">{t('termsOfUse')}</span>
                             </DialogTrigger>
-                            <DialogContent className="max-w-3xl">
-                                <DialogHeader>
-                                <DialogTitle>{t('termsOfUse')}</DialogTitle>
-                                </DialogHeader>
-                                <ScrollArea className="h-96">
-                                    <TermsContent />
-                                </ScrollArea>
-                            </DialogContent>
+                           <TermsDialogContent />
                         </Dialog>
                         {' '}{t('and')}{' '}
                         <Dialog>
                             <DialogTrigger asChild>
                                 <span className="underline hover:text-primary cursor-pointer">{t('privacyPolicy')}</span>
                             </DialogTrigger>
-                            <DialogContent className="max-w-3xl">
-                                <DialogHeader>
-                                <DialogTitle>{t('privacyPolicy')}</DialogTitle>
-                                </DialogHeader>
-                                <ScrollArea className="h-96">
-                                    <PrivacyContent />
-                                </ScrollArea>
-                            </DialogContent>
+                            <PrivacyDialogContent />
                         </Dialog>
                         .
                       </FormLabel>

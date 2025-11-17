@@ -36,7 +36,7 @@ export default function LoginPage() {
   const auth = useAuth();
   const router = useRouter();
   const { toast } = useToast();
-  const { t } = useTranslation('login');
+  const { t, isLoading: isTranslationsLoading } = useTranslation('login');
 
   const formSchema = z.object({
     email: z.string().email({ message: t('emailInvalid') }),
@@ -78,6 +78,14 @@ export default function LoginPage() {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (isTranslationsLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background p-4">
+        <Loader2 className="animate-spin h-10 w-10" />
+      </div>
+    );
   }
 
   return (
