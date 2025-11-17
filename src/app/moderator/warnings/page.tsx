@@ -49,7 +49,7 @@ const warningSchema = z.object({
 });
 
 function AddWarningForm({ targetUser, onFormSubmit }: { targetUser: any, onFormSubmit: () => void }) {
-    const { t } = useTranslation('admin');
+    const { t: tAdmin } = useTranslation('admin');
     const { toast } = useToast();
     const { user: currentUser } = useUser();
     const firestore = useFirestore();
@@ -73,11 +73,11 @@ function AddWarningForm({ targetUser, onFormSubmit }: { targetUser: any, onFormS
                 createdDate: serverTimestamp(),
                 status: 'active',
             });
-            toast({ title: t('users.toast.warningSuccessTitle'), description: t('users.toast.warningSuccessDescription', { name: targetUser.name }) });
+            toast({ title: tAdmin('users.toast.warningSuccessTitle'), description: tAdmin('users.toast.warningSuccessDescription', { name: targetUser.name }) });
             form.reset();
             onFormSubmit();
         } catch (error: any) {
-             toast({ variant: 'destructive', title: t('users.toast.warningErrorTitle'), description: error.message });
+             toast({ variant: 'destructive', title: tAdmin('users.toast.warningErrorTitle'), description: error.message });
         } finally {
             setLoading(false);
         }
@@ -90,16 +90,16 @@ function AddWarningForm({ targetUser, onFormSubmit }: { targetUser: any, onFormS
                     name="reason"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>{t('users.warningReason')}</FormLabel>
+                            <FormLabel>{tAdmin('users.warningReason')}</FormLabel>
                             <FormControl>
-                                <Textarea placeholder={t('users.warningReasonPlaceholder')} {...field} />
+                                <Textarea placeholder={tAdmin('users.warningReasonPlaceholder')} {...field} />
                             </FormControl>
                             <FormMessage />
                         </FormItem>
                     )}
                 />
                 <Button type="submit" disabled={loading} className="w-full">
-                    {loading ? <Loader2 className="animate-spin" /> : t('users.submitWarning')}
+                    {loading ? <Loader2 className="animate-spin" /> : tAdmin('users.submitWarning')}
                 </Button>
             </form>
         </Form>
@@ -128,7 +128,7 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
         if (!firestore) return;
         try {
             await updateDoc(doc(firestore, `users/${user.id}/warnings`, warningId), { status: 'forgiven' });
-            toast({ title: "Warning Forgiven", description: "The warning status has been updated." });
+            toast({ title: t('warnings.toast.forgiveSuccessTitle'), description: t('warnings.toast.forgiveSuccessDescription') });
         } catch (error: any) {
             toast({ variant: 'destructive', title: "Error", description: error.message });
         }
@@ -138,7 +138,7 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
         if (!firestore) return;
         try {
             await deleteDoc(doc(firestore, `users/${user.id}/warnings`, warningId));
-            toast({ title: "Warning Removed", description: "The warning has been permanently deleted." });
+            toast({ title: t('warnings.toast.removeSuccessTitle'), description: t('warnings.toast.removeSuccessDescription') });
         } catch (error: any) {
             toast({ variant: 'destructive', title: "Error", description: error.message });
         }
@@ -154,8 +154,8 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
     return (
         <DialogContent className="max-w-4xl">
             <DialogHeader>
-                <DialogTitle>{t('warnings.title')} for {user.name}</DialogTitle>
-                <DialogDescription>{t('warnings.description')}</DialogDescription>
+                <DialogTitle>{t('warnings.dialog.title', { name: user.name })}</DialogTitle>
+                <DialogDescription>{t('warnings.dialog.description')}</DialogDescription>
             </DialogHeader>
             <div className="max-h-[60vh] overflow-y-auto pr-2">
                 {isLoading ? <Loader2 className="animate-spin" /> : warnings && warnings.length > 0 ? (
@@ -167,7 +167,7 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
                                 <TableHead>{t('warnings.table.date')}</TableHead>
                                 <TableHead>{t('warnings.table.status')}</TableHead>
                                 <TableHead>{t('warnings.table.relatedContent')}</TableHead>
-                                <TableHead><span className="sr-only">Actions</span></TableHead>
+                                <TableHead><span className="sr-only">{t('layout.nav.actions')}</span></TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -178,14 +178,14 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
                                     <TableCell>{warning.createdDate ? new Date(warning.createdDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
                                     <TableCell>
                                         <Badge variant={warning.status === 'forgiven' ? 'secondary' : 'default'}>
-                                            {warning.status || 'active'}
+                                            {t(`warnings.statuses.${warning.status || 'active'}`)}
                                         </Badge>
                                     </TableCell>
                                     <TableCell>
                                         {warning.relatedContentPath && (
                                             <Button variant="link" asChild>
                                                 <Link href={warning.relatedContentPath} target="_blank">
-                                                    <ExternalLink className="mr-2 h-4 w-4" /> View
+                                                    <ExternalLink className="mr-2 h-4 w-4" /> {t('warnings.viewContent')}
                                                 </Link>
                                             </Button>
                                         )}
@@ -199,27 +199,27 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
                                                 <DropdownMenuContent>
                                                     {warning.status !== 'forgiven' && (
                                                         <DropdownMenuItem onClick={() => handleForgiveWarning(warning.id)}>
-                                                            <ShieldCheck className="mr-2 h-4 w-4" /> Forgive Warning
+                                                            <ShieldCheck className="mr-2 h-4 w-4" /> {t('warnings.forgive')}
                                                         </DropdownMenuItem>
                                                     )}
                                                      <AlertDialogTrigger asChild>
                                                          <DropdownMenuItem className="text-destructive" onSelect={(e) => e.preventDefault()}>
-                                                            <Trash2 className="mr-2 h-4 w-4" /> Remove Warning
+                                                            <Trash2 className="mr-2 h-4 w-4" /> {t('warnings.remove')}
                                                         </DropdownMenuItem>
                                                     </AlertDialogTrigger>
                                                 </DropdownMenuContent>
                                             </DropdownMenu>
                                              <AlertDialogContent>
                                                 <AlertDialogHeader>
-                                                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                                    <AlertDialogTitle>{t('warnings.removeDialog.title')}</AlertDialogTitle>
                                                     <AlertDialogDescription>
-                                                        This will permanently delete the warning. This action cannot be undone.
+                                                        {t('warnings.removeDialog.description')}
                                                     </AlertDialogDescription>
                                                 </AlertDialogHeader>
                                                 <AlertDialogFooter>
-                                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                    <AlertDialogCancel>{t('warnings.removeDialog.cancel')}</AlertDialogCancel>
                                                     <AlertDialogAction onClick={() => handleRemoveWarning(warning.id)}>
-                                                        Yes, remove warning
+                                                        {t('warnings.removeDialog.confirm')}
                                                     </AlertDialogAction>
                                                 </AlertDialogFooter>
                                             </AlertDialogContent>
@@ -238,11 +238,11 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
             <div className="flex justify-end gap-2 pt-4">
                 {!showAddWarning && (
                      <Button variant="outline" onClick={() => setShowAddWarning(true)}>
-                        <PlusCircle className="mr-2 h-4 w-4" /> Issue New Warning
+                        <PlusCircle className="mr-2 h-4 w-4" /> {t('warnings.issueNew')}
                     </Button>
                 )}
                 <DialogClose asChild>
-                    <Button variant="secondary">Close</Button>
+                    <Button variant="secondary">{t('warnings.close')}</Button>
                 </DialogClose>
             </div>
         </DialogContent>
@@ -274,10 +274,10 @@ export default function WarningsPage() {
                      <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>User</TableHead>
-                                <TableHead>Email</TableHead>
-                                <TableHead>Role</TableHead>
-                                <TableHead><span className="sr-only">Actions</span></TableHead>
+                                <TableHead>{t('warnings.userTable.user')}</TableHead>
+                                <TableHead>{t('warnings.userTable.email')}</TableHead>
+                                <TableHead>{t('warnings.userTable.role')}</TableHead>
+                                <TableHead><span className="sr-only">{t('layout.nav.actions')}</span></TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -297,7 +297,7 @@ export default function WarningsPage() {
                                         <TableCell><Badge variant={roleVariantMap[user.roleId] || 'secondary'}>{roleNameMap[user.roleId] || 'User'}</Badge></TableCell>
                                         <TableCell className="text-right">
                                              <Button variant="ghost" size="sm" onClick={() => setSelectedUser(user)}>
-                                                <FileWarning className="mr-2 h-4 w-4" /> View Warnings
+                                                <FileWarning className="mr-2 h-4 w-4" /> {t('warnings.viewButton')}
                                             </Button>
                                         </TableCell>
                                     </TableRow>
@@ -305,7 +305,7 @@ export default function WarningsPage() {
                             ) : (
                                  <TableRow>
                                     <TableCell colSpan={4} className="h-24 text-center">
-                                        No users found.
+                                        {t('warnings.noUsers')}
                                     </TableCell>
                                 </TableRow>
                             )}
