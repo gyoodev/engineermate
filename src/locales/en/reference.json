@@ -1,10 +1,26 @@
-
 {
     "title": "Reference Library",
     "description": "A collection of essential engineering data, schematics, and procedures.",
     "noContent": "No reference content has been added by the administrator yet.",
     "requestButton": "Request Information",
     "uploadButton": "Upload Information",
+    "requestDialog": {
+        "title": "Request New Information",
+        "description": "Can't find what you're looking for? Submit a request and we'll consider adding it to the library.",
+        "form": {
+            "topic": "Topic / Subject",
+            "topicPlaceholder": "e.g., 'NEMA Enclosure Ratings'",
+            "description": "Description",
+            "descriptionPlaceholder": "Describe the information you'd like to see added in detail...",
+            "submit": "Submit Request"
+        },
+        "toast": {
+            "authError": "You must be logged in to submit a request.",
+            "successTitle": "Request Submitted",
+            "successDescription": "Thank you! Your request will be reviewed by an administrator.",
+            "errorTitle": "Error Submitting Request"
+        }
+    },
     "uploadDialog": {
         "title": "Upload to the Library",
         "description": "Submit your document for review. If approved, it will be added to the library.",

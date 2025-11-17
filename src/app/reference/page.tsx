@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useMemo, useState } from 'react';
@@ -30,6 +29,74 @@ const uploadSchema = z.object({
     description: z.string().min(10, 'Please provide a brief description.'),
     categoryId: z.string({ required_error: 'Please select a category.' }),
 });
+
+const requestSchema = z.object({
+  topic: z.string().min(5, 'Topic must be at least 5 characters long.'),
+  description: z.string().min(20, 'Description must be at least 20 characters long.'),
+});
+
+function RequestDialog({ onOpenChange }: { onOpenChange: (open: boolean) => void }) {
+    const { t } = useTranslation('reference');
+    const { user } = useUser();
+    const firestore = useFirestore();
+    const { toast } = useToast();
+    const [loading, setLoading] = useState(false);
+
+    const form = useForm<z.infer<typeof requestSchema>>({
+        resolver: zodResolver(requestSchema),
+        defaultValues: { topic: '', description: '' },
+    });
+
+    async function onSubmit(values: z.infer<typeof requestSchema>) {
+        if (!user || !firestore) {
+            toast({ variant: "destructive", title: t('requestDialog.toast.authError') });
+            return;
+        }
+        setLoading(true);
+        try {
+            await addDoc(collection(firestore, 'information_requests'), {
+                userId: user.uid,
+                topic: values.topic,
+                description: values.description,
+                status: 'pending',
+                createdDate: serverTimestamp(),
+            });
+            toast({
+                title: t('requestDialog.toast.successTitle'),
+                description: t('requestDialog.toast.successDescription'),
+            });
+            onOpenChange(false);
+            form.reset();
+        } catch (error: any) {
+             toast({ variant: "destructive", title: t('requestDialog.toast.errorTitle'), description: error.message });
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    return (
+         <DialogContent>
+            <DialogHeader>
+                <DialogTitle>{t('requestDialog.title')}</DialogTitle>
+                <DialogDescription>{t('requestDialog.description')}</DialogDescription>
+            </DialogHeader>
+            <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    <FormField control={form.control} name="topic" render={({ field }) => (
+                        <FormItem><FormLabel>{t('requestDialog.form.topic')}</FormLabel><FormControl><Input placeholder={t('requestDialog.form.topicPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
+                    )} />
+                    <FormField control={form.control} name="description" render={({ field }) => (
+                        <FormItem><FormLabel>{t('requestDialog.form.description')}</FormLabel><FormControl><Textarea placeholder={t('requestDialog.form.descriptionPlaceholder')} rows={5} {...field} /></FormControl><FormMessage /></FormItem>
+                    )} />
+                    <Button type="submit" disabled={loading} className="w-full">
+                        {loading ? <Loader2 className="animate-spin" /> : t('requestDialog.form.submit')}
+                    </Button>
+                </form>
+            </Form>
+        </DialogContent>
+    );
+}
+
 
 function UploadDialog({ sections, onOpenChange }: { sections: any[], onOpenChange: (open: boolean) => void }) {
     const { t } = useTranslation('reference');
@@ -186,6 +253,7 @@ export default function ReferencePage() {
   const { t, lang } = useTranslation('reference');
   const firestore = useFirestore();
   const [isUploadOpen, setIsUploadOpen] = useState(false);
+  const [isRequestOpen, setIsRequestOpen] = useState(false);
   
   const sectionsQuery = useMemoFirebase(() => 
     firestore ? query(collection(firestore, 'reference_sections'), orderBy('order')) : null
@@ -207,8 +275,13 @@ export default function ReferencePage() {
                 </PageHeaderTitle>
                 <PageHeaderDescription>{t('description')}</PageHeaderDescription>
             </div>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
-                <Button variant="outline"><HelpCircle className="mr-2 h-4 w-4"/> {t('requestButton')}</Button>
+             <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
+                <Dialog open={isRequestOpen} onOpenChange={setIsRequestOpen}>
+                    <DialogTrigger asChild>
+                        <Button variant="outline"><HelpCircle className="mr-2 h-4 w-4"/> {t('requestButton')}</Button>
+                    </DialogTrigger>
+                    <RequestDialog onOpenChange={setIsRequestOpen} />
+                </Dialog>
                 <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
                     <DialogTrigger asChild>
                         <Button><FileUp className="mr-2 h-4 w-4"/> {t('uploadButton')}</Button>

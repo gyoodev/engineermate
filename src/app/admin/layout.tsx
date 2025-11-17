@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -6,7 +5,7 @@ import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { doc } from 'firebase/firestore';
-import { Loader2, Shield, Users, MessageSquare, Library, Wrench, Settings, CreditCard, Crown } from 'lucide-react';
+import { Loader2, Shield, Users, MessageSquare, Library, Wrench, Settings, CreditCard, Crown, HelpCircle } from 'lucide-react';
 import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -17,6 +16,7 @@ const adminNavLinks = [
   { href: '/admin/users', label: 'users', icon: Users, adminOnly: true },
   { href: '/admin/community', label: 'community', icon: MessageSquare, adminOnly: true },
   { href: '/admin/content', label: 'content', icon: Library, adminOnly: true },
+  { href: '/admin/requests', label: 'requests', icon: HelpCircle, adminOnly: true },
   { href: '/admin/settings', label: 'settings', icon: Settings, adminOnly: true },
   { href: '/admin/tools', label: 'tools', icon: Wrench, adminOnly: true },
   { href: '/admin/payments', label: 'payments', icon: CreditCard, adminOnly: true },

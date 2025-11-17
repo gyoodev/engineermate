@@ -249,5 +249,16 @@ service cloud.firestore {
       allow read: if isSignedIn();
       allow write: if isAdmin();
     }
+
+    /**
+     * @description Rules for information requests from users.
+     * @path /information_requests/{requestId}
+     */
+    match /information_requests/{requestId} {
+      allow get: if isAdmin() || isModerator();
+      allow list: if isAdmin() || isModerator();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdmin() || isModerator();
+    }
   }
 }

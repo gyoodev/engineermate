@@ -1,4 +1,3 @@
-
 {
     "layout": {
         "adminPanel": "Admin Panel",
@@ -17,6 +16,7 @@
             "tools": "Tools",
             "payments": "Payments",
             "subscriptions": "Subscriptions",
+            "requests": "Requests",
             "actions": "Actions"
         }
     },
@@ -34,6 +34,35 @@
             "settings": "Configure global site settings, such as the site name and maintenance mode.",
             "tools": "Access administrative tools like enabling/disabling calculators.",
             "payments": "View and manage all payment transactions and user subscriptions."
+        }
+    },
+    "requests": {
+        "title": "Information Requests",
+        "description": "Review and manage user requests for new content in the Reference Library.",
+        "table": {
+            "topic": "Topic",
+            "user": "User",
+            "date": "Date",
+            "status": "Status"
+        },
+        "noRequests": "No information requests have been submitted yet.",
+        "actions": {
+            "view": "View Details",
+            "resolve": "Mark Resolved",
+            "reject": "Reject"
+        },
+        "dialog": {
+            "title": "Request Details",
+            "topic": "Requested Topic",
+            "description": "Full Description"
+        },
+        "toast": {
+            "statusUpdated": "Request status updated."
+        },
+        "statuses": {
+            "pending": "Pending",
+            "resolved": "Resolved",
+            "rejected": "Rejected"
         }
     },
     "community": {

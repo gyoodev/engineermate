@@ -540,6 +540,21 @@
         "uploadedDate": { "type": "string", "format": "date-time", "description": "The date the file was uploaded." }
       },
       "required": ["id", "fileName", "fileUrl", "fileType", "uploadedDate"]
+    },
+    "InformationRequest": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "InformationRequest",
+        "type": "object",
+        "description": "Represents a user's request for new information or content in the reference library.",
+        "properties": {
+            "id": { "type": "string", "description": "Unique identifier for the request." },
+            "userId": { "type": "string", "description": "The ID of the user making the request." },
+            "topic": { "type": "string", "description": "The topic or subject of the requested information." },
+            "description": { "type": "string", "description": "A detailed description of what the user is looking for." },
+            "status": { "type": "string", "enum": ["pending", "resolved", "rejected"], "description": "The current status of the request." },
+            "createdDate": { "type": "string", "format": "date-time", "description": "The timestamp when the request was submitted." }
+        },
+        "required": ["id", "userId", "topic", "description", "status", "createdDate"]
     }
   },
   "auth": {
@@ -611,6 +626,10 @@
     "/reference_files/{fileId}": {
       "schema": "ReferenceFile",
       "description": "Stores metadata about uploaded files for the reference library."
+    },
+    "/information_requests/{requestId}": {
+        "schema": "InformationRequest",
+        "description": "Stores user requests for new information or content."
     }
   }
 }
