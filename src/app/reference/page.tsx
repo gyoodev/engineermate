@@ -207,7 +207,7 @@ export default function ReferencePage() {
                 </PageHeaderTitle>
                 <PageHeaderDescription>{t('description')}</PageHeaderDescription>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row gap-2">
                 <Button variant="outline"><HelpCircle className="mr-2 h-4 w-4"/> {t('requestButton')}</Button>
                 <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
                     <DialogTrigger asChild>
