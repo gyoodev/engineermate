@@ -3,10 +3,10 @@
 
 import { useState, useMemo, memo, useEffect } from 'react';
 import { useCollection, useFirestore, useMemoFirebase, useDoc, useUser } from '@/firebase';
-import { collection, query, orderBy, doc, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, query, orderBy, doc, addDoc, serverTimestamp, deleteDoc, updateDoc } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Loader2, MoreHorizontal, UserWarning, PlusCircle, ExternalLink, FileWarning } from 'lucide-react';
+import { Loader2, MoreHorizontal, UserWarning, PlusCircle, ExternalLink, FileWarning, Trash2, ShieldCheck } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useTranslation } from '@/hooks/use-translation';
@@ -19,6 +19,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+
 
 const getInitials = (name: string) => {
     if (!name) return "";
@@ -68,6 +71,7 @@ function AddWarningForm({ targetUser, onFormSubmit }: { targetUser: any, onFormS
                 moderatorId: currentUser.uid,
                 reason: values.reason,
                 createdDate: serverTimestamp(),
+                status: 'active',
             });
             toast({ title: t('users.toast.warningSuccessTitle'), description: t('users.toast.warningSuccessDescription', { name: targetUser.name }) });
             form.reset();
@@ -107,6 +111,7 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
     const firestore = useFirestore();
     const { t } = useTranslation('moderator');
     const [showAddWarning, setShowAddWarning] = useState(false);
+    const { toast } = useToast();
     
     const warningsQuery = useMemoFirebase(() => {
         if (!firestore) return null;
@@ -118,6 +123,26 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
     const onWarningAdded = () => {
         setShowAddWarning(false);
     }
+    
+    const handleForgiveWarning = async (warningId: string) => {
+        if (!firestore) return;
+        try {
+            await updateDoc(doc(firestore, `users/${user.id}/warnings`, warningId), { status: 'forgiven' });
+            toast({ title: "Warning Forgiven", description: "The warning status has been updated." });
+        } catch (error: any) {
+            toast({ variant: 'destructive', title: "Error", description: error.message });
+        }
+    };
+
+    const handleRemoveWarning = async (warningId: string) => {
+        if (!firestore) return;
+        try {
+            await deleteDoc(doc(firestore, `users/${user.id}/warnings`, warningId));
+            toast({ title: "Warning Removed", description: "The warning has been permanently deleted." });
+        } catch (error: any) {
+            toast({ variant: 'destructive', title: "Error", description: error.message });
+        }
+    };
 
     const ModeratorCell = memo(({ moderatorId }: { moderatorId: string }) => {
         const moderatorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', moderatorId) : null, [firestore, moderatorId]);
@@ -127,7 +152,7 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
     ModeratorCell.displayName = 'ModeratorCell';
 
     return (
-        <DialogContent className="max-w-3xl">
+        <DialogContent className="max-w-4xl">
             <DialogHeader>
                 <DialogTitle>{t('warnings.title')} for {user.name}</DialogTitle>
                 <DialogDescription>{t('warnings.description')}</DialogDescription>
@@ -140,7 +165,9 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
                                 <TableHead>{t('warnings.table.reason')}</TableHead>
                                 <TableHead>{t('warnings.table.issuedBy')}</TableHead>
                                 <TableHead>{t('warnings.table.date')}</TableHead>
+                                <TableHead>{t('warnings.table.status')}</TableHead>
                                 <TableHead>{t('warnings.table.relatedContent')}</TableHead>
+                                <TableHead><span className="sr-only">Actions</span></TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -150,6 +177,11 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
                                     <TableCell><ModeratorCell moderatorId={warning.moderatorId} /></TableCell>
                                     <TableCell>{warning.createdDate ? new Date(warning.createdDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
                                     <TableCell>
+                                        <Badge variant={warning.status === 'forgiven' ? 'secondary' : 'default'}>
+                                            {warning.status || 'active'}
+                                        </Badge>
+                                    </TableCell>
+                                    <TableCell>
                                         {warning.relatedContentPath && (
                                             <Button variant="link" asChild>
                                                 <Link href={warning.relatedContentPath} target="_blank">
@@ -157,6 +189,41 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
                                                 </Link>
                                             </Button>
                                         )}
+                                    </TableCell>
+                                     <TableCell>
+                                        <AlertDialog>
+                                            <DropdownMenu>
+                                                <DropdownMenuTrigger asChild>
+                                                    <Button variant="ghost" size="icon"><MoreHorizontal /></Button>
+                                                </DropdownMenuTrigger>
+                                                <DropdownMenuContent>
+                                                    {warning.status !== 'forgiven' && (
+                                                        <DropdownMenuItem onClick={() => handleForgiveWarning(warning.id)}>
+                                                            <ShieldCheck className="mr-2 h-4 w-4" /> Forgive Warning
+                                                        </DropdownMenuItem>
+                                                    )}
+                                                     <AlertDialogTrigger asChild>
+                                                         <DropdownMenuItem className="text-destructive" onSelect={(e) => e.preventDefault()}>
+                                                            <Trash2 className="mr-2 h-4 w-4" /> Remove Warning
+                                                        </DropdownMenuItem>
+                                                    </AlertDialogTrigger>
+                                                </DropdownMenuContent>
+                                            </DropdownMenu>
+                                             <AlertDialogContent>
+                                                <AlertDialogHeader>
+                                                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                                    <AlertDialogDescription>
+                                                        This will permanently delete the warning. This action cannot be undone.
+                                                    </AlertDialogDescription>
+                                                </AlertDialogHeader>
+                                                <AlertDialogFooter>
+                                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                    <AlertDialogAction onClick={() => handleRemoveWarning(warning.id)}>
+                                                        Yes, remove warning
+                                                    </AlertDialogAction>
+                                                </AlertDialogFooter>
+                                            </AlertDialogContent>
+                                        </AlertDialog>
                                     </TableCell>
                                 </TableRow>
                             ))}
@@ -252,5 +319,3 @@ export default function WarningsPage() {
         </Card>
     )
 }
-
-    
