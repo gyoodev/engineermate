@@ -548,5 +548,4 @@ export default function RegisterPage() {
       </Card>
     </div>
   );
-
-    
+}
