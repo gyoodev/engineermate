@@ -14,7 +14,7 @@
  * - User data is strictly controlled by the owning user.
  * - Community content is publicly readable but writable only by authorized users (owners).
  * - Administrative actions (e.g., report management) are restricted to users with 'admin' or 'moderator' roles.
- * - User listing is disallowed for privacy.
+ * - User listing is allowed for admins and moderators for management purposes, but disallowed for regular users.
  *
  * Denormalization for Authorization:
  * - The user's role is stored in their profile document at /users/{userId}.
@@ -70,8 +70,8 @@ service cloud.firestore {
      * @path /users/{userId}
      */
     match /users/{userId} {
-      allow get: if isOwner(userId) || isAdmin();
-      allow list: if isAdmin();
+      allow get: if isOwner(userId) || isAdmin() || isModerator();
+      allow list: if isAdmin() || isModerator();
       allow create: if isOwner(userId) && request.resource.data.id == userId;
       allow update: if isOwner(userId) || isAdmin();
       allow delete: if isAdmin();
@@ -248,5 +248,3 @@ service cloud.firestore {
     }
   }
 }
-
-    
