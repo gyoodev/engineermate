@@ -1,34 +1,38 @@
+
 'use client';
 
 import React, { useMemo, type ReactNode } from 'react';
-import { FirebaseProvider, useUser, useFirestore, useDoc, useMemoFirebase, initializeFirebase } from '@/firebase';
-import { LanguageProvider } from '@/hooks/use-translation';
+import { FirebaseProvider, initializeFirebase, useDoc, useMemoFirebase, useUser } from '@/firebase';
 import { AppLayout } from '@/components/app-layout';
+import { LanguageProvider } from '@/hooks/use-translation';
 import { doc } from 'firebase/firestore';
 
-interface FirebaseClientProviderProps {
-  children: ReactNode;
-}
-
-function AppProviders({ children }: { children: React.ReactNode }) {
+function LanguageLoader({ children }: { children: ReactNode }) {
     const { user } = useUser();
-    const firestore = useFirestore();
+    const firestore = useMemo(() => {
+        try {
+            return initializeFirebase().firestore;
+        } catch (e) {
+            return null;
+        }
+    }, []);
 
     const userProfileRef = useMemoFirebase(() => {
-        if (!user || !firestore) return null;
-        return doc(firestore, 'users', user.uid);
+        if (user && firestore) {
+            return doc(firestore, "users", user.uid);
+        }
+        return null;
     }, [user, firestore]);
     
     const { data: userProfile } = useDoc(userProfileRef);
 
     return (
         <LanguageProvider userProfile={userProfile}>
-            <AppLayout>
-                {children}
-            </AppLayout>
+            {children}
         </LanguageProvider>
     );
 }
+
 
 export function FirebaseClientProvider({ children }: FirebaseClientProviderProps) {
   const firebaseServices = useMemo(() => {
@@ -41,9 +45,15 @@ export function FirebaseClientProvider({ children }: FirebaseClientProviderProps
       auth={firebaseServices.auth}
       firestore={firebaseServices.firestore}
     >
-        <AppProviders>
-            {children}
-        </AppProviders>
+        <LanguageLoader>
+            <AppLayout>
+                {children}
+            </AppLayout>
+        </LanguageLoader>
     </FirebaseProvider>
   );
+}
+
+interface FirebaseClientProviderProps {
+  children: ReactNode;
 }
