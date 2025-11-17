@@ -94,7 +94,8 @@ service cloud.firestore {
      * @path /users/{userId}/warnings/{warningId}
      */
     match /users/{userId}/warnings/{warningId} {
-      allow get, list: if isOwner(userId) || isAdmin() || isModerator();
+      allow get: if isOwner(userId) || isAdmin() || isModerator();
+      allow list: if isOwner(userId) || isAdmin() || isModerator();
       allow create: if (isAdmin() || isModerator()) && request.resource.data.moderatorId == request.auth.uid;
       allow update, delete: if isAdmin();
     }
@@ -103,7 +104,7 @@ service cloud.firestore {
       * @description Rules for listing warnings across all users (for moderators).
       * This allows a collection group query on 'warnings'.
       */
-    match /{path=users}/{userId}/warnings/{warningId} {
+    match /{path=**}/warnings/{warningId} {
       allow get, list: if isAdmin() || isModerator();
     }
 
