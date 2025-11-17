@@ -199,7 +199,7 @@ export default function ReferencePage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <PageHeader>
-        <div className='flex flex-wrap items-center justify-between gap-4'>
+        <div className='flex flex-col items-center justify-center gap-4 text-center'>
             <div>
                 <PageHeaderTitle>
                 <Book className="w-8 h-8 mr-2 inline-block" />
@@ -207,7 +207,7 @@ export default function ReferencePage() {
                 </PageHeaderTitle>
                 <PageHeaderDescription>{t('description')}</PageHeaderDescription>
             </div>
-            <div className="flex flex-col sm:flex-row gap-2">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
                 <Button variant="outline"><HelpCircle className="mr-2 h-4 w-4"/> {t('requestButton')}</Button>
                 <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
                     <DialogTrigger asChild>
