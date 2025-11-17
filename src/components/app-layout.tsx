@@ -2,6 +2,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   SidebarProvider,
   Sidebar,
@@ -22,7 +23,7 @@ import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter, usePathname } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
-import { useTranslation, useLanguage } from '@/hooks/use-translation';
+import { useTranslation, LanguageProvider } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { cn } from '@/lib/utils';
 import React, { useEffect } from 'react';
@@ -37,7 +38,7 @@ function SessionManager() {
 
 function AppLogo() {
   return (
-    <img src="/images/logo.png" alt="EngineerMate Logo" className="w-12 h-12" />
+    <Image src="/images/logo.png" alt="EngineerMate Logo" width={48} height={48} priority />
   );
 }
 
@@ -88,8 +89,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const { toast } = useToast();
   const router = useRouter();
   const pathname = usePathname();
-  const { t } = useTranslation('common');
-  const { language, setLanguage } = useLanguage();
+  const { t, language, setLanguage } = useTranslation('common');
 
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile } = useDoc(userProfileRef);
@@ -212,6 +212,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
+        <LanguageProvider>
          <SiteBanners settings={appSettings} />
         <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 lg:h-[60px] lg:px-6">
           <SidebarTrigger className="md:hidden" />
@@ -248,6 +249,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
         </footer>
         <CookieConsent />
+       </LanguageProvider>
       </SidebarInset>
     </SidebarProvider>
   );

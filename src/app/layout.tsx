@@ -7,7 +7,7 @@ import { Analytics } from '@vercel/analytics/react';
 import React from 'react';
 import { Inter, Space_Grotesk, Source_Code_Pro } from 'next/font/google';
 import { cn } from '@/lib/utils';
-
+import { AppLayout } from '@/components/app-layout';
 
 const fontBody = Inter({
   subsets: ['latin'],
@@ -39,7 +39,9 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <body className={cn("font-body", fontBody.variable, fontHeadline.variable, fontCode.variable)}>
           <FirebaseClientProvider>
-            {children}
+            <AppLayout>
+                {children}
+            </AppLayout>
           </FirebaseClientProvider>
         <Toaster />
         <Analytics />

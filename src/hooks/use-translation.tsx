@@ -39,17 +39,23 @@ async function loadTranslations(lang: string, namespace: string) {
   return loadingPromises[key];
 }
 
-
 interface LanguageProviderProps {
     children: React.ReactNode;
-    userProfile: any; 
 }
 
-export function LanguageProvider({ children, userProfile }: LanguageProviderProps) {
+export function LanguageProvider({ children }: LanguageProviderProps) {
   const [language, setLanguageState] = React.useState('en');
   const [isInitialLoading, setIsInitialLoading] = React.useState(true);
   const { user } = useUser();
   const firestore = useFirestore();
+
+  const userProfileRef = useMemoFirebase(() => {
+      if (user && firestore) {
+          return doc(firestore, "users", user.uid);
+      }
+      return null;
+  }, [user, firestore]);
+  const { data: userProfile } = useDoc(userProfileRef);
 
   React.useEffect(() => {
     const storedLang = localStorage.getItem('language');
@@ -82,6 +88,7 @@ export function LanguageProvider({ children, userProfile }: LanguageProviderProp
   );
 }
 
+
 export function useLanguage() {
   const context = React.useContext(LanguageContext);
   if (context === undefined) {
@@ -96,31 +103,33 @@ export function useTranslation(namespace: string) {
         throw new Error('useTranslation must be used within a LanguageProvider');
     }
 
-    const [translations, setTranslations] = React.useState<any>({});
+    const { language, isInitialLoading } = context;
+    const [translations, setTranslations] = React.useState<{ primary: any, fallback: any }>({ primary: {}, fallback: {} });
     const [isLoading, setIsLoading] = React.useState(true);
 
     React.useEffect(() => {
         let active = true;
+        if (isInitialLoading) return;
 
         async function loadAndSetTranslations() {
-            if (context.isInitialLoading) return;
             setIsLoading(true);
-            const primaryTranslations = await loadTranslations(context.language, namespace);
-            const fallbackTranslations = context.language !== 'en' ? await loadTranslations('en', namespace) : primaryTranslations;
+            const primaryPromise = loadTranslations(language, namespace);
+            const fallbackPromise = language !== 'en' ? loadTranslations('en', namespace) : primaryPromise;
+
+            const [primaryTrans, fallbackTrans] = await Promise.all([primaryPromise, fallbackPromise]);
             
             if (active) {
-                setTranslations({ primary: primaryTranslations, fallback: fallbackTranslations });
+                setTranslations({ primary: primaryTrans, fallback: fallbackTrans });
                 setIsLoading(false);
             }
         }
 
         loadAndSetTranslations();
-        return () => { active = false; }
-
-    }, [context.language, namespace, context.isInitialLoading]);
+        return () => { active = false; };
+    }, [language, namespace, isInitialLoading]);
     
     const t = React.useCallback((key: string, options?: { [key: string]: string | number }) => {
-        if (isLoading) return key; // Return key if still loading
+        if (isLoading) return '...'; 
 
         const keyParts = key.split('.');
         
@@ -141,5 +150,5 @@ export function useTranslation(namespace: string) {
         return finalTranslation;
     }, [namespace, translations, isLoading]);
 
-    return { t, lang: context.language, isLoading: isLoading || context.isInitialLoading };
+    return { t, lang: language, isLoading: isLoading || isInitialLoading };
 }
