@@ -103,7 +103,7 @@ service cloud.firestore {
       * @description Rules for listing warnings across all users (for moderators).
       * This allows a collection group query on 'warnings'.
       */
-    match /{path=**}/warnings/{warningId} {
+    match /{path=users}/{userId}/warnings/{warningId} {
       allow get, list: if isAdmin() || isModerator();
     }
 
