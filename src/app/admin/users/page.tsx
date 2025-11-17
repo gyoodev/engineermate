@@ -1,9 +1,9 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useCollection, useFirestore, useMemoFirebase, useUser, useDoc } from '@/firebase';
-import { collection, query, doc, where, addDoc, serverTimestamp, getDocs, updateDoc } from 'firebase/firestore';
+import { collection, query, doc, where, addDoc, serverTimestamp, getDocs, updateDoc, orderBy } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -137,33 +137,19 @@ export default function AdminUsersPage() {
     const { t } = useTranslation('admin');
     const { user, isUserLoading } = useUser();
     const firestore = useFirestore();
-    const [searchTerm, setSearchTerm] = useState('');
-    const [searchResults, setSearchResults] = useState<any[]>([]);
-    const [searchLoading, setSearchLoading] = useState(false);
 
     const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
     const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
+    const usersQuery = useMemoFirebase(() => {
+        if (!firestore) return null;
+        return query(collection(firestore, 'users'), orderBy('name'));
+    }, [firestore]);
+
+    const { data: allUsers, isLoading: usersLoading, error: usersError } = useCollection(usersQuery);
+
     const hasAccess = userProfile?.roleId === 'admin' || userProfile?.roleId === 'moderator';
     const isLoading = isUserLoading || isProfileLoading;
-
-    const handleSearch = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!firestore || searchTerm.trim() === '') return;
-
-        setSearchLoading(true);
-        try {
-            const usersRef = collection(firestore, 'users');
-            const q = query(usersRef, where('email', '==', searchTerm.trim()));
-            const querySnapshot = await getDocs(q);
-            const results = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            setSearchResults(results);
-        } catch (error) {
-            console.error("Error searching for user:", error);
-        } finally {
-            setSearchLoading(false);
-        }
-    };
 
     if (isLoading) {
       return <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>;
@@ -186,17 +172,13 @@ export default function AdminUsersPage() {
                 <CardDescription>{t('users.description')}</CardDescription>
             </CardHeader>
             <CardContent>
-                <form onSubmit={handleSearch} className="flex gap-2 mb-4">
-                    <Input
-                        placeholder={t('users.searchPlaceholder')}
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                    />
-                    <Button type="submit" disabled={searchLoading}>
-                        {searchLoading ? <Loader2 className="animate-spin" /> : t('users.searchButton')}
-                    </Button>
-                </form>
-
+                {usersError ? (
+                     <Alert variant="destructive">
+                        <AlertCircle className="h-4 w-4" />
+                        <AlertTitle>{t('users.errorTitle')}</AlertTitle>
+                        <AlertDescription>{t('users.errorDescription')}</AlertDescription>
+                    </Alert>
+                ) : (
                 <Table>
                     <TableHeader>
                         <TableRow>
@@ -208,10 +190,10 @@ export default function AdminUsersPage() {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {searchLoading ? (
+                        {usersLoading ? (
                              <TableRow><TableCell colSpan={5} className="h-24 text-center"><Loader2 className="animate-spin"/></TableCell></TableRow>
-                        ) : searchResults.length > 0 ? (
-                            searchResults.map(u => (
+                        ) : allUsers && allUsers.length > 0 ? (
+                            allUsers.map((u: any) => (
                                 <TableRow key={u.id}>
                                     <TableCell>
                                         <div className="flex items-center gap-2">
@@ -233,13 +215,16 @@ export default function AdminUsersPage() {
                         ) : (
                             <TableRow>
                                 <TableCell colSpan={5} className="h-24 text-center">
-                                    {t('users.userListingDisabled')}
+                                    No users found.
                                 </TableCell>
                             </TableRow>
                         )}
                     </TableBody>
                 </Table>
+                )}
             </CardContent>
         </Card>
     );
 }
+
+    
