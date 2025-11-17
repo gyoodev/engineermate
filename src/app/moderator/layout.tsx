@@ -6,14 +6,15 @@ import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { doc } from 'firebase/firestore';
-import { Loader2, Shield, Users, MessageSquare, Library, Wrench, Settings, CreditCard, Crown, Flag, FileWarning } from 'lucide-react';
+import { Loader2, Shield, Users, MessageSquare, Library, Wrench, Settings, CreditCard, Crown, Flag, FileWarning, LayoutDashboard } from 'lucide-react';
 import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/hooks/use-translation';
 
 const moderatorNavLinks = [
-  { href: '/moderator', label: 'reports', icon: Flag },
+  { href: '/moderator', label: 'dashboard', icon: LayoutDashboard },
+  { href: '/moderator/reports', label: 'reports', icon: Flag },
   { href: '/moderator/warnings', label: 'warnings', icon: FileWarning },
 ];
 

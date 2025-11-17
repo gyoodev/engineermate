@@ -7,8 +7,21 @@
         "accessDeniedDescription": "You do not have permission to view this page. Please contact an administrator if you believe this is an error.",
         "goToDashboard": "Go to Dashboard",
         "nav": {
+            "dashboard": "Dashboard",
             "reports": "Content Reports",
             "warnings": "User Warnings"
+        }
+    },
+    "dashboard": {
+        "pendingReports": "Pending Reports",
+        "pendingReportsDesc": "Content reports awaiting review.",
+        "recentWarnings": "Recent Warnings",
+        "recentWarningsDesc": "Warnings issued in the last 7 days.",
+        "welcome": {
+            "title": "Welcome to the Moderator Panel",
+            "description": "This is your hub for community moderation. Use the links below or the sidebar to navigate.",
+            "reportsLink": "Review user-submitted reports for threads and comments.",
+            "warningsLink": "View the history of all warnings issued to users."
         }
     },
     "reports": {
