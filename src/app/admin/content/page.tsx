@@ -394,19 +394,19 @@ export default function AdminContentPage() {
     setIsSeeding(true);
 
     const initialSections = [
-      { id: 'electrical', name: {en: 'Electrical', bg: 'Електро'}, description: {en: 'Fundamental concepts, formulas, and data for electrical engineers.', bg: 'Основни концепции, формули и данни за електроинженери.'}, icon: 'CircuitBoard', order: 1 },
-      { id: 'plc', name: {en: 'PLC', bg: 'ПЛК'}, description: {en: 'Core concepts for understanding and programming PLCs.', bg: 'Основни концепции за разбиране и програмиране на ПЛК.'}, icon: 'Cpu', order: 2 },
-      { id: 'safety', name: {en: 'Safety', bg: 'Безопасност'}, description: {en: 'Critical safety guidelines for working with electrical equipment.', bg: 'Критични указания за безопасност при работа с електрическо оборудване.'}, icon: 'Shield', order: 3 },
-      { id: 'mechanical', name: {en: 'Mechanical', bg: 'Механика'}, description: {en: 'Charts and data for mechanical maintenance tasks.', bg: 'Таблици и данни за задачи по механична поддръжка.'}, icon: 'Wrench', order: 4 },
+      { id: 'electrical', name: {en: 'Electrical Reference', bg: 'Електротехника'}, description: {en: 'Fundamental concepts, formulas, and data for electrical engineers.', bg: 'Основни концепции, формули и данни за електроинженери.'}, icon: 'CircuitBoard', order: 1 },
+      { id: 'plc', name: {en: 'PLC Reference', bg: 'ПЛК Справки'}, description: {en: 'Core concepts for understanding and programming PLCs.', bg: 'Основни концепции за разбиране и програмиране на ПЛК.'}, icon: 'Cpu', order: 2 },
+      { id: 'safety', name: {en: 'Safety Procedures', bg: 'Процедури по безопасност'}, description: {en: 'Critical safety guidelines for working with electrical equipment.', bg: 'Критични указания за безопасност при работа с електрическо оборудване.'}, icon: 'Shield', order: 3 },
+      { id: 'mechanical', name: {en: 'Mechanical Reference', bg: 'Механика'}, description: {en: 'Charts and data for mechanical maintenance tasks.', bg: 'Таблици и данни за задачи по механична поддръжка.'}, icon: 'Wrench', order: 4 },
       { id: 'manuals', name: {en: 'Manuals Center', bg: 'Център за ръководства'}, description: {en: 'Find and search through technical manuals for a wide range of equipment.', bg: 'Намерете и търсете в технически ръководства за широк спектър от оборудване.'}, icon: 'Book', order: 5 },
       { id: 'technicals', name: {en: 'Technicals Center', bg: 'Технически център'}, description: {en: 'Access a searchable database of technical datasheets and specifications.', bg: 'Достъп до база данни с технически спецификации и характеристики с възможност за търсене.'}, icon: 'Library', order: 6 },
     ];
     
     const initialArticles: { [key: string]: any[] } = {
         'electrical': [
-            { id: 'electrical-symbols', title: {en: 'Electrical Symbols', bg: 'Електрически символи'}, content: {en: 'Common electrical symbols used in schematics.', bg: 'Често използвани електрически символи в схеми.'}, order: 1 },
-            { id: 'motor-starter-wiring', title: {en: 'Motor Starter Wiring Diagrams', bg: 'Схеми на свързване на пускатели за двигатели'}, content: {en: 'Wiring diagrams for DOL, Star-Delta, and other common starters.', bg: 'Схеми на свързване за директно пускане, звезда-триъгълник и други често срещани пускатели.'}, order: 2 },
-            { id: 'fuse-breaker-charts', title: {en: 'Fuse & Breaker Sizing Charts', bg: 'Таблици за оразмеряване на предпазители и прекъсвачи'}, content: {en: 'Reference charts for selecting appropriate protection devices.', bg: 'Справочни таблици за избор на подходящи защитни устройства.'}, order: 3 },
+            { id: 'electrical-symbols', title: {en: 'Common Electrical Symbols', bg: 'Често срещани електрически символи'}, content: {en: 'A chart of common electrical symbols used in schematics.', bg: 'Таблица с често използвани електрически символи в схеми.'}, order: 1 },
+            { id: 'motor-starter-wiring', title: {en: 'Motor Starter Wiring', bg: 'Свързване на пускатели за двигатели'}, content: {en: 'Wiring diagrams for DOL, Star-Delta, and other common starters.', bg: 'Схеми на свързване за директно пускане, звезда-триъгълник и други често срещани пускатели.'}, order: 2 },
+            { id: 'fuse-breaker-charts', title: {en: 'Fuse and Breaker Sizing', bg: 'Оразмеряване на предпазители и прекъсвачи'}, content: {en: 'Reference charts for selecting appropriate protection devices.', bg: 'Справочни таблици за избор на подходящи защитни устройства.'}, order: 3 },
         ]
     };
 
@@ -470,6 +470,8 @@ export default function AdminContentPage() {
   );
 }
 
+
+    
 
     
 
