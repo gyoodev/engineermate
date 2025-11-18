@@ -22,14 +22,26 @@ export async function createCheckoutSession(userId: string, email: string): Prom
     const settingsDoc = await adminDb.collection('app_settings').doc('general').get();
     const settings = settingsDoc.data();
     
-    let price = 999; // Default price of €9.99 in cents
+    let priceInCents = 999; // Default price of €9.99 in cents
+
     if (settings) {
-      if (settings.matePlusDiscountPrice && settings.matePlusDiscountPrice > 0) {
-        price = Math.round(settings.matePlusDiscountPrice * 100);
-      } else if (settings.matePlusPrice && settings.matePlusPrice > 0) {
-        price = Math.round(settings.matePlusPrice * 100);
+      const discountPrice = settings.matePlusDiscountPrice;
+      const regularPrice = settings.matePlusPrice;
+
+      if (discountPrice && typeof discountPrice === 'number' && discountPrice > 0) {
+        priceInCents = Math.round(discountPrice * 100);
+      } else if (regularPrice && typeof regularPrice === 'number' && regularPrice > 0) {
+        priceInCents = Math.round(regularPrice * 100);
       }
     }
+    
+    // Stripe requires a minimum charge, usually around 50 cents.
+    if (priceInCents < 50) {
+        // Fallback to default if price is invalid or too low, to prevent Stripe errors.
+        console.warn(`Calculated price of ${priceInCents} cents is too low. Defaulting to 999 cents.`);
+        priceInCents = 999;
+    }
+
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
@@ -41,7 +53,7 @@ export async function createCheckoutSession(userId: string, email: string): Prom
               name: 'Mate+ Subscription',
               description: 'Full access to all premium features on EngineerMate.',
             },
-            unit_amount: price,
+            unit_amount: priceInCents,
             recurring: {
               interval: 'month',
             },
