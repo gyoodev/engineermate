@@ -12,6 +12,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
 // The signing secret for webhook verification
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
 
+// Handles subscription creation, updates, and cancellations
 const handleSubscriptionChange = async (subscription: Stripe.Subscription) => {
     const userId = subscription.metadata.userId;
     if (!userId) {
@@ -31,11 +32,11 @@ const handleSubscriptionChange = async (subscription: Stripe.Subscription) => {
     await subscriptionRef.set(subscriptionData, { merge: true });
 
     const userRef = adminDb.collection('users').doc(userId);
+    // Only grant the role on creation/activation, don't remove it on other changes
     if (subscription.status === 'active') {
         await userRef.update({ roleId: 'mate+' });
     } else {
-        // You might want to handle other statuses like 'canceled' or 'past_due'
-        // to downgrade the user's role.
+        // If the subscription is no longer active (e.g., 'canceled', 'past_due'), revert the user's role.
         const userDoc = await userRef.get();
         if (userDoc.exists && userDoc.data()?.roleId === 'mate+') {
              await userRef.update({ roleId: 'user' });
@@ -43,6 +44,7 @@ const handleSubscriptionChange = async (subscription: Stripe.Subscription) => {
     }
 };
 
+// Handles a successful payment for an invoice
 const handleInvoicePaid = async (invoice: Stripe.Invoice) => {
     // invoice.subscription is either a string ID or a full Subscription object
     if (typeof invoice.subscription !== 'string') {
@@ -57,7 +59,8 @@ const handleInvoicePaid = async (invoice: Stripe.Invoice) => {
         console.error('Webhook Error: Missing userId in subscription metadata for invoice.');
         return;
     }
-
+    
+    // Create a record of the payment
     const paymentRef = adminDb.collection('payments').doc(invoice.payment_intent as string);
     const paymentData = {
         id: invoice.payment_intent,
@@ -101,15 +104,34 @@ export async function POST(req: NextRequest) {
             const session = event.data.object as Stripe.Checkout.Session;
             if (session.mode === 'subscription' && session.subscription) {
                 const subscription = await stripe.subscriptions.retrieve(session.subscription.toString());
+                // This handles the initial subscription and role update
                 await handleSubscriptionChange(subscription);
+
+                // Now also create the initial payment record from the session
+                const paymentIntentId = session.payment_intent?.toString();
+                if (paymentIntentId) {
+                     const paymentRef = adminDb.collection('payments').doc(paymentIntentId);
+                     await paymentRef.set({
+                        id: paymentIntentId,
+                        userId: subscription.metadata.userId,
+                        subscriptionId: subscription.id,
+                        amount: session.amount_total,
+                        currency: session.currency,
+                        status: 'succeeded',
+                        gateway: 'stripe',
+                        createdDate: new Date(session.created * 1000),
+                    }, { merge: true });
+                }
             }
             break;
         case 'invoice.payment_succeeded':
             const invoice = event.data.object as Stripe.Invoice;
+             // This handles recurring payments and updates subscription dates
             await handleInvoicePaid(invoice);
             break;
         case 'customer.subscription.updated':
         case 'customer.subscription.deleted':
+             // These handle changes like cancellations or upgrades/downgrades
             const subscriptionUpdated = event.data.object as Stripe.Subscription;
             await handleSubscriptionChange(subscriptionUpdated);
             break;
