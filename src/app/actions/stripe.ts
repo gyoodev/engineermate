@@ -20,7 +20,7 @@ export async function createCheckoutSession(userId: string, email: string, price
   try {
     // Stripe requires a minimum charge, usually around 50 cents.
     if (priceInCents < 50) {
-        console.warn(`Provided price of ${priceInCents} cents is too low. Aborting checkout session creation.`);
+        console.warn(`Provided price of ${priceInCents} cents is too low for user ${userId}. Aborting checkout session creation.`);
         return { error: `The subscription price of €${(priceInCents / 100).toFixed(2)} is too low.`};
     }
 
@@ -48,11 +48,6 @@ export async function createCheckoutSession(userId: string, email: string, price
       // Pass the user's ID and email to the session so we can identify them in webhooks
       client_reference_id: userId,
       customer_email: email,
-       subscription_data: {
-        metadata: {
-          userId: userId,
-        },
-      },
     });
 
     if (session.id) {
@@ -62,7 +57,7 @@ export async function createCheckoutSession(userId: string, email: string, price
     }
   } catch (err) {
     const error = err as Error;
-    console.error('Stripe Error:', error.message);
+    console.error(`Stripe Error for user ${userId}:`, error.message);
     return { error: 'An error occurred while creating the checkout session.' };
   }
 }

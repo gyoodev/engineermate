@@ -16,7 +16,7 @@ const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
 const handleSubscriptionChange = async (subscription: Stripe.Subscription) => {
     const userId = subscription.metadata.userId;
     if (!userId) {
-        console.error('Webhook Error: Missing userId in subscription metadata');
+        console.error(`Webhook Error: Missing userId in subscription metadata for subscription ID: ${subscription.id}`);
         return;
     }
 
@@ -51,19 +51,26 @@ const handleInvoicePaid = async (invoice: Stripe.Invoice) => {
         console.error('Webhook Error: Invoice subscription ID is not a string.');
         return;
     }
-
+    
+    // We need to fetch the subscription to get the userId from metadata
     const subscription = await stripe.subscriptions.retrieve(invoice.subscription);
     const userId = subscription.metadata.userId;
 
     if (!userId) {
-        console.error('Webhook Error: Missing userId in subscription metadata for invoice.');
+        console.error(`Webhook Error: Missing userId in subscription metadata for invoice: ${invoice.id}`);
         return;
     }
     
+    const paymentIntentId = typeof invoice.payment_intent === 'string' ? invoice.payment_intent : invoice.payment_intent?.id;
+    if (!paymentIntentId) {
+        console.error(`Webhook Error: Missing payment_intent on invoice: ${invoice.id}`);
+        return;
+    }
+
     // Create a record of the payment
-    const paymentRef = adminDb.collection('payments').doc(invoice.payment_intent as string);
+    const paymentRef = adminDb.collection('payments').doc(paymentIntentId);
     const paymentData = {
-        id: invoice.payment_intent,
+        id: paymentIntentId,
         userId: userId,
         subscriptionId: invoice.subscription,
         amount: invoice.amount_paid, // amount is in the smallest currency unit (e.g., cents)
@@ -103,17 +110,30 @@ export async function POST(req: NextRequest) {
         case 'checkout.session.completed':
             const session = event.data.object as Stripe.Checkout.Session;
             if (session.mode === 'subscription' && session.subscription) {
-                const subscription = await stripe.subscriptions.retrieve(session.subscription.toString());
-                // This handles the initial subscription and role update
-                await handleSubscriptionChange(subscription);
+                
+                const userId = session.client_reference_id;
+                if (!userId) {
+                    console.error('Webhook Error: Missing client_reference_id on checkout session.');
+                    break;
+                }
 
-                // Now also create the initial payment record from the session
+                // Retrieve the full subscription object and add our userId to its metadata
+                // This is crucial for linking future webhook events (like renewals) back to our user
+                const subscription = await stripe.subscriptions.update(session.subscription.toString(), {
+                    metadata: {
+                        userId: userId,
+                    },
+                });
+
+                // Now use the full subscription object to update our database
+                await handleSubscriptionChange(subscription);
+                
                 const paymentIntentId = session.payment_intent?.toString();
                 if (paymentIntentId) {
                      const paymentRef = adminDb.collection('payments').doc(paymentIntentId);
                      await paymentRef.set({
                         id: paymentIntentId,
-                        userId: subscription.metadata.userId,
+                        userId: userId,
                         subscriptionId: subscription.id,
                         amount: session.amount_total,
                         currency: session.currency,
@@ -121,6 +141,8 @@ export async function POST(req: NextRequest) {
                         gateway: 'stripe',
                         createdDate: new Date(session.created * 1000),
                     }, { merge: true });
+                } else {
+                     console.error(`Webhook Warning: No payment_intent_id on checkout session ${session.id}`);
                 }
             }
             break;
@@ -139,8 +161,9 @@ export async function POST(req: NextRequest) {
             // console.log(`Unhandled event type: ${event.type}`);
     }
   } catch(error) {
-      console.error('Webhook handler failed with error:', error);
-      return NextResponse.json({ error: 'Webhook handler failed' }, { status: 500 });
+      const err = error as Error;
+      console.error('Webhook handler failed with error:', err.message);
+      return NextResponse.json({ error: `Webhook handler failed: ${err.message}` }, { status: 500 });
   }
 
 
