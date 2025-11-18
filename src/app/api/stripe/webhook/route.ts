@@ -41,12 +41,13 @@ const handleCheckoutSessionCompleted = async (session: Stripe.Checkout.Session) 
     batch.set(paymentRef, {
         id: paymentIntentId,
         userId: userId,
+        email: session.customer_details?.email,
         amount: session.amount_total,
         currency: session.currency,
         status: 'succeeded',
         gateway: 'stripe',
         createdDate: new Date(session.created * 1000),
-    }, { merge: true });
+    });
 
     await batch.commit();
     console.log(`Successfully handled one-time payment for user ${userId}. Access expires on ${subscriptionEndDate.toISOString()}`);
