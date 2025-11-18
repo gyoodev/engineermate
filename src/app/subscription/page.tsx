@@ -3,7 +3,7 @@
 
 import React from 'react';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useMemoFirebase, useDoc, useCollection } from '@/firebase';
 import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
@@ -47,7 +47,11 @@ export default function SubscriptionPage() {
   const { data: subscriptions, isLoading: subsLoading } = useCollection(subsQuery);
   const activeSubscription = subscriptions?.[0];
 
-  const isLoading = isUserLoading || isProfileLoading || subsLoading;
+  const settingsRef = useMemoFirebase(() => firestore ? doc(firestore, 'app_settings', 'general') : null, [firestore]);
+  const { data: appSettings, isLoading: settingsLoading } = useDoc(settingsRef);
+
+
+  const isLoading = isUserLoading || isProfileLoading || subsLoading || settingsLoading;
   
   const handleCancel = async () => {
     if (!firestore || !activeSubscription || !user) return;
@@ -116,6 +120,8 @@ export default function SubscriptionPage() {
   }
 
   const isPremiumUser = userProfile?.roleId === 'admin' || userProfile?.roleId === 'mate+';
+  const displayPrice = (appSettings?.matePlusDiscountPrice > 0 ? appSettings.matePlusDiscountPrice : appSettings?.matePlusPrice) || 9.99;
+  const originalPrice = (appSettings?.matePlusDiscountPrice > 0 && appSettings?.matePlusPrice > appSettings.matePlusDiscountPrice) ? appSettings.matePlusPrice : null;
   
   return (
     <div className="container mx-auto px-4 py-8">
@@ -171,9 +177,11 @@ export default function SubscriptionPage() {
                     <CardTitle className="text-3xl font-bold font-headline text-primary">{t('upgrade.planName')}</CardTitle>
                     <CardDescription>{t('upgrade.planDescription')}</CardDescription>
                      <div className="flex items-baseline justify-center gap-2 pt-4">
-                        <span className="text-4xl font-bold">€9.99</span>
+                        <span className="text-4xl font-bold">€{displayPrice.toFixed(2)}</span>
                         <span className="text-muted-foreground">/ {t('upgrade.month')}</span>
-                        <span className="text-lg font-medium text-muted-foreground line-through">€15.00</span>
+                        {originalPrice && (
+                            <span className="text-lg font-medium text-muted-foreground line-through">€{originalPrice.toFixed(2)}</span>
+                        )}
                     </div>
                 </CardHeader>
                 <CardContent>

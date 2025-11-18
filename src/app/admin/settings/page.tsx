@@ -29,6 +29,8 @@ const settingsSchema = z.object({
     maintenanceMode: z.boolean(),
     showNotification: z.boolean(),
     notificationMessage: z.string(),
+    matePlusPrice: z.coerce.number().min(0).optional(),
+    matePlusDiscountPrice: z.coerce.number().min(0).optional(),
 });
 
 type SettingsFormValues = z.infer<typeof settingsSchema>;
@@ -60,6 +62,8 @@ export default function AdminSettingsPage() {
             maintenanceMode: false,
             showNotification: false,
             notificationMessage: '',
+            matePlusPrice: 9.99,
+            matePlusDiscountPrice: 0,
         },
     });
 
@@ -123,6 +127,20 @@ export default function AdminSettingsPage() {
                                 )} />
                                 <FormField control={form.control} name="adminEmail" render={({ field }) => (
                                     <FormItem><FormLabel>{t('settings.general.adminEmail')}</FormLabel><FormControl><Input type="email" {...field} /></FormControl><FormMessage /></FormItem>
+                                )} />
+                            </div>
+                        </div>
+                        
+                        <Separator />
+                        
+                        <div>
+                            <h3 className="text-lg font-medium mb-4">{t('settings.payments.title')}</h3>
+                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <FormField control={form.control} name="matePlusPrice" render={({ field }) => (
+                                    <FormItem><FormLabel>{t('settings.payments.matePlusPrice')}</FormLabel><FormControl><Input type="number" step="0.01" {...field} /></FormControl><FormMessage /></FormItem>
+                                )} />
+                                <FormField control={form.control} name="matePlusDiscountPrice" render={({ field }) => (
+                                    <FormItem><FormLabel>{t('settings.payments.matePlusDiscountPrice')}</FormLabel><FormControl><Input type="number" step="0.01" {...field} /></FormControl><FormMessage /></FormItem>
                                 )} />
                             </div>
                         </div>

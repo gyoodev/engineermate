@@ -372,6 +372,14 @@
         "notificationMessage": {
           "type": "string",
           "description": "The content of the site-wide notification."
+        },
+        "matePlusPrice": {
+          "type": "number",
+          "description": "The monthly price for the Mate+ subscription in EUR."
+        },
+        "matePlusDiscountPrice": {
+          "type": "number",
+          "description": "An optional discounted monthly price for the Mate+ subscription in EUR."
         }
       },
       "required": [

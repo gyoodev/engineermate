@@ -3,6 +3,7 @@
 
 import { headers } from 'next/headers';
 import Stripe from 'stripe';
+import { adminDb } from '@/firebase/admin';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
   apiVersion: '2024-06-20',
@@ -17,6 +18,19 @@ export async function createCheckoutSession(userId: string, email: string): Prom
   }
   
   try {
+    // Fetch dynamic price from Firestore settings
+    const settingsDoc = await adminDb.collection('app_settings').doc('general').get();
+    const settings = settingsDoc.data();
+    
+    let price = 999; // Default price of €9.99 in cents
+    if (settings) {
+      if (settings.matePlusDiscountPrice && settings.matePlusDiscountPrice > 0) {
+        price = Math.round(settings.matePlusDiscountPrice * 100);
+      } else if (settings.matePlusPrice && settings.matePlusPrice > 0) {
+        price = Math.round(settings.matePlusPrice * 100);
+      }
+    }
+
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: [
@@ -27,7 +41,7 @@ export async function createCheckoutSession(userId: string, email: string): Prom
               name: 'Mate+ Subscription',
               description: 'Full access to all premium features on EngineerMate.',
             },
-            unit_amount: 999, // 9.99 EUR in cents
+            unit_amount: price,
             recurring: {
               interval: 'month',
             },

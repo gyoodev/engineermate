@@ -1,3 +1,4 @@
+
 {
     "layout": {
         "adminPanel": "Админ Панел",
@@ -197,6 +198,11 @@
             "metaTagsPlaceholder": "инженерство, електротехника, поддръжка",
             "siteAuthor": "Автор на сайта",
             "adminEmail": "Имейл на администратора"
+        },
+        "payments": {
+            "title": "Настройки за плащания",
+            "matePlusPrice": "Цена на Mate+ (EUR)",
+            "matePlusDiscountPrice": "Намалена цена на Mate+ (EUR, по избор)"
         },
         "banners": {
             "title": "Банери за целия сайт",

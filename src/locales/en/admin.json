@@ -1,3 +1,4 @@
+
 {
     "layout": {
         "adminPanel": "Admin Panel",
@@ -197,6 +198,11 @@
             "metaTagsPlaceholder": "engineering, electrical, maintenance",
             "siteAuthor": "Site Author",
             "adminEmail": "Administrator Email"
+        },
+        "payments": {
+            "title": "Payment Settings",
+            "matePlusPrice": "Mate+ Price (EUR)",
+            "matePlusDiscountPrice": "Mate+ Discounted Price (EUR, optional)"
         },
         "banners": {
             "title": "Site-wide Banners",
