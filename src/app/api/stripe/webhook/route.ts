@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { headers } from 'next/headers';
@@ -10,6 +11,70 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
 
 // The signing secret for webhook verification
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
+
+const handleSubscriptionChange = async (subscription: Stripe.Subscription) => {
+    const userId = subscription.metadata.userId;
+    if (!userId) {
+        console.error('Webhook Error: Missing userId in subscription metadata');
+        return;
+    }
+
+    const subscriptionRef = adminDb.collection('subscriptions').doc(subscription.id);
+    const subscriptionData = {
+        id: subscription.id,
+        userId: userId,
+        planId: subscription.items.data[0]?.price.lookup_key ?? 'mateplus',
+        status: subscription.status,
+        startDate: new Date(subscription.current_period_start * 1000),
+        endDate: new Date(subscription.current_period_end * 1000),
+    };
+    await subscriptionRef.set(subscriptionData, { merge: true });
+
+    const userRef = adminDb.collection('users').doc(userId);
+    if (subscription.status === 'active') {
+        await userRef.update({ roleId: 'mate+' });
+    } else {
+        // You might want to handle other statuses like 'canceled' or 'past_due'
+        // to downgrade the user's role.
+        const userDoc = await userRef.get();
+        if (userDoc.exists && userDoc.data()?.roleId === 'mate+') {
+             await userRef.update({ roleId: 'user' });
+        }
+    }
+};
+
+const handleInvoicePaid = async (invoice: Stripe.Invoice) => {
+    // invoice.subscription is either a string ID or a full Subscription object
+    if (typeof invoice.subscription !== 'string') {
+        console.error('Webhook Error: Invoice subscription ID is not a string.');
+        return;
+    }
+
+    const subscription = await stripe.subscriptions.retrieve(invoice.subscription);
+    const userId = subscription.metadata.userId;
+
+    if (!userId) {
+        console.error('Webhook Error: Missing userId in subscription metadata for invoice.');
+        return;
+    }
+
+    const paymentRef = adminDb.collection('payments').doc(invoice.payment_intent as string);
+    const paymentData = {
+        id: invoice.payment_intent,
+        userId: userId,
+        subscriptionId: invoice.subscription,
+        amount: invoice.amount_paid, // amount is in the smallest currency unit (e.g., cents)
+        currency: invoice.currency,
+        status: invoice.status,
+        gateway: 'stripe',
+        createdDate: new Date(invoice.created * 1000),
+    };
+    await paymentRef.set(paymentData, { merge: true });
+
+    // Also update the subscription details (like end date)
+    await handleSubscriptionChange(subscription);
+};
+
 
 export async function POST(req: NextRequest) {
   const body = await req.text();
@@ -29,45 +94,33 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: `Webhook Error: ${errorMessage}` }, { status: 400 });
   }
   
-  // Handle the checkout.session.completed event
-  if (event.type === 'checkout.session.completed') {
-    const session = event.data.object as Stripe.Checkout.Session;
-    
-    // The user's ID and subscription details should be in the metadata
-    const userId = session.client_reference_id;
-    const stripeSubscriptionId = session.subscription;
-
-    if (!userId || !stripeSubscriptionId) {
-      console.error('Webhook Error: Missing userId or subscriptionId in session');
-      return NextResponse.json({ error: 'Missing metadata in session' }, { status: 400 });
+  // Handle different event types
+  try {
+    switch (event.type) {
+        case 'checkout.session.completed':
+            const session = event.data.object as Stripe.Checkout.Session;
+            if (session.mode === 'subscription' && session.subscription) {
+                const subscription = await stripe.subscriptions.retrieve(session.subscription.toString());
+                await handleSubscriptionChange(subscription);
+            }
+            break;
+        case 'invoice.payment_succeeded':
+            const invoice = event.data.object as Stripe.Invoice;
+            await handleInvoicePaid(invoice);
+            break;
+        case 'customer.subscription.updated':
+        case 'customer.subscription.deleted':
+            const subscriptionUpdated = event.data.object as Stripe.Subscription;
+            await handleSubscriptionChange(subscriptionUpdated);
+            break;
+        default:
+            // console.log(`Unhandled event type: ${event.type}`);
     }
-    
-    try {
-      // 1. Update the user's role in Firestore
-      const userRef = adminDb.collection('users').doc(userId);
-      await userRef.update({ roleId: 'mate+' });
-
-      // 2. Create a new subscription record in the 'subscriptions' collection
-      const subscriptionRef = adminDb.collection('subscriptions').doc(stripeSubscriptionId.toString());
-      
-      // Fetch subscription details from Stripe to get start/end dates
-      const subscription = await stripe.subscriptions.retrieve(stripeSubscriptionId.toString());
-      
-      await subscriptionRef.set({
-        userId: userId,
-        planId: 'mateplus', // Or retrieve from your product metadata
-        status: subscription.status,
-        startDate: new Date(subscription.current_period_start * 1000),
-        endDate: new Date(subscription.current_period_end * 1000),
-        id: stripeSubscriptionId,
-      });
-
-      console.log(`Successfully upgraded user ${userId} to Mate+`);
-    } catch (error) {
-      console.error('Webhook Error: Firestore update failed', error);
+  } catch(error) {
+      console.error('Webhook handler failed with error:', error);
       return NextResponse.json({ error: 'Webhook handler failed' }, { status: 500 });
-    }
   }
+
 
   return NextResponse.json({ received: true });
 }
