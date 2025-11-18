@@ -170,6 +170,11 @@ export default function SubscriptionPage() {
                 <CardHeader className="text-center">
                     <CardTitle className="text-3xl font-bold font-headline text-primary">{t('upgrade.planName')}</CardTitle>
                     <CardDescription>{t('upgrade.planDescription')}</CardDescription>
+                     <div className="flex items-baseline justify-center gap-2 pt-4">
+                        <span className="text-4xl font-bold">€9.99</span>
+                        <span className="text-muted-foreground">/ {t('upgrade.month')}</span>
+                        <span className="text-lg font-medium text-muted-foreground line-through">€15.00</span>
+                    </div>
                 </CardHeader>
                 <CardContent>
                     <ul className="space-y-3">

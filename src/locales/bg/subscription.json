@@ -1,3 +1,4 @@
+
 {
     "title": "Mate+ Абонамент",
     "description": "Отключете премиум функции, за да подобрите своя инженерен работен процес.",
@@ -29,7 +30,8 @@
     "upgrade": {
         "planName": "Mate+",
         "planDescription": "Всичко необходимо за професионално инженерство.",
-        "upgradeButton": "Надградете сега"
+        "upgradeButton": "Надградете сега",
+        "month": "месец"
     },
     "features": {
         "predictive-maintenance": "AI Анализ на прогнозни повреди",
