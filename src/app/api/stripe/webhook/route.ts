@@ -12,77 +12,130 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
 // The signing secret for webhook verification
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
 
-// Handles subscription creation, updates, and cancellations
-const handleSubscriptionChange = async (subscription: Stripe.Subscription) => {
-    const userId = subscription.metadata.userId;
+// This function handles creating the initial subscription and payment records in Firestore
+const handleCheckoutSessionCompleted = async (session: Stripe.Checkout.Session) => {
+    const userId = session.client_reference_id;
     if (!userId) {
-        console.error(`Webhook Error: Missing userId in subscription metadata for subscription ID: ${subscription.id}`);
+        console.error(`Webhook Error: Missing client_reference_id on checkout session: ${session.id}`);
         return;
     }
 
+    if (session.mode !== 'subscription' || !session.subscription) {
+        console.log(`Webhook Info: Skipping non-subscription checkout session: ${session.id}`);
+        return;
+    }
+    
+    const subscriptionId = session.subscription.toString();
+    const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+    
+    const paymentIntentId = session.payment_intent?.toString();
+    if (!paymentIntentId) {
+        console.error(`Webhook Error: Missing payment_intent on checkout session: ${session.id}`);
+        return;
+    }
+
+    const batch = adminDb.batch();
+
+    // 1. Create Subscription Record
     const subscriptionRef = adminDb.collection('subscriptions').doc(subscription.id);
-    const subscriptionData = {
+    batch.set(subscriptionRef, {
         id: subscription.id,
         userId: userId,
         planId: subscription.items.data[0]?.price.lookup_key ?? 'mateplus',
         status: subscription.status,
         startDate: new Date(subscription.current_period_start * 1000),
         endDate: new Date(subscription.current_period_end * 1000),
-    };
-    await subscriptionRef.set(subscriptionData, { merge: true });
+    }, { merge: true });
 
+    // 2. Create Payment Record
+    const paymentRef = adminDb.collection('payments').doc(paymentIntentId);
+    batch.set(paymentRef, {
+        id: paymentIntentId,
+        userId: userId,
+        subscriptionId: subscription.id,
+        amount: session.amount_total,
+        currency: session.currency,
+        status: 'succeeded',
+        gateway: 'stripe',
+        createdDate: new Date(session.created * 1000),
+    }, { merge: true });
+
+    // 3. Update User Role
     const userRef = adminDb.collection('users').doc(userId);
-    // Only grant the role on creation/activation, don't remove it on other changes
-    if (subscription.status === 'active') {
-        await userRef.update({ roleId: 'mate+' });
-    } else {
-        // If the subscription is no longer active (e.g., 'canceled', 'past_due'), revert the user's role.
-        const userDoc = await userRef.get();
-        if (userDoc.exists && userDoc.data()?.roleId === 'mate+') {
-             await userRef.update({ roleId: 'user' });
-        }
-    }
+    batch.update(userRef, { roleId: 'mate+' });
+
+    await batch.commit();
+    console.log(`Successfully handled checkout for user ${userId}, subscription ${subscription.id}`);
 };
 
-// Handles a successful payment for an invoice
+// This function handles subsequent successful payments (renewals)
 const handleInvoicePaid = async (invoice: Stripe.Invoice) => {
-    // invoice.subscription is either a string ID or a full Subscription object
     if (typeof invoice.subscription !== 'string') {
         console.error('Webhook Error: Invoice subscription ID is not a string.');
         return;
     }
     
-    // We need to fetch the subscription to get the userId from metadata
     const subscription = await stripe.subscriptions.retrieve(invoice.subscription);
-    const userId = subscription.metadata.userId;
-
-    if (!userId) {
-        console.error(`Webhook Error: Missing userId in subscription metadata for invoice: ${invoice.id}`);
-        return;
-    }
+    const userId = subscription.metadata.userId || invoice.customer_email; // Fallback to email if needed
     
-    const paymentIntentId = typeof invoice.payment_intent === 'string' ? invoice.payment_intent : invoice.payment_intent?.id;
-    if (!paymentIntentId) {
-        console.error(`Webhook Error: Missing payment_intent on invoice: ${invoice.id}`);
+    if (!userId) {
+        console.error(`Webhook Error: Could not determine user for invoice: ${invoice.id}`);
         return;
     }
 
-    // Create a record of the payment
-    const paymentRef = adminDb.collection('payments').doc(paymentIntentId);
-    const paymentData = {
-        id: paymentIntentId,
-        userId: userId,
-        subscriptionId: invoice.subscription,
-        amount: invoice.amount_paid, // amount is in the smallest currency unit (e.g., cents)
-        currency: invoice.currency,
-        status: invoice.status,
-        gateway: 'stripe',
-        createdDate: new Date(invoice.created * 1000),
-    };
-    await paymentRef.set(paymentData, { merge: true });
+    // Update subscription period
+    const subscriptionRef = adminDb.collection('subscriptions').doc(subscription.id);
+    await subscriptionRef.set({
+        status: subscription.status,
+        startDate: new Date(subscription.current_period_start * 1000),
+        endDate: new Date(subscription.current_period_end * 1000),
+    }, { merge: true });
 
-    // Also update the subscription details (like end date)
-    await handleSubscriptionChange(subscription);
+    // Record the payment
+    const paymentIntentId = typeof invoice.payment_intent === 'string' ? invoice.payment_intent : invoice.payment_intent?.id;
+    if (paymentIntentId) {
+        const paymentRef = adminDb.collection('payments').doc(paymentIntentId);
+        await paymentRef.set({
+            id: paymentIntentId,
+            userId: userId,
+            subscriptionId: invoice.subscription,
+            amount: invoice.amount_paid,
+            currency: invoice.currency,
+            status: 'succeeded',
+            gateway: 'stripe',
+            createdDate: new Date(invoice.created * 1000),
+        }, { merge: true });
+    }
+};
+
+// This function handles subscription cancellations or other status changes
+const handleSubscriptionChange = async (subscription: Stripe.Subscription) => {
+    const subscriptionRef = adminDb.collection('subscriptions').doc(subscription.id);
+    
+    const subDoc = await subscriptionRef.get();
+    if (!subDoc.exists) {
+        console.warn(`Webhook Warning: Received update for non-existent subscription: ${subscription.id}`);
+        return;
+    }
+    const userId = subDoc.data()?.userId;
+    
+    if (!userId) {
+        console.error(`Webhook Error: Missing userId for subscription ID: ${subscription.id}`);
+        return;
+    }
+
+    await subscriptionRef.update({
+        status: subscription.status,
+        endDate: new Date(subscription.current_period_end * 1000),
+    });
+
+    if (subscription.status !== 'active') {
+        const userRef = adminDb.collection('users').doc(userId);
+        const userDoc = await userRef.get();
+        if (userDoc.exists && userDoc.data()?.roleId === 'mate+') {
+             await userRef.update({ roleId: 'user' });
+        }
+    }
 };
 
 
@@ -104,58 +157,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: `Webhook Error: ${errorMessage}` }, { status: 400 });
   }
   
-  // Handle different event types
   try {
     switch (event.type) {
         case 'checkout.session.completed':
-            const session = event.data.object as Stripe.Checkout.Session;
-            if (session.mode === 'subscription' && session.subscription) {
-                
-                const userId = session.client_reference_id;
-                if (!userId) {
-                    console.error('Webhook Error: Missing client_reference_id on checkout session.');
-                    break;
-                }
-
-                // Retrieve the full subscription object and add our userId to its metadata
-                // This is crucial for linking future webhook events (like renewals) back to our user
-                const subscription = await stripe.subscriptions.update(session.subscription.toString(), {
-                    metadata: {
-                        userId: userId,
-                    },
-                });
-
-                // Now use the full subscription object to update our database
-                await handleSubscriptionChange(subscription);
-                
-                const paymentIntentId = session.payment_intent?.toString();
-                if (paymentIntentId) {
-                     const paymentRef = adminDb.collection('payments').doc(paymentIntentId);
-                     await paymentRef.set({
-                        id: paymentIntentId,
-                        userId: userId,
-                        subscriptionId: subscription.id,
-                        amount: session.amount_total,
-                        currency: session.currency,
-                        status: 'succeeded',
-                        gateway: 'stripe',
-                        createdDate: new Date(session.created * 1000),
-                    }, { merge: true });
-                } else {
-                     console.error(`Webhook Warning: No payment_intent_id on checkout session ${session.id}`);
-                }
-            }
+            await handleCheckoutSessionCompleted(event.data.object as Stripe.Checkout.Session);
             break;
         case 'invoice.payment_succeeded':
-            const invoice = event.data.object as Stripe.Invoice;
-             // This handles recurring payments and updates subscription dates
-            await handleInvoicePaid(invoice);
+            await handleInvoicePaid(event.data.object as Stripe.Invoice);
             break;
         case 'customer.subscription.updated':
         case 'customer.subscription.deleted':
-             // These handle changes like cancellations or upgrades/downgrades
-            const subscriptionUpdated = event.data.object as Stripe.Subscription;
-            await handleSubscriptionChange(subscriptionUpdated);
+            await handleSubscriptionChange(event.data.object as Stripe.Subscription);
             break;
         default:
             // console.log(`Unhandled event type: ${event.type}`);
@@ -165,7 +177,6 @@ export async function POST(req: NextRequest) {
       console.error('Webhook handler failed with error:', err.message);
       return NextResponse.json({ error: `Webhook handler failed: ${err.message}` }, { status: 500 });
   }
-
 
   return NextResponse.json({ received: true });
 }
