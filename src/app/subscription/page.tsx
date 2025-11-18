@@ -70,7 +70,11 @@ export default function SubscriptionPage() {
           return;
       }
       setIsUpgrading(true);
-      const { sessionId, error } = await createCheckoutSession(user.uid, user.email);
+
+      const price = appSettings?.matePlusDiscountPrice > 0 ? appSettings.matePlusDiscountPrice : appSettings?.matePlusPrice || 9.99;
+      const priceInCents = Math.round(price * 100);
+
+      const { sessionId, error } = await createCheckoutSession(user.uid, user.email, priceInCents);
 
       if (error) {
           toast({ variant: 'destructive', title: 'Error', description: error });
