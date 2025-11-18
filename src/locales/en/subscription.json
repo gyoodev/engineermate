@@ -1,37 +1,28 @@
 
 {
-    "title": "Mate+ Subscription",
+    "title": "Mate+ Access",
     "description": "Unlock premium features to supercharge your engineering workflow.",
     "notLoggedIn": {
         "title": "Please Log In",
-        "description": "You need to be logged in to manage your subscription.",
+        "description": "You need to be logged in to purchase or manage your access.",
         "loginButton": "Log In"
     },
     "manage": {
-        "title": "Your Mate+ Subscription",
-        "description": "You are currently subscribed to the Mate+ plan.",
+        "title": "Your Mate+ Access",
+        "description": "You currently have access to the Mate+ plan.",
+        "oneTimePurchaseDescription": "Your current access was from a one-time payment.",
         "currentPlan": "Current Plan",
         "planName": "Mate+",
         "status": "Status",
-        "period": "Renews/Expires on",
-        "cancelButton": "Cancel Subscription",
-        "cancelDialog": {
-            "title": "Are you sure you want to cancel?",
-            "description": "Your Mate+ benefits will remain active until the end of the current period. You can re-subscribe at any time.",
-            "cancel": "Keep Subscription",
-            "confirm": "Yes, Cancel"
-        },
-        "cancelToast": {
-            "successTitle": "Subscription Canceled",
-            "successDescription": "Your subscription will not renew.",
-            "errorTitle": "Cancellation Failed"
-        }
+        "accessExpires": "Access Expires On",
+        "enjoyAccess": "Enjoy your premium access! You will be notified when it's time to renew."
     },
     "upgrade": {
         "planName": "Mate+",
         "planDescription": "Everything you need for professional engineering.",
-        "upgradeButton": "Upgrade Now",
-        "month": "month"
+        "oneMonthAccess": "One-time payment for 1 month of access.",
+        "purchaseButton": "Purchase 1 Month Access",
+        "month": "one-time"
     },
     "features": {
         "predictive-maintenance": "AI Predictive Failure Analysis",

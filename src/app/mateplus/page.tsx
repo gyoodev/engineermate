@@ -2,8 +2,7 @@
 'use client';
 
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { useUserRole } from '@/hooks/useUserRole';
 import { Loader2, Crown, AlertTriangle, BrainCircuit, Activity, GitCommitHorizontal, CircleDot, Scaling, Droplets, Barcode, Eye } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -45,22 +44,16 @@ const premiumTools = [
 ]
 
 export default function MatePlusPage() {
-  const { user, isUserLoading } = useUser();
-  const firestore = useFirestore();
+  const { isPremium, isLoading } = useUserRole();
   const { t } = useTranslation('mateplus');
 
-  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
-  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
-
-  if (isUserLoading || isProfileLoading) {
+  if (isLoading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
         <Loader2 className="animate-spin h-10 w-10" />
       </div>
     );
   }
-
-  const isPremiumUser = userProfile?.roleId === 'admin' || userProfile?.roleId === 'mate+';
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -72,14 +65,14 @@ export default function MatePlusPage() {
             <PageHeaderDescription>{t('description')}</PageHeaderDescription>
         </PageHeader>
 
-        {!isPremiumUser ? (
+        {!isPremium ? (
              <Alert variant="destructive">
                 <AlertTriangle className="h-4 w-4" />
                 <AlertTitle>{t('notSubscribedTitle')}</AlertTitle>
                 <AlertDescription>
                     {t('notSubscribedDescription')}
                     <Button asChild className="mt-4">
-                    <Link href="/profile">{t('upgradeButton')}</Link>
+                    <Link href="/subscription">{t('upgradeButton')}</Link>
                     </Button>
                 </AlertDescription>
             </Alert>

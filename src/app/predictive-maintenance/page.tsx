@@ -11,8 +11,7 @@ import { predictFailuresFromData, PredictFailuresFromDataOutput } from '@/ai/flo
 import { suggestFailureModes, SuggestFailureModesOutput } from '@/ai/flows/suggest-failure-modes';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { useUserRole } from '@/hooks/useUserRole';
 import Link from 'next/link';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useTranslation } from '@/hooks/use-translation';
@@ -26,12 +25,8 @@ export default function PredictiveMaintenancePage() {
   const [suggestionResult, setSuggestionResult] = useState<SuggestFailureModesOutput | null>(null);
   const [suggestionError, setSuggestionError] = useState<string | null>(null);
 
-  const { user, isUserLoading } = useUser();
-  const firestore = useFirestore();
+  const { isPremium, isLoading } = useUserRole();
   const { t } = useTranslation('mateplus');
-
-  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
-  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
   const handlePredictSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -72,7 +67,7 @@ export default function PredictiveMaintenancePage() {
     }
   };
 
-  if (isUserLoading || isProfileLoading) {
+  if (isLoading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
         <Loader2 className="animate-spin h-10 w-10" />
@@ -80,9 +75,7 @@ export default function PredictiveMaintenancePage() {
     );
   }
 
-  const isPremiumUser = userProfile?.roleId === 'admin' || userProfile?.roleId === 'mate+';
-
-  if (!isPremiumUser) {
+  if (!isPremium) {
     return (
       <div className="container mx-auto px-4 py-8">
         <PageHeader>
@@ -95,7 +88,7 @@ export default function PredictiveMaintenancePage() {
           <AlertDescription>
             {t('notSubscribedDescription')}
             <Button asChild className="mt-4">
-              <Link href="/profile">{t('upgradeButton')}</Link>
+              <Link href="/subscription">{t('upgradeButton')}</Link>
             </Button>
           </AlertDescription>
         </Alert>

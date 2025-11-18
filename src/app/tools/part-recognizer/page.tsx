@@ -7,8 +7,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/componen
 import { Button } from '@/components/ui/button';
 import { Eye, Crown, Loader2, Upload, AlertTriangle, Image as ImageIcon, ExternalLink } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { useUserRole } from '@/hooks/useUserRole';
 import Link from 'next/link';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
@@ -20,16 +19,13 @@ import { recognizePart, RecognizePartOutput } from '@/ai/flows/recognize-part-fl
 export default function PartRecognizerPage() {
   const { t } = useTranslation('mateplus');
   const { toast } = useToast();
-  const [isLoading, setIsLoading] = useState(false);
+  const [recognizing, setRecognizing] = useState(false);
   const [result, setResult] = useState<RecognizePartOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const { user, isUserLoading } = useUser();
-  const firestore = useFirestore();
-  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
-  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+  const { isPremium, isLoading } = useUserRole();
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -53,7 +49,7 @@ export default function PartRecognizerPage() {
       return;
     }
     
-    setIsLoading(true);
+    setRecognizing(true);
     setResult(null);
     setError(null);
 
@@ -71,11 +67,11 @@ export default function PartRecognizerPage() {
         description: e.message || t('tools.part-recognizer.toast.error.description'),
       });
     } finally {
-      setIsLoading(false);
+      setRecognizing(false);
     }
   };
 
-  if (isUserLoading || isProfileLoading) {
+  if (isLoading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
         <Loader2 className="animate-spin h-10 w-10" />
@@ -83,9 +79,7 @@ export default function PartRecognizerPage() {
     );
   }
 
-  const isPremiumUser = userProfile?.roleId === 'admin' || userProfile?.roleId === 'mate+';
-
-  if (!isPremiumUser) {
+  if (!isPremium) {
     return (
       <div className="container mx-auto px-4 py-8">
         <PageHeader>
@@ -98,7 +92,7 @@ export default function PartRecognizerPage() {
           <AlertDescription>
             {t('tools.part-recognizer.premiumFeature.description')}
             <Button asChild className="mt-4">
-              <Link href="/profile">{t('tools.part-recognizer.premiumFeature.upgradeButton')}</Link>
+              <Link href="/subscription">{t('tools.part-recognizer.premiumFeature.upgradeButton')}</Link>
             </Button>
           </AlertDescription>
         </Alert>
@@ -149,8 +143,8 @@ export default function PartRecognizerPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button type="submit" disabled={isLoading || !uploadedImage} className="w-full">
-                {isLoading ? (
+              <Button type="submit" disabled={recognizing || !uploadedImage} className="w-full">
+                {recognizing ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                     {t('tools.part-recognizer.input.recognizingButton')}
@@ -170,7 +164,7 @@ export default function PartRecognizerPage() {
               <CardTitle>{t('tools.part-recognizer.results.title')}</CardTitle>
             </CardHeader>
             <CardContent>
-              {isLoading ? (
+              {recognizing ? (
                 <div className="flex items-center justify-center h-full text-muted-foreground">
                   <Loader2 className="h-8 w-8 animate-spin mr-2"/>
                   <p>{t('tools.part-recognizer.results.loading')}</p>

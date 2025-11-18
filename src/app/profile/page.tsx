@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { User, Loader2, KeyRound, Star, ShieldCheck, Crown, MessageSquare, ExternalLink, ChevronsUpDown, Check } from "lucide-react";
 import { useUser, useFirestore, useDoc, useAuth, useMemoFirebase, useCollection } from "@/firebase";
-import { doc, collection, query, where, orderBy, updateDoc } from "firebase/firestore";
+import { doc, collection, query, where, orderBy, updateDoc, Timestamp } from "firebase/firestore";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
@@ -20,6 +20,8 @@ import { useTranslation, useLanguage } from "@/hooks/use-translation";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
+import { useUserRole } from "@/hooks/useUserRole";
+
 
 const EditProfileDialog = dynamic(() => import('@/components/profile/edit-profile-dialog').then(mod => mod.EditProfileDialog), {
     loading: () => <Loader2 className="animate-spin" />,
@@ -61,9 +63,8 @@ export default function ProfilePage() {
   const { t, isLoading: isTranslationsLoading } = useTranslation('profile');
   const { language, setLanguage } = useLanguage();
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
 
-  const userProfileRef = useMemoFirebase(() => user ? doc(firestore, "users", user.uid) : null, [user, firestore]);
-  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
   const userThreadsQuery = useMemoFirebase(() => 
     (user && firestore) ? query(collection(firestore, 'community_threads'), where('authorId', '==', user.uid), orderBy('createdDate', 'desc')) : null
@@ -88,7 +89,7 @@ export default function ProfilePage() {
     }
   };
   
-  if (isUserLoading || isProfileLoading || isTranslationsLoading) {
+  if (isUserLoading || isRoleLoading || isTranslationsLoading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
         <Loader2 className="animate-spin h-10 w-10" />
@@ -149,8 +150,8 @@ export default function ProfilePage() {
               <CardTitle>{t('subscription.title')}</CardTitle>
             </CardHeader>
             <CardContent>
-                <p className="text-muted-foreground mb-4 text-sm">{t('subscription.currentPlan', { plan: roleNameMap[userProfile.roleId] || 'User' })}</p>
-                {userProfile.roleId !== 'mate+' && userProfile.roleId !== 'admin' && (
+                <p className="text-muted-foreground mb-4 text-sm">{t('subscription.currentPlan', { plan: isPremium ? roleNameMap['mate+'] : roleNameMap['user'] })}</p>
+                {!isPremium && userProfile.roleId !== 'admin' && (
                     <Button className="w-full" asChild>
                       <Link href="/subscription">
                         <Crown className="mr-2"/>
@@ -158,7 +159,7 @@ export default function ProfilePage() {
                       </Link>
                     </Button>
                 )}
-                 {userProfile.roleId === 'mate+' && (
+                 {isPremium && userProfile.roleId !== 'admin' && (
                     <Button variant="outline" className="w-full" asChild>
                       <Link href="/subscription">{t('subscription.manage')}</Link>
                     </Button>
@@ -215,7 +216,7 @@ export default function ProfilePage() {
                         <li key={thread.id} className="flex items-center justify-between p-2 rounded-md hover:bg-muted">
                           <Link href={`/community/${thread.numericId}`} className="truncate">
                             <p className="font-medium truncate">{thread.title}</p>
-                            <p className="text-xs text-muted-foreground">{new Date(thread.createdDate?.seconds * 1000).toLocaleDateString()}</p>
+                            <p className="text-xs text-muted-foreground">{thread.createdDate?.seconds ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}</p>
                           </Link>
                           <Button asChild variant="ghost" size="icon">
                             <Link href={`/community/${thread.numericId}`}><ExternalLink className="w-4 h-4" /></Link>

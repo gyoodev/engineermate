@@ -31,23 +31,24 @@ export async function createCheckoutSession(userId: string, email: string, price
           price_data: {
             currency: 'eur',
             product_data: {
-              name: 'Mate+ Subscription',
-              description: 'Full access to all premium features on EngineerMate.',
+              name: 'Mate+ Access (1 Month)',
+              description: 'One-time payment for 1 month of full access to all premium features on EngineerMate.',
             },
             unit_amount: priceInCents,
-            recurring: {
-              interval: 'month',
-            },
           },
           quantity: 1,
         },
       ],
-      mode: 'subscription',
+      mode: 'payment',
       success_url: `${origin}/profile?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/subscription`,
-      // Pass the user's ID and email to the session so we can identify them in webhooks
       client_reference_id: userId,
       customer_email: email,
+       payment_intent_data: {
+        metadata: {
+          userId: userId,
+        },
+      },
     });
 
     if (session.id) {

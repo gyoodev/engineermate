@@ -1,0 +1,628 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile in the EngineerMate application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity, matching Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "workplace": {
+          "type": "string",
+          "description": "The user's company or factory name."
+        },
+        "jobType": {
+          "type": "string",
+          "description": "The user's job title or type of engineering role."
+        },
+        "area": {
+          "type": "string",
+          "description": "The user's area of expertise within engineering."
+        },
+        "country": {
+          "type": "string",
+          "description": "The user's country of residence."
+        },
+        "yearsOfExperience": {
+          "type": "number",
+          "description": "The user's years of professional experience."
+        },
+        "roleId": {
+          "type": "string",
+          "description": "The ID of the user's role (e.g., 'user', 'mateplus', 'moderator', 'admin')."
+        },
+        "language": {
+            "type": "string",
+            "description": "The user's preferred language code (e.g., 'en', 'bg').",
+            "enum": ["en", "bg"]
+        },
+        "subscriptionEndDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The date when the user's Mate+ access expires."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "jobType",
+        "area",
+        "country",
+        "roleId"
+      ]
+    },
+    "UserRole": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserRole",
+      "type": "object",
+      "description": "Represents the role of a user in the system (e.g., User, Mate+, Moderator, Admin).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserRole entity (e.g., 'user', 'mateplus', 'moderator', 'admin')."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the role (e.g., User, Mate+, Moderator, Admin)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the role and its associated permissions."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ]
+    },
+    "UserWarning": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "UserWarning",
+        "type": "object",
+        "description": "Represents a warning issued to a user by a moderator or admin.",
+        "properties": {
+            "id": { "type": "string", "description": "Unique identifier for the warning." },
+            "userId": { "type": "string", "description": "The ID of the user receiving the warning." },
+            "moderatorId": { "type": "string", "description": "The ID of the moderator/admin who issued the warning." },
+            "reason": { "type": "string", "description": "The reason for the warning." },
+            "relatedContentPath": { "type": "string", "description": "A Firestore path to the content that triggered the warning, if any." },
+            "createdDate": { "type": "string", "format": "date-time", "description": "The timestamp when the warning was issued." }
+        },
+        "required": ["id", "userId", "moderatorId", "reason", "createdDate"]
+    },
+    "Equipment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Equipment",
+      "type": "object",
+      "description": "Represents a piece of equipment tracked in a user's equipment database.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Equipment entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who owns this equipment entry."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name or identifier of the equipment."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of equipment (e.g., motor, pump, PLC)."
+        },
+        "manufacturer": {
+          "type": "string",
+          "description": "The manufacturer of the equipment."
+        },
+        "model": {
+          "type": "string",
+          "description": "The model number of the equipment."
+        },
+        "serialNumber": {
+          "type": "string",
+          "description": "The serial number of the equipment."
+        },
+        "installationDate": {
+          "type": "string",
+          "description": "The date the equipment was installed.",
+          "format": "date-time"
+        },
+        "location": {
+          "type": "string",
+          "description": "The physical location of the equipment."
+        },
+        "maintenancePeriods": {
+          "type": "string",
+          "description": "Information on required maintenance intervals (e.g., 'Every 6 months')."
+        },
+        "lubricants": {
+          "type": "string",
+          "description": "Details about the lubricants used for this equipment."
+        },
+        "maintenanceParts": {
+          "type": "string",
+          "description": "A list of regular maintenance parts."
+        },
+        "criticalParts": {
+          "type": "string",
+          "description": "A list of critical spare parts to have on hand."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "type"
+      ]
+    },
+    "CommunityThread": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CommunityThread",
+      "type": "object",
+      "description": "Represents a discussion thread in the community section.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CommunityThread entity."
+        },
+        "numericId": {
+          "type": "number",
+          "description": "A user-friendly, numeric identifier for the thread."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the discussion thread."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content of the initial post in the discussion thread."
+        },
+        "createdDate": {
+          "type": "string",
+          "description": "The date and time the thread was created.",
+          "format": "date-time"
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N CommunityThread)"
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Reference to ThreadCategory. (Relationship: ThreadCategory 1:N CommunityThread)"
+        },
+        "commentCount": {
+          "type": "number",
+          "description": "The number of comments on the thread."
+        },
+        "viewCount": {
+          "type": "number",
+          "description": "The number of times the thread has been viewed."
+        },
+        "likeCount": {
+          "type": "number",
+          "description": "The number of likes the thread has received."
+        }
+      },
+      "required": [
+        "id",
+        "numericId",
+        "title",
+        "content",
+        "createdDate",
+        "authorId",
+        "categoryId"
+      ]
+    },
+    "ThreadCategory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ThreadCategory",
+      "type": "object",
+      "description": "Represents a category for community discussion threads.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ThreadCategory entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the category (e.g., Motors, PLCs, Power Systems)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the category."
+        },
+        "parentId": {
+          "type": "string",
+          "description": "The ID of the parent category, if this is a subcategory."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ]
+    },
+    "ThreadComment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ThreadComment",
+      "type": "object",
+      "description": "Represents a comment on a community discussion thread.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ThreadComment entity."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content of the comment."
+        },
+        "createdDate": {
+          "type": "string",
+          "description": "The date and time the comment was created.",
+          "format": "date-time"
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N ThreadComment)"
+        },
+        "threadId": {
+          "type": "string",
+          "description": "Reference to CommunityThread. (Relationship: CommunityThread 1:N ThreadComment)"
+        }
+      },
+      "required": [
+        "id",
+        "content",
+        "createdDate",
+        "authorId",
+        "threadId"
+      ]
+    },
+    "Report": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Report",
+      "type": "object",
+      "description": "Represents a user-submitted report for a thread or comment.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Report entity."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["thread", "comment"],
+          "description": "The type of content being reported."
+        },
+        "contentId": {
+          "type": "string",
+          "description": "The ID of the reported thread or comment."
+        },
+        "threadId": {
+          "type": "string",
+          "description": "The ID of the parent thread, for easier lookup, especially for reported comments."
+        },
+        "reporterId": {
+          "type": "string",
+          "description": "The ID of the user who submitted the report."
+        },
+        "reason": {
+          "type": "string",
+          "description": "The reason for the report."
+        },
+        "createdDate": {
+          "type": "string",
+          "description": "The date and time the report was submitted.",
+          "format": "date-time"
+        },
+        "status": {
+            "type": "string",
+            "enum": ["pending", "resolved"],
+            "description": "The current status of the report."
+        }
+      },
+      "required": ["id", "type", "contentId", "threadId", "reporterId", "reason", "createdDate", "status"]
+    },
+    "AppSettings": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AppSettings",
+      "type": "object",
+      "description": "Stores global settings for the EngineerMate application.",
+      "properties": {
+        "siteName": {
+          "type": "string",
+          "description": "The public name of the site."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short description of the site for SEO purposes."
+        },
+        "metaTags": {
+          "type": "string",
+          "description": "Comma-separated keywords for SEO."
+        },
+        "siteAuthor": {
+          "type": "string",
+          "description": "The author or owning entity of the site."
+        },
+        "adminEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "The public contact email for the site administrator."
+        },
+        "maintenanceMode": {
+          "type": "boolean",
+          "description": "If true, a site-wide maintenance banner is displayed."
+        },
+        "showNotification": {
+          "type": "boolean",
+          "description": "If true, the site-wide notification message is displayed."
+        },
+        "notificationMessage": {
+          "type": "string",
+          "description": "The content of the site-wide notification."
+        },
+        "matePlusPrice": {
+          "type": "number",
+          "description": "The monthly price for the Mate+ subscription in EUR."
+        },
+        "matePlusDiscountPrice": {
+          "type": "number",
+          "description": "An optional discounted monthly price for the Mate+ subscription in EUR."
+        }
+      },
+      "required": [
+        "siteName"
+      ]
+    },
+    "CalculatorSetting": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CalculatorSetting",
+      "type": "object",
+      "description": "Represents the settings for a single calculator or tool.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier for the tool, matching its name (e.g., 'ohmsLaw')."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether the calculator is enabled and visible to users."
+        }
+      },
+      "required": [
+        "id",
+        "enabled"
+      ]
+    },
+    "Payment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Payment",
+      "type": "object",
+      "description": "Represents a payment transaction.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the payment, often from the payment gateway." },
+        "userId": { "type": "string", "description": "The ID of the user who made the payment." },
+        "amount": { "type": "number", "description": "The payment amount in the smallest currency unit (e.g., cents)." },
+        "currency": { "type": "string", "description": "The currency of the payment (e.g., 'eur')." },
+        "status": { "type": "string", "enum": ["succeeded", "pending", "failed"], "description": "The status of the payment." },
+        "gateway": { "type": "string", "description": "The payment gateway used (e.g., 'stripe', 'manual')." },
+        "createdDate": { "type": "string", "format": "date-time", "description": "The date and time the payment was created." }
+      },
+      "required": ["id", "userId", "amount", "currency", "status", "gateway", "createdDate"]
+    },
+    "Session": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Session",
+      "type": "object",
+      "description": "Represents a user or guest session in the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Session entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the logged-in user, if applicable. Null for guest sessions."
+        },
+        "isGuest": {
+          "type": "boolean",
+          "description": "True if the session belongs to a guest, false for a registered user."
+        },
+        "createdDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the session was initiated."
+        },
+        "lastActivityDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp of the last recorded activity for this session."
+        }
+      },
+      "required": [
+        "id",
+        "isGuest",
+        "createdDate",
+        "lastActivityDate"
+      ]
+    },
+    "ReferenceSection": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ReferenceSection",
+      "type": "object",
+      "description": "Represents a main category/tab in the reference library.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the section." },
+        "name": { 
+            "type": "object", 
+            "description": "The translated display name of the section.",
+            "properties": {
+                "en": { "type": "string" },
+                "bg": { "type": "string" }
+            },
+            "required": ["en", "bg"]
+        },
+        "description": { 
+            "type": "object", 
+            "description": "A short, translated description of the section's content.",
+            "properties": {
+                "en": { "type": "string" },
+                "bg": { "type": "string" }
+            },
+            "required": ["en", "bg"]
+        },
+        "icon": { "type": "string", "description": "The name of the lucide-react icon to display." },
+        "order": { "type": "number", "description": "The display order of the section." }
+      },
+      "required": ["id", "name", "description", "icon", "order"]
+    },
+    "ReferenceArticle": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ReferenceArticle",
+      "type": "object",
+      "description": "Represents a single article or item within a reference section.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the article." },
+        "title": { 
+            "type": "object", 
+            "description": "The translated title of the article.",
+            "properties": {
+                "en": { "type": "string" },
+                "bg": { "type": "string" }
+            },
+            "required": ["en", "bg"]
+        },
+        "content": { 
+            "type": "object", 
+            "description": "The translated main content of the article (can be markdown).",
+            "properties": {
+                "en": { "type": "string" },
+                "bg": { "type": "string" }
+            },
+            "required": ["en", "bg"]
+        },
+        "sectionId": { "type": "string", "description": "The ID of the parent ReferenceSection." },
+        "order": { "type": "number", "description": "The display order of the article within its section." },
+        "fileId": { "type": "string", "description": "Reference to an uploaded file in the 'reference_files' collection." }
+      },
+      "required": ["id", "title", "content", "sectionId", "order"]
+    },
+    "ReferenceFile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ReferenceFile",
+      "type": "object",
+      "description": "Represents a file uploaded for a reference article.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the file, often the Cloud Storage path." },
+        "fileName": { "type": "string", "description": "The original name of the uploaded file." },
+        "fileUrl": { "type": "string", "format": "uri", "description": "The public download URL for the file." },
+        "fileType": { "type": "string", "description": "The MIME type of the file (e.g., 'application/pdf')." },
+        "uploadedDate": { "type": "string", "format": "date-time", "description": "The date the file was uploaded." }
+      },
+      "required": ["id", "fileName", "fileUrl", "fileType", "uploadedDate"]
+    },
+    "InformationRequest": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "InformationRequest",
+        "type": "object",
+        "description": "Represents a user's request for new information or content in the reference library.",
+        "properties": {
+            "id": { "type": "string", "description": "Unique identifier for the request." },
+            "userId": { "type": "string", "description": "The ID of the user making the request." },
+            "topic": { "type": "string", "description": "The topic or subject of the requested information." },
+            "description": { "type": "string", "description": "A detailed description of what the user is looking for." },
+            "status": { "type": "string", "enum": ["pending", "resolved", "rejected"], "description": "The current status of the request." },
+            "createdDate": { "type": "string", "format": "date-time", "description": "The timestamp when the request was submitted." }
+        },
+        "required": ["id", "userId", "topic", "description", "status", "createdDate"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password"
+    ]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Stores user profile data."
+    },
+    "/users/{userId}/equipment/{equipmentId}": {
+      "schema": "Equipment",
+      "description": "Stores equipment data for a specific user."
+    },
+    "/users/{userId}/warnings/{warningId}": {
+        "schema": "UserWarning",
+        "description": "Stores warnings issued to a specific user."
+    },
+    "/roles/{roleId}": {
+      "schema": "UserRole",
+      "description": "Stores user roles (User, Mate+, Moderator, Admin)."
+    },
+    "/community_threads/{threadId}": {
+      "schema": "CommunityThread",
+      "description": "Stores community discussion threads."
+    },
+    "/community_threads/{threadId}/comments/{commentId}": {
+      "schema": "ThreadComment",
+      "description": "Stores comments for a specific community discussion thread."
+    },
+    "/thread_categories/{categoryId}": {
+      "schema": "ThreadCategory",
+      "description": "Stores categories for community discussion threads."
+    },
+    "/reports/{reportId}": {
+      "schema": "Report",
+      "description": "Stores user-submitted reports for community content."
+    },
+    "/app_settings/general": {
+      "schema": "AppSettings",
+      "description": "Stores global application settings in a single document."
+    },
+    "/calculator_settings/{toolId}": {
+      "schema": "CalculatorSetting",
+      "description": "Stores visibility settings for individual calculators and tools."
+    },
+    "/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Stores all payment transaction records."
+    },
+    "/sessions/{sessionId}": {
+      "schema": "Session",
+      "description": "Stores session data for both registered users and guests."
+    },
+    "/reference_sections/{sectionId}": {
+      "schema": "ReferenceSection",
+      "description": "Stores the main sections/tabs of the reference library."
+    },
+    "/reference_sections/{sectionId}/articles/{articleId}": {
+      "schema": "ReferenceArticle",
+      "description": "Stores individual articles within a reference section."
+    },
+    "/reference_files/{fileId}": {
+      "schema": "ReferenceFile",
+      "description": "Stores metadata about uploaded files for the reference library."
+    },
+    "/information_requests/{requestId}": {
+        "schema": "InformationRequest",
+        "description": "Stores user requests for new information or content."
+    }
+  }
+}

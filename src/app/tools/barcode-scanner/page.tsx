@@ -7,8 +7,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/componen
 import { Button } from '@/components/ui/button';
 import { Barcode, Crown, Loader2, ScanLine, CameraOff, Upload } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { useUserRole } from '@/hooks/useUserRole';
 import Link from 'next/link';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
@@ -47,10 +46,7 @@ export default function BarcodeScannerPage() {
   const [scanMode, setScanMode] = useState('live');
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
 
-  const { user, isUserLoading } = useUser();
-  const firestore = useFirestore();
-  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
-  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+  const { isPremium, isLoading } = useUserRole();
 
   useEffect(() => {
     if (scanMode !== 'live') return;
@@ -117,7 +113,7 @@ export default function BarcodeScannerPage() {
     }, 2000);
   };
 
-  if (isUserLoading || isProfileLoading) {
+  if (isLoading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
         <Loader2 className="animate-spin h-10 w-10" />
@@ -125,9 +121,7 @@ export default function BarcodeScannerPage() {
     );
   }
 
-  const isPremiumUser = userProfile?.roleId === 'admin' || userProfile?.roleId === 'mate+';
-
-  if (!isPremiumUser) {
+  if (!isPremium) {
     return (
       <div className="container mx-auto px-4 py-8">
         <PageHeader>
@@ -140,7 +134,7 @@ export default function BarcodeScannerPage() {
           <AlertDescription>
             {t('tools.barcode-scanner.premiumFeature.description')}
             <Button asChild className="mt-4">
-              <Link href="/profile">{t('tools.barcode-scanner.premiumFeature.upgradeButton')}</Link>
+              <Link href="/subscription">{t('tools.barcode-scanner.premiumFeature.upgradeButton')}</Link>
             </Button>
           </AlertDescription>
         </Alert>
@@ -275,5 +269,3 @@ export default function BarcodeScannerPage() {
     </div>
   );
 }
-
-    
