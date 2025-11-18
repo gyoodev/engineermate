@@ -11,32 +11,36 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
 
 const handleCheckoutSessionCompleted = async (session: Stripe.Checkout.Session) => {
-    const userId = session.client_reference_id;
-    if (!userId) {
-        console.error(`Webhook Error: Missing client_reference_id on checkout session: ${session.id}`);
-        return;
-    }
     
     const paymentIntentId = session.payment_intent?.toString();
     if (!paymentIntentId) {
         console.error(`Webhook Error: Missing payment_intent on checkout session: ${session.id}`);
         return;
     }
+    
+    // Retrieve the full PaymentIntent to get metadata
+    const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
+    const userId = paymentIntent.metadata.userId;
 
+    if (!userId) {
+        console.error(`Webhook Error: Missing userId in PaymentIntent metadata for session: ${session.id}`);
+        return;
+    }
+
+    // All database operations will be done in a single atomic batch
     const batch = adminDb.batch();
 
-    // 1. Calculate expiration date (1 month from now)
+    // 1. Update User Role and set subscription end date
+    const userRef = adminDb.collection('users').doc(userId);
     const subscriptionEndDate = new Date();
     subscriptionEndDate.setMonth(subscriptionEndDate.getMonth() + 1);
-
-    // 2. Update User Role and set subscription end date
-    const userRef = adminDb.collection('users').doc(userId);
+    
     batch.update(userRef, { 
         roleId: 'mate+',
         subscriptionEndDate: subscriptionEndDate,
-     });
+    });
 
-    // 3. Create Payment Record
+    // 2. Create Payment Record using the Payment Intent ID
     const paymentRef = adminDb.collection('payments').doc(paymentIntentId);
     batch.set(paymentRef, {
         id: paymentIntentId,
@@ -49,8 +53,9 @@ const handleCheckoutSessionCompleted = async (session: Stripe.Checkout.Session) 
         createdDate: new Date(session.created * 1000),
     });
 
+    // Commit all changes to the database at once
     await batch.commit();
-    console.log(`Successfully handled one-time payment for user ${userId}. Access expires on ${subscriptionEndDate.toISOString()}`);
+    console.log(`Successfully processed one-time payment for user ${userId}. Access expires on ${subscriptionEndDate.toISOString()}`);
 };
 
 
@@ -77,6 +82,7 @@ export async function POST(req: NextRequest) {
         case 'checkout.session.completed':
             await handleCheckoutSessionCompleted(event.data.object as Stripe.Checkout.Session);
             break;
+        // You can add other event handlers here if needed in the future
         default:
             // console.log(`Unhandled event type: ${event.type}`);
     }

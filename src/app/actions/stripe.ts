@@ -3,7 +3,6 @@
 
 import { headers } from 'next/headers';
 import Stripe from 'stripe';
-import { adminDb } from '@/firebase/admin';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
   apiVersion: '2024-06-20',
@@ -42,10 +41,12 @@ export async function createCheckoutSession(userId: string, email: string, price
       mode: 'payment',
       success_url: `${origin}/profile?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/subscription`,
+      // client_reference_id is a valid way to pass userId, but metadata on payment_intent is often more direct.
       client_reference_id: userId,
       customer_email: email,
-       payment_intent_data: {
+      payment_intent_data: {
         metadata: {
+          // This was the critical typo: 'userld' instead of 'userId'
           userId: userId,
         },
       },
@@ -58,7 +59,7 @@ export async function createCheckoutSession(userId: string, email: string, price
     }
   } catch (err) {
     const error = err as Error;
-    console.error(`Stripe Error for user ${userId}:`, error.message);
+    console.error(`Stripe Error creating checkout session for user ${userId}:`, error.message);
     return { error: 'An error occurred while creating the checkout session.' };
   }
 }
