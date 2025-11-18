@@ -17,11 +17,6 @@ const Switch = React.forwardRef<
     )}
     {...props}
     ref={ref}
-    onCheckedChange={(checked) => {
-      if (onCheckedChange) {
-        setTimeout(() => onCheckedChange(checked), 0)
-      }
-    }}
   >
     <SwitchPrimitives.Thumb
       className={cn(

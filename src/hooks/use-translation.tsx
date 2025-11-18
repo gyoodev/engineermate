@@ -4,6 +4,7 @@
 import * as React from 'react';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, updateDoc } from 'firebase/firestore';
+import { Loader2 } from 'lucide-react';
 
 const LanguageContext = React.createContext<{
   language: string;
@@ -32,8 +33,8 @@ async function loadTranslations(lang: string, namespace: string) {
     .catch(e => {
       console.error(`Could not load translations for ${lang}/${namespace}`, e);
       delete loadingPromises[key];
-      loadedTranslations[key] = {}; // Avoid trying to load again
-      return loadedTranslations[key];
+      // Fallback to english if a translation file is missing
+      return import(`@/locales/en/${namespace}.json`).then(m => m.default);
     });
 
   return loadingPromises[key];
@@ -46,7 +47,7 @@ interface LanguageProviderProps {
 export function LanguageProvider({ children }: LanguageProviderProps) {
   const [language, setLanguageState] = React.useState('en');
   const [isInitialLoading, setIsInitialLoading] = React.useState(true);
-  const { user } = useUser();
+  const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
 
   const userProfileRef = useMemoFirebase(() => {
@@ -55,17 +56,27 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
       }
       return null;
   }, [user, firestore]);
-  const { data: userProfile } = useDoc(userProfileRef);
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
   React.useEffect(() => {
-    const storedLang = localStorage.getItem('language');
-    if (userProfile?.language) {
-      setLanguageState(userProfile.language);
-    } else if (storedLang) {
-      setLanguageState(storedLang);
+    // We are only done with initial loading once we have checked for a user and their profile.
+    if (isUserLoading || isProfileLoading) {
+      return;
     }
+
+    const storedLang = localStorage.getItem('language');
+    let initialLang = 'en';
+
+    if (userProfile?.language) {
+      initialLang = userProfile.language;
+    } else if (storedLang) {
+      initialLang = storedLang;
+    }
+    
+    setLanguageState(initialLang);
     setIsInitialLoading(false);
-  }, [userProfile]);
+
+  }, [userProfile, isUserLoading, isProfileLoading]);
   
   const setLanguage = async (lang: string) => {
     localStorage.setItem('language', lang);
@@ -83,7 +94,7 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, isInitialLoading }}>
-      {children}
+      {isInitialLoading ? <div className="h-screen w-full flex justify-center items-center"><Loader2 className="animate-spin h-8 w-8" /></div> : children}
     </LanguageContext.Provider>
   );
 }

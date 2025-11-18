@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from './ui/button';
-import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info, Crown, ShieldQuestion } from 'lucide-react';
+import { User, LogOut, LogIn, X, Shield, AlertTriangle, Info, Crown, ShieldQuestion, Loader2 } from 'lucide-react';
 import { SidebarNav } from './sidebar-nav';
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { signOut } from 'firebase/auth';
@@ -23,7 +23,7 @@ import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter, usePathname } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
-import { useTranslation, LanguageProvider } from '@/hooks/use-translation';
+import { useTranslation, LanguageProvider, useLanguage } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { cn } from '@/lib/utils';
 import React, { useEffect } from 'react';
@@ -82,7 +82,7 @@ const getInitials = (name: string) => {
     return initials.toUpperCase();
 }
 
-export function AppLayout({ children }: { children: React.ReactNode }) {
+function MainAppContent({ children }: { children: React.ReactNode }) {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const auth = useAuth();
@@ -212,7 +212,6 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <LanguageProvider>
          <SiteBanners settings={appSettings} />
         <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 lg:h-[60px] lg:px-6">
           <SidebarTrigger className="md:hidden" />
@@ -249,8 +248,16 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
         </footer>
         <CookieConsent />
-       </LanguageProvider>
       </SidebarInset>
     </SidebarProvider>
   );
+}
+
+
+export function AppLayout({ children }: { children: React.ReactNode }) {
+    return (
+        <LanguageProvider>
+            <MainAppContent>{children}</MainAppContent>
+        </LanguageProvider>
+    )
 }
