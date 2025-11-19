@@ -39,14 +39,12 @@ export async function createCheckoutSession(userId: string, email: string, price
         },
       ],
       mode: 'payment',
-      success_url: `${origin}/profile?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${origin}/subscription?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/subscription`,
-      // client_reference_id is a valid way to pass userId, but metadata on payment_intent is often more direct.
       client_reference_id: userId,
       customer_email: email,
       payment_intent_data: {
         metadata: {
-          // This was the critical typo: 'userld' instead of 'userId'
           userId: userId,
         },
       },

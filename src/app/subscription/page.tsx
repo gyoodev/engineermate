@@ -1,13 +1,13 @@
 
 'use client';
 
-import React from 'react';
-
-import { useState, useMemo, useEffect } from 'react';
+import React, { Suspense } from 'react';
+import { useState, useMemo } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useMemoFirebase, useDoc } from '@/firebase';
-import { doc } from 'firebase/firestore';
-import { Loader2, Crown, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
+import { doc, Timestamp } from 'firebase/firestore';
+import { Loader2, Crown, CheckCircle, BrainCircuit, Eye, Barcode, Activity, GitCommitHorizontal, Scaling, AlertCircle } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import Link from 'next/link';
@@ -19,31 +19,74 @@ import { loadStripe } from '@stripe/stripe-js';
 import { useUserRole } from '@/hooks/useUserRole';
 
 
-const premiumFeatures = [
-    'predictive-maintenance',
-    'part-recognizer',
-    'barcode-scanner',
-    'vibration-analysis',
-    'shaft-alignment',
-    'power-factor',
-    'all-calculators',
-    'ad-free',
+const premiumFeaturesList = [
+    { name: 'predictive-maintenance', icon: BrainCircuit },
+    { name: 'part-recognizer', icon: Eye },
+    { name: 'barcode-scanner', icon: Barcode },
+    { name: 'vibration-analysis', icon: Activity },
+    { name: 'shaft-alignment', icon: GitCommitHorizontal },
+    { name: 'power-factor', icon: Scaling },
 ];
+
+function PaymentSuccessCard() {
+    const { t } = useTranslation('subscription');
+    const { userProfile } = useUserRole();
+
+    const subscriptionEndDate = userProfile?.subscriptionEndDate 
+        ? (userProfile.subscriptionEndDate as Timestamp).toDate() 
+        : null;
+
+    return (
+        <Card className="bg-green-50 dark:bg-green-950/50 border-green-200 dark:border-green-800 mb-8 max-w-xl mx-auto">
+            <CardHeader>
+                <div className="flex items-center gap-2">
+                    <CheckCircle className="h-8 w-8 text-green-500" />
+                    <CardTitle className="text-2xl text-green-600 dark:text-green-400">{t('success.title')}</CardTitle>
+                </div>
+                <CardDescription className="text-green-700 dark:text-green-300">{t('success.description')}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                 <div className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">{t('manage.currentPlan')}</span>
+                    <span className="font-semibold text-primary">{t('manage.planName')}</span>
+                </div>
+                 {subscriptionEndDate && (
+                    <div className="flex justify-between items-center text-sm">
+                        <span className="text-muted-foreground">{t('manage.accessExpires')}</span>
+                        <span className="font-semibold">{subscriptionEndDate.toLocaleDateString()}</span>
+                    </div>
+                 )}
+                 <div>
+                    <h4 className="font-semibold mb-2">{t('success.featuresTitle')}</h4>
+                    <ul className="grid grid-cols-2 gap-2 text-sm">
+                        {premiumFeaturesList.map(feature => (
+                            <li key={feature.name} className="flex items-center gap-2">
+                                <feature.icon className="h-4 w-4 text-primary" />
+                                <span>{t(`features.${feature.name}`)}</span>
+                            </li>
+                        ))}
+                    </ul>
+                 </div>
+            </CardContent>
+        </Card>
+    );
+}
 
 // Ensure you have this in your environment variables
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || '');
 
-export default function SubscriptionPage() {
+function SubscriptionPageContent() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
   const { t } = useTranslation('subscription');
   const { toast } = useToast();
   const [isUpgrading, setIsUpgrading] = useState(false);
+  const searchParams = useSearchParams();
+  const checkoutSessionId = searchParams.get('session_id');
   
   const settingsRef = useMemoFirebase(() => firestore ? doc(firestore, 'app_settings', 'general') : null, [firestore]);
   const { data: appSettings, isLoading: settingsLoading } = useDoc(settingsRef);
-
 
   const isLoading = isUserLoading || isRoleLoading || settingsLoading;
   
@@ -119,8 +162,10 @@ export default function SubscriptionPage() {
             </PageHeaderTitle>
             <PageHeaderDescription>{t('description')}</PageHeaderDescription>
         </PageHeader>
+        
+        {checkoutSessionId && <PaymentSuccessCard />}
 
-        {isPremium ? (
+        {isPremium && !checkoutSessionId ? (
             <Card className="max-w-xl mx-auto">
                 <CardHeader>
                     <CardTitle>{t('manage.title')}</CardTitle>
@@ -146,7 +191,7 @@ export default function SubscriptionPage() {
                    <p className="text-sm text-muted-foreground">{t('manage.enjoyAccess')}</p>
                 </CardFooter>
             </Card>
-        ) : (
+        ) : !isPremium && !checkoutSessionId ? (
             <Card className="max-w-md mx-auto">
                 <CardHeader className="text-center">
                     <CardTitle className="text-3xl font-bold font-headline text-primary">{t('upgrade.planName')}</CardTitle>
@@ -160,10 +205,10 @@ export default function SubscriptionPage() {
                 </CardHeader>
                 <CardContent>
                     <ul className="space-y-3">
-                        {premiumFeatures.map(feature => (
-                             <li key={feature} className="flex items-center gap-2">
+                        {premiumFeaturesList.map(feature => (
+                             <li key={feature.name} className="flex items-center gap-2">
                                 <CheckCircle className="h-5 w-5 text-green-500" />
-                                <span>{t(`features.${feature}`)}</span>
+                                <span>{t(`features.${feature.name}`)}</span>
                             </li>
                         ))}
                     </ul>
@@ -179,7 +224,20 @@ export default function SubscriptionPage() {
                     </div>
                  </CardFooter>
             </Card>
-        )}
+        ) : null}
     </div>
   );
+}
+
+
+export default function SubscriptionPage() {
+    return (
+        <Suspense fallback={
+            <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
+                <Loader2 className="animate-spin h-10 w-10" />
+            </div>
+        }>
+            <SubscriptionPageContent />
+        </Suspense>
+    )
 }
