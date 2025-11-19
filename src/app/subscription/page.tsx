@@ -45,11 +45,11 @@ function PaymentDetails({ sessionId }: { sessionId: string }) {
     }
 
     if (!payments || payments.length === 0) {
-        return null;
+        return null; // Return null if no payment is found or data is not yet available
     }
 
     const payment = payments[0];
-    const createdDate = payment.createdDate ? (payment.createdDate as Timestamp).toDate() : null;
+    const createdDate = payment.createdDate && payment.createdDate.seconds ? (payment.createdDate as Timestamp).toDate() : null;
 
     return (
         <div className="space-y-4">
