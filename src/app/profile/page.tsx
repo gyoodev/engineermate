@@ -1,15 +1,16 @@
 
 'use client'
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import dynamic from 'next/dynamic';
+import { useSearchParams } from 'next/navigation';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { User, Loader2, KeyRound, Star, ShieldCheck, Crown, MessageSquare, ExternalLink, ChevronsUpDown, Check } from "lucide-react";
+import { User, Loader2, KeyRound, Star, ShieldCheck, Crown, MessageSquare, ExternalLink, ChevronsUpDown, Check, CheckCircle, BrainCircuit, Eye, Barcode, Activity, GitCommitHorizontal, Scaling } from "lucide-react";
 import { useUser, useFirestore, useDoc, useAuth, useMemoFirebase, useCollection } from "@/firebase";
 import { doc, collection, query, where, orderBy, updateDoc, Timestamp } from "firebase/firestore";
 import { sendPasswordResetEmail } from "firebase/auth";
@@ -48,6 +49,16 @@ const roleColorMap: { [key: string]: string } = {
   admin: 'text-destructive',
 };
 
+const premiumFeaturesList = [
+    { name: 'predictive-maintenance', icon: BrainCircuit },
+    { name: 'part-recognizer', icon: Eye },
+    { name: 'barcode-scanner', icon: Barcode },
+    { name: 'vibration-analysis', icon: Activity },
+    { name: 'shaft-alignment', icon: GitCommitHorizontal },
+    { name: 'power-factor', icon: Scaling },
+];
+
+
 const getInitials = (name: string) => {
     if (!name) return "";
     const names = name.split(' ');
@@ -55,7 +66,52 @@ const getInitials = (name: string) => {
     return initials.toUpperCase();
 }
 
-export default function ProfilePage() {
+
+function PaymentSuccessCard() {
+    const { t } = useTranslation('subscription');
+    const { userProfile } = useUserRole();
+
+    const subscriptionEndDate = userProfile?.subscriptionEndDate 
+        ? (userProfile.subscriptionEndDate as Timestamp).toDate() 
+        : null;
+
+    return (
+        <Card className="bg-green-50 dark:bg-green-950/50 border-green-200 dark:border-green-800 mb-8">
+            <CardHeader>
+                <div className="flex items-center gap-2">
+                    <CheckCircle className="h-8 w-8 text-green-500" />
+                    <CardTitle className="text-2xl text-green-600 dark:text-green-400">{t('success.title')}</CardTitle>
+                </div>
+                <CardDescription className="text-green-700 dark:text-green-300">{t('success.description')}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                 <div className="flex justify-between items-center text-sm">
+                    <span className="text-muted-foreground">{t('manage.currentPlan')}</span>
+                    <span className="font-semibold text-primary">{t('manage.planName')}</span>
+                </div>
+                 {subscriptionEndDate && (
+                    <div className="flex justify-between items-center text-sm">
+                        <span className="text-muted-foreground">{t('manage.accessExpires')}</span>
+                        <span className="font-semibold">{subscriptionEndDate.toLocaleDateString()}</span>
+                    </div>
+                 )}
+                 <div>
+                    <h4 className="font-semibold mb-2">{t('success.featuresTitle')}</h4>
+                    <ul className="grid grid-cols-2 gap-2 text-sm">
+                        {premiumFeaturesList.map(feature => (
+                            <li key={feature.name} className="flex items-center gap-2">
+                                <feature.icon className="h-4 w-4 text-primary" />
+                                <span>{t(`features.${feature.name}`)}</span>
+                            </li>
+                        ))}
+                    </ul>
+                 </div>
+            </CardContent>
+        </Card>
+    );
+}
+
+function ProfilePageContent() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const auth = useAuth();
@@ -64,6 +120,8 @@ export default function ProfilePage() {
   const { language, setLanguage } = useLanguage();
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
+  const searchParams = useSearchParams();
+  const checkoutSessionId = searchParams.get('session_id');
 
 
   const userThreadsQuery = useMemoFirebase(() => 
@@ -118,6 +176,8 @@ export default function ProfilePage() {
         <PageHeaderDescription>{t('description')}</PageHeaderDescription>
       </PageHeader>
       
+      {checkoutSessionId && <PaymentSuccessCard />}
+
       <div className="grid lg:grid-cols-3 gap-8">
         <div className="lg:col-span-1 space-y-8">
           <Card>
@@ -246,4 +306,17 @@ export default function ProfilePage() {
       </div>
     </div>
   );
+}
+
+
+export default function ProfilePage() {
+    return (
+        <Suspense fallback={
+            <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
+                <Loader2 className="animate-spin h-10 w-10" />
+            </div>
+        }>
+            <ProfilePageContent />
+        </Suspense>
+    );
 }

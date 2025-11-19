@@ -33,5 +33,10 @@
         "power-factor": "Power Factor Correction Calculator",
         "all-calculators": "Access to ALL Calculators",
         "ad-free": "Ad-Free Experience"
+    },
+    "success": {
+        "title": "Payment Successful!",
+        "description": "Thank you! Your Mate+ plan has now been activated.",
+        "featuresTitle": "Your Unlocked Mate+ Features"
     }
 }
