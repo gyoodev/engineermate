@@ -18,12 +18,11 @@ const handleCheckoutSessionCompleted = async (session: Stripe.Checkout.Session) 
         return;
     }
     
-    // Retrieve the full PaymentIntent to get metadata
-    const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
-    const userId = paymentIntent.metadata.userId;
+    // client_reference_id is the user ID passed during session creation
+    const userId = session.client_reference_id;
 
     if (!userId) {
-        console.error(`Webhook Error: Missing userId in PaymentIntent metadata for session: ${session.id}`);
+        console.error(`Webhook Error: Missing client_reference_id (userId) for session: ${session.id}`);
         return;
     }
 
