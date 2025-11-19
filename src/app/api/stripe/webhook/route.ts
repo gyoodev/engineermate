@@ -11,50 +11,59 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
 
 const handleCheckoutSessionCompleted = async (session: Stripe.Checkout.Session) => {
+    // The client_reference_id is the user's Firebase UID passed during session creation.
+    const userId = session.client_reference_id;
+    const paymentIntentId = typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id;
+
+
+    if (!userId) {
+        console.error(`Webhook Error: Missing client_reference_id (userId) on checkout session: ${session.id}`);
+        // We return a 200 status to Stripe because this is a business logic error on our side,
+        // not a fault of the webhook itself. Retrying won't fix it.
+        return;
+    }
     
-    const paymentIntentId = session.payment_intent?.toString();
     if (!paymentIntentId) {
         console.error(`Webhook Error: Missing payment_intent on checkout session: ${session.id}`);
         return;
     }
-    
-    // client_reference_id is the user ID passed during session creation
-    const userId = session.client_reference_id;
 
-    if (!userId) {
-        console.error(`Webhook Error: Missing client_reference_id (userId) for session: ${session.id}`);
-        return;
+    try {
+        const batch = adminDb.batch();
+
+        // 1. Update the user's role and set their subscription expiration date.
+        const userRef = adminDb.collection('users').doc(userId);
+        const subscriptionEndDate = new Date();
+        subscriptionEndDate.setMonth(subscriptionEndDate.getMonth() + 1); // Add 1 month of access.
+
+        batch.update(userRef, { 
+            roleId: 'mate+',
+            subscriptionEndDate: subscriptionEndDate,
+        });
+
+        // 2. Create a new document in the 'payments' collection using the Payment Intent ID.
+        const paymentRef = adminDb.collection('payments').doc(paymentIntentId);
+        batch.set(paymentRef, {
+            id: paymentIntentId,
+            userId: userId,
+            email: session.customer_details?.email,
+            amount: session.amount_total, // Amount in cents
+            currency: session.currency,
+            status: 'succeeded',
+            gateway: 'stripe',
+            createdDate: new Date(session.created * 1000), // Convert Stripe timestamp to JS Date
+        });
+
+        // Atomically commit both operations to the database.
+        await batch.commit();
+
+        console.log(`Successfully processed one-time payment for user ${userId}. Access expires on ${subscriptionEndDate.toISOString()}`);
+
+    } catch (dbError) {
+        console.error(`Database Error for user ${userId} and session ${session.id}:`, dbError);
+        // Throw an error to signal Stripe to retry the webhook if this was a transient DB issue.
+        throw dbError;
     }
-
-    // All database operations will be done in a single atomic batch
-    const batch = adminDb.batch();
-
-    // 1. Update User Role and set subscription end date
-    const userRef = adminDb.collection('users').doc(userId);
-    const subscriptionEndDate = new Date();
-    subscriptionEndDate.setMonth(subscriptionEndDate.getMonth() + 1);
-    
-    batch.update(userRef, { 
-        roleId: 'mate+',
-        subscriptionEndDate: subscriptionEndDate,
-    });
-
-    // 2. Create Payment Record using the Payment Intent ID
-    const paymentRef = adminDb.collection('payments').doc(paymentIntentId);
-    batch.set(paymentRef, {
-        id: paymentIntentId,
-        userId: userId,
-        email: session.customer_details?.email,
-        amount: session.amount_total,
-        currency: session.currency,
-        status: 'succeeded',
-        gateway: 'stripe',
-        createdDate: new Date(session.created * 1000),
-    });
-
-    // Commit all changes to the database at once
-    await batch.commit();
-    console.log(`Successfully processed one-time payment for user ${userId}. Access expires on ${subscriptionEndDate.toISOString()}`);
 };
 
 
@@ -88,6 +97,7 @@ export async function POST(req: NextRequest) {
   } catch(error) {
       const err = error as Error;
       console.error('Webhook handler failed with error:', err.message);
+      // Return a 500 status to let Stripe know it should retry the event.
       return NextResponse.json({ error: `Webhook handler failed: ${err.message}` }, { status: 500 });
   }
 
