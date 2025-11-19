@@ -49,7 +49,7 @@ function PaymentDetails({ sessionId }: { sessionId: string }) {
     }
 
     const payment = payments[0];
-    const createdDate = (payment.createdDate as Timestamp).toDate();
+    const createdDate = payment.createdDate ? (payment.createdDate as Timestamp).toDate() : null;
 
     return (
         <div className="space-y-4">
@@ -59,8 +59,12 @@ function PaymentDetails({ sessionId }: { sessionId: string }) {
                 <div className="space-y-2 text-sm text-muted-foreground">
                     <div className="flex justify-between"><span>{t('success.paymentTitle')}</span><span className="font-medium text-foreground">{t('manage.planName')} Access</span></div>
                     <div className="flex justify-between"><span>{t('success.paymentId')}</span><span className="font-medium text-foreground font-code truncate max-w-[150px]">{payment.id}</span></div>
-                    <div className="flex justify-between"><span>{t('success.paymentDate')}</span><span className="font-medium text-foreground">{createdDate.toLocaleDateString()}</span></div>
-                    <div className="flex justify-between"><span>{t('success.paymentTime')}</span><span className="font-medium text-foreground">{createdDate.toLocaleTimeString()}</span></div>
+                    {createdDate && (
+                       <>
+                        <div className="flex justify-between"><span>{t('success.paymentDate')}</span><span className="font-medium text-foreground">{createdDate.toLocaleDateString()}</span></div>
+                        <div className="flex justify-between"><span>{t('success.paymentTime')}</span><span className="font-medium text-foreground">{createdDate.toLocaleTimeString()}</span></div>
+                       </>
+                    )}
                     <div className="flex justify-between"><span>{t('success.amount')}</span><span className="font-medium text-foreground">€{(payment.amount / 100).toFixed(2)} {payment.currency.toUpperCase()}</span></div>
                 </div>
             </div>
