@@ -48,7 +48,7 @@ const handleCheckoutSessionCompleted = async (session: Stripe.Checkout.Session) 
             status: 'succeeded',
             gateway: 'stripe',
             createdDate: adminDb.Timestamp.fromMillis(session.created * 1000),
-            checkoutSessionId: session.id, // Add the session ID for lookup on the success page
+            checkoutSessionId: session.id,
         });
 
         await batch.commit();
@@ -57,7 +57,7 @@ const handleCheckoutSessionCompleted = async (session: Stripe.Checkout.Session) 
 
     } catch (dbError) {
         console.error(`Database Error for user ${userId} and session ${session.id}:`, dbError);
-        throw dbError;
+        throw dbError; // Re-throw to ensure Stripe knows the webhook failed
     }
 };
 
@@ -66,8 +66,9 @@ export async function POST(req: NextRequest) {
   const body = await req.text();
   const signature = headers().get('Stripe-Signature');
 
-  if (!signature) {
-    return NextResponse.json({ error: 'No signature provided' }, { status: 400 });
+  if (!signature || !webhookSecret) {
+    console.error('Webhook Error: Missing signature or webhook secret.');
+    return NextResponse.json({ error: 'Webhook configuration error' }, { status: 400 });
   }
 
   let event: Stripe.Event;
