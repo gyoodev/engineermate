@@ -37,6 +37,12 @@
     "success": {
         "title": "Плащането е успешно!",
         "description": "Благодарим ви! Вашият Mate+ план е активиран.",
+        "detailsTitle": "Детайли на покупката",
+        "paymentTitle": "Плащане за",
+        "paymentId": "ID на плащане",
+        "paymentDate": "Дата на плащане",
+        "paymentTime": "Час на плащане",
+        "amount": "Платена сума",
         "featuresTitle": "Вашите отключени Mate+ функции"
     },
     "canceled": {

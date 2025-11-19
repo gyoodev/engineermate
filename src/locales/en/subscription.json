@@ -37,6 +37,12 @@
     "success": {
         "title": "Payment Successful!",
         "description": "Thank you! Your Mate+ plan has now been activated.",
+        "detailsTitle": "Purchase Details",
+        "paymentTitle": "Payment For",
+        "paymentId": "Payment ID",
+        "paymentDate": "Payment Date",
+        "paymentTime": "Payment Time",
+        "amount": "Amount Paid",
         "featuresTitle": "Your Unlocked Mate+ Features"
     },
     "canceled": {

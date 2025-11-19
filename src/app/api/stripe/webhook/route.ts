@@ -11,14 +11,11 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
 
 const handleCheckoutSessionCompleted = async (session: Stripe.Checkout.Session) => {
-    // The client_reference_id is the user's Firebase UID passed during session creation.
     const userId = session.client_reference_id;
     const paymentIntentId = typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id;
 
     if (!userId) {
         console.error(`Webhook Error: Missing client_reference_id (userId) on checkout session: ${session.id}`);
-        // We return a 200 status to Stripe because this is a business logic error on our side,
-        // not a fault of the webhook itself. Retrying won't fix it.
         return;
     }
     
@@ -50,17 +47,16 @@ const handleCheckoutSessionCompleted = async (session: Stripe.Checkout.Session) 
             currency: session.currency,
             status: 'succeeded',
             gateway: 'stripe',
-            createdDate: adminDb.Timestamp.fromMillis(session.created * 1000), // Convert Stripe timestamp to Firestore Timestamp
+            createdDate: adminDb.Timestamp.fromMillis(session.created * 1000),
+            checkoutSessionId: session.id, // Add the session ID for lookup on the success page
         });
 
-        // Atomically commit both operations to the database.
         await batch.commit();
 
         console.log(`Successfully processed one-time payment for user ${userId}. Access expires on ${subscriptionEndDate.toISOString()}`);
 
     } catch (dbError) {
         console.error(`Database Error for user ${userId} and session ${session.id}:`, dbError);
-        // Throw an error to signal Stripe to retry the webhook if this was a transient DB issue.
         throw dbError;
     }
 };
@@ -89,14 +85,12 @@ export async function POST(req: NextRequest) {
         case 'checkout.session.completed':
             await handleCheckoutSessionCompleted(event.data.object as Stripe.Checkout.Session);
             break;
-        // You can add other event handlers here if needed in the future
         default:
             // console.log(`Unhandled event type: ${event.type}`);
     }
   } catch(error) {
       const err = error as Error;
       console.error('Webhook handler failed with error:', err.message);
-      // Return a 500 status to let Stripe know it should retry the event.
       return NextResponse.json({ error: `Webhook handler failed: ${err.message}` }, { status: 500 });
   }
 

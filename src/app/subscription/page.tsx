@@ -5,8 +5,8 @@ import React, { Suspense } from 'react';
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { useUser, useFirestore, useMemoFirebase, useDoc } from '@/firebase';
-import { doc, Timestamp } from 'firebase/firestore';
+import { useUser, useFirestore, useMemoFirebase, useDoc, useCollection } from '@/firebase';
+import { doc, Timestamp, query, collection, where, limit } from 'firebase/firestore';
 import { Loader2, Crown, CheckCircle, BrainCircuit, Eye, Barcode, Activity, GitCommitHorizontal, Scaling, AlertCircle, AlertTriangle, XCircle } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ import { useToast } from '@/hooks/use-toast';
 import { createCheckoutSession } from '@/app/actions/stripe';
 import { loadStripe } from '@stripe/stripe-js';
 import { useUserRole } from '@/hooks/useUserRole';
+import { Separator } from '@/components/ui/separator';
 
 
 const premiumFeaturesList = [
@@ -28,7 +29,58 @@ const premiumFeaturesList = [
     { name: 'power-factor', icon: Scaling },
 ];
 
-function PaymentSuccessCard() {
+
+function PaymentDetails({ sessionId }: { sessionId: string }) {
+    const firestore = useFirestore();
+    const { t } = useTranslation('subscription');
+    
+    const paymentQuery = useMemoFirebase(() => 
+        firestore ? query(collection(firestore, 'payments'), where('checkoutSessionId', '==', sessionId), limit(1)) : null, 
+    [firestore, sessionId]);
+    
+    const { data: payments, isLoading } = useCollection(paymentQuery);
+
+    if (isLoading) {
+        return <Loader2 className="animate-spin h-5 w-5" />;
+    }
+
+    if (!payments || payments.length === 0) {
+        return null;
+    }
+
+    const payment = payments[0];
+    const createdDate = (payment.createdDate as Timestamp).toDate();
+
+    return (
+        <div className="space-y-4">
+            <Separator />
+            <div>
+                <h4 className="font-semibold mb-2">{t('success.detailsTitle')}</h4>
+                <div className="space-y-2 text-sm text-muted-foreground">
+                    <div className="flex justify-between"><span>{t('success.paymentTitle')}</span><span className="font-medium text-foreground">{t('manage.planName')} Access</span></div>
+                    <div className="flex justify-between"><span>{t('success.paymentId')}</span><span className="font-medium text-foreground font-code truncate max-w-[150px]">{payment.id}</span></div>
+                    <div className="flex justify-between"><span>{t('success.paymentDate')}</span><span className="font-medium text-foreground">{createdDate.toLocaleDateString()}</span></div>
+                    <div className="flex justify-between"><span>{t('success.paymentTime')}</span><span className="font-medium text-foreground">{createdDate.toLocaleTimeString()}</span></div>
+                    <div className="flex justify-between"><span>{t('success.amount')}</span><span className="font-medium text-foreground">€{(payment.amount / 100).toFixed(2)} {payment.currency.toUpperCase()}</span></div>
+                </div>
+            </div>
+             <Separator />
+            <div>
+                <h4 className="font-semibold mb-2">{t('success.featuresTitle')}</h4>
+                <ul className="grid grid-cols-2 gap-2 text-sm">
+                    {premiumFeaturesList.map(feature => (
+                        <li key={feature.name} className="flex items-center gap-2">
+                            <feature.icon className="h-4 w-4 text-primary" />
+                            <span>{t(`features.${feature.name}`)}</span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+    );
+}
+
+function PaymentSuccessCard({ sessionId }: { sessionId: string }) {
     const { t } = useTranslation('subscription');
     const { userProfile } = useUserRole();
 
@@ -56,17 +108,7 @@ function PaymentSuccessCard() {
                         <span className="font-semibold">{subscriptionEndDate.toLocaleDateString()}</span>
                     </div>
                  )}
-                 <div>
-                    <h4 className="font-semibold mb-2">{t('success.featuresTitle')}</h4>
-                    <ul className="grid grid-cols-2 gap-2 text-sm">
-                        {premiumFeaturesList.map(feature => (
-                            <li key={feature.name} className="flex items-center gap-2">
-                                <feature.icon className="h-4 w-4 text-primary" />
-                                <span>{t(`features.${feature.name}`)}</span>
-                            </li>
-                        ))}
-                    </ul>
-                 </div>
+                 <PaymentDetails sessionId={sessionId} />
             </CardContent>
         </Card>
     );
@@ -188,7 +230,7 @@ function SubscriptionPageContent() {
             <PageHeaderDescription>{t('description')}</PageHeaderDescription>
         </PageHeader>
         
-        {checkoutSessionId && <PaymentSuccessCard />}
+        {checkoutSessionId && <PaymentSuccessCard sessionId={checkoutSessionId} />}
         {checkoutCanceled && <PaymentCanceledCard onRetry={handleUpgrade} />}
 
 
