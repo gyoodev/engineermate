@@ -38,5 +38,11 @@
         "title": "Payment Successful!",
         "description": "Thank you! Your Mate+ plan has now been activated.",
         "featuresTitle": "Your Unlocked Mate+ Features"
+    },
+    "canceled": {
+        "title": "Payment Canceled",
+        "description": "Your payment process was canceled. You have not been charged.",
+        "prompt": "If this was a mistake, or you've changed your mind, you can try again at any time.",
+        "retryButton": "Try Again"
     }
 }

@@ -7,7 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useMemoFirebase, useDoc } from '@/firebase';
 import { doc, Timestamp } from 'firebase/firestore';
-import { Loader2, Crown, CheckCircle, BrainCircuit, Eye, Barcode, Activity, GitCommitHorizontal, Scaling, AlertCircle } from 'lucide-react';
+import { Loader2, Crown, CheckCircle, BrainCircuit, Eye, Barcode, Activity, GitCommitHorizontal, Scaling, AlertCircle, AlertTriangle, XCircle } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import Link from 'next/link';
@@ -72,6 +72,30 @@ function PaymentSuccessCard() {
     );
 }
 
+function PaymentCanceledCard({ onRetry }: { onRetry: () => void }) {
+  const { t } = useTranslation('subscription');
+  return (
+    <Card className="bg-destructive/10 border-destructive/20 mb-8 max-w-xl mx-auto">
+      <CardHeader>
+        <div className="flex items-center gap-2">
+          <XCircle className="h-8 w-8 text-destructive" />
+          <CardTitle className="text-2xl text-destructive">{t('canceled.title')}</CardTitle>
+        </div>
+        <CardDescription className="text-destructive/90">{t('canceled.description')}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p className="text-sm text-center text-muted-foreground">{t('canceled.prompt')}</p>
+      </CardContent>
+      <CardFooter>
+        <Button onClick={onRetry} className="w-full">
+          {t('canceled.retryButton')}
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}
+
+
 // Ensure you have this in your environment variables
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || '');
 
@@ -84,6 +108,7 @@ function SubscriptionPageContent() {
   const [isUpgrading, setIsUpgrading] = useState(false);
   const searchParams = useSearchParams();
   const checkoutSessionId = searchParams.get('session_id');
+  const checkoutCanceled = searchParams.get('canceled');
   
   const settingsRef = useMemoFirebase(() => firestore ? doc(firestore, 'app_settings', 'general') : null, [firestore]);
   const { data: appSettings, isLoading: settingsLoading } = useDoc(settingsRef);
@@ -164,8 +189,10 @@ function SubscriptionPageContent() {
         </PageHeader>
         
         {checkoutSessionId && <PaymentSuccessCard />}
+        {checkoutCanceled && <PaymentCanceledCard onRetry={handleUpgrade} />}
 
-        {isPremium && !checkoutSessionId ? (
+
+        {isPremium && !checkoutSessionId && !checkoutCanceled ? (
             <Card className="max-w-xl mx-auto">
                 <CardHeader>
                     <CardTitle>{t('manage.title')}</CardTitle>
@@ -191,7 +218,7 @@ function SubscriptionPageContent() {
                    <p className="text-sm text-muted-foreground">{t('manage.enjoyAccess')}</p>
                 </CardFooter>
             </Card>
-        ) : !isPremium && !checkoutSessionId ? (
+        ) : !isPremium && !checkoutSessionId && !checkoutCanceled ? (
             <Card className="max-w-md mx-auto">
                 <CardHeader className="text-center">
                     <CardTitle className="text-3xl font-bold font-headline text-primary">{t('upgrade.planName')}</CardTitle>

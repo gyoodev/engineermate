@@ -40,14 +40,9 @@ export async function createCheckoutSession(userId: string, email: string, price
       ],
       mode: 'payment',
       success_url: `${origin}/subscription?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/subscription`,
+      cancel_url: `${origin}/subscription?canceled=true`,
       client_reference_id: userId,
       customer_email: email,
-      payment_intent_data: {
-        metadata: {
-          userId: userId,
-        },
-      },
     });
 
     if (session.id) {
