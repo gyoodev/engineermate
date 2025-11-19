@@ -41,11 +41,19 @@ function PaymentDetails({ sessionId }: { sessionId: string }) {
     const { data: payments, isLoading } = useCollection(paymentQuery);
 
     if (isLoading) {
-        return <Loader2 className="animate-spin h-5 w-5" />;
+        return (
+            <div className="flex items-center justify-center p-4">
+                <Loader2 className="animate-spin h-5 w-5 text-muted-foreground" />
+            </div>
+        );
     }
 
     if (!payments || payments.length === 0) {
-        return null; // Return null if no payment is found or data is not yet available
+        return (
+             <div className="p-4 text-center text-sm text-muted-foreground">
+                {t('success.loadingDetails', 'Loading payment details...')}
+            </div>
+        );
     }
 
     const payment = payments[0];
@@ -314,3 +322,5 @@ export default function SubscriptionPage() {
         </Suspense>
     )
 }
+
+    
