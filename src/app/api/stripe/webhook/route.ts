@@ -15,7 +15,6 @@ const handleCheckoutSessionCompleted = async (session: Stripe.Checkout.Session) 
     const userId = session.client_reference_id;
     const paymentIntentId = typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id;
 
-
     if (!userId) {
         console.error(`Webhook Error: Missing client_reference_id (userId) on checkout session: ${session.id}`);
         // We return a 200 status to Stripe because this is a business logic error on our side,
@@ -51,7 +50,7 @@ const handleCheckoutSessionCompleted = async (session: Stripe.Checkout.Session) 
             currency: session.currency,
             status: 'succeeded',
             gateway: 'stripe',
-            createdDate: new Date(session.created * 1000), // Convert Stripe timestamp to JS Date
+            createdDate: adminDb.Timestamp.fromMillis(session.created * 1000), // Convert Stripe timestamp to Firestore Timestamp
         });
 
         // Atomically commit both operations to the database.
