@@ -63,8 +63,9 @@ export const createCheckoutSession = ai.defineFlow(
       const price = await getMatePlusPrice();
       const priceInCents = Math.round(price * 100);
 
+      // Stripe's minimum charge amount is €0.50 (50 cents)
       if (priceInCents < 50) {
-        return { error: `The subscription price of €${price.toFixed(2)} is too low.` };
+        return { error: `The subscription price of €${price.toFixed(2)} is below Stripe's minimum of €0.50.` };
       }
       
       const session = await stripe.checkout.sessions.create({
@@ -85,9 +86,12 @@ export const createCheckoutSession = ai.defineFlow(
         mode: 'payment',
         success_url: `${origin}/subscription?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${origin}/subscription?canceled=true`,
+        client_reference_id: userId,
         customer_email: userEmail,
-        metadata: {
+        payment_intent_data: {
+          metadata: {
             userId: userId,
+          },
         },
       });
 
