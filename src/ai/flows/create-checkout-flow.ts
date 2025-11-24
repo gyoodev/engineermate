@@ -58,7 +58,8 @@ export const createCheckoutSession = ai.defineFlow(
   },
   async (input) => {
     const { userId, userEmail } = input;
-    const origin = 'http://localhost:9002'; // Replace with your actual domain in production
+    const host = process.env.HOST || 'http://localhost:9002';
+    const origin = host.startsWith('http') ? host : `https://${host}`;
 
     try {
       const price = await getMatePlusPrice();
