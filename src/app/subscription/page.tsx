@@ -14,10 +14,10 @@ import Link from 'next/link';
 import { useTranslation } from "@/hooks/use-translation";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { useToast } from '@/hooks/use-toast';
-import { createCheckoutSession } from '@/app/actions/stripe';
 import { loadStripe } from '@stripe/stripe-js';
 import { useUserRole } from '@/hooks/useUserRole';
 import { Separator } from '@/components/ui/separator';
+import { createCheckoutSession } from '@/ai/flows/create-checkout-flow';
 
 
 const premiumFeaturesList = [
@@ -44,14 +44,15 @@ function PaymentDetails({ sessionId }: { sessionId: string }) {
         return (
             <div className="flex items-center justify-center p-4">
                 <Loader2 className="animate-spin h-5 w-5 text-muted-foreground" />
+                <p className="ml-2 text-sm text-muted-foreground">{t('success.loadingDetails')}</p>
             </div>
         );
     }
-
+    
     if (!payments || payments.length === 0) {
         return (
              <div className="p-4 text-center text-sm text-muted-foreground">
-                {t('success.loadingDetails', 'Loading payment details...')}
+                {t('success.loadingDetails')}
             </div>
         );
     }
@@ -176,27 +177,29 @@ function SubscriptionPageContent() {
       }
       setIsUpgrading(true);
 
-      const price = appSettings?.matePlusDiscountPrice > 0 ? appSettings.matePlusDiscountPrice : appSettings?.matePlusPrice || 9.99;
-      const priceInCents = Math.round(price * 100);
+      try {
+          const { sessionId, error } = await createCheckoutSession({ userId: user.uid, userEmail: user.email });
 
-      const { sessionId, error } = await createCheckoutSession(user.uid, user.email, priceInCents);
+          if (error) {
+              toast({ variant: 'destructive', title: 'Error', description: error });
+              setIsUpgrading(false);
+              return;
+          }
 
-      if (error) {
-          toast({ variant: 'destructive', title: 'Error', description: error });
-          setIsUpgrading(false);
-          return;
-      }
-
-      if (sessionId) {
-          const stripe = await stripePromise;
-          if (stripe) {
-              const { error: stripeError } = await stripe.redirectToCheckout({ sessionId });
-              if (stripeError) {
-                  toast({ variant: 'destructive', title: 'Redirect Error', description: stripeError.message });
+          if (sessionId) {
+              const stripe = await stripePromise;
+              if (stripe) {
+                  const { error: stripeError } = await stripe.redirectToCheckout({ sessionId });
+                  if (stripeError) {
+                      toast({ variant: 'destructive', title: 'Redirect Error', description: stripeError.message });
+                  }
               }
           }
+      } catch (e: any) {
+          toast({ variant: 'destructive', title: 'Flow Error', description: e.message || 'An unexpected error occurred.' });
+      } finally {
+          setIsUpgrading(false);
       }
-      setIsUpgrading(false);
   }
 
   if (isLoading) {
@@ -322,5 +325,3 @@ export default function SubscriptionPage() {
         </Suspense>
     )
 }
-
-    
