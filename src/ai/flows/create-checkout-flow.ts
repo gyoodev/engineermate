@@ -37,7 +37,7 @@ async function getMatePlusPrice(): Promise<number> {
         const doc = await settingsRef.get();
         if (doc.exists) {
             const data = doc.data();
-            if (data?.matePlusDiscountPrice > 0) {
+            if (data?.matePlusDiscountPrice && data.matePlusDiscountPrice > 0) {
                 return data.matePlusDiscountPrice;
             }
             return data?.matePlusPrice || 9.99;
