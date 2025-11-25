@@ -43,7 +43,9 @@
         "paymentDate": "Payment Date",
         "paymentTime": "Payment Time",
         "amount": "Amount Paid",
-        "featuresTitle": "Your Unlocked Mate+ Features"
+        "featuresTitle": "Your Unlocked Mate+ Features",
+        "loadingDetails": "Loading payment details...",
+        "noDetails": "Could not retrieve payment details at this time."
     },
     "canceled": {
         "title": "Payment Canceled",

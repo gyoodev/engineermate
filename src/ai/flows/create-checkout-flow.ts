@@ -12,11 +12,11 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import Stripe from 'stripe';
-import { adminDb } from '@/firebase/admin';
 
 const CreateCheckoutSessionInputSchema = z.object({
   userId: z.string().describe('The ID of the user initiating the payment.'),
   userEmail: z.string().email().describe('The email of the user.'),
+  price: z.coerce.number().min(0.50, 'Price must be at least €0.50'),
 });
 export type CreateCheckoutSessionInput = z.infer<typeof CreateCheckoutSessionInputSchema>;
 
@@ -31,20 +31,6 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
   apiVersion: '2024-06-20',
 });
 
-async function getMatePlusPrice(): Promise<number> {
-    const settingsDoc = await adminDb.collection('app_settings').doc('general').get();
-    if (!settingsDoc.exists) {
-        console.error('App settings document not found. Using default price.');
-        return 9.99; // Fallback price
-    }
-    const settings = settingsDoc.data();
-    // Use discount price if it's valid and lower, otherwise use the regular price.
-    if (settings?.matePlusDiscountPrice > 0) {
-        return settings.matePlusDiscountPrice;
-    }
-    return settings?.matePlusPrice || 9.99;
-}
-
 
 export const createCheckoutSession = ai.defineFlow(
   {
@@ -53,12 +39,11 @@ export const createCheckoutSession = ai.defineFlow(
     outputSchema: CreateCheckoutSessionOutputSchema,
   },
   async (input) => {
-    const { userId, userEmail } = input;
+    const { userId, userEmail, price } = input;
     const host = process.env.HOST || 'http://localhost:9002';
     const origin = host.startsWith('http') ? host : `https://${host}`;
 
     try {
-      const price = await getMatePlusPrice();
       const priceInCents = Math.round(price * 100);
       
       if (priceInCents < 50) {

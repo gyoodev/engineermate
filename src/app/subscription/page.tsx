@@ -1,7 +1,7 @@
 'use client';
 
 import React, { Suspense } from 'react';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUser, useFirestore, useMemoFirebase, useDoc, useCollection } from '@/firebase';
@@ -48,16 +48,16 @@ function PaymentDetails({ sessionId }: { sessionId: string }) {
         );
     }
     
-    if (!payments || payments.length === 0) {
+     if (!payments || payments.length === 0) {
         return (
              <div className="p-4 text-center text-sm text-muted-foreground">
-                {t('success.loadingDetails')}
+                {t('success.noDetails')}
             </div>
         );
     }
 
     const payment = payments[0];
-    const createdDate = payment.createdDate && payment.createdDate.seconds ? (payment.createdDate as Timestamp).toDate() : null;
+    const createdDate = payment.createdDate && (payment.createdDate as Timestamp).seconds ? (payment.createdDate as Timestamp).toDate() : null;
 
     return (
         <div className="space-y-4">
@@ -73,7 +73,7 @@ function PaymentDetails({ sessionId }: { sessionId: string }) {
                         <div className="flex justify-between"><span>{t('success.paymentTime')}</span><span className="font-medium text-foreground">{createdDate.toLocaleTimeString()}</span></div>
                        </>
                     )}
-                    <div className="flex justify-between"><span>{t('success.amount')}</span><span className="font-medium text-foreground">€{(payment.amount / 100).toFixed(2)} {payment.currency.toUpperCase()}</span></div>
+                    <div className="flex justify-between"><span>{t('success.amount')}</span><span className="font-medium text-foreground">€{(payment.amount / 100).toFixed(2)} {payment.currency?.toUpperCase()}</span></div>
                 </div>
             </div>
              <Separator />
@@ -120,7 +120,9 @@ function PaymentSuccessCard({ sessionId }: { sessionId: string }) {
                         <span className="font-semibold">{subscriptionEndDate.toLocaleDateString()}</span>
                     </div>
                  )}
-                 <PaymentDetails sessionId={sessionId} />
+                 <Suspense fallback={<Loader2 className="animate-spin" />}>
+                    <PaymentDetails sessionId={sessionId} />
+                 </Suspense>
             </CardContent>
         </Card>
     );
@@ -176,8 +178,10 @@ function SubscriptionPageContent() {
       }
       setIsUpgrading(true);
 
+      const priceToCharge = (appSettings?.matePlusDiscountPrice > 0 ? appSettings.matePlusDiscountPrice : appSettings?.matePlusPrice) || 9.99;
+
       try {
-          const { sessionId, error } = await createCheckoutSession({ userId: user.uid, userEmail: user.email });
+          const { sessionId, error } = await createCheckoutSession({ userId: user.uid, userEmail: user.email, price: priceToCharge });
 
           if (error) {
               toast({ variant: 'destructive', title: 'Error', description: error });
@@ -232,7 +236,7 @@ function SubscriptionPageContent() {
 
   const displayPrice = (appSettings?.matePlusDiscountPrice > 0 ? appSettings.matePlusDiscountPrice : appSettings?.matePlusPrice) || 9.99;
   const originalPrice = (appSettings?.matePlusDiscountPrice > 0 && appSettings?.matePlusPrice > appSettings.matePlusDiscountPrice) ? appSettings.matePlusPrice : null;
-  const subscriptionEndDate = userProfile.subscriptionEndDate ? userProfile.subscriptionEndDate.toDate() : null;
+  const subscriptionEndDate = userProfile.subscriptionEndDate ? (userProfile.subscriptionEndDate as Timestamp).toDate() : null;
 
   return (
     <div className="container mx-auto px-4 py-8">
