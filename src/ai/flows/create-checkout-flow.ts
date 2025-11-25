@@ -37,15 +37,16 @@ async function getMatePlusPrice(): Promise<number> {
         const doc = await settingsRef.get();
         if (doc.exists) {
             const data = doc.data();
+            // Use discount price if it's a positive number, otherwise use regular price.
             if (data?.matePlusDiscountPrice && data.matePlusDiscountPrice > 0) {
                 return data.matePlusDiscountPrice;
             }
-            return data?.matePlusPrice || 9.99;
+            return data?.matePlusPrice || 9.99; // Default price if not set
         }
         return 9.99; // Default price if settings doc doesn't exist
     } catch (error) {
         console.error("Error fetching price from Firestore:", error);
-        return 9.99; // Fallback default price
+        return 9.99; // Fallback default price on error
     }
 }
 
@@ -62,14 +63,16 @@ export const createCheckoutSession = ai.defineFlow(
     const origin = host.startsWith('http') ? host : `https://${host}`;
 
     try {
+      // Correctly await the price from Firestore.
       const price = await getMatePlusPrice();
+      // Convert the price to cents for Stripe.
       const priceInCents = Math.round(price * 100);
-
-      // Stripe's minimum charge amount is €0.50 (50 cents)
+      
+      // Add validation to ensure the price is not below Stripe's minimum.
       if (priceInCents < 50) {
         return { error: `The subscription price of €${price.toFixed(2)} is below Stripe's minimum of €0.50.` };
       }
-      
+
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ['card'],
         line_items: [
@@ -80,6 +83,7 @@ export const createCheckoutSession = ai.defineFlow(
                 name: 'Mate+ Access (1 Month)',
                 description: 'One-time payment for 1 month of full access to all premium features on EngineerMate.',
               },
+              // Use the dynamically fetched and calculated price.
               unit_amount: priceInCents,
             },
             quantity: 1,
@@ -90,6 +94,9 @@ export const createCheckoutSession = ai.defineFlow(
         cancel_url: `${origin}/subscription?canceled=true`,
         client_reference_id: userId,
         customer_email: userEmail,
+        metadata: {
+          userId: userId,
+        },
         payment_intent_data: {
           metadata: {
             userId: userId,
