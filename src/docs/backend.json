@@ -423,7 +423,8 @@
         "currency": { "type": "string", "description": "The currency of the payment (e.g., 'eur')." },
         "status": { "type": "string", "enum": ["succeeded", "pending", "failed"], "description": "The status of the payment." },
         "gateway": { "type": "string", "description": "The payment gateway used (e.g., 'stripe', 'manual')." },
-        "createdDate": { "type": "string", "format": "date-time", "description": "The date and time the payment was created." }
+        "createdDate": { "type": "string", "format": "date-time", "description": "The date and time the payment was created." },
+        "checkoutSessionId": { "type": "string", "description": "The ID of the Stripe Checkout Session used for this payment."}
       },
       "required": ["id", "userId", "amount", "currency", "status", "gateway", "createdDate"]
     },

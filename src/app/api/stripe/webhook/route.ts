@@ -13,12 +13,12 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
 
 async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) {
-  const userId = session.metadata?.userId;
+  const userId = session.client_reference_id || session.metadata?.userId;
   const paymentIntentId = typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id;
 
   if (!userId) {
-    console.error(`Webhook Error: Missing userId in metadata for session: ${session.id}`);
-    throw new Error('Webhook Error: Missing userId in metadata.');
+    console.error(`Webhook Error: Missing userId in metadata/client_reference_id for session: ${session.id}`);
+    throw new Error('Webhook Error: Missing userId in session data.');
   }
 
   if (!paymentIntentId) {
@@ -27,29 +27,27 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
   }
   
   const paymentRef = adminDb.collection('payments').doc(paymentIntentId);
-  const paymentDoc = await paymentRef.get();
   
-  // Prevent processing the same payment twice
-  if (paymentDoc.exists) {
-      console.log(`Webhook Warning: Payment ${paymentIntentId} has already been processed.`);
-      return;
-  }
-
-  try {
-    const batch = adminDb.batch();
+  // Use a transaction to prevent duplicate processing
+  await adminDb.runTransaction(async (transaction) => {
+    const paymentDoc = await transaction.get(paymentRef);
+    if (paymentDoc.exists) {
+        console.log(`Webhook Warning: Payment ${paymentIntentId} has already been processed.`);
+        return; // Exit transaction if already processed
+    }
 
     // 1. Update the user's role and set their subscription expiration date.
     const userRef = adminDb.collection('users').doc(userId);
     const subscriptionEndDate = new Date();
     subscriptionEndDate.setMonth(subscriptionEndDate.getMonth() + 1);
 
-    batch.update(userRef, {
+    transaction.update(userRef, {
       roleId: 'mate+',
       subscriptionEndDate: subscriptionEndDate,
     });
 
     // 2. Create a new document in the 'payments' collection.
-    batch.set(paymentRef, {
+    transaction.set(paymentRef, {
       id: paymentIntentId,
       userId: userId,
       email: session.customer_details?.email,
@@ -58,21 +56,23 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
       status: 'succeeded',
       gateway: 'stripe',
       createdDate: adminDb.Timestamp.fromMillis(session.created * 1000),
-      checkoutSessionId: session.id,
+      checkoutSessionId: session.id, // Save the checkout session ID for lookups
     });
+  });
 
-    await batch.commit();
-    console.log(`Successfully processed payment for user ${userId}. Access expires on ${subscriptionEndDate.toISOString()}. Payment ID: ${paymentIntentId}`);
-
-  } catch (dbError) {
-    console.error(`Database Error for user ${userId} and session ${session.id}:`, dbError);
-    throw dbError; // Re-throw to ensure Stripe knows the webhook failed
-  }
+  console.log(`Successfully processed payment for user ${userId}. Access expires on ${subscriptionEndDate.toISOString()}. Payment ID: ${paymentIntentId}`);
 }
 
 export async function POST(req: NextRequest) {
-  const buf = await buffer(req as any);
-  const sig = headers().get('stripe-signature') as string;
+  let buf;
+  try {
+    buf = await buffer(req as any);
+  } catch (error) {
+    console.error('Error reading request buffer:', error);
+    return NextResponse.json({ error: 'Could not read request body' }, { status: 400 });
+  }
+
+  const sig = headers().get('stripe-signature');
 
   if (!sig || !webhookSecret) {
     console.error('Webhook Error: Missing signature or webhook secret.');
@@ -96,6 +96,7 @@ export async function POST(req: NextRequest) {
         await handleCheckoutSessionCompleted(event.data.object as Stripe.Checkout.Session);
         break;
       default:
+        // You can log unhandled events if you want, but it's not required.
         // console.log(`Unhandled event type ${event.type}`);
     }
   } catch (error) {

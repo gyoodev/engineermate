@@ -32,8 +32,17 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
 });
 
 async function getMatePlusPrice(): Promise<number> {
-    // Per user request, always use 0.50 EUR for the checkout.
-    return 0.50;
+    const settingsDoc = await adminDb.collection('app_settings').doc('general').get();
+    if (!settingsDoc.exists) {
+        console.error('App settings document not found. Using default price.');
+        return 9.99; // Fallback price
+    }
+    const settings = settingsDoc.data();
+    // Use discount price if it's valid and lower, otherwise use the regular price.
+    if (settings?.matePlusDiscountPrice > 0) {
+        return settings.matePlusDiscountPrice;
+    }
+    return settings?.matePlusPrice || 9.99;
 }
 
 
@@ -49,13 +58,11 @@ export const createCheckoutSession = ai.defineFlow(
     const origin = host.startsWith('http') ? host : `https://${host}`;
 
     try {
-      // Correctly await the price.
       const price = await getMatePlusPrice();
-      // Convert the price to cents for Stripe.
       const priceInCents = Math.round(price * 100);
       
-      // Add validation to ensure the price is not below Stripe's minimum.
       if (priceInCents < 50) {
+        console.error(`Subscription price of €${price.toFixed(2)} is below Stripe's minimum of €0.50.`);
         return { error: `The subscription price of €${price.toFixed(2)} is below Stripe's minimum of €0.50.` };
       }
 
@@ -69,7 +76,6 @@ export const createCheckoutSession = ai.defineFlow(
                 name: 'Mate+ Access (1 Month)',
                 description: 'One-time payment for 1 month of full access to all premium features on EngineerMate.',
               },
-              // Use the dynamically fetched and calculated price.
               unit_amount: priceInCents,
             },
             quantity: 1,
