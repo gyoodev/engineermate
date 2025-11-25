@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, memo } from 'react';
@@ -6,11 +7,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCollection, useFirestore, useMemoFirebase, useUser, useDoc } from '@/firebase';
 import { collection, query, doc, addDoc, serverTimestamp, orderBy } from 'firebase/firestore';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, AlertCircle, Info, MoreHorizontal } from 'lucide-react';
+import { Loader2, PlusCircle, AlertCircle, Info, MoreHorizontal, Shield } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -164,11 +165,15 @@ export default function AdminPaymentsPage() {
 
     if (!isAdmin) {
         return (
-            <Alert variant="destructive">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>{t('payments.permissionDenied.title')}</AlertTitle>
-                <AlertDescription>{t('payments.permissionDenied.description')}</AlertDescription>
-            </Alert>
+            <Card className="w-full max-w-lg text-center mx-auto">
+                <CardHeader>
+                    <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
+                        <Shield className="h-12 w-12 text-destructive" />
+                    </div>
+                    <CardTitle className="pt-4">{t('payments.permissionDenied.title')}</CardTitle>
+                    <CardDescription>{t('payments.permissionDenied.description')}</CardDescription>
+                </CardHeader>
+            </Card>
         );
     }
     

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -7,16 +8,15 @@ import * as z from 'zod';
 import { useFirestore, useDoc, useMemoFirebase, useUser } from '@/firebase';
 import { doc, setDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Loader2, AlertTriangle, Bell, AlertCircle, CreditCard } from 'lucide-react';
+import { Loader2, AlertTriangle, Bell, AlertCircle, CreditCard, Shield } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 import { useTranslation } from '@/hooks/use-translation';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 
 const settingsSchema = z.object({
@@ -91,12 +91,16 @@ export default function AdminSettingsPage() {
     }
 
     if (!isAdmin) {
-        return (
-            <Alert variant="destructive">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>{t('settings.permissionDenied.title')}</AlertTitle>
-                <AlertDescription>{t('settings.permissionDenied.description')}</AlertDescription>
-            </Alert>
+         return (
+            <Card className="w-full max-w-lg text-center mx-auto">
+                <CardHeader>
+                    <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
+                        <Shield className="h-12 w-12 text-destructive" />
+                    </div>
+                    <CardTitle className="pt-4">{t('settings.permissionDenied.title')}</CardTitle>
+                    <CardDescription>{t('settings.permissionDenied.description')}</CardDescription>
+                </CardHeader>
+            </Card>
         );
     }
 

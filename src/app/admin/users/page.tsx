@@ -1,17 +1,17 @@
+
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
 import { useCollection, useFirestore, useMemoFirebase, useUser, useDoc } from '@/firebase';
 import { collection, query, doc, where, addDoc, serverTimestamp, getDocs, updateDoc, orderBy } from 'firebase/firestore';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Loader2, MoreHorizontal, AlertCircle, Info, UserX, UserCheck, ShieldQuestion } from 'lucide-react';
+import { Loader2, MoreHorizontal, AlertCircle, Info, UserX, UserCheck, ShieldQuestion, Shield } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { useTranslation } from '@/hooks/use-translation';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -156,11 +156,15 @@ export default function AdminUsersPage() {
 
     if (!hasAccess) {
         return (
-            <Alert variant="destructive">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>{t('users.permissionDenied')}</AlertTitle>
-                <AlertDescription>{t('users.permissionDeniedDescription')}</AlertDescription>
-            </Alert>
+            <Card className="w-full max-w-lg text-center mx-auto">
+                <CardHeader>
+                    <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
+                        <Shield className="h-12 w-12 text-destructive" />
+                    </div>
+                    <CardTitle className="pt-4">{t('users.permissionDenied')}</CardTitle>
+                    <CardDescription>{t('users.permissionDeniedDescription')}</CardDescription>
+                </CardHeader>
+            </Card>
         );
     }
 
@@ -172,11 +176,15 @@ export default function AdminUsersPage() {
             </CardHeader>
             <CardContent>
                 {usersError ? (
-                     <Alert variant="destructive">
-                        <AlertCircle className="h-4 w-4" />
-                        <AlertTitle>{t('users.errorTitle')}</AlertTitle>
-                        <AlertDescription>{t('users.errorDescription')}</AlertDescription>
-                    </Alert>
+                    <Card className="w-full max-w-lg text-center mx-auto">
+                        <CardHeader>
+                             <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
+                                <AlertCircle className="h-12 w-12 text-destructive" />
+                            </div>
+                            <CardTitle className="pt-4">{t('users.errorTitle')}</CardTitle>
+                            <CardDescription>{t('users.errorDescription')}</CardDescription>
+                        </CardHeader>
+                    </Card>
                 ) : (
                 <Table>
                     <TableHeader>

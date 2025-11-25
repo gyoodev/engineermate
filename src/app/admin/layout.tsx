@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -7,7 +8,7 @@ import Link from 'next/link';
 import { doc } from 'firebase/firestore';
 import { Loader2, Shield, Users, MessageSquare, Library, Wrench, Settings, CreditCard, Crown, HelpCircle } from 'lucide-react';
 import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
-import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/hooks/use-translation';
 
@@ -46,15 +47,21 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (!user || !hasAccess) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <Alert variant="destructive">
-          <Shield className="h-4 w-4" />
-          <AlertTitle>{t('layout.accessDenied')}</AlertTitle>
-          <AlertDescription>
-            {t('layout.accessDeniedDescription')}
-          </AlertDescription>
-        </Alert>
-        <Button onClick={() => router.push('/')} className="mt-4">{t('layout.goToDashboard')}</Button>
+      <div className="container mx-auto px-4 py-8 flex items-center justify-center min-h-[60vh]">
+        <Card className="w-full max-w-lg text-center">
+            <CardHeader>
+                 <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
+                    <Shield className="h-12 w-12 text-destructive" />
+                </div>
+                <CardTitle className="pt-4">{t('layout.accessDenied')}</CardTitle>
+                <CardDescription>
+                     {t('layout.accessDeniedDescription')}
+                </CardDescription>
+            </CardHeader>
+            <CardFooter>
+                 <Button onClick={() => router.push('/')} className="w-full">{t('layout.goToDashboard')}</Button>
+            </CardFooter>
+        </Card>
       </div>
     );
   }

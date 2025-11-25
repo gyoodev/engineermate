@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, memo } from 'react';
@@ -11,7 +12,6 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
 
@@ -78,11 +78,15 @@ export default function ReportManagerPage() {
      // If there's an error fetching reports after confirming admin status.
     if (error) {
         return (
-            <Alert variant="destructive">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>{t('reports.errorLoadingTitle')}</AlertTitle>
-                <AlertDescription>{t('reports.errorLoadingDescription')}</AlertDescription>
-            </Alert>
+            <Card className="w-full max-w-lg text-center mx-auto">
+                <CardHeader>
+                    <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
+                        <AlertCircle className="h-12 w-12 text-destructive" />
+                    </div>
+                    <CardTitle className="pt-4">{t('reports.errorLoadingTitle')}</CardTitle>
+                    <CardDescription>{t('reports.errorLoadingDescription')}</CardDescription>
+                </CardHeader>
+            </Card>
         );
     }
 

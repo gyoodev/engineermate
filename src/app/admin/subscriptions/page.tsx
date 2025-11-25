@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, memo } from 'react';
@@ -6,24 +7,18 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCollection, useFirestore, useMemoFirebase, useUser, useDoc } from '@/firebase';
 import { collection, query, doc, updateDoc, addDoc, serverTimestamp, where, Timestamp } from 'firebase/firestore';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, AlertCircle, Info, MoreHorizontal, CalendarIcon } from 'lucide-react';
+import { Loader2, PlusCircle, AlertCircle, Info, MoreHorizontal, CalendarIcon, Shield } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Calendar } from '@/components/ui/calendar';
-import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
@@ -211,11 +206,15 @@ export default function AdminSubscriptionsPage() {
 
   if (!isAdmin) {
     return (
-      <Alert variant="destructive">
-        <AlertCircle className="h-4 w-4" />
-        <AlertTitle>{t('subscriptions.permissionDenied.title')}</AlertTitle>
-        <AlertDescription>{t('subscriptions.permissionDenied.description')}</AlertDescription>
-      </Alert>
+        <Card className="w-full max-w-lg text-center mx-auto">
+            <CardHeader>
+                 <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
+                    <Shield className="h-12 w-12 text-destructive" />
+                </div>
+                <CardTitle className="pt-4">{t('subscriptions.permissionDenied.title')}</CardTitle>
+                <CardDescription>{t('subscriptions.permissionDenied.description')}</CardDescription>
+            </CardHeader>
+        </Card>
     );
   }
 
@@ -249,7 +248,7 @@ export default function AdminSubscriptionsPage() {
       <CardContent>
         {error && (
           <Alert variant="destructive" className="mb-4">
-            <AlertCircle className="h-4 w-4" />
+            <CardCircle className="h-4 w-4" />
             <AlertTitle>{t('subscriptions.errorLoadingTitle')}</AlertTitle>
             <AlertDescription>{t('subscriptions.errorLoadingDescription')}</AlertDescription>
           </Alert>
