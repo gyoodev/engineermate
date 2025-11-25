@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -159,7 +158,6 @@ export default function CableSizingPage() {
                         <SelectItem value="three">{t('cableSizing.threePhase')}</SelectItem>
                       </SelectContent>
                     </Select>
-                    <FormMessage />
                   </FormItem>
                 )}
               />

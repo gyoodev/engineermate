@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -480,7 +479,7 @@ export default function ThreadDetailPage() {
                     </CardContent>
                 </Card>
             ) : (
-                 <Alert className="mb-8">
+                 <Alert>
                     <AlertCircle className="h-4 w-4" />
                     <AlertTitle>{t('thread.guestReplyTitle')}</AlertTitle>
                     <AlertDescription>

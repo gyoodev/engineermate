@@ -1,4 +1,3 @@
-
 'use client';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
@@ -280,7 +279,7 @@ export default function EquipmentPage() {
       {isLoading ? (
         <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
       ) : !user ? (
-        <Alert>
+        <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>{t('loginRequired.title')}</AlertTitle>
           <AlertDescription>
