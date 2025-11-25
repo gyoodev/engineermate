@@ -32,22 +32,8 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
 });
 
 async function getMatePlusPrice(): Promise<number> {
-    try {
-        const settingsRef = adminDb.collection('app_settings').doc('general');
-        const doc = await settingsRef.get();
-        if (doc.exists) {
-            const data = doc.data();
-            // Use discount price if it's a positive number, otherwise use regular price.
-            if (data?.matePlusDiscountPrice && data.matePlusDiscountPrice > 0) {
-                return data.matePlusDiscountPrice;
-            }
-            return data?.matePlusPrice || 9.99; // Default price if not set
-        }
-        return 9.99; // Default price if settings doc doesn't exist
-    } catch (error) {
-        console.error("Error fetching price from Firestore:", error);
-        return 9.99; // Fallback default price on error
-    }
+    // Per user request, always use 0.50 EUR for the checkout.
+    return 0.50;
 }
 
 
@@ -63,7 +49,7 @@ export const createCheckoutSession = ai.defineFlow(
     const origin = host.startsWith('http') ? host : `https://${host}`;
 
     try {
-      // Correctly await the price from Firestore.
+      // Correctly await the price.
       const price = await getMatePlusPrice();
       // Convert the price to cents for Stripe.
       const priceInCents = Math.round(price * 100);
