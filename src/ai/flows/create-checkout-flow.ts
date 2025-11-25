@@ -40,13 +40,16 @@ export const createCheckoutSession = ai.defineFlow(
   },
   async (input) => {
     const { userId, userEmail, price } = input;
-    const host = process.env.HOST || 'localhost:9002';
-    const origin = host.startsWith('http') ? host : `https://${host}`;
+    
+    // Use NEXT_PUBLIC_VERCEL_URL for production, otherwise fallback to localhost
+    const host = process.env.NEXT_PUBLIC_VERCEL_URL || 'localhost:9002';
+    const protocol = host.startsWith('localhost') ? 'http' : 'https';
+    const origin = `${protocol}://${host}`;
 
     try {
       const priceInCents = Math.round(price * 100);
       
-      if (priceInCents < 50) {
+      if (priceInCents < 50) { // Stripe's minimum charge is €0.50
         return { error: `The subscription price of €${price.toFixed(2)} is below Stripe's minimum of €0.50.` };
       }
 
