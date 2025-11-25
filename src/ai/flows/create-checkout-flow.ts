@@ -16,7 +16,7 @@ import Stripe from 'stripe';
 const CreateCheckoutSessionInputSchema = z.object({
   userId: z.string().describe('The ID of the user initiating the payment.'),
   userEmail: z.string().email().describe('The email of the user.'),
-  price: z.coerce.number().min(0.50, 'Price must be at least €0.50'),
+  price: z.coerce.number(),
 });
 export type CreateCheckoutSessionInput = z.infer<typeof CreateCheckoutSessionInputSchema>;
 
@@ -40,14 +40,13 @@ export const createCheckoutSession = ai.defineFlow(
   },
   async (input) => {
     const { userId, userEmail, price } = input;
-    const host = process.env.HOST || 'http://localhost:9002';
+    const host = process.env.HOST || 'localhost:9002';
     const origin = host.startsWith('http') ? host : `https://${host}`;
 
     try {
       const priceInCents = Math.round(price * 100);
       
       if (priceInCents < 50) {
-        console.error(`Subscription price of €${price.toFixed(2)} is below Stripe's minimum of €0.50.`);
         return { error: `The subscription price of €${price.toFixed(2)} is below Stripe's minimum of €0.50.` };
       }
 
