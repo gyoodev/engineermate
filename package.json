@@ -58,6 +58,7 @@
     "jspdf": "^2.5.1",
     "jspdf-autotable": "^3.8.2",
     "lucide-react": "^0.400.0",
+    "micro": "^10.0.1",
     "next": "15.3.5",
     "nodemailer": "^6.9.14",
     "patch-package": "^8.0.0",
