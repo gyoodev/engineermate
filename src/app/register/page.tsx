@@ -44,8 +44,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { useTranslation } from '@/hooks/use-translation';
 
-const TermsDialogContent = dynamic(() => import('@/components/register/terms-dialog').then(mod => mod.TermsDialogContent));
-const PrivacyDialogContent = dynamic(() => import('@/components/register/privacy-dialog').then(mod => mod.PrivacyDialogContent));
+const TermsDialogContent = dynamic(() => import('@/components/register/terms-dialog'));
+const PrivacyDialogContent = dynamic(() => import('@/components/register/privacy-dialog'));
 
 
 const jobTypes = [
