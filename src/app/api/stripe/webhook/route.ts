@@ -1,43 +1,50 @@
+
 'use server';
 
 import { NextRequest, NextResponse } from 'next/server';
-import Stripe from 'stripe';
-import { headers } from 'next/headers';
 import { adminDb } from '@/firebase/admin';
-import { buffer } from 'micro';
+import paypal from '@paypal/paypal-server-sdk';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-  apiVersion: '2024-06-20',
-});
+function getPayPalClient() {
+  const clientId = process.env.PAYPAL_CLIENT_ID;
+  const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
 
-const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
-
-async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) {
-  const userId = session.client_reference_id || session.metadata?.userId;
-  const paymentIntentId = typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id;
-
-  if (!userId) {
-    console.error(`Webhook Error: Missing userId in metadata/client_reference_id for session: ${session.id}`);
-    throw new Error('Webhook Error: Missing userId in session data.');
-  }
-
-  if (!paymentIntentId) {
-      console.error(`Webhook Error: Missing payment_intent on checkout session: ${session.id}`);
-      throw new Error(`Webhook Error: Missing payment_intent on session ${session.id}`);
+  if (!clientId || !clientSecret) {
+    throw new Error('PayPal client ID or secret is not configured.');
   }
   
-  const paymentRef = adminDb.collection('payments').doc(paymentIntentId);
+  const environment = new paypal.core.SandboxEnvironment(clientId, clientSecret);
+  return new paypal.core.PayPalHttpClient(environment);
+}
+
+async function handlePaymentSuccess(orderId: string, captureId: string, payerEmail: string, payerId: string, amount: string, currency: string) {
+  // This is a simplified example. In production, you would extract the user ID
+  // from a custom field passed when creating the order, or find the user by their PayPal email.
+  // For this example, we'll assume we can find the user by email.
+  
+  const usersRef = adminDb.collection('users');
+  const userQuery = await usersRef.where('email', '==', payerEmail).limit(1).get();
+
+  if (userQuery.empty) {
+      console.error(`Webhook Error: No user found with PayPal email: ${payerEmail}`);
+      throw new Error(`Webhook Error: Could not find user for order ${orderId}`);
+  }
+  
+  const userDoc = userQuery.docs[0];
+  const userId = userDoc.id;
+  const userRef = userDoc.ref;
+
+  const paymentRef = adminDb.collection('payments').doc(captureId);
   
   // Use a transaction to prevent duplicate processing
   await adminDb.runTransaction(async (transaction) => {
     const paymentDoc = await transaction.get(paymentRef);
     if (paymentDoc.exists) {
-        console.log(`Webhook Warning: Payment ${paymentIntentId} has already been processed.`);
+        console.log(`Webhook Warning: Payment ${captureId} has already been processed.`);
         return; // Exit transaction if already processed
     }
 
     // 1. Update the user's role and set their subscription expiration date.
-    const userRef = adminDb.collection('users').doc(userId);
     const subscriptionEndDate = new Date();
     subscriptionEndDate.setMonth(subscriptionEndDate.getMonth() + 1);
 
@@ -47,63 +54,47 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
     });
 
     // 2. Create a new document in the 'payments' collection.
+    // NOTE: PayPal amounts are strings, convert to cents for consistency if needed.
+    const amountInCents = Math.round(parseFloat(amount) * 100);
+
     transaction.set(paymentRef, {
-      id: paymentIntentId,
+      id: captureId,
+      orderId: orderId,
       userId: userId,
-      email: session.customer_details?.email,
-      amount: session.amount_total,
-      currency: session.currency,
+      email: payerEmail,
+      amount: amountInCents,
+      currency: currency.toLowerCase(),
       status: 'succeeded',
-      gateway: 'stripe',
-      createdDate: adminDb.Timestamp.fromMillis(session.created * 1000),
-      checkoutSessionId: session.id, // Save the checkout session ID for lookups
+      gateway: 'paypal',
+      createdDate: adminDb.FieldValue.serverTimestamp(),
+      payerId: payerId
     });
   });
 
-  console.log(`Successfully processed payment for user ${userId}. Access expires on ${subscriptionEndDate.toISOString()}. Payment ID: ${paymentIntentId}`);
+  console.log(`Successfully processed PayPal payment for user ${userId}. Access expires on ${subscriptionEndDate.toISOString()}. Capture ID: ${captureId}`);
 }
 
+
 export async function POST(req: NextRequest) {
-  let buf;
-  try {
-    buf = await buffer(req as any);
-  } catch (error) {
-    console.error('Error reading request buffer:', error);
-    return NextResponse.json({ error: 'Could not read request body' }, { status: 400 });
-  }
-
-  const sig = headers().get('stripe-signature');
-
-  if (!sig || !webhookSecret) {
-    console.error('Webhook Error: Missing signature or webhook secret.');
-    return NextResponse.json({ error: 'Webhook configuration error: Missing signature or secret.' }, { status: 400 });
-  }
-
-  let event: Stripe.Event;
-
-  try {
-    event = stripe.webhooks.constructEvent(buf, sig, webhookSecret);
-  } catch (err) {
-    const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-    console.error(`Webhook signature verification failed: ${errorMessage}`);
-    return NextResponse.json({ error: `Webhook signature verification failed: ${errorMessage}` }, { status: 400 });
-  }
-
-  // Handle the event
-  try {
-    switch (event.type) {
-      case 'checkout.session.completed':
-        await handleCheckoutSessionCompleted(event.data.object as Stripe.Checkout.Session);
-        break;
-      default:
-        // You can log unhandled events if you want, but it's not required.
-        // console.log(`Unhandled event type ${event.type}`);
+  const body = await req.json();
+  
+  if(body.event_type === 'CHECKOUT.ORDER.APPROVED') {
+    const orderId = body.resource.id;
+    const captureId = body.resource.purchase_units[0].payments.captures[0].id;
+    const payerEmail = body.resource.payer.email_address;
+    const payerId = body.resource.payer.payer_id;
+    const amount = body.resource.purchase_units[0].amount.value;
+    const currency = body.resource.purchase_units[0].amount.currency_code;
+    
+    try {
+        await handlePaymentSuccess(orderId, captureId, payerEmail, payerId, amount, currency);
+        return NextResponse.json({ received: true, status: 'processed' });
+    } catch(err) {
+        const error = err as Error;
+        console.error('PayPal webhook handler failed:', error.message);
+        return NextResponse.json({ error: `Webhook handler failed: ${error.message}` }, { status: 500 });
     }
-  } catch (error) {
-    const err = error as Error;
-    console.error('Webhook handler failed with error:', err.message);
-    return NextResponse.json({ error: `Webhook handler failed: ${err.message}` }, { status: 500 });
   }
 
-  return NextResponse.json({ received: true });
+  return NextResponse.json({ received: true, status: 'ignored' });
 }

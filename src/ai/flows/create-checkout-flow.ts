@@ -2,96 +2,74 @@
 'use server';
 
 /**
- * @fileOverview Creates a Stripe Checkout session for a one-time payment.
+ * @fileOverview Creates a PayPal order for a one-time payment.
  *
- * - createCheckoutSession - A function that handles the creation of a checkout session.
- * - CreateCheckoutSessionInput - The input type for the createCheckoutSession function.
- * - CreateCheckoutSessionOutput - The return type for the createCheckoutSession function.
+ * - createPayPalOrder - A function that handles the creation of a PayPal order.
+ * - CreatePayPalOrderInput - The input type for the createPayPalOrder function.
+ * - CreatePayPalOrderOutput - The return type for the createPayPalOrder function.
  */
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import Stripe from 'stripe';
+import paypal from '@paypal/paypal-server-sdk';
 
-const CreateCheckoutSessionInputSchema = z.object({
-  userId: z.string().describe('The ID of the user initiating the payment.'),
-  userEmail: z.string().email().describe('The email of the user.'),
-  price: z.coerce.number(),
+const CreatePayPalOrderInputSchema = z.object({
+  price: z.coerce.number().positive(),
 });
-export type CreateCheckoutSessionInput = z.infer<typeof CreateCheckoutSessionInputSchema>;
+export type CreatePayPalOrderInput = z.infer<typeof CreatePayPalOrderInputSchema>;
 
-const CreateCheckoutSessionOutputSchema = z.object({
-  sessionId: z.string().optional(),
+const CreatePayPalOrderOutputSchema = z.object({
+  orderId: z.string().optional(),
   error: z.string().optional(),
 });
-export type CreateCheckoutSessionOutput = z.infer<typeof CreateCheckoutSessionOutputSchema>;
+export type CreatePayPalOrderOutput = z.infer<typeof CreatePayPalOrderOutputSchema>;
+
+function getPayPalClient() {
+  const clientId = process.env.PAYPAL_CLIENT_ID;
+  const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
+
+  if (!clientId || !clientSecret) {
+    throw new Error('PayPal client ID or secret is not configured.');
+  }
+  
+  // Using SandboxEnvironment for development. Change to LiveEnvironment for production.
+  const environment = new paypal.core.SandboxEnvironment(clientId, clientSecret);
+  return new paypal.core.PayPalHttpClient(environment);
+}
 
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-  apiVersion: '2024-06-20',
-});
-
-
-export const createCheckoutSession = ai.defineFlow(
+export const createPayPalOrder = ai.defineFlow(
   {
-    name: 'createCheckoutSessionFlow',
-    inputSchema: CreateCheckoutSessionInputSchema,
-    outputSchema: CreateCheckoutSessionOutputSchema,
+    name: 'createPayPalOrderFlow',
+    inputSchema: CreatePayPalOrderInputSchema,
+    outputSchema: CreatePayPalOrderOutputSchema,
   },
   async (input) => {
-    const { userId, userEmail, price } = input;
+    const { price } = input;
+    const client = getPayPalClient();
+    const request = new paypal.orders.OrdersCreateRequest();
     
-    // Use NEXT_PUBLIC_VERCEL_URL for production, otherwise fallback to localhost
-    const host = process.env.NEXT_PUBLIC_VERCEL_URL || 'localhost:9002';
-    const protocol = host.startsWith('localhost') ? 'http' : 'https';
-    const origin = `${protocol}://${host}`;
+    request.prefer("return=representation");
+    request.requestBody({
+      intent: 'CAPTURE',
+      purchase_units: [
+        {
+          description: 'Mate+ Access (1 Month)',
+          amount: {
+            currency_code: 'EUR',
+            value: price.toFixed(2),
+          },
+        },
+      ],
+    });
 
     try {
-      const priceInCents = Math.round(price * 100);
-      
-      if (priceInCents < 50) { // Stripe's minimum charge is €0.50
-        return { error: `The subscription price of €${price.toFixed(2)} is below Stripe's minimum of €0.50.` };
-      }
-
-      const session = await stripe.checkout.sessions.create({
-        payment_method_types: ['card'],
-        line_items: [
-          {
-            price_data: {
-              currency: 'eur',
-              product_data: {
-                name: 'Mate+ Access (1 Month)',
-                description: 'One-time payment for 1 month of full access to all premium features on EngineerMate.',
-              },
-              unit_amount: priceInCents,
-            },
-            quantity: 1,
-          },
-        ],
-        mode: 'payment',
-        success_url: `${origin}/subscription?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${origin}/subscription?canceled=true`,
-        client_reference_id: userId,
-        customer_email: userEmail,
-        metadata: {
-          userId: userId,
-        },
-        payment_intent_data: {
-          metadata: {
-            userId: userId,
-          },
-        },
-      });
-
-      if (session.id) {
-        return { sessionId: session.id };
-      } else {
-        return { error: 'Could not create a checkout session.' };
-      }
+      const response = await client.execute(request);
+      return { orderId: response.result.id };
     } catch (err) {
       const error = err as Error;
-      console.error(`Stripe Error creating checkout session for user ${userId}:`, error.message);
-      return { error: 'An error occurred while creating the checkout session.' };
+      console.error("PayPal Error creating order:", error.message);
+      return { error: 'An error occurred while creating the PayPal order.' };
     }
   }
 );
