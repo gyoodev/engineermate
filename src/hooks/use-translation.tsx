@@ -7,7 +7,7 @@ import { doc, updateDoc } from 'firebase/firestore';
 import { Loader2 } from 'lucide-react';
 
 const LanguageContext = React.createContext<{
-  language: string;
+  lang: string;
   setLanguage: (language: string) => void;
   isInitialLoading: boolean;
 } | undefined>(undefined);
@@ -45,7 +45,7 @@ interface LanguageProviderProps {
 }
 
 export function LanguageProvider({ children }: LanguageProviderProps) {
-  const [language, setLanguageState] = React.useState('en');
+  const [lang, setLangState] = React.useState('en');
   const [isInitialLoading, setIsInitialLoading] = React.useState(true);
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
@@ -70,22 +70,22 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
       initialLang = userProfile.language;
     }
     
-    if (initialLang !== language) {
-        setLanguageState(initialLang);
+    if (initialLang !== lang) {
+        setLangState(initialLang);
     }
     
     setIsInitialLoading(false);
 
-  }, [user, userProfile, isUserLoading, isProfileLoading]);
+  }, [user, userProfile, isUserLoading, isProfileLoading, lang]);
   
-  const setLanguage = async (lang: string) => {
-    localStorage.setItem('language', lang);
-    setLanguageState(lang);
+  const setLanguage = async (newLang: string) => {
+    localStorage.setItem('language', newLang);
+    setLangState(newLang);
 
     if (user && firestore) {
       try {
         const userDocRef = doc(firestore, 'users', user.uid);
-        await updateDoc(userDocRef, { language: lang });
+        await updateDoc(userDocRef, { language: newLang });
       } catch (error) {
         console.error("Could not save language preference:", error);
       }
@@ -93,7 +93,7 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   };
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, isInitialLoading }}>
+    <LanguageContext.Provider value={{ lang, setLanguage, isInitialLoading }}>
       {isInitialLoading ? <div className="h-screen w-full flex justify-center items-center"><Loader2 className="animate-spin h-8 w-8" /></div> : children}
     </LanguageContext.Provider>
   );
@@ -114,7 +114,7 @@ export function useTranslation(namespace: string) {
         throw new Error('useTranslation must be used within a LanguageProvider');
     }
 
-    const { language, isInitialLoading } = context;
+    const { lang, isInitialLoading } = context;
     const [translations, setTranslations] = React.useState<{ primary: any, fallback: any }>({ primary: {}, fallback: {} });
     const [isLoading, setIsLoading] = React.useState(true);
 
@@ -124,8 +124,8 @@ export function useTranslation(namespace: string) {
 
         async function loadAndSetTranslations() {
             setIsLoading(true);
-            const primaryPromise = loadTranslations(language, namespace);
-            const fallbackPromise = language !== 'en' ? loadTranslations('en', namespace) : primaryPromise;
+            const primaryPromise = loadTranslations(lang, namespace);
+            const fallbackPromise = lang !== 'en' ? loadTranslations('en', namespace) : primaryPromise;
 
             const [primaryTrans, fallbackTrans] = await Promise.all([primaryPromise, fallbackPromise]);
             
@@ -137,7 +137,7 @@ export function useTranslation(namespace: string) {
 
         loadAndSetTranslations();
         return () => { active = false; };
-    }, [language, namespace, isInitialLoading]);
+    }, [lang, namespace, isInitialLoading]);
     
     const t = React.useCallback((key: string, options?: { [key: string]: string | number }) => {
         if (isLoading) return '...'; 
@@ -161,5 +161,5 @@ export function useTranslation(namespace: string) {
         return finalTranslation;
     }, [namespace, translations, isLoading]);
 
-    return { t, lang: language, isLoading: isLoading || isInitialLoading };
+    return { t, lang: lang, isLoading: isLoading || isInitialLoading };
 }

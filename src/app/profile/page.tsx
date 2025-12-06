@@ -62,7 +62,8 @@ function ProfilePageContent() {
   const firestore = useFirestore();
   const auth = useAuth();
   const { toast } = useToast();
-  const { t, language, setLanguage, isLoading: isTranslationsLoading } = useTranslation('profile');
+  const { lang, setLanguage, isInitialLoading: isLangLoading } = useLanguage();
+  const { t, isLoading: isTranslationsLoading } = useTranslation('profile');
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
 
@@ -89,7 +90,7 @@ function ProfilePageContent() {
     }
   };
   
-  if (isUserLoading || isRoleLoading || isTranslationsLoading) {
+  if (isUserLoading || isRoleLoading || isTranslationsLoading || isLangLoading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
         <Loader2 className="animate-spin h-10 w-10" />
@@ -188,7 +189,7 @@ function ProfilePageContent() {
               <Separator />
                <div className="space-y-2">
                 <Label htmlFor="language-select">{t('settings.language')}</Label>
-                 <Select value={language} onValueChange={setLanguage}>
+                 <Select value={lang} onValueChange={setLanguage}>
                     <SelectTrigger id="language-select" className="w-full md:w-1/2">
                         <SelectValue />
                     </SelectTrigger>

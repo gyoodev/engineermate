@@ -23,12 +23,11 @@ import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter, usePathname } from 'next/navigation';
 import { CookieConsent } from './cookie-consent';
-import { useTranslation, LanguageProvider, useLanguage } from '@/hooks/use-translation';
+import { useTranslation, LanguageProvider } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { cn } from '@/lib/utils';
 import React, { useEffect } from 'react';
 import { AnimatedCodeIcon } from './animated-code-icon';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { useSession } from '@/hooks/use-session';
 
 function SessionManager() {
@@ -89,7 +88,7 @@ function MainAppContent({ children }: { children: React.ReactNode }) {
   const { toast } = useToast();
   const router = useRouter();
   const pathname = usePathname();
-  const { t, language, setLanguage } = useTranslation('common');
+  const { t } = useTranslation('common');
 
   const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userProfile } = useDoc(userProfileRef);
