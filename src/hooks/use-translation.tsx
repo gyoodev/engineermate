@@ -59,24 +59,24 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
   React.useEffect(() => {
-    // We are only done with initial loading once we have checked for a user and their profile.
-    if (isUserLoading || isProfileLoading) {
-      return;
+    if (isUserLoading || (user && isProfileLoading)) {
+      return; 
     }
 
     const storedLang = localStorage.getItem('language');
-    let initialLang = 'en';
+    let initialLang = storedLang || 'en';
 
     if (userProfile?.language) {
       initialLang = userProfile.language;
-    } else if (storedLang) {
-      initialLang = storedLang;
     }
     
-    setLanguageState(initialLang);
+    if (initialLang !== language) {
+        setLanguageState(initialLang);
+    }
+    
     setIsInitialLoading(false);
 
-  }, [userProfile, isUserLoading, isProfileLoading]);
+  }, [user, userProfile, isUserLoading, isProfileLoading]);
   
   const setLanguage = async (lang: string) => {
     localStorage.setItem('language', lang);
