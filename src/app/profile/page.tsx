@@ -62,7 +62,6 @@ function ProfilePageContent() {
   const auth = useAuth();
   const { toast } = useToast();
   const { t, isLoading: isTranslationsLoading } = useTranslation('profile');
-  const { language, setLanguage } = useLanguage();
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
 
@@ -183,21 +182,6 @@ function ProfilePageContent() {
                 </Dialog>
                  <p className="text-sm text-muted-foreground">
                   {t('settings.editProfileDescription')}
-                </p>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="language">{t('settings.language')}</Label>
-                <Select value={language} onValueChange={setLanguage}>
-                  <SelectTrigger className="w-[280px]">
-                    <SelectValue placeholder="Select a language" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="en">English</SelectItem>
-                    <SelectItem value="bg">Български (Bulgarian)</SelectItem>
-                  </SelectContent>
-                </Select>
-                 <p className="text-sm text-muted-foreground">
-                  {t('settings.languageDescription')}
                 </p>
               </div>
             </CardContent>
