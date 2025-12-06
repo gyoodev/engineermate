@@ -22,6 +22,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import { useUserRole } from "@/hooks/useUserRole";
+import { Separator } from "@/components/ui/separator";
 
 
 const EditProfileDialog = dynamic(() => import('@/components/profile/edit-profile-dialog').then(mod => mod.EditProfileDialog), {
@@ -61,7 +62,7 @@ function ProfilePageContent() {
   const firestore = useFirestore();
   const auth = useAuth();
   const { toast } = useToast();
-  const { t, isLoading: isTranslationsLoading } = useTranslation('profile');
+  const { t, language, setLanguage, isLoading: isTranslationsLoading } = useTranslation('profile');
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
 
@@ -182,6 +183,22 @@ function ProfilePageContent() {
                 </Dialog>
                  <p className="text-sm text-muted-foreground">
                   {t('settings.editProfileDescription')}
+                </p>
+              </div>
+              <Separator />
+               <div className="space-y-2">
+                <Label htmlFor="language-select">{t('settings.language')}</Label>
+                 <Select value={language} onValueChange={setLanguage}>
+                    <SelectTrigger id="language-select" className="w-full md:w-1/2">
+                        <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="en">English</SelectItem>
+                        <SelectItem value="bg">Български</SelectItem>
+                    </SelectContent>
+                </Select>
+                <p className="text-sm text-muted-foreground">
+                  {t('settings.languageDescription')}
                 </p>
               </div>
             </CardContent>
