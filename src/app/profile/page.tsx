@@ -142,7 +142,7 @@ function ProfilePageContent() {
               <h2 className={cn("text-2xl font-bold font-headline", roleColorClass)}>{userProfile.name}</h2>
               <p className="text-muted-foreground">{userProfile.email}</p>
                 <div className="flex items-center gap-1 mt-1">
-                    <p className="text-xs text-muted-foreground font-mono">{user.uid}</p>
+                    <p className="text-xs text-muted-foreground font-mono">UID: {user.uid}</p>
                     <Button variant="ghost" size="icon" className="h-6 w-6" onClick={handleCopyUid}>
                       <Copy className="h-3 w-3" />
                       <span className="sr-only">Copy UID</span>
