@@ -139,8 +139,13 @@ function PaymentCanceledCard() {
         </div>
         <CardDescription className="text-yellow-700 dark:text-yellow-300">{t('canceled.description')}</CardDescription>
       </CardHeader>
-      <CardFooter>
+      <CardContent>
         <p className="text-sm text-center text-muted-foreground w-full">{t('canceled.prompt')}</p>
+      </CardContent>
+      <CardFooter>
+          <Button asChild className="w-full">
+              <Link href="/subscription">{t('canceled.retryButton')}</Link>
+          </Button>
       </CardFooter>
     </Card>
   );
@@ -183,8 +188,6 @@ function SubscriptionPageContent() {
 
   const onApprove = (data: any, actions: any) => {
     return actions.order.capture().then((details: any) => {
-        // The webhook will handle the backend logic.
-        // We just redirect to a success page with the payment details.
         const captureId = details.purchase_units[0].payments.captures[0].id;
         window.location.href = `/subscription?paymentId=${captureId}`;
     });
