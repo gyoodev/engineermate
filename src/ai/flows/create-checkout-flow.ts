@@ -63,6 +63,9 @@ export const createPayPalOrder = ai.defineFlow(
           custom_id: JSON.stringify({ userId, email }),
         },
       ],
+      payer: {
+        email_address: email,
+      },
     });
 
     try {
