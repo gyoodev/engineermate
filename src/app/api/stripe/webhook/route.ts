@@ -13,7 +13,7 @@ function getPayPalClient() {
     throw new Error('PayPal client ID or secret is not configured.');
   }
   
-  const environment = new paypal.core.SandboxEnvironment(clientId, clientSecret);
+  const environment = new paypal.core.LiveEnvironment(clientId, clientSecret);
   return new paypal.core.PayPalHttpClient(environment);
 }
 
