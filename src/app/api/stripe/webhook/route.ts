@@ -17,23 +17,24 @@ function getPayPalClient() {
   return new paypal.core.PayPalHttpClient(environment);
 }
 
-async function handlePaymentSuccess(orderId: string, captureId: string, payerEmail: string, payerId: string, amount: string, currency: string) {
-  // This is a simplified example. In production, you would extract the user ID
-  // from a custom field passed when creating the order, or find the user by their PayPal email.
-  // For this example, we'll assume we can find the user by email.
+async function handlePaymentSuccess(orderId: string, captureId: string, customId: string, amount: string, currency: string) {
+  let userId, userEmail;
   
-  const usersRef = adminDb.collection('users');
-  const userQuery = await usersRef.where('email', '==', payerEmail).limit(1).get();
+  try {
+    const customData = JSON.parse(customId);
+    userId = customData.userId;
+    userEmail = customData.email;
+  } catch (error) {
+    console.error(`Webhook Error: Could not parse custom_id JSON for order ${orderId}. custom_id: ${customId}`);
+    throw new Error(`Webhook Error: Invalid custom_id for order ${orderId}`);
+  }
 
-  if (userQuery.empty) {
-      console.error(`Webhook Error: No user found with PayPal email: ${payerEmail}`);
+  if (!userId) {
+      console.error(`Webhook Error: No userId found in custom_id for order: ${orderId}`);
       throw new Error(`Webhook Error: Could not find user for order ${orderId}`);
   }
   
-  const userDoc = userQuery.docs[0];
-  const userId = userDoc.id;
-  const userRef = userDoc.ref;
-
+  const userRef = adminDb.collection('users').doc(userId);
   const paymentRef = adminDb.collection('payments').doc(captureId);
   
   // Use a transaction to prevent duplicate processing
@@ -54,20 +55,18 @@ async function handlePaymentSuccess(orderId: string, captureId: string, payerEma
     });
 
     // 2. Create a new document in the 'payments' collection.
-    // NOTE: PayPal amounts are strings, convert to cents for consistency if needed.
     const amountInCents = Math.round(parseFloat(amount) * 100);
 
     transaction.set(paymentRef, {
       id: captureId,
       orderId: orderId,
       userId: userId,
-      email: payerEmail,
+      email: userEmail,
       amount: amountInCents,
       currency: currency.toLowerCase(),
       status: 'succeeded',
       gateway: 'paypal',
       createdDate: adminDb.FieldValue.serverTimestamp(),
-      payerId: payerId
     });
   });
 
@@ -82,14 +81,14 @@ export async function POST(req: NextRequest) {
   
   if(body.event_type === 'CHECKOUT.ORDER.APPROVED') {
     const orderId = body.resource.id;
-    const captureId = body.resource.purchase_units[0].payments.captures[0].id;
-    const payerEmail = body.resource.payer.email_address;
-    const payerId = body.resource.payer.payer_id;
-    const amount = body.resource.purchase_units[0].amount.value;
-    const currency = body.resource.purchase_units[0].amount.currency_code;
+    const purchaseUnit = body.resource.purchase_units[0];
+    const captureId = purchaseUnit.payments.captures[0].id;
+    const customId = purchaseUnit.custom_id;
+    const amount = purchaseUnit.amount.value;
+    const currency = purchaseUnit.amount.currency_code;
     
     try {
-        await handlePaymentSuccess(orderId, captureId, payerEmail, payerId, amount, currency);
+        await handlePaymentSuccess(orderId, captureId, customId, amount, currency);
         return NextResponse.json({ received: true, status: 'processed' });
     } catch(err) {
         const error = err as Error;
@@ -100,5 +99,3 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({ received: true, status: 'ignored' });
 }
-
-    

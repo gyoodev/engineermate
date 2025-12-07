@@ -15,6 +15,8 @@ const paypal = require('@paypal/paypal-server-sdk');
 
 const CreatePayPalOrderInputSchema = z.object({
   price: z.coerce.number().positive(),
+  userId: z.string(),
+  email: z.string().email(),
 });
 export type CreatePayPalOrderInput = z.infer<typeof CreatePayPalOrderInputSchema>;
 
@@ -44,7 +46,7 @@ export const createPayPalOrder = ai.defineFlow(
     outputSchema: CreatePayPalOrderOutputSchema,
   },
   async (input) => {
-    const { price } = input;
+    const { price, userId, email } = input;
     const client = getPayPalClient();
     const request = new paypal.orders.OrdersCreateRequest();
     
@@ -58,6 +60,7 @@ export const createPayPalOrder = ai.defineFlow(
             currency_code: 'EUR',
             value: price.toFixed(2),
           },
+          custom_id: JSON.stringify({ userId, email }),
         },
       ],
     });

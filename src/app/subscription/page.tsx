@@ -173,8 +173,13 @@ function SubscriptionPageContent() {
   const priceToCharge = (appSettings?.matePlusDiscountPrice > 0 ? appSettings.matePlusDiscountPrice : appSettings?.matePlusPrice) || 9.99;
 
   const createOrder = async () => {
+    if (!user || !user.email) {
+        toast({ variant: 'destructive', title: 'Error', description: 'User not logged in or email is missing.' });
+        setPaymentError(true);
+        return '';
+    }
     try {
-      const { orderId, error } = await createPayPalOrder({ price: priceToCharge });
+      const { orderId, error } = await createPayPalOrder({ price: priceToCharge, userId: user.uid, email: user.email });
       if (error || !orderId) {
         throw new Error(error || 'Failed to create PayPal order.');
       }
