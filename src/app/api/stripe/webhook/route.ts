@@ -3,7 +3,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { adminDb } from '@/firebase/admin';
-import paypal from '@paypal/paypal-server-sdk';
+const paypal = require('@paypal/paypal-server-sdk');
 
 function getPayPalClient() {
   const clientId = process.env.PAYPAL_CLIENT_ID;
@@ -100,5 +100,3 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({ received: true, status: 'ignored' });
 }
-
-    

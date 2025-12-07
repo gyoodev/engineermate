@@ -11,7 +11,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import paypal from '@paypal/paypal-server-sdk';
+const paypal = require('@paypal/paypal-server-sdk');
 
 const CreatePayPalOrderInputSchema = z.object({
   price: z.coerce.number().positive(),
@@ -73,5 +73,3 @@ export const createPayPalOrder = ai.defineFlow(
     }
   }
 );
-
-    
