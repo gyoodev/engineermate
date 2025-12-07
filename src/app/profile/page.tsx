@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { User, Loader2, KeyRound, Star, ShieldCheck, Crown, MessageSquare, ExternalLink, ChevronsUpDown, Check, CheckCircle, BrainCircuit, Eye, Barcode, Activity, GitCommitHorizontal, Scaling } from "lucide-react";
+import { User, Loader2, KeyRound, Star, ShieldCheck, Crown, MessageSquare, ExternalLink, ChevronsUpDown, Check, CheckCircle, BrainCircuit, Eye, Barcode, Activity, GitCommitHorizontal, Scaling, Copy } from "lucide-react";
 import { useUser, useFirestore, useDoc, useAuth, useMemoFirebase, useCollection } from "@/firebase";
 import { doc, collection, query, where, orderBy, updateDoc, Timestamp } from "firebase/firestore";
 import { sendPasswordResetEmail } from "firebase/auth";
@@ -72,6 +72,16 @@ function ProfilePageContent() {
   , [user, firestore]);
   const { data: userThreads, isLoading: threadsLoading } = useCollection(userThreadsQuery);
 
+  const handleCopyUid = () => {
+    if (user?.uid) {
+      navigator.clipboard.writeText(user.uid);
+      toast({
+        title: t('uidCopied.title'),
+        description: t('uidCopied.description'),
+      });
+    }
+  };
+
   const handlePasswordReset = async () => {
     if (user?.email) {
       try {
@@ -131,6 +141,13 @@ function ProfilePageContent() {
               </Avatar>
               <h2 className={cn("text-2xl font-bold font-headline", roleColorClass)}>{userProfile.name}</h2>
               <p className="text-muted-foreground">{userProfile.email}</p>
+                <div className="flex items-center gap-1 mt-1">
+                    <p className="text-xs text-muted-foreground font-mono">{user.uid}</p>
+                    <Button variant="ghost" size="icon" className="h-6 w-6" onClick={handleCopyUid}>
+                      <Copy className="h-3 w-3" />
+                      <span className="sr-only">Copy UID</span>
+                    </Button>
+                </div>
               <Badge variant={userProfile.roleId === 'admin' ? 'destructive' : 'default'} className={cn("mt-2", userProfile.roleId === 'mate+' && 'bg-role-mateplus text-white hover:bg-role-mateplus/90', userProfile.roleId === 'moderator' && 'bg-primary text-primary-foreground hover:bg-primary/90')}>
                 <RoleIcon className="w-3 h-3 mr-1" />
                 {roleNameMap[userProfile.roleId] || 'User'}

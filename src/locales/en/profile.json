@@ -46,5 +46,9 @@
             "errorTitle": "Update Failed",
             "errorDescription": "There was a problem updating your profile."
         }
+    },
+    "uidCopied": {
+        "title": "UID Copied",
+        "description": "Your user ID has been copied to the clipboard."
     }
 }
