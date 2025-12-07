@@ -186,7 +186,7 @@ function SubscriptionPageContent() {
         // The webhook will handle the backend logic.
         // We just redirect to a success page with the payment details.
         const captureId = details.purchase_units[0].payments.captures[0].id;
-        window.location.href = `/subscription?paymentId=${'captureId'}`;
+        window.location.href = `/subscription?paymentId=${captureId}`;
     });
   };
 
