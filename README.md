@@ -26,7 +26,7 @@ Upgrade to Mate+ to unlock advanced diagnostics and AI-powered tools:
 *   **UI:** React, TypeScript, Tailwind CSS, ShadCN UI
 *   **Backend & Database:** Firebase (Authentication, Firestore)
 *   **Generative AI:** Genkit
-*   **Payments:** Stripe
+*   **Payments:** PayPal
 
 ## Getting Started
 
