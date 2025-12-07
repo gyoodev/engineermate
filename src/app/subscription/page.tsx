@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { Suspense } from 'react';
@@ -178,13 +179,18 @@ function SubscriptionPageContent() {
         return '';
     }
     try {
-      const { orderId, error } = await createPayPalOrder({ price: priceToCharge, email: user.email });
+      // Pass all required, validated data to the backend flow.
+      const { orderId, error } = await createPayPalOrder({ 
+          price: priceToCharge, 
+          email: user.email,
+          userId: user.uid
+      });
       if (error || !orderId) {
-        throw new Error(error || 'Failed to create PayPal order.');
+        throw new Error(error || 'Failed to create PayPal order ID.');
       }
       return orderId;
     } catch (e: any) {
-      toast({ variant: 'destructive', title: 'Error', description: e.message });
+      toast({ variant: 'destructive', title: 'Checkout Error', description: e.message });
       setPaymentError(true);
       return '';
     }
@@ -199,7 +205,7 @@ function SubscriptionPageContent() {
 
   const onError = (err: any) => {
     console.error("PayPal Checkout onError", err);
-    toast({ variant: 'destructive', title: 'Payment Error', description: 'An error occurred during the payment process.' });
+    toast({ variant: 'destructive', title: 'Payment Error', description: 'An error occurred during the payment process. Please try again.' });
     setPaymentError(true);
   };
   
