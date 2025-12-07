@@ -15,8 +15,8 @@ const paypal = require('@paypal/paypal-server-sdk');
 
 const CreatePayPalOrderInputSchema = z.object({
   price: z.coerce.number().positive(),
-  userId: z.string(),
-  email: z.string().email(),
+  userId: z.string().min(1, 'User ID cannot be empty.'),
+  email: z.string().email().min(1, 'Email cannot be empty.'),
 });
 export type CreatePayPalOrderInput = z.infer<typeof CreatePayPalOrderInputSchema>;
 
