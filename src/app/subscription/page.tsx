@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { Suspense } from 'react';
@@ -179,7 +178,7 @@ function SubscriptionPageContent() {
         return '';
     }
     try {
-      const { orderId, error } = await createPayPalOrder({ price: priceToCharge, userId: user.uid, email: user.email });
+      const { orderId, error } = await createPayPalOrder({ price: priceToCharge, email: user.email });
       if (error || !orderId) {
         throw new Error(error || 'Failed to create PayPal order.');
       }
