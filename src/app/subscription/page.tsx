@@ -186,7 +186,7 @@ function SubscriptionPageContent() {
         // The webhook will handle the backend logic.
         // We just redirect to a success page with the payment details.
         const captureId = details.purchase_units[0].payments.captures[0].id;
-        window.location.href = `/subscription?paymentId=${captureId}`;
+        window.location.href = `/subscription?paymentId=${'captureId'}`;
     });
   };
 
@@ -292,13 +292,13 @@ function SubscriptionPageContent() {
                         </ul>
                     </CardContent>
                     <CardFooter className="flex-col items-center gap-4 pt-6">
-                        <PayPalButtons 
-                            style={{ layout: "vertical", label: "pay" }}
-                            createOrder={createOrder}
-                            onApprove={onApprove}
-                            onError={onError}
-                            onCancel={() => window.location.href = '/subscription?canceled=true'}
-                        />
+                       <PayPalButtons
+                        style={{ layout: "vertical", label: "pay" }}
+                        createOrder={createOrder}
+                        onApprove={onApprove}
+                        onError={onError}
+                        onCancel={() => (window.location.href = "/subscription?canceled=true")}
+                    />
                     </CardFooter>
                 </Card>
             ) : null}
@@ -319,5 +319,3 @@ export default function SubscriptionPage() {
         </Suspense>
     )
 }
-
-    
