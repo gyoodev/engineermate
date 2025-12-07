@@ -71,6 +71,8 @@ async function handlePaymentSuccess(orderId: string, captureId: string, payerEma
     });
   });
 
+  const subscriptionEndDate = new Date();
+  subscriptionEndDate.setMonth(subscriptionEndDate.getMonth() + 1);
   console.log(`Successfully processed PayPal payment for user ${userId}. Access expires on ${subscriptionEndDate.toISOString()}. Capture ID: ${captureId}`);
 }
 
@@ -98,3 +100,5 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({ received: true, status: 'ignored' });
 }
+
+    

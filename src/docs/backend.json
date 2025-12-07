@@ -418,13 +418,15 @@
       "description": "Represents a payment transaction.",
       "properties": {
         "id": { "type": "string", "description": "Unique identifier for the payment, often from the payment gateway." },
+        "orderId": { "type": "string", "description": "The ID of the PayPal order associated with this payment."},
+        "payerId": { "type": "string", "description": "The PayPal Payer ID."},
+        "email": { "type": "string", "format": "email", "description": "The email of the payer."},
         "userId": { "type": "string", "description": "The ID of the user who made the payment." },
         "amount": { "type": "number", "description": "The payment amount in the smallest currency unit (e.g., cents)." },
         "currency": { "type": "string", "description": "The currency of the payment (e.g., 'eur')." },
         "status": { "type": "string", "enum": ["succeeded", "pending", "failed"], "description": "The status of the payment." },
-        "gateway": { "type": "string", "description": "The payment gateway used (e.g., 'stripe', 'manual')." },
-        "createdDate": { "type": "string", "format": "date-time", "description": "The date and time the payment was created." },
-        "checkoutSessionId": { "type": "string", "description": "The ID of the Stripe Checkout Session used for this payment."}
+        "gateway": { "type": "string", "description": "The payment gateway used (e.g., 'paypal', 'manual')." },
+        "createdDate": { "type": "string", "format": "date-time", "description": "The date and time the payment was created." }
       },
       "required": ["id", "userId", "amount", "currency", "status", "gateway", "createdDate"]
     },
@@ -627,3 +629,5 @@
     }
   }
 }
+
+    
