@@ -26,11 +26,11 @@ function SubscriptionPageContent() {
                 <div className="mx-auto bg-muted p-4 rounded-full w-fit">
                     <Wrench className="h-12 w-12 text-muted-foreground" />
                 </div>
-                <CardTitle className="pt-4">Feature Under Construction</CardTitle>
+                <CardTitle className="pt-4">{t('wip.title')}</CardTitle>
             </CardHeader>
             <CardContent>
                 <p className="text-muted-foreground">
-                    We are currently working on the subscriptions and payments system. Please check back later.
+                    {t('wip.description')}
                 </p>
             </CardContent>
         </Card>

@@ -52,5 +52,9 @@
         "description": "Your payment process was canceled. You have not been charged.",
         "prompt": "If this was a mistake, or you've changed your mind, you can try again at any time.",
         "retryButton": "Try Again"
+    },
+    "wip": {
+        "title": "Feature Under Construction",
+        "description": "We are currently working on the subscriptions and payments system. Please check back later."
     }
 }
