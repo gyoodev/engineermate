@@ -1,3 +1,4 @@
+
 {
     "viewProfile": "View Profile",
     "logout": "Logout",
@@ -28,7 +29,8 @@
         "equipmentDb": "Equipment DB",
         "mateplus": "Mate+",
         "referenceLibrary": "Reference Library",
-        "community": "Community"
+        "community": "Community",
+        "underDevelopment": "Under Development"
     },
     "welcomeBackToast": {
         "title": "Welcome Back!",

@@ -29,6 +29,7 @@ import { cn } from '@/lib/utils';
 import React, { useEffect } from 'react';
 import { AnimatedCodeIcon } from './animated-code-icon';
 import { useSession } from '@/hooks/use-session';
+import { Badge } from './ui/badge';
 
 function SessionManager() {
     useSession(); // Initialize and manage the user session
@@ -166,6 +167,7 @@ function MainAppContent({ children }: { children: React.ReactNode }) {
                     <Crown className="w-10 h-10" />
                     <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
                         <span className="font-medium">{t('subscription')}</span>
+                        <Badge variant="secondary" className="mt-1">{t('sidebar.underDevelopment')}</Badge>
                     </div>
                 </Button>
               </Link>

@@ -1,3 +1,4 @@
+
 {
     "viewProfile": "Преглед на профил",
     "logout": "Изход",
@@ -28,7 +29,8 @@
         "equipmentDb": "База данни",
         "mateplus": "Mate+",
         "referenceLibrary": "Библиотека",
-        "community": "Общност"
+        "community": "Общност",
+        "underDevelopment": "В разработка"
     },
     "welcomeBackToast": {
         "title": "Добре дошли отново!",
