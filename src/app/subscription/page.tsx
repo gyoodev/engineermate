@@ -1,43 +1,151 @@
-
 'use client';
 
-import React, { Suspense } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { Loader2, Crown, Wrench } from 'lucide-react';
+import { Loader2, Crown, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from "@/hooks/use-translation";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-
+import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from "@/components/ui/card";
+import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
+import { useAuth } from '@/firebase';
+import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 function SubscriptionPageContent() {
   const { t } = useTranslation('subscription');
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const router = useRouter();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  const price = 10.00; // Default price
+
+  const createOrder = async () => {
+    if (!user) {
+        toast({
+            title: "Error",
+            description: "You must be logged in to subscribe.",
+            variant: "destructive"
+        });
+        throw new Error("User not logged in");
+    }
+
+    try {
+      const response = await fetch('/api/paypal/create-order', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          price: price,
+          email: user.email,
+          userId: user.uid,
+        }),
+      });
+
+      const order = await response.json();
+
+      if (order.id) {
+        return order.id;
+      } else {
+        toast({
+            title: "Error",
+            description: order.error || "Failed to create order.",
+            variant: "destructive"
+        });
+        throw new Error(order.error || "Failed to create order.");
+      }
+    } catch (error: any) {
+        toast({
+            title: "Error",
+            description: "Failed to initialize PayPal order.",
+            variant: "destructive"
+        });
+        throw error;
+    }
+  };
+
+  const onApprove = async (data: any, actions: any) => {
+    toast({
+        title: "Payment Processing",
+        description: "Your payment is being processed. This may take a moment...",
+    });
+    
+    // We trust the backend webhook to handle the actual DB updates
+    // but we show a success message to the user here.
+    setTimeout(() => {
+        toast({
+            title: "Subscription Active!",
+            description: "Welcome to Mate+. Your subscription is now active.",
+        });
+        router.push('/mateplus');
+    }, 3000);
+  };
+
+  if (!isClient) return null;
 
   return (
     <div className="container mx-auto px-4 py-8">
         <PageHeader>
             <PageHeaderTitle>
                 <Crown className="w-8 h-8 mr-2 inline-block text-role-mateplus" />
-                {t('title')}
+                {t('title') || 'Mate+ Subscription'}
             </PageHeaderTitle>
-            <PageHeaderDescription>{t('description')}</PageHeaderDescription>
+            <PageHeaderDescription>{t('description') || 'Upgrade to unlock premium engineering tools and features.'}</PageHeaderDescription>
         </PageHeader>
         
-        <Card className="max-w-xl mx-auto mt-8 text-center">
-            <CardHeader>
-                <div className="mx-auto bg-muted p-4 rounded-full w-fit">
-                    <Wrench className="h-12 w-12 text-muted-foreground" />
+        <div className="max-w-md mx-auto mt-8">
+            <Card className="border-primary shadow-lg relative overflow-hidden">
+                <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-4 py-1 rounded-bl-lg text-sm font-medium">
+                    Most Popular
                 </div>
-                <CardTitle className="pt-4">{t('wip.title')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <p className="text-muted-foreground">
-                    {t('wip.description')}
-                </p>
-            </CardContent>
-        </Card>
+                <CardHeader>
+                    <CardTitle className="text-2xl flex items-center gap-2">
+                        <Crown className="w-6 h-6 text-role-mateplus" />
+                        Mate+ Plan
+                    </CardTitle>
+                    <CardDescription>Get full access to all advanced tools</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                    <div className="flex items-baseline gap-1">
+                        <span className="text-4xl font-bold">€10</span>
+                        <span className="text-muted-foreground font-medium">/ month</span>
+                    </div>
+
+                    <ul className="space-y-3 text-sm">
+                        {[
+                            'Access to Predictive Maintenance',
+                            'Unlimited Barcode & Part Recognition',
+                            'Advanced Vibration Analysis',
+                            'Shaft Alignment Tools',
+                            'Priority Support',
+                        ].map((feature, i) => (
+                            <li key={i} className="flex items-center gap-3">
+                                <CheckCircle2 className="w-5 h-5 text-primary" />
+                                <span>{feature}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </CardContent>
+                <CardFooter>
+                    <div className="w-full">
+                        <PayPalScriptProvider options={{ clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "test", currency: "EUR" }}>
+                            <PayPalButtons
+                                createOrder={createOrder}
+                                onApprove={onApprove}
+                                style={{ layout: "vertical", shape: "rect", color: "blue" }}
+                            />
+                        </PayPalScriptProvider>
+                    </div>
+                </CardFooter>
+            </Card>
+        </div>
     </div>
   );
 }
-
 
 export default function SubscriptionPage() {
     return (
