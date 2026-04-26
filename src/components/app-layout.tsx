@@ -162,12 +162,11 @@ function MainAppContent({ children }: { children: React.ReactNode }) {
                     </Button>
                 </Link>
               )}
-               <Link href="/subscription" className="w-full" aria-disabled="true" onClick={(e) => e.preventDefault()}>
-                <Button disabled variant={pathname.startsWith('/subscription') ? 'default' : 'ghost'} className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
+               <Link href="/subscription" className="w-full">
+                <Button variant={pathname.startsWith('/subscription') ? 'default' : 'ghost'} className="w-full justify-start gap-2 group-data-[collapsible=icon]:justify-center">
                     <Crown className="w-10 h-10" />
                     <div className="flex flex-col items-start group-data-[collapsible=icon]:hidden">
                         <span className="font-medium">{t('subscription')}</span>
-                        <Badge variant="secondary" className="mt-1">{t('sidebar.underDevelopment')}</Badge>
                     </div>
                 </Button>
               </Link>
