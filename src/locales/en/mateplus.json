@@ -100,6 +100,22 @@
         "power-factor": {
             "title": "Power Factor Correction",
             "description": "Calculate kVAR needed to improve system efficiency."
+        },
+        "bearing-life": {
+            "title": "Bearing Life Calculator",
+            "description": "Estimate L10 life of bearings based on load and speed."
+        },
+        "thermal-expansion": {
+            "title": "Thermal Expansion",
+            "description": "Calculate dimensional changes due to temperature variations."
+        },
+        "cable-sizing": {
+            "title": "Cable Sizing",
+            "description": "Determine required cable size based on current and voltage drop."
+        },
+        "pump-flow": {
+            "title": "Pump Flow Analysis",
+            "description": "Analyze pump performance and flow characteristics."
         }
     },
     "premiumFeature": {

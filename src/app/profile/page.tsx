@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { User, Loader2, KeyRound, Star, ShieldCheck, Crown, MessageSquare, ExternalLink, ChevronsUpDown, Check, CheckCircle, BrainCircuit, Eye, Barcode, Activity, GitCommitHorizontal, Scaling, Copy } from "lucide-react";
+import { User, Loader2, KeyRound, Star, ShieldCheck, Crown, MessageSquare, ExternalLink, ChevronsUpDown, Check, CheckCircle, BrainCircuit, Eye, Barcode, Activity, GitCommitHorizontal, Scaling, Copy, CreditCard, Cog } from "lucide-react";
 import { useUser, useFirestore, useDoc, useAuth, useMemoFirebase, useCollection } from "@/firebase";
 import { doc, collection, query, where, orderBy, updateDoc, Timestamp } from "firebase/firestore";
 import { sendPasswordResetEmail } from "firebase/auth";
@@ -72,6 +72,11 @@ function ProfilePageContent() {
   , [user, firestore]);
   const { data: userThreads, isLoading: threadsLoading } = useCollection(userThreadsQuery);
 
+  const userPaymentsQuery = useMemoFirebase(() => 
+    (user && firestore) ? query(collection(firestore, 'payments'), where('userId', '==', user.uid), orderBy('createdDate', 'desc')) : null
+  , [user, firestore]);
+  const { data: userPayments, isLoading: paymentsLoading } = useCollection(userPaymentsQuery);
+
   const handleCopyUid = () => {
     if (user?.uid) {
       navigator.clipboard.writeText(user.uid);
@@ -103,7 +108,7 @@ function ProfilePageContent() {
   if (isUserLoading || isRoleLoading || isTranslationsLoading || isLangLoading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
-        <Loader2 className="animate-spin h-10 w-10" />
+        <Loader2 className="animate-spin h-10 w-10 text-primary" />
       </div>
     );
   }
@@ -122,160 +127,322 @@ function ProfilePageContent() {
   const RoleIcon = roleIconMap[userProfile.roleId] || Star;
   const roleColorClass = roleColorMap[userProfile.roleId] || '';
 
+  const getRemainingDays = () => {
+    if (!userProfile?.subscriptionEndDate) return null;
+    const end = userProfile.subscriptionEndDate instanceof Timestamp 
+        ? userProfile.subscriptionEndDate.toDate() 
+        : new Date(userProfile.subscriptionEndDate.seconds * 1000);
+    const now = new Date();
+    const diffTime = end.getTime() - now.getTime();
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays > 0 ? diffDays : 0;
+  };
+
+  const remainingDays = getRemainingDays();
+  const totalDays = 30; // Assuming monthly plan
+  const progressValue = remainingDays !== null ? (remainingDays / totalDays) * 100 : 0;
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <PageHeader>
-        <PageHeaderTitle>{t('title')}</PageHeaderTitle>
-        <PageHeaderDescription>{t('description')}</PageHeaderDescription>
-      </PageHeader>
-      
-      <div className="grid lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-1 space-y-8">
-          <Card>
-            <CardContent className="pt-6 flex flex-col items-center text-center">
-              <Avatar className="h-24 w-24 mb-4">
-                {user.photoURL && <AvatarImage src={user.photoURL} alt={userProfile.name} />}
-                <AvatarFallback className="text-3xl">
-                  {userProfile.name ? getInitials(userProfile.name) : <User className="h-12 w-12" />}
-                </AvatarFallback>
-              </Avatar>
-              <h2 className={cn("text-2xl font-bold font-headline", roleColorClass)}>{userProfile.name}</h2>
-              <p className="text-muted-foreground">{userProfile.email}</p>
-                <div className="flex items-center gap-1 mt-1">
-                    <p className="text-xs text-muted-foreground font-mono">UID: {user.uid}</p>
-                    <Button variant="ghost" size="icon" className="h-6 w-6" onClick={handleCopyUid}>
-                      <Copy className="h-3 w-3" />
-                      <span className="sr-only">Copy UID</span>
-                    </Button>
-                </div>
-              <Badge variant={userProfile.roleId === 'admin' ? 'destructive' : 'default'} className={cn("mt-2", userProfile.roleId === 'mate+' && 'bg-role-mateplus text-white hover:bg-role-mateplus/90', userProfile.roleId === 'moderator' && 'bg-primary text-primary-foreground hover:bg-primary/90')}>
-                <RoleIcon className="w-3 h-3 mr-1" />
-                {roleNameMap[userProfile.roleId] || 'User'}
-              </Badge>
-            </CardContent>
-             <CardContent>
-                <div className="text-sm space-y-2 text-left">
-                    <p><strong>{t('workplace')}:</strong> {userProfile.workplace || 'N/A'}</p>
-                    <p><strong>{t('jobType')}:</strong> {userProfile.jobType}</p>
-                    <p><strong>{t('areaOfExpertise')}:</strong> {userProfile.area}</p>
-                    {userProfile.yearsOfExperience !== undefined && <p><strong>{t('yearsOfExperience')}:</strong> {userProfile.yearsOfExperience}</p>}
-                    <p><strong>{t('country')}:</strong> {userProfile.country}</p>
-                </div>
-            </CardContent>
-          </Card>
-           <Card>
-            <CardHeader>
-              <CardTitle>{t('subscription.title')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <p className="text-muted-foreground mb-4 text-sm">{t('subscription.currentPlan', { plan: isPremium ? roleNameMap['mate+'] : roleNameMap['user'] })}</p>
-                {!isPremium && userProfile.roleId !== 'admin' && (
-                    <Button className="w-full" asChild>
-                      <Link href="/subscription">
-                        <Crown className="mr-2"/>
-                        {t('subscription.upgrade')}
-                      </Link>
-                    </Button>
-                )}
-                 {isPremium && userProfile.roleId !== 'admin' && (
-                    <Button variant="outline" className="w-full" asChild>
-                      <Link href="/subscription">{t('subscription.manage')}</Link>
-                    </Button>
-                )}
-            </CardContent>
-           </Card>
+    <div className="container mx-auto pb-8">
+      {/* Premium Header Banner */}
+      <div className={cn(
+        "h-48 w-full rounded-b-3xl relative overflow-hidden mb-[-4rem]",
+        isPremium ? "bg-gradient-to-r from-role-mateplus/20 via-role-mateplus/40 to-role-mateplus/20" : "bg-muted"
+      )}>
+        <div className="absolute inset-0 opacity-10 pointer-events-none">
+            <BrainCircuit className="w-64 h-64 absolute -top-10 -left-10 rotate-12" />
+            <Crown className="w-48 h-48 absolute top-10 right-10 -rotate-12" />
         </div>
-        <div className="lg:col-span-2 space-y-8">
-          <Card>
-            <CardHeader>
-              <CardTitle>{t('settings.title')}</CardTitle>
-              <CardDescription>{t('settings.description')}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-               <div className="space-y-2">
-                 <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-                    <DialogTrigger asChild>
-                       <Button variant="outline">{t('settings.editProfile')}</Button>
-                    </DialogTrigger>
-                    {userProfile && <EditProfileDialog userProfile={userProfile} onOpenChange={setIsEditDialogOpen} />}
-                </Dialog>
-                 <p className="text-sm text-muted-foreground">
-                  {t('settings.editProfileDescription')}
-                </p>
-              </div>
-              <Separator />
-               <div className="space-y-2">
-                <Label htmlFor="language-select">{t('settings.language')}</Label>
-                 <Select value={lang} onValueChange={setLanguage}>
-                    <SelectTrigger id="language-select" className="w-full md:w-1/2">
-                        <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="en">English</SelectItem>
-                        <SelectItem value="bg">Български</SelectItem>
-                    </SelectContent>
-                </Select>
-                <p className="text-sm text-muted-foreground">
-                  {t('settings.languageDescription')}
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center"><MessageSquare className="mr-2"/>{t('myPosts')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-                {threadsLoading ? (
-                  <div className="flex items-center justify-center"><Loader2 className="animate-spin"/></div>
-                ) : userThreads && userThreads.length > 0 ? (
-                  <ScrollArea className="h-72">
-                    <ul className="space-y-2">
-                      {userThreads.map(thread => (
-                        <li key={thread.id} className="flex items-center justify-between p-2 rounded-md hover:bg-muted">
-                          <Link href={`/community/${thread.numericId}`} className="truncate">
-                            <p className="font-medium truncate">{thread.title}</p>
-                            <p className="text-xs text-muted-foreground">{thread.createdDate?.seconds ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}</p>
-                          </Link>
-                          <Button asChild variant="ghost" size="icon">
-                            <Link href={`/community/${thread.numericId}`}><ExternalLink className="w-4 h-4" /></Link>
-                          </Button>
-                        </li>
-                      ))}
-                    </ul>
-                  </ScrollArea>
-                ) : (
-                  <p className="text-muted-foreground text-center">{t('noPosts')}</p>
-                )}
-            </CardContent>
-           </Card>
-           <Card>
-            <CardHeader>
-                <CardTitle className="flex items-center"><KeyRound className="mr-2"/> {t('security.title')}</CardTitle>
-                <CardDescription>{t('security.description')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-                 <Button variant="outline" onClick={handlePasswordReset}>{t('security.requestPasswordReset')}</Button>
-                 <p className="text-sm text-muted-foreground mt-2">
-                  {t('security.requestPasswordResetDescription')}
-                </p>
-            </CardContent>
-           </Card>
+      </div>
+
+      <div className="px-4">
+        <div className="grid lg:grid-cols-3 gap-8 items-start">
+          {/* Sidebar Info */}
+          <div className="space-y-6 lg:col-span-1">
+            <Card className="overflow-hidden border-none shadow-xl bg-card/50 backdrop-blur-sm">
+              <CardContent className="pt-8 flex flex-col items-center text-center">
+                <div className="relative mb-4 group">
+                    <div className={cn(
+                        "absolute inset-0 rounded-full blur-md opacity-50 group-hover:opacity-80 transition-opacity",
+                        isPremium ? "bg-role-mateplus" : "bg-primary"
+                    )} />
+                    <Avatar className="h-28 w-28 border-4 border-background relative">
+                        {user.photoURL && <AvatarImage src={user.photoURL} alt={userProfile.name} />}
+                        <AvatarFallback className="text-4xl bg-muted">
+                        {userProfile.name ? getInitials(userProfile.name) : <User className="h-14 w-14" />}
+                        </AvatarFallback>
+                    </Avatar>
+                </div>
+                
+                <h2 className={cn("text-3xl font-bold font-headline tracking-tight", roleColorClass)}>
+                    {userProfile.name}
+                </h2>
+                <p className="text-muted-foreground font-medium">{userProfile.email}</p>
+                
+                <div className="flex items-center gap-1 mt-2 mb-4 bg-muted/50 px-3 py-1 rounded-full border">
+                    <p className="text-[10px] text-muted-foreground font-mono">UID: {user.uid.slice(0, 12)}...</p>
+                    <Button variant="ghost" size="icon" className="h-5 w-5 hover:bg-transparent" onClick={handleCopyUid}>
+                      <Copy className="h-3 w-3" />
+                    </Button>
+                </div>
+
+                <Badge variant={userProfile.roleId === 'admin' ? 'destructive' : 'default'} className={cn(
+                    "px-4 py-1 text-sm shadow-sm",
+                    userProfile.roleId === 'mate+' && 'bg-role-mateplus text-white hover:bg-role-mateplus/90',
+                    userProfile.roleId === 'moderator' && 'bg-primary text-primary-foreground hover:bg-primary/90'
+                )}>
+                  <RoleIcon className="w-4 h-4 mr-1.5" />
+                  {roleNameMap[userProfile.roleId] || 'User'}
+                </Badge>
+              </CardContent>
+
+              <Separator className="mt-6 mx-6 w-auto opacity-50" />
+
+              <CardContent className="pt-6">
+                <div className="grid grid-cols-2 gap-4 text-xs">
+                    <div className="space-y-1">
+                        <p className="text-muted-foreground uppercase tracking-wider font-bold">{t('workplace')}</p>
+                        <p className="font-medium text-sm">{userProfile.workplace || 'N/A'}</p>
+                    </div>
+                    <div className="space-y-1">
+                        <p className="text-muted-foreground uppercase tracking-wider font-bold">{t('jobType')}</p>
+                        <p className="font-medium text-sm">{userProfile.jobType}</p>
+                    </div>
+                    <div className="space-y-1">
+                        <p className="text-muted-foreground uppercase tracking-wider font-bold">{t('areaOfExpertise')}</p>
+                        <p className="font-medium text-sm">{userProfile.area}</p>
+                    </div>
+                    <div className="space-y-1">
+                        <p className="text-muted-foreground uppercase tracking-wider font-bold">{t('country')}</p>
+                        <p className="font-medium text-sm">{userProfile.country}</p>
+                    </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Subscription Card */}
+            <Card className={cn(
+                "border-none shadow-xl relative overflow-hidden",
+                isPremium ? "bg-gradient-to-br from-role-mateplus/10 to-card" : "bg-card"
+            )}>
+                {isPremium && <div className="absolute top-0 right-0 p-4 opacity-10"><Crown className="w-16 h-16" /></div>}
+                <CardHeader>
+                    <CardTitle className="text-xl flex items-center gap-2">
+                        <Crown className={cn("h-5 w-5", isPremium ? "text-role-mateplus" : "text-muted-foreground")} />
+                        {t('subscription.title')}
+                    </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="space-y-2">
+                        <div className="flex justify-between items-end">
+                            <Badge variant={isPremium ? "default" : "secondary"} className={cn(
+                                "px-3",
+                                isPremium && "bg-role-mateplus text-white hover:bg-role-mateplus/90"
+                            )}>
+                                {isPremium ? roleNameMap['mate+'] : roleNameMap['user']}
+                            </Badge>
+                            {isPremium && remainingDays !== null && (
+                                <span className="text-sm font-medium">
+                                    {remainingDays} {remainingDays === 1 ? t('subscription.day') : t('subscription.days')} {t('subscription.remaining')}
+                                </span>
+                            )}
+                        </div>
+                        {isPremium && remainingDays !== null && (
+                            <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
+                                <div 
+                                    className="h-full bg-role-mateplus transition-all duration-1000 ease-out" 
+                                    style={{ width: `${progressValue}%` }}
+                                />
+                            </div>
+                        )}
+                    </div>
+                    
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                        {isPremium 
+                            ? "Your Mate+ subscription is active. You have full access to all premium tools and features." 
+                            : "Upgrade to Mate+ to unlock advanced engineering tools, AI analysis, and an ad-free experience."}
+                    </p>
+
+                    {!isPremium && userProfile.roleId !== 'admin' && (
+                        <Button className="w-full bg-role-mateplus hover:bg-role-mateplus/90 text-white shadow-lg shadow-role-mateplus/20" asChild>
+                            <Link href="/subscription">
+                                <Crown className="mr-2 h-4 w-4"/>
+                                {t('subscription.upgrade')}
+                            </Link>
+                        </Button>
+                    )}
+                    {isPremium && userProfile.roleId !== 'admin' && (
+                        <Button variant="outline" className="w-full border-role-mateplus/30 hover:bg-role-mateplus/5" asChild>
+                            <Link href="/subscription">{t('subscription.manage')}</Link>
+                        </Button>
+                    )}
+                </CardContent>
+            </Card>
+          </div>
+
+          {/* Main Content Area */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Posts & Payments Row */}
+            <div className="grid md:grid-cols-2 gap-6">
+                {/* My Posts */}
+                <Card className="border-none shadow-lg">
+                    <CardHeader className="pb-3">
+                        <CardTitle className="text-lg flex items-center">
+                            <MessageSquare className="mr-2 h-5 w-5 text-primary"/>
+                            {t('myPosts')}
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        {threadsLoading ? (
+                            <div className="flex items-center justify-center py-8"><Loader2 className="animate-spin text-primary"/></div>
+                        ) : userThreads && userThreads.length > 0 ? (
+                            <ScrollArea className="h-[15.5rem] pr-4">
+                                <div className="space-y-3">
+                                    {userThreads.map(thread => (
+                                        <Link 
+                                            href={`/community/${thread.numericId}`} 
+                                            key={thread.id}
+                                            className="flex flex-col p-3 rounded-xl border bg-muted/30 hover:bg-muted/60 transition-colors group"
+                                        >
+                                            <div className="flex justify-between items-start gap-2">
+                                                <p className="font-semibold text-sm line-clamp-1 group-hover:text-primary transition-colors">{thread.title}</p>
+                                                <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                                            </div>
+                                            <p className="text-[10px] text-muted-foreground mt-1">
+                                                {thread.createdDate?.seconds ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ''}
+                                            </p>
+                                        </Link>
+                                    ))}
+                                </div>
+                            </ScrollArea>
+                        ) : (
+                            <div className="text-center py-12 space-y-2">
+                                <MessageSquare className="h-8 w-8 text-muted-foreground/30 mx-auto" />
+                                <p className="text-sm text-muted-foreground">{t('noPosts')}</p>
+                            </div>
+                        )}
+                    </CardContent>
+                </Card>
+
+                {/* Payment History */}
+                <Card className="border-none shadow-lg">
+                    <CardHeader className="pb-3">
+                        <CardTitle className="text-lg flex items-center">
+                            <CreditCard className="mr-2 h-5 w-5 text-role-mateplus"/>
+                            {t('payments.title')}
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        {paymentsLoading ? (
+                            <div className="flex items-center justify-center py-8"><Loader2 className="animate-spin text-role-mateplus"/></div>
+                        ) : userPayments && userPayments.length > 0 ? (
+                            <ScrollArea className="h-[15.5rem] pr-4">
+                                <div className="space-y-3">
+                                    {userPayments.map(payment => (
+                                        <div key={payment.id} className="flex items-center justify-between p-3 rounded-xl border bg-muted/30">
+                                            <div className="space-y-0.5">
+                                                <p className="text-sm font-bold">
+                                                    {(payment.amount / 100).toFixed(2)} {payment.currency.toUpperCase()}
+                                                </p>
+                                                <p className="text-[10px] text-muted-foreground">
+                                                    {payment.createdDate ? new Date(payment.createdDate.seconds * 1000).toLocaleDateString() : ''}
+                                                </p>
+                                            </div>
+                                            <Badge variant={payment.status === 'succeeded' ? 'default' : 'secondary'} className="text-[9px] uppercase font-bold tracking-tight">
+                                                {payment.status}
+                                            </Badge>
+                                        </div>
+                                    ))}
+                                </div>
+                            </ScrollArea>
+                        ) : (
+                            <div className="text-center py-12 space-y-2">
+                                <CreditCard className="h-8 w-8 text-muted-foreground/30 mx-auto" />
+                                <p className="text-sm text-muted-foreground">{t('payments.noPayments')}</p>
+                            </div>
+                        )}
+                    </CardContent>
+                </Card>
+            </div>
+
+            {/* Settings & Security */}
+            <Card className="border-none shadow-lg">
+                <CardHeader>
+                    <CardTitle className="text-lg flex items-center">
+                        <Cog className="mr-2 h-5 w-5 text-muted-foreground"/>
+                        {t('settings.title')}
+                    </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                    <div className="grid md:grid-cols-2 gap-8">
+                        {/* Profile Settings */}
+                        <div className="space-y-4">
+                            <h4 className="text-sm font-bold uppercase tracking-widest text-muted-foreground/70">{t('settings.editProfile')}</h4>
+                            <div className="space-y-3">
+                                <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+                                    <DialogTrigger asChild>
+                                        <Button variant="outline" className="w-full justify-start">
+                                            <User className="mr-2 h-4 w-4" />
+                                            {t('settings.editProfile')}
+                                        </Button>
+                                    </DialogTrigger>
+                                    {userProfile && <EditProfileDialog userProfile={userProfile} onOpenChange={setIsEditDialogOpen} />}
+                                </Dialog>
+                                <p className="text-xs text-muted-foreground px-1 leading-relaxed">
+                                    {t('settings.editProfileDescription')}
+                                </p>
+                            </div>
+
+                            <Separator className="my-4 opacity-50" />
+
+                            <div className="space-y-3">
+                                <Label htmlFor="language-select" className="text-xs font-bold uppercase tracking-widest text-muted-foreground/70">{t('settings.language')}</Label>
+                                <Select value={lang} onValueChange={setLanguage}>
+                                    <SelectTrigger id="language-select" className="w-full bg-muted/30 border-none">
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="en">English</SelectItem>
+                                        <SelectItem value="bg">Български</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                                <p className="text-xs text-muted-foreground px-1">
+                                    {t('settings.languageDescription')}
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Security Settings */}
+                        <div className="space-y-4">
+                            <h4 className="text-sm font-bold uppercase tracking-widest text-muted-foreground/70">{t('security.title')}</h4>
+                            <div className="space-y-3">
+                                <Button variant="outline" className="w-full justify-start border-destructive/20 hover:bg-destructive/5 hover:text-destructive transition-colors" onClick={handlePasswordReset}>
+                                    <KeyRound className="mr-2 h-4 w-4"/>
+                                    {t('security.requestPasswordReset')}
+                                </Button>
+                                <p className="text-xs text-muted-foreground px-1 leading-relaxed">
+                                    {t('security.requestPasswordResetDescription')}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-
 export default function ProfilePage() {
     return (
         <Suspense fallback={
             <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
-                <Loader2 className="animate-spin h-10 w-10" />
+                <Loader2 className="animate-spin h-10 w-10 text-primary" />
             </div>
         }>
             <ProfilePageContent />
         </Suspense>
-    );
+    )
 }

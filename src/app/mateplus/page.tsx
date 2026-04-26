@@ -2,7 +2,7 @@
 
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUserRole } from '@/hooks/useUserRole';
-import { Loader2, Crown, AlertTriangle, BrainCircuit, Activity, GitCommitHorizontal, CircleDot, Scaling, Droplets, Barcode, Eye } from 'lucide-react';
+import { Loader2, Crown, AlertTriangle, BrainCircuit, Activity, GitCommitHorizontal, CircleDot, Scaling, Droplets, Barcode, Eye, RotateCw, Thermometer, Zap } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import Link from 'next/link';
@@ -39,6 +39,26 @@ const premiumTools = [
         name: 'power-factor',
         href: '/tools/power-factor',
         icon: Scaling,
+    },
+    {
+        name: 'bearing-life',
+        href: '/tools/bearing-life',
+        icon: RotateCw,
+    },
+    {
+        name: 'thermal-expansion',
+        href: '/tools/thermal-expansion',
+        icon: Thermometer,
+    },
+    {
+        name: 'cable-sizing',
+        href: '/tools/cable-sizing',
+        icon: Zap,
+    },
+    {
+        name: 'pump-flow',
+        href: '/tools/pump-flow',
+        icon: Droplets,
     },
 ]
 

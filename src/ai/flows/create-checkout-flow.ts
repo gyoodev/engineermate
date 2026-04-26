@@ -32,14 +32,17 @@ export type CreatePayPalOrderOutput = z.infer<typeof CreatePayPalOrderOutputSche
 function getPayPalClient() {
   const clientId = process.env.PAYPAL_CLIENT_ID;
   const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
+  const paypalEnv = process.env.PAYPAL_ENVIRONMENT || 'live';
 
   if (!clientId || !clientSecret) {
     console.error("CRITICAL: PayPal client ID or secret is not configured.");
     throw new Error('PayPal client ID or secret is not configured.');
   }
   
-  // Use LiveEnvironment for production transactions.
-  const environment = new paypal.core.LiveEnvironment(clientId, clientSecret);
+  const environment = paypalEnv === 'sandbox'
+    ? new paypal.core.SandboxEnvironment(clientId, clientSecret)
+    : new paypal.core.LiveEnvironment(clientId, clientSecret);
+    
   return new paypal.core.PayPalHttpClient(environment);
 }
 

@@ -2,6 +2,9 @@
 {
     "title": "Mate+ Access",
     "description": "Unlock premium features to supercharge your engineering workflow.",
+    "discountBadge": "Special Offer",
+    "mostPopularBadge": "Most Popular",
+    "planDescription": "Get full access to all advanced tools",
     "notLoggedIn": {
         "title": "Please Log In",
         "description": "You need to be logged in to purchase or manage your access.",
@@ -24,16 +27,17 @@
         "purchaseButton": "Purchase 1 Month Access",
         "month": "one-time"
     },
-    "features": {
-        "predictive-maintenance": "AI Predictive Failure Analysis",
-        "part-recognizer": "AI Part Recognizer",
-        "barcode-scanner": "Barcode Part Scanner & Inventory",
-        "vibration-analysis": "Advanced Vibration Analysis",
-        "shaft-alignment": "Shaft Alignment Calculator",
-        "power-factor": "Power Factor Correction Calculator",
-        "all-calculators": "Access to ALL Calculators",
-        "ad-free": "Ad-Free Experience"
-    },
+    "features": [
+        "AI Predictive Failure Analysis",
+        "AI Part Recognizer",
+        "Barcode Part Scanner & Inventory",
+        "Advanced Vibration Analysis",
+        "Shaft Alignment Calculator",
+        "Power Factor Correction Calculator",
+        "Access to ALL Calculators",
+        "Ad-Free Experience",
+        "Priority Support"
+    ],
     "success": {
         "title": "Payment Successful!",
         "description": "Thank you! Your Mate+ plan has now been activated.",

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -12,9 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Droplets, ChevronsRight, Crown, Loader2, AlertTriangle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
-import Link from 'next/link';
+import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
 
 const formSchema = z.object({
   flowRate: z.coerce.number().positive(),
@@ -55,94 +54,96 @@ export default function PumpFlowPage() {
         <PageHeaderDescription>{t('pumpFlow.description')}</PageHeaderDescription>
       </PageHeader>
 
-      <Card>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <CardHeader>
-              <CardTitle>{t('inputParameters')}</CardTitle>
-            </CardHeader>
-            <CardContent className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <FormField
-                control={form.control}
-                name="flowRate"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('pumpFlow.flowRate')}</FormLabel>
-                    <FormControl>
-                      <Input type="number" placeholder="e.g., 100" {...field} value={field.value ?? ''} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
+      <PremiumFeatureGuard>
+        <Card>
+            <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)}>
+                <CardHeader>
+                <CardTitle>{t('inputParameters')}</CardTitle>
+                </CardHeader>
+                <CardContent className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <FormField
+                    control={form.control}
+                    name="flowRate"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>{t('pumpFlow.flowRate')}</FormLabel>
+                        <FormControl>
+                        <Input type="number" placeholder="e.g., 100" {...field} value={field.value ?? ''} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="head"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>{t('pumpFlow.head')}</FormLabel>
+                        <FormControl>
+                        <Input type="number" placeholder="e.g., 50" {...field} value={field.value ?? ''} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="fluidDensity"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>{t('pumpFlow.fluidDensity')}</FormLabel>
+                        <FormControl>
+                        <Input type="number" placeholder="e.g., 1000" {...field} value={field.value ?? ''} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="pumpEfficiency"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>{t('pumpFlow.pumpEfficiency')}</FormLabel>
+                        <FormControl>
+                        <Input type="number" placeholder="e.g., 75" {...field} value={field.value ?? ''} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                </CardContent>
+                <CardFooter className="flex-col items-start gap-4">
+                <Button type="submit">{t('calculate')}</Button>
+                {result && (
+                    <Card className="w-full bg-muted/50">
+                    <CardHeader>
+                        <CardTitle>{t('result')}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="grid sm:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                            <h3 className="font-semibold">{t('pumpFlow.waterHorsepower')}</h3>
+                            <p className="text-2xl font-bold text-primary">{result.waterHP.toFixed(2)} kW</p>
+                        </div>
+                        <div className="space-y-2">
+                            <h3 className="font-semibold">{t('pumpFlow.brakeHorsepower')}</h3>
+                            <p className="text-2xl font-bold text-primary">{result.brakeHP.toFixed(2)} kW</p>
+                        </div>
+                    </CardContent>
+                    </Card>
                 )}
-              />
-              <FormField
-                control={form.control}
-                name="head"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('pumpFlow.head')}</FormLabel>
-                    <FormControl>
-                      <Input type="number" placeholder="e.g., 50" {...field} value={field.value ?? ''} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="fluidDensity"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('pumpFlow.fluidDensity')}</FormLabel>
-                    <FormControl>
-                      <Input type="number" placeholder="e.g., 1000" {...field} value={field.value ?? ''} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="pumpEfficiency"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('pumpFlow.pumpEfficiency')}</FormLabel>
-                    <FormControl>
-                      <Input type="number" placeholder="e.g., 75" {...field} value={field.value ?? ''} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </CardContent>
-            <CardFooter className="flex-col items-start gap-4">
-              <Button type="submit">{t('calculate')}</Button>
-              {result && (
-                <Card className="w-full bg-muted/50">
-                  <CardHeader>
-                    <CardTitle>{t('result')}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="grid sm:grid-cols-2 gap-4">
-                     <div className="space-y-2">
-                        <h3 className="font-semibold">{t('pumpFlow.waterHorsepower')}</h3>
-                        <p className="text-2xl font-bold text-primary">{result.waterHP.toFixed(2)} kW</p>
-                     </div>
-                      <div className="space-y-2">
-                        <h3 className="font-semibold">{t('pumpFlow.brakeHorsepower')}</h3>
-                        <p className="text-2xl font-bold text-primary">{result.brakeHP.toFixed(2)} kW</p>
-                     </div>
-                  </CardContent>
-                </Card>
-              )}
-              <Alert>
-                  <AlertTriangle className="h-4 w-4" />
-                  <AlertTitle>{t('disclaimer')}</AlertTitle>
-                  <AlertDescription>{t('pumpFlow.disclaimer')}</AlertDescription>
-                </Alert>
-            </CardFooter>
-          </form>
-        </Form>
-      </Card>
+                <Alert>
+                    <AlertTriangle className="h-4 w-4" />
+                    <AlertTitle>{t('disclaimer')}</AlertTitle>
+                    <AlertDescription>{t('pumpFlow.disclaimer')}</AlertDescription>
+                    </Alert>
+                </CardFooter>
+            </form>
+            </Form>
+        </Card>
+      </PremiumFeatureGuard>
     </div>
   );
 }

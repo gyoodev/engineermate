@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -13,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Cable, ChevronsRight, AlertTriangle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
 
 
 // Simplified AWG data (Ohms per 1000 ft at 75°C)
@@ -82,114 +84,116 @@ export default function CableSizingPage() {
         <PageHeaderDescription>{t('cableSizing.description')}</PageHeaderDescription>
       </PageHeader>
 
-      <Card>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <CardHeader>
-              <CardTitle>{t('inputParameters')}</CardTitle>
-            </CardHeader>
-            <CardContent className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              <FormField
-                control={form.control}
-                name="voltage"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('cableSizing.voltage')}</FormLabel>
-                    <FormControl>
-                      <Input type="number" placeholder="e.g., 240" {...field} value={field.value ?? ''} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
+      <PremiumFeatureGuard>
+        <Card>
+            <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)}>
+                <CardHeader>
+                <CardTitle>{t('inputParameters')}</CardTitle>
+                </CardHeader>
+                <CardContent className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <FormField
+                    control={form.control}
+                    name="voltage"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>{t('cableSizing.voltage')}</FormLabel>
+                        <FormControl>
+                        <Input type="number" placeholder="e.g., 240" {...field} value={field.value ?? ''} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="current"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>{t('cableSizing.current')}</FormLabel>
+                        <FormControl>
+                        <Input type="number" placeholder="e.g., 20" {...field} value={field.value ?? ''} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="distance"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>{t('cableSizing.distance')}</FormLabel>
+                        <FormControl>
+                        <Input type="number" placeholder="e.g., 100" {...field} value={field.value ?? ''} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="voltageDropPercentage"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>{t('cableSizing.voltageDrop')}</FormLabel>
+                        <FormControl>
+                        <Input type="number" placeholder="e.g., 3" {...field} value={field.value ?? ''} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="phase"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>{t('cableSizing.phase')}</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                            <SelectTrigger>
+                            <SelectValue placeholder="Select phase" />
+                            </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            <SelectItem value="single">{t('cableSizing.singlePhase')}</SelectItem>
+                            <SelectItem value="three">{t('cableSizing.threePhase')}</SelectItem>
+                        </SelectContent>
+                        </Select>
+                    </FormItem>
+                    )}
+                />
+                </CardContent>
+                <CardFooter className="flex-col items-start gap-4">
+                <Button type="submit">{t('calculate')}</Button>
+                {result && (
+                    <Card className="w-full bg-muted/50">
+                    <CardHeader>
+                        <CardTitle>{t('result')}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                        <p className="text-2xl font-bold flex items-center">
+                        {t('cableSizing.requiredSize')}
+                        <ChevronsRight className="w-6 h-6 mx-2" />
+                        <span className="text-primary">{result.awg} AWG</span>
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                            {t('cableSizing.actualVoltageDrop')}: {result.actualVoltageDrop.toFixed(2)}V ({((result.actualVoltageDrop / form.getValues('voltage')) * 100).toFixed(2)}%)
+                        </p>
+                    </CardContent>
+                    </Card>
                 )}
-              />
-              <FormField
-                control={form.control}
-                name="current"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('cableSizing.current')}</FormLabel>
-                    <FormControl>
-                      <Input type="number" placeholder="e.g., 20" {...field} value={field.value ?? ''} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="distance"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('cableSizing.distance')}</FormLabel>
-                    <FormControl>
-                      <Input type="number" placeholder="e.g., 100" {...field} value={field.value ?? ''} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="voltageDropPercentage"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('cableSizing.voltageDrop')}</FormLabel>
-                    <FormControl>
-                      <Input type="number" placeholder="e.g., 3" {...field} value={field.value ?? ''} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="phase"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('cableSizing.phase')}</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select phase" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="single">{t('cableSizing.singlePhase')}</SelectItem>
-                        <SelectItem value="three">{t('cableSizing.threePhase')}</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </FormItem>
-                )}
-              />
-            </CardContent>
-            <CardFooter className="flex-col items-start gap-4">
-              <Button type="submit">{t('calculate')}</Button>
-              {result && (
-                <Card className="w-full bg-muted/50">
-                  <CardHeader>
-                    <CardTitle>{t('result')}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2">
-                    <p className="text-2xl font-bold flex items-center">
-                      {t('cableSizing.requiredSize')}
-                      <ChevronsRight className="w-6 h-6 mx-2" />
-                      <span className="text-primary">{result.awg} AWG</span>
-                    </p>
-                     <p className="text-sm text-muted-foreground">
-                        {t('cableSizing.actualVoltageDrop')}: {result.actualVoltageDrop.toFixed(2)}V ({((result.actualVoltageDrop / form.getValues('voltage')) * 100).toFixed(2)}%)
-                     </p>
-                  </CardContent>
-                </Card>
-              )}
-               <Alert>
-                  <AlertTriangle className="h-4 w-4" />
-                  <AlertTitle>{t('disclaimer')}</AlertTitle>
-                  <AlertDescription>{t('cableSizing.disclaimer')}</AlertDescription>
-                </Alert>
-            </CardFooter>
-          </form>
-        </Form>
-      </Card>
+                <Alert>
+                    <AlertTriangle className="h-4 w-4" />
+                    <AlertTitle>{t('disclaimer')}</AlertTitle>
+                    <AlertDescription>{t('cableSizing.disclaimer')}</AlertDescription>
+                    </Alert>
+                </CardFooter>
+            </form>
+            </Form>
+        </Card>
+      </PremiumFeatureGuard>
     </div>
   );
 }

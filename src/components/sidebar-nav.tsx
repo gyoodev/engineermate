@@ -118,21 +118,19 @@ export function SidebarNav() {
         </CollapsibleContent>
       </Collapsible>
 
-      {isPremiumUser && (
-        <SidebarMenuItem>
-          <SidebarMenuButton
-            asChild
-            isActive={pathname.startsWith('/mateplus')}
-            tooltip={t('sidebar.mateplus')}
-            onClick={handleLinkClick}
-          >
-            <Link href="/mateplus">
-              <Crown />
-              <span>{t('sidebar.mateplus')}</span>
-            </Link>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
-      )}
+      <SidebarMenuItem>
+        <SidebarMenuButton
+          asChild
+          isActive={pathname.startsWith('/mateplus')}
+          tooltip={t('sidebar.mateplus')}
+          onClick={handleLinkClick}
+        >
+          <Link href="/mateplus">
+            <Crown className={isPremiumUser ? "text-role-mateplus" : ""} />
+            <span>{t('sidebar.mateplus')}</span>
+          </Link>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
 
       <SidebarMenuItem>
         <SidebarMenuButton

@@ -13,7 +13,10 @@
         "title": "My Subscription",
         "currentPlan": "Your current plan: {{plan}}",
         "upgrade": "Upgrade to Mate+",
-        "manage": "Manage Subscription"
+        "manage": "Manage Subscription",
+        "remaining": "left",
+        "day": "day",
+        "days": "days"
     },
     "settings": {
         "title": "Settings",
@@ -50,5 +53,12 @@
     "uidCopied": {
         "title": "UID Copied",
         "description": "Your user ID has been copied to the clipboard."
+    },
+    "payments": {
+        "title": "Payment History",
+        "noPayments": "No payment history found.",
+        "amount": "Amount",
+        "status": "Status",
+        "date": "Date"
     }
 }

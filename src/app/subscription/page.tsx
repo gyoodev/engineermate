@@ -12,16 +12,22 @@ import { useRouter } from 'next/navigation';
 
 function SubscriptionPageContent() {
   const { t } = useTranslation('subscription');
-  const { user } = useAuth();
+  const { user } = useUser();
   const { toast } = useToast();
   const router = useRouter();
+  const firestore = useFirestore();
   const [isClient, setIsClient] = useState(false);
+
+  const settingsRef = useMemoFirebase(() => firestore ? doc(firestore, 'app_settings', 'general') : null, [firestore]);
+  const { data: settings, isLoading: isLoadingSettings } = useDoc(settingsRef);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
 
-  const price = 10.00; // Default price
+  const price = settings?.matePlusDiscountPrice > 0 
+    ? settings.matePlusDiscountPrice 
+    : (settings?.matePlusPrice || 10.00);
 
   const createOrder = async () => {
     if (!user) {
@@ -85,7 +91,15 @@ function SubscriptionPageContent() {
     }, 3000);
   };
 
-  if (!isClient) return null;
+  if (!isClient || isLoadingSettings) {
+    return (
+        <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
+            <Loader2 className="animate-spin h-10 w-10" />
+        </div>
+    );
+  }
+
+  const isDiscounted = settings?.matePlusDiscountPrice > 0;
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -100,29 +114,34 @@ function SubscriptionPageContent() {
         <div className="max-w-md mx-auto mt-8">
             <Card className="border-primary shadow-lg relative overflow-hidden">
                 <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-4 py-1 rounded-bl-lg text-sm font-medium">
-                    Most Popular
+                    {isDiscounted ? t('discountBadge') || 'Special Offer' : t('mostPopularBadge') || 'Most Popular'}
                 </div>
                 <CardHeader>
                     <CardTitle className="text-2xl flex items-center gap-2">
                         <Crown className="w-6 h-6 text-role-mateplus" />
                         Mate+ Plan
                     </CardTitle>
-                    <CardDescription>Get full access to all advanced tools</CardDescription>
+                    <CardDescription>{t('planDescription') || 'Get full access to all advanced tools'}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                    <div className="flex items-baseline gap-1">
-                        <span className="text-4xl font-bold">€10</span>
+                    <div className="flex items-baseline gap-2">
+                        <span className="text-4xl font-bold">€{price}</span>
+                        {isDiscounted && (
+                            <span className="text-xl text-muted-foreground line-through decoration-destructive/50">
+                                €{settings?.matePlusPrice}
+                            </span>
+                        )}
                         <span className="text-muted-foreground font-medium">/ month</span>
                     </div>
 
                     <ul className="space-y-3 text-sm">
-                        {[
+                        {(t('features', { returnObjects: true }) as string[] || [
                             'Access to Predictive Maintenance',
                             'Unlimited Barcode & Part Recognition',
                             'Advanced Vibration Analysis',
                             'Shaft Alignment Tools',
                             'Priority Support',
-                        ].map((feature, i) => (
+                        ]).map((feature, i) => (
                             <li key={i} className="flex items-center gap-3">
                                 <CheckCircle2 className="w-5 h-5 text-primary" />
                                 <span>{feature}</span>

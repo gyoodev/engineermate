@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Thermometer } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
+import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
 
 const materialCoefficients: Record<string, number> = {
   steel: 12e-6,
@@ -66,83 +67,85 @@ export default function ThermalExpansionPage() {
         <PageHeaderDescription>{t('thermalExpansion.description')}</PageHeaderDescription>
       </PageHeader>
 
-      <Card>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <CardHeader>
-              <CardTitle>{t('inputParameters')}</CardTitle>
-            </CardHeader>
-            <CardContent className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <FormField
-                control={form.control}
-                name="initialLength"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('thermalExpansion.initialLength')}</FormLabel>
-                    <FormControl><Input type="number" {...field} /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="tempChange"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('thermalExpansion.tempChange')}</FormLabel>
-                    <FormControl><Input type="number" {...field} /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="material"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('thermalExpansion.material')}</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
-                        <SelectContent>
-                            <SelectItem value="steel">{t('thermalExpansion.materials.steel')}</SelectItem>
-                            <SelectItem value="aluminum">{t('thermalExpansion.materials.aluminum')}</SelectItem>
-                            <SelectItem value="copper">{t('thermalExpansion.materials.copper')}</SelectItem>
-                            <SelectItem value="custom">Custom</SelectItem>
-                        </SelectContent>
-                    </Select>
-                  </FormItem>
-                )}
-              />
-              {selectedMaterial === 'custom' && (
+      <PremiumFeatureGuard>
+        <Card>
+            <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)}>
+                <CardHeader>
+                <CardTitle>{t('inputParameters')}</CardTitle>
+                </CardHeader>
+                <CardContent className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <FormField
-                  control={form.control}
-                  name="customCoefficient"
-                  render={({ field }) => (
+                    control={form.control}
+                    name="initialLength"
+                    render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('thermalExpansion.customCoefficient')}</FormLabel>
-                      <FormControl><Input type="number" step="any" placeholder="e.g., 1.2e-5" {...field} /></FormControl>
-                      <FormMessage />
+                        <FormLabel>{t('thermalExpansion.initialLength')}</FormLabel>
+                        <FormControl><Input type="number" {...field} /></FormControl>
+                        <FormMessage />
                     </FormItem>
-                  )}
+                    )}
                 />
-              )}
-            </CardContent>
-            <CardFooter className="flex-col items-start gap-4">
-              <Button type="submit">{t('calculate')}</Button>
-              {result !== null && (
-                <Card className="w-full bg-muted/50">
-                  <CardHeader>
-                    <CardTitle>{t('thermalExpansion.changeInLength')}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-2xl font-bold text-primary">{result.toExponential(4)}</p>
-                  </CardContent>
-                </Card>
-              )}
-            </CardFooter>
-          </form>
-        </Form>
-      </Card>
+                <FormField
+                    control={form.control}
+                    name="tempChange"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>{t('thermalExpansion.tempChange')}</FormLabel>
+                        <FormControl><Input type="number" {...field} /></FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="material"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>{t('thermalExpansion.material')}</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
+                            <SelectContent>
+                                <SelectItem value="steel">{t('thermalExpansion.materials.steel')}</SelectItem>
+                                <SelectItem value="aluminum">{t('thermalExpansion.materials.aluminum')}</SelectItem>
+                                <SelectItem value="copper">{t('thermalExpansion.materials.copper')}</SelectItem>
+                                <SelectItem value="custom">Custom</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </FormItem>
+                    )}
+                />
+                {selectedMaterial === 'custom' && (
+                    <FormField
+                    control={form.control}
+                    name="customCoefficient"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>{t('thermalExpansion.customCoefficient')}</FormLabel>
+                        <FormControl><Input type="number" step="any" placeholder="e.g., 1.2e-5" {...field} /></FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                )}
+                </CardContent>
+                <CardFooter className="flex-col items-start gap-4">
+                <Button type="submit">{t('calculate')}</Button>
+                {result !== null && (
+                    <Card className="w-full bg-muted/50">
+                    <CardHeader>
+                        <CardTitle>{t('thermalExpansion.changeInLength')}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-2xl font-bold text-primary">{result.toExponential(4)}</p>
+                    </CardContent>
+                    </Card>
+                )}
+                </CardFooter>
+            </form>
+            </Form>
+        </Card>
+      </PremiumFeatureGuard>
     </div>
   );
 }
