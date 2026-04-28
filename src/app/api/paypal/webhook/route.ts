@@ -54,6 +54,18 @@ async function handlePaymentSuccess(orderId: string, captureId: string, customId
       gateway: 'paypal',
       createdDate: adminDb.FieldValue.serverTimestamp(),
     });
+
+    // 3. Create a record in the 'subscriptions' collection
+    const subscriptionRef = adminDb.collection('subscriptions').doc(); // Auto-ID
+    transaction.set(subscriptionRef, {
+      userId: userId,
+      status: 'active',
+      planId: 'mate_plus_monthly',
+      startDate: adminDb.FieldValue.serverTimestamp(),
+      endDate: subscriptionEndDate,
+      createdDate: adminDb.FieldValue.serverTimestamp(),
+      paymentId: captureId
+    });
   });
 
   console.log(`Successfully processed PayPal payment for user ${userId}. Capture ID: ${captureId}`);

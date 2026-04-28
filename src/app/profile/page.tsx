@@ -77,6 +77,11 @@ function ProfilePageContent() {
   , [user, firestore]);
   const { data: userPayments, isLoading: paymentsLoading } = useCollection(userPaymentsQuery);
 
+  const userSubscriptionsQuery = useMemoFirebase(() => 
+    (user && firestore) ? query(collection(firestore, 'subscriptions'), where('userId', '==', user.uid), orderBy('endDate', 'desc')) : null
+  , [user, firestore]);
+  const { data: userSubscriptions, isLoading: subscriptionsLoading } = useCollection(userSubscriptionsQuery);
+
   const handleCopyUid = () => {
     if (user?.uid) {
       navigator.clipboard.writeText(user.uid);
@@ -105,7 +110,7 @@ function ProfilePageContent() {
     }
   };
   
-  if (isUserLoading || isRoleLoading || isTranslationsLoading || isLangLoading) {
+  if (isUserLoading || isRoleLoading || isTranslationsLoading || isLangLoading || subscriptionsLoading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
         <Loader2 className="animate-spin h-10 w-10 text-primary" />
@@ -139,6 +144,11 @@ function ProfilePageContent() {
   };
 
   const remainingDays = getRemainingDays();
+  
+  // Check if there's an active subscription in the subscriptions collection
+  const activeSubscription = userSubscriptions?.find(s => s.status === 'active' && (s.endDate instanceof Timestamp ? s.endDate.toDate() > new Date() : new Date(s.endDate.seconds * 1000) > new Date()));
+  const hasActiveSubscription = !!activeSubscription || isPremium;
+
   const totalDays = 30; // Assuming monthly plan
   const progressValue = remainingDays !== null ? (remainingDays / totalDays) * 100 : 0;
 
@@ -223,23 +233,23 @@ function ProfilePageContent() {
             {/* Subscription Card */}
             <Card className={cn(
                 "border-none shadow-xl relative overflow-hidden",
-                isPremium ? "bg-gradient-to-br from-role-mateplus/10 to-card" : "bg-card"
+                hasActiveSubscription ? "bg-gradient-to-br from-role-mateplus/10 to-card" : "bg-card"
             )}>
-                {isPremium && <div className="absolute top-0 right-0 p-4 opacity-10"><Crown className="w-16 h-16" /></div>}
+                {hasActiveSubscription && <div className="absolute top-0 right-0 p-4 opacity-10"><Crown className="w-16 h-16" /></div>}
                 <CardHeader>
                     <CardTitle className="text-xl flex items-center gap-2">
-                        <Crown className={cn("h-5 w-5", isPremium ? "text-role-mateplus" : "text-muted-foreground")} />
+                        <Crown className={cn("h-5 w-5", hasActiveSubscription ? "text-role-mateplus" : "text-muted-foreground")} />
                         {t('subscription.title')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <div className="space-y-2">
                         <div className="flex justify-between items-end">
-                            <Badge variant={isPremium ? "default" : "secondary"} className={cn(
+                            <Badge variant={hasActiveSubscription ? "default" : "secondary"} className={cn(
                                 "px-3",
-                                isPremium && "bg-role-mateplus text-white hover:bg-role-mateplus/90"
+                                hasActiveSubscription && "bg-role-mateplus text-white hover:bg-role-mateplus/90"
                             )}>
-                                {isPremium ? roleNameMap['mate+'] : roleNameMap['user']}
+                                {hasActiveSubscription ? (roleNameMap['mate+'] || 'Mate+') : (roleNameMap['user'] || 'User')}
                             </Badge>
                             {isPremium && remainingDays !== null && (
                                 <span className="text-sm font-medium">

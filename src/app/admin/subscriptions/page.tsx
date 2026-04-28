@@ -129,9 +129,9 @@ function UserTable({ users, isLoading, onEdit }: { users: any[], isLoading: bool
     expired: 'destructive',
   };
 
-  const getStatus = (user: any) => {
-      if(user.roleId !== 'mate+') return 'N/A';
-      if(user.subscriptionEndDate && user.subscriptionEndDate.toDate() < new Date()) {
+  const getStatus = (sub: any) => {
+      if(sub.status !== 'active') return sub.status;
+      if(sub.endDate && sub.endDate.toDate() < new Date()) {
           return 'expired';
       }
       return 'active';
@@ -151,15 +151,15 @@ function UserTable({ users, isLoading, onEdit }: { users: any[], isLoading: bool
         {isLoading ? (
           <TableRow><TableCell colSpan={4} className="h-24 text-center"><Loader2 className="animate-spin" /></TableCell></TableRow>
         ) : users && users.length > 0 ? (
-          users.map((user: any) => (
-            <TableRow key={user.id}>
+          users.map((sub: any) => (
+            <TableRow key={sub.id}>
               <TableCell className="font-medium">
-                  <UserCell userId={user.id} />
+                  <UserCell userId={sub.userId} />
               </TableCell>
-              <TableCell><Badge variant={statusVariantMap[getStatus(user)] || 'secondary'}>{t(`subscriptions.statuses.${getStatus(user)}`)}</Badge></TableCell>
-              <TableCell>{user.subscriptionEndDate ? format(user.subscriptionEndDate.toDate(), "PPP") : '-'}</TableCell>
+              <TableCell><Badge variant={statusVariantMap[getStatus(sub)] || 'secondary'}>{t(`subscriptions.statuses.${getStatus(sub)}`)}</Badge></TableCell>
+              <TableCell>{sub.endDate ? format(sub.endDate.toDate(), "PPP") : '-'}</TableCell>
               <TableCell className="text-right">
-                <Button variant="ghost" size="sm" onClick={() => onEdit(user)}>
+                <Button variant="ghost" size="sm" onClick={() => onEdit(sub)}>
                     Edit
                 </Button>
               </TableCell>
@@ -190,7 +190,7 @@ export default function AdminSubscriptionsPage() {
   
   const subsQuery = useMemoFirebase(() => {
     if (!firestore || !isAdmin) return null;
-    return query(collection(firestore, 'users'), where('roleId', '==', 'mate+'));
+    return query(collection(firestore, 'subscriptions'), orderBy('endDate', 'desc'));
   }, [firestore, isAdmin]);
 
   const { data: subscribedUsers, isLoading: subsLoading, error } = useCollection(subsQuery);

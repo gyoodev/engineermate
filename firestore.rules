@@ -194,26 +194,35 @@ service cloud.firestore {
        * @description Rules for payments.
        * @path /payments/{paymentId}
        */
-      match /payments/{paymentId} {
-        allow get: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
-        allow list: if (isSignedIn() && request.query.userId == request.auth.uid) || isAdmin();
-        allow create: if isAdmin();
-        allow update: if isAdmin();
-        allow delete: if false;
-      }
+        match /payments/{paymentId} {
+          allow get: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
+
+          allow list: if isSignedIn() &&
+                       request.auth.uid != null &&
+                       resource.data.userId == request.auth.uid;
+
+          allow create: if isAdmin();
+          allow update: if isAdmin();
+          allow delete: if false;
+        }
 
       /**
        * @description Rules for subscriptions.
        * @path /subscriptions/{subscriptionId}
        */
-      match /subscriptions/{subscriptionId} {
-        allow get: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
-        allow list: if (isSignedIn() && request.query.userId == request.auth.uid) || isAdmin();
-        allow create: if isAdmin();
-        allow update: if (isExistingOwner(resource.data.userId)) || isAdmin();
-        allow delete: if false;
-      }
-      
+        match /subscriptions/{subscriptionId} {
+          allow get: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
+
+          allow list: if isSignedIn() &&
+                       request.auth.uid != null &&
+                       resource.data.userId == request.auth.uid;
+
+          allow create: if isAdmin();
+
+          allow update: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
+
+          allow delete: if false;
+        }
     /**
      * @description Rules for user and guest sessions.
      * @path /sessions/{sessionId}
