@@ -13,7 +13,7 @@ const LanguageContext = React.createContext<{
 } | undefined>(undefined);
 
 const loadedTranslations: { [key: string]: any } = {};
-const loadingPromises: { [key: string]: Promise<any> } = {};
+const loadingPromises: { [key: string]: Promise<any> | undefined } = {};
 
 async function loadTranslations(lang: string, namespace: string) {
   const key = `${lang}-${namespace}`;

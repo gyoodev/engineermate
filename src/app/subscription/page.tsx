@@ -108,7 +108,8 @@ function SubscriptionPageContent() {
     'Priority Support',
   ];
 
-  const features = t('features', { returnObjects: true });
+  const isDiscounted = settings?.matePlusDiscountPrice > 0;
+  const features = t('features');
   const featuresList = Array.isArray(features) ? (features as string[]) : defaultFeatures;
 
   return (
