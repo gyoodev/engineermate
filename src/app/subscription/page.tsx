@@ -12,7 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 
 function SubscriptionPageContent() {
-  const { t } = useTranslation('subscription');
+  const { t, isLoading: isTranslationsLoading } = useTranslation('subscription');
   const { user } = useUser();
   const { toast } = useToast();
   const router = useRouter();
@@ -92,7 +92,7 @@ function SubscriptionPageContent() {
     }, 3000);
   };
 
-  if (!isClient || isLoadingSettings) {
+  if (!isClient || isLoadingSettings || isTranslationsLoading) {
     return (
         <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
             <Loader2 className="animate-spin h-10 w-10" />
@@ -100,7 +100,16 @@ function SubscriptionPageContent() {
     );
   }
 
-  const isDiscounted = settings?.matePlusDiscountPrice > 0;
+  const defaultFeatures = [
+    'Access to Predictive Maintenance',
+    'Unlimited Barcode & Part Recognition',
+    'Advanced Vibration Analysis',
+    'Shaft Alignment Tools',
+    'Priority Support',
+  ];
+
+  const features = t('features', { returnObjects: true });
+  const featuresList = Array.isArray(features) ? (features as string[]) : defaultFeatures;
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -136,13 +145,7 @@ function SubscriptionPageContent() {
                     </div>
 
                     <ul className="space-y-3 text-sm">
-                        {(t('features', { returnObjects: true }) as string[] || [
-                            'Access to Predictive Maintenance',
-                            'Unlimited Barcode & Part Recognition',
-                            'Advanced Vibration Analysis',
-                            'Shaft Alignment Tools',
-                            'Priority Support',
-                        ]).map((feature, i) => (
+                        {featuresList.map((feature, i) => (
                             <li key={i} className="flex items-center gap-3">
                                 <CheckCircle2 className="w-5 h-5 text-primary" />
                                 <span>{feature}</span>

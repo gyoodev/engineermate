@@ -140,7 +140,7 @@ export function useTranslation(namespace: string) {
     }, [lang, namespace, isInitialLoading]);
     
     const t = React.useCallback((key: string, options?: { [key: string]: string | number }) => {
-        if (isLoading) return '...'; 
+        if (isLoading) return undefined; 
 
         const keyParts = key.split('.');
         

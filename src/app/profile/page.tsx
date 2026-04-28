@@ -342,14 +342,14 @@ function ProfilePageContent() {
                                         <div key={payment.id} className="flex items-center justify-between p-3 rounded-xl border bg-muted/30">
                                             <div className="space-y-0.5">
                                                 <p className="text-sm font-bold">
-                                                    {(payment.amount / 100).toFixed(2)} {payment.currency.toUpperCase()}
+                                                    {payment.amount ? (payment.amount / 100).toFixed(2) : '0.00'} {(payment.currency || 'EUR').toUpperCase()}
                                                 </p>
                                                 <p className="text-[10px] text-muted-foreground">
                                                     {payment.createdDate ? new Date(payment.createdDate.seconds * 1000).toLocaleDateString() : ''}
                                                 </p>
                                             </div>
                                             <Badge variant={payment.status === 'succeeded' ? 'default' : 'secondary'} className="text-[9px] uppercase font-bold tracking-tight">
-                                                {payment.status}
+                                                {payment.status || 'unknown'}
                                             </Badge>
                                         </div>
                                     ))}
