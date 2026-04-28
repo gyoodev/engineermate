@@ -116,9 +116,9 @@ function ProfilePageContent() {
   if (!user || !userProfile) {
     return (
        <div className="container mx-auto px-4 py-8 text-center">
-        <p className="mb-4">{t('notLoggedIn')}</p>
+        <p className="mb-4">{t('notLoggedIn') || 'You are not logged in.'}</p>
         <Link href="/login">
-            <Button>{t('login')}</Button>
+            <Button>{t('login') || 'Log In'}</Button>
         </Link>
       </div>
     );
@@ -201,20 +201,20 @@ function ProfilePageContent() {
               <CardContent className="pt-6">
                 <div className="grid grid-cols-2 gap-4 text-xs">
                     <div className="space-y-1">
-                        <p className="text-muted-foreground uppercase tracking-wider font-bold">{t('workplace')}</p>
+                        <p className="text-muted-foreground uppercase tracking-wider font-bold">{t('workplace') || 'Workplace'}</p>
                         <p className="font-medium text-sm">{userProfile.workplace || 'N/A'}</p>
                     </div>
                     <div className="space-y-1">
-                        <p className="text-muted-foreground uppercase tracking-wider font-bold">{t('jobType')}</p>
-                        <p className="font-medium text-sm">{userProfile.jobType}</p>
+                        <p className="text-muted-foreground uppercase tracking-wider font-bold">{t('jobType') || 'Job Type'}</p>
+                        <p className="font-medium text-sm">{userProfile.jobType || 'N/A'}</p>
                     </div>
                     <div className="space-y-1">
-                        <p className="text-muted-foreground uppercase tracking-wider font-bold">{t('areaOfExpertise')}</p>
-                        <p className="font-medium text-sm">{userProfile.area}</p>
+                        <p className="text-muted-foreground uppercase tracking-wider font-bold">{t('areaOfExpertise') || 'Expertise'}</p>
+                        <p className="font-medium text-sm">{userProfile.area || 'N/A'}</p>
                     </div>
                     <div className="space-y-1">
-                        <p className="text-muted-foreground uppercase tracking-wider font-bold">{t('country')}</p>
-                        <p className="font-medium text-sm">{userProfile.country}</p>
+                        <p className="text-muted-foreground uppercase tracking-wider font-bold">{t('country') || 'Country'}</p>
+                        <p className="font-medium text-sm">{userProfile.country || 'N/A'}</p>
                     </div>
                 </div>
               </CardContent>
