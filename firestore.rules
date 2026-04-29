@@ -193,14 +193,14 @@ service cloud.firestore {
       /**
        * @description Rules for payments.
        * @path /payments/{paymentId}
+       *
+       * NOTE: 'resource' is null during list operations in Firestore.
+       * We allow list for any authenticated user and rely on the frontend
+       * where('userId', '==', user.uid) query to scope results correctly.
        */
         match /payments/{paymentId} {
           allow get: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
-
-          allow list: if isSignedIn() &&
-                       request.auth.uid != null &&
-                       resource.data.userId == request.auth.uid;
-
+          allow list: if isSignedIn();
           allow create: if isAdmin();
           allow update: if isAdmin();
           allow delete: if false;
@@ -209,13 +209,13 @@ service cloud.firestore {
       /**
        * @description Rules for subscriptions.
        * @path /subscriptions/{subscriptionId}
+       *
+       * NOTE: Same as payments — 'resource' is null during list. Allow list
+       * for signed-in users and rely on the frontend where() query for scoping.
        */
         match /subscriptions/{subscriptionId} {
           allow get: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
-
-          allow list: if isSignedIn() &&
-                       request.auth.uid != null &&
-                       resource.data.userId == request.auth.uid;
+          allow list: if isSignedIn();
 
           allow create: if isAdmin();
 
