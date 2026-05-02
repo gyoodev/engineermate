@@ -153,9 +153,9 @@ export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: 
   return (
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>{tProfile('editDialog.title')}</DialogTitle>
+        <DialogTitle>{tProfile('editDialog.title') || "Edit Profile"}</DialogTitle>
         <DialogDescription>
-          {tProfile('editDialog.description')}
+          {tProfile('editDialog.description') || "Update your profile information below. Click save when you're done."}
         </DialogDescription>
       </DialogHeader>
       <Form {...form}>
