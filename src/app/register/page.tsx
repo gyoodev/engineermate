@@ -224,7 +224,7 @@ export default function RegisterPage() {
       const user = userCredential.user;
 
       await setDoc(doc(firestore, 'users', user.uid), {
-        id: user.uid,
+        userId: user.uid,
         name: values.name,
         email: values.email,
         workplace: values.workplace,
