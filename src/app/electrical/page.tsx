@@ -30,14 +30,16 @@ export default function ElectricalPage() {
         delay: 0.2
       });
 
-      gsap.from(gridRef.current.children, {
-        duration: 0.8,
-        y: 30,
-        autoAlpha: 0,
-        stagger: 0.1,
-        ease: 'power3.out',
-        delay: 0.4,
-      });
+      if (gridRef.current) {
+        gsap.from((gridRef.current as HTMLElement).children, {
+          duration: 0.8,
+          y: 30,
+          autoAlpha: 0,
+          stagger: 0.1,
+          ease: 'power3.out',
+          delay: 0.4,
+        });
+      }
     }, mainContainerRef);
     return () => ctx.revert();
   }, []);

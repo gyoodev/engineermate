@@ -127,7 +127,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
                     subCategoriesByParent.has(mainCat.id) && (
                       <div key={mainCat.id}>
                         <div className="px-2 py-1.5 text-sm font-semibold text-muted-foreground">{mainCat.name}</div>
-                        {subCategoriesByParent.get(mainCat.id)?.map(subCat => (
+                        {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => (
                           <SelectItem key={subCat.id} value={subCat.id} className="pl-8">{subCat.name}</SelectItem>
                         ))}
                       </div>

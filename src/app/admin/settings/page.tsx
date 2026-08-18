@@ -73,7 +73,7 @@ export default function AdminSettingsPage() {
     }, [settings, form]);
     
     const onSubmit = async (values: SettingsFormValues) => {
-        if (!firestore || !isAdmin) return;
+        if (!firestore || !isAdmin || !settingsRef) return;
         setLoading(true);
 
         try {

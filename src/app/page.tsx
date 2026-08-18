@@ -64,7 +64,7 @@ function HomeContent() {
       });
 
       if(gridRef.current) {
-        gsap.from(gridRef.current.children, {
+        gsap.from((gridRef.current as HTMLElement).children, {
           duration: 0.8,
           y: 30,
           autoAlpha: 0,

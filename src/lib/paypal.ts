@@ -1,0 +1,348 @@
+import { adminDb } from '@/firebase/admin';
+import { FieldValue } from 'firebase-admin/firestore';
+
+export function getPayPalApiBase(): string {
+  const env = process.env.PAYPAL_ENVIRONMENT || 'live';
+  return env.toLowerCase() === 'sandbox'
+    ? 'https://api-m.sandbox.paypal.com'
+    : 'https://api-m.paypal.com';
+}
+
+export async function getPayPalAccessToken(): Promise<string> {
+  const clientId = process.env.PAYPAL_CLIENT_ID;
+  const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
+
+  if (!clientId || !clientSecret) {
+    throw new Error('PayPal client ID or secret is not configured in environment variables.');
+  }
+
+  const auth = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
+  const base = getPayPalApiBase();
+
+  const response = await fetch(`${base}/v1/oauth2/token`, {
+    method: 'POST',
+    body: 'grant_type=client_credentials',
+    headers: {
+      Authorization: `Basic ${auth}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    cache: 'no-store',
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`Failed to retrieve PayPal access token: ${response.status} ${errorText}`);
+  }
+
+  const data = await response.json();
+  return data.access_token;
+}
+
+export interface CreateOrderParams {
+  price: number;
+  email: string;
+  userId: string;
+  currency?: string;
+}
+
+export async function createPayPalOrderOnServer({
+  price,
+  email,
+  userId,
+  currency = 'EUR',
+}: CreateOrderParams): Promise<{ orderId: string }> {
+  const accessToken = await getPayPalAccessToken();
+  const base = getPayPalApiBase();
+
+  const formattedPrice = Number(price).toFixed(2);
+  const customIdPayload = JSON.stringify({ userId, email });
+
+  const payload = {
+    intent: 'CAPTURE',
+    purchase_units: [
+      {
+        description: 'Mate+ Plan (1 Month)',
+        custom_id: customIdPayload,
+        amount: {
+          currency_code: currency.toUpperCase(),
+          value: formattedPrice,
+        },
+      },
+    ],
+    payer: {
+      email_address: email,
+    },
+    application_context: {
+      shipping_preference: 'NO_SHIPPING',
+      user_action: 'PAY_NOW',
+    },
+  };
+
+  const response = await fetch(`${base}/v2/checkout/orders`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=representation',
+    },
+    body: JSON.stringify(payload),
+    cache: 'no-store',
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || !data.id) {
+    console.error('PayPal Order Creation Failed:', data);
+    throw new Error(data.message || data.error_description || 'Failed to create PayPal order');
+  }
+
+  return { orderId: data.id };
+}
+
+export interface CapturedPaymentResult {
+  orderId: string;
+  captureId: string;
+  status: string;
+  userId: string | null;
+  email: string | null;
+  amount: string;
+  currency: string;
+  payer: any;
+  raw: any;
+}
+
+export async function getPayPalOrderOnServer(orderId: string): Promise<CapturedPaymentResult> {
+  const accessToken = await getPayPalAccessToken();
+  const base = getPayPalApiBase();
+
+  const response = await fetch(`${base}/v2/checkout/orders/${orderId}`, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    cache: 'no-store',
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Failed to retrieve PayPal order details');
+  }
+
+  const purchaseUnit = data.purchase_units?.[0];
+  const capture = purchaseUnit?.payments?.captures?.[0];
+
+  const captureId = capture?.id || data.id;
+  const status = capture?.status || data.status;
+  const customIdStr = capture?.custom_id || purchaseUnit?.custom_id;
+
+  let userId: string | null = null;
+  let email: string | null = data.payer?.email_address || null;
+
+  if (customIdStr) {
+    try {
+      const parsed = JSON.parse(customIdStr);
+      if (parsed.userId) userId = parsed.userId;
+      if (parsed.email) email = parsed.email;
+    } catch {
+      userId = customIdStr;
+    }
+  }
+
+  const amount = capture?.amount?.value || purchaseUnit?.amount?.value || '0.00';
+  const currency = capture?.amount?.currency_code || purchaseUnit?.amount?.currency_code || 'EUR';
+
+  return {
+    orderId: data.id || orderId,
+    captureId,
+    status,
+    userId,
+    email,
+    amount,
+    currency,
+    payer: data.payer,
+    raw: data,
+  };
+}
+
+export async function capturePayPalOrderOnServer(orderId: string): Promise<CapturedPaymentResult> {
+  const accessToken = await getPayPalAccessToken();
+  const base = getPayPalApiBase();
+
+  const response = await fetch(`${base}/v2/checkout/orders/${orderId}/capture`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=representation',
+    },
+    cache: 'no-store',
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    // If order was already captured, fallback to retrieving existing order details
+    const isAlreadyCaptured =
+      data.details?.some((d: any) => d.issue === 'ORDER_ALREADY_CAPTURED') ||
+      data.name === 'UNPROCESSABLE_ENTITY';
+
+    if (isAlreadyCaptured) {
+      console.log(`Order ${orderId} was already captured in PayPal. Fetching order status...`);
+      return await getPayPalOrderOnServer(orderId);
+    }
+
+    console.error(`PayPal Capture Failed for Order ${orderId}:`, data);
+    const detailMessage = data.details?.[0]?.description || data.message || 'PayPal capture failed';
+    throw new Error(detailMessage);
+  }
+
+  const purchaseUnit = data.purchase_units?.[0];
+  const capture = purchaseUnit?.payments?.captures?.[0];
+
+  const captureId = capture?.id || data.id;
+  const status = capture?.status || data.status;
+  const customIdStr = capture?.custom_id || purchaseUnit?.custom_id;
+
+  let userId: string | null = null;
+  let email: string | null = data.payer?.email_address || null;
+
+  if (customIdStr) {
+    try {
+      const parsed = JSON.parse(customIdStr);
+      if (parsed.userId) userId = parsed.userId;
+      if (parsed.email) email = parsed.email;
+    } catch {
+      userId = customIdStr;
+    }
+  }
+
+  const amount = capture?.amount?.value || purchaseUnit?.amount?.value || '0.00';
+  const currency = capture?.amount?.currency_code || purchaseUnit?.amount?.currency_code || 'EUR';
+
+  return {
+    orderId: data.id || orderId,
+    captureId,
+    status,
+    userId,
+    email,
+    amount,
+    currency,
+    payer: data.payer,
+    raw: data,
+  };
+}
+
+export interface ActivateMatePlusParams {
+  userId: string;
+  email?: string | null;
+  captureId: string;
+  orderId?: string | null;
+  amount: string | number;
+  currency: string;
+  gateway?: string;
+  durationMonths?: number;
+}
+
+export async function activateUserMatePlus({
+  userId,
+  email,
+  captureId,
+  orderId,
+  amount,
+  currency,
+  gateway = 'paypal',
+  durationMonths = 1,
+}: ActivateMatePlusParams) {
+  if (!userId) {
+    throw new Error('User ID is required to activate Mate+ plan.');
+  }
+
+  const userRef = adminDb.collection('users').doc(userId);
+  const paymentRef = adminDb.collection('payments').doc(captureId);
+
+  return await adminDb.runTransaction(async (transaction) => {
+    // 1. Check if payment was already recorded
+    const paymentDoc = await transaction.get(paymentRef);
+    if (paymentDoc.exists && paymentDoc.data()?.status === 'succeeded') {
+      console.log(`Payment ${captureId} was already processed for user ${userId}. Skipping duplicate transaction.`);
+      return { success: true, alreadyProcessed: true, captureId, userId };
+    }
+
+    // 2. Fetch current user document
+    const userDoc = await transaction.get(userRef);
+    if (!userDoc.exists) {
+      throw new Error(`User with ID ${userId} does not exist in Firestore.`);
+    }
+
+    const userData = userDoc.data();
+    const userEmail = email || userData?.email || '';
+
+    // Calculate new subscription end date (extend from existing end date if active, or from now)
+    const now = new Date();
+    let baseDate = now;
+
+    if (userData?.subscriptionEndDate) {
+      const existingEndDate = userData.subscriptionEndDate.toDate
+        ? userData.subscriptionEndDate.toDate()
+        : new Date(userData.subscriptionEndDate);
+      if (existingEndDate > now) {
+        baseDate = existingEndDate;
+      }
+    }
+
+    const subscriptionEndDate = new Date(baseDate);
+    subscriptionEndDate.setMonth(subscriptionEndDate.getMonth() + durationMonths);
+
+    // 3. Update user document
+    transaction.update(userRef, {
+      roleId: 'mate+',
+      subscriptionEndDate: subscriptionEndDate,
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+
+    // 4. Record payment
+    const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount;
+    const amountInCents = Math.round(numAmount * 100);
+
+    transaction.set(
+      paymentRef,
+      {
+        id: captureId,
+        orderId: orderId || '',
+        userId: userId,
+        email: userEmail,
+        amount: amountInCents,
+        currency: (currency || 'eur').toLowerCase(),
+        status: 'succeeded',
+        gateway: gateway,
+        createdDate: FieldValue.serverTimestamp(),
+      },
+      { merge: true }
+    );
+
+    // 5. Record subscription in subscriptions collection
+    const subscriptionRef = adminDb.collection('subscriptions').doc();
+    transaction.set(subscriptionRef, {
+      userId: userId,
+      status: 'active',
+      planId: 'mate_plus_monthly',
+      startDate: FieldValue.serverTimestamp(),
+      endDate: subscriptionEndDate,
+      createdDate: FieldValue.serverTimestamp(),
+      paymentId: captureId,
+    });
+
+    console.log(
+      `Successfully activated Mate+ for user ${userId}. Capture ID: ${captureId}, expires: ${subscriptionEndDate.toISOString()}`
+    );
+    return {
+      success: true,
+      alreadyProcessed: false,
+      captureId,
+      userId,
+      subscriptionEndDate,
+    };
+  });
+}

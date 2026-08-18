@@ -219,7 +219,7 @@ function CategoryManager() {
                                     {subCategoriesByParent.has(mainCat.id) ? (
                                         <Table>
                                             <TableBody>
-                                                {subCategoriesByParent.get(mainCat.id)?.map(subCat => (
+                                                {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => (
                                                     <TableRow key={subCat.id}>
                                                         <TableCell>
                                                             <p className="font-medium">{subCat.name}</p>

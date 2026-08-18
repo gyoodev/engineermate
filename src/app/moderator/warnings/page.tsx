@@ -6,7 +6,7 @@ import { useCollection, useFirestore, useMemoFirebase, useDoc, useUser } from '@
 import { collection, query, orderBy, doc, addDoc, serverTimestamp, deleteDoc, updateDoc } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Loader2, MoreHorizontal, UserWarning, PlusCircle, ExternalLink, FileWarning, Trash2, ShieldCheck } from 'lucide-react';
+import { Loader2, MoreHorizontal, PlusCircle, ExternalLink, FileWarning, Trash2, ShieldCheck } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useTranslation } from '@/hooks/use-translation';
