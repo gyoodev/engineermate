@@ -1,33 +1,68 @@
-
 import admin from 'firebase-admin';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 
-if (!admin.apps.length) {
-  try {
-    // Check for explicit service account credentials in environment variables
-    const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
-      ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
-      : null;
+function initializeFirebaseAdmin(): admin.app.App {
+  if (admin.apps.length > 0 && admin.apps[0]) {
+    return admin.apps[0];
+  }
 
-    if (serviceAccount) {
-      admin.initializeApp({
-        credential: admin.credential.cert(serviceAccount),
+  const projectId =
+    process.env.FIREBASE_PROJECT_ID ||
+    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
+    process.env.GCLOUD_PROJECT ||
+    process.env.GOOGLE_CLOUD_PROJECT ||
+    'engineermate-app';
+
+  // 1. Check for explicit JSON service account string or base64
+  if (process.env.FIREBASE_SERVICE_ACCOUNT) {
+    try {
+      const raw = process.env.FIREBASE_SERVICE_ACCOUNT.trim();
+      const parsed = raw.startsWith('{')
+        ? JSON.parse(raw)
+        : JSON.parse(Buffer.from(raw, 'base64').toString('utf8'));
+
+      return admin.initializeApp({
+        credential: admin.credential.cert(parsed),
+        projectId: parsed.project_id || projectId,
       });
-      console.log('Firebase admin initialized with service account from env.');
-    } else {
-      // Fallback to Application Default Credentials
-      admin.initializeApp({
-        credential: admin.credential.applicationDefault(),
-      });
-      console.log('Firebase admin initialized with Application Default Credentials.');
+    } catch (e: any) {
+      console.warn('[Firebase Admin]: Failed to parse FIREBASE_SERVICE_ACCOUNT from env:', e.message);
     }
+  }
+
+  // 2. Check for individual private key & client email env vars
+  if (process.env.FIREBASE_CLIENT_EMAIL && process.env.FIREBASE_PRIVATE_KEY) {
+    try {
+      return admin.initializeApp({
+        credential: admin.credential.cert({
+          projectId,
+          clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+          privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
+        }),
+        projectId,
+      });
+    } catch (e: any) {
+      console.warn('[Firebase Admin]: Failed to initialize with private key & client email:', e.message);
+    }
+  }
+
+  // 3. Fallback with explicit Project ID (avoids "Unable to detect a Project Id" error)
+  try {
+    return admin.initializeApp({
+      projectId,
+    });
   } catch (err: any) {
-    if (err.code !== 'app/duplicate-app') {
-      console.error('Firebase admin initialization error:', err);
+    if (err.code === 'app/duplicate-app') {
+      return admin.apps[0]!;
     }
+    console.warn('[Firebase Admin]: Fallback initialization error:', err.message);
+    return admin.initializeApp({ projectId });
   }
 }
 
-export const adminDb = getFirestore();
-export const adminAuth = getAuth();
+const adminApp = initializeFirebaseAdmin();
+
+export const adminDb = getFirestore(adminApp);
+export const adminAuth = getAuth(adminApp);
+export default admin;

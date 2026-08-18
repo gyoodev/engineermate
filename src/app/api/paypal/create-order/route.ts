@@ -24,15 +24,22 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Verify user exists in Firestore
-    const userDoc = await adminDb.collection('users').doc(userId).get();
-    if (!userDoc.exists) {
-      return NextResponse.json({ error: 'User account not found.' }, { status: 404 });
+    let userEmail = email || 'customer@engineermate.com';
+
+    // Optional user email enrichment if available
+    try {
+      if (adminDb) {
+        const userDoc = await adminDb.collection('users').doc(userId).get();
+        if (userDoc.exists && userDoc.data()?.email) {
+          userEmail = userDoc.data()?.email;
+        }
+      }
+    } catch (e) {
+      // Non-blocking lookup note
+      console.log('[PayPal Create Order]: Proceeding with client-provided user email.');
     }
 
-    const userEmail = email || userDoc.data()?.email || 'customer@engineermate.com';
-
-    // Directly call the PayPal API server implementation
+    // Call PayPal gateway to initialize order
     const result = await createPayPalOrderOnServer({
       price: numPrice,
       email: userEmail,
@@ -42,19 +49,18 @@ export async function POST(req: NextRequest) {
 
     if (!result.orderId) {
       return NextResponse.json(
-        { error: 'Failed to obtain an order ID from PayPal.' },
+        { error: 'Failed to obtain order ID from PayPal payment gateway.' },
         { status: 500 }
       );
     }
 
-    console.log(`[PayPal Order Created]: orderId=${result.orderId} for userId=${userId}, price=${numPrice}`);
+    console.log(`[PayPal Order Created Successfully]: orderId=${result.orderId}, userId=${userId}, price=${numPrice}`);
 
-    // Return the created order ID
     return NextResponse.json({ id: result.orderId });
   } catch (error: any) {
-    console.error('Error creating PayPal order:', error);
+    console.error('[PayPal Create Order Error]:', error.message || error);
     return NextResponse.json(
-      { error: error.message || 'Internal server error while initializing PayPal order.' },
+      { error: error.message || 'Failed to initialize PayPal order with gateway.' },
       { status: 500 }
     );
   }
