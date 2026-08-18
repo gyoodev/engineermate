@@ -159,7 +159,7 @@ function HomeContent() {
       </div>
 
       {/* Quick Metrics & Stats Ribbon */}
-      <div ref={statsRef} className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+      <div ref={statsRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto">
         {[
           { label: 'Precision Calculators', value: '21+', icon: Calculator, desc: 'Electrical & Mechanical' },
           { label: 'Mate+ AI Tools', value: '12', icon: BrainCircuit, desc: 'Failure Prediction & Vision' },
@@ -168,7 +168,7 @@ function HomeContent() {
         ].map((stat, i) => {
           const Icon = stat.icon;
           return (
-            <div key={i} className="glass-card p-4 rounded-xl border flex items-center gap-3.5">
+            <div key={i} className="glass-card p-3.5 sm:p-4 rounded-xl border flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-primary/10 text-primary flex-shrink-0">
                 <Icon className="w-5 h-5" />
               </div>
@@ -184,12 +184,12 @@ function HomeContent() {
 
       {/* Main Feature Cards Grid */}
       <div>
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
           <div>
-            <h2 className="text-2xl font-bold font-headline">Engineering Modules</h2>
+            <h2 className="text-xl sm:text-2xl font-bold font-headline">Engineering Modules</h2>
             <p className="text-xs text-muted-foreground">Select a discipline to access calculators and tools.</p>
           </div>
-          <Button asChild variant="ghost" size="sm" className="text-primary text-xs">
+          <Button asChild variant="ghost" size="sm" className="text-primary text-xs self-start sm:self-auto p-0 sm:px-3">
             <Link href="/mateplus">View Mate+ Features <ArrowRight className="w-3 h-3 ml-1" /></Link>
           </Button>
         </div>

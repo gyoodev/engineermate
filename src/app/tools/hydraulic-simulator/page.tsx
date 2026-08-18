@@ -177,18 +177,18 @@ export default function HydraulicSimulatorPage() {
   return (
     <div className="container mx-auto px-4 py-8 max-w-5xl">
       <PageHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <PageHeaderTitle className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-primary/10 text-primary">
-                <Droplets className="w-8 h-8" />
+            <PageHeaderTitle className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <div className="p-2 rounded-xl bg-primary/10 text-primary flex-shrink-0">
+                <Droplets className="w-6 h-6 sm:w-8 sm:h-8" />
               </div>
-              <span>Hydraulic & Pipe Flow Dynamics Simulator</span>
-              <Badge className="bg-role-mateplus text-white text-xs font-semibold px-2 py-0.5 ml-2">
+              <span className="text-xl sm:text-2xl md:text-3xl">Hydraulic Simulator</span>
+              <Badge className="bg-role-mateplus text-white text-xs font-semibold px-2 py-0.5">
                 Mate+ Pro
               </Badge>
             </PageHeaderTitle>
-            <PageHeaderDescription>
+            <PageHeaderDescription className="text-xs sm:text-sm mt-1">
               Real-time Darcy-Weisbach flow solver, Reynolds regime dynamics, pipeline head loss, and hydraulic pump power sizing.
             </PageHeaderDescription>
           </div>
@@ -204,7 +204,7 @@ export default function HydraulicSimulatorPage() {
                 <Gauge className="w-5 h-5 text-primary" />
                 Fluid & Pipeline Parameters
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="text-xs">
                 Configure fluid viscosity, pipe diameter, flow rate, and fittings.
               </CardDescription>
             </CardHeader>
@@ -241,7 +241,7 @@ export default function HydraulicSimulatorPage() {
                 </Select>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <Label htmlFor="id-mm">Inner Diameter (mm)</Label>
                   <Input

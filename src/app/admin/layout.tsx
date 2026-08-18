@@ -143,9 +143,34 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </div>
 
       {/* Main Admin Content Layout */}
-      <div className="flex flex-col lg:flex-row gap-8 items-start">
-        {/* Modern Sidebar Navigation */}
-        <aside className="w-full lg:w-64 flex-shrink-0">
+      <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
+        {/* Mobile Horizontal Navigation Pills */}
+        <div className="w-full lg:hidden overflow-x-auto pb-2 -mt-2">
+          <div className="flex items-center gap-1.5 min-w-max">
+            {visibleNavLinks.map((link) => {
+              const isActive = pathname === link.href;
+              const Icon = link.icon;
+              return (
+                <Link href={link.href} key={link.href}>
+                  <Button
+                    variant={isActive ? 'default' : 'outline'}
+                    size="sm"
+                    className={cn(
+                      "text-xs font-medium h-8 rounded-full gap-1.5 px-3 whitespace-nowrap",
+                      isActive ? "shadow-sm" : "bg-card/60"
+                    )}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{t(`layout.nav.${link.label}`) || link.label}</span>
+                  </Button>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Desktop Sidebar Navigation */}
+        <aside className="hidden lg:block w-64 flex-shrink-0">
           <Card className="glass-card p-2 space-y-1 sticky top-6">
             <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground font-mono">
               Administration
@@ -176,7 +201,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </aside>
 
         {/* Dynamic Admin Subpage Content */}
-        <main className="flex-1 w-full overflow-hidden">
+        <main className="flex-1 w-full min-w-0 overflow-x-hidden">
           {children}
         </main>
       </div>

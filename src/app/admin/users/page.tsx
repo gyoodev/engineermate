@@ -245,19 +245,19 @@ export default function AdminUsersPage() {
             </CardDescription>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="relative w-48 sm:w-60">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+            <div className="relative flex-1 sm:w-60">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
                 placeholder="Search user, email, ID..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 h-9 text-xs rounded-full bg-card/60"
+                className="pl-9 h-9 text-xs rounded-full bg-card/60 w-full"
               />
             </div>
 
             <Select value={selectedRole} onValueChange={setSelectedRole}>
-              <SelectTrigger className="h-9 text-xs w-32 rounded-full">
+              <SelectTrigger className="h-9 text-xs w-full sm:w-32 rounded-full">
                 <SelectValue placeholder="All Roles" />
               </SelectTrigger>
               <SelectContent>
@@ -273,7 +273,8 @@ export default function AdminUsersPage() {
       </CardHeader>
 
       <CardContent className="pt-0">
-        <Table>
+        <div className="overflow-x-auto w-full">
+          <Table>
           <TableHeader>
             <TableRow className="text-xs">
               <TableHead>User Account</TableHead>
@@ -352,6 +353,7 @@ export default function AdminUsersPage() {
             )}
           </TableBody>
         </Table>
+        </div>
       </CardContent>
     </Card>
   );

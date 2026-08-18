@@ -255,7 +255,7 @@ function CommentItem({
           </Badge>
         </div>
       )}
-      <CardHeader className="flex-row gap-4 items-start justify-between pb-3">
+      <CardHeader className="flex flex-wrap sm:flex-nowrap gap-3 items-start justify-between pb-3">
         <div className="flex items-center gap-3">
           <Avatar className="h-8 w-8">
             {author?.photoURL && <AvatarImage src={author.photoURL} />}
@@ -612,7 +612,7 @@ export default function ThreadDetailPage() {
               <CardTitle className="text-2xl lg:text-3xl font-headline font-bold leading-tight">
                 {liveThread.title}
               </CardTitle>
-              <CardDescription className="flex items-center gap-2 text-xs">
+              <CardDescription className="flex flex-wrap items-center gap-2 text-xs">
                 <Avatar className="h-6 w-6">
                   {author?.photoURL && <AvatarImage src={author.photoURL} />}
                   <AvatarFallback className="text-xs">{author?.name ? getInitials(author.name) : 'EM'}</AvatarFallback>

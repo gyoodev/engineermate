@@ -408,45 +408,47 @@ export default function AdminPaymentsPage() {
               </CardDescription>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative w-48 sm:w-56">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto">
+              <div className="relative flex-1 sm:w-56">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   placeholder="Search ID, email, UID..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-9 h-9 text-xs rounded-full bg-card/60"
+                  className="pl-9 h-9 text-xs rounded-full bg-card/60 w-full"
                 />
               </div>
 
-              <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="h-9 text-xs w-28 rounded-full">
-                  <SelectValue placeholder="Status" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Status</SelectItem>
-                  <SelectItem value="succeeded">Succeeded</SelectItem>
-                  <SelectItem value="pending">Pending</SelectItem>
-                  <SelectItem value="failed">Failed</SelectItem>
-                </SelectContent>
-              </Select>
+              <div className="flex items-center gap-2">
+                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                  <SelectTrigger className="h-9 text-xs flex-1 sm:w-28 rounded-full">
+                    <SelectValue placeholder="Status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Status</SelectItem>
+                    <SelectItem value="succeeded">Succeeded</SelectItem>
+                    <SelectItem value="pending">Pending</SelectItem>
+                    <SelectItem value="failed">Failed</SelectItem>
+                  </SelectContent>
+                </Select>
 
-              <Dialog open={openNewPayment} onOpenChange={setOpenNewPayment}>
-                <DialogTrigger asChild>
-                  <Button size="sm" className="h-9 text-xs font-medium gap-1.5 shadow-sm">
-                    <PlusCircle className="w-3.5 h-3.5" /> Record Payment
-                  </Button>
-                </DialogTrigger>
-                <DialogContent>
-                  <DialogHeader>
-                    <DialogTitle>Record Manual Payment</DialogTitle>
-                    <DialogDescription>
-                      Manually record a payment entry into the Firestore payments collection.
-                    </DialogDescription>
-                  </DialogHeader>
-                  <NewPaymentForm onFormSubmit={() => setOpenNewPayment(false)} />
-                </DialogContent>
-              </Dialog>
+                <Dialog open={openNewPayment} onOpenChange={setOpenNewPayment}>
+                  <DialogTrigger asChild>
+                    <Button size="sm" className="h-9 text-xs font-medium gap-1.5 shadow-sm whitespace-nowrap">
+                      <PlusCircle className="w-3.5 h-3.5" /> Record Payment
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent>
+                    <DialogHeader>
+                      <DialogTitle>Record Manual Payment</DialogTitle>
+                      <DialogDescription>
+                        Manually record a payment entry into the Firestore payments collection.
+                      </DialogDescription>
+                    </DialogHeader>
+                    <NewPaymentForm onFormSubmit={() => setOpenNewPayment(false)} />
+                  </DialogContent>
+                </Dialog>
+              </div>
             </div>
           </div>
         </CardHeader>
@@ -460,69 +462,71 @@ export default function AdminPaymentsPage() {
             </Alert>
           )}
 
-          <Table>
-            <TableHeader>
-              <TableRow className="text-xs">
-                <TableHead>Customer / User</TableHead>
-                <TableHead>Amount</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Gateway</TableHead>
-                <TableHead>Capture ID</TableHead>
-                <TableHead>Date</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody className="text-xs">
-              {paymentsLoading ? (
-                <TableRow>
-                  <TableCell colSpan={6} className="h-24 text-center">
-                    <Loader2 className="animate-spin h-6 w-6 mx-auto text-primary" />
-                  </TableCell>
+          <div className="overflow-x-auto w-full">
+            <Table>
+              <TableHeader>
+                <TableRow className="text-xs">
+                  <TableHead>Customer / User</TableHead>
+                  <TableHead>Amount</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Gateway</TableHead>
+                  <TableHead>Capture ID</TableHead>
+                  <TableHead>Date</TableHead>
                 </TableRow>
-              ) : filteredPayments && filteredPayments.length > 0 ? (
-                filteredPayments.map((p: any) => (
-                  <TableRow key={p.id} className="hover:bg-muted/40 font-mono">
-                    <TableCell className="font-body font-medium">
-                      <UserCell userId={p.userId} fallbackEmail={p.email} />
-                    </TableCell>
-                    <TableCell className="font-bold text-foreground font-headline">
-                      {formatAmount(p.amount, p.currency)}
-                    </TableCell>
-                    <TableCell>
-                      <Badge
-                        variant="outline"
-                        className={
-                          p.status === 'succeeded'
-                            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px] uppercase font-bold'
-                            : p.status === 'pending'
-                            ? 'bg-amber-500/15 text-amber-600 border-amber-500/30 text-[10px] uppercase'
-                            : 'bg-destructive/15 text-destructive border-destructive/30 text-[10px] uppercase'
-                        }
-                      >
-                        {p.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="capitalize text-muted-foreground font-body">
-                      {p.gateway || 'paypal'}
-                    </TableCell>
-                    <TableCell className="font-mono text-[11px] text-primary truncate max-w-[140px]">
-                      {p.id}
-                    </TableCell>
-                    <TableCell className="font-body text-muted-foreground">
-                      {p.createdDate
-                        ? new Date(p.createdDate.seconds * 1000).toLocaleDateString()
-                        : 'Just now'}
+              </TableHeader>
+              <TableBody className="text-xs">
+                {paymentsLoading ? (
+                  <TableRow>
+                    <TableCell colSpan={6} className="h-24 text-center">
+                      <Loader2 className="animate-spin h-6 w-6 mx-auto text-primary" />
                     </TableCell>
                   </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={6} className="h-24 text-center text-muted-foreground font-body">
-                    No payment records found.
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
+                ) : filteredPayments && filteredPayments.length > 0 ? (
+                  filteredPayments.map((p: any) => (
+                    <TableRow key={p.id} className="hover:bg-muted/40 font-mono">
+                      <TableCell className="font-body font-medium">
+                        <UserCell userId={p.userId} fallbackEmail={p.email} />
+                      </TableCell>
+                      <TableCell className="font-bold text-foreground font-headline">
+                        {formatAmount(p.amount, p.currency)}
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant="outline"
+                          className={
+                            p.status === 'succeeded'
+                              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px] uppercase font-bold'
+                              : p.status === 'pending'
+                              ? 'bg-amber-500/15 text-amber-600 border-amber-500/30 text-[10px] uppercase'
+                              : 'bg-destructive/15 text-destructive border-destructive/30 text-[10px] uppercase'
+                          }
+                        >
+                          {p.status}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="capitalize text-muted-foreground font-body">
+                        {p.gateway || 'paypal'}
+                      </TableCell>
+                      <TableCell className="font-mono text-[11px] text-primary truncate max-w-[140px]">
+                        {p.id}
+                      </TableCell>
+                      <TableCell className="font-body text-muted-foreground">
+                        {p.createdDate
+                          ? new Date(p.createdDate.seconds * 1000).toLocaleDateString()
+                          : 'Just now'}
+                      </TableCell>
+                    </TableRow>
+                  ))
+                ) : (
+                  <TableRow>
+                    <TableCell colSpan={6} className="h-24 text-center text-muted-foreground font-body">
+                      No payment records found.
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
         </CardContent>
       </Card>
     </div>

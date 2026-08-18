@@ -310,7 +310,7 @@ export default function AiCopilotPage() {
                 </Select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="op-hours" className="flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-muted-foreground" /> Hours in Service
@@ -359,7 +359,7 @@ export default function AiCopilotPage() {
                 <Label className="flex items-center gap-1.5">
                   <Activity className="w-3.5 h-3.5 text-muted-foreground" /> Vibration Severity (ISO 10816)
                 </Label>
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {(['normal', 'elevated', 'severe', 'critical'] as const).map((lvl) => (
                     <Button
                       key={lvl}
