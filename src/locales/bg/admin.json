@@ -201,9 +201,25 @@
             "adminEmail": "Имейл на администратора"
         },
         "payments": {
-            "title": "Настройки за плащания",
+            "title": "Настройки за цени на абонаменти",
             "matePlusPrice": "Цена на Mate+ (EUR)",
-            "matePlusDiscountPrice": "Намалена цена на Mate+ (EUR, по избор)"
+            "matePlusDiscountPrice": "Намалена промо цена на Mate+ (EUR, по избор)"
+        },
+        "paypal": {
+            "title": "PayPal Платежен Шлюз",
+            "description": "Конфигурирайте данните за вашия PayPal бизнес профил и настройки за плащане в реално време.",
+            "paypalEmail": "Бизнес PayPal Имейл",
+            "paypalEmailPlaceholder": "напр. payments@yourbusiness.com",
+            "paypalClientId": "PayPal Client ID (Клиентски ключ)",
+            "paypalClientIdPlaceholder": "Поставете вашия PayPal REST App Client ID",
+            "paypalClientSecret": "PayPal Secret Key (Таен ключ)",
+            "paypalClientSecretPlaceholder": "Поставете вашия PayPal REST App Secret Key",
+            "paypalEnvironment": "Работна среда на шлюза",
+            "paypalEnvironmentLive": "Реална среда (Live Production)",
+            "paypalEnvironmentSandbox": "Тестова среда (Sandbox)",
+            "paypalCurrency": "Основна валута",
+            "paypalWebhookId": "PayPal Webhook ID (по избор)",
+            "paypalWebhookIdPlaceholder": "Webhook ID за верификация на събития"
         },
         "banners": {
             "title": "Банери за целия сайт",

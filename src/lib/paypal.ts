@@ -1,23 +1,74 @@
 import { adminDb } from '@/firebase/admin';
 import { FieldValue } from 'firebase-admin/firestore';
 
-export function getPayPalApiBase(): string {
-  const env = process.env.PAYPAL_ENVIRONMENT || 'live';
-  return env.toLowerCase() === 'sandbox'
+export interface PayPalSystemConfig {
+  clientId: string;
+  clientSecret: string;
+  environment: 'sandbox' | 'live';
+  currency: string;
+  email?: string;
+  webhookId?: string;
+}
+
+/**
+ * Retrieves the active PayPal configuration:
+ * Prioritizes Firestore `app_settings/general` maintained by the Admin Panel,
+ * falling back to process environment variables.
+ */
+export async function getPayPalConfig(): Promise<PayPalSystemConfig> {
+  let dbSettings: any = null;
+  try {
+    const docSnap = await adminDb.collection('app_settings').doc('general').get();
+    if (docSnap.exists) {
+      dbSettings = docSnap.data();
+    }
+  } catch (e) {
+    console.warn('[PayPal Config]: Could not read settings from Firestore, using environment defaults.', e);
+  }
+
+  const clientId =
+    dbSettings?.paypalClientId?.trim() ||
+    process.env.PAYPAL_CLIENT_ID?.trim() ||
+    process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID?.trim() ||
+    '';
+
+  const clientSecret =
+    dbSettings?.paypalClientSecret?.trim() ||
+    process.env.PAYPAL_CLIENT_SECRET?.trim() ||
+    '';
+
+  const rawEnv = (dbSettings?.paypalEnvironment || process.env.PAYPAL_ENVIRONMENT || 'live').toLowerCase();
+  const environment: 'sandbox' | 'live' = rawEnv === 'sandbox' ? 'sandbox' : 'live';
+
+  const currency = (dbSettings?.paypalCurrency || 'EUR').toUpperCase();
+  const email = dbSettings?.paypalEmail?.trim() || '';
+  const webhookId = dbSettings?.paypalWebhookId?.trim() || process.env.PAYPAL_WEBHOOK_ID?.trim() || '';
+
+  return {
+    clientId,
+    clientSecret,
+    environment,
+    currency,
+    email,
+    webhookId,
+  };
+}
+
+export function getPayPalApiBase(environment: 'sandbox' | 'live' = 'live'): string {
+  return environment === 'sandbox'
     ? 'https://api-m.sandbox.paypal.com'
     : 'https://api-m.paypal.com';
 }
 
-export async function getPayPalAccessToken(): Promise<string> {
-  const clientId = process.env.PAYPAL_CLIENT_ID;
-  const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
+export async function getPayPalAccessToken(): Promise<{ token: string; base: string; config: PayPalSystemConfig }> {
+  const config = await getPayPalConfig();
 
-  if (!clientId || !clientSecret) {
-    throw new Error('PayPal client ID or secret is not configured in environment variables.');
+  if (!config.clientId || !config.clientSecret) {
+    throw new Error('PayPal Client ID or Secret Key is not configured. Please set them in Admin Panel Settings.');
   }
 
-  const auth = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
-  const base = getPayPalApiBase();
+  const auth = Buffer.from(`${config.clientId}:${config.clientSecret}`).toString('base64');
+  const base = getPayPalApiBase(config.environment);
 
   const response = await fetch(`${base}/v1/oauth2/token`, {
     method: 'POST',
@@ -31,11 +82,11 @@ export async function getPayPalAccessToken(): Promise<string> {
 
   if (!response.ok) {
     const errorText = await response.text();
-    throw new Error(`Failed to retrieve PayPal access token: ${response.status} ${errorText}`);
+    throw new Error(`Failed to authenticate with PayPal API (${response.status}): ${errorText}`);
   }
 
   const data = await response.json();
-  return data.access_token;
+  return { token: data.access_token, base, config };
 }
 
 export interface CreateOrderParams {
@@ -49,12 +100,12 @@ export async function createPayPalOrderOnServer({
   price,
   email,
   userId,
-  currency = 'EUR',
+  currency,
 }: CreateOrderParams): Promise<{ orderId: string }> {
-  const accessToken = await getPayPalAccessToken();
-  const base = getPayPalApiBase();
+  const { token: accessToken, base, config } = await getPayPalAccessToken();
 
   const formattedPrice = Number(price).toFixed(2);
+  const targetCurrency = (currency || config.currency || 'EUR').toUpperCase();
   const customIdPayload = JSON.stringify({ userId, email });
 
   const payload = {
@@ -64,7 +115,7 @@ export async function createPayPalOrderOnServer({
         description: 'Mate+ Plan (1 Month)',
         custom_id: customIdPayload,
         amount: {
-          currency_code: currency.toUpperCase(),
+          currency_code: targetCurrency,
           value: formattedPrice,
         },
       },
@@ -93,7 +144,7 @@ export async function createPayPalOrderOnServer({
 
   if (!response.ok || !data.id) {
     console.error('PayPal Order Creation Failed:', data);
-    throw new Error(data.message || data.error_description || 'Failed to create PayPal order');
+    throw new Error(data.message || data.error_description || 'Failed to create PayPal order with payment gateway.');
   }
 
   return { orderId: data.id };
@@ -112,8 +163,7 @@ export interface CapturedPaymentResult {
 }
 
 export async function getPayPalOrderOnServer(orderId: string): Promise<CapturedPaymentResult> {
-  const accessToken = await getPayPalAccessToken();
-  const base = getPayPalApiBase();
+  const { token: accessToken, base } = await getPayPalAccessToken();
 
   const response = await fetch(`${base}/v2/checkout/orders/${orderId}`, {
     method: 'GET',
@@ -167,8 +217,7 @@ export async function getPayPalOrderOnServer(orderId: string): Promise<CapturedP
 }
 
 export async function capturePayPalOrderOnServer(orderId: string): Promise<CapturedPaymentResult> {
-  const accessToken = await getPayPalAccessToken();
-  const base = getPayPalApiBase();
+  const { token: accessToken, base } = await getPayPalAccessToken();
 
   const response = await fetch(`${base}/v2/checkout/orders/${orderId}/capture`, {
     method: 'POST',

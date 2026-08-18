@@ -8,13 +8,29 @@ import { useFirestore, useDoc, useMemoFirebase, useUser } from '@/firebase';
 import { doc, setDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Loader2, AlertTriangle, Bell, Settings, Shield, DollarSign, Save } from 'lucide-react';
+import {
+  Loader2,
+  AlertTriangle,
+  Bell,
+  Settings,
+  Shield,
+  CreditCard,
+  Save,
+  Eye,
+  EyeOff,
+  Globe,
+  Sparkles,
+  CheckCircle2,
+  DollarSign
+} from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/hooks/use-translation';
 
 const settingsSchema = z.object({
@@ -28,6 +44,13 @@ const settingsSchema = z.object({
   notificationMessage: z.string(),
   matePlusPrice: z.coerce.number().min(0).optional(),
   matePlusDiscountPrice: z.coerce.number().min(0).optional(),
+  // PayPal Gateway Details
+  paypalEmail: z.string().email("Invalid email address").or(z.literal('')).optional(),
+  paypalClientId: z.string().optional(),
+  paypalClientSecret: z.string().optional(),
+  paypalEnvironment: z.enum(['live', 'sandbox']).default('live'),
+  paypalCurrency: z.string().default('EUR'),
+  paypalWebhookId: z.string().optional(),
 });
 
 type SettingsFormValues = z.infer<typeof settingsSchema>;
@@ -38,14 +61,21 @@ export default function AdminSettingsPage() {
   const { toast } = useToast();
   const { t } = useTranslation('admin');
   const [loading, setLoading] = useState(false);
+  const [showSecret, setShowSecret] = useState(false);
 
-  const userProfileRef = useMemoFirebase(() => (user && firestore ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const userProfileRef = useMemoFirebase(
+    () => (user && firestore ? doc(firestore, 'users', user.uid) : null),
+    [user, firestore]
+  );
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
   const isAdmin = userProfile?.roleId === 'admin';
   const isLoadingPermissions = isUserLoading || isProfileLoading;
 
-  const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'app_settings', 'general') : null), [firestore]);
+  const settingsRef = useMemoFirebase(
+    () => (firestore ? doc(firestore, 'app_settings', 'general') : null),
+    [firestore]
+  );
   const { data: settings, isLoading: isLoadingSettings } = useDoc(settingsRef);
 
   const form = useForm<SettingsFormValues>({
@@ -61,12 +91,35 @@ export default function AdminSettingsPage() {
       notificationMessage: '',
       matePlusPrice: 9.99,
       matePlusDiscountPrice: 0,
+      paypalEmail: '',
+      paypalClientId: '',
+      paypalClientSecret: '',
+      paypalEnvironment: 'live',
+      paypalCurrency: 'EUR',
+      paypalWebhookId: '',
     },
   });
 
   useEffect(() => {
     if (settings) {
-      form.reset(settings as SettingsFormValues);
+      form.reset({
+        siteName: settings.siteName || 'EngineerMate',
+        description: settings.description || '',
+        metaTags: settings.metaTags || '',
+        siteAuthor: settings.siteAuthor || '',
+        adminEmail: settings.adminEmail || '',
+        maintenanceMode: !!settings.maintenanceMode,
+        showNotification: !!settings.showNotification,
+        notificationMessage: settings.notificationMessage || '',
+        matePlusPrice: typeof settings.matePlusPrice === 'number' ? settings.matePlusPrice : 9.99,
+        matePlusDiscountPrice: typeof settings.matePlusDiscountPrice === 'number' ? settings.matePlusDiscountPrice : 0,
+        paypalEmail: settings.paypalEmail || '',
+        paypalClientId: settings.paypalClientId || '',
+        paypalClientSecret: settings.paypalClientSecret || '',
+        paypalEnvironment: settings.paypalEnvironment || 'live',
+        paypalCurrency: settings.paypalCurrency || 'EUR',
+        paypalWebhookId: settings.paypalWebhookId || '',
+      });
     }
   }, [settings, form]);
 
@@ -76,7 +129,10 @@ export default function AdminSettingsPage() {
 
     try {
       await setDoc(settingsRef, values, { merge: true });
-      toast({ title: t('settings.toast.successTitle') || 'Settings Saved', description: t('settings.toast.successDescription') || 'Platform configuration updated.' });
+      toast({
+        title: t('settings.toast.successTitle') || 'Settings Saved',
+        description: t('settings.toast.successDescription') || 'Platform and PayPal configuration updated successfully.',
+      });
     } catch (error: any) {
       toast({ variant: 'destructive', title: 'Error', description: error.message });
     } finally {
@@ -107,24 +163,32 @@ export default function AdminSettingsPage() {
   }
 
   return (
-    <Card className="glass-card card-top-accent">
+    <Card className="glass-card card-top-accent w-full min-w-0 max-w-full">
       <CardHeader className="pb-4">
-        <CardTitle className="text-xl flex items-center gap-2">
-          <Settings className="w-5 h-5 text-primary" /> {t('settings.title') || 'Platform & System Settings'}
-        </CardTitle>
-        <CardDescription className="text-xs">
-          {t('settings.description') || 'Configure site metadata, subscription pricing, maintenance banners, and announcements.'}
-        </CardDescription>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <CardTitle className="text-xl flex items-center gap-2">
+              <Settings className="w-5 h-5 text-primary" /> {t('settings.title') || 'Platform & Gateway Settings'}
+            </CardTitle>
+            <CardDescription className="text-xs">
+              {t('settings.description') || 'Configure site metadata, subscription monetization, PayPal payment gateway, and banners.'}
+            </CardDescription>
+          </div>
+          <Badge variant="outline" className="w-fit text-xs gap-1 py-1">
+            <Sparkles className="w-3.5 h-3.5 text-primary" /> Auto-Synchronized
+          </Badge>
+        </div>
       </CardHeader>
+
       <CardContent className="pt-0">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            {/* General Metadata */}
+            {/* 1. General Metadata */}
             <div className="space-y-3">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono">
                 {t('settings.general.title') || 'General Metadata'}
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <FormField
                   control={form.control}
                   name="siteName"
@@ -163,18 +227,184 @@ export default function AdminSettingsPage() {
 
             <Separator />
 
-            {/* Pricing & Monetization */}
+            {/* 2. PayPal Gateway Configuration (NEW) */}
+            <div className="space-y-3.5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono flex items-center gap-1.5">
+                    <CreditCard className="w-4 h-4 text-primary" /> {t('settings.paypal.title') || 'PayPal Payment Gateway'}
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    {t('settings.paypal.description') || 'Configure PayPal business account credentials and live gateway settings.'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl border glass-panel space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {/* PayPal Business Email */}
+                  <FormField
+                    control={form.control}
+                    name="paypalEmail"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs">{t('settings.paypal.paypalEmail') || 'PayPal Business Email'}</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="email"
+                            placeholder={t('settings.paypal.paypalEmailPlaceholder') || 'e.g., payments@yourbusiness.com'}
+                            {...field}
+                            className="h-9 text-xs"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* Gateway Environment */}
+                  <FormField
+                    control={form.control}
+                    name="paypalEnvironment"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs">{t('settings.paypal.paypalEnvironment') || 'Gateway Environment'}</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="h-9 text-xs">
+                              <SelectValue placeholder="Select environment" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="live" className="text-xs">
+                              🟢 {t('settings.paypal.paypalEnvironmentLive') || 'Live (Production)'}
+                            </SelectItem>
+                            <SelectItem value="sandbox" className="text-xs">
+                              🟡 {t('settings.paypal.paypalEnvironmentSandbox') || 'Sandbox (Testing)'}
+                            </SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {/* PayPal Client ID */}
+                  <FormField
+                    control={form.control}
+                    name="paypalClientId"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs">{t('settings.paypal.paypalClientId') || 'PayPal Client ID'}</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder={t('settings.paypal.paypalClientIdPlaceholder') || 'Paste PayPal REST App Client ID'}
+                            {...field}
+                            className="h-9 text-xs font-mono"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* PayPal Client Secret */}
+                  <FormField
+                    control={form.control}
+                    name="paypalClientSecret"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs flex items-center justify-between">
+                          <span>{t('settings.paypal.paypalClientSecret') || 'PayPal Secret Key'}</span>
+                          <button
+                            type="button"
+                            onClick={() => setShowSecret(!showSecret)}
+                            className="text-[11px] text-primary hover:underline flex items-center gap-1 font-normal"
+                          >
+                            {showSecret ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                            {showSecret ? 'Hide' : 'Show'}
+                          </button>
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            type={showSecret ? 'text' : 'password'}
+                            placeholder={t('settings.paypal.paypalClientSecretPlaceholder') || 'Paste PayPal REST App Secret Key'}
+                            {...field}
+                            className="h-9 text-xs font-mono"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {/* Transaction Currency */}
+                  <FormField
+                    control={form.control}
+                    name="paypalCurrency"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs">{t('settings.paypal.paypalCurrency') || 'Transaction Currency'}</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="h-9 text-xs">
+                              <SelectValue placeholder="Select currency" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="EUR" className="text-xs">EUR (€) - Euro</SelectItem>
+                            <SelectItem value="USD" className="text-xs">USD ($) - US Dollar</SelectItem>
+                            <SelectItem value="BGN" className="text-xs">BGN (лв) - Bulgarian Lev</SelectItem>
+                            <SelectItem value="GBP" className="text-xs">GBP (£) - British Pound</SelectItem>
+                            <SelectItem value="CAD" className="text-xs">CAD ($) - Canadian Dollar</SelectItem>
+                            <SelectItem value="AUD" className="text-xs">AUD ($) - Australian Dollar</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* Webhook ID (Optional) */}
+                  <FormField
+                    control={form.control}
+                    name="paypalWebhookId"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs">{t('settings.paypal.paypalWebhookId') || 'PayPal Webhook ID (Optional)'}</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder={t('settings.paypal.paypalWebhookIdPlaceholder') || 'e.g., 4LH837190V...'}
+                            {...field}
+                            className="h-9 text-xs font-mono"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* 3. Pricing & Monetization */}
             <div className="space-y-3">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono">
-                {t('settings.payments.title') || 'Monetization & Plan Pricing'}
+                {t('settings.payments.title') || 'Plan Pricing'}
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <FormField
                   control={form.control}
                   name="matePlusPrice"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-xs">Mate+ Monthly Price ($ USD)</FormLabel>
+                      <FormLabel className="text-xs">{t('settings.payments.matePlusPrice') || 'Mate+ Monthly Price'}</FormLabel>
                       <FormControl><Input type="number" step="0.01" {...field} className="h-9 text-xs" /></FormControl>
                       <FormMessage />
                     </FormItem>
@@ -185,7 +415,7 @@ export default function AdminSettingsPage() {
                   name="matePlusDiscountPrice"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-xs">Discounted Promo Price ($ USD)</FormLabel>
+                      <FormLabel className="text-xs">{t('settings.payments.matePlusDiscountPrice') || 'Discounted Promo Price (0 to disable)'}</FormLabel>
                       <FormControl><Input type="number" step="0.01" {...field} className="h-9 text-xs" /></FormControl>
                       <FormMessage />
                     </FormItem>
@@ -196,7 +426,7 @@ export default function AdminSettingsPage() {
 
             <Separator />
 
-            {/* Maintenance & Banners */}
+            {/* 4. Maintenance & Banners */}
             <div className="space-y-3">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono">
                 {t('settings.banners.title') || 'System Banners & Notifications'}
@@ -252,8 +482,8 @@ export default function AdminSettingsPage() {
               />
             </div>
 
-            <Button type="submit" disabled={loading} className="w-full sm:w-auto font-semibold text-xs h-9 gap-1.5 shadow-sm">
-              {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+            <Button type="submit" disabled={loading} className="w-full sm:w-auto font-semibold text-xs h-10 px-6 gap-2 shadow-md">
+              {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="w-4 h-4" />}
               {t('settings.saveChanges') || 'Save System Configuration'}
             </Button>
           </form>

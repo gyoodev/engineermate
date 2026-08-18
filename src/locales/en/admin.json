@@ -201,9 +201,25 @@
             "adminEmail": "Administrator Email"
         },
         "payments": {
-            "title": "Payment Settings",
-            "matePlusPrice": "Mate+ Price (EUR)",
-            "matePlusDiscountPrice": "Mate+ Discounted Price (EUR, optional)"
+            "title": "Payment & Plan Pricing",
+            "matePlusPrice": "Mate+ Monthly Price (EUR)",
+            "matePlusDiscountPrice": "Mate+ Discounted Promo Price (EUR, optional)"
+        },
+        "paypal": {
+            "title": "PayPal Gateway Configuration",
+            "description": "Configure PayPal business account credentials and live gateway settings.",
+            "paypalEmail": "PayPal Business Email",
+            "paypalEmailPlaceholder": "e.g., payments@yourbusiness.com",
+            "paypalClientId": "PayPal Client ID",
+            "paypalClientIdPlaceholder": "Paste your PayPal REST App Client ID",
+            "paypalClientSecret": "PayPal Secret Key",
+            "paypalClientSecretPlaceholder": "Paste your PayPal REST App Secret Key",
+            "paypalEnvironment": "Gateway Environment",
+            "paypalEnvironmentLive": "Live (Production)",
+            "paypalEnvironmentSandbox": "Sandbox (Testing)",
+            "paypalCurrency": "Transaction Currency",
+            "paypalWebhookId": "PayPal Webhook ID (Optional)",
+            "paypalWebhookIdPlaceholder": "Optional Webhook ID for signature verification"
         },
         "banners": {
             "title": "Site-wide Banners",
