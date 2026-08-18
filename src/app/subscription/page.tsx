@@ -94,22 +94,19 @@ function SubscriptionPageContent() {
 
       const order = await response.json();
 
-      if (order.id) {
+      if (response.ok && order.id) {
         return order.id;
       } else {
+        const errMsg = order.error || "Failed to initialize PayPal order.";
         toast({
-          title: "Error",
-          description: order.error || "Failed to initialize PayPal order.",
+          title: "PayPal Gateway Notice",
+          description: errMsg,
           variant: "destructive",
         });
-        throw new Error(order.error || "Failed to create order.");
+        throw new Error(errMsg);
       }
     } catch (error: any) {
-      toast({
-        title: "Error",
-        description: error.message || "Failed to initialize PayPal order.",
-        variant: "destructive",
-      });
+      console.error("PayPal createOrder error:", error);
       throw error;
     }
   };
@@ -337,17 +334,20 @@ function SubscriptionPageContent() {
                   <Loader2 className="animate-spin h-6 w-6 text-role-mateplus" />
                 </div>
               ) : (
-                <PayPalScriptProvider options={{ clientId: paypalConfig.clientId, currency: paypalConfig.currency || "EUR" }}>
+                <PayPalScriptProvider options={{ clientId: paypalConfig.clientId, currency: paypalConfig.currency || "EUR", intent: "capture" }}>
                   <PayPalButtons
                     createOrder={createOrder}
                     onApprove={onApprove}
-                    onError={(err) => {
+                    onError={(err: any) => {
                       console.error("PayPal checkout error:", err);
-                      toast({
-                        title: "Payment Error",
-                        description: "PayPal encountered an error. Please verify your payment details or try another card.",
-                        variant: "destructive",
-                      });
+                      const rawMsg = err?.message || String(err || '');
+                      if (!rawMsg.includes('PayPal Gateway Notice') && !rawMsg.includes('User not logged in')) {
+                        toast({
+                          title: "Payment Error",
+                          description: rawMsg || "PayPal could not process this payment. Please ensure your Client ID and Secret in Admin Settings are valid.",
+                          variant: "destructive",
+                        });
+                      }
                     }}
                     onCancel={() => {
                       toast({

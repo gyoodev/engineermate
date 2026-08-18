@@ -64,7 +64,7 @@ export async function getPayPalAccessToken(): Promise<{ token: string; base: str
   const config = await getPayPalConfig();
 
   if (!config.clientId || !config.clientSecret) {
-    throw new Error('PayPal Client ID or Secret Key is not configured. Please set them in Admin Panel Settings.');
+    throw new Error('PayPal Client ID or Secret Key is not configured. Please configure them in Admin Panel Settings -> PayPal Gateway.');
   }
 
   const auth = Buffer.from(`${config.clientId}:${config.clientSecret}`).toString('base64');
@@ -82,7 +82,12 @@ export async function getPayPalAccessToken(): Promise<{ token: string; base: str
 
   if (!response.ok) {
     const errorText = await response.text();
-    throw new Error(`Failed to authenticate with PayPal API (${response.status}): ${errorText}`);
+    let errorDetail = errorText;
+    try {
+      const parsed = JSON.parse(errorText);
+      errorDetail = parsed.error_description || parsed.message || errorText;
+    } catch {}
+    throw new Error(`PayPal Authentication Error (${response.status}): ${errorDetail}. Please check your Client ID, Secret, and Environment (Sandbox vs Live) in Admin Settings.`);
   }
 
   const data = await response.json();
@@ -106,24 +111,22 @@ export async function createPayPalOrderOnServer({
 
   const formattedPrice = Number(price).toFixed(2);
   const targetCurrency = (currency || config.currency || 'EUR').toUpperCase();
-  const customIdPayload = JSON.stringify({ userId, email });
 
-  const payload = {
+  const payload: any = {
     intent: 'CAPTURE',
     purchase_units: [
       {
-        description: 'Mate+ Plan (1 Month)',
-        custom_id: customIdPayload,
+        reference_id: 'default',
+        description: 'EngineerMate Mate+ Subscription (1 Month)',
+        custom_id: userId,
         amount: {
           currency_code: targetCurrency,
           value: formattedPrice,
         },
       },
     ],
-    payer: {
-      email_address: email,
-    },
     application_context: {
+      brand_name: 'EngineerMate',
       shipping_preference: 'NO_SHIPPING',
       user_action: 'PAY_NOW',
     },
@@ -144,7 +147,8 @@ export async function createPayPalOrderOnServer({
 
   if (!response.ok || !data.id) {
     console.error('PayPal Order Creation Failed:', data);
-    throw new Error(data.message || data.error_description || 'Failed to create PayPal order with payment gateway.');
+    const detailMsg = data.details?.[0]?.description || data.message || data.error_description || 'PayPal payment gateway rejected order creation.';
+    throw new Error(detailMsg);
   }
 
   return { orderId: data.id };
