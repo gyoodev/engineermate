@@ -307,6 +307,7 @@
         "role": "Role",
         "jobType": "Job Type",
         "actions": "Actions",
+        "unknownUser": "Unknown User",
         "userListingDisabled": "Enter an email and click search to find a user.",
         "issueWarning": "Issue Warning",
         "issueWarningTo": "Issue Warning to {{name}}",

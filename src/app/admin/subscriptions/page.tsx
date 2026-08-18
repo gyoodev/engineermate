@@ -160,11 +160,37 @@ UserCell.displayName = 'UserCell';
 
 export default function AdminSubscriptionsPage() {
   const { t } = useTranslation('admin');
+  const { toast } = useToast();
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const [openNewSub, setOpenNewSub] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [isRunningWorker, setIsRunningWorker] = useState(false);
+
+  const handleRunExpiryCheck = async () => {
+    setIsRunningWorker(true);
+    try {
+      const res = await fetch('/api/cron/check-subscriptions', { method: 'POST' });
+      const data = await res.json();
+      if (res.ok) {
+        toast({
+          title: 'Daily Expiry Check Completed',
+          description: `Processed ${data.checkedActiveSubscriptions ?? 0} active subscriptions and reverted ${data.revertedUsersCount ?? 0} expired accounts.`,
+        });
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'Expiry Check Failed',
+          description: data.error || 'Failed to execute expiry worker.',
+        });
+      }
+    } catch (e: any) {
+      toast({ variant: 'destructive', title: 'Network Error', description: e.message });
+    } finally {
+      setIsRunningWorker(false);
+    }
+  };
 
   const userProfileRef = useMemoFirebase(
     () => (user && firestore ? doc(firestore, 'users', user.uid) : null),
@@ -243,7 +269,7 @@ export default function AdminSubscriptionsPage() {
               />
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="h-9 text-xs flex-1 sm:w-28 rounded-full">
                   <SelectValue placeholder="Status" />
@@ -255,9 +281,21 @@ export default function AdminSubscriptionsPage() {
                 </SelectContent>
               </Select>
 
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleRunExpiryCheck}
+                disabled={isRunningWorker}
+                className="text-xs h-9 font-medium gap-1.5 rounded-full"
+              >
+                {isRunningWorker ? <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" /> : <Calendar className="w-3.5 h-3.5 text-primary" />}
+                <span className="hidden sm:inline">Run Expiry Check</span>
+                <span className="sm:hidden">Check</span>
+              </Button>
+
               <Dialog open={openNewSub} onOpenChange={setOpenNewSub}>
                 <DialogTrigger asChild>
-                  <Button size="sm" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white text-xs h-9 font-medium gap-1.5 shadow-sm whitespace-nowrap">
+                  <Button size="sm" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white text-xs h-9 font-medium gap-1.5 shadow-sm rounded-full whitespace-nowrap">
                     <PlusCircle className="w-3.5 h-3.5" /> Grant Plan
                   </Button>
                 </DialogTrigger>
