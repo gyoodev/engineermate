@@ -1,27 +1,45 @@
-
 'use client';
 
-import React from 'react';
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import React, { useState, useEffect } from 'react';
+import { useUser, useFirestore, useDoc, useMemoFirebase, useCollection } from '@/firebase';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { doc } from 'firebase/firestore';
-import { Loader2, Shield, Users, MessageSquare, Library, Wrench, Settings, CreditCard, Crown, HelpCircle } from 'lucide-react';
+import { doc, collection, query, where, Timestamp } from 'firebase/firestore';
+import {
+  Loader2,
+  Shield,
+  Users,
+  MessageSquare,
+  Library,
+  Wrench,
+  Settings,
+  CreditCard,
+  Crown,
+  HelpCircle,
+  Activity,
+  ArrowRight,
+  ChevronRight,
+  Radio,
+  Clock,
+  Sparkles
+} from 'lucide-react';
 import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/hooks/use-translation';
+import { cn } from '@/lib/utils';
 
 const adminNavLinks = [
   { href: '/admin', label: 'overview', icon: Shield, adminOnly: false },
   { href: '/admin/users', label: 'users', icon: Users, adminOnly: true },
+  { href: '/admin/subscriptions', label: 'subscriptions', icon: Crown, adminOnly: true },
+  { href: '/admin/payments', label: 'payments', icon: CreditCard, adminOnly: true },
   { href: '/admin/community', label: 'community', icon: MessageSquare, adminOnly: true },
   { href: '/admin/content', label: 'content', icon: Library, adminOnly: true },
   { href: '/admin/requests', label: 'requests', icon: HelpCircle, adminOnly: true },
-  { href: '/admin/settings', label: 'settings', icon: Settings, adminOnly: true },
   { href: '/admin/tools', label: 'tools', icon: Wrench, adminOnly: true },
-  { href: '/admin/payments', label: 'payments', icon: CreditCard, adminOnly: true },
-  { href: '/admin/subscriptions', label: 'subscriptions', icon: Crown, adminOnly: true },
+  { href: '/admin/settings', label: 'settings', icon: Settings, adminOnly: true },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -30,17 +48,39 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const router = useRouter();
   const pathname = usePathname();
   const { t } = useTranslation('admin');
+  const [time, setTime] = useState<string>('');
 
-  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  useEffect(() => {
+    const updateTime = () => {
+      setTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const userProfileRef = useMemoFirebase(
+    () => (user && firestore ? doc(firestore, 'users', user.uid) : null),
+    [user, firestore]
+  );
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
-  
-  const hasAccess = userProfile?.roleId === 'admin';
+
+  // Active online sessions query (last 5 min)
+  const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
+  const activeSessionsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'sessions'), where('lastActivityDate', '>', Timestamp.fromDate(fiveMinutesAgo)));
+  }, [firestore]);
+  const { data: activeSessions } = useCollection(activeSessionsQuery);
+  const onlineCount = activeSessions ? activeSessions.length : 0;
+
+  const hasAccess = userProfile?.roleId === 'admin' || userProfile?.roleId === 'moderator';
   const isAdmin = userProfile?.roleId === 'admin';
 
   if (isUserLoading || isProfileLoading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center h-screen">
-        <Loader2 className="animate-spin h-10 w-10" />
+        <Loader2 className="animate-spin h-10 w-10 text-primary" />
       </div>
     );
   }
@@ -48,56 +88,98 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (!user || !hasAccess) {
     return (
       <div className="container mx-auto px-4 py-8 flex items-center justify-center min-h-[60vh]">
-        <Card className="w-full max-w-lg text-center">
-            <CardHeader>
-                 <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
-                    <Shield className="h-12 w-12 text-destructive" />
-                </div>
-                <CardTitle className="pt-4">{t('layout.accessDenied')}</CardTitle>
-                <CardDescription>
-                     {t('layout.accessDeniedDescription')}
-                </CardDescription>
-            </CardHeader>
-            <CardFooter>
-                 <Button onClick={() => router.push('/')} className="w-full">{t('layout.goToDashboard')}</Button>
-            </CardFooter>
+        <Card className="w-full max-w-lg text-center glass-card">
+          <CardHeader>
+            <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
+              <Shield className="h-12 w-12 text-destructive" />
+            </div>
+            <CardTitle className="pt-4 text-xl">{t('layout.accessDenied') || 'Access Denied'}</CardTitle>
+            <CardDescription>
+              {t('layout.accessDeniedDescription') || 'You need administrator privileges to access this area.'}
+            </CardDescription>
+          </CardHeader>
+          <CardFooter>
+            <Button onClick={() => router.push('/')} className="w-full">
+              {t('layout.goToDashboard') || 'Return to Home'}
+            </Button>
+          </CardFooter>
         </Card>
       </div>
     );
   }
 
-  const visibleNavLinks = adminNavLinks.filter(link => !link.adminOnly || isAdmin);
+  const visibleNavLinks = adminNavLinks.filter((link) => !link.adminOnly || isAdmin);
 
   return (
-    <div className="container mx-auto px-4 py-8">
-    <PageHeader>
-        <PageHeaderTitle>
-        <Shield className="w-8 h-8 mr-2 inline-block" />
-        {isAdmin ? t('layout.adminPanel') : t('layout.moderatorPanel')}
-        </PageHeaderTitle>
-        <PageHeaderDescription>{isAdmin ? t('layout.adminPanelDescription') : t('layout.moderatorPanelDescription')}</PageHeaderDescription>
-    </PageHeader>
-    
-    <div className="flex flex-col lg:flex-row gap-8">
-        <aside className="lg:w-1/4 xl:w-1/5">
-        <nav className="flex flex-col gap-2">
-            {visibleNavLinks.map(link => {
-                const isActive = pathname === link.href;
-                return (
-                    <Link href={link.href} key={link.href}>
-                        <Button variant={isActive ? 'default' : 'ghost'} className="w-full justify-start">
-                            <link.icon className="mr-2 h-4 w-4" />
-                            {t(`layout.nav.${link.label}`)}
-                        </Button>
-                    </Link>
-                )
+    <div className="container mx-auto px-4 py-8 max-w-7xl space-y-8">
+      {/* Modern Admin Header Banner */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b">
+        <div>
+          <div className="flex items-center gap-2 mb-1.5">
+            <Badge className="bg-destructive text-destructive-foreground font-semibold text-xs px-2.5 py-0.5 shadow-sm">
+              <Shield className="w-3.5 h-3.5 mr-1 inline" /> {isAdmin ? 'Root Administrator' : 'Moderator'}
+            </Badge>
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted/60 px-2.5 py-0.5 rounded-full">
+              <Radio className="w-3 h-3 text-emerald-500 animate-pulse" />
+              <span>{onlineCount} active {onlineCount === 1 ? 'user' : 'users'} online</span>
+            </div>
+          </div>
+          <PageHeaderTitle className="text-3xl font-bold tracking-tight">
+            {isAdmin ? t('layout.adminPanel') || 'EngineerMate Command Center' : t('layout.moderatorPanel')}
+          </PageHeaderTitle>
+          <PageHeaderDescription className="text-xs text-muted-foreground mt-0.5">
+            {isAdmin
+              ? t('layout.adminPanelDescription') || 'Platform analytics, subscription monetization, user permissions, and content management.'
+              : t('layout.moderatorPanelDescription')}
+          </PageHeaderDescription>
+        </div>
+
+        {time && (
+          <div className="flex items-center gap-2 bg-card border px-3.5 py-2 rounded-xl text-xs text-muted-foreground font-mono shadow-sm">
+            <Clock className="w-4 h-4 text-primary" />
+            <span>{time} Local</span>
+          </div>
+        )}
+      </div>
+
+      {/* Main Admin Content Layout */}
+      <div className="flex flex-col lg:flex-row gap-8 items-start">
+        {/* Modern Sidebar Navigation */}
+        <aside className="w-full lg:w-64 flex-shrink-0">
+          <Card className="glass-card p-2 space-y-1 sticky top-6">
+            <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground font-mono">
+              Administration
+            </div>
+            {visibleNavLinks.map((link) => {
+              const isActive = pathname === link.href;
+              const Icon = link.icon;
+              return (
+                <Link href={link.href} key={link.href} className="block">
+                  <Button
+                    variant={isActive ? 'default' : 'ghost'}
+                    size="sm"
+                    className={cn(
+                      "w-full justify-start text-xs font-medium h-9 rounded-lg gap-2.5 transition-all",
+                      isActive
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "hover:bg-muted/70 text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    <Icon className="w-4 h-4 flex-shrink-0" />
+                    <span>{t(`layout.nav.${link.label}`) || link.label}</span>
+                    {isActive && <ChevronRight className="w-3.5 h-3.5 ml-auto opacity-70" />}
+                  </Button>
+                </Link>
+              );
             })}
-        </nav>
+          </Card>
         </aside>
-        <main className="flex-1 lg:w-3/4 xl:w-4/5">
-            {children}
+
+        {/* Dynamic Admin Subpage Content */}
+        <main className="flex-1 w-full overflow-hidden">
+          {children}
         </main>
-    </div>
+      </div>
     </div>
   );
 }

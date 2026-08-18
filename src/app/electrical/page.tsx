@@ -1,17 +1,51 @@
-
 'use client';
 
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { gsap } from 'gsap';
 import {
   CircuitBoard,
+  Bolt,
+  Cable,
+  Zap,
+  Cpu,
+  Timer,
+  Palette,
+  Combine,
+  Repeat,
+  Search,
+  ArrowRight,
+  Sparkles,
+  Layers
 } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
 import { useTranslation } from '@/hooks/use-translation';
-import { electricalCalculators } from '@/lib/app-data';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 
+interface CalculatorItem {
+  id: string;
+  name: string;
+  category: 'power' | 'motors' | 'plc' | 'components' | 'general';
+  description: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+  tag: string;
+}
+
+const CALCULATORS: CalculatorItem[] = [
+  { id: 'ohmsLaw', name: 'Ohm\'s Law & DC Power', category: 'power', description: 'Compute voltage, current, resistance, and electrical wattage with graphical formula wheel.', href: '/tools/ohms-law', icon: Bolt, tag: 'DC Circuits' },
+  { id: 'cableSizing', name: 'Cable Sizing & Voltage Drop', category: 'power', description: 'Determine conductor cross-section based on ampacity, derating factors, and IEC/NEC limits.', href: '/tools/cable-sizing', icon: Cable, tag: 'Wiring' },
+  { id: 'threePhasePower', name: '3-Phase AC Power (kW/kVA)', category: 'power', description: 'Solve true, reactive, and apparent power, power factor, and line-to-line current.', href: '/tools/three-phase-power', icon: Zap, tag: 'AC Power' },
+  { id: 'motorCurrent', name: 'Motor Full Load Amps (FLA)', category: 'motors', description: 'Estimate nominal and startup inrush currents for single and 3-phase induction motors.', href: '/tools/motor-current', icon: Cpu, tag: 'Motors' },
+  { id: 'plcIoAddressing', name: 'PLC I/O Addressing Converter', category: 'plc', description: 'Convert Siemens, Rockwell, and Modbus rack/slot/bit registers and memory words.', href: '/tools/plc-io', icon: Cpu, tag: 'PLC' },
+  { id: 'plcTimerConverter', name: 'PLC Timer & Timebase Converter', category: 'plc', description: 'Convert timer presets (ms, s, time base words) into readable runtime durations.', href: '/tools/plc-timer-converter', icon: Timer, tag: 'Automation' },
+  { id: 'resistorColorCode', name: 'Resistor 4/5/6 Band Color Code', category: 'components', description: 'Decode through-hole resistor color bands, multiplier values, and tolerance ratings.', href: '/tools/resistor-color-code', icon: Palette, tag: 'Passive' },
+  { id: 'seriesParallelCalculator', name: 'Series & Parallel Combinations', category: 'components', description: 'Calculate equivalent impedance for resistor, capacitor, and inductor networks.', href: '/tools/series-parallel-calculator', icon: Combine, tag: 'Circuits' },
+  { id: 'unitConverter', name: 'Engineering Unit Converter', category: 'general', description: 'Convert pressure, torque, length, power, energy, and temperature with high precision.', href: '/tools/unit-converter', icon: Repeat, tag: 'Units' },
+];
 
 export default function ElectricalPage() {
   const { t } = useTranslation('calculators');
@@ -19,60 +53,126 @@ export default function ElectricalPage() {
   const headerRef = useRef(null);
   const gridRef = useRef(null);
 
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+
+  const filteredCalculators = useMemo(() => {
+    return CALCULATORS.filter((item) => {
+      const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
+      const q = searchQuery.toLowerCase().trim();
+      const matchesSearch =
+        q === '' ||
+        item.name.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.tag.toLowerCase().includes(q);
+      return matchesCategory && matchesSearch;
+    });
+  }, [selectedCategory, searchQuery]);
+
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.to(mainContainerRef.current, { autoAlpha: 1, duration: 0.5 });
+      gsap.to(mainContainerRef.current, { autoAlpha: 1, duration: 0.4 });
       gsap.from(headerRef.current, {
-        duration: 0.8,
-        y: 30,
+        duration: 0.6,
+        y: 20,
         autoAlpha: 0,
         ease: 'power3.out',
-        delay: 0.2
       });
-
-      if (gridRef.current) {
-        gsap.from((gridRef.current as HTMLElement).children, {
-          duration: 0.8,
-          y: 30,
-          autoAlpha: 0,
-          stagger: 0.1,
-          ease: 'power3.out',
-          delay: 0.4,
-        });
-      }
     }, mainContainerRef);
     return () => ctx.revert();
   }, []);
 
   return (
-    <div ref={mainContainerRef} className="container mx-auto px-4 py-8 opacity-0">
-      <div ref={headerRef}>
-        <PageHeader>
-          <PageHeaderTitle>
-            <CircuitBoard className="w-8 h-8 mr-2 inline-block" />
-            {t('title')}
+    <div ref={mainContainerRef} className="container mx-auto px-4 py-8 max-w-7xl opacity-0 space-y-8">
+      <div ref={headerRef} className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b">
+        <div>
+          <div className="flex items-center gap-2 mb-1.5">
+            <Badge className="bg-primary/15 text-primary border-primary/30 text-xs font-semibold px-2.5 py-0.5">
+              <CircuitBoard className="w-3.5 h-3.5 mr-1 inline" /> Electrical Engineering
+            </Badge>
+          </div>
+          <PageHeaderTitle className="text-3xl font-bold tracking-tight">
+            {t('title') || 'Electrical Calculators & Tools'}
           </PageHeaderTitle>
-          <PageHeaderDescription>{t('description')}</PageHeaderDescription>
-        </PageHeader>
+          <PageHeaderDescription className="text-xs text-muted-foreground mt-0.5">
+            {t('description') || 'Comprehensive calculators for electrical sizing, motor circuits, Ohm\'s law, and automation logic.'}
+          </PageHeaderDescription>
+        </div>
+
+        <div className="relative w-full md:w-72">
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            placeholder="Search electrical tools..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-9 h-10 text-xs rounded-full bg-card/60"
+          />
+        </div>
       </div>
 
-      <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {electricalCalculators.map((calculator, index) => (
-          <Link href={calculator.href} key={calculator.name}>
-            <Card 
-              className="hover:border-primary/80 hover:shadow-lg transition-all duration-300 cursor-pointer group"
-            >
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-lg font-medium">{t(calculator.name)}</CardTitle>
-                <calculator.icon className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">{t(calculator.description)}</p>
-              </CardContent>
-            </Card>
-          </Link>
+      {/* Category Pills */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        {[
+          { id: 'all', label: 'All Tools' },
+          { id: 'power', label: '⚡ Power & Wiring' },
+          { id: 'motors', label: '⚙️ Motors & Drives' },
+          { id: 'plc', label: '💻 PLC & Automation' },
+          { id: 'components', label: '🔌 Components' },
+          { id: 'general', label: '📐 Converters' },
+        ].map((cat) => (
+          <Button
+            key={cat.id}
+            variant={selectedCategory === cat.id ? "default" : "outline"}
+            size="sm"
+            onClick={() => setSelectedCategory(cat.id)}
+            className="rounded-full text-xs font-medium px-4 h-8 whitespace-nowrap"
+          >
+            {cat.label}
+          </Button>
         ))}
       </div>
+
+      {/* Grid */}
+      <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredCalculators.map((calc) => {
+          const Icon = calc.icon;
+          return (
+            <Link href={calc.href} key={calc.id} className="flex group">
+              <Card className="glass-card card-top-accent w-full flex flex-col justify-between cursor-pointer border hover:border-primary/60 transition-all duration-300">
+                <CardHeader className="pb-3">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="p-3 rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 shadow-sm">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <Badge variant="secondary" className="text-[10px] font-medium font-mono">
+                      {calc.tag}
+                    </Badge>
+                  </div>
+                  <CardTitle className="text-base font-semibold group-hover:text-primary transition-colors">
+                    {calc.name}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow pb-4">
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {calc.description}
+                  </p>
+                </CardContent>
+                <div className="px-6 pb-4 pt-0 flex items-center text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
+                  Open Calculator <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                </div>
+              </Card>
+            </Link>
+          );
+        })}
+      </div>
+
+      {filteredCalculators.length === 0 && (
+        <div className="text-center py-16 text-muted-foreground glass-panel rounded-2xl">
+          <Search className="w-10 h-10 mx-auto mb-3 opacity-40 text-primary" />
+          <p className="font-semibold text-foreground">No calculators found</p>
+          <p className="text-xs mt-1">Try adjusting your search query or selected category.</p>
+        </div>
+      )}
     </div>
   );
 }

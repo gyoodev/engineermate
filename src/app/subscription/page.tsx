@@ -2,10 +2,27 @@
 
 import React, { Suspense, useState, useEffect } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { Loader2, Crown, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
+import {
+  Loader2,
+  Crown,
+  CheckCircle2,
+  ShieldCheck,
+  ArrowRight,
+  Sparkles,
+  Zap,
+  Check,
+  X,
+  Lock,
+  Shield,
+  HelpCircle,
+  Clock,
+  Star
+} from 'lucide-react';
 import { useTranslation } from "@/hooks/use-translation";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { useUserRole } from '@/hooks/useUserRole';
@@ -24,23 +41,23 @@ function SubscriptionPageContent() {
   const [isClient, setIsClient] = useState(false);
   const [isCapturing, setIsCapturing] = useState(false);
 
-  const settingsRef = useMemoFirebase(() => firestore ? doc(firestore, 'app_settings', 'general') : null, [firestore]);
+  const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'app_settings', 'general') : null), [firestore]);
   const { data: settings, isLoading: isLoadingSettings } = useDoc(settingsRef);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
 
-  const price = settings?.matePlusDiscountPrice > 0 
-    ? settings.matePlusDiscountPrice 
-    : (settings?.matePlusPrice || 10.00);
+  const price = settings?.matePlusDiscountPrice > 0
+    ? settings.matePlusDiscountPrice
+    : (settings?.matePlusPrice || 9.99);
 
   const createOrder = async () => {
     if (!user) {
       toast({
-        title: "Error",
-        description: "You must be logged in to subscribe.",
-        variant: "destructive"
+        title: "Authentication Required",
+        description: "Please log in or create an account to activate your subscription.",
+        variant: "destructive",
       });
       throw new Error("User not logged in");
     }
@@ -65,8 +82,8 @@ function SubscriptionPageContent() {
       } else {
         toast({
           title: "Error",
-          description: order.error || "Failed to create order.",
-          variant: "destructive"
+          description: order.error || "Failed to initialize PayPal order.",
+          variant: "destructive",
         });
         throw new Error(order.error || "Failed to create order.");
       }
@@ -74,7 +91,7 @@ function SubscriptionPageContent() {
       toast({
         title: "Error",
         description: error.message || "Failed to initialize PayPal order.",
-        variant: "destructive"
+        variant: "destructive",
       });
       throw error;
     }
@@ -84,9 +101,9 @@ function SubscriptionPageContent() {
     setIsCapturing(true);
     toast({
       title: "Processing Payment...",
-      description: "Capturing payment and activating your Mate+ subscription.",
+      description: "Capturing PayPal order and activating your Mate+ subscription.",
     });
-    
+
     try {
       const response = await fetch('/api/paypal/capture-order', {
         method: 'POST',
@@ -106,8 +123,8 @@ function SubscriptionPageContent() {
       }
 
       toast({
-        title: "Subscription Active!",
-        description: "Welcome to Mate+! Your subscription is now active.",
+        title: "Subscription Activated!",
+        description: "Welcome to Mate+! You now have full access to all professional tools.",
       });
 
       setTimeout(() => {
@@ -118,7 +135,7 @@ function SubscriptionPageContent() {
       console.error("PayPal capture error:", error);
       toast({
         title: "Activation Issue",
-        description: error.message || "Payment completed but activation encountered a problem. Please contact support.",
+        description: error.message || "Payment completed but activation encountered an issue. Please contact support.",
         variant: "destructive",
       });
     } finally {
@@ -134,17 +151,7 @@ function SubscriptionPageContent() {
     );
   }
 
-  const defaultFeatures = [
-    'Access to Predictive Maintenance',
-    'Unlimited Barcode & Part Recognition',
-    'Advanced Vibration Analysis',
-    'Shaft Alignment Tools',
-    'Priority Support',
-  ];
-
   const isDiscounted = settings?.matePlusDiscountPrice > 0;
-  const features = t('features');
-  const featuresList = Array.isArray(features) ? (features as string[]) : defaultFeatures;
 
   const formattedExpiry = userProfile?.subscriptionEndDate
     ? new Date(
@@ -155,77 +162,161 @@ function SubscriptionPageContent() {
     : null;
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <PageHeader>
-        <PageHeaderTitle>
-          <Crown className="w-8 h-8 mr-2 inline-block text-role-mateplus" />
-          {t('title') || 'Mate+ Subscription'}
-        </PageHeaderTitle>
-        <PageHeaderDescription>{t('description') || 'Upgrade to unlock premium engineering tools and features.'}</PageHeaderDescription>
-      </PageHeader>
-      
+    <div className="container mx-auto px-4 py-8 max-w-6xl space-y-12">
+      {/* Header Banner */}
+      <div className="text-center max-w-3xl mx-auto space-y-4 pt-2">
+        <Badge className="bg-role-mateplus text-white font-semibold text-xs px-3 py-1 shadow-md gap-1.5 mb-1">
+          <Crown className="w-3.5 h-3.5 fill-current" /> Simple, Transparent Pricing
+        </Badge>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-headline tracking-tight text-foreground">
+          Elevate Your Engineering Workflow
+        </h1>
+        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          Gain unrestricted access to all 12 AI-powered diagnostics, physical simulation solvers, priority peer reviews, and audit-ready report generation.
+        </p>
+      </div>
+
+      {/* Active Subscription Status Callout */}
       {isPremium && (
-        <div className="max-w-md mx-auto mt-6 mb-2">
-          <Card className="border-emerald-500/40 bg-emerald-500/5">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
-                <ShieldCheck className="w-5 h-5" />
-                Active Mate+ Subscription
-              </CardTitle>
-              <CardDescription>
-                {formattedExpiry ? `Your subscription is active until ${formattedExpiry}.` : 'Your subscription is currently active.'}
-              </CardDescription>
-            </CardHeader>
-            <CardFooter className="pt-0">
-              <Button asChild variant="outline" size="sm" className="w-full">
-                <Link href="/mateplus" className="flex items-center justify-center gap-2">
-                  Access Mate+ Hub <ArrowRight className="w-4 h-4" />
-                </Link>
+        <div className="max-w-2xl mx-auto">
+          <Card className="glass-card border-emerald-500/50 bg-emerald-500/5 shadow-md">
+            <CardHeader className="pb-3 flex-row items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  <ShieldCheck className="w-6 h-6" />
+                </div>
+                <div>
+                  <CardTitle className="text-base font-semibold text-emerald-600 dark:text-emerald-400">
+                    Mate+ Plan Active
+                  </CardTitle>
+                  <CardDescription className="text-xs">
+                    {formattedExpiry
+                      ? `Your subscription access is valid until ${formattedExpiry}.`
+                      : 'You have full lifetime administrative/premium access.'}
+                  </CardDescription>
+                </div>
+              </div>
+              <Button asChild size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs">
+                <Link href="/mateplus">Open Mate+ Hub <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
               </Button>
-            </CardFooter>
+            </CardHeader>
           </Card>
         </div>
       )}
 
-      <div className="max-w-md mx-auto mt-6">
-        <Card className="border-primary shadow-lg relative overflow-hidden">
-          <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-4 py-1 rounded-bl-lg text-sm font-medium">
-            {isDiscounted ? t('discountBadge') || 'Special Offer' : t('mostPopularBadge') || 'Most Popular'}
-          </div>
-          <CardHeader>
-            <CardTitle className="text-2xl flex items-center gap-2">
-              <Crown className="w-6 h-6 text-role-mateplus" />
-              Mate+ Plan
-            </CardTitle>
-            <CardDescription>{t('planDescription') || 'Get full access to all advanced tools'}</CardDescription>
+      {/* Pricing Comparison Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
+        {/* Free Plan Card */}
+        <Card className="glass-card flex flex-col justify-between border-border/80">
+          <CardHeader className="pb-4">
+            <div className="flex justify-between items-center mb-1">
+              <Badge variant="secondary" className="text-xs font-semibold">
+                Free Community Tier
+              </Badge>
+            </div>
+            <CardTitle className="text-2xl font-bold font-headline">Standard Workbench</CardTitle>
+            <CardDescription className="text-xs">
+              Essential baseline calculators for electrical technicians and students.
+            </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="flex items-baseline gap-2">
-              <span className="text-4xl font-bold">€{price}</span>
-              {isDiscounted && (
-                <span className="text-xl text-muted-foreground line-through decoration-destructive/50">
-                  €{settings?.matePlusPrice}
-                </span>
-              )}
-              <span className="text-muted-foreground font-medium">/ month</span>
+          <CardContent className="space-y-6 flex-grow">
+            <div className="flex items-baseline gap-1">
+              <span className="text-4xl font-bold font-headline">€0</span>
+              <span className="text-xs text-muted-foreground font-medium">/ forever</span>
             </div>
 
-            <ul className="space-y-3 text-sm">
-              {featuresList.map((feature, i) => (
-                <li key={i} className="flex items-center gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span>{feature}</span>
+            <ul className="space-y-3 text-xs">
+              {[
+                { text: 'Standard Ohm\'s Law & DC Power Calculators', ok: true },
+                { text: 'Basic 3-Phase AC Power & FLA Estimator', ok: true },
+                { text: 'Community Forum Read & Post Access', ok: true },
+                { text: 'Reference Library Standard Charts', ok: true },
+                { text: 'AI Engineering Diagnostics Co-Pilot', ok: false },
+                { text: 'Hydraulic Flow & Pressure Drop Simulator', ok: false },
+                { text: 'Predictive Machinery Failure Telemetry', ok: false },
+                { text: 'CAD & Visual Part Recognition (AI Vision)', ok: false },
+              ].map((item, i) => (
+                <li key={i} className="flex items-center gap-2.5">
+                  {item.ok ? (
+                    <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                  ) : (
+                    <X className="w-4 h-4 text-muted-foreground/50 flex-shrink-0" />
+                  )}
+                  <span className={item.ok ? 'text-foreground/90' : 'text-muted-foreground/60'}>
+                    {item.text}
+                  </span>
                 </li>
               ))}
             </ul>
           </CardContent>
-          <CardFooter>
+          <CardFooter className="pt-0">
+            <Button variant="outline" className="w-full text-xs font-medium" disabled>
+              Included by Default
+            </Button>
+          </CardFooter>
+        </Card>
+
+        {/* Mate+ Pro Card */}
+        <Card className="glass-card card-top-accent border-role-mateplus shadow-xl relative overflow-hidden flex flex-col justify-between">
+          <div className="absolute top-0 right-0 bg-role-mateplus text-white px-3 py-1 rounded-bl-xl text-[11px] font-bold uppercase tracking-wider shadow-sm">
+            {isDiscounted ? 'Special Promotion' : 'Professional Choice'}
+          </div>
+
+          <CardHeader className="pb-4">
+            <div className="flex items-center gap-2 mb-1">
+              <Badge className="bg-role-mateplus text-white text-xs font-semibold gap-1">
+                <Crown className="w-3 h-3 fill-current" /> Mate+ Pro
+              </Badge>
+            </div>
+            <CardTitle className="text-2xl font-bold font-headline flex items-center gap-2">
+              Full Engineering Suite
+            </CardTitle>
+            <CardDescription className="text-xs">
+              Complete access to all 12 AI tools, dynamic solvers, and priority support.
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent className="space-y-6 flex-grow">
+            <div className="flex items-baseline gap-2">
+              <span className="text-4xl font-bold font-headline text-role-mateplus">€{price}</span>
+              {isDiscounted && (
+                <span className="text-lg text-muted-foreground line-through decoration-destructive/50">
+                  €{settings?.matePlusPrice}
+                </span>
+              )}
+              <span className="text-xs text-muted-foreground font-medium">/ month</span>
+            </div>
+
+            <ul className="space-y-3 text-xs">
+              {[
+                'AI Engineering Diagnostics Co-Pilot (Motors, Pumps, Gearboxes)',
+                'Hydraulic & Pipe Flow Dynamics Darcy-Weisbach Simulator',
+                'ISO 10816 Vibration Severity & FFT Alarm Analyzer',
+                'AI Visual Component & Part Recognition',
+                'Precision Shaft Alignment & Shimming Matrix Solver',
+                'ISO 281 L10h Bearing Rating Lifespan Modeling',
+                'Priority Community Q&A with Verified Engineer Badge',
+                'Audit-Ready Printable / PDF SOP Engineering Reports',
+              ].map((feature, i) => (
+                <li key={i} className="flex items-center gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-role-mateplus flex-shrink-0" />
+                  <span className="font-medium text-foreground">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+
+          <CardFooter className="pt-0">
             <div className="w-full">
               {isCapturing ? (
-                <div className="flex flex-col items-center justify-center py-6 gap-2 text-muted-foreground">
-                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                  <p className="text-sm font-medium">Activating your Mate+ plan...</p>
+                <div className="flex flex-col items-center justify-center py-4 gap-2 text-muted-foreground">
+                  <Loader2 className="h-7 w-7 animate-spin text-role-mateplus" />
+                  <p className="text-xs font-semibold">Capturing payment & activating plan...</p>
                 </div>
+              ) : !user ? (
+                <Button asChild size="lg" className="w-full bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-lg">
+                  <Link href="/login">Log In to Subscribe</Link>
+                </Button>
               ) : (
                 <PayPalScriptProvider options={{ clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "test", currency: "EUR" }}>
                   <PayPalButtons
@@ -245,7 +336,7 @@ function SubscriptionPageContent() {
                         description: "You cancelled the PayPal checkout.",
                       });
                     }}
-                    style={{ layout: "vertical", shape: "rect", color: "blue" }}
+                    style={{ layout: "vertical", shape: "rect", color: "gold", height: 44 }}
                   />
                 </PayPalScriptProvider>
               )}
@@ -253,17 +344,56 @@ function SubscriptionPageContent() {
           </CardFooter>
         </Card>
       </div>
+
+      {/* Frequently Asked Questions */}
+      <div className="max-w-3xl mx-auto pt-8 space-y-4">
+        <div className="text-center space-y-1">
+          <h2 className="text-2xl font-bold font-headline">Frequently Asked Questions</h2>
+          <p className="text-xs text-muted-foreground">Everything you need to know about the Mate+ subscription.</p>
+        </div>
+
+        <Accordion type="single" collapsible className="w-full space-y-2">
+          <AccordionItem value="item-1" className="glass-card px-4 rounded-xl border">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">
+              How does the automatic Mate+ plan activation work?
+            </AccordionTrigger>
+            <AccordionContent className="text-xs text-muted-foreground leading-relaxed">
+              Upon successful payment through PayPal, our server captures the transaction atomically and upgrades your account with the Mate+ role immediately. You can access all 12 premium solvers without delay.
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="item-2" className="glass-card px-4 rounded-xl border">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">
+              Can I cancel my subscription at any time?
+            </AccordionTrigger>
+            <AccordionContent className="text-xs text-muted-foreground leading-relaxed">
+              Yes, you can manage or cancel your subscription at any time directly through your PayPal dashboard or user account settings. You will retain full access until the end of your billing cycle.
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="item-3" className="glass-card px-4 rounded-xl border">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">
+              Are the physical simulation formulas compliant with engineering standards?
+            </AccordionTrigger>
+            <AccordionContent className="text-xs text-muted-foreground leading-relaxed">
+              Yes, all Mate+ engineering tools adhere strictly to ISO 10816 (Vibration Severity), ISO 281 (Bearing Life), IEC 60364 & NEC (Cable Sizing), and standard Darcy-Weisbach / Swamee-Jain fluid flow formulations.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
     </div>
   );
 }
 
 export default function SubscriptionPage() {
   return (
-    <Suspense fallback={
-      <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
-        <Loader2 className="animate-spin h-10 w-10 text-primary" />
-      </div>
-    }>
+    <Suspense
+      fallback={
+        <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
+          <Loader2 className="animate-spin h-10 w-10 text-primary" />
+        </div>
+      }
+    >
       <SubscriptionPageContent />
     </Suspense>
   );

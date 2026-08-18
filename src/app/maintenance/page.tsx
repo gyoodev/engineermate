@@ -1,14 +1,51 @@
-
 'use client';
 
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { gsap } from 'gsap';
-import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Wrench } from "lucide-react";
-import Link from "next/link";
-import { useTranslation } from "@/hooks/use-translation";
-import { maintenanceUtilities } from '@/lib/app-data';
+import {
+  Wrench,
+  Cog,
+  Droplets,
+  CircleDot,
+  RotateCw,
+  Ruler,
+  Thermometer,
+  BellRing,
+  ClipboardList,
+  Zap,
+  Search,
+  ArrowRight,
+  Sparkles,
+  Database
+} from 'lucide-react';
+import Link from 'next/link';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
+import { useTranslation } from '@/hooks/use-translation';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+
+interface MaintenanceItem {
+  id: string;
+  name: string;
+  category: 'mechanical' | 'fluids' | 'assets';
+  description: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+  tag: string;
+}
+
+const UTILITIES: MaintenanceItem[] = [
+  { id: 'beltAndPulley', name: 'Belt & Pulley Speed Ratio', category: 'mechanical', description: 'Calculate driven RPM, speed ratios, center distance, and torque transfer.', href: '/tools/belt-pulley-speed', icon: Cog, tag: 'Transmission' },
+  { id: 'pumpFlowAndEfficiency', name: 'Centrifugal Pump Performance', category: 'fluids', description: 'Analyze pump head, flow rate, hydraulic efficiency, and power curves.', href: '/tools/pump-flow', icon: Droplets, tag: 'Hydraulics' },
+  { id: 'bearingLife', name: 'ISO 281 Bearing Rating Life', category: 'mechanical', description: 'Estimate nominal L10h bearing lifespan based on dynamic load and RPM.', href: '/tools/bearing-life', icon: CircleDot, tag: 'Bearings' },
+  { id: 'motorRPMCalculator', name: 'Motor Synchronous Speed (RPM)', category: 'mechanical', description: 'Determine synchronous speed and operating slip percentage from frequency & poles.', href: '/tools/motor-rpm', icon: Zap, tag: 'Motors' },
+  { id: 'torqueConverter', name: 'Torque & Power Converter', category: 'mechanical', description: 'Convert between Nm, ft-lb, in-lb, and solve mechanical power output (kW/HP).', href: '/tools/torque-converter', icon: RotateCw, tag: 'Torque' },
+  { id: 'beltLengthCalculator', name: 'V-Belt & Timing Belt Length', category: 'mechanical', description: 'Calculate pitch length, wrap angles, and center distance for two-pulley drives.', href: '/tools/belt-length-calculator', icon: Ruler, tag: 'Belts' },
+  { id: 'thermalExpansion', name: 'Thermal Expansion & Clearance', category: 'mechanical', description: 'Compute linear elongation of shafts and piping runs under operating heat.', href: '/tools/thermal-expansion', icon: Thermometer, tag: 'Thermal' },
+  { id: 'equipmentDatabase', name: 'Plant Asset & Equipment Database', category: 'assets', description: 'Search, log, and manage factory machinery nameplate records and manuals.', href: '/equipment', icon: Database, tag: 'Asset DB' },
+];
 
 export default function MaintenancePage() {
   const { t } = useTranslation('maintenance');
@@ -16,58 +53,124 @@ export default function MaintenancePage() {
   const headerRef = useRef(null);
   const gridRef = useRef(null);
 
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+
+  const filteredUtilities = useMemo(() => {
+    return UTILITIES.filter((item) => {
+      const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
+      const q = searchQuery.toLowerCase().trim();
+      const matchesSearch =
+        q === '' ||
+        item.name.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.tag.toLowerCase().includes(q);
+      return matchesCategory && matchesSearch;
+    });
+  }, [selectedCategory, searchQuery]);
+
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.to(mainContainerRef.current, { autoAlpha: 1, duration: 0.5 });
+      gsap.to(mainContainerRef.current, { autoAlpha: 1, duration: 0.4 });
       gsap.from(headerRef.current, {
-        duration: 0.8,
-        y: 30,
+        duration: 0.6,
+        y: 20,
         autoAlpha: 0,
         ease: 'power3.out',
-        delay: 0.2
       });
-
-      if (gridRef.current) {
-        gsap.from((gridRef.current as HTMLElement).children, {
-          duration: 0.8,
-          y: 30,
-          autoAlpha: 0,
-          stagger: 0.1,
-          ease: 'power3.out',
-          delay: 0.4,
-        });
-      }
     }, mainContainerRef);
     return () => ctx.revert();
   }, []);
 
   return (
-    <div ref={mainContainerRef} className="container mx-auto px-4 py-8 opacity-0">
-      <div ref={headerRef}>
-        <PageHeader>
-          <PageHeaderTitle>
-            <Wrench className="w-8 h-8 mr-2 inline-block" />
-            {t('title')}
+    <div ref={mainContainerRef} className="container mx-auto px-4 py-8 max-w-7xl opacity-0 space-y-8">
+      <div ref={headerRef} className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b">
+        <div>
+          <div className="flex items-center gap-2 mb-1.5">
+            <Badge className="bg-primary/15 text-primary border-primary/30 text-xs font-semibold px-2.5 py-0.5">
+              <Wrench className="w-3.5 h-3.5 mr-1 inline" /> Reliability &amp; Maintenance
+            </Badge>
+          </div>
+          <PageHeaderTitle className="text-3xl font-bold tracking-tight">
+            {t('title') || 'Maintenance Utilities & Sizing'}
           </PageHeaderTitle>
-          <PageHeaderDescription>{t('description')}</PageHeaderDescription>
-        </PageHeader>
+          <PageHeaderDescription className="text-xs text-muted-foreground mt-0.5">
+            {t('description') || 'Essential utilities for mechanical transmission, bearing lifespan, pump flow, and thermal expansion.'}
+          </PageHeaderDescription>
+        </div>
+
+        <div className="relative w-full md:w-72">
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            placeholder="Search maintenance utilities..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-9 h-10 text-xs rounded-full bg-card/60"
+          />
+        </div>
       </div>
-      
-      <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {maintenanceUtilities.map((util) => (
-          <Link href={util.href} key={util.name} className="flex">
-            <Card className="hover:border-primary/80 hover:shadow-lg transition-all duration-300 cursor-pointer group w-full flex flex-col">
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-lg font-medium">{t(util.name)}</CardTitle>
-                <util.icon className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <p className="text-sm text-muted-foreground">{t(util.description)}</p>
-              </CardContent>
-            </Card>
-          </Link>
+
+      {/* Category Pills */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        {[
+          { id: 'all', label: 'All Utilities' },
+          { id: 'mechanical', label: '⚙️ Mechanical & Drives' },
+          { id: 'fluids', label: '💧 Fluids & Pumps' },
+          { id: 'assets', label: '🗄️ Assets & Records' },
+        ].map((cat) => (
+          <Button
+            key={cat.id}
+            variant={selectedCategory === cat.id ? "default" : "outline"}
+            size="sm"
+            onClick={() => setSelectedCategory(cat.id)}
+            className="rounded-full text-xs font-medium px-4 h-8 whitespace-nowrap"
+          >
+            {cat.label}
+          </Button>
         ))}
       </div>
+
+      {/* Grid */}
+      <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredUtilities.map((util) => {
+          const Icon = util.icon;
+          return (
+            <Link href={util.href} key={util.id} className="flex group">
+              <Card className="glass-card card-top-accent w-full flex flex-col justify-between cursor-pointer border hover:border-primary/60 transition-all duration-300">
+                <CardHeader className="pb-3">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="p-3 rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 shadow-sm">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <Badge variant="secondary" className="text-[10px] font-medium font-mono">
+                      {util.tag}
+                    </Badge>
+                  </div>
+                  <CardTitle className="text-base font-semibold group-hover:text-primary transition-colors">
+                    {util.name}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow pb-4">
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {util.description}
+                  </p>
+                </CardContent>
+                <div className="px-6 pb-4 pt-0 flex items-center text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
+                  Launch Utility <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                </div>
+              </Card>
+            </Link>
+          );
+        })}
+      </div>
+
+      {filteredUtilities.length === 0 && (
+        <div className="text-center py-16 text-muted-foreground glass-panel rounded-2xl">
+          <Search className="w-10 h-10 mx-auto mb-3 opacity-40 text-primary" />
+          <p className="font-semibold text-foreground">No utilities found</p>
+          <p className="text-xs mt-1">Try adjusting your search query or selected category.</p>
+        </div>
+      )}
     </div>
   );
 }

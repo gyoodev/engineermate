@@ -1,16 +1,39 @@
-
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useCollection, useFirestore, useMemoFirebase, useUser, useDoc } from '@/firebase';
-import { collection, query, doc, where, addDoc, serverTimestamp, getDocs, updateDoc, orderBy } from 'firebase/firestore';
+import { collection, query, doc, addDoc, serverTimestamp, updateDoc, orderBy } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Loader2, MoreHorizontal, AlertCircle, Info, UserX, UserCheck, ShieldQuestion, Shield } from 'lucide-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
+import {
+  Loader2,
+  MoreHorizontal,
+  AlertCircle,
+  Info,
+  UserX,
+  UserCheck,
+  ShieldQuestion,
+  Shield,
+  Search,
+  Crown,
+  Users,
+  ShieldAlert,
+  Sparkles,
+  Calendar,
+  Clock,
+  KeyRound
+} from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
+} from '@/components/ui/dropdown-menu';
 import { useTranslation } from '@/hooks/use-translation';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -20,6 +43,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const roleVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
   user: 'secondary',
@@ -28,208 +52,307 @@ const roleVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' }
   admin: 'destructive',
 };
 
-const roleNameMap: { [key: string]: string } = {
-    user: 'User',
-    'mate+': 'Mate+',
-    moderator: 'Moderator',
-    admin: 'Admin',
-};
-
 const warningSchema = z.object({
-    reason: z.string().min(10, 'Reason must be at least 10 characters long.'),
+  reason: z.string().min(10, 'Reason must be at least 10 characters long.'),
 });
 
-
 function UserActions({ targetUser }: { targetUser: any }) {
-    const { t } = useTranslation('admin');
-    const { toast } = useToast();
-    const { user: currentUser } = useUser();
-    const firestore = useFirestore();
+  const { t } = useTranslation('admin');
+  const { toast } = useToast();
+  const { user: currentUser } = useUser();
+  const firestore = useFirestore();
 
-    const [openWarning, setOpenWarning] = useState(false);
-    const [loading, setLoading] = useState(false);
+  const [openWarning, setOpenWarning] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-    const form = useForm<z.infer<typeof warningSchema>>({
-        resolver: zodResolver(warningSchema),
-        defaultValues: { reason: '' },
-    });
+  const form = useForm<z.infer<typeof warningSchema>>({
+    resolver: zodResolver(warningSchema),
+    defaultValues: { reason: '' },
+  });
 
-    const handleRoleChange = async (newRole: string) => {
-        if (!firestore) return;
-        try {
-            await updateDoc(doc(firestore, 'users', targetUser.id), { roleId: newRole });
-            toast({ title: t('users.toast.roleUpdateSuccessTitle'), description: t('users.toast.roleUpdateSuccessDescription', { name: targetUser.name, role: newRole }) });
-        } catch (e: any) {
-            toast({ variant: 'destructive', title: t('users.toast.roleUpdateErrorTitle'), description: e.message });
-        }
-    };
-    
-    async function onWarningSubmit(values: z.infer<typeof warningSchema>) {
-        if (!firestore || !currentUser) return;
-        setLoading(true);
-        try {
-            const warningsCollection = collection(firestore, `users/${targetUser.id}/warnings`);
-            await addDoc(warningsCollection, {
-                userId: targetUser.id,
-                moderatorId: currentUser.uid,
-                reason: values.reason,
-                createdDate: serverTimestamp(),
-            });
-            toast({ title: t('users.toast.warningSuccessTitle'), description: t('users.toast.warningSuccessDescription', { name: targetUser.name }) });
-            form.reset();
-            setOpenWarning(false);
-        } catch (error: any) {
-             toast({ variant: 'destructive', title: t('users.toast.warningErrorTitle'), description: error.message });
-        } finally {
-            setLoading(false);
-        }
+  const handleRoleChange = async (newRole: string) => {
+    if (!firestore) return;
+    try {
+      await updateDoc(doc(firestore, 'users', targetUser.id), { roleId: newRole });
+      toast({
+        title: 'Role Updated',
+        description: `Updated role for ${targetUser.name || 'user'} to ${newRole}.`,
+      });
+    } catch (e: any) {
+      toast({ variant: 'destructive', title: 'Role Update Failed', description: e.message });
     }
+  };
 
-    return (
-         <Dialog open={openWarning} onOpenChange={setOpenWarning}>
-            <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon"><MoreHorizontal /></Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                    <DropdownMenuLabel>{t('users.actions')}</DropdownMenuLabel>
-                    <DialogTrigger asChild>
-                        <DropdownMenuItem onSelect={(e) => e.preventDefault()}><UserX className="mr-2"/>{t('users.issueWarning')}</DropdownMenuItem>
-                    </DialogTrigger>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={() => handleRoleChange('user')}><UserCheck className="mr-2"/>{t('users.setRoleUser')}</DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => handleRoleChange('moderator')}><ShieldQuestion className="mr-2"/>{t('users.setRoleModerator')}</DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => handleRoleChange('admin')}><ShieldQuestion className="mr-2"/>{t('users.setRoleAdmin')}</DropdownMenuItem>
-                </DropdownMenuContent>
-            </DropdownMenu>
-            <DialogContent>
-                <DialogHeader>
-                    <DialogTitle>{t('users.issueWarningTo', { name: targetUser.name })}</DialogTitle>
-                    <DialogDescription>{t('users.issueWarningDescription')}</DialogDescription>
-                </DialogHeader>
-                <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onWarningSubmit)} className="space-y-4">
-                        <FormField
-                            control={form.control}
-                            name="reason"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>{t('users.warningReason')}</FormLabel>
-                                    <FormControl>
-                                        <Textarea placeholder={t('users.warningReasonPlaceholder')} {...field} />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <Button type="submit" disabled={loading} className="w-full">
-                            {loading ? <Loader2 className="animate-spin" /> : t('users.submitWarning')}
-                        </Button>
-                    </form>
-                </Form>
-            </DialogContent>
-         </Dialog>
-    );
+  const handleGrantMatePlus = async (months: number) => {
+    if (!firestore) return;
+    try {
+      const expiry = new Date();
+      expiry.setMonth(expiry.getMonth() + months);
+
+      await updateDoc(doc(firestore, 'users', targetUser.id), {
+        roleId: 'mate+',
+        subscriptionEndDate: expiry,
+      });
+
+      await addDoc(collection(firestore, 'subscriptions'), {
+        userId: targetUser.id,
+        status: 'active',
+        planId: 'mate_plus_manual_admin',
+        startDate: serverTimestamp(),
+        endDate: expiry,
+        createdDate: serverTimestamp(),
+      });
+
+      toast({
+        title: 'Mate+ Activated',
+        description: `Granted Mate+ to ${targetUser.name || 'user'} for ${months} month(s).`,
+      });
+    } catch (e: any) {
+      toast({ variant: 'destructive', title: 'Action Failed', description: e.message });
+    }
+  };
+
+  async function onWarningSubmit(values: z.infer<typeof warningSchema>) {
+    if (!firestore || !currentUser) return;
+    setLoading(true);
+    try {
+      const warningsCollection = collection(firestore, `users/${targetUser.id}/warnings`);
+      await addDoc(warningsCollection, {
+        userId: targetUser.id,
+        moderatorId: currentUser.uid,
+        reason: values.reason,
+        createdDate: serverTimestamp(),
+      });
+      toast({
+        title: 'Warning Issued',
+        description: `A formal warning has been issued to ${targetUser.name || 'user'}.`,
+      });
+      form.reset();
+      setOpenWarning(false);
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: 'Error', description: error.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <Dialog open={openWarning} onOpenChange={setOpenWarning}>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" className="h-8 w-8">
+            <MoreHorizontal className="w-4 h-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-48">
+          <DropdownMenuLabel className="text-xs">User Actions</DropdownMenuLabel>
+          <DropdownMenuItem onClick={() => handleGrantMatePlus(1)} className="text-role-mateplus font-medium">
+            <Crown className="w-3.5 h-3.5 mr-2" /> Grant 1 Month Mate+
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => handleGrantMatePlus(12)} className="text-role-mateplus font-medium">
+            <Sparkles className="w-3.5 h-3.5 mr-2" /> Grant 1 Year Mate+
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={() => handleRoleChange('user')}>
+            <UserCheck className="w-3.5 h-3.5 mr-2" /> Set Role: Standard User
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => handleRoleChange('moderator')}>
+            <Shield className="w-3.5 h-3.5 mr-2" /> Set Role: Moderator
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => handleRoleChange('admin')} className="text-destructive">
+            <KeyRound className="w-3.5 h-3.5 mr-2" /> Set Role: Admin
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DialogTrigger asChild>
+            <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive">
+              <UserX className="w-3.5 h-3.5 mr-2" /> Issue Warning
+            </DropdownMenuItem>
+          </DialogTrigger>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Issue Warning to {targetUser.name || 'User'}</DialogTitle>
+          <DialogDescription>Document the violation or reason for issuing this warning.</DialogDescription>
+        </DialogHeader>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onWarningSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="reason"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Warning Reason / Notes</FormLabel>
+                  <FormControl>
+                    <Textarea placeholder="Explain the policy breach or guideline infraction..." rows={4} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <Button type="submit" disabled={loading} variant="destructive" className="w-full">
+              {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : 'Confirm & Issue Warning'}
+            </Button>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  );
 }
 
+const getInitials = (name: string) => {
+  const names = name.split(' ');
+  const initials = names.map((n) => n[0]).join('');
+  return initials.toUpperCase();
+};
+
 export default function AdminUsersPage() {
-    const { t } = useTranslation('admin');
-    const { user, isUserLoading } = useUser();
-    const firestore = useFirestore();
+  const { t } = useTranslation('admin');
+  const firestore = useFirestore();
+  const { user } = useUser();
 
-    const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
-    const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedRole, setSelectedRole] = useState('all');
 
-    const usersQuery = useMemoFirebase(() => {
-        if (!firestore) return null;
-        return query(collection(firestore, 'users'), orderBy('name'));
-    }, [firestore]);
+  const usersQuery = useMemoFirebase(() => (firestore ? collection(firestore, 'users') : null), [firestore]);
+  const { data: users, isLoading } = useCollection(usersQuery);
 
-    const { data: allUsers, isLoading: usersLoading, error: usersError } = useCollection(usersQuery);
+  const filteredUsers = useMemo(() => {
+    if (!users) return [];
+    return users.filter((u) => {
+      const matchesRole = selectedRole === 'all' || u.roleId === selectedRole;
+      const q = searchQuery.toLowerCase().trim();
+      const matchesSearch =
+        q === '' ||
+        u.name?.toLowerCase().includes(q) ||
+        u.email?.toLowerCase().includes(q) ||
+        u.id?.toLowerCase().includes(q);
+      return matchesRole && matchesSearch;
+    });
+  }, [users, selectedRole, searchQuery]);
 
-    const hasAccess = userProfile?.roleId === 'admin' || userProfile?.roleId === 'moderator';
-    const isLoading = isUserLoading || isProfileLoading;
+  return (
+    <Card className="glass-card">
+      <CardHeader className="pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <CardTitle className="text-xl flex items-center gap-2">
+              <Users className="w-5 h-5 text-primary" /> User Management
+            </CardTitle>
+            <CardDescription className="text-xs">
+              Manage accounts, roles, subscription privileges, and moderation actions.
+            </CardDescription>
+          </div>
 
-    if (isLoading) {
-      return <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>;
-    }
+          <div className="flex items-center gap-2">
+            <div className="relative w-48 sm:w-60">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder="Search user, email, ID..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-9 h-9 text-xs rounded-full bg-card/60"
+              />
+            </div>
 
-    if (!hasAccess) {
-        return (
-            <Card className="w-full max-w-lg text-center mx-auto">
-                <CardHeader>
-                    <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
-                        <Shield className="h-12 w-12 text-destructive" />
-                    </div>
-                    <CardTitle className="pt-4">{t('users.permissionDenied')}</CardTitle>
-                    <CardDescription>{t('users.permissionDeniedDescription')}</CardDescription>
-                </CardHeader>
-            </Card>
-        );
-    }
+            <Select value={selectedRole} onValueChange={setSelectedRole}>
+              <SelectTrigger className="h-9 text-xs w-32 rounded-full">
+                <SelectValue placeholder="All Roles" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Roles</SelectItem>
+                <SelectItem value="user">Standard Users</SelectItem>
+                <SelectItem value="mate+">Mate+ Pro</SelectItem>
+                <SelectItem value="moderator">Moderators</SelectItem>
+                <SelectItem value="admin">Admins</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+      </CardHeader>
 
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle>{t('users.title')}</CardTitle>
-                <CardDescription>{t('users.description')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-                {usersError ? (
-                    <Card className="w-full max-w-lg text-center mx-auto">
-                        <CardHeader>
-                             <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
-                                <AlertCircle className="h-12 w-12 text-destructive" />
-                            </div>
-                            <CardTitle className="pt-4">{t('users.errorTitle')}</CardTitle>
-                            <CardDescription>{t('users.errorDescription')}</CardDescription>
-                        </CardHeader>
-                    </Card>
-                ) : (
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>{t('users.user')}</TableHead>
-                            <TableHead>{t('users.email')}</TableHead>
-                            <TableHead>{t('users.role')}</TableHead>
-                            <TableHead>{t('users.jobType')}</TableHead>
-                            <TableHead><span className="sr-only">{t('users.actions')}</span></TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {usersLoading ? (
-                             <TableRow><TableCell colSpan={5} className="h-24 text-center"><Loader2 className="animate-spin"/></TableCell></TableRow>
-                        ) : allUsers && allUsers.length > 0 ? (
-                            allUsers.map((u: any) => (
-                                <TableRow key={u.id}>
-                                    <TableCell>
-                                        <div className="flex items-center gap-2">
-                                            <Avatar className="h-8 w-8">
-                                                <AvatarImage src={u.photoURL} />
-                                                <AvatarFallback>{u.name ? u.name.charAt(0) : 'U'}</AvatarFallback>
-                                            </Avatar>
-                                            <span>{u.name}</span>
-                                        </div>
-                                    </TableCell>
-                                    <TableCell>{u.email}</TableCell>
-                                    <TableCell><Badge variant={roleVariantMap[u.roleId] || 'secondary'}>{roleNameMap[u.roleId] || 'User'}</Badge></TableCell>
-                                    <TableCell>{u.jobType}</TableCell>
-                                    <TableCell className="text-right">
-                                        <UserActions targetUser={u}/>
-                                    </TableCell>
-                                </TableRow>
-                            ))
-                        ) : (
-                            <TableRow>
-                                <TableCell colSpan={5} className="h-24 text-center">
-                                    No users found.
-                                </TableCell>
-                            </TableRow>
-                        )}
-                    </TableBody>
-                </Table>
-                )}
-            </CardContent>
-        </Card>
-    );
+      <CardContent className="pt-0">
+        <Table>
+          <TableHeader>
+            <TableRow className="text-xs">
+              <TableHead>User Account</TableHead>
+              <TableHead>Email</TableHead>
+              <TableHead>Role</TableHead>
+              <TableHead>Subscription Status</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody className="text-xs">
+            {isLoading ? (
+              <TableRow>
+                <TableCell colSpan={5} className="text-center py-10">
+                  <Loader2 className="animate-spin h-6 w-6 mx-auto text-primary" />
+                </TableCell>
+              </TableRow>
+            ) : filteredUsers.length > 0 ? (
+              filteredUsers.map((targetUser) => {
+                const isMatePlus = targetUser.roleId === 'mate+';
+                const isAdmin = targetUser.roleId === 'admin';
+                const isMod = targetUser.roleId === 'moderator';
+
+                return (
+                  <TableRow key={targetUser.id} className="hover:bg-muted/40">
+                    <TableCell className="font-medium">
+                      <div className="flex items-center gap-2.5">
+                        <Avatar className="h-7 w-7">
+                          {targetUser.photoURL && <AvatarImage src={targetUser.photoURL} />}
+                          <AvatarFallback className="text-[10px]">
+                            {targetUser.name ? getInitials(targetUser.name) : 'U'}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div>
+                          <p className="font-semibold">{targetUser.name || 'Anonymous User'}</p>
+                          <span className="text-[10px] text-muted-foreground font-mono truncate max-w-[140px] block">
+                            {targetUser.id}
+                          </span>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">{targetUser.email || 'No email'}</TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={isAdmin ? 'destructive' : isMatePlus ? 'default' : 'secondary'}
+                        className={isMatePlus ? 'bg-role-mateplus text-white text-[10px]' : 'text-[10px] capitalize'}
+                      >
+                        {targetUser.roleId || 'user'}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      {targetUser.subscriptionEndDate ? (
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <Calendar className="w-3.5 h-3.5 text-role-mateplus" />
+                          <span>
+                            Until {new Date(targetUser.subscriptionEndDate.seconds * 1000).toLocaleDateString()}
+                          </span>
+                        </div>
+                      ) : isMatePlus ? (
+                        <span className="text-role-mateplus font-medium">Lifetime / Managed</span>
+                      ) : (
+                        <span className="text-muted-foreground">Free Tier</span>
+                      )}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <UserActions targetUser={targetUser} />
+                    </TableCell>
+                  </TableRow>
+                );
+              })
+            ) : (
+              <TableRow>
+                <TableCell colSpan={5} className="text-center py-10 text-muted-foreground">
+                  No users found matching your search criteria.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </CardContent>
+    </Card>
+  );
 }

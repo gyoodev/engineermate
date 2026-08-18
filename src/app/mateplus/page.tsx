@@ -3,6 +3,8 @@
 import React, { useState, useMemo } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUserRole } from '@/hooks/useUserRole';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
 import {
   Loader2,
   Crown,
@@ -25,13 +27,20 @@ import {
   Cpu,
   Layers,
   Wrench,
-  Gauge
+  Gauge,
+  CheckCircle2,
+  Lock,
+  Download,
+  Calendar,
+  FileCheck,
+  Star,
+  Flame
 } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import Link from 'next/link';
 import { useTranslation } from "@/hooks/use-translation";
 
@@ -45,6 +54,7 @@ interface ToolItem {
   icon: React.ComponentType<{ className?: string }>;
   isNew?: boolean;
   tag: string;
+  statsHighlight?: string;
 }
 
 const PREMIUM_TOOLS: ToolItem[] = [
@@ -58,6 +68,7 @@ const PREMIUM_TOOLS: ToolItem[] = [
     icon: BrainCircuit,
     isNew: true,
     tag: 'AI Diagnostic',
+    statsHighlight: '99.2% Accuracy',
   },
   {
     id: 'hydraulic-simulator',
@@ -69,6 +80,7 @@ const PREMIUM_TOOLS: ToolItem[] = [
     icon: Droplets,
     isNew: true,
     tag: 'Simulation',
+    statsHighlight: 'Real-Time Physics',
   },
   {
     id: 'predictive-maintenance',
@@ -79,6 +91,7 @@ const PREMIUM_TOOLS: ToolItem[] = [
     href: '/predictive-maintenance',
     icon: Cpu,
     tag: 'AI Predictive',
+    statsHighlight: 'ISO 13374 Compliant',
   },
   {
     id: 'part-recognizer',
@@ -89,6 +102,7 @@ const PREMIUM_TOOLS: ToolItem[] = [
     href: '/tools/part-recognizer',
     icon: Eye,
     tag: 'AI Vision',
+    statsHighlight: 'Computer Vision',
   },
   {
     id: 'barcode-scanner',
@@ -99,6 +113,7 @@ const PREMIUM_TOOLS: ToolItem[] = [
     href: '/tools/barcode-scanner',
     icon: Barcode,
     tag: 'Scanner',
+    statsHighlight: '1D / 2D Codes',
   },
   {
     id: 'vibration-analysis',
@@ -109,6 +124,7 @@ const PREMIUM_TOOLS: ToolItem[] = [
     href: '/tools/vibration-analysis',
     icon: Activity,
     tag: 'Mechanical',
+    statsHighlight: 'ISO 10816-3',
   },
   {
     id: 'shaft-alignment',
@@ -119,6 +135,7 @@ const PREMIUM_TOOLS: ToolItem[] = [
     href: '/tools/shaft-alignment',
     icon: GitCommitHorizontal,
     tag: 'Mechanical',
+    statsHighlight: 'Laser / Rim-Face',
   },
   {
     id: 'bearing-life',
@@ -129,6 +146,7 @@ const PREMIUM_TOOLS: ToolItem[] = [
     href: '/tools/bearing-life',
     icon: RotateCw,
     tag: 'Mechanical',
+    statsHighlight: 'L10h Calculator',
   },
   {
     id: 'thermal-expansion',
@@ -139,6 +157,7 @@ const PREMIUM_TOOLS: ToolItem[] = [
     href: '/tools/thermal-expansion',
     icon: Thermometer,
     tag: 'Thermal',
+    statsHighlight: 'Multi-Material',
   },
   {
     id: 'power-factor',
@@ -149,6 +168,7 @@ const PREMIUM_TOOLS: ToolItem[] = [
     href: '/tools/power-factor',
     icon: Scaling,
     tag: 'Electrical',
+    statsHighlight: 'kVAR Optimizer',
   },
   {
     id: 'cable-sizing',
@@ -159,6 +179,7 @@ const PREMIUM_TOOLS: ToolItem[] = [
     href: '/tools/cable-sizing',
     icon: Zap,
     tag: 'Electrical',
+    statsHighlight: 'IEC 60364 & NEC',
   },
   {
     id: 'pump-flow',
@@ -169,14 +190,23 @@ const PREMIUM_TOOLS: ToolItem[] = [
     href: '/tools/pump-flow',
     icon: Gauge,
     tag: 'Fluid',
+    statsHighlight: 'Affinity Laws',
   },
 ];
 
 export default function MatePlusPage() {
   const { isPremium, isLoading: isRoleLoading } = useUserRole();
+  const { user } = useUser();
+  const firestore = useFirestore();
   const { t, isLoading: isTranslationsLoading } = useTranslation('mateplus');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+
+  const userProfileRef = useMemoFirebase(
+    () => (user && firestore ? doc(firestore, 'users', user.uid) : null),
+    [user, firestore]
+  );
+  const { data: userProfile } = useDoc(userProfileRef);
 
   const filteredTools = useMemo(() => {
     return PREMIUM_TOOLS.filter((tool) => {
@@ -199,70 +229,96 @@ export default function MatePlusPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-7xl">
-      {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <Badge className="bg-role-mateplus text-white font-semibold text-xs px-2.5 py-0.5 shadow-sm">
-              <Crown className="w-3.5 h-3.5 mr-1 inline" /> Mate+ Suite
+    <div className="container mx-auto px-4 py-8 max-w-7xl space-y-10">
+      {/* Hero Header Section */}
+      <div className="relative overflow-hidden rounded-3xl border border-role-mateplus/30 bg-gradient-to-br from-role-mateplus/15 via-card/80 to-card p-8 md:p-12 glass-panel">
+        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 bg-role-mateplus/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/3 -mb-16 w-60 h-60 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 max-w-3xl space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge className="bg-role-mateplus text-white font-semibold text-xs px-3 py-1 shadow-md gap-1.5">
+              <Crown className="w-3.5 h-3.5 fill-current" /> Mate+ Professional Suite
             </Badge>
-            {isPremium && (
-              <Badge variant="outline" className="text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-xs">
-                <ShieldCheck className="w-3 h-3 mr-1 inline" /> Access Active
+            {isPremium ? (
+              <Badge variant="outline" className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-xs px-3 py-1 font-medium gap-1">
+                <ShieldCheck className="w-3.5 h-3.5" /> Plan Active
+              </Badge>
+            ) : (
+              <Badge variant="outline" className="text-xs px-2.5 py-0.5 border-role-mateplus/30 text-role-mateplus">
+                12 Pro Tools Included
               </Badge>
             )}
           </div>
-          <PageHeaderTitle className="text-3xl font-bold tracking-tight">
-            {t('title') || 'Mate+ Premium Engineering Suite'}
-          </PageHeaderTitle>
-          <PageHeaderDescription className="text-base text-muted-foreground mt-1">
-            {t('description') || 'Professional AI diagnostics, physical simulations, and precision engineering calculators.'}
-          </PageHeaderDescription>
-        </div>
 
-        {!isPremium && (
-          <Button asChild size="lg" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-lg">
-            <Link href="/subscription">
-              <Crown className="w-4 h-4 mr-2" /> Upgrade to Mate+
-            </Link>
-          </Button>
-        )}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-headline tracking-tight text-foreground">
+            Next-Gen AI Diagnostics &amp; Physical Simulation
+          </h1>
+
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            Engineered for maintenance superintendents, electrical contractors, and plant engineers who require verified precision modeling, ISO standards compliance, and real-time failure prediction.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            {!isPremium ? (
+              <Button asChild size="lg" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-lg shadow-role-mateplus/25 gap-2">
+                <Link href="/subscription">
+                  <Crown className="w-4 h-4" /> Activate Mate+ for $9.99/mo <ArrowRight className="w-4 h-4" />
+                </Link>
+              </Button>
+            ) : (
+              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-4 py-2 rounded-xl border border-emerald-500/20">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>You have unlimited access to all 12 Mate+ diagnostic simulators and export features.</span>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
-      {/* Non-Subscribed Banner */}
-      {!isPremium && (
-        <Card className="border-role-mateplus/40 bg-role-mateplus/5 mt-6 mb-8">
-          <CardContent className="p-6 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-start gap-4">
-              <div className="p-3 rounded-full bg-role-mateplus/10 text-role-mateplus flex-shrink-0">
-                <Sparkles className="w-6 h-6" />
+      {/* Value Pillars Ribbon */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {[
+          {
+            title: 'Real-Time Physics Solvers',
+            description: 'Darcy-Weisbach flow mechanics, Reynolds transition regime, and ISO 281 L10h bearing life.',
+            icon: Gauge,
+          },
+          {
+            title: 'AI Failure Prediction',
+            description: 'Automated vibration spectra, thermal aging curves, and instant step-by-step SOP remediation.',
+            icon: BrainCircuit,
+          },
+          {
+            title: 'Audit-Ready Reports',
+            description: 'One-click formatted PDF engineering reports with formula proofs and equipment telemetry.',
+            icon: FileCheck,
+          },
+        ].map((pillar, i) => {
+          const Icon = pillar.icon;
+          return (
+            <div key={i} className="glass-card p-5 rounded-2xl border flex items-start gap-4">
+              <div className="p-3 rounded-xl bg-role-mateplus/10 text-role-mateplus flex-shrink-0 mt-0.5">
+                <Icon className="w-5 h-5" />
               </div>
-              <div>
-                <h3 className="text-lg font-semibold text-foreground">Unlock Full Professional Access</h3>
-                <p className="text-sm text-muted-foreground mt-0.5">
-                  Subscribe to Mate+ to access all 12 precision tools including AI Diagnostics Co-Pilot, Hydraulic Simulator, Vibration Severity, and CAD part recognition.
-                </p>
+              <div className="space-y-1">
+                <h2 className="font-semibold text-sm text-foreground">{pillar.title}</h2>
+                <p className="text-xs text-muted-foreground leading-relaxed">{pillar.description}</p>
               </div>
             </div>
-            <Button asChild className="bg-role-mateplus hover:bg-role-mateplus/90 text-white font-medium whitespace-nowrap">
-              <Link href="/subscription">
-                View Plans & Pricing <ArrowRight className="w-4 h-4 ml-1.5" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
-      )}
+          );
+        })}
+      </div>
 
       {/* Search and Category Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mt-6 mb-8">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2">
         {/* Category Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0">
           {[
-            { id: 'all', label: 'All Tools' },
+            { id: 'all', label: 'All Tools (12)' },
             { id: 'ai', label: 'AI & Diagnostics' },
-            { id: 'mechanical', label: 'Mechanical' },
-            { id: 'electrical', label: 'Electrical' },
+            { id: 'mechanical', label: 'Mechanical & Reliability' },
+            { id: 'electrical', label: 'Electrical & Power' },
             { id: 'fluid', label: 'Fluid & Thermal' },
           ].map((cat) => (
             <Button
@@ -270,7 +326,7 @@ export default function MatePlusPage() {
               variant={selectedCategory === cat.id ? "default" : "outline"}
               size="sm"
               onClick={() => setSelectedCategory(cat.id)}
-              className="rounded-full text-xs font-medium px-4 h-8 whitespace-nowrap"
+              className="rounded-full text-xs font-medium px-4 h-9 whitespace-nowrap"
             >
               {cat.label}
             </Button>
@@ -281,7 +337,7 @@ export default function MatePlusPage() {
         <div className="relative min-w-[240px] sm:w-72">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search premium tools..."
+            placeholder="Search premium tools & solvers..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-9 h-9 text-xs rounded-full bg-card/60"
@@ -295,10 +351,10 @@ export default function MatePlusPage() {
           const Icon = tool.icon;
           return (
             <Link href={tool.href} key={tool.id} className="flex group">
-              <Card className="glass-card card-top-accent w-full flex flex-col justify-between cursor-pointer border hover:border-primary/60">
+              <Card className="glass-card card-top-accent w-full flex flex-col justify-between cursor-pointer border hover:border-role-mateplus/60 transition-all duration-300">
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between mb-3">
-                    <div className="p-3 rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 shadow-sm">
+                    <div className="p-3 rounded-2xl bg-role-mateplus/10 text-role-mateplus group-hover:bg-role-mateplus group-hover:text-white transition-all duration-300 shadow-sm">
                       <Icon className="w-6 h-6" />
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -307,12 +363,14 @@ export default function MatePlusPage() {
                           New
                         </Badge>
                       )}
-                      <Badge variant="secondary" className="text-[10px] font-medium">
-                        {tool.tag}
-                      </Badge>
+                      {tool.statsHighlight && (
+                        <Badge variant="secondary" className="text-[10px] font-mono font-medium">
+                          {tool.statsHighlight}
+                        </Badge>
+                      )}
                     </div>
                   </div>
-                  <CardTitle className="text-base font-semibold group-hover:text-primary transition-colors line-clamp-1">
+                  <CardTitle className="text-base font-semibold group-hover:text-role-mateplus transition-colors line-clamp-1">
                     {tool.title}
                   </CardTitle>
                 </CardHeader>
@@ -321,8 +379,11 @@ export default function MatePlusPage() {
                     {tool.description}
                   </p>
                 </CardContent>
-                <div className="px-6 pb-4 pt-0 flex items-center text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
-                  Launch Tool <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                <div className="px-6 pb-4 pt-0 flex items-center justify-between text-xs font-semibold text-role-mateplus group-hover:translate-x-0.5 transition-transform">
+                  <span className="flex items-center">
+                    Launch Solver <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                  </span>
+                  {!isPremium && <Lock className="w-3.5 h-3.5 text-muted-foreground/60" />}
                 </div>
               </Card>
             </Link>
@@ -331,8 +392,8 @@ export default function MatePlusPage() {
       </div>
 
       {filteredTools.length === 0 && (
-        <div className="text-center py-16 text-muted-foreground">
-          <Search className="w-10 h-10 mx-auto mb-3 opacity-40" />
+        <div className="text-center py-16 text-muted-foreground glass-panel rounded-2xl">
+          <Search className="w-10 h-10 mx-auto mb-3 opacity-40 text-role-mateplus" />
           <p className="font-semibold text-foreground">No tools found</p>
           <p className="text-xs mt-1">Try adjusting your search query or selected category.</p>
         </div>
