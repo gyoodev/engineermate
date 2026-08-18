@@ -298,6 +298,8 @@ export async function activateUserMatePlus({
     // 3. Update user document
     transaction.update(userRef, {
       roleId: 'mate+',
+      isMatePlus: true,
+      subscriptionStatus: 'active',
       subscriptionEndDate: subscriptionEndDate,
       updatedAt: FieldValue.serverTimestamp(),
     });

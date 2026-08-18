@@ -20,6 +20,7 @@ export function useUserRole() {
     if (isLoading || !userProfile || !firestore || !userProfileRef) return;
 
     const checkSubscription = async () => {
+      // Revert if subscriptionEndDate is in the past
       if (userProfile.roleId === 'mate+' && userProfile.subscriptionEndDate) {
         const endDate = userProfile.subscriptionEndDate.toDate
           ? userProfile.subscriptionEndDate.toDate()
@@ -32,7 +33,7 @@ export function useUserRole() {
               isMatePlus: false,
               subscriptionStatus: 'expired',
             });
-            console.log(`User ${userProfile.id}'s Mate+ subscription expired. Role reverted to 'user'.`);
+            console.log(`User ${userProfile.id}'s Mate+ subscription expired. isMatePlus set to false.`);
           } catch (error) {
             console.error("Failed to revert user role after subscription expiry:", error);
           }
@@ -47,7 +48,7 @@ export function useUserRole() {
     if (isLoading || !userProfile) return false;
     if (userProfile.roleId === 'admin' || userProfile.roleId === 'moderator') return true;
 
-    if (userProfile.roleId === 'mate+') {
+    if (userProfile.roleId === 'mate+' || userProfile.isMatePlus === true) {
       if (!userProfile.subscriptionEndDate) return true; // Managed or lifetime role
       const endDate = userProfile.subscriptionEndDate.toDate
         ? userProfile.subscriptionEndDate.toDate()
@@ -57,5 +58,5 @@ export function useUserRole() {
     return false;
   }, [userProfile, isLoading]);
 
-  return { isPremium, userProfile, isLoading };
+  return { isPremium, isMatePlus: isPremium, userProfile, isLoading };
 }

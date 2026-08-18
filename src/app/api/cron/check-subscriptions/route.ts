@@ -6,8 +6,9 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 /**
- * Daily cron worker to check for expired Mate+ subscriptions.
- * If expired, it atomically updates subscription status to 'expired' and reverts user role to 'user' with isMatePlus = false.
+ * Daily cron worker to synchronize and verify subscription statuses and isMatePlus flags.
+ * - If expired: atomically sets status: 'expired', roleId: 'user', isMatePlus: false.
+ * - If active: ensures roleId: 'mate+', isMatePlus: true, status: 'active'.
  *
  * Triggered automatically by daily cron schedule or manually from the Admin Panel.
  */
@@ -34,6 +35,7 @@ async function handleSubscriptionExpiryCheck(req: NextRequest) {
 
     let expiredSubscriptionsCount = 0;
     let revertedUsersCount = 0;
+    let synchronizedUsersCount = 0;
 
     // 1. Process Subscriptions collection
     const activeSubsSnapshot = await adminDb
@@ -59,16 +61,23 @@ async function handleSubscriptionExpiryCheck(req: NextRequest) {
       }
     }
 
-    // 2. Process Users collection for Mate+ role holders
-    const matePlusUsersSnapshot = await adminDb
-      .collection('users')
-      .where('roleId', '==', 'mate+')
-      .get();
+    // 2. Process Users collection for Mate+ role holders and isMatePlus flags
+    const usersSnapshot = await adminDb.collection('users').get();
 
-    for (const userDoc of matePlusUsersSnapshot.docs) {
+    for (const userDoc of usersSnapshot.docs) {
       const userData = userDoc.data();
-      // Skip root admins and moderators
-      if (userData.roleId === 'admin' || userData.roleId === 'moderator') {
+      const isStaff = userData.roleId === 'admin' || userData.roleId === 'moderator';
+
+      if (isStaff) {
+        // Staff always have premium access
+        if (userData.isMatePlus !== true) {
+          batch.update(userDoc.ref, {
+            isMatePlus: true,
+            updatedDate: FieldValue.serverTimestamp(),
+          });
+          batchOperationsCount++;
+          synchronizedUsersCount++;
+        }
         continue;
       }
 
@@ -78,15 +87,50 @@ async function handleSubscriptionExpiryCheck(req: NextRequest) {
           : new Date(userData.subscriptionEndDate.seconds * 1000);
 
         if (subEndDate < now) {
+          // EXPIRED: downgrade to user, isMatePlus = false
+          if (userData.roleId === 'mate+' || userData.isMatePlus === true || userData.subscriptionStatus === 'active') {
+            batch.update(userDoc.ref, {
+              roleId: 'user',
+              isMatePlus: false,
+              subscriptionStatus: 'expired',
+              updatedDate: FieldValue.serverTimestamp(),
+            });
+            revertedUsersCount++;
+            batchOperationsCount++;
+          }
+        } else {
+          // ACTIVE: ensure isMatePlus = true, roleId = 'mate+'
+          if (userData.roleId !== 'mate+' || userData.isMatePlus !== true || userData.subscriptionStatus !== 'active') {
+            batch.update(userDoc.ref, {
+              roleId: 'mate+',
+              isMatePlus: true,
+              subscriptionStatus: 'active',
+              updatedDate: FieldValue.serverTimestamp(),
+            });
+            synchronizedUsersCount++;
+            batchOperationsCount++;
+          }
+        }
+      } else if (userData.roleId === 'mate+') {
+        // Lifetime or administrative grant without end date
+        if (userData.isMatePlus !== true || userData.subscriptionStatus !== 'active') {
           batch.update(userDoc.ref, {
-            roleId: 'user',
-            isMatePlus: false,
-            subscriptionStatus: 'expired',
+            isMatePlus: true,
+            subscriptionStatus: 'active',
             updatedDate: FieldValue.serverTimestamp(),
           });
-          revertedUsersCount++;
+          synchronizedUsersCount++;
           batchOperationsCount++;
         }
+      } else if (userData.roleId === 'user' && userData.isMatePlus === true) {
+        // Inconsistent user state with no end date
+        batch.update(userDoc.ref, {
+          isMatePlus: false,
+          subscriptionStatus: 'inactive',
+          updatedDate: FieldValue.serverTimestamp(),
+        });
+        revertedUsersCount++;
+        batchOperationsCount++;
       }
     }
 
@@ -97,12 +141,13 @@ async function handleSubscriptionExpiryCheck(req: NextRequest) {
 
     const result = {
       success: true,
-      message: 'Subscription expiry check completed successfully.',
+      message: 'Subscription expiry and isMatePlus synchronization worker completed successfully.',
       timestamp: now.toISOString(),
       checkedActiveSubscriptions: activeSubsSnapshot.size,
       expiredSubscriptionsUpdated: expiredSubscriptionsCount,
-      checkedMatePlusUsers: matePlusUsersSnapshot.size,
+      totalUsersScanned: usersSnapshot.size,
       revertedUsersCount: revertedUsersCount,
+      synchronizedUsersCount: synchronizedUsersCount,
     };
 
     console.log('[Subscription Expiry Worker]:', result);
