@@ -130,5 +130,8 @@
         "title": "This is a Mate+ Premium Feature",
         "description": "This tool is exclusive to Mate+ subscribers. Your current plan does not include access.",
         "upgradeButton": "Upgrade to Mate+"
-    }
+    },
+    "equipmentData": "Equipment Data",
+    "componentType": "Component Type",
+    "runtimeHours": "Operating Runtime Hours"
 }

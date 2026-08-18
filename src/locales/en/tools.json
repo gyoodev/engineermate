@@ -5,6 +5,10 @@
     "hours": "Hours",
     "seconds": "Seconds",
     "inputParameters": "Input Parameters",
+    "band1": "1st Band",
+    "band2": "2nd Band",
+    "band3": "3rd Band",
+    "band4": "4th Band",
     "beltAndPulley": {
       "title": "Belt & Pulley Speed Calculator",
       "description": "Calculate the speed of a driven pulley based on the driver's speed and pulley diameters.",

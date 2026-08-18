@@ -2,6 +2,7 @@
 {
     "title": "Community Forum",
     "description": "Connect with fellow engineers, ask questions, and share your expertise.",
+    "category": "Category",
     "startDiscussion": "Start a New Discussion",
     "startDiscussionDescription": "Share your question or idea with the community.",
     "startDiscussionGuestTitle": "Join the Discussion",

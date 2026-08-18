@@ -1,4 +1,3 @@
-
 {
     "viewProfile": "Преглед на профил",
     "logout": "Изход",
@@ -9,12 +8,19 @@
     "faq": "ЧЗВ",
     "privacyPolicy": "Политика за поверителност",
     "termsOfUse": "Условия за ползване",
+    "termsOfService": "Условия за ползване",
+    "cookiePolicy": "Политика за бисквитки",
+    "contactUs": "Контакти",
     "closeSidebar": "Затвори страничната лента",
     "toggleSidebar": "Превключи страничната лента",
     "maintenanceBanner": "Сайтът е в режим на поддръжка. Някои функции може да не са налични.",
     "adminPanel": "Админ Панел",
     "moderatorPanel": "Модераторски панел",
     "subscription": "Абонамент",
+    "authorization": "Упълномощаване",
+    "permission-error": "Нямате необходимите права за достъп до този ресурс.",
+    "logoutSuccess": "Успешен изход",
+    "logoutSuccessDesc": "Вие излязохте успешно от профила си.",
     "logoutToast": {
       "title": "Успешен изход",
       "description": "Вие излязохте успешно от профила си.",
