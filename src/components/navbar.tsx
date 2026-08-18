@@ -1,0 +1,616 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { usePathname, useRouter } from 'next/navigation';
+import {
+  Home,
+  CircuitBoard,
+  Wrench,
+  Database,
+  Crown,
+  BrainCircuit,
+  Droplets,
+  Sparkles,
+  Layers,
+  Book,
+  Users,
+  Globe,
+  ChevronDown,
+  Menu,
+  X,
+  User,
+  LogOut,
+  Settings,
+  Shield,
+  CreditCard,
+  LogIn,
+  ExternalLink,
+  LifeBuoy
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetClose,
+} from '@/components/ui/sheet';
+import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { signOut } from 'firebase/auth';
+import { doc } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
+import { useTranslation, useLanguage } from '@/hooks/use-translation';
+import { cn } from '@/lib/utils';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+
+function AppLogo() {
+  return (
+    <Image src="/images/logo.png" alt="EngineerMate Logo" width={38} height={38} priority className="object-contain" />
+  );
+}
+
+const getInitials = (name: string) => {
+  if (!name) return 'U';
+  const names = name.split(' ');
+  const initials = names.map((n) => n[0]).join('');
+  return initials.toUpperCase().slice(0, 2);
+};
+
+export function Navbar({ settings }: { settings?: any }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const firestore = useFirestore();
+  const { toast } = useToast();
+  const { lang, setLanguage } = useLanguage();
+  const { t } = useTranslation('common');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const userProfileRef = useMemoFirebase(
+    () => (user && firestore ? doc(firestore, 'users', user.uid) : null),
+    [user, firestore]
+  );
+  const { data: userProfile } = useDoc(userProfileRef);
+
+  const isAdmin = userProfile?.roleId === 'admin';
+  const isModerator = userProfile?.roleId === 'moderator';
+  const isMatePlus = userProfile?.roleId === 'mate+' || isAdmin;
+
+  const handleLogout = async () => {
+    try {
+      if (auth) {
+        await signOut(auth);
+        toast({
+          title: t('logoutSuccess') || 'Logged Out',
+          description: t('logoutSuccessDesc') || 'You have been successfully signed out.',
+        });
+        router.push('/login');
+      }
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: error.message || 'Failed to sign out.',
+      });
+    }
+  };
+
+  const handleToggleLanguage = () => {
+    const next = lang === 'en' ? 'bg' : 'en';
+    setLanguage(next);
+    toast({
+      title: next === 'en' ? 'Language: English' : 'Език: Български',
+      description: next === 'en' ? 'Switched to English interface.' : 'Превключихте на български език.',
+    });
+  };
+
+  const siteName = settings?.siteName || 'EngineerMate';
+
+  const isRouteActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname.startsWith(href);
+  };
+
+  return (
+    <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/85 backdrop-blur-md transition-all shadow-sm">
+      <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+        {/* 1. Left: Brand Logo & Title */}
+        <div className="flex items-center gap-6">
+          <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
+            <AppLogo />
+            <div className="flex flex-col">
+              <span className="text-lg font-bold font-headline tracking-tight text-foreground group-hover:text-primary transition-colors">
+                {siteName}
+              </span>
+              <span className="text-[10px] text-muted-foreground -mt-1 font-mono hidden sm:inline-block">
+                Industrial Engineering Platform
+              </span>
+            </div>
+          </Link>
+
+          {/* 2. Center: Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 text-xs font-semibold">
+            {/* Home */}
+            <Link
+              href="/"
+              className={cn(
+                "px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5",
+                isRouteActive('/') && pathname === '/'
+                  ? "bg-primary/10 text-primary font-bold"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+              )}
+            >
+              <Home className="w-4 h-4" />
+              <span>{t('sidebar.home') || 'Home'}</span>
+            </Link>
+
+            {/* Electrical Calculators */}
+            <Link
+              href="/electrical"
+              className={cn(
+                "px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5",
+                isRouteActive('/electrical')
+                  ? "bg-primary/10 text-primary font-bold"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+              )}
+            >
+              <CircuitBoard className="w-4 h-4" />
+              <span>{t('sidebar.electrical') || 'Electrical'}</span>
+            </Link>
+
+            {/* Maintenance Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  className={cn(
+                    "px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5 outline-none",
+                    isRouteActive('/maintenance') || isRouteActive('/equipment')
+                      ? "bg-primary/10 text-primary font-bold"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                  )}
+                >
+                  <Wrench className="w-4 h-4" />
+                  <span>{t('sidebar.maintenance') || 'Maintenance'}</span>
+                  <ChevronDown className="w-3 h-3 ml-0.5 opacity-70" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-48 p-1.5 glass-card">
+                <DropdownMenuItem asChild className="cursor-pointer text-xs">
+                  <Link href="/maintenance" className="flex items-center gap-2">
+                    <Wrench className="w-3.5 h-3.5 text-primary" />
+                    <span>{t('sidebar.utilities') || 'Utilities & Tools'}</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild className="cursor-pointer text-xs">
+                  <Link href="/equipment" className="flex items-center gap-2">
+                    <Database className="w-3.5 h-3.5 text-primary" />
+                    <span>{t('sidebar.equipmentDb') || 'Equipment Database'}</span>
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {/* Mate+ Pro Tools Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  className={cn(
+                    "px-3 py-2 rounded-lg transition-all flex items-center gap-1.5 outline-none border",
+                    isRouteActive('/mateplus') || isRouteActive('/tools/') || isRouteActive('/predictive-maintenance')
+                      ? "bg-role-mateplus/15 border-role-mateplus/40 text-role-mateplus font-bold shadow-sm"
+                      : "border-role-mateplus/25 bg-role-mateplus/5 text-role-mateplus hover:bg-role-mateplus/15"
+                  )}
+                >
+                  <Crown className="w-4 h-4 fill-current text-role-mateplus" />
+                  <span>{t('sidebar.mateplus') || 'Mate+ Pro'}</span>
+                  <Badge className="bg-role-mateplus text-white text-[9px] px-1 py-0 h-4 font-bold ml-0.5">
+                    PRO
+                  </Badge>
+                  <ChevronDown className="w-3 h-3 ml-0.5 opacity-70" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56 p-1.5 glass-card">
+                <DropdownMenuItem asChild className="cursor-pointer text-xs font-semibold">
+                  <Link href="/mateplus" className="flex items-center gap-2 text-role-mateplus">
+                    <Layers className="w-4 h-4" />
+                    <span>Mate+ Hub &amp; All 12 Tools</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild className="cursor-pointer text-xs">
+                  <Link href="/tools/ai-copilot" className="flex items-center gap-2">
+                    <BrainCircuit className="w-3.5 h-3.5 text-primary" />
+                    <span>AI Diagnostics Co-Pilot</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild className="cursor-pointer text-xs">
+                  <Link href="/tools/hydraulic-simulator" className="flex items-center gap-2">
+                    <Droplets className="w-3.5 h-3.5 text-blue-500" />
+                    <span>Hydraulic Simulator</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild className="cursor-pointer text-xs">
+                  <Link href="/predictive-maintenance" className="flex items-center gap-2">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                    <span>Predictive Failure AI</span>
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {/* Reference Library */}
+            <Link
+              href="/reference"
+              className={cn(
+                "px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5",
+                isRouteActive('/reference')
+                  ? "bg-primary/10 text-primary font-bold"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+              )}
+            >
+              <Book className="w-4 h-4" />
+              <span>{t('sidebar.referenceLibrary') || 'Knowledge Base'}</span>
+            </Link>
+
+            {/* Community Forum */}
+            <Link
+              href="/community"
+              className={cn(
+                "px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5",
+                isRouteActive('/community')
+                  ? "bg-primary/10 text-primary font-bold"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+              )}
+            >
+              <Users className="w-4 h-4" />
+              <span>{t('sidebar.community') || 'Community'}</span>
+            </Link>
+          </nav>
+        </div>
+
+        {/* 3. Right: Language Switcher, User Menu & Mobile Trigger */}
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          {/* Language Switcher Pill */}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleToggleLanguage}
+            className="h-8 px-2.5 text-xs rounded-full gap-1.5 bg-card/80 border-border/80 hover:bg-muted font-semibold shadow-sm"
+            title={lang === 'en' ? 'Превключи на Български' : 'Switch to English'}
+          >
+            <Globe className="w-3.5 h-3.5 text-primary" />
+            <span>{lang === 'en' ? '🇬🇧 EN' : '🇧🇬 BG'}</span>
+          </Button>
+
+          {/* User Profile Dropdown or Auth Buttons */}
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="flex items-center gap-2 p-1 rounded-full hover:ring-2 hover:ring-primary/40 transition-all outline-none">
+                  <div className="relative">
+                    <Avatar className="h-8 w-8 border-2 border-border bg-card">
+                      {userProfile?.photoURL && <AvatarImage src={userProfile.photoURL} alt={userProfile.name} />}
+                      <AvatarFallback className="text-xs font-bold bg-muted text-primary">
+                        {userProfile?.name ? getInitials(userProfile.name) : 'U'}
+                      </AvatarFallback>
+                    </Avatar>
+                    {isMatePlus && (
+                      <div className="absolute -bottom-0.5 -right-0.5 p-0.5 rounded-full bg-role-mateplus text-white shadow-sm border border-background">
+                        <Crown className="w-2.5 h-2.5 fill-current" />
+                      </div>
+                    )}
+                  </div>
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-60 p-2 glass-card space-y-1">
+                <DropdownMenuLabel className="font-normal p-2">
+                  <div className="flex flex-col space-y-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-semibold text-xs text-foreground truncate">
+                        {userProfile?.name || user.displayName || 'Engineer User'}
+                      </span>
+                      {userProfile?.roleId === 'mate+' && (
+                        <Badge className="bg-role-mateplus text-white text-[9px] px-1.5 py-0 h-4">
+                          Mate+
+                        </Badge>
+                      )}
+                      {userProfile?.roleId === 'admin' && (
+                        <Badge variant="destructive" className="text-[9px] px-1.5 py-0 h-4">
+                          Admin
+                        </Badge>
+                      )}
+                    </div>
+                    <span className="text-[11px] text-muted-foreground truncate">{user.email}</span>
+                  </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+
+                <DropdownMenuItem asChild className="cursor-pointer text-xs">
+                  <Link href="/profile" className="flex items-center gap-2">
+                    <User className="w-3.5 h-3.5 text-primary" />
+                    <span>My Profile &amp; Settings</span>
+                  </Link>
+                </DropdownMenuItem>
+
+                <DropdownMenuItem asChild className="cursor-pointer text-xs">
+                  <Link href="/subscription" className="flex items-center gap-2">
+                    <CreditCard className="w-3.5 h-3.5 text-role-mateplus" />
+                    <span>Subscription Plan</span>
+                  </Link>
+                </DropdownMenuItem>
+
+                {(isAdmin || isModerator) && (
+                  <>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild className="cursor-pointer text-xs text-primary font-semibold">
+                      <Link href="/admin/dashboard" className="flex items-center gap-2">
+                        <Shield className="w-3.5 h-3.5" />
+                        <span>Admin Control Panel</span>
+                      </Link>
+                    </DropdownMenuItem>
+                  </>
+                )}
+
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onClick={handleLogout}
+                  className="cursor-pointer text-xs text-destructive focus:text-destructive focus:bg-destructive/10 flex items-center gap-2"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Sign Out</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <div className="hidden sm:flex items-center gap-2">
+              <Button variant="ghost" size="sm" asChild className="text-xs h-8 px-3">
+                <Link href="/login">{t('login') || 'Sign In'}</Link>
+              </Button>
+              <Button size="sm" asChild className="text-xs h-8 px-3 font-semibold shadow-md">
+                <Link href="/register">{t('register') || 'Get Started'}</Link>
+              </Button>
+            </div>
+          )}
+
+          {/* 4. Mobile Hamburger Menu Trigger */}
+          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="lg:hidden h-9 w-9 text-muted-foreground hover:text-foreground">
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Toggle navigation menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[85vw] max-w-xs p-0 glass-card flex flex-col justify-between">
+              <div className="p-5 space-y-5 overflow-y-auto">
+                <SheetHeader className="text-left pb-2 border-b">
+                  <div className="flex items-center gap-2.5">
+                    <AppLogo />
+                    <div>
+                      <SheetTitle className="text-base font-bold font-headline">{siteName}</SheetTitle>
+                      <p className="text-[10px] text-muted-foreground font-mono">Mobile Navigation</p>
+                    </div>
+                  </div>
+                </SheetHeader>
+
+                {/* User Info / Auth Status */}
+                {user ? (
+                  <div className="p-3 rounded-xl bg-card border flex items-center gap-3">
+                    <Avatar className="h-10 w-10 border">
+                      {userProfile?.photoURL && <AvatarImage src={userProfile.photoURL} alt={userProfile.name} />}
+                      <AvatarFallback className="text-xs font-bold bg-muted text-primary">
+                        {userProfile?.name ? getInitials(userProfile.name) : 'U'}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="min-w-0 flex-1">
+                      <div className="font-semibold text-xs truncate">{userProfile?.name || 'Engineer User'}</div>
+                      <div className="text-[10px] text-muted-foreground truncate">{user.email}</div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2">
+                    <SheetClose asChild>
+                      <Button variant="outline" size="sm" asChild className="text-xs h-8">
+                        <Link href="/login">Sign In</Link>
+                      </Button>
+                    </SheetClose>
+                    <SheetClose asChild>
+                      <Button size="sm" asChild className="text-xs h-8 font-semibold">
+                        <Link href="/register">Register</Link>
+                      </Button>
+                    </SheetClose>
+                  </div>
+                )}
+
+                {/* Mobile Navigation Links */}
+                <nav className="space-y-1.5 text-xs font-medium">
+                  <SheetClose asChild>
+                    <Link
+                      href="/"
+                      className={cn(
+                        "flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-colors",
+                        pathname === '/' ? "bg-primary/15 text-primary font-bold" : "hover:bg-muted text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      <Home className="w-4 h-4" />
+                      <span>{t('sidebar.home') || 'Home'}</span>
+                    </Link>
+                  </SheetClose>
+
+                  <SheetClose asChild>
+                    <Link
+                      href="/electrical"
+                      className={cn(
+                        "flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-colors",
+                        pathname.startsWith('/electrical') ? "bg-primary/15 text-primary font-bold" : "hover:bg-muted text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      <CircuitBoard className="w-4 h-4" />
+                      <span>{t('sidebar.electrical') || 'Electrical Calculators'}</span>
+                    </Link>
+                  </SheetClose>
+
+                  <SheetClose asChild>
+                    <Link
+                      href="/maintenance"
+                      className={cn(
+                        "flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-colors",
+                        pathname.startsWith('/maintenance') ? "bg-primary/15 text-primary font-bold" : "hover:bg-muted text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      <Wrench className="w-4 h-4" />
+                      <span>{t('sidebar.utilities') || 'Maintenance Utilities'}</span>
+                    </Link>
+                  </SheetClose>
+
+                  <SheetClose asChild>
+                    <Link
+                      href="/equipment"
+                      className={cn(
+                        "flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-colors",
+                        pathname.startsWith('/equipment') ? "bg-primary/15 text-primary font-bold" : "hover:bg-muted text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      <Database className="w-4 h-4" />
+                      <span>{t('sidebar.equipmentDb') || 'Equipment Database'}</span>
+                    </Link>
+                  </SheetClose>
+
+                  {/* Mate+ Highlighted Mobile Card */}
+                  <SheetClose asChild>
+                    <Link
+                      href="/mateplus"
+                      className={cn(
+                        "flex items-center justify-between px-3 py-2.5 rounded-xl border transition-all mt-2",
+                        pathname.startsWith('/mateplus') || pathname.startsWith('/tools/')
+                          ? "bg-role-mateplus/20 border-role-mateplus text-role-mateplus font-bold shadow-md"
+                          : "bg-role-mateplus/10 border-role-mateplus/30 text-role-mateplus hover:bg-role-mateplus/15"
+                      )}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Crown className="w-4 h-4 fill-current" />
+                        <span>Mate+ Pro Tools Hub</span>
+                      </div>
+                      <Badge className="bg-role-mateplus text-white text-[9px] px-1 py-0 h-4">
+                        PRO
+                      </Badge>
+                    </Link>
+                  </SheetClose>
+
+                  <SheetClose asChild>
+                    <Link
+                      href="/reference"
+                      className={cn(
+                        "flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-colors",
+                        pathname.startsWith('/reference') ? "bg-primary/15 text-primary font-bold" : "hover:bg-muted text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      <Book className="w-4 h-4" />
+                      <span>{t('sidebar.referenceLibrary') || 'Knowledge Base'}</span>
+                    </Link>
+                  </SheetClose>
+
+                  <SheetClose asChild>
+                    <Link
+                      href="/community"
+                      className={cn(
+                        "flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-colors",
+                        pathname.startsWith('/community') ? "bg-primary/15 text-primary font-bold" : "hover:bg-muted text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      <Users className="w-4 h-4" />
+                      <span>{t('sidebar.community') || 'Community Forum'}</span>
+                    </Link>
+                  </SheetClose>
+
+                  {user && (
+                    <>
+                      <div className="pt-3 border-t my-2" />
+                      <SheetClose asChild>
+                        <Link
+                          href="/profile"
+                          className={cn(
+                            "flex items-center gap-2.5 px-3 py-2 rounded-xl transition-colors",
+                            pathname === '/profile' ? "bg-primary/15 text-primary font-bold" : "hover:bg-muted text-muted-foreground hover:text-foreground"
+                          )}
+                        >
+                          <User className="w-4 h-4" />
+                          <span>My Profile</span>
+                        </Link>
+                      </SheetClose>
+
+                      <SheetClose asChild>
+                        <Link
+                          href="/subscription"
+                          className={cn(
+                            "flex items-center gap-2.5 px-3 py-2 rounded-xl transition-colors",
+                            pathname === '/subscription' ? "bg-primary/15 text-primary font-bold" : "hover:bg-muted text-muted-foreground hover:text-foreground"
+                          )}
+                        >
+                          <CreditCard className="w-4 h-4 text-role-mateplus" />
+                          <span>Subscription</span>
+                        </Link>
+                      </SheetClose>
+
+                      {(isAdmin || isModerator) && (
+                        <SheetClose asChild>
+                          <Link
+                            href="/admin/dashboard"
+                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-primary font-semibold hover:bg-primary/10"
+                          >
+                            <Shield className="w-4 h-4" />
+                            <span>Admin Panel</span>
+                          </Link>
+                        </SheetClose>
+                      )}
+                    </>
+                  )}
+                </nav>
+              </div>
+
+              {/* Bottom Mobile Footer */}
+              <div className="p-4 border-t bg-card/40 space-y-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleToggleLanguage}
+                  className="w-full text-xs h-9 justify-center gap-2 font-semibold"
+                >
+                  <Globe className="w-3.5 h-3.5 text-primary" />
+                  <span>Language: {lang === 'en' ? '🇬🇧 English' : '🇧🇬 Български'}</span>
+                </Button>
+
+                {user && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      handleLogout();
+                    }}
+                    className="w-full text-xs h-9 text-destructive hover:bg-destructive/10 gap-2 font-semibold"
+                  >
+                    <LogOut className="w-3.5 h-3.5" /> Sign Out
+                  </Button>
+                )}
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}
