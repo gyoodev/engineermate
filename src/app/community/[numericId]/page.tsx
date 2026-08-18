@@ -1,14 +1,47 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams } from 'next/navigation';
 import { useCollection, useUser, useFirestore, useMemoFirebase, useDoc } from '@/firebase';
-import { doc, collection, addDoc, serverTimestamp, query, orderBy, where, getDocs, runTransaction, increment, onSnapshot } from 'firebase/firestore';
+import {
+  doc,
+  collection,
+  addDoc,
+  serverTimestamp,
+  query,
+  orderBy,
+  where,
+  runTransaction,
+  increment,
+  onSnapshot,
+  updateDoc
+} from 'firebase/firestore';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
-import { Loader2, MessageSquare, Send, AlertCircle, User as UserIcon, ShieldCheck, Crown, Star, Flag, Eye, ThumbsUp, Quote } from 'lucide-react';
+import {
+  Loader2,
+  MessageSquare,
+  Send,
+  AlertCircle,
+  User as UserIcon,
+  ShieldCheck,
+  Crown,
+  Star,
+  Flag,
+  Eye,
+  ThumbsUp,
+  Quote,
+  CheckCircle2,
+  Bookmark,
+  Share2,
+  Check,
+  Sparkles,
+  AlertTriangle,
+  Tag,
+  ArrowLeft
+} from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -28,12 +61,21 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import { useTranslation } from '@/hooks/use-translation';
 import { Separator } from '@/components/ui/separator';
 
-
 const ReportFormSchema = z.object({
   reason: z.string().min(1, 'Please select a reason.'),
 });
 
-function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { contentId: string, threadId: string, contentType: 'thread' | 'comment', onOpenChange: (open: boolean) => void }) {
+function ReportDialog({
+  contentId,
+  threadId,
+  contentType,
+  onOpenChange,
+}: {
+  contentId: string;
+  threadId: string;
+  contentType: 'thread' | 'comment';
+  onOpenChange: (open: boolean) => void;
+}) {
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -46,7 +88,11 @@ function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { cont
 
   async function onSubmit(values: z.infer<typeof ReportFormSchema>) {
     if (!user || !firestore) {
-      toast({ variant: 'destructive', title: t('thread.reportToast.errorTitle'), description: t('thread.reportToast.loginError') });
+      toast({
+        variant: 'destructive',
+        title: t('thread.reportToast.errorTitle'),
+        description: t('thread.reportToast.loginError'),
+      });
       return;
     }
     setLoading(true);
@@ -61,10 +107,17 @@ function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { cont
         status: 'pending',
       };
       await addDoc(collection(firestore, 'reports'), report);
-      toast({ title: t('thread.reportToast.successTitle'), description: t('thread.reportToast.successDescription') });
+      toast({
+        title: t('thread.reportToast.successTitle'),
+        description: t('thread.reportToast.successDescription'),
+      });
       onOpenChange(false);
     } catch (error: any) {
-      toast({ variant: 'destructive', title: t('thread.reportToast.errorTitle'), description: error.message || t('thread.reportToast.errorDescription') });
+      toast({
+        variant: 'destructive',
+        title: t('thread.reportToast.errorTitle'),
+        description: error.message || t('thread.reportToast.errorDescription'),
+      });
     } finally {
       setLoading(false);
     }
@@ -74,9 +127,7 @@ function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { cont
     <DialogContent>
       <DialogHeader>
         <DialogTitle>{t('thread.reportDialog.title')}</DialogTitle>
-        <DialogDescription>
-          {t('thread.reportDialog.description', {contentType: contentType})}
-        </DialogDescription>
+        <DialogDescription>{t('thread.reportDialog.description', { contentType })}</DialogDescription>
       </DialogHeader>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -88,7 +139,9 @@ function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { cont
                 <FormLabel>{t('thread.reportDialog.reasonLabel')}</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
-                    <SelectTrigger><SelectValue placeholder={t('thread.reportDialog.reasonPlaceholder')} /></SelectTrigger>
+                    <SelectTrigger>
+                      <SelectValue placeholder={t('thread.reportDialog.reasonPlaceholder')} />
+                    </SelectTrigger>
                   </FormControl>
                   <SelectContent>
                     <SelectItem value="spam">{t('thread.reportDialog.reasons.spam')}</SelectItem>
@@ -110,18 +163,10 @@ function ReportDialog({ contentId, threadId, contentType, onOpenChange }: { cont
   );
 }
 
-
 const roleColorMap: { [key: string]: string } = {
   'mate+': 'text-role-mateplus',
   moderator: 'text-primary',
   admin: 'text-destructive',
-};
-
-const roleNameMap: { [key: string]: string } = {
-    user: 'User',
-    'mate+': 'Mate+',
-    moderator: 'Moderator',
-    admin: 'Admin',
 };
 
 const roleIconMap: { [key: string]: React.ElementType } = {
@@ -132,363 +177,606 @@ const roleIconMap: { [key: string]: React.ElementType } = {
 };
 
 const getInitials = (name: string) => {
-    const names = name.split(' ');
-    const initials = names.map(n => n[0]).join('');
-    return initials.toUpperCase();
-}
+  const names = name.split(' ');
+  const initials = names.map((n) => n[0]).join('');
+  return initials.toUpperCase();
+};
 
-function CommentItem({ comment, threadId, onQuote }: { comment: any, threadId: string, onQuote: (text: string, author: string) => void }) {
-    const { user } = useUser();
-    const firestore = useFirestore();
-    const [openReport, setOpenReport] = useState(false);
-    const { t } = useTranslation('community');
+function CommentItem({
+  comment,
+  threadId,
+  isAuthorOrAdmin,
+  isAcceptedSolution,
+  onQuote,
+  onMarkSolution,
+}: {
+  comment: any;
+  threadId: string;
+  isAuthorOrAdmin: boolean;
+  isAcceptedSolution: boolean;
+  onQuote: (text: string, author: string) => void;
+  onMarkSolution: (commentId: string) => void;
+}) {
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const [openReport, setOpenReport] = useState(false);
+  const { t } = useTranslation('community');
 
-    const authorRef = useMemoFirebase(() => (firestore) ? doc(firestore, 'users', comment.authorId) : null, [firestore, comment.authorId]);
-    const { data: author, isLoading } = useDoc(authorRef);
-    
-    const authorName = user && author ? (author.name || t('thread.loadingUser')) : 'EngineerMate_User';
-    const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : UserIcon;
-    const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
-    const roleName = user && author ? t(`thread.${author.roleId.replace('+', '')}Role`) : t('thread.memberRole');
+  const authorRef = useMemoFirebase(
+    () => (firestore ? doc(firestore, 'users', comment.authorId) : null),
+    [firestore, comment.authorId]
+  );
+  const { data: author, isLoading } = useDoc(authorRef);
 
-    const handleQuote = () => {
-        onQuote(comment.content, authorName);
-    };
+  const authorName = user && author ? author.name || 'Engineer' : 'EngineerMate_User';
+  const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : UserIcon;
+  const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
+  const roleName = user && author ? t(`thread.${author.roleId?.replace('+', '') || 'user'}Role`) : t('thread.memberRole');
 
-    if (isLoading && user) {
-        return (
-             <Card className="bg-muted/30">
-                <CardHeader className="flex-row gap-4 items-center">
-                    <div className="w-10 h-10 rounded-full bg-muted animate-pulse"></div>
-                    <div className="space-y-2">
-                        <div className="h-4 w-24 bg-muted animate-pulse rounded"></div>
-                        <div className="h-3 w-32 bg-muted animate-pulse rounded"></div>
-                    </div>
-                </CardHeader>
-                <CardContent>
-                    <div className="h-4 w-full bg-muted animate-pulse rounded mb-2"></div>
-                     <div className="h-4 w-2/3 bg-muted animate-pulse rounded"></div>
-                </CardContent>
-            </Card>
-        )
-    }
+  const handleQuote = () => {
+    onQuote(comment.content, authorName);
+  };
 
+  if (isLoading && user) {
     return (
-        <Card className="bg-muted/30">
-            <CardHeader className="flex-row gap-4 items-start justify-between">
-                <div className='flex items-center gap-4'>
-                    <Avatar>
-                        {author?.photoURL && <AvatarImage src={author.photoURL} />}
-                        <AvatarFallback>
-                            {author?.name ? getInitials(author.name) : 'EM'}
-                        </AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <p className={cn("font-semibold", roleColorClass)}>{authorName}</p>
-                        <p className={cn("text-xs font-medium flex items-center gap-1", roleColorClass)}>
-                            <RoleIcon className="w-3 h-3" />
-                            {roleName}
-                        </p>
-                        <p className="text-xs text-muted-foreground mt-1">{comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : t('thread.replying')}</p>
-                    </div>
-                </div>
-                 {user && (
-                    <Dialog open={openReport} onOpenChange={setOpenReport}>
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon"><MoreHorizontal className="w-4 h-4"/></Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent>
-                                <DropdownMenuItem onSelect={handleQuote}>
-                                    <Quote className="mr-2 h-4 w-4"/> {t('thread.quote')}
-                                </DropdownMenuItem>
-                                <DialogTrigger asChild>
-                                    <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                                        <Flag className="mr-2 h-4 w-4"/> {t('thread.reportComment')}
-                                    </DropdownMenuItem>
-                                </DialogTrigger>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-                        <ReportDialog contentId={comment.id} threadId={threadId} contentType="comment" onOpenChange={setOpenReport} />
-                    </Dialog>
-                )}
-            </CardHeader>
-            <CardContent>
-                <p className="whitespace-pre-wrap">{comment.content}</p>
-            </CardContent>
-        </Card>
+      <Card className="glass-card animate-pulse">
+        <CardHeader className="flex-row gap-4 items-center">
+          <div className="w-9 h-9 rounded-full bg-muted"></div>
+          <div className="space-y-2">
+            <div className="h-4 w-24 bg-muted rounded"></div>
+            <div className="h-3 w-32 bg-muted rounded"></div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="h-4 w-full bg-muted rounded mb-2"></div>
+          <div className="h-4 w-2/3 bg-muted rounded"></div>
+        </CardContent>
+      </Card>
     );
-}
+  }
 
-function CommentList({ comments, threadId, onQuote }: { comments: any[], threadId: string, onQuote: (text: string, author: string) => void }) {
-    const { t } = useTranslation('community');
-    if (!comments || comments.length === 0) {
-        return <p className="text-muted-foreground text-center py-8">{t('thread.noComments')}</p>
-    }
-    return (
-        <div className="space-y-6 mt-8">
-            {comments.map(comment => <CommentItem key={comment.id} comment={comment} threadId={threadId} onQuote={onQuote}/>)}
+  return (
+    <Card
+      className={cn(
+        "glass-card transition-all",
+        isAcceptedSolution
+          ? "border-emerald-500/60 bg-emerald-500/5 shadow-md ring-1 ring-emerald-500/30"
+          : "bg-card/70"
+      )}
+    >
+      {isAcceptedSolution && (
+        <div className="bg-emerald-500/15 border-b border-emerald-500/20 px-4 py-1.5 flex items-center justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+            Verified Solution
+          </span>
+          <Badge variant="outline" className="text-[10px] border-emerald-500/40 text-emerald-600 dark:text-emerald-400">
+            Accepted Answer
+          </Badge>
         </div>
-    )
+      )}
+      <CardHeader className="flex-row gap-4 items-start justify-between pb-3">
+        <div className="flex items-center gap-3">
+          <Avatar className="h-8 w-8">
+            {author?.photoURL && <AvatarImage src={author.photoURL} />}
+            <AvatarFallback className="text-xs">
+              {author?.name ? getInitials(author.name) : 'EM'}
+            </AvatarFallback>
+          </Avatar>
+          <div>
+            <div className="flex items-center gap-1.5">
+              <span className={cn('font-semibold text-sm', roleColorClass)}>{authorName}</span>
+              {RoleIcon && <RoleIcon className={cn('w-3.5 h-3.5', roleColorClass)} />}
+              <span className={cn('text-[11px] font-medium px-1.5 py-0.2 rounded bg-muted/60', roleColorClass)}>
+                {roleName}
+              </span>
+            </div>
+            <p className="text-[11px] text-muted-foreground mt-0.5">
+              {comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : 'Just now'}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1">
+          {isAuthorOrAdmin && !isAcceptedSolution && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => onMarkSolution(comment.id)}
+              className="h-7 text-xs text-emerald-600 border-emerald-500/40 hover:bg-emerald-500/10 gap-1"
+            >
+              <Check className="w-3.5 h-3.5" /> Accept Solution
+            </Button>
+          )}
+
+          {user && (
+            <Dialog open={openReport} onOpenChange={setOpenReport}>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <MoreHorizontal className="w-4 h-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuItem onSelect={handleQuote}>
+                    <Quote className="mr-2 h-4 w-4" /> {t('thread.quote')}
+                  </DropdownMenuItem>
+                  <DialogTrigger asChild>
+                    <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                      <Flag className="mr-2 h-4 w-4" /> {t('thread.reportComment')}
+                    </DropdownMenuItem>
+                  </DialogTrigger>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <ReportDialog contentId={comment.id} threadId={threadId} contentType="comment" onOpenChange={setOpenReport} />
+            </Dialog>
+          )}
+        </div>
+      </CardHeader>
+      <CardContent className="pt-0 text-sm leading-relaxed">
+        <p className="whitespace-pre-wrap font-body text-foreground/90">{comment.content}</p>
+      </CardContent>
+    </Card>
+  );
 }
 
 export default function ThreadDetailPage() {
-    const { numericId } = useParams();
-    const { user, isUserLoading } = useUser();
-    const firestore = useFirestore();
-    const { toast } = useToast();
-    const [openReport, setOpenReport] = useState(false);
-    const { t } = useTranslation('community');
+  const { numericId } = useParams();
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+  const { toast } = useToast();
+  const [openReport, setOpenReport] = useState(false);
+  const { t } = useTranslation('community');
 
-    const [thread, setThread] = useState<WithId<any> | null>(null);
-    const [threadLoading, setThreadLoading] = useState(true);
-    
-    const threadQuery = useMemoFirebase(() => {
-      if (!firestore || !numericId) return null;
-      return query(collection(firestore, 'community_threads'), where('numericId', '==', Number(numericId)));
-    }, [firestore, numericId]);
+  const [thread, setThread] = useState<WithId<any> | null>(null);
+  const [threadLoading, setThreadLoading] = useState(true);
+  const [liveThread, setLiveThread] = useState<WithId<any> | null>(null);
+  const [isBookmarked, setIsBookmarked] = useState(false);
 
-    // Use a separate state for the live thread data to avoid re-running view count transaction
-    const [liveThread, setLiveThread] = useState<WithId<any> | null>(null);
+  const threadQuery = useMemoFirebase(() => {
+    if (!firestore || !numericId) return null;
+    return query(collection(firestore, 'community_threads'), where('numericId', '==', Number(numericId)));
+  }, [firestore, numericId]);
 
-    useEffect(() => {
-        if (!threadQuery) {
-            setThreadLoading(false);
-            return;
-        };
+  useEffect(() => {
+    if (!threadQuery) {
+      setThreadLoading(false);
+      return;
+    }
 
-        const unsubscribe = onSnapshot(threadQuery, (snapshot) => {
-            if (!snapshot.empty) {
-                const threadData = { ...snapshot.docs[0].data(), id: snapshot.docs[0].id } as WithId<any>;
-                
-                // This logic runs only once when the component mounts and gets the thread
-                if (!thread) { 
-                    setThread(threadData);
-                    if (firestore) {
-                        const threadRef = doc(firestore, 'community_threads', threadData.id);
-                        runTransaction(firestore, async (transaction) => {
-                            transaction.update(threadRef, { viewCount: increment(1) });
-                        }).catch(err => console.error("Failed to increment view count:", err));
-                    }
-                }
-                setLiveThread(threadData); // Always update live thread data
-            } else {
-                setThread(null);
-                setLiveThread(null);
-            }
-            setThreadLoading(false);
+    const unsubscribe = onSnapshot(threadQuery, (snapshot) => {
+      if (!snapshot.empty) {
+        const threadData = { ...snapshot.docs[0].data(), id: snapshot.docs[0].id } as WithId<any>;
+        if (!thread) {
+          setThread(threadData);
+          if (firestore) {
+            const threadRef = doc(firestore, 'community_threads', threadData.id);
+            runTransaction(firestore, async (transaction) => {
+              transaction.update(threadRef, { viewCount: increment(1) });
+            }).catch((err) => console.error('Failed to increment view count:', err));
+          }
+        }
+        setLiveThread(threadData);
+      } else {
+        setThread(null);
+        setLiveThread(null);
+      }
+      setThreadLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, [threadQuery, firestore, thread]);
+
+  useEffect(() => {
+    if (!numericId) return;
+    try {
+      const saved = localStorage.getItem('em_bookmarked_threads');
+      if (saved) {
+        const ids: string[] = JSON.parse(saved);
+        setIsBookmarked(ids.includes(String(numericId)));
+      }
+    } catch {}
+  }, [numericId]);
+
+  const handleToggleBookmark = () => {
+    if (!numericId) return;
+    try {
+      const saved = localStorage.getItem('em_bookmarked_threads');
+      let ids: string[] = saved ? JSON.parse(saved) : [];
+      const idStr = String(numericId);
+      const exists = ids.includes(idStr);
+      ids = exists ? ids.filter((id) => id !== idStr) : [...ids, idStr];
+      localStorage.setItem('em_bookmarked_threads', JSON.stringify(ids));
+      setIsBookmarked(!exists);
+      toast({
+        title: exists ? 'Bookmark Removed' : 'Thread Bookmarked',
+        description: exists ? 'Removed from saved discussions.' : 'Saved to your bookmarked discussions.',
+      });
+    } catch {}
+  };
+
+  const handleShare = () => {
+    if (typeof window !== 'undefined') {
+      navigator.clipboard.writeText(window.location.href);
+      toast({
+        title: 'Link Copied',
+        description: 'Discussion link copied to clipboard.',
+      });
+    }
+  };
+
+  const authorRef = useMemoFirebase(
+    () => (firestore && liveThread?.authorId ? doc(firestore, 'users', liveThread.authorId) : null),
+    [firestore, liveThread?.authorId]
+  );
+  const { data: author } = useDoc(authorRef);
+
+  const currentUserProfileRef = useMemoFirebase(
+    () => (firestore && user ? doc(firestore, 'users', user.uid) : null),
+    [firestore, user]
+  );
+  const { data: currentUserProfile } = useDoc(currentUserProfileRef);
+
+  const isAuthorOrAdmin = useMemo(() => {
+    if (!user || !liveThread) return false;
+    if (user.uid === liveThread.authorId) return true;
+    if (currentUserProfile?.roleId === 'admin' || currentUserProfile?.roleId === 'moderator') return true;
+    return false;
+  }, [user, liveThread, currentUserProfile]);
+
+  const categoryRef = useMemoFirebase(
+    () => (firestore && liveThread?.categoryId ? doc(firestore, 'thread_categories', liveThread.categoryId) : null),
+    [firestore, liveThread?.categoryId]
+  );
+  const { data: category } = useDoc(categoryRef);
+
+  const commentsQuery = useMemoFirebase(
+    () =>
+      firestore && liveThread?.id
+        ? query(collection(firestore, `community_threads/${liveThread.id}/comments`), orderBy('createdDate', 'asc'))
+        : null,
+    [firestore, liveThread?.id]
+  );
+  const { data: comments, isLoading: commentsLoading } = useCollection(commentsQuery);
+
+  const [newComment, setNewComment] = useState('');
+  const [isPosting, setIsPosting] = useState(false);
+
+  const handlePostComment = async () => {
+    if (!user) {
+      toast({
+        variant: 'destructive',
+        title: t('toast.authRequired'),
+        description: t('thread.reportToast.loginError'),
+      });
+      return;
+    }
+    if (!firestore || !liveThread) return;
+    if (!newComment.trim()) {
+      toast({ variant: 'destructive', title: 'Empty comment', description: 'Cannot post an empty comment.' });
+      return;
+    }
+
+    setIsPosting(true);
+    try {
+      const threadRef = doc(firestore, `community_threads`, liveThread.id);
+      const commentsCollection = collection(threadRef, 'comments');
+
+      await runTransaction(firestore, async (transaction) => {
+        const newCommentRef = doc(commentsCollection);
+        transaction.set(newCommentRef, {
+          content: newComment,
+          authorId: user.uid,
+          threadId: liveThread.id,
+          createdDate: serverTimestamp(),
         });
 
-        return () => unsubscribe();
-    }, [threadQuery, firestore, thread]);
+        transaction.update(threadRef, { commentCount: increment(1) });
+      });
 
-    const authorRef = useMemoFirebase(() => (firestore && liveThread?.authorId) ? doc(firestore, 'users', liveThread.authorId) : null, [firestore, liveThread?.authorId]);
-    const { data: author, isLoading: authorLoading } = useDoc(authorRef);
+      setNewComment('');
+      toast({ title: t('toast.successTitle'), description: t('toast.successDescription') });
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: t('toast.errorTitle'),
+        description: error.message || 'Could not post your comment.',
+      });
+    } finally {
+      setIsPosting(false);
+    }
+  };
 
-    const categoryRef = useMemoFirebase(() => (firestore && liveThread?.categoryId) ? doc(firestore, 'thread_categories', liveThread.categoryId) : null, [firestore, liveThread?.categoryId]);
-    const { data: category } = useDoc(categoryRef);
-    
-    const commentsQuery = useMemoFirebase(() => firestore && liveThread?.id ? query(collection(firestore, `community_threads/${liveThread.id}/comments`), orderBy('createdDate', 'asc')) : null, [firestore, liveThread?.id]);
-    const { data: comments, isLoading: commentsLoading } = useCollection(commentsQuery);
+  const handleLike = async () => {
+    if (!user) {
+      toast({ variant: 'destructive', title: t('toast.authRequired'), description: t('thread.likeError') });
+      return;
+    }
+    if (!firestore || !liveThread) return;
 
-    const [newComment, setNewComment] = useState('');
-    const [isPosting, setIsPosting] = useState(false);
+    const threadRef = doc(firestore, 'community_threads', liveThread.id);
+    try {
+      await runTransaction(firestore, async (transaction) => {
+        transaction.update(threadRef, { likeCount: increment(1) });
+      });
+      toast({ title: t('thread.likeSuccess') || 'Upvoted discussion!' });
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: t('toast.errorTitle'),
+        description: error.message || 'Could not like the thread.',
+      });
+    }
+  };
 
-    const handlePostComment = async () => {
-        if (!user) {
-            toast({ variant: 'destructive', title: t('toast.authRequired'), description: t('thread.reportToast.loginError') });
-            return;
-        }
-        if (!firestore || !liveThread) return;
-        if (!newComment.trim()) {
-            toast({ variant: 'destructive', title: 'Empty comment', description: 'Cannot post an empty comment.' });
-            return;
-        }
-
-        setIsPosting(true);
-        try {
-            const threadRef = doc(firestore, `community_threads`, liveThread.id);
-            const commentsCollection = collection(threadRef, 'comments');
-            
-            await runTransaction(firestore, async (transaction) => {
-              // 1. Add the new comment
-              const newCommentRef = doc(commentsCollection);
-              transaction.set(newCommentRef, {
-                  content: newComment,
-                  authorId: user.uid,
-                  threadId: liveThread.id,
-                  createdDate: serverTimestamp(),
-              });
-
-              // 2. Atomically increment the comment count on the thread
-              transaction.update(threadRef, { commentCount: increment(1) });
-            });
-
-            setNewComment('');
-            toast({ title: t('toast.successTitle'), description: t('toast.successDescription') });
-        } catch (error: any) {
-            toast({ variant: 'destructive', title: t('toast.errorTitle'), description: error.message || 'Could not post your comment.' });
-        } finally {
-            setIsPosting(false);
-        }
-    };
-    
-    const handleLike = async () => {
-      if (!user) {
-        toast({ variant: 'destructive', title: t('toast.authRequired'), description: t('thread.likeError') });
-        return;
-      }
-      if (!firestore || !liveThread) return;
-      
+  const handleMarkSolution = async (commentId: string) => {
+    if (!firestore || !liveThread) return;
+    try {
       const threadRef = doc(firestore, 'community_threads', liveThread.id);
-      try {
-        await runTransaction(firestore, async (transaction) => {
-          transaction.update(threadRef, { likeCount: increment(1) });
-        });
-        toast({ title: t('thread.likeSuccess') });
-      } catch (error: any) {
-        toast({ variant: 'destructive', title: t('toast.errorTitle'), description: error.message || 'Could not like the thread.' });
-      }
-    };
-    
-    const handleQuote = (text: string, author: string) => {
-        const quotedText = `> ${author} wrote:\n> ${text.replace(/\n/g, '\n> ')}\n\n`;
-        setNewComment(prev => `${quotedText}${prev}`);
-        
-        // Focus the textarea
-        const textarea = document.getElementById('comment-textarea');
-        if (textarea) {
-            textarea.focus();
-        }
-    };
-
-    const authorName = user && author ? (author.name || t('thread.loadingUser')) : 'EngineerMate_User';
-    const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
-
-    
-    if (threadLoading || (authorLoading && user)) {
-        return <div className="container mx-auto px-4 py-8 flex justify-center items-center"><Loader2 className="animate-spin h-10 w-10" /></div>;
+      await updateDoc(threadRef, {
+        isSolved: true,
+        solvedCommentId: commentId,
+      });
+      toast({
+        title: 'Solution Accepted!',
+        description: 'This reply has been marked as the verified engineering solution.',
+      });
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: error.message || 'Failed to mark accepted solution.',
+      });
     }
+  };
 
-    if (!liveThread) {
-        return <div className="container mx-auto px-4 py-8 text-center"><p>{t('thread.threadNotFound')}</p></div>;
+  const handleQuote = (text: string, authorName: string) => {
+    const quotedText = `> ${authorName} wrote:\n> ${text.replace(/\n/g, '\n> ')}\n\n`;
+    setNewComment((prev) => `${quotedText}${prev}`);
+
+    const textarea = document.getElementById('comment-textarea');
+    if (textarea) {
+      textarea.focus();
     }
+  };
 
+  const authorName = user && author ? author.name || 'Engineer' : 'EngineerMate_User';
+  const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
+  const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : UserIcon;
+
+  if (threadLoading) {
     return (
-        <div className="container mx-auto px-4 py-8 max-w-4xl">
-             <Breadcrumb className="mb-4">
-                <BreadcrumbList>
-                    <BreadcrumbItem>
-                        <BreadcrumbLink asChild>
-                            <Link href="/community">{t('thread.backToCommunity')}</Link>
-                        </BreadcrumbLink>
-                    </BreadcrumbItem>
-                    {category && (
-                        <>
-                            <BreadcrumbSeparator />
-                            <BreadcrumbItem>
-                                <BreadcrumbLink asChild>
-                                    <Link href={`/community?category=${category.id}`}>{category.name}</Link>
-                                </BreadcrumbLink>
-                            </BreadcrumbItem>
-                        </>
-                    )}
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                        <BreadcrumbPage>{liveThread.title}</BreadcrumbPage>
-                    </BreadcrumbItem>
-                </BreadcrumbList>
-            </Breadcrumb>
-            
-            <Card className="mt-4">
-                 <CardHeader>
-                    <div className="flex justify-between items-start">
-                        <div className="flex-1">
-                            <CardTitle className="text-2xl lg:text-3xl">{liveThread.title}</CardTitle>
-                            <CardDescription className="pt-2 flex items-center gap-2">
-                                <Avatar className="h-6 w-6">
-                                    {author?.photoURL && <AvatarImage src={author.photoURL} />}
-                                    <AvatarFallback className="text-xs">
-                                        {author?.name ? getInitials(author.name) : 'EM'}
-                                    </AvatarFallback>
-                                </Avatar>
-                                <span>
-                                    {t('thread.startedBy')} <span className={cn('font-semibold', roleColorClass)}>{authorName}</span> {t('thread.onDate')} {liveThread.createdDate ? new Date(liveThread.createdDate.seconds * 1000).toLocaleDateString() : ''}
-                                </span>
-                            </CardDescription>
-                        </div>
-                        {user && (
-                            <Dialog open={openReport} onOpenChange={setOpenReport}>
-                                <DropdownMenu>
-                                    <DropdownMenuTrigger asChild>
-                                        <Button variant="ghost" size="icon" className="mt-1"><MoreHorizontal /></Button>
-                                    </DropdownMenuTrigger>
-                                    <DropdownMenuContent>
-                                        <DropdownMenuItem onSelect={() => handleQuote(liveThread.content, authorName)}>
-                                            <Quote className="mr-2 h-4 w-4"/> {t('thread.quote')}
-                                        </DropdownMenuItem>
-                                        <DialogTrigger asChild>
-                                            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                                                <Flag className="mr-2 h-4 w-4"/> {t('thread.reportThread')}
-                                            </DropdownMenuItem>
-                                        </DialogTrigger>
-                                    </DropdownMenuContent>
-                                </DropdownMenu>
-                                <ReportDialog contentId={liveThread.id} threadId={liveThread.id} contentType="thread" onOpenChange={setOpenReport} />
-                            </Dialog>
-                        )}
-                    </div>
-                </CardHeader>
-                <CardContent className="pt-2">
-                    <Separator className="mb-6"/>
-                    <p className="whitespace-pre-wrap">{liveThread.content}</p>
-                </CardContent>
-            </Card>
+      <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
+        <Loader2 className="animate-spin h-10 w-10 text-primary" />
+      </div>
+    );
+  }
 
-            <div className="flex items-center gap-4 mt-4 text-sm text-muted-foreground">
-              <Button variant="outline" size="sm" onClick={handleLike} disabled={!user}>
-                <ThumbsUp className="mr-2 h-4 w-4"/> {t('thread.like')} ({liveThread.likeCount || 0})
-              </Button>
-              <div className="flex items-center gap-1">
-                <Eye className="h-4 w-4"/>
-                <span>{liveThread.viewCount || 0} {t('thread.views')}</span>
-              </div>
+  if (!liveThread) {
+    return (
+      <div className="container mx-auto px-4 py-8 text-center max-w-lg">
+        <AlertTriangle className="w-12 h-12 text-primary mx-auto mb-3" />
+        <h2 className="text-xl font-bold">{t('thread.threadNotFound')}</h2>
+        <Button asChild className="mt-4">
+          <Link href="/community">Return to Community</Link>
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-8 max-w-4xl">
+      {/* Navigation Breadcrumb */}
+      <Breadcrumb className="mb-4">
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link href="/community">{t('thread.backToCommunity')}</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          {category && (
+            <>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                  <Link href={`/community?category=${category.id}`}>{category.name}</Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+            </>
+          )}
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage className="truncate max-w-[200px] sm:max-w-md">{liveThread.title}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
+      {/* Main Discussion Thread Card */}
+      <Card className="glass-card card-top-accent">
+        <CardHeader className="pb-4">
+          <div className="flex flex-wrap items-center gap-2 mb-2">
+            {liveThread.isSolved && (
+              <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" /> Solved Discussion
+              </Badge>
+            )}
+            {liveThread.tag && (
+              <Badge variant="secondary" className="text-xs font-mono">
+                #{liveThread.tag}
+              </Badge>
+            )}
+          </div>
+
+          <div className="flex justify-between items-start gap-4">
+            <div className="flex-1 space-y-2">
+              <CardTitle className="text-2xl lg:text-3xl font-headline font-bold leading-tight">
+                {liveThread.title}
+              </CardTitle>
+              <CardDescription className="flex items-center gap-2 text-xs">
+                <Avatar className="h-6 w-6">
+                  {author?.photoURL && <AvatarImage src={author.photoURL} />}
+                  <AvatarFallback className="text-xs">{author?.name ? getInitials(author.name) : 'EM'}</AvatarFallback>
+                </Avatar>
+                <span className="flex items-center gap-1">
+                  {t('thread.startedBy')}{' '}
+                  <span className={cn('font-semibold', roleColorClass)}>{authorName}</span>
+                  {RoleIcon && <RoleIcon className={cn('w-3.5 h-3.5 inline', roleColorClass)} />}
+                </span>
+                <span className="text-muted-foreground">·</span>
+                <span>
+                  {liveThread.createdDate
+                    ? new Date(liveThread.createdDate.seconds * 1000).toLocaleDateString()
+                    : 'Recently'}
+                </span>
+              </CardDescription>
             </div>
 
-            <h2 className="text-2xl font-bold mt-12 mb-4 flex items-center"><MessageSquare className="mr-2"/> {t('thread.commentsTitle')}</h2>
-            
-            {user ? (
-                <Card className="mb-8">
-                    <CardHeader>
-                        <CardTitle>{t('thread.replyTitle')}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="grid w-full gap-2">
-                            <Textarea 
-                                id="comment-textarea"
-                                value={newComment}
-                                onChange={(e) => setNewComment(e.target.value)}
-                                placeholder={t('thread.replyPlaceholder')}
-                                rows={4}
-                            />
-                            <Button onClick={handlePostComment} disabled={isPosting}>
-                                {isPosting ? <Loader2 className="animate-spin mr-2" /> : <Send className="mr-2" />}
-                                {t('thread.postReply')}
-                            </Button>
-                        </div>
-                    </CardContent>
-                </Card>
-            ) : (
-                 <Alert>
-                    <AlertCircle className="h-4 w-4" />
-                    <AlertTitle>{t('thread.guestReplyTitle')}</AlertTitle>
-                    <AlertDescription>
-                        <Link href="/login" className="text-primary underline">{t('loginLink')}</Link> {t('or')} <Link href="/register" className="text-primary underline">{t('registerLink')}</Link> {t('thread.guestReplyDescription')}
-                    </AlertDescription>
-                </Alert>
-            )}
-            
-            {commentsLoading ? <Loader2 className="animate-spin h-8 w-8 mx-auto mt-8" /> : <CommentList comments={comments || []} threadId={liveThread.id} onQuote={handleQuote} />}
+            <div className="flex items-center gap-1">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleToggleBookmark}
+                className={cn('h-8 w-8', isBookmarked && 'text-primary')}
+                title={isBookmarked ? 'Remove Bookmark' : 'Bookmark Thread'}
+              >
+                <Bookmark className={cn('w-4 h-4', isBookmarked && 'fill-current')} />
+              </Button>
+              <Button variant="ghost" size="icon" onClick={handleShare} className="h-8 w-8" title="Share Discussion">
+                <Share2 className="w-4 h-4" />
+              </Button>
+
+              {user && (
+                <Dialog open={openReport} onOpenChange={setOpenReport}>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <MoreHorizontal className="w-4 h-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                      <DropdownMenuItem onSelect={() => handleQuote(liveThread.content, authorName)}>
+                        <Quote className="mr-2 h-4 w-4" /> {t('thread.quote')}
+                      </DropdownMenuItem>
+                      <DialogTrigger asChild>
+                        <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                          <Flag className="mr-2 h-4 w-4" /> {t('thread.reportThread')}
+                        </DropdownMenuItem>
+                      </DialogTrigger>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                  <ReportDialog
+                    contentId={liveThread.id}
+                    threadId={liveThread.id}
+                    contentType="thread"
+                    onOpenChange={setOpenReport}
+                  />
+                </Dialog>
+              )}
+            </div>
+          </div>
+        </CardHeader>
+
+        <CardContent className="pt-2">
+          <Separator className="mb-4" />
+          <div className="prose dark:prose-invert max-w-none text-sm leading-relaxed whitespace-pre-wrap font-body">
+            {liveThread.content}
+          </div>
+        </CardContent>
+
+        <CardFooter className="flex items-center justify-between border-t border-border/50 pt-3 pb-3 bg-muted/20 text-xs text-muted-foreground">
+          <div className="flex items-center gap-3">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleLike}
+              disabled={!user}
+              className="h-8 gap-1.5 font-medium hover:text-primary hover:border-primary/50"
+            >
+              <ThumbsUp className="w-3.5 h-3.5" /> Upvote ({liveThread.likeCount || 0})
+            </Button>
+            <span className="flex items-center gap-1 px-2 py-1">
+              <Eye className="w-3.5 h-3.5" /> {liveThread.viewCount || 0} views
+            </span>
+          </div>
+          <span className="text-muted-foreground">{comments?.length || 0} peer responses</span>
+        </CardFooter>
+      </Card>
+
+      {/* Comment Section Header */}
+      <div className="flex items-center justify-between mt-10 mb-4">
+        <h2 className="text-xl font-bold flex items-center gap-2">
+          <MessageSquare className="w-5 h-5 text-primary" />
+          {t('thread.commentsTitle')} ({comments?.length || 0})
+        </h2>
+      </div>
+
+      {/* Reply Input Box */}
+      {user ? (
+        <Card className="glass-card mb-8">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm font-semibold flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-primary" /> Share Engineering Insight / Reply
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <Textarea
+              id="comment-textarea"
+              value={newComment}
+              onChange={(e) => setNewComment(e.target.value)}
+              placeholder="Write your technical explanation, calculations, or diagnostic suggestions..."
+              rows={4}
+              className="text-sm bg-card/60"
+            />
+            <div className="flex justify-end">
+              <Button onClick={handlePostComment} disabled={isPosting} className="font-semibold gap-1.5">
+                {isPosting ? <Loader2 className="animate-spin w-4 h-4" /> : <Send className="w-4 h-4" />}
+                {t('thread.postReply')}
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      ) : (
+        <Alert className="mb-8 glass-panel border-primary/30">
+          <AlertCircle className="h-4 w-4 text-primary" />
+          <AlertTitle>{t('thread.guestReplyTitle')}</AlertTitle>
+          <AlertDescription className="text-xs">
+            <Link href="/login" className="text-primary font-semibold underline">
+              {t('loginLink')}
+            </Link>{' '}
+            {t('or')}{' '}
+            <Link href="/register" className="text-primary font-semibold underline">
+              {t('registerLink')}
+            </Link>{' '}
+            {t('thread.guestReplyDescription')}
+          </AlertDescription>
+        </Alert>
+      )}
+
+      {/* Comments List */}
+      {commentsLoading ? (
+        <div className="flex justify-center py-8">
+          <Loader2 className="animate-spin h-8 w-8 text-primary" />
         </div>
-    );
+      ) : comments && comments.length > 0 ? (
+        <div className="space-y-4">
+          {comments.map((c) => (
+            <CommentItem
+              key={c.id}
+              comment={c}
+              threadId={liveThread.id}
+              isAuthorOrAdmin={isAuthorOrAdmin}
+              isAcceptedSolution={liveThread.solvedCommentId === c.id}
+              onQuote={handleQuote}
+              onMarkSolution={handleMarkSolution}
+            />
+          ))}
+        </div>
+      ) : (
+        <Card className="glass-panel text-center py-12 text-muted-foreground">
+          <MessageSquare className="w-10 h-10 mx-auto mb-2 opacity-30 text-primary" />
+          <p className="text-sm font-medium">{t('thread.noComments') || 'Be the first to reply to this discussion.'}</p>
+        </Card>
+      )}
+    </div>
+  );
 }

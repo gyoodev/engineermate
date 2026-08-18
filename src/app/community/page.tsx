@@ -1,16 +1,43 @@
 'use client';
 
-import { useState, useMemo, Suspense } from 'react';
+import React, { useState, useMemo, Suspense, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
-import { Users, Zap, Cpu, Power, MessageSquare, Plus, Loader2, AlertCircle, Info, ChevronRight, Folder, Star, Crown, ShieldCheck, Eye, ThumbsUp } from 'lucide-react';
+import {
+  Users,
+  Zap,
+  Cpu,
+  Power,
+  MessageSquare,
+  Plus,
+  Loader2,
+  AlertCircle,
+  Info,
+  ChevronRight,
+  Folder,
+  Star,
+  Crown,
+  ShieldCheck,
+  Eye,
+  ThumbsUp,
+  Search,
+  CheckCircle2,
+  Bookmark,
+  TrendingUp,
+  HelpCircle,
+  Sparkles,
+  Share2,
+  Tag,
+  ArrowRight,
+  SlidersHorizontal
+} from 'lucide-react';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useCollection, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { collection, query, serverTimestamp, addDoc, doc, where } from 'firebase/firestore';
+import { collection, query, serverTimestamp, addDoc, doc, where, orderBy } from 'firebase/firestore';
 import Link from 'next/link';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -26,14 +53,14 @@ import { cn } from '@/lib/utils';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { useTranslation } from '@/hooks/use-translation';
 
-
 const newThreadSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters long.'),
   content: z.string().min(10, 'Content must be at least 10 characters long.'),
   categoryId: z.string({ required_error: 'Please select a category.' }),
+  tag: z.string().optional(),
 });
 
-function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onFormSubmit: () => void }) {
+function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onFormSubmit: () => void }) {
   const [loading, setLoading] = useState(false);
   const { user } = useUser();
   const firestore = useFirestore();
@@ -45,28 +72,33 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
     defaultValues: {
       title: '',
       content: '',
+      tag: 'General',
     },
   });
 
   const { mainCategories, subCategoriesByParent } = useMemo(() => {
-      if (!categories) return { mainCategories: [], subCategoriesByParent: new Map() };
-      const main: any[] = [];
-      const subByParent = new Map<string, any[]>();
-      categories.forEach(cat => {
-          if (cat.parentId) {
-              const parentSubs = subByParent.get(cat.parentId) || [];
-              parentSubs.push(cat);
-              subByParent.set(cat.parentId, parentSubs);
-          } else {
-              main.push(cat);
-          }
-      });
-      return { mainCategories: main, subCategoriesByParent: subByParent };
+    if (!categories) return { mainCategories: [], subCategoriesByParent: new Map() };
+    const main: any[] = [];
+    const subByParent = new Map<string, any[]>();
+    categories.forEach((cat) => {
+      if (cat.parentId) {
+        const parentSubs = subByParent.get(cat.parentId) || [];
+        parentSubs.push(cat);
+        subByParent.set(cat.parentId, parentSubs);
+      } else {
+        main.push(cat);
+      }
+    });
+    return { mainCategories: main, subCategoriesByParent: subByParent };
   }, [categories]);
 
   async function onSubmit(values: z.infer<typeof newThreadSchema>) {
     if (!user) {
-      toast({ variant: 'destructive', title: t('toast.authRequired'), description: t('toast.authRequiredDescription') });
+      toast({
+        variant: 'destructive',
+        title: t('toast.authRequired'),
+        description: t('toast.authRequiredDescription'),
+      });
       return;
     }
     setLoading(true);
@@ -77,18 +109,24 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
         title: values.title,
         content: values.content,
         categoryId: values.categoryId,
+        tag: values.tag || 'General',
         authorId: user.uid,
         createdDate: serverTimestamp(),
         commentCount: 0,
         viewCount: 0,
         likeCount: 0,
+        isSolved: false,
       };
       await addDoc(threadsCollection, newThread);
       toast({ title: t('toast.successTitle'), description: t('toast.successDescription') });
       onFormSubmit();
       form.reset();
     } catch (error: any) {
-      toast({ variant: 'destructive', title: t('toast.errorTitle'), description: error.message || t('toast.errorDescription') });
+      toast({
+        variant: 'destructive',
+        title: t('toast.errorTitle'),
+        description: error.message || t('toast.errorDescription'),
+      });
     } finally {
       setLoading(false);
     }
@@ -110,35 +148,70 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
             </FormItem>
           )}
         />
-        <FormField
-          control={form.control}
-          name="categoryId"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t('form.category')}</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder={t('form.categoryPlaceholder')} />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  {mainCategories.map(mainCat => (
-                    subCategoriesByParent.has(mainCat.id) && (
-                      <div key={mainCat.id}>
-                        <div className="px-2 py-1.5 text-sm font-semibold text-muted-foreground">{mainCat.name}</div>
-                        {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => (
-                          <SelectItem key={subCat.id} value={subCat.id} className="pl-8">{subCat.name}</SelectItem>
-                        ))}
-                      </div>
-                    )
-                  ))}
-                </SelectContent>
-              </Select>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <div className="grid grid-cols-2 gap-3">
+          <FormField
+            control={form.control}
+            name="categoryId"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t('form.category')}</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder={t('form.categoryPlaceholder')} />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {mainCategories.map((mainCat) => (
+                      <React.Fragment key={mainCat.id}>
+                        {subCategoriesByParent.has(mainCat.id) && (
+                          <div key={mainCat.id}>
+                            <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                              {mainCat.name}
+                            </div>
+                            {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => (
+                              <SelectItem key={subCat.id} value={subCat.id} className="pl-6">
+                                {subCat.name}
+                              </SelectItem>
+                            ))}
+                          </div>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="tag"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Topic Tag</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value || 'General'}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select topic tag" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="General">General Discussion</SelectItem>
+                    <SelectItem value="Troubleshooting">Troubleshooting</SelectItem>
+                    <SelectItem value="Electrical">Electrical & Power</SelectItem>
+                    <SelectItem value="PLC-Automation">PLC & Automation</SelectItem>
+                    <SelectItem value="Mechanical">Mechanical & Pumps</SelectItem>
+                    <SelectItem value="Maintenance">Predictive Maintenance</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
         <FormField
           control={form.control}
           name="content"
@@ -146,97 +219,22 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[], onForm
             <FormItem>
               <FormLabel>{t('form.content')}</FormLabel>
               <FormControl>
-                <Textarea placeholder={t('form.contentPlaceholder')} rows={6} {...field} />
+                <Textarea
+                  placeholder="Describe your technical question, telemetry values, or maintenance scenario..."
+                  rows={6}
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
-        <Button type="submit" disabled={loading} className="w-full">
+        <Button type="submit" disabled={loading} className="w-full font-semibold">
           {loading ? <Loader2 className="animate-spin" /> : t('form.submit')}
         </Button>
       </form>
     </Form>
   );
-}
-
-const CategoryIcon = ({ categoryId }: { categoryId: string }) => {
-    switch (categoryId) {
-        case 'motors': return <Zap className="w-5 h-5" />;
-        case 'plcs': return <Cpu className="w-5 h-5" />;
-        case 'power-systems': return <Power className="w-5 h-5" />;
-        default: return <Folder className="w-5 h-5" />;
-    }
-};
-
-function isToday(date: Date) {
-    const today = new Date();
-    return date.getDate() === today.getDate() &&
-           date.getMonth() === today.getMonth() &&
-           date.getFullYear() === today.getFullYear();
-}
-
-function CategoryCard({ category, subCategories, threads, threadCounts }: { category: any, subCategories: any[], threads: any[], threadCounts: Map<string, number> }) {
-    const { t } = useTranslation('community');
-    const latestThread = useMemo(() => {
-        if (!threads || !subCategories) return null;
-        
-        const subCategoryIds = new Set(subCategories.map(sub => sub.id));
-
-        const latest = threads
-            .filter(thread => subCategoryIds.has(thread.categoryId) && thread.createdDate && isToday(thread.createdDate.toDate()))
-            .sort((a, b) => b.createdDate.seconds - a.createdDate.seconds)[0];
-
-        return latest;
-    }, [subCategories, threads]);
-
-    const totalThreads = useMemo(() => {
-        return subCategories.reduce((acc, sub) => acc + (threadCounts.get(sub.id) || 0), 0);
-    }, [subCategories, threadCounts]);
-
-
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                        <CategoryIcon categoryId={category.id} />
-                        <span className="text-xl">{category.name}</span>
-                    </div>
-                    <Badge variant="outline">{totalThreads} {totalThreads === 1 ? t('threadCount.one') : t('threadCount.other')}</Badge>
-                </CardTitle>
-                <CardDescription>{category.description}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-                <div className="space-y-2">
-                    {subCategories.map(sub => (
-                        <Link href={`/community?category=${sub.id}`} key={sub.id} className="flex items-center justify-between p-2 -mx-2 rounded-md hover:bg-muted">
-                            <div className="flex items-center gap-3">
-                                <ChevronRight className="w-4 h-4 text-muted-foreground" />
-                                <span className="font-medium">{sub.name}</span>
-                            </div>
-                            <Badge variant="secondary">{threadCounts.get(sub.id) || 0}</Badge>
-                        </Link>
-                    ))}
-                </div>
-                {latestThread && (
-                    <>
-                        <Separator />
-                        <Link href={`/community/${latestThread.numericId}`} className="flex items-center justify-between p-2 -mx-2 rounded-md hover:bg-muted">
-                            <div className="flex items-center truncate">
-                                <span className="text-sm text-muted-foreground mr-2 shrink-0">{t('latestPost')}</span>
-                                <span className="truncate text-sm font-medium">{latestThread.title}</span>
-                            </div>
-                            <Badge variant="destructive">{t('newPost')}</Badge>
-                        </Link>
-                    </>
-                )}
-                 {!latestThread && subCategories.length > 0 && (
-                     <p className="text-sm text-muted-foreground text-center pt-2">{t('noNewPosts')}</p>
-                )}
-            </CardContent>
-        </Card>
-    );
 }
 
 const roleColorMap: { [key: string]: string } = {
@@ -253,233 +251,483 @@ const roleIconMap: { [key: string]: React.ElementType } = {
 };
 
 const getInitials = (name: string) => {
-    const names = name.split(' ');
-    const initials = names.map(n => n[0]).join('');
-    return initials.toUpperCase();
-}
+  const names = name.split(' ');
+  const initials = names.map((n) => n[0]).join('');
+  return initials.toUpperCase();
+};
 
-function ThreadListItem({ thread }: { thread: any }) {
+function ThreadListItem({
+  thread,
+  isBookmarked,
+  onToggleBookmark,
+}: {
+  thread: any;
+  isBookmarked: boolean;
+  onToggleBookmark: (id: string, e: React.MouseEvent) => void;
+}) {
   const { user } = useUser();
   const firestore = useFirestore();
-  const authorRef = useMemoFirebase(() => (firestore && user) ? doc(firestore, 'users', thread.authorId) : null, [firestore, thread.authorId, user]);
+  const authorRef = useMemoFirebase(
+    () => (firestore && user ? doc(firestore, 'users', thread.authorId) : null),
+    [firestore, thread.authorId, user]
+  );
   const { data: author } = useDoc(authorRef);
-  
-  const authorName = user && author ? (author.name || 'Loading...') : 'EngineerMate_User';
+
+  const authorName = user && author ? author.name || 'Engineer' : 'EngineerMate_User';
   const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : null;
   const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
 
   return (
-    <Link href={`/community/${thread.numericId}`} key={thread.id}>
-      <Card className="hover:border-primary/80 transition-colors cursor-pointer">
-        <CardHeader>
-          <CardTitle className="text-lg">{thread.title}</CardTitle>
+    <Link href={`/community/${thread.numericId}`} key={thread.id} className="block group">
+      <Card className="glass-card hover:border-primary/60 transition-all duration-200 cursor-pointer">
+        <CardHeader className="pb-3">
+          <div className="flex items-start justify-between gap-4">
+            <div className="space-y-1.5 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                {thread.isSolved && (
+                  <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3" /> Solved
+                  </Badge>
+                )}
+                {thread.tag && (
+                  <Badge variant="secondary" className="text-[10px] font-mono">
+                    #{thread.tag}
+                  </Badge>
+                )}
+                {thread.likeCount >= 5 && (
+                  <Badge variant="outline" className="text-primary border-primary/30 text-[10px] flex items-center gap-1">
+                    <TrendingUp className="w-3 h-3" /> Trending
+                  </Badge>
+                )}
+              </div>
+              <CardTitle className="text-base font-semibold group-hover:text-primary transition-colors leading-snug">
+                {thread.title}
+              </CardTitle>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              className={cn(
+                "h-8 w-8 text-muted-foreground hover:text-primary transition-colors flex-shrink-0",
+                isBookmarked && "text-primary fill-primary"
+              )}
+              onClick={(e) => onToggleBookmark(String(thread.numericId || thread.id), e)}
+              title={isBookmarked ? "Remove Bookmark" : "Save Thread"}
+            >
+              <Bookmark className={cn("w-4 h-4", isBookmarked && "fill-current")} />
+            </Button>
+          </div>
           <CardDescription className="flex items-center gap-2 pt-1">
             <Avatar className="h-5 w-5">
               {author?.photoURL && <AvatarImage src={author.photoURL} />}
-              <AvatarFallback className="text-xs">
-                {author?.name ? getInitials(author.name) : 'EM'}
-              </AvatarFallback>
+              <AvatarFallback className="text-[10px]">{author?.name ? getInitials(author.name) : 'EM'}</AvatarFallback>
             </Avatar>
-            <div className="flex items-center gap-1">
-                {RoleIcon && <RoleIcon className={cn("w-3.5 h-3.5", roleColorClass)} />}
-                <span className={cn(roleColorClass, 'font-semibold')}>{authorName}</span>
+            <div className="flex items-center gap-1.5 text-xs">
+              {RoleIcon && <RoleIcon className={cn("w-3 h-3", roleColorClass)} />}
+              <span className={cn(roleColorClass, 'font-medium')}>{authorName}</span>
+              <span className="text-muted-foreground">·</span>
+              <span className="text-muted-foreground">
+                {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}
+              </span>
             </div>
           </CardDescription>
         </CardHeader>
-        <CardFooter className="text-sm text-muted-foreground flex justify-between">
-          <div className="flex gap-4">
-            <span className="flex items-center gap-1"><MessageSquare className="inline w-4 h-4" />{thread.commentCount || 0}</span>
-            <span className="flex items-center gap-1"><ThumbsUp className="inline w-4 h-4" />{thread.likeCount || 0}</span>
-            <span className="flex items-center gap-1"><Eye className="inline w-4 h-4" />{thread.viewCount || 0}</span>
+        <CardFooter className="text-xs text-muted-foreground flex justify-between pt-0 pb-3 border-t border-border/40 mt-1 pt-2.5">
+          <div className="flex items-center gap-4">
+            <span className="flex items-center gap-1">
+              <MessageSquare className="w-3.5 h-3.5 text-primary" />
+              <strong className="text-foreground font-semibold">{thread.commentCount || 0}</strong> replies
+            </span>
+            <span className="flex items-center gap-1">
+              <ThumbsUp className="w-3.5 h-3.5" />
+              <span>{thread.likeCount || 0}</span>
+            </span>
+            <span className="flex items-center gap-1">
+              <Eye className="w-3.5 h-3.5" />
+              <span>{thread.viewCount || 0}</span>
+            </span>
           </div>
-          <span>{thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}</span>
+          <span className="text-primary font-medium flex items-center group-hover:translate-x-0.5 transition-transform text-[11px]">
+            Join Discussion <ArrowRight className="w-3 h-3 ml-1" />
+          </span>
         </CardFooter>
       </Card>
     </Link>
-  )
-}
-
-function ThreadList({ categoryId }: { categoryId: string | null }) {
-    const firestore = useFirestore();
-    const { t } = useTranslation('community');
-    const threadsQuery = useMemoFirebase(() => {
-        if (!firestore || !categoryId) return null;
-        return query(collection(firestore, 'community_threads'), where('categoryId', '==', categoryId));
-    }, [firestore, categoryId]);
-
-    const { data: threads, isLoading } = useCollection(threadsQuery);
-
-    if (isLoading) {
-        return <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div>;
-    }
-
-    if (!threads || threads.length === 0) {
-        return <p className="text-muted-foreground text-center py-8">{t('noThreads')}</p>;
-    }
-  return (
-    <div className="space-y-4">
-      {threads.map((thread) => <ThreadListItem key={thread.id} thread={thread} />)}
-    </div>
   );
 }
-
 
 function CommunityPageContent() {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get('category');
-  
+
   const firestore = useFirestore();
   const { user } = useUser();
+  const { toast } = useToast();
   const [openNewThread, setOpenNewThread] = useState(false);
   const { t } = useTranslation('community');
 
-  const categoriesQuery = useMemoFirebase(() => firestore ? collection(firestore, 'thread_categories') : null, [firestore]);
+  // Search & Filters state
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeTab, setActiveTab] = useState<'all' | 'trending' | 'solved' | 'unanswered' | 'saved'>('all');
+  const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('em_bookmarked_threads');
+      if (saved) setBookmarkedIds(JSON.parse(saved));
+    } catch {
+      // Ignore localStorage errors
+    }
+  }, []);
+
+  const handleToggleBookmark = (id: string, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setBookmarkedIds((prev) => {
+      const exists = prev.includes(id);
+      const next = exists ? prev.filter((item) => item !== id) : [...prev, id];
+      try {
+        localStorage.setItem('em_bookmarked_threads', JSON.stringify(next));
+      } catch {}
+      toast({
+        title: exists ? 'Bookmark Removed' : 'Thread Bookmarked',
+        description: exists ? 'Thread removed from your saved list.' : 'Thread saved for quick reference.',
+      });
+      return next;
+    });
+  };
+
+  const categoriesQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'thread_categories') : null),
+    [firestore]
+  );
   const { data: categories, isLoading: categoriesLoading } = useCollection(categoriesQuery);
-  
-  const allThreadsQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'community_threads')) : null, [firestore]);
+
+  const allThreadsQuery = useMemoFirebase(
+    () => (firestore ? query(collection(firestore, 'community_threads')) : null),
+    [firestore]
+  );
   const { data: threads, isLoading: threadsLoading } = useCollection(allThreadsQuery);
-  
+
   const { mainCategories, subCategoriesByParent, allCategoriesById, threadCounts } = useMemo(() => {
-      if (!categories || !threads) return { mainCategories: [], subCategoriesByParent: new Map(), allCategoriesById: new Map(), threadCounts: new Map() };
-      
-      const main: any[] = [];
-      const subByParent = new Map<string, any[]>();
-      const byId = new Map<string, any>();
-      const counts = new Map<string, number>();
+    if (!categories || !threads)
+      return {
+        mainCategories: [],
+        subCategoriesByParent: new Map(),
+        allCategoriesById: new Map(),
+        threadCounts: new Map(),
+      };
 
-      threads.forEach(thread => {
-          if (thread.categoryId) {
-              counts.set(thread.categoryId, (counts.get(thread.categoryId) || 0) + 1);
-          }
-      });
+    const main: any[] = [];
+    const subByParent = new Map<string, any[]>();
+    const byId = new Map<string, any>();
+    const counts = new Map<string, number>();
 
-      categories.forEach(cat => {
-          byId.set(cat.id, cat);
-          if (cat.parentId) {
-              const parentSubs = subByParent.get(cat.parentId) || [];
-              parentSubs.push(cat);
-              subByParent.set(cat.parentId, parentSubs);
-          } else {
-              main.push(cat);
-          }
-      });
-      return { mainCategories: main, subCategoriesByParent: subByParent, allCategoriesById: byId, threadCounts: counts };
+    threads.forEach((thread) => {
+      if (thread.categoryId) {
+        counts.set(thread.categoryId, (counts.get(thread.categoryId) || 0) + 1);
+      }
+    });
+
+    categories.forEach((cat) => {
+      byId.set(cat.id, cat);
+      if (cat.parentId) {
+        const parentSubs = subByParent.get(cat.parentId) || [];
+        parentSubs.push(cat);
+        subByParent.set(cat.parentId, parentSubs);
+      } else {
+        main.push(cat);
+      }
+    });
+    return {
+      mainCategories: main,
+      subCategoriesByParent: subByParent,
+      allCategoriesById: byId,
+      threadCounts: counts,
+    };
   }, [categories, threads]);
 
-  const handleFormSubmit = () => {
-    setOpenNewThread(false);
-  }
+  const filteredThreads = useMemo(() => {
+    if (!threads) return [];
+    return threads
+      .filter((thread) => {
+        // Category match
+        if (categoryParam && thread.categoryId !== categoryParam) return false;
+
+        // Search match
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          const matchesTitle = thread.title?.toLowerCase().includes(q);
+          const matchesContent = thread.content?.toLowerCase().includes(q);
+          const matchesTag = thread.tag?.toLowerCase().includes(q);
+          if (!matchesTitle && !matchesContent && !matchesTag) return false;
+        }
+
+        // Tab match
+        if (activeTab === 'solved' && !thread.isSolved) return false;
+        if (activeTab === 'unanswered' && (thread.commentCount || 0) > 0) return false;
+        if (activeTab === 'saved') {
+          const threadIdStr = String(thread.numericId || thread.id);
+          if (!bookmarkedIds.includes(threadIdStr)) return false;
+        }
+
+        return true;
+      })
+      .sort((a, b) => {
+        if (activeTab === 'trending') {
+          const scoreA = (a.commentCount || 0) * 2 + (a.likeCount || 0) + (a.viewCount || 0) * 0.1;
+          const scoreB = (b.commentCount || 0) * 2 + (b.likeCount || 0) + (b.viewCount || 0) * 0.1;
+          return scoreB - scoreA;
+        }
+        return (b.createdDate?.seconds || 0) - (a.createdDate?.seconds || 0);
+      });
+  }, [threads, categoryParam, searchQuery, activeTab, bookmarkedIds]);
 
   const selectedCategory = categoryParam ? allCategoriesById.get(categoryParam) : null;
   const parentCategory = selectedCategory?.parentId ? allCategoriesById.get(selectedCategory.parentId) : null;
 
-  const renderContent = () => {
-    if (categoriesLoading || (threadsLoading && !categoryParam)) { // Only show main loader if not viewing a specific category
-      return <div className="flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div>;
-    }
-    
-    if (!categories || categories.length === 0) {
-      return (
-        <Alert>
-          <Info className="h-4 w-4" />
-          <AlertDescription>
-            {t('noCategories')}
-          </AlertDescription>
-        </Alert>
-      );
-    }
-
-    if (categoryParam) {
-        return (
-            <div>
-                 <Breadcrumb className="mb-4">
-                    <BreadcrumbList>
-                        <BreadcrumbItem>
-                            <BreadcrumbLink asChild>
-                                <Link href="/community">{t('backToForum')}</Link>
-                            </BreadcrumbLink>
-                        </BreadcrumbItem>
-                        {parentCategory && (
-                            <>
-                                <BreadcrumbSeparator />
-                                <BreadcrumbItem>
-                                     <BreadcrumbLink asChild>
-                                        <Link href="/community">{parentCategory.name}</Link>
-                                    </BreadcrumbLink>
-                                </BreadcrumbItem>
-                            </>
-                        )}
-                         <BreadcrumbSeparator />
-                        <BreadcrumbItem>
-                            <BreadcrumbPage>{selectedCategory?.name}</BreadcrumbPage>
-                        </BreadcrumbItem>
-                    </BreadcrumbList>
-                </Breadcrumb>
-                <h2 className="text-2xl font-bold mb-4">{t('categoryThreadsTitle', { categoryName: selectedCategory?.name })}</h2>
-                <ThreadList categoryId={categoryParam || null} />
-            </div>
-        )
-    }
-
-    return (
-        <div className="grid md:grid-cols-2 gap-6">
-            {mainCategories.map(cat => (
-                <CategoryCard key={cat.id} category={cat} subCategories={subCategoriesByParent.get(cat.id) || []} threads={threads || []} threadCounts={threadCounts}/>
-            ))}
-        </div>
-    );
-  }
-
   return (
-    <div className="container mx-auto px-4 py-8">
-      <PageHeader>
-        <PageHeaderTitle>
-          <Users className="w-8 h-8 mr-2 inline-block" />
-          {t('title')}
-        </PageHeaderTitle>
-        <PageHeaderDescription>{t('description')}</PageHeaderDescription>
-      </PageHeader>
-      
-      <div className="flex justify-end mb-4">
+    <div className="container mx-auto px-4 py-8 max-w-7xl">
+      {/* Header Banner */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b">
+        <div>
+          <div className="flex items-center gap-2 mb-2">
+            <Badge className="bg-primary/15 text-primary border-primary/30 font-semibold text-xs px-2.5 py-0.5">
+              <Users className="w-3.5 h-3.5 mr-1 inline" /> Engineering Forum
+            </Badge>
+          </div>
+          <PageHeaderTitle className="text-3xl font-bold tracking-tight">
+            {t('title') || 'EngineerMate Community'}
+          </PageHeaderTitle>
+          <PageHeaderDescription className="text-base text-muted-foreground mt-1">
+            {t('description') || 'Collaborate with fellow engineers, troubleshoot hardware & software issues, and share solutions.'}
+          </PageHeaderDescription>
+        </div>
+
         {user ? (
           <Dialog open={openNewThread} onOpenChange={setOpenNewThread}>
             <DialogTrigger asChild>
-              <Button disabled={!categories || categories.length === 0}>
-                <Plus className="mr-2" /> {t('startDiscussion')}
+              <Button size="lg" className="font-semibold gap-2 shadow-lg" disabled={!categories || categories.length === 0}>
+                <Plus className="w-4 h-4" /> {t('startDiscussion')}
               </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent className="max-w-lg">
               <DialogHeader>
                 <DialogTitle>{t('startDiscussion')}</DialogTitle>
-                <DialogDescription>
-                  {t('startDiscussionDescription')}
-                </DialogDescription>
+                <DialogDescription>{t('startDiscussionDescription')}</DialogDescription>
               </DialogHeader>
-              {categories && <NewThreadForm categories={categories} onFormSubmit={handleFormSubmit} />}
+              {categories && <NewThreadForm categories={categories} onFormSubmit={() => setOpenNewThread(false)} />}
             </DialogContent>
           </Dialog>
         ) : (
-          <Alert>
-            <AlertCircle className="h-4 w-4" />
-            <AlertTitle>{t('startDiscussionGuestTitle')}</AlertTitle>
-            <AlertDescription>
-              {t('startDiscussionGuestDescription')}{' '}
-              <Link href="/login" className="font-semibold text-primary hover:underline">{t('loginLink')}</Link> {t('or')} <Link href="/register" className="font-semibold text-primary hover:underline">{t('registerLink')}</Link>.
-            </AlertDescription>
-          </Alert>
+          <Button asChild size="lg" className="font-semibold shadow-lg">
+            <Link href="/login">
+              <Plus className="w-4 h-4 mr-2" /> Log In to Post
+            </Link>
+          </Button>
         )}
       </div>
-      
-      {renderContent()}
 
+      {/* Main Layout Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+        {/* Left / Main Discussion Feed */}
+        <div className="lg:col-span-8 space-y-6">
+          {/* Breadcrumbs if filtered by category */}
+          {categoryParam && (
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild>
+                    <Link href="/community">{t('backToForum')}</Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                {parentCategory && (
+                  <>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      <BreadcrumbLink asChild>
+                        <Link href="/community">{parentCategory.name}</Link>
+                      </BreadcrumbLink>
+                    </BreadcrumbItem>
+                  </>
+                )}
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{selectedCategory?.name || categoryParam}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          )}
+
+          {/* Search and Discovery Filters */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder="Search topics, questions, or keywords..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-9 h-10 text-xs rounded-full bg-card/60"
+              />
+            </div>
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+              {[
+                { id: 'all', label: 'All' },
+                { id: 'trending', label: '🔥 Trending' },
+                { id: 'solved', label: '✅ Solved' },
+                { id: 'unanswered', label: 'Unanswered' },
+                { id: 'saved', label: '🔖 Saved' },
+              ].map((tab) => (
+                <Button
+                  key={tab.id}
+                  variant={activeTab === tab.id ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setActiveTab(tab.id as any)}
+                  className="rounded-full text-xs font-medium px-3 h-8 whitespace-nowrap"
+                >
+                  {tab.label}
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          {/* Thread List Feed */}
+          {categoriesLoading || threadsLoading ? (
+            <div className="flex justify-center py-16">
+              <Loader2 className="animate-spin h-8 w-8 text-primary" />
+            </div>
+          ) : filteredThreads.length > 0 ? (
+            <div className="space-y-4">
+              {filteredThreads.map((thread) => (
+                <ThreadListItem
+                  key={thread.id}
+                  thread={thread}
+                  isBookmarked={bookmarkedIds.includes(String(thread.numericId || thread.id))}
+                  onToggleBookmark={handleToggleBookmark}
+                />
+              ))}
+            </div>
+          ) : (
+            <Card className="glass-panel text-center py-16 text-muted-foreground">
+              <MessageSquare className="w-12 h-12 mx-auto mb-3 opacity-30 text-primary" />
+              <CardTitle className="text-base text-foreground">No discussions found</CardTitle>
+              <CardDescription className="text-xs mt-1 max-w-sm mx-auto">
+                {searchQuery
+                  ? 'No results matched your search criteria. Try a different query.'
+                  : 'There are currently no discussions in this filter category.'}
+              </CardDescription>
+            </Card>
+          )}
+        </div>
+
+        {/* Right Sidebar: Categories & Community Guidelines */}
+        <div className="lg:col-span-4 space-y-6">
+          {/* Categories Widget */}
+          <Card className="glass-card">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base flex items-center justify-between">
+                <span className="flex items-center gap-2">
+                  <Folder className="w-4 h-4 text-primary" /> Categories
+                </span>
+                {categoryParam && (
+                  <Button asChild variant="ghost" size="sm" className="h-7 text-xs text-primary">
+                    <Link href="/community">View All</Link>
+                  </Button>
+                )}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-1.5 text-xs">
+              {mainCategories.map((mainCat) => {
+                const subCats = subCategoriesByParent.get(mainCat.id) || [];
+                return (
+                  <div key={mainCat.id} className="space-y-1">
+                    <div className="font-semibold text-foreground/80 px-2 py-1 flex items-center justify-between">
+                      <span>{mainCat.name}</span>
+                    </div>
+                    {subCats.map((sub: any) => (
+                      <Link
+                        key={sub.id}
+                        href={`/community?category=${sub.id}`}
+                        className={cn(
+                          "flex items-center justify-between px-3 py-1.5 rounded-md hover:bg-muted/70 transition-colors",
+                          categoryParam === sub.id && "bg-primary/10 text-primary font-medium"
+                        )}
+                      >
+                        <span className="truncate">{sub.name}</span>
+                        <Badge variant="secondary" className="text-[10px] h-5 px-1.5">
+                          {threadCounts.get(sub.id) || 0}
+                        </Badge>
+                      </Link>
+                    ))}
+                  </div>
+                );
+              })}
+            </CardContent>
+          </Card>
+
+          {/* Mate+ Community Priority Banner */}
+          <Card className="border-role-mateplus/30 bg-role-mateplus/5">
+            <CardContent className="p-4 space-y-2">
+              <div className="flex items-center gap-2 text-role-mateplus font-semibold text-sm">
+                <Crown className="w-4 h-4" />
+                <span>Mate+ Priority Q&amp;A</span>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Mate+ subscribers receive verified answer badges and expedited peer review from certified mechanical and electrical engineers.
+              </p>
+              <Button asChild variant="outline" size="sm" className="w-full text-xs mt-2 border-role-mateplus/40 hover:bg-role-mateplus/10">
+                <Link href="/subscription">
+                  Learn about Mate+ Access <ArrowRight className="w-3 h-3 ml-1" />
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Community Tags Cloud */}
+          <Card className="glass-card">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-xs uppercase font-mono text-muted-foreground flex items-center gap-1.5">
+                <Tag className="w-3.5 h-3.5 text-primary" /> Popular Topics
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-1.5 pt-1">
+              {[
+                '#PLC-Automation',
+                '#Vibration',
+                '#ShaftAlignment',
+                '#VFD-Drives',
+                '#Bearings',
+                '#Hydraulics',
+                '#PredictiveMaintenance',
+                '#ThermalExpansion',
+                '#SafetyLOTO',
+              ].map((tag) => (
+                <button
+                  key={tag}
+                  onClick={() => setSearchQuery(tag.replace('#', ''))}
+                  className="px-2.5 py-1 rounded-full text-[11px] bg-card border hover:border-primary/50 hover:text-primary transition-all"
+                >
+                  {tag}
+                </button>
+              ))}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
     </div>
   );
 }
 
 export default function CommunityPage() {
   return (
-    <Suspense fallback={<div className="container mx-auto px-4 py-8 flex justify-center"><Loader2 className="animate-spin h-8 w-8" /></div>}>
+    <Suspense
+      fallback={
+        <div className="container mx-auto px-4 py-8 flex justify-center">
+          <Loader2 className="animate-spin h-8 w-8 text-primary" />
+        </div>
+      }
+    >
       <CommunityPageContent />
     </Suspense>
-  )
+  );
 }

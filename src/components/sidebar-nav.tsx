@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -15,7 +14,10 @@ import {
   Activity,
   GitCommitHorizontal,
   Crown,
-  CircuitBoard
+  CircuitBoard,
+  Droplets,
+  Sparkles,
+  Layers
 } from 'lucide-react';
 import {
   SidebarMenu,
@@ -32,10 +34,16 @@ import { useTranslation } from '@/hooks/use-translation';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 
-
 const maintenanceLinks = [
   { href: '/maintenance', label: 'utilities', icon: Cog },
   { href: '/equipment', label: 'equipmentDb', icon: Database },
+];
+
+const matePlusLinks = [
+  { href: '/mateplus', label: 'Overview & All Tools', icon: Layers },
+  { href: '/tools/ai-copilot', label: 'AI Diagnostics Co-Pilot', icon: BrainCircuit },
+  { href: '/tools/hydraulic-simulator', label: 'Hydraulic Simulator', icon: Droplets },
+  { href: '/predictive-maintenance', label: 'Predictive Failure', icon: Sparkles },
 ];
 
 export function SidebarNav() {
@@ -45,14 +53,20 @@ export function SidebarNav() {
   const { user } = useUser();
   const firestore = useFirestore();
 
-  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const userProfileRef = useMemoFirebase(
+    () => (user ? doc(firestore, 'users', user.uid) : null),
+    [user, firestore]
+  );
   const { data: userProfile } = useDoc(userProfileRef);
 
   const isPremiumUser = userProfile?.roleId === 'admin' || userProfile?.roleId === 'mate+';
 
-  const isMaintenanceActive = maintenanceLinks.some(link => pathname.startsWith(link.href));
+  const isMaintenanceActive = maintenanceLinks.some((link) => pathname.startsWith(link.href));
   const [isMaintenanceOpen, setMaintenanceOpen] = useState(isMaintenanceActive);
-  
+
+  const isMatePlusActive = pathname.startsWith('/mateplus') || pathname.startsWith('/tools/ai-copilot') || pathname.startsWith('/tools/hydraulic-simulator') || pathname.startsWith('/predictive-maintenance');
+  const [isMatePlusOpen, setMatePlusOpen] = useState(isMatePlusActive);
+
   const handleLinkClick = () => {
     if (isMobile) {
       setOpenMobile(false);
@@ -74,8 +88,8 @@ export function SidebarNav() {
           </Link>
         </SidebarMenuButton>
       </SidebarMenuItem>
-      
-       <SidebarMenuItem>
+
+      <SidebarMenuItem>
         <SidebarMenuButton
           asChild
           isActive={pathname.startsWith('/electrical')}
@@ -109,7 +123,7 @@ export function SidebarNav() {
                 <SidebarMenuSubButton asChild isActive={pathname === link.href} onClick={handleLinkClick}>
                   <Link href={link.href}>
                     <link.icon />
-                    <span>{t(`sidebar.${link.label}`)}</span>
+                    <span>{t(`sidebar.${link.label}`) || link.label}</span>
                   </Link>
                 </SidebarMenuSubButton>
               </SidebarMenuSubItem>
@@ -118,19 +132,35 @@ export function SidebarNav() {
         </CollapsibleContent>
       </Collapsible>
 
-      <SidebarMenuItem>
-        <SidebarMenuButton
-          asChild
-          isActive={pathname.startsWith('/mateplus')}
-          tooltip={t('sidebar.mateplus')}
-          onClick={handleLinkClick}
-        >
-          <Link href="/mateplus">
-            <Crown className={isPremiumUser ? "text-role-mateplus" : ""} />
-            <span>{t('sidebar.mateplus')}</span>
-          </Link>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
+      {/* Mate+ Collapsible Menu */}
+      <Collapsible open={isMatePlusOpen} onOpenChange={setMatePlusOpen}>
+        <SidebarMenuItem>
+          <CollapsibleTrigger asChild>
+            <SidebarMenuButton
+              data-state={isMatePlusOpen ? 'open' : 'closed'}
+              isActive={isMatePlusActive}
+            >
+              <Crown className={isPremiumUser ? "text-role-mateplus" : ""} />
+              <span>{t('sidebar.mateplus') || 'Mate+'}</span>
+              <ChevronDown className="ml-auto h-4 w-4 shrink-0 transition-transform duration-200 group-data-[collapsible=icon]:hidden data-[state=open]:rotate-180" />
+            </SidebarMenuButton>
+          </CollapsibleTrigger>
+        </SidebarMenuItem>
+        <CollapsibleContent>
+          <SidebarMenuSub>
+            {matePlusLinks.map((link) => (
+              <SidebarMenuSubItem key={link.href}>
+                <SidebarMenuSubButton asChild isActive={pathname === link.href} onClick={handleLinkClick}>
+                  <Link href={link.href}>
+                    <link.icon className="w-3.5 h-3.5" />
+                    <span className="text-xs truncate">{link.label}</span>
+                  </Link>
+                </SidebarMenuSubButton>
+              </SidebarMenuSubItem>
+            ))}
+          </SidebarMenuSub>
+        </CollapsibleContent>
+      </Collapsible>
 
       <SidebarMenuItem>
         <SidebarMenuButton

@@ -5,6 +5,14 @@
     "notSubscribedDescription": "This tool is exclusive to Mate+ subscribers. Your current plan does not include access.",
     "upgradeButton": "Upgrade to Mate+",
     "tools": {
+        "ai-copilot": {
+            "title": "AI Engineering Diagnostics Co-Pilot",
+            "description": "Multi-parameter machinery failure mode probability, criticality ranking, and automated SOP remediation."
+        },
+        "hydraulic-simulator": {
+            "title": "Hydraulic & Pipe Flow Dynamics Simulator",
+            "description": "Real-time Darcy-Weisbach friction solver, Reynolds regime dynamics, head loss, and pump power sizing."
+        },
         "predictive-maintenance": {
             "title": "Predictive Failure Analysis",
             "description": "Leverage AI to analyze runtime data and predict potential equipment failures."
