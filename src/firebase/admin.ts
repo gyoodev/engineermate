@@ -2,17 +2,22 @@ import admin from 'firebase-admin';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 
+const projectId =
+  process.env.FIREBASE_PROJECT_ID ||
+  process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
+  process.env.GCLOUD_PROJECT ||
+  process.env.GOOGLE_CLOUD_PROJECT ||
+  'engineermate-app';
+
+// Ensure Google Auth Library and gRPC environment variables are explicitly configured
+if (!process.env.GCLOUD_PROJECT) process.env.GCLOUD_PROJECT = projectId;
+if (!process.env.GOOGLE_CLOUD_PROJECT) process.env.GOOGLE_CLOUD_PROJECT = projectId;
+if (!process.env.FIREBASE_PROJECT_ID) process.env.FIREBASE_PROJECT_ID = projectId;
+
 function initializeFirebaseAdmin(): admin.app.App {
   if (admin.apps.length > 0 && admin.apps[0]) {
     return admin.apps[0];
   }
-
-  const projectId =
-    process.env.FIREBASE_PROJECT_ID ||
-    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
-    process.env.GCLOUD_PROJECT ||
-    process.env.GOOGLE_CLOUD_PROJECT ||
-    'engineermate-app';
 
   // 1. Check for explicit JSON service account string or base64
   if (process.env.FIREBASE_SERVICE_ACCOUNT) {
@@ -47,16 +52,16 @@ function initializeFirebaseAdmin(): admin.app.App {
     }
   }
 
-  // 3. Fallback with explicit Project ID (avoids "Unable to detect a Project Id" error)
+  // 3. Fallback with explicit Project ID
   try {
     return admin.initializeApp({
       projectId,
     });
   } catch (err: any) {
-    if (err.code === 'app/duplicate-app') {
-      return admin.apps[0]!;
+    if (err.code === 'app/duplicate-app' && admin.apps[0]) {
+      return admin.apps[0];
     }
-    console.warn('[Firebase Admin]: Fallback initialization error:', err.message);
+    console.warn('[Firebase Admin]: Fallback initialization with projectId:', err.message);
     return admin.initializeApp({ projectId });
   }
 }

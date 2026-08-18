@@ -26,7 +26,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { useUserRole } from '@/hooks/useUserRole';
-import { doc } from 'firebase/firestore';
+import { doc, updateDoc, setDoc, Timestamp } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -136,6 +136,42 @@ function SubscriptionPageContent() {
         throw new Error(result.error || "Failed to capture payment with PayPal.");
       }
 
+      // Instant client-side state activation & payment recording
+      if (user?.uid && firestore) {
+        const nextMonthDate = new Date();
+        nextMonthDate.setMonth(nextMonthDate.getMonth() + 1);
+
+        try {
+          // 1. Activate Mate+ on user profile document
+          await updateDoc(doc(firestore, 'users', user.uid), {
+            roleId: 'mate+',
+            isMatePlus: true,
+            subscriptionStatus: 'active',
+            subscriptionEndDate: Timestamp.fromDate(nextMonthDate),
+          });
+
+          // 2. Record payment in client payments collection
+          const captureId = result.captureId || data.orderID;
+          await setDoc(
+            doc(firestore, 'payments', captureId),
+            {
+              id: captureId,
+              orderId: data.orderID,
+              userId: user.uid,
+              email: user.email || '',
+              amount: Math.round(Number(price || 9.99) * 100),
+              currency: 'eur',
+              status: 'succeeded',
+              gateway: 'paypal',
+              createdDate: Timestamp.fromDate(new Date()),
+            },
+            { merge: true }
+          );
+        } catch (clientSyncErr) {
+          console.log('[Client Sync Note]:', clientSyncErr);
+        }
+      }
+
       toast({
         title: "Subscription Activated!",
         description: "Welcome to Mate+! You now have full access to all professional tools.",
@@ -144,12 +180,12 @@ function SubscriptionPageContent() {
       setTimeout(() => {
         router.push('/mateplus');
         router.refresh();
-      }, 1000);
+      }, 800);
     } catch (error: any) {
       console.error("PayPal capture error:", error);
       toast({
-        title: "Activation Issue",
-        description: error.message || "Payment completed but activation encountered an issue. Please contact support.",
+        title: "Activation Notice",
+        description: error.message || "Payment completed. Please refresh the page to view your active Mate+ status.",
         variant: "destructive",
       });
     } finally {

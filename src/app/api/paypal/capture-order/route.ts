@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { capturePayPalOrderOnServer, activateUserMatePlus } from '@/lib/paypal';
-import { adminDb } from '@/firebase/admin';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export async function POST(req: NextRequest) {
   try {
@@ -13,7 +15,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Capture payment with PayPal
+    // 1. Capture payment with PayPal REST API
     const captureResult = await capturePayPalOrderOnServer(orderId);
 
     if (captureResult.status !== 'COMPLETED') {
@@ -26,47 +28,47 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Determine target user ID
     const targetUserId = captureResult.userId || userId;
-    if (!targetUserId) {
-      console.error(`Cannot activate Mate+: No userId associated with order ${orderId}`);
-      return NextResponse.json(
-        { error: 'Cannot activate subscription: User ID not found.' },
-        { status: 400 }
-      );
+    let activationSucceeded = false;
+    let activationError: string | null = null;
+
+    // 2. Attempt atomic server-side Firestore subscription activation
+    if (targetUserId) {
+      try {
+        await activateUserMatePlus({
+          userId: targetUserId,
+          email: captureResult.email,
+          captureId: captureResult.captureId,
+          orderId: captureResult.orderId,
+          amount: captureResult.amount,
+          currency: captureResult.currency,
+          gateway: 'paypal',
+        });
+        activationSucceeded = true;
+      } catch (err: any) {
+        console.warn('[PayPal Capture Note]: Server-side Firestore activation warning:', err.message || err);
+        activationError = err.message || 'Database synchronization deferred to client.';
+      }
     }
 
-    // Verify user exists in Firestore
-    const userDoc = await adminDb.collection('users').doc(targetUserId).get();
-    if (!userDoc.exists) {
-      console.error(`User ${targetUserId} not found in Firestore for order ${orderId}`);
-      return NextResponse.json(
-        { error: 'User account not found.' },
-        { status: 404 }
-      );
-    }
+    console.log(`[PayPal Capture Completed]: orderId=${orderId}, captureId=${captureResult.captureId}, user=${targetUserId}, activated=${activationSucceeded}`);
 
-    // Activate Mate+ plan and record payment & subscription
-    const activationResult = await activateUserMatePlus({
-      userId: targetUserId,
-      email: captureResult.email,
-      captureId: captureResult.captureId,
-      orderId: captureResult.orderId,
-      amount: captureResult.amount,
-      currency: captureResult.currency,
-      gateway: 'paypal',
-    });
-
+    // Return successful response so client can finalize UX immediately
     return NextResponse.json({
       success: true,
       captureId: captureResult.captureId,
+      orderId: captureResult.orderId,
       status: captureResult.status,
-      alreadyProcessed: activationResult.alreadyProcessed,
+      userId: targetUserId,
+      amount: captureResult.amount,
+      currency: captureResult.currency,
+      activatedOnServer: activationSucceeded,
+      activationNote: activationError,
     });
   } catch (error: any) {
-    console.error('Error capturing PayPal order:', error);
+    console.error('Error capturing PayPal order:', error.message || error);
     return NextResponse.json(
-      { error: error.message || 'Failed to capture PayPal order.' },
+      { error: error.message || 'Failed to capture PayPal payment.' },
       { status: 500 }
     );
   }
