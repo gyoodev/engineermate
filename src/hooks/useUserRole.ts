@@ -58,5 +58,22 @@ export function useUserRole() {
     return false;
   }, [userProfile, isLoading]);
 
-  return { isPremium, isMatePlus: isPremium, userProfile, isLoading };
+  const isAdmin = useMemo(() => {
+    if (isLoading || !userProfile) return false;
+    return userProfile.roleId === 'admin';
+  }, [userProfile, isLoading]);
+
+  const isModerator = useMemo(() => {
+    if (isLoading || !userProfile) return false;
+    return userProfile.roleId === 'admin' || userProfile.roleId === 'moderator';
+  }, [userProfile, isLoading]);
+
+  return {
+    isPremium,
+    isMatePlus: isPremium,
+    isAdmin,
+    isModerator,
+    userProfile,
+    isLoading
+  };
 }

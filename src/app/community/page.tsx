@@ -31,15 +31,34 @@ import {
   Share2,
   Tag,
   ArrowRight,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Trash2,
+  PenTool,
+  Code2,
+  Calculator,
+  BarChart3,
+  BookOpen,
+  Image as ImageIcon,
+  Check
 } from 'lucide-react';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useCollection, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { collection, query, serverTimestamp, addDoc, doc, where, orderBy } from 'firebase/firestore';
+import { collection, query, serverTimestamp, addDoc, doc, where, orderBy, getDocs, writeBatch, deleteDoc } from 'firebase/firestore';
 import Link from 'next/link';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger
+} from '@/components/ui/alert-dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -52,6 +71,10 @@ import { useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { useTranslation } from '@/hooks/use-translation';
+import { useUserRole } from '@/hooks/useUserRole';
+import { ReputationBadge } from '@/components/community/reputation-badge';
+import { SchematicMarkupDialog } from '@/components/community/schematic-markup-dialog';
+import { SolvedSolutionsWiki } from '@/components/community/solutions-wiki';
 
 const newThreadSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters long.'),
@@ -62,6 +85,11 @@ const newThreadSchema = z.object({
 
 function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onFormSubmit: () => void }) {
   const [loading, setLoading] = useState(false);
+  const [markupImage, setMarkupImage] = useState<string | null>(null);
+  const [openMarkupDialog, setOpenMarkupDialog] = useState(false);
+  const [hasPoll, setHasPoll] = useState(false);
+  const [pollQuestion, setPollQuestion] = useState('');
+  const [pollOptions, setPollOptions] = useState<string[]>(['', '']);
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -92,6 +120,24 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
     return { mainCategories: main, subCategoriesByParent: subByParent };
   }, [categories]);
 
+  const insertCodeSnippet = (lang: string) => {
+    const current = form.getValues('content') || '';
+    let template = '';
+    if (lang === 'scl') {
+      template = `\n\`\`\`scl\n// Siemens SCL Routine\nIF #StartCondition AND NOT #FaultTrip THEN\n    #MotorRun := TRUE;\n    #TimerPreset := T#5S;\nEND_IF;\n\`\`\`\n`;
+    } else if (lang === 'st') {
+      template = `\n\`\`\`st\n// Rockwell Structured Text Routine\nCASE Step OF\n    1: (* Initial Homed State *)\n       Axis.MoveAbsolute(Position := 0.0);\n    2: (* Process Feed Execution *)\n       Axis.MoveVelocity(Speed := 150.0);\nEND_CASE;\n\`\`\`\n`;
+    } else if (lang === 'python') {
+      template = `\n\`\`\`python\n# Modbus-TCP Polling Script\nfrom pyModbusTCP.client import ModbusClient\nclient = ModbusClient(host="192.168.1.10", port=502)\nregs = client.read_holding_registers(40001, 10)\nprint("Drive Telemetry:", regs)\n\`\`\`\n`;
+    }
+    form.setValue('content', current + template);
+  };
+
+  const insertCalculatorTag = (calcType: string) => {
+    const current = form.getValues('content') || '';
+    form.setValue('content', current + `\n[calc:${calcType}]\n`);
+  };
+
   async function onSubmit(values: z.infer<typeof newThreadSchema>) {
     if (!user) {
       toast({
@@ -104,7 +150,9 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
     setLoading(true);
     try {
       const threadsCollection = collection(firestore, 'community_threads');
-      const newThread = {
+      const filteredPollOptions = pollOptions.filter((opt) => opt.trim().length > 0);
+
+      const newThread: any = {
         numericId: Date.now(),
         title: values.title,
         content: values.content,
@@ -117,10 +165,29 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
         likeCount: 0,
         isSolved: false,
       };
+
+      if (markupImage) {
+        newThread.markupImage = markupImage;
+      }
+
+      if (hasPoll && pollQuestion.trim() && filteredPollOptions.length >= 2) {
+        newThread.poll = {
+          question: pollQuestion.trim(),
+          options: filteredPollOptions,
+          votes: {},
+          voters: {},
+          totalVotes: 0,
+        };
+      }
+
       await addDoc(threadsCollection, newThread);
       toast({ title: t('toast.successTitle'), description: t('toast.successDescription') });
       onFormSubmit();
       form.reset();
+      setMarkupImage(null);
+      setHasPoll(false);
+      setPollQuestion('');
+      setPollOptions(['', '']);
     } catch (error: any) {
       toast({
         variant: 'destructive',
@@ -133,107 +200,235 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
   }
 
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        <FormField
-          control={form.control}
-          name="title"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t('form.title')}</FormLabel>
-              <FormControl>
-                <Input placeholder={t('form.titlePlaceholder')} {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <div className="grid grid-cols-2 gap-3">
+    <>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           <FormField
             control={form.control}
-            name="categoryId"
+            name="title"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('form.category')}</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder={t('form.categoryPlaceholder')} />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {mainCategories.map((mainCat) => (
-                      <React.Fragment key={mainCat.id}>
-                        {subCategoriesByParent.has(mainCat.id) && (
-                          <div key={mainCat.id}>
-                            <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                              {mainCat.name}
+                <FormLabel>{t('form.title')}</FormLabel>
+                <FormControl>
+                  <Input placeholder={t('form.titlePlaceholder')} {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <div className="grid grid-cols-2 gap-3">
+            <FormField
+              control={form.control}
+              name="categoryId"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('form.category')}</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder={t('form.categoryPlaceholder')} />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {mainCategories.map((mainCat) => (
+                        <React.Fragment key={mainCat.id}>
+                          {subCategoriesByParent.has(mainCat.id) && (
+                            <div key={mainCat.id}>
+                              <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                                {mainCat.name}
+                              </div>
+                              {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => (
+                                <SelectItem key={subCat.id} value={subCat.id} className="pl-6">
+                                  {subCat.name}
+                                </SelectItem>
+                              ))}
                             </div>
-                            {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => (
-                              <SelectItem key={subCat.id} value={subCat.id} className="pl-6">
-                                {subCat.name}
-                              </SelectItem>
-                            ))}
-                          </div>
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+                          )}
+                        </React.Fragment>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            control={form.control}
-            name="tag"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>{t('form.tag') || 'Topic Tag'}</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value || 'General'}>
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder={t('form.tagPlaceholder') || 'Select topic tag'} />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    <SelectItem value="General">General Discussion</SelectItem>
-                    <SelectItem value="Troubleshooting">Troubleshooting</SelectItem>
-                    <SelectItem value="Electrical">Electrical & Power</SelectItem>
-                    <SelectItem value="PLC-Automation">PLC & Automation</SelectItem>
-                    <SelectItem value="Mechanical">Mechanical & Pumps</SelectItem>
-                    <SelectItem value="Maintenance">Predictive Maintenance</SelectItem>
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
+            <FormField
+              control={form.control}
+              name="tag"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('form.tag') || 'Topic Tag'}</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value || 'General'}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder={t('form.tagPlaceholder') || 'Select topic tag'} />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="General">General Discussion</SelectItem>
+                      <SelectItem value="Troubleshooting">Troubleshooting</SelectItem>
+                      <SelectItem value="Electrical">Electrical & Power</SelectItem>
+                      <SelectItem value="PLC-Automation">PLC & Automation</SelectItem>
+                      <SelectItem value="Mechanical">Mechanical & Pumps</SelectItem>
+                      <SelectItem value="Maintenance">Predictive Maintenance</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
 
-        <FormField
-          control={form.control}
-          name="content"
-          render={({ field }) => (
-            <FormItem>
+          {/* Quick Engineering Tools Ribbon */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between">
               <FormLabel>{t('form.content')}</FormLabel>
-              <FormControl>
-                <Textarea
-                  placeholder="Describe your technical question, telemetry values, or maintenance scenario..."
-                  rows={6}
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+              <div className="flex items-center gap-1 flex-wrap">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => insertCodeSnippet('scl')}
+                  className="h-6 px-2 text-[10px] font-mono gap-1"
+                >
+                  <Code2 className="w-3 h-3 text-teal-500" /> {t('form.addCodeSnippet') || '+PLC SCL'}
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setOpenMarkupDialog(true)}
+                  className="h-6 px-2 text-[10px] gap-1"
+                >
+                  <PenTool className="w-3 h-3 text-red-500" /> {t('form.addSchematic') || '+Schematic'}
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => insertCalculatorTag('ohms-law')}
+                  className="h-6 px-2 text-[10px] gap-1"
+                >
+                  <Calculator className="w-3 h-3 text-primary" /> {t('form.addCalculator') || '+Solver'}
+                </Button>
+                <Button
+                  type="button"
+                  variant={hasPoll ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setHasPoll(!hasPoll)}
+                  className="h-6 px-2 text-[10px] gap-1"
+                >
+                  <BarChart3 className="w-3 h-3 text-purple-500" /> {t('form.addPoll') || '+Poll'}
+                </Button>
+              </div>
+            </div>
+
+            <FormField
+              control={form.control}
+              name="content"
+              render={({ field }) => (
+                <FormItem>
+                  <FormControl>
+                    <Textarea
+                      placeholder={t('form.contentPlaceholder') || 'Describe your technical question, telemetry values, or maintenance scenario...'}
+                      rows={6}
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+
+          {/* Attached Markup Thumbnail */}
+          {markupImage && (
+            <div className="flex items-center justify-between p-2.5 rounded-lg border border-primary/30 bg-primary/5 text-xs">
+              <div className="flex items-center gap-2">
+                <ImageIcon className="w-4 h-4 text-primary" />
+                <span className="font-semibold text-foreground">{t('form.attachedSchematicTitle') || 'Annotated Schematic Attached'}</span>
+              </div>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setMarkupImage(null)}
+                className="h-6 px-2 text-xs text-destructive hover:bg-destructive/10"
+              >
+                {t('form.remove') || 'Remove'}
+              </Button>
+            </div>
           )}
-        />
-        <Button type="submit" disabled={loading} className="w-full font-semibold">
-          {loading ? <Loader2 className="animate-spin" /> : t('form.submit')}
-        </Button>
-      </form>
-    </Form>
+
+          {/* Interactive Poll Builder */}
+          {hasPoll && (
+            <div className="p-3 rounded-xl border border-purple-500/30 bg-purple-500/5 space-y-2.5 text-xs">
+              <div className="flex items-center justify-between font-semibold text-purple-600 dark:text-purple-400">
+                <span className="flex items-center gap-1.5">
+                  <BarChart3 className="w-3.5 h-3.5" /> {t('form.pollTitle') || 'Technical Poll'}
+                </span>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setHasPoll(false)}
+                  className="h-5 px-1.5 text-[10px] text-muted-foreground hover:text-destructive"
+                >
+                  {t('form.cancelPoll') || 'Cancel Poll'}
+                </Button>
+              </div>
+
+              <Input
+                placeholder={t('form.pollQuestionPlaceholder') || 'Enter poll question...'}
+                value={pollQuestion}
+                onChange={(e) => setPollQuestion(e.target.value)}
+                className="h-8 text-xs bg-card"
+              />
+
+              <div className="space-y-1.5">
+                {pollOptions.map((opt, i) => (
+                  <Input
+                    key={i}
+                    placeholder={`${t('form.pollOptionPlaceholder') || 'Option'} ${i + 1}`}
+                    value={opt}
+                    onChange={(e) => {
+                      const next = [...pollOptions];
+                      next[i] = e.target.value;
+                      setPollOptions(next);
+                    }}
+                    className="h-7 text-xs bg-card"
+                  />
+                ))}
+              </div>
+
+              {pollOptions.length < 4 && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPollOptions([...pollOptions, ''])}
+                  className="h-6 text-[10px] w-full"
+                >
+                  {t('form.addOption') || '+ Add Another Option'}
+                </Button>
+              )}
+            </div>
+          )}
+
+          <Button type="submit" disabled={loading} className="w-full font-semibold">
+            {loading ? <Loader2 className="animate-spin" /> : t('form.submit')}
+          </Button>
+        </form>
+      </Form>
+
+      {/* Schematic Annotation Dialog */}
+      <SchematicMarkupDialog
+        open={openMarkupDialog}
+        onOpenChange={setOpenMarkupDialog}
+        onSaveMarkup={(dataUrl) => setMarkupImage(dataUrl)}
+      />
+    </>
   );
 }
 
@@ -260,13 +455,20 @@ function ThreadListItem({
   thread,
   isBookmarked,
   onToggleBookmark,
+  isAdmin,
+  onDeleteThread,
 }: {
   thread: any;
   isBookmarked: boolean;
   onToggleBookmark: (id: string, e: React.MouseEvent) => void;
+  isAdmin?: boolean;
+  onDeleteThread?: (threadId: string, e: React.MouseEvent) => void;
 }) {
   const { user } = useUser();
   const firestore = useFirestore();
+  const [openSingleDelete, setOpenSingleDelete] = useState(false);
+  const { t } = useTranslation('community');
+
   const authorRef = useMemoFirebase(
     () => (firestore && user ? doc(firestore, 'users', thread.authorId) : null),
     [firestore, thread.authorId, user]
@@ -304,27 +506,76 @@ function ThreadListItem({
                 {thread.title}
               </CardTitle>
             </div>
-            <Button
-              variant="ghost"
-              size="icon"
-              className={cn(
-                "h-8 w-8 text-muted-foreground hover:text-primary transition-colors flex-shrink-0",
-                isBookmarked && "text-primary fill-primary"
+            <div className="flex items-center gap-1 flex-shrink-0">
+              <Button
+                variant="ghost"
+                size="icon"
+                className={cn(
+                  "h-8 w-8 text-muted-foreground hover:text-primary transition-colors",
+                  isBookmarked && "text-primary fill-primary"
+                )}
+                onClick={(e) => onToggleBookmark(String(thread.numericId || thread.id), e)}
+                title={isBookmarked ? "Remove Bookmark" : "Save Thread"}
+              >
+                <Bookmark className={cn("w-4 h-4", isBookmarked && "fill-current")} />
+              </Button>
+
+              {isAdmin && onDeleteThread && (
+                <AlertDialog open={openSingleDelete} onOpenChange={setOpenSingleDelete}>
+                  <AlertDialogTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 text-muted-foreground hover:text-destructive transition-colors"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setOpenSingleDelete(true);
+                      }}
+                      title="Admin: Delete Thread"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent onClick={(e) => e.stopPropagation()}>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle className="text-destructive flex items-center gap-2">
+                        <Trash2 className="w-5 h-5" />
+                        {t('admin.deleteSingleThread') || 'Delete Thread'}
+                      </AlertDialogTitle>
+                      <AlertDialogDescription>
+                        {t('admin.deleteSingleConfirm') || 'Are you sure you want to delete this thread? This action cannot be undone.'}
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel onClick={(e) => { e.stopPropagation(); setOpenSingleDelete(false); }}>
+                        {t('admin.cancel') || 'Cancel'}
+                      </AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setOpenSingleDelete(false);
+                          onDeleteThread(thread.id, e);
+                        }}
+                        className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-semibold"
+                      >
+                        {t('admin.deleteSingleThread') || 'Delete'}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
               )}
-              onClick={(e) => onToggleBookmark(String(thread.numericId || thread.id), e)}
-              title={isBookmarked ? "Remove Bookmark" : "Save Thread"}
-            >
-              <Bookmark className={cn("w-4 h-4", isBookmarked && "fill-current")} />
-            </Button>
+            </div>
           </div>
           <CardDescription className="flex items-center gap-2 pt-1">
             <Avatar className="h-5 w-5">
               {author?.photoURL && <AvatarImage src={author.photoURL} />}
               <AvatarFallback className="text-[10px]">{author?.name ? getInitials(author.name) : 'EM'}</AvatarFallback>
             </Avatar>
-            <div className="flex items-center gap-1.5 text-xs">
+            <div className="flex items-center gap-1.5 text-xs flex-wrap">
               {RoleIcon && <RoleIcon className={cn("w-3 h-3", roleColorClass)} />}
               <span className={cn(roleColorClass, 'font-medium')}>{authorName}</span>
+              <ReputationBadge userProfile={author} size="xs" />
               <span className="text-muted-foreground">·</span>
               <span className="text-muted-foreground">
                 {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}
@@ -362,14 +613,81 @@ function CommunityPageContent() {
 
   const firestore = useFirestore();
   const { user } = useUser();
+  const { isAdmin } = useUserRole();
   const { toast } = useToast();
   const [openNewThread, setOpenNewThread] = useState(false);
+  const [isDeletingAll, setIsDeletingAll] = useState(false);
+  const [isDeleteAllOpen, setIsDeleteAllOpen] = useState(false);
   const { t } = useTranslation('community');
 
   // Search & Filters state
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeTab, setActiveTab] = useState<'all' | 'trending' | 'solved' | 'unanswered' | 'saved'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'trending' | 'solved' | 'wiki' | 'unanswered' | 'saved'>('all');
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]);
+
+  const handleDeleteAllThreads = async () => {
+    if (!firestore || !isAdmin) return;
+    setIsDeletingAll(true);
+    try {
+      const threadsSnapshot = await getDocs(collection(firestore, 'community_threads'));
+      if (threadsSnapshot.empty) {
+        toast({
+          title: t('admin.noThreadsToDelete') || 'No threads to delete',
+          description: t('admin.noThreadsToDeleteDesc') || 'The community forum is already empty.',
+        });
+        setIsDeletingAll(false);
+        setIsDeleteAllOpen(false);
+        return;
+      }
+
+      const docs = threadsSnapshot.docs;
+      const batchSize = 400;
+      for (let i = 0; i < docs.length; i += batchSize) {
+        const batch = writeBatch(firestore);
+        const chunk = docs.slice(i, i + batchSize);
+        chunk.forEach((d) => {
+          batch.delete(d.ref);
+        });
+        await batch.commit();
+      }
+
+      toast({
+        title: t('admin.allThreadsDeleted') || 'All Threads Deleted',
+        description: t('admin.allThreadsDeletedDesc')?.replace('{{count}}', String(docs.length)) || `Successfully deleted ${docs.length} thread(s) from the community.`,
+      });
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error Deleting Threads',
+        description: error.message || 'Failed to delete all community threads.',
+      });
+    } finally {
+      setIsDeletingAll(false);
+      setIsDeleteAllOpen(false);
+    }
+  };
+
+  const handleDeleteSingleThread = async (threadId: string, e?: React.MouseEvent) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    if (!firestore || !isAdmin) return;
+
+    try {
+      await deleteDoc(doc(firestore, 'community_threads', threadId));
+      toast({
+        title: t('admin.allThreadsDeleted') || 'Thread Deleted',
+        description: 'Discussion thread successfully deleted.',
+      });
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: error.message || 'Could not delete thread.',
+      });
+    }
+  };
 
   useEffect(() => {
     try {
@@ -559,6 +877,69 @@ function CommunityPageContent() {
             </Breadcrumb>
           )}
 
+          {/* Admin Direct Management Controls */}
+          {isAdmin && (
+            <div className="p-4 rounded-xl border border-destructive/30 bg-destructive/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-lg bg-destructive/10 text-destructive flex-shrink-0">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-xs sm:text-sm font-semibold text-destructive flex items-center gap-1.5">
+                    {t('admin.adminActions') || 'Admin Controls'}
+                    <Badge variant="destructive" className="text-[10px] py-0 px-1.5 h-4 font-mono">ADMIN</Badge>
+                  </h4>
+                  <p className="text-[11px] text-muted-foreground">
+                    Total active forum threads: <strong className="text-foreground">{threads?.length || 0}</strong>
+                  </p>
+                </div>
+              </div>
+
+              <AlertDialog open={isDeleteAllOpen} onOpenChange={setIsDeleteAllOpen}>
+                <AlertDialogTrigger asChild>
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    disabled={isDeletingAll || !threads || threads.length === 0}
+                    className="text-xs font-semibold gap-1.5 shrink-0 shadow-sm"
+                  >
+                    {isDeletingAll ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        {t('admin.deletingAll') || 'Deleting All...'}
+                      </>
+                    ) : (
+                      <>
+                        <Trash2 className="w-3.5 h-3.5" />
+                        {t('admin.deleteAllThreads') || 'Delete All Threads'}
+                      </>
+                    )}
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle className="text-destructive flex items-center gap-2">
+                      <Trash2 className="w-5 h-5" />
+                      {t('admin.deleteAllConfirmTitle') || 'Delete All Community Threads?'}
+                    </AlertDialogTitle>
+                    <AlertDialogDescription>
+                      {t('admin.deleteAllConfirmDesc') || 'This action is permanent and cannot be undone. All threads, questions, and replies in the community forum will be permanently removed.'}
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>{t('admin.cancel') || 'Cancel'}</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={handleDeleteAllThreads}
+                      className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-semibold"
+                    >
+                      {t('admin.confirmDeleteAll') || 'Yes, Delete All'}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </div>
+          )}
+
           {/* Search and Discovery Filters */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             <div className="relative flex-1">
@@ -572,11 +953,12 @@ function CommunityPageContent() {
             </div>
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
               {[
-                { id: 'all', label: 'All' },
-                { id: 'trending', label: '🔥 Trending' },
-                { id: 'solved', label: '✅ Solved' },
-                { id: 'unanswered', label: 'Unanswered' },
-                { id: 'saved', label: '🔖 Saved' },
+                { id: 'all', label: t('tabs.all') || 'All' },
+                { id: 'trending', label: t('tabs.trending') || '🔥 Trending' },
+                { id: 'solved', label: t('tabs.solved') || '✅ Solved' },
+                { id: 'wiki', label: t('tabs.wiki') || '📚 Solutions Wiki' },
+                { id: 'unanswered', label: t('tabs.unanswered') || 'Unanswered' },
+                { id: 'saved', label: t('tabs.saved') || '🔖 Saved' },
               ].map((tab) => (
                 <Button
                   key={tab.id}
@@ -591,8 +973,10 @@ function CommunityPageContent() {
             </div>
           </div>
 
-          {/* Thread List Feed */}
-          {categoriesLoading || threadsLoading ? (
+          {/* Thread List Feed or Solutions Wiki */}
+          {activeTab === 'wiki' ? (
+            <SolvedSolutionsWiki threads={threads || []} />
+          ) : categoriesLoading || threadsLoading ? (
             <div className="flex justify-center py-16">
               <Loader2 className="animate-spin h-8 w-8 text-primary" />
             </div>
@@ -604,6 +988,8 @@ function CommunityPageContent() {
                   thread={thread}
                   isBookmarked={bookmarkedIds.includes(String(thread.numericId || thread.id))}
                   onToggleBookmark={handleToggleBookmark}
+                  isAdmin={isAdmin}
+                  onDeleteThread={handleDeleteSingleThread}
                 />
               ))}
             </div>

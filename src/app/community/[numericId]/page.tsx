@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { useCollection, useUser, useFirestore, useMemoFirebase, useDoc } from '@/firebase';
 import {
   doc,
@@ -14,7 +14,8 @@ import {
   runTransaction,
   increment,
   onSnapshot,
-  updateDoc
+  updateDoc,
+  deleteDoc
 } from 'firebase/firestore';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -40,7 +41,8 @@ import {
   Sparkles,
   AlertTriangle,
   Tag,
-  ArrowLeft
+  ArrowLeft,
+  Trash2
 } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
@@ -52,7 +54,19 @@ import { Badge } from '@/components/ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { MoreHorizontal } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger
+} from '@/components/ui/alert-dialog';
 import { useForm } from 'react-hook-form';
+import { useUserRole } from '@/hooks/useUserRole';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -60,6 +74,9 @@ import * as z from 'zod';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { useTranslation } from '@/hooks/use-translation';
 import { Separator } from '@/components/ui/separator';
+import { RichContentRenderer } from '@/components/community/rich-content-renderer';
+import { ReputationBadge } from '@/components/community/reputation-badge';
+import { Code2, Calculator } from 'lucide-react';
 
 const ReportFormSchema = z.object({
   reason: z.string().min(1, 'Please select a reason.'),
@@ -248,10 +265,10 @@ function CommentItem({
         <div className="bg-emerald-500/15 border-b border-emerald-500/20 px-4 py-1.5 flex items-center justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400">
           <span className="flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-            Verified Solution
+            {t('thread.verifiedSolution') || 'Verified Solution'}
           </span>
           <Badge variant="outline" className="text-[10px] border-emerald-500/40 text-emerald-600 dark:text-emerald-400">
-            Accepted Answer
+            {t('thread.acceptedAnswer') || 'Accepted Answer'}
           </Badge>
         </div>
       )}
@@ -264,9 +281,10 @@ function CommentItem({
             </AvatarFallback>
           </Avatar>
           <div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 flex-wrap">
               <span className={cn('font-semibold text-sm', roleColorClass)}>{authorName}</span>
               {RoleIcon && <RoleIcon className={cn('w-3.5 h-3.5', roleColorClass)} />}
+              <ReputationBadge userProfile={author} size="xs" />
               <span className={cn('text-[11px] font-medium px-1.5 py-0.2 rounded bg-muted/60', roleColorClass)}>
                 {roleName}
               </span>
@@ -285,7 +303,7 @@ function CommentItem({
               onClick={() => onMarkSolution(comment.id)}
               className="h-7 text-xs text-emerald-600 border-emerald-500/40 hover:bg-emerald-500/10 gap-1"
             >
-              <Check className="w-3.5 h-3.5" /> Accept Solution
+              <Check className="w-3.5 h-3.5" /> {t('thread.acceptSolutionBtn') || 'Accept Solution'}
             </Button>
           )}
 
@@ -314,7 +332,7 @@ function CommentItem({
         </div>
       </CardHeader>
       <CardContent className="pt-0 text-sm leading-relaxed">
-        <p className="whitespace-pre-wrap font-body text-foreground/90">{comment.content}</p>
+        <RichContentRenderer content={comment.content} />
       </CardContent>
     </Card>
   );
@@ -322,16 +340,40 @@ function CommentItem({
 
 export default function ThreadDetailPage() {
   const { numericId } = useParams();
+  const router = useRouter();
   const { user, isUserLoading } = useUser();
+  const { isAdmin } = useUserRole();
   const firestore = useFirestore();
   const { toast } = useToast();
   const [openReport, setOpenReport] = useState(false);
+  const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
   const { t } = useTranslation('community');
 
   const [thread, setThread] = useState<WithId<any> | null>(null);
   const [threadLoading, setThreadLoading] = useState(true);
   const [liveThread, setLiveThread] = useState<WithId<any> | null>(null);
   const [isBookmarked, setIsBookmarked] = useState(false);
+
+  const handleDeleteThread = async () => {
+    if (!firestore || !liveThread || !isAdmin) return;
+    setIsDeleting(true);
+    try {
+      await deleteDoc(doc(firestore, 'community_threads', liveThread.id));
+      toast({
+        title: t('admin.allThreadsDeleted') || 'Thread Deleted',
+        description: 'Discussion thread was successfully deleted by Administrator.',
+      });
+      router.push('/community');
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error Deleting Thread',
+        description: error.message || 'Could not delete thread.',
+      });
+      setIsDeleting(false);
+    }
+  };
 
   const threadQuery = useMemoFirebase(() => {
     if (!firestore || !numericId) return null;
@@ -617,10 +659,11 @@ export default function ThreadDetailPage() {
                   {author?.photoURL && <AvatarImage src={author.photoURL} />}
                   <AvatarFallback className="text-xs">{author?.name ? getInitials(author.name) : 'EM'}</AvatarFallback>
                 </Avatar>
-                <span className="flex items-center gap-1">
+                <span className="flex items-center gap-1.5 flex-wrap">
                   {t('thread.startedBy')}{' '}
                   <span className={cn('font-semibold', roleColorClass)}>{authorName}</span>
                   {RoleIcon && <RoleIcon className={cn('w-3.5 h-3.5 inline', roleColorClass)} />}
+                  <ReputationBadge userProfile={author} size="xs" />
                 </span>
                 <span className="text-muted-foreground">·</span>
                 <span>
@@ -646,31 +689,77 @@ export default function ThreadDetailPage() {
               </Button>
 
               {user && (
-                <Dialog open={openReport} onOpenChange={setOpenReport}>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" className="h-8 w-8">
-                        <MoreHorizontal className="w-4 h-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                      <DropdownMenuItem onSelect={() => handleQuote(liveThread.content, authorName)}>
-                        <Quote className="mr-2 h-4 w-4" /> {t('thread.quote')}
-                      </DropdownMenuItem>
-                      <DialogTrigger asChild>
-                        <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                          <Flag className="mr-2 h-4 w-4" /> {t('thread.reportThread')}
+                <>
+                  <Dialog open={openReport} onOpenChange={setOpenReport}>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-8 w-8">
+                          <MoreHorizontal className="w-4 h-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onSelect={() => handleQuote(liveThread.content, authorName)}>
+                          <Quote className="mr-2 h-4 w-4" /> {t('thread.quote')}
                         </DropdownMenuItem>
-                      </DialogTrigger>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                  <ReportDialog
-                    contentId={liveThread.id}
-                    threadId={liveThread.id}
-                    contentType="thread"
-                    onOpenChange={setOpenReport}
-                  />
-                </Dialog>
+                        <DialogTrigger asChild>
+                          <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                            <Flag className="mr-2 h-4 w-4" /> {t('thread.reportThread')}
+                          </DropdownMenuItem>
+                        </DialogTrigger>
+                        {isAdmin && (
+                          <DropdownMenuItem
+                            className="text-destructive focus:text-destructive focus:bg-destructive/10 font-semibold cursor-pointer"
+                            onSelect={() => setOpenDeleteDialog(true)}
+                          >
+                            <Trash2 className="mr-2 h-4 w-4 text-destructive" />
+                            {t('admin.deleteSingleThread') || 'Delete Thread (Admin)'}
+                          </DropdownMenuItem>
+                        )}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                    <ReportDialog
+                      contentId={liveThread.id}
+                      threadId={liveThread.id}
+                      contentType="thread"
+                      onOpenChange={setOpenReport}
+                    />
+                  </Dialog>
+
+                  {isAdmin && (
+                    <AlertDialog open={openDeleteDialog} onOpenChange={setOpenDeleteDialog}>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle className="text-destructive flex items-center gap-2">
+                            <Trash2 className="w-5 h-5" />
+                            {t('admin.deleteSingleThread') || 'Delete Thread'}
+                          </AlertDialogTitle>
+                          <AlertDialogDescription>
+                            {t('admin.deleteSingleConfirm') || 'Are you sure you want to delete this thread? This action is permanent and cannot be undone.'}
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel disabled={isDeleting}>
+                            {t('admin.cancel') || 'Cancel'}
+                          </AlertDialogCancel>
+                          <AlertDialogAction
+                            onClick={handleDeleteThread}
+                            disabled={isDeleting}
+                            className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-semibold"
+                          >
+                            {isDeleting ? (
+                              <>
+                                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                Deleting...
+                              </>
+                            ) : (
+                              t('admin.deleteSingleThread') || 'Delete Thread'
+                            )}
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  )}
+                </>
               )}
             </div>
           </div>
@@ -678,9 +767,12 @@ export default function ThreadDetailPage() {
 
         <CardContent className="pt-2">
           <Separator className="mb-4" />
-          <div className="prose dark:prose-invert max-w-none text-sm leading-relaxed whitespace-pre-wrap font-body">
-            {liveThread.content}
-          </div>
+          <RichContentRenderer
+            content={liveThread.content}
+            threadId={liveThread.id}
+            poll={liveThread.poll}
+            markupImage={liveThread.markupImage}
+          />
         </CardContent>
 
         <CardFooter className="flex items-center justify-between border-t border-border/50 pt-3 pb-3 bg-muted/20 text-xs text-muted-foreground">
@@ -692,13 +784,13 @@ export default function ThreadDetailPage() {
               disabled={!user}
               className="h-8 gap-1.5 font-medium hover:text-primary hover:border-primary/50"
             >
-              <ThumbsUp className="w-3.5 h-3.5" /> Upvote ({liveThread.likeCount || 0})
+              <ThumbsUp className="w-3.5 h-3.5" /> {t('thread.upvote') || 'Upvote'} ({liveThread.likeCount || 0})
             </Button>
             <span className="flex items-center gap-1 px-2 py-1">
-              <Eye className="w-3.5 h-3.5" /> {liveThread.viewCount || 0} views
+              <Eye className="w-3.5 h-3.5" /> {liveThread.viewCount || 0} {t('thread.views') || 'views'}
             </span>
           </div>
-          <span className="text-muted-foreground">{comments?.length || 0} peer responses</span>
+          <span className="text-muted-foreground">{comments?.length || 0} {t('thread.peerResponses') || 'peer responses'}</span>
         </CardFooter>
       </Card>
 
@@ -713,17 +805,39 @@ export default function ThreadDetailPage() {
       {/* Reply Input Box */}
       {user ? (
         <Card className="glass-card mb-8">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-semibold flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-primary" /> Share Engineering Insight / Reply
-            </CardTitle>
+          <CardHeader className="pb-2">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm font-semibold flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-primary" /> {t('thread.replyInsightTitle') || 'Share Engineering Insight / Reply'}
+              </CardTitle>
+              <div className="flex items-center gap-1.5">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setNewComment((prev) => prev + `\n\`\`\`scl\n// Siemens SCL Diagnostic Logic\nIF #FaultBit THEN\n    #ResetAction := TRUE;\nEND_IF;\n\`\`\`\n`)}
+                  className="h-6 px-2 text-[10px] font-mono gap-1"
+                >
+                  <Code2 className="w-3 h-3 text-teal-500" /> {t('form.addCodeSnippet') || '+PLC SCL'}
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setNewComment((prev) => prev + `\n[calc:ohms-law]\n`)}
+                  className="h-6 px-2 text-[10px] gap-1"
+                >
+                  <Calculator className="w-3 h-3 text-primary" /> {t('form.addCalculator') || '+Solver'}
+                </Button>
+              </div>
+            </div>
           </CardHeader>
           <CardContent className="space-y-3">
             <Textarea
               id="comment-textarea"
               value={newComment}
               onChange={(e) => setNewComment(e.target.value)}
-              placeholder="Write your technical explanation, calculations, or diagnostic suggestions..."
+              placeholder={t('thread.replyPlaceholder') || 'Write your technical explanation, calculations, or diagnostic suggestions...'}
               rows={4}
               className="text-sm bg-card/60"
             />
