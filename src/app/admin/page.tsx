@@ -163,24 +163,24 @@ export default function AdminOverviewPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8 w-full min-w-0 max-w-full">
       {/* Real-Time Metrics Ribbon */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 w-full min-w-0">
         {/* Metric 1: Total Users */}
-        <Card className="glass-card card-top-accent">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+        <Card className="glass-card card-top-accent w-full min-w-0">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 p-4 sm:p-6">
+            <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider truncate">
               Total Users
             </CardTitle>
-            <div className="p-2 rounded-lg bg-primary/10 text-primary">
+            <div className="p-2 rounded-lg bg-primary/10 text-primary flex-shrink-0">
               <Users className="w-4 h-4" />
             </div>
           </CardHeader>
-          <CardContent className="space-y-1">
+          <CardContent className="space-y-1 p-4 sm:p-6 pt-0">
             <div className="text-2xl font-bold font-headline">
               {usersLoading ? <Loader2 className="animate-spin w-5 h-5" /> : metrics.totalUsers.toLocaleString()}
             </div>
-            <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+            <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] text-muted-foreground truncate">
               <span className="text-role-mateplus font-medium">{metrics.matePlusUsers} Mate+</span>
               <span>·</span>
               <span>{metrics.standardUsers} Standard</span>
@@ -189,60 +189,60 @@ export default function AdminOverviewPage() {
         </Card>
 
         {/* Metric 2: Active Subscriptions & MRR */}
-        <Card className="glass-card card-top-accent border-role-mateplus/30">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+        <Card className="glass-card card-top-accent border-role-mateplus/30 w-full min-w-0">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 p-4 sm:p-6">
+            <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider truncate">
               Active MRR (Est.)
             </CardTitle>
-            <div className="p-2 rounded-lg bg-role-mateplus/10 text-role-mateplus">
+            <div className="p-2 rounded-lg bg-role-mateplus/10 text-role-mateplus flex-shrink-0">
               <Crown className="w-4 h-4" />
             </div>
           </CardHeader>
-          <CardContent className="space-y-1">
+          <CardContent className="space-y-1 p-4 sm:p-6 pt-0">
             <div className="text-2xl font-bold font-headline text-role-mateplus">
               {subsLoading ? <Loader2 className="animate-spin w-5 h-5" /> : `$${metrics.mrrEstimate.toFixed(2)}`}
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-[11px] text-muted-foreground truncate">
               {metrics.activeSubs} paying subscribers
             </p>
           </CardContent>
         </Card>
 
         {/* Metric 3: Community Health */}
-        <Card className="glass-card card-top-accent">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+        <Card className="glass-card card-top-accent w-full min-w-0">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 p-4 sm:p-6">
+            <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider truncate">
               Discussions &amp; Q&amp;A
             </CardTitle>
-            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500 flex-shrink-0">
               <MessageSquare className="w-4 h-4" />
             </div>
           </CardHeader>
-          <CardContent className="space-y-1">
+          <CardContent className="space-y-1 p-4 sm:p-6 pt-0">
             <div className="text-2xl font-bold font-headline">
               {threadsLoading ? <Loader2 className="animate-spin w-5 h-5" /> : metrics.totalThreadsCount}
             </div>
-            <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+            <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium truncate">
               {metrics.solvedThreadsCount} verified solutions
             </p>
           </CardContent>
         </Card>
 
         {/* Metric 4: System Operational State */}
-        <Card className="glass-card card-top-accent">
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+        <Card className="glass-card card-top-accent w-full min-w-0">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 p-4 sm:p-6">
+            <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider truncate">
               System Health
             </CardTitle>
-            <div className="p-2 rounded-lg bg-blue-500/10 text-blue-500">
+            <div className="p-2 rounded-lg bg-blue-500/10 text-blue-500 flex-shrink-0">
               <Activity className="w-4 h-4" />
             </div>
           </CardHeader>
-          <CardContent className="space-y-1">
+          <CardContent className="space-y-1 p-4 sm:p-6 pt-0">
             <div className="text-2xl font-bold font-headline text-emerald-500 flex items-center gap-1.5">
               <CheckCircle2 className="w-5 h-5" /> 100%
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-[11px] text-muted-foreground truncate">
               All Cloud APIs &amp; DB operational
             </p>
           </CardContent>
