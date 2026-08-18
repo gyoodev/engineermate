@@ -35,7 +35,7 @@ import {
   ArrowRight,
   Clock
 } from 'lucide-react';
-import { useUser, useFirestore, useAuth, useMemoFirebase, useCollection } from '@/firebase';
+import { useUser, useFirestore, useAuth, useMemoFirebase, useCollection, useDoc } from '@/firebase';
 import { collection, query, where, doc, updateDoc, Timestamp } from 'firebase/firestore';
 import { sendPasswordResetEmail, signOut } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -56,7 +56,7 @@ const EditProfileDialog = dynamic(
 );
 
 const roleConfig: Record<string, { icon: any; color: string; bg: string; label: string }> = {
-  user: { icon: Star, color: 'text-muted-foreground', bg: 'bg-muted/50', label: 'Engineer' },
+  user: { icon: Star, color: 'text-muted-foreground', bg: 'bg-muted/50', label: 'User' },
   'mate+': { icon: Crown, color: 'text-role-mateplus', bg: 'bg-role-mateplus/15 border-role-mateplus/30', label: 'Mate+ Pro' },
   moderator: { icon: ShieldCheck, color: 'text-primary', bg: 'bg-primary/15 border-primary/30', label: 'Moderator' },
   admin: { icon: Shield, color: 'text-destructive', bg: 'bg-destructive/15 border-destructive/30', label: 'Admin' },
@@ -78,6 +78,13 @@ function ProfilePageContent() {
   const { t } = useTranslation('profile');
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
+
+  const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'app_settings', 'general') : null), [firestore]);
+  const { data: settings } = useDoc(settingsRef);
+
+  const price = (settings?.matePlusDiscountPrice && settings.matePlusDiscountPrice > 0)
+    ? settings.matePlusDiscountPrice
+    : (settings?.matePlusPrice || 9.99);
 
   // Fetch threads without composite index requirement, sorted client side
   const userThreadsQuery = useMemoFirebase(
@@ -327,7 +334,7 @@ function ProfilePageContent() {
                       Upgrade to Mate+ to access real-time AI machinery failure diagnosis, hydraulic pipeline simulations, and priority peer Q&amp;A.
                     </p>
                     <Button asChild size="sm" className="w-full bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-md">
-                      <Link href="/subscription">Upgrade for $9.99/mo <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
+                      <Link href="/subscription">Upgrade for €{price}/mo <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
                     </Button>
                   </div>
                 )}

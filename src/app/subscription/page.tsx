@@ -40,17 +40,34 @@ function SubscriptionPageContent() {
   const firestore = useFirestore();
   const [isClient, setIsClient] = useState(false);
   const [isCapturing, setIsCapturing] = useState(false);
+  const [paypalConfig, setPaypalConfig] = useState<{ clientId: string; currency: string } | null>(null);
 
   const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'app_settings', 'general') : null), [firestore]);
   const { data: settings, isLoading: isLoadingSettings } = useDoc(settingsRef);
 
   useEffect(() => {
     setIsClient(true);
+    fetch('/api/paypal/config')
+      .then((res) => res.json())
+      .then((data) => {
+        setPaypalConfig({
+          clientId: data.clientId || process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || 'sb',
+          currency: data.currency || 'EUR',
+        });
+      })
+      .catch(() => {
+        setPaypalConfig({
+          clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || 'sb',
+          currency: 'EUR',
+        });
+      });
   }, []);
 
-  const price = settings?.matePlusDiscountPrice > 0
+  const price = (settings?.matePlusDiscountPrice && settings.matePlusDiscountPrice > 0)
     ? settings.matePlusDiscountPrice
     : (settings?.matePlusPrice || 9.99);
+
+  const isDiscounted = (settings?.matePlusDiscountPrice && settings.matePlusDiscountPrice > 0 && settings.matePlusDiscountPrice < (settings?.matePlusPrice || 9.99)) ? true : false;
 
   const createOrder = async () => {
     if (!user) {
@@ -150,8 +167,6 @@ function SubscriptionPageContent() {
       </div>
     );
   }
-
-  const isDiscounted = settings?.matePlusDiscountPrice > 0;
 
   const formattedExpiry = userProfile?.subscriptionEndDate
     ? new Date(
@@ -317,8 +332,12 @@ function SubscriptionPageContent() {
                 <Button asChild size="lg" className="w-full bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-lg">
                   <Link href="/login">Log In to Subscribe</Link>
                 </Button>
+              ) : !paypalConfig ? (
+                <div className="flex justify-center py-4">
+                  <Loader2 className="animate-spin h-6 w-6 text-role-mateplus" />
+                </div>
               ) : (
-                <PayPalScriptProvider options={{ clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "test", currency: "EUR" }}>
+                <PayPalScriptProvider options={{ clientId: paypalConfig.clientId, currency: paypalConfig.currency || "EUR" }}>
                   <PayPalButtons
                     createOrder={createOrder}
                     onApprove={onApprove}
@@ -326,7 +345,7 @@ function SubscriptionPageContent() {
                       console.error("PayPal checkout error:", err);
                       toast({
                         title: "Payment Error",
-                        description: "An error occurred with PayPal. Please try again.",
+                        description: "PayPal encountered an error. Please verify your payment details or try another card.",
                         variant: "destructive",
                       });
                     }}
