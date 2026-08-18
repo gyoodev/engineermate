@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useState, useMemo, memo } from 'react';
+import React, { useState, useMemo, memo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -10,7 +9,7 @@ import { collection, query, orderBy, where, doc, setDoc, deleteDoc, writeBatch, 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, Trash2, ChevronDown, MessageSquare, MoreHorizontal, Flag, Eye, CheckCircle, AlertCircle } from 'lucide-react';
+import { Loader2, PlusCircle, Trash2, ChevronDown, MessageSquare, MoreHorizontal, Flag, Eye, CheckCircle, AlertCircle, FolderTree } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -27,15 +26,15 @@ import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
-function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any[], onFormSubmit: () => void }) {
+function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any[]; onFormSubmit: () => void }) {
   const [loading, setLoading] = useState(false);
   const firestore = useFirestore();
   const { toast } = useToast();
   const { t } = useTranslation('admin');
 
   const newCategorySchema = z.object({
-    name: z.string().min(2, t('community.formErrors.nameLength')),
-    description: z.string().min(10, t('community.formErrors.descriptionLength')),
+    name: z.string().min(2, t('community.formErrors.nameLength') || 'Name must be at least 2 characters.'),
+    description: z.string().min(10, t('community.formErrors.descriptionLength') || 'Description must be at least 10 characters.'),
     parentId: z.string().optional(),
   });
 
@@ -51,15 +50,15 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
   async function onSubmit(values: z.infer<typeof newCategorySchema>) {
     setLoading(true);
     if (!firestore) {
-      toast({ variant: 'destructive', title: t('community.toast.category.errorTitle'), description: 'Firestore is not available.' });
+      toast({ variant: 'destructive', title: 'Error', description: 'Firestore is not available.' });
       setLoading(false);
       return;
     }
-    
+
     try {
       const id = values.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
       const categoryRef = doc(firestore, 'thread_categories', id);
-      
+
       const newCategory: any = {
         id,
         name: values.name,
@@ -71,13 +70,15 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
       }
 
       await setDoc(categoryRef, newCategory);
-      
-      toast({ title: t('community.toast.category.successTitle'), description: t('community.toast.category.successDescription') });
+
+      toast({
+        title: t('community.toast.category.successTitle') || 'Category Created',
+        description: t('community.toast.category.successDescription') || 'Category added to forum taxonomy.',
+      });
       onFormSubmit();
       form.reset();
     } catch (error: any) {
-      console.error("Error creating category: ", error);
-      toast({ variant: 'destructive', title: t('community.toast.category.errorTitle'), description: error.message || t('community.toast.category.errorDescription') });
+      toast({ variant: 'destructive', title: 'Error', description: error.message });
     } finally {
       setLoading(false);
     }
@@ -91,9 +92,9 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('community.categoryName')}</FormLabel>
+              <FormLabel>{t('community.categoryName') || 'Category Name'}</FormLabel>
               <FormControl>
-                <Input placeholder={t('community.categoryNamePlaceholder')} {...field} />
+                <Input placeholder={t('community.categoryNamePlaceholder') || 'e.g., Variable Frequency Drives (VFD)'} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -104,9 +105,9 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
           name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('community.categoryDescription')}</FormLabel>
+              <FormLabel>{t('community.categoryDescription') || 'Description'}</FormLabel>
               <FormControl>
-                <Textarea placeholder={t('community.categoryDescriptionPlaceholder')} rows={3} {...field} />
+                <Textarea placeholder={t('community.categoryDescriptionPlaceholder') || 'Describe topics discussed in this forum...'} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -117,17 +118,19 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
           name="parentId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('community.parentCategory')}</FormLabel>
-               <Select onValueChange={field.onChange} defaultValue={field.value}>
+              <FormLabel>{t('community.parentCategory') || 'Parent Category (Optional)'}</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder={t('community.parentCategoryPlaceholder')} />
+                    <SelectValue placeholder={t('community.parentCategoryPlaceholder') || 'Select parent category'} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                   <SelectItem value="none">{t('community.noneParentCategory')}</SelectItem>
+                  <SelectItem value="none">{t('community.noneParentCategory') || 'None (Top Level Category)'}</SelectItem>
                   {mainCategories.map((cat) => (
-                    <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
+                    <SelectItem key={cat.id} value={cat.id}>
+                      {cat.name}
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -136,279 +139,322 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
           )}
         />
         <Button type="submit" disabled={loading} className="w-full">
-          {loading ? <Loader2 className="animate-spin" /> : t('community.createCategory')}
+          {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : t('community.createCategory') || 'Create Category'}
         </Button>
       </form>
     </Form>
   );
 }
 
-
-function CategoryManager() {
-    const firestore = useFirestore();
-    const { t } = useTranslation('admin');
-    const [openNewCategory, setOpenNewCategory] = useState(false);
-    
-    const categoriesQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'thread_categories'), orderBy('name')) : null, [firestore]);
-    const { data: categories, isLoading } = useCollection(categoriesQuery);
-
-    const { mainCategories, subCategoriesByParent } = useMemo(() => {
-        if (!categories) return { mainCategories: [], subCategoriesByParent: new Map() };
-        
-        const main: any[] = [];
-        const subByParent = new Map<string, any[]>();
-
-        categories.forEach(cat => {
-            if (cat.parentId && cat.parentId !== 'none') {
-                const parentSubs = subByParent.get(cat.parentId) || [];
-                parentSubs.push(cat);
-                subByParent.set(cat.parentId, parentSubs);
-            } else {
-                main.push(cat);
-            }
-        });
-        return { mainCategories: main, subCategoriesByParent: subByParent };
-    }, [categories]);
-
-    const handleFormSubmit = () => {
-      setOpenNewCategory(false);
-    };
-
-    return (
-        <Card>
-            <CardHeader className='flex-row items-center justify-between'>
-                <div>
-                    <CardTitle>{t('community.manageCategories')}</CardTitle>
-                    <CardDescription>{t('community.manageCategoriesDesc')}</CardDescription>
-                </div>
-                 <Dialog open={openNewCategory} onOpenChange={setOpenNewCategory}>
-                    <DialogTrigger asChild>
-                        <Button size="sm"><PlusCircle className="mr-2"/> {t('community.newCategory')}</Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                        <DialogHeader>
-                            <DialogTitle>{t('community.newCategoryTitle')}</DialogTitle>
-                            <DialogDescription>
-                                {t('community.newCategoryDesc')}
-                            </DialogDescription>
-                        </DialogHeader>
-                        <NewCategoryForm mainCategories={mainCategories} onFormSubmit={handleFormSubmit} />
-                    </DialogContent>
-                </Dialog>
-            </CardHeader>
-            <CardContent>
-                {isLoading ? (
-                    <div className="flex justify-center items-center h-40"><Loader2 className="h-8 w-8 animate-spin" /></div>
-                ) : (
-                    <Accordion type="multiple" className="w-full">
-                        {mainCategories.map(mainCat => (
-                            <AccordionItem value={mainCat.id} key={mainCat.id}>
-                                <AccordionTrigger className="hover:no-underline">
-                                    <div className="flex justify-between items-center w-full pr-4">
-                                        <div className="flex-1 text-left">
-                                            <p className="font-semibold text-base">{mainCat.name}</p>
-                                            <p className="text-sm text-muted-foreground">{mainCat.description}</p>
-                                        </div>
-                                    </div>
-                                </AccordionTrigger>
-                                <AccordionContent className="pl-6 border-l ml-3">
-                                   <div className="flex items-center gap-2 mb-4">
-                                        <Button variant="outline" size="sm">{t('community.edit')}</Button>
-                                        <Button variant="destructive" size="sm"><Trash2 className="w-4 h-4 mr-2"/>{t('community.delete')}</Button>
-                                    </div>
-                                    {subCategoriesByParent.has(mainCat.id) ? (
-                                        <Table>
-                                            <TableBody>
-                                                {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => (
-                                                    <TableRow key={subCat.id}>
-                                                        <TableCell>
-                                                            <p className="font-medium">{subCat.name}</p>
-                                                            <p className="text-xs text-muted-foreground">{subCat.description}</p>
-                                                        </TableCell>
-                                                        <TableCell className="text-right">
-                                                            <Button variant="ghost" size="sm">{t('community.edit')}</Button>
-                                                            <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive"><Trash2 className="w-4 h-4"/></Button>
-                                                        </TableCell>
-                                                    </TableRow>
-                                                ))}
-                                            </TableBody>
-                                        </Table>
-                                    ) : (
-                                        <p className="text-sm text-muted-foreground py-4 text-center">{t('community.noSubcategories')}</p>
-                                    )}
-                                </AccordionContent>
-                            </AccordionItem>
-                        ))}
-                    </Accordion>
-                )}
-            </CardContent>
-        </Card>
-    );
-}
-
 const getInitials = (name: string) => {
-    const names = name.split(' ');
-    const initials = names.map(n => n[0]).join('');
-    return initials.toUpperCase();
-}
+  const names = name.split(' ');
+  const initials = names.map((n) => n[0]).join('');
+  return initials.toUpperCase();
+};
 
-// Memoized component to fetch and display author details
 const AuthorCell = memo(({ authorId }: { authorId: string }) => {
-    const firestore = useFirestore();
-    const { t } = useTranslation('admin');
-    const authorRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', authorId) : null, [firestore, authorId]);
-    const { data: author, isLoading, error } = useDoc(authorRef);
+  const firestore = useFirestore();
+  const { t } = useTranslation('admin');
+  const authorRef = useMemoFirebase(() => (firestore ? doc(firestore, 'users', authorId) : null), [firestore, authorId]);
+  const { data: author, isLoading, error } = useDoc(authorRef);
 
-    if (isLoading) {
-        return <div className="flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /></div>;
-    }
-    
-    if (error || !author) {
-        return <div className="flex items-center gap-2"><span>{t('community.deletedUser')}</span></div>;
-    }
+  if (isLoading) {
+    return <div className="flex items-center gap-2"><Loader2 className="h-3.5 w-3.5 animate-spin" /></div>;
+  }
 
-    return (
-        <div className="flex items-center gap-2">
-            <Avatar className="h-6 w-6">
-                {author?.photoURL && <AvatarImage src={author.photoURL} />}
-                <AvatarFallback className="text-xs">
-                    {author?.name ? getInitials(author.name) : 'U'}
-                </AvatarFallback>
-            </Avatar>
-            <span>{author?.name || t('community.unknownUser')}</span>
-        </div>
-    )
+  if (error || !author) {
+    return <span className="text-xs text-muted-foreground">{t('community.deletedUser') || 'Deleted User'}</span>;
+  }
+
+  return (
+    <div className="flex items-center gap-2">
+      <Avatar className="h-6 w-6">
+        {author?.photoURL && <AvatarImage src={author.photoURL} />}
+        <AvatarFallback className="text-[10px]">
+          {author?.name ? getInitials(author.name) : 'U'}
+        </AvatarFallback>
+      </Avatar>
+      <span className="text-xs font-medium truncate max-w-[120px]">{author?.name || t('community.unknownUser') || 'Member'}</span>
+    </div>
+  );
 });
 AuthorCell.displayName = 'AuthorCell';
 
+function CategoryManager() {
+  const firestore = useFirestore();
+  const { t } = useTranslation('admin');
+  const [openNewCategory, setOpenNewCategory] = useState(false);
+
+  const categoriesQuery = useMemoFirebase(
+    () => (firestore ? query(collection(firestore, 'thread_categories'), orderBy('name')) : null),
+    [firestore]
+  );
+  const { data: categories, isLoading } = useCollection(categoriesQuery);
+
+  const { mainCategories, subCategoriesByParent } = useMemo(() => {
+    if (!categories) return { mainCategories: [], subCategoriesByParent: new Map() };
+
+    const main: any[] = [];
+    const subByParent = new Map<string, any[]>();
+
+    categories.forEach((cat) => {
+      if (cat.parentId && cat.parentId !== 'none') {
+        const parentSubs = subByParent.get(cat.parentId) || [];
+        parentSubs.push(cat);
+        subByParent.set(cat.parentId, parentSubs);
+      } else {
+        main.push(cat);
+      }
+    });
+    return { mainCategories: main, subCategoriesByParent: subByParent };
+  }, [categories]);
+
+  return (
+    <Card className="glass-card card-top-accent">
+      <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4">
+        <div>
+          <CardTitle className="text-xl flex items-center gap-2">
+            <FolderTree className="w-5 h-5 text-primary" /> {t('community.manageCategories') || 'Forum Taxonomy & Categories'}
+          </CardTitle>
+          <CardDescription className="text-xs">
+            {t('community.manageCategoriesDesc') || 'Configure top-level engineering disciplines and subcategories.'}
+          </CardDescription>
+        </div>
+        <Dialog open={openNewCategory} onOpenChange={setOpenNewCategory}>
+          <DialogTrigger asChild>
+            <Button size="sm" className="text-xs h-9 font-medium gap-1.5 shadow-sm w-full sm:w-auto">
+              <PlusCircle className="w-3.5 h-3.5" /> {t('community.newCategory') || 'New Category'}
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-lg w-[95vw]">
+            <DialogHeader>
+              <DialogTitle>{t('community.newCategoryTitle') || 'Create Forum Category'}</DialogTitle>
+              <DialogDescription>
+                {t('community.newCategoryDesc') || 'Add a new category to organize engineering discussions.'}
+              </DialogDescription>
+            </DialogHeader>
+            <NewCategoryForm mainCategories={mainCategories} onFormSubmit={() => setOpenNewCategory(false)} />
+          </DialogContent>
+        </Dialog>
+      </CardHeader>
+      <CardContent className="pt-0">
+        {isLoading ? (
+          <div className="flex justify-center items-center h-40">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          </div>
+        ) : (
+          <Accordion type="multiple" className="w-full space-y-2">
+            {mainCategories.map((mainCat) => (
+              <AccordionItem value={mainCat.id} key={mainCat.id} className="glass-card px-4 rounded-xl border">
+                <AccordionTrigger className="hover:no-underline py-3">
+                  <div className="flex justify-between items-center w-full pr-2 text-left">
+                    <div>
+                      <p className="font-semibold text-sm sm:text-base">{mainCat.name}</p>
+                      <p className="text-xs text-muted-foreground line-clamp-1">{mainCat.description}</p>
+                    </div>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="pt-2 pb-4 space-y-3">
+                  {subCategoriesByParent.has(mainCat.id) ? (
+                    <div className="overflow-x-auto w-full">
+                      <Table>
+                        <TableBody className="text-xs">
+                          {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => (
+                            <TableRow key={subCat.id} className="hover:bg-muted/40">
+                              <TableCell>
+                                <p className="font-medium">{subCat.name}</p>
+                                <p className="text-[11px] text-muted-foreground">{subCat.description}</p>
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-muted-foreground py-2 text-center">No subcategories defined</p>
+                  )}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
 
 function ThreadManager() {
-    const firestore = useFirestore();
-    const { t } = useTranslation('admin');
-    const { toast } = useToast();
-    const [isDeleting, setIsDeleting] = useState(false);
+  const firestore = useFirestore();
+  const { t } = useTranslation('admin');
+  const { toast } = useToast();
+  const [isDeleting, setIsDeleting] = useState(false);
 
-    const threadsQuery = useMemoFirebase(() => firestore ? query(collection(firestore, 'community_threads'), orderBy('createdDate', 'desc')) : null, [firestore]);
-    const { data: threads, isLoading } = useCollection(threadsQuery);
-    
-    const categoriesQuery = useMemoFirebase(() => firestore ? collection(firestore, 'thread_categories') : null, [firestore]);
-    const { data: categories } = useCollection(categoriesQuery);
-    
-    const categoriesById = useMemo(() => categories?.reduce((acc, cat) => ({ ...acc, [cat.id]: cat.name }), {}) || {}, [categories]);
+  const threadsQuery = useMemoFirebase(
+    () => (firestore ? query(collection(firestore, 'community_threads'), orderBy('createdDate', 'desc')) : null),
+    [firestore]
+  );
+  const { data: threads, isLoading } = useCollection(threadsQuery);
 
-    const handleDeleteThread = async (threadId: string) => {
-        if (!firestore) return;
-        setIsDeleting(true);
-        try {
-            // NOTE: This does not delete sub-collection `comments`
-            // For a full delete, a cloud function would be required.
-            await deleteDoc(doc(firestore, 'community_threads', threadId));
-            toast({ title: t('community.toast.thread.deleteSuccessTitle'), description: t('community.toast.thread.deleteSuccessDescription') });
-        } catch (error: any) {
-            toast({ variant: 'destructive', title: t('community.toast.thread.deleteErrorTitle'), description: error.message || t('community.toast.thread.deleteErrorDescription') });
-        } finally {
-            setIsDeleting(false);
-        }
-    };
-    
-    return (
-      <Card>
-        <CardHeader>
-            <CardTitle>{t('community.threadManagementTitle')}</CardTitle>
-            <CardDescription>{t('community.threadManagementDesc')}</CardDescription>
-        </CardHeader>
-        <CardContent>
-            {isLoading ? (
-                <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
-            ) : (
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>{t('community.table.title')}</TableHead>
-                            <TableHead>{t('community.table.author')}</TableHead>
-                            <TableHead>{t('community.table.category')}</TableHead>
-                            <TableHead>{t('community.table.comments')}</TableHead>
-                            <TableHead>{t('community.table.created')}</TableHead>
-                            <TableHead><span className="sr-only">{t('community.actions')}</span></TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {threads && threads.length > 0 ? (
-                            threads.map(thread => (
-                            <TableRow key={thread.id}>
-                                <TableCell className="font-medium max-w-xs truncate">{thread.title}</TableCell>
-                                <TableCell>
-                                    <AuthorCell authorId={thread.authorId} />
-                                </TableCell>
-                                <TableCell><Badge variant="secondary">{categoriesById[thread.categoryId] || t('community.unknownCategory')}</Badge></TableCell>
-                                <TableCell className="text-center">
-                                  <span className="flex items-center justify-center gap-1">
-                                    <MessageSquare className="w-4 h-4 text-muted-foreground"/> {thread.commentCount || 0}
-                                  </span>
-                                </TableCell>
-                                <TableCell>{thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
-                                <TableCell className="text-right">
-                                     <DropdownMenu>
-                                        <DropdownMenuTrigger asChild>
-                                            <Button variant="ghost" size="icon"><MoreHorizontal /></Button>
-                                        </DropdownMenuTrigger>
-                                        <DropdownMenuContent>
-                                            <DropdownMenuLabel>{t('community.actions')}</DropdownMenuLabel>
-                                            <DropdownMenuItem asChild><Link href={`/community/${thread.numericId}`} target="_blank">{t('community.viewThread')}</Link></DropdownMenuItem>
-                                            <DropdownMenuSeparator />
-                                            <AlertDialog>
-                                                <AlertDialogTrigger asChild>
-                                                    <Button variant="ghost" className="w-full justify-start text-sm font-normal text-destructive hover:text-destructive px-2 py-1.5" disabled={isDeleting}>{t('community.deleteThread')}</Button>
-                                                </AlertDialogTrigger>
-                                                <AlertDialogContent>
-                                                    <AlertDialogHeader>
-                                                        <AlertDialogTitle>{t('community.confirmDelete.title')}</AlertDialogTitle>
-                                                        <AlertDialogDescription>
-                                                          {t('community.confirmDelete.description')}
-                                                        </AlertDialogDescription>
-                                                    </AlertDialogHeader>
-                                                    <AlertDialogFooter>
-                                                        <AlertDialogCancel>{t('community.confirmDelete.cancel')}</AlertDialogCancel>
-                                                        <AlertDialogAction onClick={() => handleDeleteThread(thread.id)} disabled={isDeleting}>
-                                                          {isDeleting ? <Loader2 className="animate-spin" /> : t('community.confirmDelete.confirm')}
-                                                        </AlertDialogAction>
-                                                    </AlertDialogFooter>
-                                                </AlertDialogContent>
-                                            </AlertDialog>
-                                        </DropdownMenuContent>
-                                     </DropdownMenu>
-                                </TableCell>
-                            </TableRow>
-                        ))
-                        ) : (
-                            <TableRow>
-                                <TableCell colSpan={6} className="h-24 text-center">
-                                    {t('community.noThreadsFound')}
-                                </TableCell>
-                            </TableRow>
-                        )}
-                    </TableBody>
-                </Table>
-            )}
-        </CardContent>
-      </Card>
-    )
+  const categoriesQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'thread_categories') : null),
+    [firestore]
+  );
+  const { data: categories } = useCollection(categoriesQuery);
+
+  const categoriesById = useMemo(
+    () => categories?.reduce((acc, cat) => ({ ...acc, [cat.id]: cat.name }), {}) || {},
+    [categories]
+  );
+
+  const handleDeleteThread = async (threadId: string) => {
+    if (!firestore) return;
+    setIsDeleting(true);
+    try {
+      await deleteDoc(doc(firestore, 'community_threads', threadId));
+      toast({
+        title: t('community.toast.thread.deleteSuccessTitle') || 'Thread Deleted',
+        description: t('community.toast.thread.deleteSuccessDescription') || 'Thread removed from community.',
+      });
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: 'Error', description: error.message });
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  return (
+    <Card className="glass-card card-top-accent">
+      <CardHeader className="pb-4">
+        <CardTitle className="text-xl flex items-center gap-2">
+          <MessageSquare className="w-5 h-5 text-primary" /> {t('community.threadManagementTitle') || 'Threads & Discussions Moderation'}
+        </CardTitle>
+        <CardDescription className="text-xs">
+          {t('community.threadManagementDesc') || 'Review, inspect, or remove reported discussions across the community.'}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="pt-0">
+        {isLoading ? (
+          <div className="flex justify-center items-center h-48">
+            <Loader2 className="animate-spin h-8 w-8 text-primary" />
+          </div>
+        ) : (
+          <div className="overflow-x-auto w-full">
+            <Table>
+              <TableHeader>
+                <TableRow className="text-xs">
+                  <TableHead>Discussion Topic</TableHead>
+                  <TableHead>Author</TableHead>
+                  <TableHead>Category</TableHead>
+                  <TableHead>Comments</TableHead>
+                  <TableHead>Created Date</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody className="text-xs">
+                {threads && threads.length > 0 ? (
+                  threads.map((thread) => (
+                    <TableRow key={thread.id} className="hover:bg-muted/40">
+                      <TableCell className="font-medium max-w-[200px] truncate">{thread.title}</TableCell>
+                      <TableCell>
+                        <AuthorCell authorId={thread.authorId} />
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant="secondary" className="text-[10px]">
+                          {categoriesById[thread.categoryId] || t('community.unknownCategory') || 'General'}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>
+                        <span className="flex items-center gap-1 text-muted-foreground">
+                          <MessageSquare className="w-3.5 h-3.5" /> {thread.commentCount || 0}
+                        </span>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground">
+                        {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : '-'}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-7 w-7">
+                              <MoreHorizontal className="w-4 h-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem asChild>
+                              <Link href={`/community/${thread.numericId}`} target="_blank">
+                                <Eye className="w-3.5 h-3.5 mr-2" /> View Discussion
+                              </Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <Button
+                                  variant="ghost"
+                                  className="w-full justify-start text-xs font-normal text-destructive hover:text-destructive px-2 py-1.5"
+                                  disabled={isDeleting}
+                                >
+                                  <Trash2 className="w-3.5 h-3.5 mr-2" /> Delete Thread
+                                </Button>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent className="max-w-md w-[95vw]">
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Delete Discussion Thread</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    Are you sure you want to delete this thread? This action cannot be undone.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                  <AlertDialogAction
+                                    onClick={() => handleDeleteThread(thread.id)}
+                                    disabled={isDeleting}
+                                    className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                  >
+                                    {isDeleting ? <Loader2 className="animate-spin w-4 h-4 mr-1" /> : 'Delete'}
+                                  </AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                ) : (
+                  <TableRow>
+                    <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">
+                      {t('community.noThreadsFound') || 'No discussions found.'}
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
 }
 
 export default function AdminCommunityPage() {
   const { t } = useTranslation('admin');
   return (
-    <Tabs defaultValue="categories" className="w-full">
-        <TabsList>
-            <TabsTrigger value="categories">{t('community.categories')}</TabsTrigger>
-            <TabsTrigger value="threads">{t('community.threads')}</TabsTrigger>
+    <Tabs defaultValue="threads" className="w-full space-y-4">
+      <div className="overflow-x-auto pb-1">
+        <TabsList className="flex w-max sm:w-full h-9 rounded-full bg-muted/60 p-1">
+          <TabsTrigger value="threads" className="text-xs rounded-full px-4 font-semibold">
+            {t('community.threads') || 'Discussions & Moderation'}
+          </TabsTrigger>
+          <TabsTrigger value="categories" className="text-xs rounded-full px-4 font-semibold">
+            {t('community.categories') || 'Forum Categories'}
+          </TabsTrigger>
         </TabsList>
-        <TabsContent value="categories" className="mt-4">
-            <CategoryManager />
-        </TabsContent>
-        <TabsContent value="threads" className="mt-4">
-            <ThreadManager />
-        </TabsContent>
+      </div>
+      <TabsContent value="threads">
+        <ThreadManager />
+      </TabsContent>
+      <TabsContent value="categories">
+        <CategoryManager />
+      </TabsContent>
     </Tabs>
   );
 }

@@ -1,15 +1,30 @@
-
 'use client';
 
-import { useState, useMemo, isValidElement, ComponentType } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, doc, setDoc, deleteDoc, writeBatch, orderBy, query } from 'firebase/firestore';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, Trash2, Edit, FileText, Upload, ChevronsUpDown, Check, DatabaseZap, Cpu, Shield, Wrench, Book, Library, Activity, Airplay, AlarmClock, AlertCircle, AlertOctagon, AlertTriangle, Archive, ArrowDown, ArrowUp, Award, Axe, Banknote, Battery, Beaker, Bell, Bike, Binary, Bookmark, Briefcase, Brush, Bug, Building, Bus, Calculator, Calendar, Camera, Car, Cast, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircuitBoard, Clipboard, Clock, Cloud, Code, Cog, Compass, Component, Contact, CreditCard, Crown, Database, Download, Droplet, ExternalLink, Eye, Factory, File, Film, Filter, Flag, Flame, Flashlight, Folder, Fuel, FunctionSquare, Gauge, Gem, Gift, GitBranch, Globe, GraduationCap, Grid, Hammer, HardDrive, HardHat, Heart, HelpCircle, Home, Image, Inbox, Info, Key, Keyboard, Landmark, Layers, Layout, LifeBuoy, Lightbulb, Link, List, Lock, LogIn, LogOut, Mail, Map, MapPin, Maximize, Menu, MessageCircle, Mic, Minimize, Monitor, Moon, MoreHorizontal, MousePointer, Move, Music, Navigation, Newspaper, Package, Palette, Paperclip, Pause, Pen, Pencil, Percent, Phone, PieChart, Pin, Play, Plug, Plus, Power, Printer, Puzzle, QrCode, Quote, Radio, Recycle, RefreshCcw, Reply, Rocket, Rss, Save, Scale, Scan, Scissors, Search, Send, Server, Settings, Share, Sheet, Ship, ShoppingCart, Signal, Siren, Sliders, Smartphone, Speaker, Star, Sun, SwitchCamera, Table, Tag, Target, Terminal, Thermometer, ThumbsUp, Timer, ToggleLeft, Train, Trash, TrendingUp, Triangle, Truck, Tv, Type, Umbrella, Underline, Unlock, User, Users, Video, Volume, Wallet, Watch, Wifi, Wind, X, Youtube, Zap } from 'lucide-react';
+import {
+  Loader2,
+  PlusCircle,
+  Trash2,
+  Edit,
+  FileText,
+  ChevronsUpDown,
+  Check,
+  DatabaseZap,
+  Book,
+  Library,
+  CircuitBoard,
+  Cpu,
+  Shield,
+  Wrench,
+  HelpCircle
+} from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -21,210 +36,104 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { cn } from '@/lib/utils';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
+const getI18nText = (val: any, lang: string): string => {
+  if (!val) return '';
+  if (typeof val === 'string') return val;
+  if (typeof val === 'object') {
+    return val[lang] || val['en'] || val['bg'] || Object.values(val)[0] || '';
+  }
+  return String(val);
+};
 
 const iconList = [
-  "Activity", "Airplay", "AlarmClock", "AlertCircle", "AlertOctagon", "AlertTriangle",
-  "Archive", "ArrowDown", "ArrowUp", "Award", "Axe", "Banknote", "Battery", "Beaker",
-  "Bell", "Bike", "Binary", "Book", "Bookmark", "Briefcase", "Brush", "Bug", "Building",
-  "Bus", "Calculator", "Calendar", "Camera", "Car", "Cast", "Check", "ChevronDown",
-  "ChevronLeft", "ChevronRight", "ChevronUp", "CircuitBoard", "Clipboard", "Clock",
-  "Cloud", "Code", "Cog", "Compass", "Component", "Contact", "CreditCard", "Crown",
-  "Database", "Download", "Droplet", "Edit", "ExternalLink", "Eye", "Factory", "File",
-  "FileText", "Film", "Filter", "Flag", "Flame", "Flashlight", "Folder", "Fuel",
-  "FunctionSquare", "Gauge", "Gem", "Gift", "GitBranch", "Globe", "GraduationCap",
-  "Grid", "Hammer", "HardDrive", "HardHat", "Heart", "HelpCircle", "Home", "Image",
-  "Inbox", "Info", "Key", "Keyboard", "Landmark", "Layers", "Layout", "Library", "LifeBuoy",
-  "Lightbulb", "Link", "List", "Loader2", "Lock", "LogIn", "LogOut", "Mail", "Map",
-  "MapPin", "Maximize", "Menu", "MessageCircle", "Mic", "Minimize", "Monitor", "Moon",
-  "MoreHorizontal", "MousePointer", "Move", "Music", "Navigation", "Newspaper", "Package",
-  "Palette", "Paperclip", "Pause", "Pen", "Pencil", "Percent", "Phone", "PieChart",
-  "Pin", "Play", "Plug", "Plus", "Power", "Printer", "Puzzle", "QrCode", "Quote", "Radio",
-  "Recycle", "RefreshCcw", "Reply", "Rocket", "Rss", "Save", "Scale", "Scan", "Scissors",
-  "Search", "Send", "Server", "Settings", "Share", "Sheet", "Shield", "Ship", "ShoppingCart",
-  "Signal", "Siren", "Sliders", "Smartphone", "Speaker", "Star", "Sun", "SwitchCamera",
-  "Table", "Tag", "Target", "Terminal", "Thermometer", "ThumbsUp", "Timer", "ToggleLeft",
-  "Tool", "Train", "Trash", "TrendingUp", "Triangle", "Truck", "Tv", "Type", "Umbrella",
-  "Underline", "Unlock", "Upload", "User", "Users", "Video", "Volume", "Wallet",
-  "Watch", "Wifi", "Wind", "Wrench", "X", "Youtube", "Zap", "Cpu"
+  "Activity", "Book", "CircuitBoard", "Cpu", "Database", "FileText", "Gauge",
+  "HardHat", "Key", "Layers", "Library", "Lock", "Power", "Shield", "Wrench", "Zap"
 ];
 
-const IconPicker = ({ value, onChange, onOpenChange }: { value?: string, onChange: (value: string) => void, onOpenChange: (open: boolean) => void }) => {
-    const { t } = useTranslation('admin');
-    const [open, setOpen] = useState(false);
-    const SelectedIcon = value ? ((LucideIcons as any)[value] as React.ElementType) : null;
-
-    return (
-        <Popover open={open} onOpenChange={(isOpen) => {setOpen(isOpen); onOpenChange(isOpen);}}>
-            <PopoverTrigger asChild>
-                <Button variant="outline" role="combobox" aria-expanded={open} className="w-full justify-between">
-                    <div className="flex items-center gap-2">
-                        {SelectedIcon ? <SelectedIcon className="h-4 w-4" /> : null}
-                        {value || "Select icon..."}
-                    </div>
-                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
-                <Command>
-                    <CommandInput placeholder="Search icons..." />
-                    <CommandList>
-                        <CommandEmpty>No icon found.</CommandEmpty>
-                        <CommandGroup>
-                            {iconList.map((iconName) => {
-                                const Icon = (LucideIcons as any)[iconName] as React.ElementType;
-                                if (!Icon) return null;
-                                return (
-                                    <CommandItem
-                                        key={iconName}
-                                        value={iconName}
-                                        onSelect={(currentValue) => {
-                                            onChange(currentValue === value ? '' : currentValue);
-                                            setOpen(false);
-                                            onOpenChange(false);
-                                        }}
-                                    >
-                                        <Check className={cn("mr-2 h-4 w-4", value === iconName ? "opacity-100" : "opacity-0")} />
-                                        <Icon className="mr-2 h-4 w-4" />
-                                        {iconName}
-                                    </CommandItem>
-                                );
-                            })}
-                        </CommandGroup>
-                    </CommandList>
-                </Command>
-            </PopoverContent>
-        </Popover>
-    );
-}
-
-const translatedObjectSchema = z.object({ en: z.string().min(1), bg: z.string().min(1) });
-
-// Schemas
-const sectionSchema = z.object({
-  name: translatedObjectSchema,
-  description: translatedObjectSchema,
-  icon: z.string().min(2),
-  order: z.coerce.number(),
-});
-
-const articleSchema = z.object({
-  title: translatedObjectSchema,
-  content: translatedObjectSchema,
-  order: z.coerce.number(),
-  fileId: z.string().optional(),
-});
-
-
-// Article Form
-function ArticleForm({ article, sectionId, onFormSubmit }: { article?: any, sectionId: string, onFormSubmit: () => void }) {
-  const { t } = useTranslation('admin');
-  const firestore = useFirestore();
-  const { toast } = useToast();
-  const [loading, setLoading] = useState(false);
-  const isEditMode = !!article;
-
-  const form = useForm<z.infer<typeof articleSchema>>({
-    resolver: zodResolver(articleSchema),
-    defaultValues: { 
-        title: { 
-            en: article?.title?.en || '', 
-            bg: article?.title?.bg || '' 
-        }, 
-        content: { 
-            en: article?.content?.en || '', 
-            bg: article?.content?.bg || '' 
-        }, 
-        order: article?.order ?? 0 
-    },
-  });
-
-  async function onSubmit(values: z.infer<typeof articleSchema>) {
-    if (!firestore) return;
-    setLoading(true);
-    try {
-      const collectionPath = `reference_sections/${sectionId}/articles`;
-      const id = isEditMode ? article.id : values.title.en.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-
-      await setDoc(doc(firestore, collectionPath, id), { ...values, id, sectionId }, { merge: true });
-      toast({ title: isEditMode ? t('content.toast.articleUpdated') : t('content.toast.articleCreated') });
-      onFormSubmit();
-    } catch (e: any) {
-      toast({ variant: 'destructive', title: 'Error', description: e.message });
-    } finally {
-      setLoading(false);
-    }
-  }
+const IconPicker = ({ value, onChange, onOpenChange }: { value?: string; onChange: (value: string) => void; onOpenChange: (open: boolean) => void }) => {
+  const [open, setOpen] = useState(false);
+  const SelectedIcon = value ? ((LucideIcons as any)[value] as React.ElementType) : null;
 
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        <FormField control={form.control} name="title" render={() => (
-          <FormItem>
-            <FormLabel>{t('content.articleTitle')}</FormLabel>
-            <div className="grid grid-cols-2 gap-2">
-                <FormField control={form.control} name="title.en" render={({ field }) => (
-                    <FormItem><FormLabel className="text-xs text-muted-foreground">EN</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                 <FormField control={form.control} name="title.bg" render={({ field }) => (
-                    <FormItem><FormLabel className="text-xs text-muted-foreground">BG</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-            </div>
-          </FormItem>
-        )} />
-         <FormField control={form.control} name="content" render={() => (
-          <FormItem>
-            <FormLabel>{t('content.articleContent')}</FormLabel>
-             <div className="grid grid-cols-2 gap-2">
-                <FormField control={form.control} name="content.en" render={({ field }) => (
-                    <FormItem><FormLabel className="text-xs text-muted-foreground">EN</FormLabel><FormControl><Textarea rows={8} {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                 <FormField control={form.control} name="content.bg" render={({ field }) => (
-                    <FormItem><FormLabel className="text-xs text-muted-foreground">BG</FormLabel><FormControl><Textarea rows={8} {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-            </div>
-          </FormItem>
-        )} />
-        <FormField control={form.control} name="order" render={({ field }) => (
-          <FormItem><FormLabel>{t('content.order')}</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? 0} /></FormControl><FormMessage /></FormItem>
-        )} />
-        <div className="space-y-2">
-            <FormLabel>{t('content.attachFile')}</FormLabel>
-            <Button type="button" variant="outline" className="w-full"><Upload className="mr-2"/> {t('content.uploadFile')}</Button>
-            <p className="text-xs text-muted-foreground">{t('content.uploadFileDesc')}</p>
-        </div>
-        <Button type="submit" disabled={loading} className="w-full">
-          {loading ? <Loader2 className="animate-spin" /> : isEditMode ? t('content.saveChanges') : t('content.createArticle')}
+    <Popover open={open} onOpenChange={(isOpen) => { setOpen(isOpen); onOpenChange(isOpen); }}>
+      <PopoverTrigger asChild>
+        <Button variant="outline" role="combobox" aria-expanded={open} className="w-full justify-between h-9 text-xs">
+          <div className="flex items-center gap-2">
+            {SelectedIcon ? <SelectedIcon className="h-4 w-4 text-primary" /> : null}
+            {value || "Select icon..."}
+          </div>
+          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
-      </form>
-    </Form>
+      </PopoverTrigger>
+      <PopoverContent className="w-[240px] p-0">
+        <Command>
+          <CommandInput placeholder="Search icons..." className="h-9 text-xs" />
+          <CommandList>
+            <CommandEmpty>No icon found.</CommandEmpty>
+            <CommandGroup>
+              {iconList.map((iconName) => {
+                const Icon = (LucideIcons as any)[iconName] as React.ElementType;
+                if (!Icon) return null;
+                return (
+                  <CommandItem
+                    key={iconName}
+                    value={iconName}
+                    onSelect={(currentValue) => {
+                      onChange(currentValue);
+                      setOpen(false);
+                      onOpenChange(false);
+                    }}
+                    className="text-xs"
+                  >
+                    <Check className={cn("mr-2 h-3.5 w-3.5", value === iconName ? "opacity-100" : "opacity-0")} />
+                    <Icon className="mr-2 h-4 w-4 text-primary" />
+                    {iconName}
+                  </CommandItem>
+                );
+              })}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
   );
-}
+};
 
-
-// Section Form
-function SectionForm({ section, onFormSubmit }: { section?: any, onFormSubmit: () => void }) {
-  const { t } = useTranslation('admin');
-  const firestore = useFirestore();
-  const { toast } = useToast();
+function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: () => void }) {
   const [loading, setLoading] = useState(false);
   const [isIconPickerOpen, setIsIconPickerOpen] = useState(false);
+  const firestore = useFirestore();
+  const { toast } = useToast();
+  const { t } = useTranslation('admin');
   const isEditMode = !!section;
+
+  const sectionSchema = z.object({
+    name: z.object({
+      en: z.string().min(1, 'English name is required'),
+      bg: z.string().min(1, 'Bulgarian name is required'),
+    }),
+    description: z.object({
+      en: z.string().min(1, 'English description is required'),
+      bg: z.string().min(1, 'Bulgarian description is required'),
+    }),
+    icon: z.string().min(1, 'Icon is required'),
+    order: z.coerce.number().default(0),
+  });
 
   const form = useForm<z.infer<typeof sectionSchema>>({
     resolver: zodResolver(sectionSchema),
-    defaultValues: { 
-        name: { 
-            en: section?.name?.en || '', 
-            bg: section?.name?.bg || '' 
-        }, 
-        description: { 
-            en: section?.description?.en || '', 
-            bg: section?.description?.bg || '' 
-        }, 
-        icon: section?.icon || 'FileText', 
-        order: section?.order ?? 0 
+    defaultValues: {
+      name: {
+        en: typeof section?.name === 'object' ? section?.name?.en || '' : section?.name || '',
+        bg: typeof section?.name === 'object' ? section?.name?.bg || '' : '',
+      },
+      description: {
+        en: typeof section?.description === 'object' ? section?.description?.en || '' : section?.description || '',
+        bg: typeof section?.description === 'object' ? section?.description?.bg || '' : '',
+      },
+      icon: section?.icon || 'FileText',
+      order: section?.order ?? 0,
     },
   });
 
@@ -233,10 +142,13 @@ function SectionForm({ section, onFormSubmit }: { section?: any, onFormSubmit: (
     setLoading(true);
     try {
       const id = isEditMode ? section.id : values.name.en.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-      const docRef = doc(firestore, 'reference_sections', id);
-      await setDoc(docRef, { ...values, id }, { merge: true });
-      toast({ title: isEditMode ? t('content.toast.sectionUpdated') : t('content.toast.sectionCreated') });
+      await setDoc(doc(firestore, 'reference_sections', id), { ...values, id });
+      toast({
+        title: isEditMode ? 'Section Updated' : 'Section Created',
+        description: `Successfully saved "${values.name.en}".`,
+      });
       onFormSubmit();
+      form.reset();
     } catch (e: any) {
       toast({ variant: 'destructive', title: 'Error', description: e.message });
     } finally {
@@ -246,132 +158,168 @@ function SectionForm({ section, onFormSubmit }: { section?: any, onFormSubmit: (
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        <FormField control={form.control} name="name" render={() => (
-          <FormItem>
-            <FormLabel>{t('content.sectionName')}</FormLabel>
-            <div className="grid grid-cols-2 gap-2">
-                <FormField control={form.control} name="name.en" render={({ field }) => (
-                    <FormItem><FormLabel className="text-xs text-muted-foreground">EN</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                 <FormField control={form.control} name="name.bg" render={({ field }) => (
-                    <FormItem><FormLabel className="text-xs text-muted-foreground">BG</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-            </div>
-          </FormItem>
-        )} />
-        <FormField control={form.control} name="description" render={() => (
-          <FormItem>
-            <FormLabel>{t('content.sectionDescription')}</FormLabel>
-            <div className="grid grid-cols-2 gap-2">
-                <FormField control={form.control} name="description.en" render={({ field }) => (
-                    <FormItem><FormLabel className="text-xs text-muted-foreground">EN</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                 <FormField control={form.control} name="description.bg" render={({ field }) => (
-                    <FormItem><FormLabel className="text-xs text-muted-foreground">BG</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-            </div>
-          </FormItem>
-        )} />
-        <FormField control={form.control} name="icon" render={({ field }) => (
-          <FormItem><FormLabel>{t('content.iconName')}</FormLabel>
-            <FormControl>
-                <IconPicker 
-                    value={field.value} 
-                    onChange={field.onChange}
-                    onOpenChange={setIsIconPickerOpen}
-                />
-            </FormControl>
-          <FormMessage />
-          </FormItem>
-        )} />
-        <FormField control={form.control} name="order" render={({ field }) => (
-          <FormItem><FormLabel>{t('content.order')}</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? 0} /></FormControl><FormMessage /></FormItem>
-        )} />
-        <Button type="submit" disabled={loading || isIconPickerOpen} className="w-full">
-          {loading ? <Loader2 className="animate-spin" /> : isEditMode ? t('content.saveChanges') : t('content.createSection')}
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <FormField
+            control={form.control}
+            name="name.en"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="text-xs">Title (English)</FormLabel>
+                <FormControl><Input placeholder="e.g. Electrical Reference" {...field} /></FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="name.bg"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="text-xs">Title (Bulgarian)</FormLabel>
+                <FormControl><Input placeholder="e.g. Електротехника" {...field} /></FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <FormField
+            control={form.control}
+            name="description.en"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="text-xs">Description (EN)</FormLabel>
+                <FormControl><Textarea rows={2} {...field} /></FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="description.bg"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="text-xs">Description (BG)</FormLabel>
+                <FormControl><Textarea rows={2} {...field} /></FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <FormField
+            control={form.control}
+            name="icon"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="text-xs">Icon</FormLabel>
+                <FormControl>
+                  <IconPicker value={field.value} onChange={field.onChange} onOpenChange={setIsIconPickerOpen} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="order"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="text-xs">Display Order</FormLabel>
+                <FormControl><Input type="number" {...field} /></FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
+        <Button type="submit" disabled={loading || isIconPickerOpen} className="w-full font-semibold">
+          {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : isEditMode ? 'Save Section' : 'Create Section'}
         </Button>
       </form>
     </Form>
   );
 }
 
-// Section Item
 function SectionItem({ section }: { section: any }) {
   const firestore = useFirestore();
   const { t, lang } = useTranslation('admin');
   const { toast } = useToast();
 
-  const articlesQuery = useMemoFirebase(() => 
-    firestore ? query(collection(firestore, `reference_sections/${section.id}/articles`), orderBy('order')) : null
-  , [firestore, section.id]);
+  const articlesQuery = useMemoFirebase(
+    () => (firestore ? query(collection(firestore, `reference_sections/${section.id}/articles`), orderBy('order')) : null),
+    [firestore, section.id]
+  );
   const { data: articles, isLoading: articlesLoading } = useCollection(articlesQuery);
-  
-  const [isSectionFormOpen, setSectionFormOpen] = useState(false);
-  const [isArticleFormOpen, setArticleFormOpen] = useState(false);
-  const [selectedArticle, setSelectedArticle] = useState<any | null>(null);
 
-  const deleteItem = async (path: string, type: 'section' | 'article') => {
-    if(!firestore || !window.confirm(t('content.confirmDelete'))) return;
+  const [isSectionFormOpen, setSectionFormOpen] = useState(false);
+
+  const deleteItem = async (path: string) => {
+    if (!firestore || !window.confirm('Delete this section?')) return;
     try {
       await deleteDoc(doc(firestore, path));
-      toast({ title: type === 'section' ? t('content.toast.sectionDeleted') : t('content.toast.articleDeleted') });
-    } catch(e: any) {
-       toast({ variant: 'destructive', title: 'Error', description: e.message });
+      toast({ title: 'Section Deleted' });
+    } catch (e: any) {
+      toast({ variant: 'destructive', title: 'Error', description: e.message });
     }
-  }
-  
-  const SectionIcon = (section.icon && (LucideIcons as any)[section.icon]) ? (LucideIcons as any)[section.icon] : FileText;
+  };
 
+  const SectionIcon = section.icon && (LucideIcons as any)[section.icon] ? (LucideIcons as any)[section.icon] : FileText;
+  const sectionName = getI18nText(section.name, lang);
+  const sectionDesc = getI18nText(section.description, lang);
 
   return (
-    <AccordionItem value={section.id}>
-      <AccordionTrigger className="hover:no-underline">
-        <h3 className="text-lg font-semibold flex items-center"><SectionIcon className="mr-2" /> {section.name[lang] || section.name['en']}</h3>
-      </AccordionTrigger>
-      <AccordionContent className="pl-6 space-y-4">
-        <p className="text-muted-foreground">{section.description[lang] || section.description['en']}</p>
-        <div className="flex gap-2">
-            <Dialog open={isSectionFormOpen} onOpenChange={setSectionFormOpen}>
-                <DialogTrigger asChild><Button variant="outline" size="sm">{t('content.editSection')}</Button></DialogTrigger>
-                <DialogContent>
-                    <DialogHeader><DialogTitle>{t('content.editSection')}</DialogTitle></DialogHeader>
-                    <SectionForm section={section} onFormSubmit={() => setSectionFormOpen(false)} />
-                </DialogContent>
-            </Dialog>
-            <Button variant="destructive" size="sm" onClick={() => deleteItem(`reference_sections/${section.id}`, 'section')}>
-                <Trash2 className="w-4 h-4 mr-2"/> {t('content.deleteSection')}
-            </Button>
+    <AccordionItem value={section.id} className="glass-card px-4 rounded-xl border mb-2">
+      <AccordionTrigger className="hover:no-underline py-3">
+        <div className="flex items-center gap-2.5 text-left">
+          <div className="p-2 rounded-lg bg-primary/10 text-primary">
+            <SectionIcon className="w-4 h-4" />
+          </div>
+          <div>
+            <h3 className="text-sm sm:text-base font-semibold">{sectionName}</h3>
+            <p className="text-xs text-muted-foreground line-clamp-1">{sectionDesc}</p>
+          </div>
         </div>
-        <Card>
-            <CardHeader>
-                <CardTitle>{t('content.articles')}</CardTitle>
-                 <Dialog open={isArticleFormOpen} onOpenChange={(open) => { if (!open) setSelectedArticle(null); setArticleFormOpen(open);}}>
-                    <DialogTrigger asChild>
-                        <Button size="sm" className="mt-2"><PlusCircle className="mr-2"/> {t('content.addArticle')}</Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                        <DialogHeader><DialogTitle>{selectedArticle ? t('content.editArticle') : t('content.addArticle')}</DialogTitle></DialogHeader>
-                        <ArticleForm article={selectedArticle} sectionId={section.id} onFormSubmit={() => setArticleFormOpen(false)} />
-                    </DialogContent>
-                </Dialog>
-            </CardHeader>
-            <CardContent>
-              {articlesLoading ? <Loader2 className="animate-spin" /> : (
-                <ul className="space-y-2">
-                  {articles?.map(article => (
-                    <li key={article.id} className="flex justify-between items-center p-2 rounded hover:bg-muted">
-                      <span>{article.title[lang] || article.title['en']}</span>
-                      <div className="flex gap-2">
-                        <Button variant="ghost" size="icon" onClick={() => { setSelectedArticle(article); setArticleFormOpen(true); }}><Edit className="w-4 h-4"/></Button>
-                        <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => deleteItem(`reference_sections/${section.id}/articles/${article.id}`, 'article')}><Trash2 className="w-4 h-4"/></Button>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </CardContent>
-        </Card>
+      </AccordionTrigger>
+      <AccordionContent className="pt-2 pb-4 space-y-3">
+        <div className="flex flex-wrap gap-2">
+          <Dialog open={isSectionFormOpen} onOpenChange={setSectionFormOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="sm" className="text-xs h-8">
+                <Edit className="w-3 h-3 mr-1.5" /> Edit Section
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-lg w-[95vw]">
+              <DialogHeader>
+                <DialogTitle>Edit Section</DialogTitle>
+              </DialogHeader>
+              <SectionForm section={section} onFormSubmit={() => setSectionFormOpen(false)} />
+            </DialogContent>
+          </Dialog>
+          <Button variant="destructive" size="sm" onClick={() => deleteItem(`reference_sections/${section.id}`)} className="text-xs h-8">
+            <Trash2 className="w-3 h-3 mr-1.5" /> Delete
+          </Button>
+        </div>
+
+        {articlesLoading ? (
+          <div className="flex items-center justify-center p-4">
+            <Loader2 className="animate-spin w-4 h-4 text-primary" />
+          </div>
+        ) : articles && articles.length > 0 ? (
+          <div className="space-y-1">
+            {articles.map((article: any) => (
+              <div key={article.id} className="flex items-center justify-between p-2.5 rounded-lg bg-muted/40 text-xs">
+                <span className="font-medium truncate max-w-[240px]">{getI18nText(article.title, lang)}</span>
+                <span className="text-muted-foreground font-mono text-[10px]">Order: {article.order ?? 0}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-xs text-muted-foreground py-2 text-center">No articles under this section.</p>
+        )}
       </AccordionContent>
     </AccordionItem>
   );
@@ -380,99 +328,52 @@ function SectionItem({ section }: { section: any }) {
 export default function AdminContentPage() {
   const { t } = useTranslation('admin');
   const firestore = useFirestore();
-  const { toast } = useToast();
   const [isSectionFormOpen, setSectionFormOpen] = useState(false);
-  const [isSeeding, setIsSeeding] = useState(false);
 
-  const sectionsQuery = useMemoFirebase(() => 
-    firestore ? query(collection(firestore, 'reference_sections'), orderBy('order')) : null
-  , [firestore]);
+  const sectionsQuery = useMemoFirebase(
+    () => (firestore ? query(collection(firestore, 'reference_sections'), orderBy('order')) : null),
+    [firestore]
+  );
   const { data: sections, isLoading } = useCollection(sectionsQuery);
 
-  const seedInitialContent = async () => {
-    if (!firestore) return;
-    setIsSeeding(true);
-
-    const initialSections = [
-      { id: 'electrical', name: {en: 'Electrical Reference', bg: 'Електротехника'}, description: {en: 'Fundamental concepts, formulas, and data for electrical engineers.', bg: 'Основни концепции, формули и данни за електроинженери.'}, icon: 'CircuitBoard', order: 1 },
-      { id: 'plc', name: {en: 'PLC Reference', bg: 'ПЛК Справки'}, description: {en: 'Core concepts for understanding and programming PLCs.', bg: 'Основни концепции за разбиране и програмиране на ПЛК.'}, icon: 'Cpu', order: 2 },
-      { id: 'safety', name: {en: 'Safety Procedures', bg: 'Процедури по безопасност'}, description: {en: 'Critical safety guidelines for working with electrical equipment.', bg: 'Критични указания за безопасност при работа с електрическо оборудване.'}, icon: 'Shield', order: 3 },
-      { id: 'mechanical', name: {en: 'Mechanical Reference', bg: 'Механика'}, description: {en: 'Charts and data for mechanical maintenance tasks.', bg: 'Таблици и данни за задачи по механична поддръжка.'}, icon: 'Wrench', order: 4 },
-      { id: 'manuals', name: {en: 'Manuals Center', bg: 'Център за ръководства'}, description: {en: 'Find and search through technical manuals for a wide range of equipment.', bg: 'Намерете и търсете в технически ръководства за широк спектър от оборудване.'}, icon: 'Book', order: 5 },
-      { id: 'technicals', name: {en: 'Technicals Center', bg: 'Технически център'}, description: {en: 'Access a searchable database of technical datasheets and specifications.', bg: 'Достъп до база данни с технически спецификации и характеристики с възможност за търсене.'}, icon: 'Library', order: 6 },
-    ];
-    
-    const initialArticles: { [key: string]: any[] } = {
-        'electrical': [
-            { id: 'electrical-symbols', title: {en: 'Common Electrical Symbols', bg: 'Често срещани електрически символи'}, content: {en: 'A chart of common electrical symbols used in schematics.', bg: 'Таблица с често използвани електрически символи в схеми.'}, order: 1 },
-            { id: 'motor-starter-wiring', title: {en: 'Motor Starter Wiring', bg: 'Свързване на пускатели за двигатели'}, content: {en: 'Wiring diagrams for DOL, Star-Delta, and other common starters.', bg: 'Схеми на свързване за директно пускане, звезда-триъгълник и други често срещани пускатели.'}, order: 2 },
-            { id: 'fuse-breaker-charts', title: {en: 'Fuse and Breaker Sizing', bg: 'Оразмеряване на предпазители и прекъсвачи'}, content: {en: 'Reference charts for selecting appropriate protection devices.', bg: 'Справочни таблици за избор на подходящи защитни устройства.'}, order: 3 },
-        ]
-    };
-
-    try {
-      const batch = writeBatch(firestore);
-
-      initialSections.forEach(section => {
-        const sectionRef = doc(firestore, 'reference_sections', section.id);
-        batch.set(sectionRef, section);
-      });
-      
-       Object.entries(initialArticles).forEach(([sectionId, articles]) => {
-          articles.forEach(article => {
-            const articleRef = doc(firestore, `reference_sections/${sectionId}/articles`, article.id);
-            batch.set(articleRef, { ...article, sectionId });
-          })
-       });
-
-      await batch.commit();
-      toast({ title: "Content Seeded", description: "The initial reference library content has been added." });
-    } catch (error: any) {
-      toast({ variant: 'destructive', title: "Seeding Failed", description: error.message });
-    } finally {
-      setIsSeeding(false);
-    }
-  };
-
   return (
-    <Card>
-      <CardHeader>
+    <Card className="glass-card card-top-accent">
+      <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4">
         <div>
-          <CardTitle>{t('content.title')}</CardTitle>
-          <CardDescription>{t('content.description')}</CardDescription>
+          <CardTitle className="text-xl flex items-center gap-2">
+            <Library className="w-5 h-5 text-primary" /> {t('content.title') || 'Reference Library & Technical Content'}
+          </CardTitle>
+          <CardDescription className="text-xs">
+            {t('content.description') || 'Manage reference sections, manuals, and multilingual engineering documents.'}
+          </CardDescription>
         </div>
-        <div className="flex gap-2 pt-4">
-            {sections && sections.length === 0 && !isLoading && (
-                 <Button size="sm" variant="outline" onClick={seedInitialContent} disabled={isSeeding}>
-                    {isSeeding ? <Loader2 className="mr-2 animate-spin"/> : <DatabaseZap className="mr-2" />} 
-                    {t('content.seedContent')}
-                 </Button>
-            )}
-            <Dialog open={isSectionFormOpen} onOpenChange={setSectionFormOpen}>
-                <DialogTrigger asChild>
-                    <Button size="sm"><PlusCircle className="mr-2" /> {t('content.addSection')}</Button>
-                </DialogTrigger>
-                <DialogContent>
-                    <DialogHeader><DialogTitle>{t('content.addSection')}</DialogTitle></DialogHeader>
-                    <SectionForm onFormSubmit={() => setSectionFormOpen(false)}/>
-                </DialogContent>
-            </Dialog>
-        </div>
+        <Dialog open={isSectionFormOpen} onOpenChange={setSectionFormOpen}>
+          <DialogTrigger asChild>
+            <Button size="sm" className="text-xs h-9 font-medium gap-1.5 shadow-sm w-full sm:w-auto">
+              <PlusCircle className="w-3.5 h-3.5" /> {t('content.addSection') || 'New Section'}
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-lg w-[95vw]">
+            <DialogHeader>
+              <DialogTitle>{t('content.addSection') || 'Create Reference Section'}</DialogTitle>
+            </DialogHeader>
+            <SectionForm onFormSubmit={() => setSectionFormOpen(false)} />
+          </DialogContent>
+        </Dialog>
       </CardHeader>
-      <CardContent>
-        {isLoading ? <Loader2 className="animate-spin h-8 w-8" /> : (
-          <Accordion type="multiple" className="w-full">
-            {sections?.map(section => <SectionItem key={section.id} section={section} />)}
+      <CardContent className="pt-0">
+        {isLoading ? (
+          <div className="flex justify-center items-center h-40">
+            <Loader2 className="animate-spin h-8 w-8 text-primary" />
+          </div>
+        ) : (
+          <Accordion type="multiple" className="w-full space-y-2">
+            {sections?.map((section: any) => (
+              <SectionItem key={section.id} section={section} />
+            ))}
           </Accordion>
         )}
       </CardContent>
     </Card>
   );
 }
-
-
-    
-
-    
-
-    

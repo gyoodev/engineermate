@@ -1,11 +1,11 @@
 'use client';
 
-import { useState, useMemo, memo } from 'react';
+import React, { useState, useMemo, memo } from 'react';
 import { useCollection, useFirestore, useMemoFirebase, useUser, useDoc } from '@/firebase';
 import { collection, query, orderBy, doc, updateDoc } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Loader2, MoreHorizontal, Eye, CheckCircle, XCircle } from 'lucide-react';
+import { Loader2, MoreHorizontal, Eye, CheckCircle, XCircle, HelpCircle } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -15,149 +15,175 @@ import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
 
 const getInitials = (name: string) => {
-    if (!name) return "";
-    const names = name.split(' ');
-    const initials = names.map(n => n[0]).join('');
-    return initials.toUpperCase();
-}
+  if (!name) return "";
+  const names = name.split(' ');
+  const initials = names.map(n => n[0]).join('');
+  return initials.toUpperCase();
+};
 
 const UserCell = memo(({ userId }: { userId: string }) => {
-    const firestore = useFirestore();
-    const { t } = useTranslation('admin');
-    const userRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', userId) : null, [firestore, userId]);
-    const { data: user, isLoading } = useDoc(userRef);
+  const firestore = useFirestore();
+  const { t } = useTranslation('admin');
+  const userRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', userId) : null, [firestore, userId]);
+  const { data: user, isLoading } = useDoc(userRef);
 
-    if (isLoading) {
-        return <div className="flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /></div>;
-    }
-    
-    return (
-        <div className="flex items-center gap-2">
-            <Avatar className="h-6 w-6">
-                {user?.photoURL && <AvatarImage src={user.photoURL} />}
-                <AvatarFallback className="text-xs">{user?.name ? getInitials(user.name) : 'U'}</AvatarFallback>
-            </Avatar>
-            <span>{user?.name || t('users.unknownUser')}</span>
-        </div>
-    )
+  if (isLoading) {
+    return <div className="flex items-center gap-1.5"><Loader2 className="h-3.5 w-3.5 animate-spin" /></div>;
+  }
+
+  return (
+    <div className="flex items-center gap-2">
+      <Avatar className="h-6 w-6">
+        {user?.photoURL && <AvatarImage src={user.photoURL} />}
+        <AvatarFallback className="text-[10px]">{user?.name ? getInitials(user.name) : 'U'}</AvatarFallback>
+      </Avatar>
+      <span className="text-xs font-medium truncate max-w-[120px]">{user?.name || t('users.unknownUser') || 'Member'}</span>
+    </div>
+  );
 });
 UserCell.displayName = 'UserCell';
 
 export default function AdminRequestsPage() {
-    const firestore = useFirestore();
-    const { t } = useTranslation('admin');
-    const { toast } = useToast();
-    const [selectedRequest, setSelectedRequest] = useState<any | null>(null);
+  const firestore = useFirestore();
+  const { t } = useTranslation('admin');
+  const { toast } = useToast();
+  const [selectedRequest, setSelectedRequest] = useState<any | null>(null);
 
-    const requestsQuery = useMemoFirebase(() => {
-        if (!firestore) return null;
-        return query(collection(firestore, 'information_requests'), orderBy('createdDate', 'desc'));
-    }, [firestore]);
+  const requestsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'information_requests'), orderBy('createdDate', 'desc'));
+  }, [firestore]);
 
-    const { data: requests, isLoading } = useCollection(requestsQuery);
+  const { data: requests, isLoading } = useCollection(requestsQuery);
 
-    const handleStatusChange = async (requestId: string, status: 'resolved' | 'rejected') => {
-        if (!firestore) return;
-        try {
-            await updateDoc(doc(firestore, 'information_requests', requestId), { status });
-            toast({ title: t('requests.toast.statusUpdated') });
-        } catch (error: any) {
-            toast({ variant: 'destructive', title: "Error", description: error.message });
-        }
-    };
-    
-    const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
-        resolved: 'default',
-        pending: 'secondary',
-        rejected: 'destructive',
-    };
+  const handleStatusChange = async (requestId: string, status: 'resolved' | 'rejected') => {
+    if (!firestore) return;
+    try {
+      await updateDoc(doc(firestore, 'information_requests', requestId), { status });
+      toast({ title: t('requests.toast.statusUpdated') || 'Request status updated.' });
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: "Error", description: error.message });
+    }
+  };
 
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle>{t('requests.title')}</CardTitle>
-                <CardDescription>{t('requests.description')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-                {isLoading ? (
-                    <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
-                ) : (
-                    <>
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>{t('requests.table.topic')}</TableHead>
-                                    <TableHead>{t('requests.table.user')}</TableHead>
-                                    <TableHead>{t('requests.table.date')}</TableHead>
-                                    <TableHead>{t('requests.table.status')}</TableHead>
-                                    <TableHead><span className="sr-only">Actions</span></TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {requests && requests.length > 0 ? (
-                                    requests.map(req => (
-                                        <TableRow key={req.id}>
-                                            <TableCell className="font-medium max-w-sm truncate">{req.topic}</TableCell>
-                                            <TableCell><UserCell userId={req.userId} /></TableCell>
-                                            <TableCell>{req.createdDate ? new Date(req.createdDate.seconds * 1000).toLocaleDateString() : '-'}</TableCell>
-                                            <TableCell><Badge variant={statusVariantMap[req.status]}>{t(`requests.statuses.${req.status}`)}</Badge></TableCell>
-                                            <TableCell className="text-right">
-                                                <DropdownMenu>
-                                                    <DropdownMenuTrigger asChild>
-                                                        <Button variant="ghost" size="icon"><MoreHorizontal /></Button>
-                                                    </DropdownMenuTrigger>
-                                                    <DropdownMenuContent>
-                                                        <DropdownMenuItem onSelect={() => setSelectedRequest(req)}>
-                                                            <Eye className="mr-2 h-4 w-4" />{t('requests.actions.view')}
-                                                        </DropdownMenuItem>
-                                                        {req.status === 'pending' && (
-                                                            <>
-                                                                <DropdownMenuItem onSelect={() => handleStatusChange(req.id, 'resolved')}>
-                                                                    <CheckCircle className="mr-2 h-4 w-4" />{t('requests.actions.resolve')}
-                                                                </DropdownMenuItem>
-                                                                <DropdownMenuItem onSelect={() => handleStatusChange(req.id, 'rejected')} className="text-destructive">
-                                                                    <XCircle className="mr-2 h-4 w-4" />{t('requests.actions.reject')}
-                                                                </DropdownMenuItem>
-                                                            </>
-                                                        )}
-                                                    </DropdownMenuContent>
-                                                </DropdownMenu>
-                                            </TableCell>
-                                        </TableRow>
-                                    ))
-                                ) : (
-                                    <TableRow>
-                                        <TableCell colSpan={5} className="h-24 text-center">{t('requests.noRequests')}</TableCell>
-                                    </TableRow>
-                                )}
-                            </TableBody>
-                        </Table>
-                        <Dialog open={!!selectedRequest} onOpenChange={(open) => !open && setSelectedRequest(null)}>
-                            <DialogContent>
-                                <DialogHeader>
-                                    <DialogTitle>{t('requests.dialog.title')}</DialogTitle>
-                                </DialogHeader>
-                                {selectedRequest && (
-                                    <div className="space-y-4">
-                                        <div>
-                                            <h3 className="text-sm font-semibold text-muted-foreground">{t('requests.dialog.topic')}</h3>
-                                            <p>{selectedRequest.topic}</p>
-                                        </div>
-                                         <div>
-                                            <h3 className="text-sm font-semibold text-muted-foreground">{t('requests.dialog.description')}</h3>
-                                            <p className="whitespace-pre-wrap">{selectedRequest.description}</p>
-                                        </div>
-                                        <div>
-                                            <h3 className="text-sm font-semibold text-muted-foreground">{t('requests.table.user')}</h3>
-                                            <UserCell userId={selectedRequest.userId} />
-                                        </div>
-                                    </div>
-                                )}
-                            </DialogContent>
-                        </Dialog>
-                    </>
-                )}
-            </CardContent>
-        </Card>
-    );
+  const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
+    resolved: 'default',
+    pending: 'secondary',
+    rejected: 'destructive',
+  };
+
+  return (
+    <Card className="glass-card card-top-accent">
+      <CardHeader className="pb-4">
+        <CardTitle className="text-xl flex items-center gap-2">
+          <HelpCircle className="w-5 h-5 text-primary" /> {t('requests.title') || 'Documentation & Standard Requests'}
+        </CardTitle>
+        <CardDescription className="text-xs">
+          {t('requests.description') || 'Review user requests for new datasheets, standards, and engineering formulas.'}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="pt-0">
+        {isLoading ? (
+          <div className="flex justify-center items-center h-48">
+            <Loader2 className="animate-spin h-8 w-8 text-primary" />
+          </div>
+        ) : (
+          <>
+            <div className="overflow-x-auto w-full">
+              <Table>
+                <TableHeader>
+                  <TableRow className="text-xs">
+                    <TableHead>{t('requests.table.topic') || 'Topic / Standard'}</TableHead>
+                    <TableHead>{t('requests.table.user') || 'Requester'}</TableHead>
+                    <TableHead>{t('requests.table.date') || 'Date'}</TableHead>
+                    <TableHead>{t('requests.table.status') || 'Status'}</TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody className="text-xs">
+                  {requests && requests.length > 0 ? (
+                    requests.map((req) => (
+                      <TableRow key={req.id} className="hover:bg-muted/40">
+                        <TableCell className="font-medium max-w-[200px] truncate">{req.topic}</TableCell>
+                        <TableCell>
+                          <UserCell userId={req.userId} />
+                        </TableCell>
+                        <TableCell className="text-muted-foreground">
+                          {req.createdDate ? new Date(req.createdDate.seconds * 1000).toLocaleDateString() : '-'}
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant={statusVariantMap[req.status] || 'secondary'} className="text-[10px] uppercase">
+                            {req.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" size="icon" className="h-7 w-7">
+                                <MoreHorizontal className="w-4 h-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem onClick={() => setSelectedRequest(req)}>
+                                <Eye className="mr-2 h-3.5 w-3.5" /> View Details
+                              </DropdownMenuItem>
+                              <DropdownMenuItem onClick={() => handleStatusChange(req.id, 'resolved')}>
+                                <CheckCircle className="mr-2 h-3.5 w-3.5 text-emerald-500" /> Mark Resolved
+                              </DropdownMenuItem>
+                              <DropdownMenuItem onClick={() => handleStatusChange(req.id, 'rejected')} className="text-destructive">
+                                <XCircle className="mr-2 h-3.5 w-3.5" /> Mark Rejected
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={5} className="h-24 text-center text-muted-foreground">
+                        No requests found.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </div>
+
+            {selectedRequest && (
+              <Dialog open={!!selectedRequest} onOpenChange={() => setSelectedRequest(null)}>
+                <DialogContent className="max-w-lg w-[95vw]">
+                  <DialogHeader>
+                    <DialogTitle>{selectedRequest.topic}</DialogTitle>
+                    <DialogDescription>
+                      Submitted by User ID: {selectedRequest.userId}
+                    </DialogDescription>
+                  </DialogHeader>
+                  <div className="space-y-4 pt-2">
+                    <p className="text-xs sm:text-sm text-foreground bg-muted/50 p-3.5 rounded-xl whitespace-pre-wrap leading-relaxed">
+                      {selectedRequest.description}
+                    </p>
+                    <div className="flex flex-wrap items-center justify-end gap-2">
+                      <Button variant="outline" size="sm" onClick={() => setSelectedRequest(null)} className="text-xs">
+                        Close
+                      </Button>
+                      <Button
+                        size="sm"
+                        onClick={() => {
+                          handleStatusChange(selectedRequest.id, 'resolved');
+                          setSelectedRequest(null);
+                        }}
+                        className="text-xs font-semibold"
+                      >
+                        Mark as Resolved
+                      </Button>
+                    </div>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            )}
+          </>
+        )}
+      </CardContent>
+    </Card>
+  );
 }

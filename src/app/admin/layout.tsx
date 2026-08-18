@@ -21,12 +21,15 @@ import {
   ChevronRight,
   Radio,
   Clock,
-  Sparkles
+  Sparkles,
+  LayoutGrid,
+  Menu
 } from 'lucide-react';
 import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useTranslation } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 
@@ -79,7 +82,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (isUserLoading || isProfileLoading) {
     return (
-      <div className="container mx-auto px-4 py-8 flex justify-center items-center h-screen">
+      <div className="container mx-auto px-3 sm:px-4 py-8 flex justify-center items-center h-[60vh]">
         <Loader2 className="animate-spin h-10 w-10 text-primary" />
       </div>
     );
@@ -87,7 +90,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (!user || !hasAccess) {
     return (
-      <div className="container mx-auto px-4 py-8 flex items-center justify-center min-h-[60vh]">
+      <div className="container mx-auto px-3 sm:px-4 py-8 flex items-center justify-center min-h-[60vh]">
         <Card className="w-full max-w-lg text-center glass-card">
           <CardHeader>
             <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
@@ -109,25 +112,26 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   const visibleNavLinks = adminNavLinks.filter((link) => !link.adminOnly || isAdmin);
+  const currentNav = visibleNavLinks.find(link => link.href === pathname) || visibleNavLinks[0];
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-7xl space-y-8">
+    <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-6 sm:space-y-8">
       {/* Modern Admin Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b">
-        <div>
-          <div className="flex items-center gap-2 mb-1.5">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
             <Badge className="bg-destructive text-destructive-foreground font-semibold text-xs px-2.5 py-0.5 shadow-sm">
               <Shield className="w-3.5 h-3.5 mr-1 inline" /> {isAdmin ? 'Root Administrator' : 'Moderator'}
             </Badge>
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted/60 px-2.5 py-0.5 rounded-full">
               <Radio className="w-3 h-3 text-emerald-500 animate-pulse" />
-              <span>{onlineCount} active {onlineCount === 1 ? 'user' : 'users'} online</span>
+              <span>{onlineCount} online</span>
             </div>
           </div>
-          <PageHeaderTitle className="text-3xl font-bold tracking-tight">
+          <PageHeaderTitle className="text-2xl sm:text-3xl font-bold tracking-tight">
             {isAdmin ? t('layout.adminPanel') || 'EngineerMate Command Center' : t('layout.moderatorPanel')}
           </PageHeaderTitle>
-          <PageHeaderDescription className="text-xs text-muted-foreground mt-0.5">
+          <PageHeaderDescription className="text-xs text-muted-foreground">
             {isAdmin
               ? t('layout.adminPanelDescription') || 'Platform analytics, subscription monetization, user permissions, and content management.'
               : t('layout.moderatorPanelDescription')}
@@ -135,17 +139,44 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
 
         {time && (
-          <div className="flex items-center gap-2 bg-card border px-3.5 py-2 rounded-xl text-xs text-muted-foreground font-mono shadow-sm">
-            <Clock className="w-4 h-4 text-primary" />
+          <div className="self-start md:self-auto flex items-center gap-2 bg-card border px-3 py-1.5 rounded-xl text-xs text-muted-foreground font-mono shadow-sm">
+            <Clock className="w-3.5 h-3.5 text-primary" />
             <span>{time} Local</span>
           </div>
         )}
       </div>
 
-      {/* Main Admin Content Layout */}
-      <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
-        {/* Mobile Horizontal Navigation Pills */}
-        <div className="w-full lg:hidden overflow-x-auto pb-2 -mt-2">
+      {/* Mobile Admin Navigation Dropdown & Pills */}
+      <div className="w-full lg:hidden space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground font-mono">
+            Navigation
+          </span>
+          <Select value={pathname} onValueChange={(href) => router.push(href)}>
+            <SelectTrigger className="h-8 text-xs w-48 rounded-full bg-card">
+              <div className="flex items-center gap-1.5 truncate">
+                <currentNav.icon className="w-3.5 h-3.5 text-primary flex-shrink-0" />
+                <span className="capitalize truncate">{t(`layout.nav.${currentNav.label}`) || currentNav.label}</span>
+              </div>
+            </SelectTrigger>
+            <SelectContent>
+              {visibleNavLinks.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <SelectItem key={link.href} value={link.href} className="text-xs">
+                    <div className="flex items-center gap-2">
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{t(`layout.nav.${link.label}`) || link.label}</span>
+                    </div>
+                  </SelectItem>
+                );
+              })}
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Scrollable Quick Pills */}
+        <div className="w-full overflow-x-auto pb-1 -mx-1 px-1">
           <div className="flex items-center gap-1.5 min-w-max">
             {visibleNavLinks.map((link) => {
               const isActive = pathname === link.href;
@@ -156,8 +187,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     variant={isActive ? 'default' : 'outline'}
                     size="sm"
                     className={cn(
-                      "text-xs font-medium h-8 rounded-full gap-1.5 px-3 whitespace-nowrap",
-                      isActive ? "shadow-sm" : "bg-card/60"
+                      "text-xs font-medium h-7 sm:h-8 rounded-full gap-1.5 px-3 whitespace-nowrap",
+                      isActive ? "shadow-sm" : "bg-card/70"
                     )}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -168,7 +199,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             })}
           </div>
         </div>
+      </div>
 
+      {/* Main Admin Content Layout */}
+      <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
         {/* Desktop Sidebar Navigation */}
         <aside className="hidden lg:block w-64 flex-shrink-0">
           <Card className="glass-card p-2 space-y-1 sticky top-6">
@@ -191,7 +225,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     )}
                   >
                     <Icon className="w-4 h-4 flex-shrink-0" />
-                    <span>{t(`layout.nav.${link.label}`) || link.label}</span>
+                    <span className="capitalize">{t(`layout.nav.${link.label}`) || link.label}</span>
                     {isActive && <ChevronRight className="w-3.5 h-3.5 ml-auto opacity-70" />}
                   </Button>
                 </Link>
@@ -201,7 +235,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </aside>
 
         {/* Dynamic Admin Subpage Content */}
-        <main className="flex-1 w-full min-w-0 overflow-x-hidden">
+        <main className="flex-1 w-full min-w-0">
           {children}
         </main>
       </div>
