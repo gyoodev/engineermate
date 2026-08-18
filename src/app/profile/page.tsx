@@ -192,15 +192,15 @@ function ProfilePageContent() {
   const remainingDays = getRemainingDays();
 
   return (
-    <div className="container mx-auto px-4 py-6 max-w-6xl space-y-6">
+    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-4 sm:space-y-6">
       {/* Profile Header Hero Card */}
       <Card className="glass-card overflow-hidden border-border/80 relative">
         {/* Cover Glow Background */}
-        <div className="h-32 sm:h-44 w-full bg-gradient-to-r from-primary/15 via-role-mateplus/15 to-card relative overflow-hidden">
+        <div className="h-28 sm:h-44 w-full bg-gradient-to-r from-primary/15 via-role-mateplus/15 to-card relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent pointer-events-none" />
         </div>
 
-        <div className="p-4 sm:p-6 -mt-16 sm:-mt-20 relative z-10">
+        <div className="p-3.5 sm:p-6 -mt-14 sm:-mt-20 relative z-10">
           <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 text-center sm:text-left">
             {/* Avatar & Main Info */}
             <div className="flex flex-col sm:flex-row items-center sm:items-end gap-4">

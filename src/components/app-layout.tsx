@@ -202,61 +202,61 @@ function MainAppContent({ children }: { children: React.ReactNode }) {
       </Sidebar>
       <SidebarInset>
          <SiteBanners settings={appSettings} />
-        <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-4 border-b bg-card/75 backdrop-blur-md px-4 lg:h-[60px] lg:px-6 transition-all">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-2 sm:gap-4 border-b bg-card/75 backdrop-blur-md px-3 sm:px-4 lg:h-[60px] lg:px-6 transition-all w-full min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <SidebarTrigger />
-            <Link href="/" className="flex items-center gap-2 md:hidden">
+            <Link href="/" className="flex items-center gap-2 md:hidden min-w-0">
               <AppLogo />
-              <span className="text-lg font-semibold font-headline">
+              <span className="text-base sm:text-lg font-semibold font-headline truncate max-w-[130px] sm:max-w-none">
                 {appSettings?.siteName || 'EngineerMate'}
               </span>
             </Link>
           </div>
 
           {/* Right Header Navigation Pill */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             {user ? (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 {userProfile?.roleId === 'mate+' && (
-                  <Badge className="bg-role-mateplus text-white text-xs font-semibold px-2.5 py-0.5 shadow-sm">
+                  <Badge className="bg-role-mateplus text-white text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 shadow-sm">
                     <Crown className="w-3 h-3 mr-1 inline" /> Mate+
                   </Badge>
                 )}
                 {userProfile?.roleId === 'admin' && (
-                  <Badge variant="destructive" className="text-xs font-semibold px-2.5 py-0.5">
+                  <Badge variant="destructive" className="text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5">
                     <Shield className="w-3 h-3 mr-1 inline" /> Admin
                   </Badge>
                 )}
                 <Link href="/profile" className="flex items-center gap-2 hover:opacity-85 transition-opacity">
-                  <Avatar className="h-8 w-8 border border-border">
+                  <Avatar className="h-7 w-7 sm:h-8 sm:w-8 border border-border">
                     {userProfile?.photoURL && <AvatarImage src={userProfile.photoURL} alt={userProfile.name} />}
-                    <AvatarFallback className="text-xs font-semibold">
+                    <AvatarFallback className="text-[10px] sm:text-xs font-semibold">
                       {userProfile?.name ? getInitials(userProfile.name) : 'U'}
                     </AvatarFallback>
                   </Avatar>
                 </Link>
               </div>
             ) : (
-              <div className="flex items-center gap-2">
-                <Button variant="ghost" size="sm" asChild className="text-xs h-8">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <Button variant="ghost" size="sm" asChild className="text-xs h-7 sm:h-8 px-2 sm:px-3">
                   <Link href="/login">{t('login')}</Link>
                 </Button>
-                <Button size="sm" asChild className="text-xs h-8 font-semibold">
+                <Button size="sm" asChild className="text-xs h-7 sm:h-8 px-2 sm:px-3 font-semibold">
                   <Link href="/register">{t('register')}</Link>
                 </Button>
               </div>
             )}
           </div>
         </header>
-        <main className="flex-1">
+        <div className="flex-1 w-full min-w-0 max-w-full overflow-x-hidden">
           {children}
-        </main>
-        <footer className="p-6 border-t">
-          <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center text-center text-sm text-muted-foreground gap-4">
+        </div>
+        <footer className="p-4 sm:p-6 border-t w-full min-w-0">
+          <div className="w-full max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-center text-xs sm:text-sm text-muted-foreground gap-4">
             <p>&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>
              <div className="animated-pill">
               <div className="animated-pill-content">
-                <Button variant="outline" size="sm" asChild className="rounded-full">
+                <Button variant="outline" size="sm" asChild className="rounded-full h-8 text-xs">
                   <a href="https://gkdev.org" target="_blank" rel="noopener noreferrer">
                     <AnimatedCodeIcon />
                     {t('developedBy')}
@@ -264,10 +264,10 @@ function MainAppContent({ children }: { children: React.ReactNode }) {
                 </Button>
               </div>
             </div>
-            <div className="flex items-center gap-4">
-              <Link href="/faq" className="hover:text-primary">{t('faq')}</Link>
-              <Link href="/privacy" className="hover:text-primary">{t('privacyPolicy')}</Link>
-              <Link href="/terms" className="hover:text-primary">{t('termsOfUse')}</Link>
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs">
+              <Link href="/faq" className="hover:text-primary transition-colors">{t('faq')}</Link>
+              <Link href="/privacy" className="hover:text-primary transition-colors">{t('privacyPolicy')}</Link>
+              <Link href="/terms" className="hover:text-primary transition-colors">{t('termsOfUse')}</Link>
             </div>
           </div>
         </footer>

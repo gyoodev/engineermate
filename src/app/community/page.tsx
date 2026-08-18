@@ -487,19 +487,19 @@ function CommunityPageContent() {
   const parentCategory = selectedCategory?.parentId ? allCategoriesById.get(selectedCategory.parentId) : null;
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-7xl">
+    <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-6 sm:space-y-8">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 sm:pb-6 border-b">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
             <Badge className="bg-primary/15 text-primary border-primary/30 font-semibold text-xs px-2.5 py-0.5">
               <Users className="w-3.5 h-3.5 mr-1 inline" /> Engineering Forum
             </Badge>
           </div>
-          <PageHeaderTitle className="text-3xl font-bold tracking-tight">
+          <PageHeaderTitle className="text-xl sm:text-3xl font-bold tracking-tight">
             {t('title') || 'EngineerMate Community'}
           </PageHeaderTitle>
-          <PageHeaderDescription className="text-base text-muted-foreground mt-1">
+          <PageHeaderDescription className="text-xs sm:text-sm text-muted-foreground">
             {t('description') || 'Collaborate with fellow engineers, troubleshoot hardware & software issues, and share solutions.'}
           </PageHeaderDescription>
         </div>
@@ -507,11 +507,11 @@ function CommunityPageContent() {
         {user ? (
           <Dialog open={openNewThread} onOpenChange={setOpenNewThread}>
             <DialogTrigger asChild>
-              <Button size="lg" className="font-semibold gap-2 shadow-lg" disabled={!categories || categories.length === 0}>
+              <Button size="sm" className="font-semibold gap-1.5 shadow-md h-9 text-xs" disabled={!categories || categories.length === 0}>
                 <Plus className="w-4 h-4" /> {t('startDiscussion')}
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-lg">
+            <DialogContent className="max-w-lg w-[95vw] max-h-[85vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle>{t('startDiscussion')}</DialogTitle>
                 <DialogDescription>{t('startDiscussionDescription')}</DialogDescription>

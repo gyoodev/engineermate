@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { PageHeader, PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
+import { PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
 import { useTranslation } from '@/hooks/use-translation';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -49,9 +49,9 @@ const UTILITIES: MaintenanceItem[] = [
 
 export default function MaintenancePage() {
   const { t } = useTranslation('maintenance');
-  const mainContainerRef = useRef(null);
-  const headerRef = useRef(null);
-  const gridRef = useRef(null);
+  const mainContainerRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -71,30 +71,34 @@ export default function MaintenancePage() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.to(mainContainerRef.current, { autoAlpha: 1, duration: 0.4 });
-      gsap.from(headerRef.current, {
-        duration: 0.6,
-        y: 20,
-        autoAlpha: 0,
-        ease: 'power3.out',
-      });
+      if (mainContainerRef.current) {
+        gsap.to(mainContainerRef.current, { autoAlpha: 1, duration: 0.4 });
+      }
+      if (headerRef.current) {
+        gsap.from(headerRef.current, {
+          duration: 0.6,
+          y: 20,
+          autoAlpha: 0,
+          ease: 'power3.out',
+        });
+      }
     }, mainContainerRef);
     return () => ctx.revert();
   }, []);
 
   return (
-    <div ref={mainContainerRef} className="container mx-auto px-4 py-8 max-w-7xl opacity-0 space-y-8">
+    <div ref={mainContainerRef} className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 opacity-0 space-y-6 sm:space-y-8">
       <div ref={headerRef} className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b">
-        <div>
-          <div className="flex items-center gap-2 mb-1.5">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
             <Badge className="bg-primary/15 text-primary border-primary/30 text-xs font-semibold px-2.5 py-0.5">
               <Wrench className="w-3.5 h-3.5 mr-1 inline" /> Reliability &amp; Maintenance
             </Badge>
           </div>
-          <PageHeaderTitle className="text-3xl font-bold tracking-tight">
+          <PageHeaderTitle className="text-xl sm:text-3xl font-bold tracking-tight">
             {t('title') || 'Maintenance Utilities & Sizing'}
           </PageHeaderTitle>
-          <PageHeaderDescription className="text-xs text-muted-foreground mt-0.5">
+          <PageHeaderDescription className="text-xs text-muted-foreground">
             {t('description') || 'Essential utilities for mechanical transmission, bearing lifespan, pump flow, and thermal expansion.'}
           </PageHeaderDescription>
         </div>
@@ -105,57 +109,59 @@ export default function MaintenancePage() {
             placeholder="Search maintenance utilities..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 h-10 text-xs rounded-full bg-card/60"
+            className="pl-9 h-9 text-xs rounded-full bg-card/60 w-full"
           />
         </div>
       </div>
 
       {/* Category Pills */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
-        {[
-          { id: 'all', label: 'All Utilities' },
-          { id: 'mechanical', label: '⚙️ Mechanical & Drives' },
-          { id: 'fluids', label: '💧 Fluids & Pumps' },
-          { id: 'assets', label: '🗄️ Assets & Records' },
-        ].map((cat) => (
-          <Button
-            key={cat.id}
-            variant={selectedCategory === cat.id ? "default" : "outline"}
-            size="sm"
-            onClick={() => setSelectedCategory(cat.id)}
-            className="rounded-full text-xs font-medium px-4 h-8 whitespace-nowrap"
-          >
-            {cat.label}
-          </Button>
-        ))}
+      <div className="w-full overflow-x-auto pb-1 -mx-1 px-1">
+        <div className="flex items-center gap-1.5 min-w-max">
+          {[
+            { id: 'all', label: 'All Utilities' },
+            { id: 'mechanical', label: '⚙️ Mechanical & Drives' },
+            { id: 'fluids', label: '💧 Hydraulics & Pumps' },
+            { id: 'assets', label: '📦 Asset Database' },
+          ].map((cat) => (
+            <Button
+              key={cat.id}
+              variant={selectedCategory === cat.id ? "default" : "outline"}
+              size="sm"
+              onClick={() => setSelectedCategory(cat.id)}
+              className="rounded-full text-xs font-medium px-3.5 h-7 sm:h-8 whitespace-nowrap"
+            >
+              {cat.label}
+            </Button>
+          ))}
+        </div>
       </div>
 
       {/* Grid */}
-      <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
         {filteredUtilities.map((util) => {
           const Icon = util.icon;
           return (
             <Link href={util.href} key={util.id} className="flex group">
               <Card className="glass-card card-top-accent w-full flex flex-col justify-between cursor-pointer border hover:border-primary/60 transition-all duration-300">
-                <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="p-3 rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 shadow-sm">
-                      <Icon className="w-6 h-6" />
+                <CardHeader className="p-4 sm:p-6 pb-2 sm:pb-3">
+                  <div className="flex items-start justify-between mb-2 sm:mb-3">
+                    <div className="p-2.5 sm:p-3 rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 shadow-sm">
+                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <Badge variant="secondary" className="text-[10px] font-medium font-mono">
                       {util.tag}
                     </Badge>
                   </div>
-                  <CardTitle className="text-base font-semibold group-hover:text-primary transition-colors">
+                  <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-primary transition-colors line-clamp-1">
                     {util.name}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="flex-grow pb-4">
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                <CardContent className="flex-grow p-4 sm:p-6 pt-0 pb-3 sm:pb-4">
+                  <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-3">
                     {util.description}
                   </p>
                 </CardContent>
-                <div className="px-6 pb-4 pt-0 flex items-center text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
+                <div className="px-4 sm:px-6 pb-3 sm:pb-4 pt-0 flex items-center text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
                   Launch Utility <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </div>
               </Card>
@@ -165,9 +171,9 @@ export default function MaintenancePage() {
       </div>
 
       {filteredUtilities.length === 0 && (
-        <div className="text-center py-16 text-muted-foreground glass-panel rounded-2xl">
-          <Search className="w-10 h-10 mx-auto mb-3 opacity-40 text-primary" />
-          <p className="font-semibold text-foreground">No utilities found</p>
+        <div className="text-center py-12 text-muted-foreground glass-panel rounded-2xl">
+          <Search className="w-8 h-8 mx-auto mb-2 opacity-40 text-primary" />
+          <p className="font-semibold text-sm text-foreground">No utilities found</p>
           <p className="text-xs mt-1">Try adjusting your search query or selected category.</p>
         </div>
       )}

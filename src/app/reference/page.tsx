@@ -356,26 +356,26 @@ export default function ReferencePage() {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto px-4 py-16 flex justify-center items-center">
+      <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 py-16 flex justify-center items-center">
         <Loader2 className="animate-spin h-10 w-10 text-primary" />
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl space-y-8">
+    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-6 sm:space-y-8">
       {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b">
-        <div>
-          <div className="flex items-center gap-2 mb-1.5">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
             <Badge className="bg-primary/15 text-primary border-primary/30 text-xs font-semibold px-2.5 py-0.5">
               <Library className="w-3.5 h-3.5 mr-1 inline" /> Standards &amp; Datasheets
             </Badge>
           </div>
-          <PageHeaderTitle className="text-3xl font-bold tracking-tight">
+          <PageHeaderTitle className="text-xl sm:text-3xl font-bold tracking-tight">
             {t('title') || 'Engineering Reference Library'}
           </PageHeaderTitle>
-          <PageHeaderDescription className="text-xs text-muted-foreground mt-0.5">
+          <PageHeaderDescription className="text-xs text-muted-foreground">
             {t('description') || 'Standard wiring tables, IP ratings, bolt torque specifications, and technical reference guides.'}
           </PageHeaderDescription>
         </div>
@@ -383,7 +383,7 @@ export default function ReferencePage() {
         <div className="flex flex-wrap items-center gap-2">
           <Dialog open={isRequestOpen} onOpenChange={setIsRequestOpen}>
             <DialogTrigger asChild>
-              <Button variant="outline" size="sm" className="text-xs h-9 gap-1.5 rounded-full">
+              <Button variant="outline" size="sm" className="text-xs h-8 sm:h-9 gap-1.5 rounded-full flex-1 sm:flex-none">
                 <HelpCircle className="w-3.5 h-3.5" /> {t('requestButton') || 'Request Standard'}
               </Button>
             </DialogTrigger>
@@ -392,7 +392,7 @@ export default function ReferencePage() {
 
           <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
             <DialogTrigger asChild>
-              <Button size="sm" className="text-xs h-9 gap-1.5 rounded-full shadow-sm font-semibold">
+              <Button size="sm" className="text-xs h-8 sm:h-9 gap-1.5 rounded-full shadow-sm font-semibold flex-1 sm:flex-none">
                 <FileUp className="w-3.5 h-3.5" /> {t('uploadButton') || 'Contribute Doc'}
               </Button>
             </DialogTrigger>
@@ -403,9 +403,9 @@ export default function ReferencePage() {
 
       {/* Main Tabs Layout */}
       {sections && sections.length > 0 ? (
-        <Tabs defaultValue={sections[0].id} className="w-full space-y-6">
-          <div className="overflow-x-auto pb-2">
-            <TabsList className="flex w-max sm:w-full h-auto p-1.5 bg-muted/60 rounded-2xl gap-1">
+        <Tabs defaultValue={sections[0].id} className="w-full space-y-4 sm:space-y-6">
+          <div className="w-full overflow-x-auto pb-2 -mx-1 px-1">
+            <TabsList className="flex w-max min-w-full sm:w-full h-auto p-1.5 bg-muted/60 rounded-2xl gap-1">
               {sections.map((section: any) => {
                 const Icon = (LucideIcons as any)[section.icon] || FileText;
                 const name = getI18nText(section.name, lang);
@@ -413,9 +413,9 @@ export default function ReferencePage() {
                   <TabsTrigger
                     key={section.id}
                     value={section.id}
-                    className="flex items-center gap-2 py-2 px-3.5 text-xs font-semibold rounded-xl whitespace-nowrap data-[state=active]:shadow-sm"
+                    className="flex items-center gap-2 py-2 px-3 sm:px-3.5 text-xs font-semibold rounded-xl whitespace-nowrap data-[state=active]:shadow-sm"
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     <span>{name}</span>
                   </TabsTrigger>
                 );

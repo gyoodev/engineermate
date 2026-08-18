@@ -162,16 +162,16 @@ function SubscriptionPageContent() {
     : null;
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl space-y-12">
+    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12 space-y-8 sm:space-y-12">
       {/* Header Banner */}
-      <div className="text-center max-w-3xl mx-auto space-y-4 pt-2">
+      <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 pt-2">
         <Badge className="bg-role-mateplus text-white font-semibold text-xs px-3 py-1 shadow-md gap-1.5 mb-1">
           <Crown className="w-3.5 h-3.5 fill-current" /> Simple, Transparent Pricing
         </Badge>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-headline tracking-tight text-foreground">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold font-headline tracking-tight text-foreground">
           Elevate Your Engineering Workflow
         </h1>
-        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+        <p className="text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
           Gain unrestricted access to all 12 AI-powered diagnostics, physical simulation solvers, priority peer reviews, and audit-ready report generation.
         </p>
       </div>

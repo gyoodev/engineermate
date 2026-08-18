@@ -267,19 +267,19 @@ export default function EquipmentPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-6">
       <PageHeader>
         <PageHeaderTitle>
-          <Database className="w-8 h-8 mr-2 inline-block" />
-          {t('title')}
+          <Database className="w-6 h-6 sm:w-8 sm:h-8 mr-2 inline-block text-primary" />
+          {t('title') || 'Equipment & Plant Database'}
         </PageHeaderTitle>
-        <PageHeaderDescription>{t('description')}</PageHeaderDescription>
+        <PageHeaderDescription>{t('description') || 'Log and manage plant machinery, maintenance schedules, and replacement parts.'}</PageHeaderDescription>
       </PageHeader>
       
       {isLoading ? (
-        <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>
+        <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8 text-primary" /></div>
       ) : !user ? (
-        <Alert variant="destructive">
+        <Alert variant="destructive" className="glass-panel">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>{t('loginRequired.title')}</AlertTitle>
           <AlertDescription>
@@ -292,29 +292,29 @@ export default function EquipmentPage() {
       ) : (
         <>
         <Dialog open={!!selectedEquipment && !openAdd} onOpenChange={(isOpen) => { if(!isOpen) setSelectedEquipment(null) }}>
-          <DialogContent className="max-w-2xl">
+          <DialogContent className="max-w-2xl w-[95vw] max-h-[85vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{selectedEquipment?.name}</DialogTitle>
-              <DialogDescription>ID: {selectedEquipment?.id}</DialogDescription>
+              <DialogDescription className="text-xs">ID: {selectedEquipment?.id}</DialogDescription>
             </DialogHeader>
-            <div className="space-y-4 max-h-[70vh] overflow-y-auto p-1 pr-4">
+            <div className="space-y-4 max-h-[60vh] overflow-y-auto p-1 pr-2">
               {Object.entries(selectedEquipment || {}).map(([key, value]) => (
                 key !== 'id' && value && <div key={key}>
-                  <h4 className="font-semibold capitalize text-sm text-muted-foreground">{key.replace(/([A-Z])/g, ' $1')}</h4>
-                  <p>{value.toString()}</p>
+                  <h4 className="font-semibold capitalize text-xs text-muted-foreground">{key.replace(/([A-Z])/g, ' $1')}</h4>
+                  <p className="text-xs text-foreground mt-0.5">{value.toString()}</p>
                 </div>
               ))}
-              <div className="flex items-center space-x-2 pt-4">
+              <div className="flex items-center space-x-2 pt-2">
                   <Switch id="maintenance-alerts" />
-                  <Label htmlFor="maintenance-alerts">{t('detailsDialog.maintenanceAlerts')}</Label>
+                  <Label htmlFor="maintenance-alerts" className="text-xs">{t('detailsDialog.maintenanceAlerts')}</Label>
               </div>
             </div>
-            <div className="flex justify-end gap-2 mt-4">
-                <Button variant="destructive" onClick={() => handleDelete(selectedEquipment!.id)} disabled={isDeleting}>
-                  {isDeleting ? <Loader2 className="animate-spin"/> : <Trash2/>} {t('detailsDialog.delete')}
+            <div className="flex justify-end gap-2 mt-4 pt-2 border-t">
+                <Button variant="destructive" size="sm" onClick={() => handleDelete(selectedEquipment!.id)} disabled={isDeleting} className="text-xs">
+                  {isDeleting ? <Loader2 className="animate-spin w-3.5 h-3.5 mr-1"/> : <Trash2 className="w-3.5 h-3.5 mr-1"/>} {t('detailsDialog.delete')}
                 </Button>
-                <Button variant="outline" onClick={() => { setOpenAdd(true); }}>
-                  <Edit /> {t('detailsDialog.edit')}
+                <Button variant="outline" size="sm" onClick={() => { setOpenAdd(true); }} className="text-xs">
+                  <Edit className="w-3.5 h-3.5 mr-1"/> {t('detailsDialog.edit')}
                 </Button>
             </div>
           </DialogContent>
@@ -323,15 +323,15 @@ export default function EquipmentPage() {
         <Card className="glass-card card-top-accent">
           <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4">
             <div>
-              <CardTitle className="text-xl">{t('allEquipment') || 'Plant Assets & Machinery'}</CardTitle>
+              <CardTitle className="text-lg sm:text-xl">{t('allEquipment') || 'Plant Assets & Machinery'}</CardTitle>
               <CardDescription className="text-xs">{t('allEquipmentDescription') || 'Logged industrial assets and maintenance registers.'}</CardDescription>
             </div>
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <Dialog open={openScan} onOpenChange={setOpenScan}>
                 <DialogTrigger asChild>
-                   <Button variant="outline" size="sm" className="text-xs h-8 gap-1.5"><QrCode className="w-3.5 h-3.5" /> {t('scanQr')}</Button>
+                   <Button variant="outline" size="sm" className="text-xs h-8 gap-1.5 flex-1 sm:flex-none"><QrCode className="w-3.5 h-3.5" /> {t('scanQr')}</Button>
                 </DialogTrigger>
-                <DialogContent>
+                <DialogContent className="max-w-md w-[95vw]">
                   <DialogHeader><DialogTitle>{t('barcodeScanner.title')}</DialogTitle></DialogHeader>
                   <BarcodeScanner onScan={handleScanAdd} />
                 </DialogContent>
@@ -339,7 +339,7 @@ export default function EquipmentPage() {
 
               <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                      <Button variant="outline" size="sm" className="text-xs h-8 gap-1.5"><FileText className="w-3.5 h-3.5" /> {t('generateReport')}</Button>
+                      <Button variant="outline" size="sm" className="text-xs h-8 gap-1.5 flex-1 sm:flex-none"><FileText className="w-3.5 h-3.5" /> {t('generateReport')}</Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
                       <DropdownMenuItem onClick={exportJSON}><FileText className="mr-2 h-4 w-4"/>{t('reports.json')}</DropdownMenuItem>
@@ -351,12 +351,12 @@ export default function EquipmentPage() {
 
               <Dialog open={openAdd} onOpenChange={(isOpen) => { if(!isOpen) setSelectedEquipment(null); setOpenAdd(isOpen); }}>
                 <DialogTrigger asChild>
-                  <Button size="sm" onClick={() => setOpenAdd(true)} className="text-xs h-8 gap-1.5 font-semibold"><PlusCircle className="w-3.5 h-3.5" /> {t('addEquipment')}</Button>
+                  <Button size="sm" onClick={() => setOpenAdd(true)} className="text-xs h-8 gap-1.5 font-semibold flex-1 sm:flex-none"><PlusCircle className="w-3.5 h-3.5" /> {t('addEquipment')}</Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-3xl">
+                <DialogContent className="max-w-3xl w-[95vw] max-h-[85vh] overflow-y-auto">
                   <DialogHeader>
                     <DialogTitle>{selectedEquipment?.id ? t('form.editTitle') : t('form.addTitle')}</DialogTitle>
-                    <DialogDescription>{t('form.description')}</DialogDescription>
+                    <DialogDescription className="text-xs">{t('form.description')}</DialogDescription>
                   </DialogHeader>
                   <EquipmentForm equipment={selectedEquipment} onFormSubmit={handleFormSubmit}/>
                 </DialogContent>
@@ -365,32 +365,58 @@ export default function EquipmentPage() {
           </CardHeader>
           <CardContent className="pt-0">
             {equipmentData && equipmentData.length > 0 ? (
-              <div className="overflow-x-auto w-full">
-                <Table>
-                  <TableHeader>
-                    <TableRow className="text-xs">
-                      <TableHead>{t('table.name')}</TableHead>
-                      <TableHead>{t('table.type')}</TableHead>
-                      <TableHead>{t('table.manufacturer')}</TableHead>
-                      <TableHead>{t('table.model')}</TableHead>
-                      <TableHead className="text-right">{t('table.actions')}</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody className="text-xs">
-                    {equipmentData.map((item) => (
-                      <TableRow key={item.id} className="hover:bg-muted/40">
-                        <TableCell className="font-semibold text-foreground">{item.name}</TableCell>
-                        <TableCell className="text-muted-foreground">{item.type}</TableCell>
-                        <TableCell className="text-muted-foreground">{item.manufacturer}</TableCell>
-                        <TableCell className="text-muted-foreground">{item.model}</TableCell>
-                        <TableCell className="text-right">
-                          <Button variant="ghost" size="sm" className="h-7 text-xs text-primary" onClick={() => setSelectedEquipment(item)}>{t('details')}</Button>
-                        </TableCell>
+              <>
+                {/* Mobile Equipment Cards (block sm:hidden) */}
+                <div className="block sm:hidden space-y-3">
+                  {equipmentData.map((item) => (
+                    <div key={item.id} className="glass-panel p-3.5 rounded-xl border space-y-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="font-semibold text-xs text-foreground">{item.name}</p>
+                          <p className="text-[11px] text-muted-foreground">{item.type || 'Standard Asset'}</p>
+                        </div>
+                        <Button variant="ghost" size="sm" className="h-7 text-xs text-primary px-2" onClick={() => setSelectedEquipment(item)}>
+                          {t('details')}
+                        </Button>
+                      </div>
+                      {(item.manufacturer || item.model) && (
+                        <div className="flex items-center gap-3 text-[10px] text-muted-foreground pt-1 border-t border-border/50">
+                          {item.manufacturer && <span>Mfr: {item.manufacturer}</span>}
+                          {item.model && <span>Model: {item.model}</span>}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Table (hidden sm:block) */}
+                <div className="hidden sm:block overflow-x-auto w-full">
+                  <Table className="w-full min-w-[620px]">
+                    <TableHeader>
+                      <TableRow className="text-xs">
+                        <TableHead>{t('table.name')}</TableHead>
+                        <TableHead>{t('table.type')}</TableHead>
+                        <TableHead>{t('table.manufacturer')}</TableHead>
+                        <TableHead>{t('table.model')}</TableHead>
+                        <TableHead className="text-right">{t('table.actions')}</TableHead>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
+                    </TableHeader>
+                    <TableBody className="text-xs">
+                      {equipmentData.map((item) => (
+                        <TableRow key={item.id} className="hover:bg-muted/40">
+                          <TableCell className="font-semibold text-foreground">{item.name}</TableCell>
+                          <TableCell className="text-muted-foreground">{item.type}</TableCell>
+                          <TableCell className="text-muted-foreground">{item.manufacturer}</TableCell>
+                          <TableCell className="text-muted-foreground">{item.model}</TableCell>
+                          <TableCell className="text-right">
+                            <Button variant="ghost" size="sm" className="h-7 text-xs text-primary" onClick={() => setSelectedEquipment(item)}>{t('details')}</Button>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </>
             ) : (
                <Alert className="glass-panel">
                 <Info className="h-4 w-4" />

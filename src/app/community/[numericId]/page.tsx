@@ -546,7 +546,7 @@ export default function ThreadDetailPage() {
 
   if (threadLoading) {
     return (
-      <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
+      <div className="w-full max-w-4xl mx-auto px-3 sm:px-6 py-8 flex justify-center items-center h-96">
         <Loader2 className="animate-spin h-10 w-10 text-primary" />
       </div>
     );
@@ -554,7 +554,7 @@ export default function ThreadDetailPage() {
 
   if (!liveThread) {
     return (
-      <div className="container mx-auto px-4 py-8 text-center max-w-lg">
+      <div className="w-full max-w-lg mx-auto px-3 sm:px-6 py-8 text-center">
         <AlertTriangle className="w-12 h-12 text-primary mx-auto mb-3" />
         <h2 className="text-xl font-bold">{t('thread.threadNotFound')}</h2>
         <Button asChild className="mt-4">
@@ -565,9 +565,9 @@ export default function ThreadDetailPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-6">
       {/* Navigation Breadcrumb */}
-      <Breadcrumb className="mb-4">
+      <Breadcrumb className="mb-2">
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
