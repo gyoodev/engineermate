@@ -338,8 +338,37 @@ export default function AdminOverviewPage() {
           </Button>
         </CardHeader>
         <CardContent className="pt-0">
-          <div className="overflow-x-auto w-full">
-            <Table>
+          {/* Mobile Recent Transactions (block sm:hidden) */}
+          <div className="block sm:hidden space-y-3">
+            {paymentsLoading ? (
+              <div className="flex justify-center items-center py-6">
+                <Loader2 className="animate-spin h-5 w-5 text-primary" />
+              </div>
+            ) : recentPayments && recentPayments.length > 0 ? (
+              recentPayments.map((payment: any) => (
+                <div key={payment.id} className="glass-panel p-3 rounded-xl border space-y-1.5 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-foreground truncate max-w-[160px]">{payment.email || payment.userId}</span>
+                    <span className="font-bold text-primary font-headline">
+                      ${(payment.amount / 100).toFixed(2)} {payment.currency?.toUpperCase() || 'USD'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between pt-1 border-t border-border/50 text-[10px] text-muted-foreground">
+                    <Badge variant="outline" className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[9px] uppercase font-bold">
+                      {payment.status || 'succeeded'}
+                    </Badge>
+                    <span>{payment.createdDate ? new Date(payment.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}</span>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <p className="text-center py-6 text-xs text-muted-foreground font-body">No payment records found.</p>
+            )}
+          </div>
+
+          {/* Desktop Table (hidden sm:block) */}
+          <div className="hidden sm:block overflow-x-auto w-full">
+            <Table className="w-full min-w-[580px]">
               <TableHeader>
                 <TableRow className="text-xs">
                   <TableHead>Transaction ID</TableHead>

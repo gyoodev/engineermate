@@ -89,14 +89,61 @@ export default function AdminRequestsPage() {
           </div>
         ) : (
           <>
-            <div className="overflow-x-auto w-full">
-              <Table>
+            {/* Mobile Cards (block sm:hidden) */}
+            <div className="block sm:hidden space-y-3">
+              {requests && requests.length > 0 ? (
+                requests.map((req) => (
+                  <div key={req.id} className="glass-panel p-3.5 rounded-xl border space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-semibold text-xs text-foreground leading-snug">{req.topic}</p>
+                      <Badge variant={statusVariantMap[req.status] || 'secondary'} className="text-[9px] uppercase">
+                        {req.status}
+                      </Badge>
+                    </div>
+                    <div className="flex items-center justify-between text-xs pt-1 border-t border-border/50">
+                      <UserCell userId={req.userId} />
+                      <div className="flex items-center gap-1.5">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setSelectedRequest(req)}
+                          className="h-7 text-xs px-2"
+                        >
+                          <Eye className="w-3.5 h-3.5 mr-1" /> View
+                        </Button>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-7 w-7">
+                              <MoreHorizontal className="w-4 h-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem onClick={() => handleStatusChange(req.id, 'resolved')}>
+                              <CheckCircle className="mr-2 h-3.5 w-3.5 text-emerald-500" /> Mark Resolved
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleStatusChange(req.id, 'rejected')} className="text-destructive">
+                              <XCircle className="mr-2 h-3.5 w-3.5" /> Mark Rejected
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <p className="text-center py-6 text-xs text-muted-foreground">No requests found.</p>
+              )}
+            </div>
+
+            {/* Desktop Table (hidden sm:block) */}
+            <div className="hidden sm:block overflow-x-auto w-full">
+              <Table className="w-full min-w-[620px]">
                 <TableHeader>
                   <TableRow className="text-xs">
-                    <TableHead>{t('requests.table.topic') || 'Topic / Standard'}</TableHead>
-                    <TableHead>{t('requests.table.user') || 'Requester'}</TableHead>
-                    <TableHead>{t('requests.table.date') || 'Date'}</TableHead>
-                    <TableHead>{t('requests.table.status') || 'Status'}</TableHead>
+                    <TableHead>Topic / Standard</TableHead>
+                    <TableHead>Requester</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>

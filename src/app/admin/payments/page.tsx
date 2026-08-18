@@ -462,8 +462,52 @@ export default function AdminPaymentsPage() {
             </Alert>
           )}
 
-          <div className="overflow-x-auto w-full">
-            <Table>
+          {/* Mobile Payment Cards View (block sm:hidden) */}
+          <div className="block sm:hidden space-y-3">
+            {paymentsLoading ? (
+              <div className="flex justify-center items-center py-10">
+                <Loader2 className="animate-spin h-6 w-6 text-primary" />
+              </div>
+            ) : filteredPayments && filteredPayments.length > 0 ? (
+              filteredPayments.map((p: any) => (
+                <div key={p.id} className="glass-panel p-3.5 rounded-xl border space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <UserCell userId={p.userId} fallbackEmail={p.email} />
+                    <span className="font-bold text-sm text-foreground font-headline">
+                      {formatAmount(p.amount, p.currency)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs pt-1 border-t border-border/50">
+                    <div className="flex items-center gap-1.5">
+                      <Badge
+                        variant="outline"
+                        className={
+                          p.status === 'succeeded'
+                            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[9px] uppercase font-bold'
+                            : p.status === 'pending'
+                            ? 'bg-amber-500/15 text-amber-600 border-amber-500/30 text-[9px] uppercase'
+                            : 'bg-destructive/15 text-destructive border-destructive/30 text-[9px] uppercase'
+                        }
+                      >
+                        {p.status}
+                      </Badge>
+                      <span className="text-[11px] text-muted-foreground capitalize">{p.gateway || 'paypal'}</span>
+                    </div>
+                    <span className="text-[10px] text-muted-foreground">
+                      {p.createdDate ? new Date(p.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}
+                    </span>
+                  </div>
+                  <p className="text-[10px] font-mono text-muted-foreground truncate">ID: {p.id}</p>
+                </div>
+              ))
+            ) : (
+              <p className="text-center py-8 text-xs text-muted-foreground">No payment records found.</p>
+            )}
+          </div>
+
+          {/* Desktop Table View (hidden sm:block) */}
+          <div className="hidden sm:block overflow-x-auto w-full">
+            <Table className="w-full min-w-[680px]">
               <TableHeader>
                 <TableRow className="text-xs">
                   <TableHead>Customer / User</TableHead>

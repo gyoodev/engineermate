@@ -338,97 +338,131 @@ function ThreadManager() {
             <Loader2 className="animate-spin h-8 w-8 text-primary" />
           </div>
         ) : (
-          <div className="overflow-x-auto w-full">
-            <Table>
-              <TableHeader>
-                <TableRow className="text-xs">
-                  <TableHead>Discussion Topic</TableHead>
-                  <TableHead>Author</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead>Comments</TableHead>
-                  <TableHead>Created Date</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody className="text-xs">
-                {threads && threads.length > 0 ? (
-                  threads.map((thread) => (
-                    <TableRow key={thread.id} className="hover:bg-muted/40">
-                      <TableCell className="font-medium max-w-[200px] truncate">{thread.title}</TableCell>
-                      <TableCell>
-                        <AuthorCell authorId={thread.authorId} />
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant="secondary" className="text-[10px]">
-                          {categoriesById[thread.categoryId] || t('community.unknownCategory') || 'General'}
-                        </Badge>
-                      </TableCell>
-                      <TableCell>
-                        <span className="flex items-center gap-1 text-muted-foreground">
-                          <MessageSquare className="w-3.5 h-3.5" /> {thread.commentCount || 0}
+          <>
+            {/* Mobile Thread Cards (block sm:hidden) */}
+            <div className="block sm:hidden space-y-3">
+              {threads && threads.length > 0 ? (
+                threads.map((thread) => (
+                  <div key={thread.id} className="glass-panel p-3.5 rounded-xl border space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-semibold text-xs text-foreground leading-snug line-clamp-2">{thread.title}</p>
+                      <Badge variant="secondary" className="text-[9px] flex-shrink-0">
+                        {categoriesById[thread.categoryId] || 'General'}
+                      </Badge>
+                    </div>
+                    <div className="flex items-center justify-between text-xs pt-1 border-t border-border/50">
+                      <AuthorCell authorId={thread.authorId} />
+                      <div className="flex items-center gap-2">
+                        <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                          <MessageSquare className="w-3 h-3" /> {thread.commentCount || 0}
                         </span>
-                      </TableCell>
-                      <TableCell className="text-muted-foreground">
-                        {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : '-'}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-7 w-7">
-                              <MoreHorizontal className="w-4 h-4" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            <DropdownMenuItem asChild>
-                              <Link href={`/community/${thread.numericId}`} target="_blank">
-                                <Eye className="w-3.5 h-3.5 mr-2" /> View Discussion
-                              </Link>
-                            </DropdownMenuItem>
-                            <DropdownMenuSeparator />
-                            <AlertDialog>
-                              <AlertDialogTrigger asChild>
-                                <Button
-                                  variant="ghost"
-                                  className="w-full justify-start text-xs font-normal text-destructive hover:text-destructive px-2 py-1.5"
-                                  disabled={isDeleting}
-                                >
-                                  <Trash2 className="w-3.5 h-3.5 mr-2" /> Delete Thread
-                                </Button>
-                              </AlertDialogTrigger>
-                              <AlertDialogContent className="max-w-md w-[95vw]">
-                                <AlertDialogHeader>
-                                  <AlertDialogTitle>Delete Discussion Thread</AlertDialogTitle>
-                                  <AlertDialogDescription>
-                                    Are you sure you want to delete this thread? This action cannot be undone.
-                                  </AlertDialogDescription>
-                                </AlertDialogHeader>
-                                <AlertDialogFooter>
-                                  <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                  <AlertDialogAction
-                                    onClick={() => handleDeleteThread(thread.id)}
+                        <Button variant="ghost" size="sm" asChild className="h-7 text-xs px-2">
+                          <Link href={`/community/${thread.numericId}`} target="_blank">
+                            <Eye className="w-3.5 h-3.5 mr-1" /> View
+                          </Link>
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <p className="text-center py-6 text-xs text-muted-foreground">No threads found.</p>
+              )}
+            </div>
+
+            {/* Desktop Table (hidden sm:block) */}
+            <div className="hidden sm:block overflow-x-auto w-full">
+              <Table className="w-full min-w-[650px]">
+                <TableHeader>
+                  <TableRow className="text-xs">
+                    <TableHead>Discussion Topic</TableHead>
+                    <TableHead>Author</TableHead>
+                    <TableHead>Category</TableHead>
+                    <TableHead>Comments</TableHead>
+                    <TableHead>Created Date</TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody className="text-xs">
+                  {threads && threads.length > 0 ? (
+                    threads.map((thread) => (
+                      <TableRow key={thread.id} className="hover:bg-muted/40">
+                        <TableCell className="font-medium max-w-[200px] truncate">{thread.title}</TableCell>
+                        <TableCell>
+                          <AuthorCell authorId={thread.authorId} />
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant="secondary" className="text-[10px]">
+                            {categoriesById[thread.categoryId] || t('community.unknownCategory') || 'General'}
+                          </Badge>
+                        </TableCell>
+                        <TableCell>
+                          <span className="flex items-center gap-1 text-muted-foreground">
+                            <MessageSquare className="w-3.5 h-3.5" /> {thread.commentCount || 0}
+                          </span>
+                        </TableCell>
+                        <TableCell className="text-muted-foreground">
+                          {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : '-'}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" size="icon" className="h-7 w-7">
+                                <MoreHorizontal className="w-4 h-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem asChild>
+                                <Link href={`/community/${thread.numericId}`} target="_blank">
+                                  <Eye className="w-3.5 h-3.5 mr-2" /> View Discussion
+                                </Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuSeparator />
+                              <AlertDialog>
+                                <AlertDialogTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    className="w-full justify-start text-xs font-normal text-destructive hover:text-destructive px-2 py-1.5"
                                     disabled={isDeleting}
-                                    className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                                   >
-                                    {isDeleting ? <Loader2 className="animate-spin w-4 h-4 mr-1" /> : 'Delete'}
-                                  </AlertDialogAction>
-                                </AlertDialogFooter>
-                              </AlertDialogContent>
-                            </AlertDialog>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
+                                    <Trash2 className="w-3.5 h-3.5 mr-2" /> Delete Thread
+                                  </Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent className="max-w-md w-[95vw]">
+                                  <AlertDialogHeader>
+                                    <AlertDialogTitle>Delete Discussion Thread</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                      Are you sure you want to delete this thread? This action cannot be undone.
+                                    </AlertDialogDescription>
+                                  </AlertDialogHeader>
+                                  <AlertDialogFooter>
+                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                    <AlertDialogAction
+                                      onClick={() => handleDeleteThread(thread.id)}
+                                      disabled={isDeleting}
+                                      className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                    >
+                                      Confirm Delete
+                                    </AlertDialogAction>
+                                  </AlertDialogFooter>
+                                </AlertDialogContent>
+                              </AlertDialog>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">
+                        No community discussions found.
                       </TableCell>
                     </TableRow>
-                  ))
-                ) : (
-                  <TableRow>
-                    <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">
-                      {t('community.noThreadsFound') || 'No discussions found.'}
-                    </TableCell>
-                  </TableRow>
-                )}
-              </TableBody>
-            </Table>
-          </div>
+                  )}
+                </TableBody>
+              </Table>
+            </div>
+          </>
         )}
       </CardContent>
     </Card>

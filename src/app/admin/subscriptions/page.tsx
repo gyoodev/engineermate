@@ -314,75 +314,117 @@ export default function AdminSubscriptionsPage() {
         </div>
       </CardHeader>
 
-      <CardContent className="pt-0">
-        {error && (
-          <Alert variant="destructive" className="mb-4">
-            <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Error Loading Subscriptions</AlertTitle>
-            <AlertDescription>{error.message}</AlertDescription>
-          </Alert>
-        )}
+        <CardContent className="pt-0">
+          {error && (
+            <Alert variant="destructive" className="mb-4">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>Error Loading Subscriptions</AlertTitle>
+              <AlertDescription>{error.message}</AlertDescription>
+            </Alert>
+          )}
 
-        <div className="overflow-x-auto w-full">
-          <Table>
-            <TableHeader>
-              <TableRow className="text-xs">
-                <TableHead>User Account</TableHead>
-                <TableHead>Plan ID</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Expiration Date</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody className="text-xs">
-              {subsLoading ? (
-                <TableRow>
-                  <TableCell colSpan={4} className="h-24 text-center">
-                    <Loader2 className="animate-spin h-6 w-6 mx-auto text-primary" />
-                  </TableCell>
-                </TableRow>
-              ) : filteredSubscriptions.length > 0 ? (
-                filteredSubscriptions.map((sub: any) => {
-                  const now = new Date();
-                  const end = sub.endDate ? (sub.endDate.toDate ? sub.endDate.toDate() : new Date(sub.endDate.seconds * 1000)) : null;
-                  const isExpired = end ? end < now : false;
+          {/* Mobile Subscription Cards (block sm:hidden) */}
+          <div className="block sm:hidden space-y-3">
+            {subsLoading ? (
+              <div className="flex justify-center items-center py-10">
+                <Loader2 className="animate-spin h-6 w-6 text-primary" />
+              </div>
+            ) : filteredSubscriptions.length > 0 ? (
+              filteredSubscriptions.map((sub: any) => {
+                const now = new Date();
+                const end = sub.endDate ? (sub.endDate.toDate ? sub.endDate.toDate() : new Date(sub.endDate.seconds * 1000)) : null;
+                const isExpired = end ? end < now : false;
 
-                  return (
-                    <TableRow key={sub.id} className="hover:bg-muted/40 font-mono">
-                      <TableCell className="font-body font-medium">
-                        <UserCell userId={sub.userId} />
-                      </TableCell>
-                      <TableCell className="text-muted-foreground font-body text-xs">
-                        {sub.planId || 'mate_plus_monthly'}
-                      </TableCell>
-                      <TableCell>
-                        <Badge
-                          variant="outline"
-                          className={
-                            !isExpired
-                              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px] uppercase font-bold'
-                              : 'bg-muted text-muted-foreground text-[10px] uppercase'
-                          }
-                        >
-                          {!isExpired ? 'Active' : 'Expired'}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="font-body text-muted-foreground">
-                        {end ? format(end, 'PP') : '-'}
-                      </TableCell>
-                    </TableRow>
-                  );
-                })
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={4} className="h-24 text-center text-muted-foreground font-body">
-                    No subscriptions found.
-                  </TableCell>
+                return (
+                  <div key={sub.id} className="glass-panel p-3.5 rounded-xl border space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <UserCell userId={sub.userId} />
+                      <Badge
+                        variant="outline"
+                        className={
+                          !isExpired
+                            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[9px] uppercase font-bold'
+                            : 'bg-muted text-muted-foreground text-[9px] uppercase'
+                        }
+                      >
+                        {!isExpired ? 'Active' : 'Expired'}
+                      </Badge>
+                    </div>
+                    <div className="flex items-center justify-between text-xs pt-1 border-t border-border/50">
+                      <span className="text-[11px] text-muted-foreground font-mono">{sub.planId || 'mate_plus_monthly'}</span>
+                      <span className="text-[10px] text-muted-foreground">
+                        {end ? `Expires: ${format(end, 'PP')}` : 'No expiry'}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })
+            ) : (
+              <p className="text-center py-8 text-xs text-muted-foreground">No subscriptions found.</p>
+            )}
+          </div>
+
+          {/* Desktop Table View (hidden sm:block) */}
+          <div className="hidden sm:block overflow-x-auto w-full">
+            <Table className="w-full min-w-[650px]">
+              <TableHeader>
+                <TableRow className="text-xs">
+                  <TableHead>User Account</TableHead>
+                  <TableHead>Plan ID</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Expiration Date</TableHead>
                 </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </div>
-      </CardContent>
+              </TableHeader>
+              <TableBody className="text-xs">
+                {subsLoading ? (
+                  <TableRow>
+                    <TableCell colSpan={4} className="h-24 text-center">
+                      <Loader2 className="animate-spin h-6 w-6 mx-auto text-primary" />
+                    </TableCell>
+                  </TableRow>
+                ) : filteredSubscriptions.length > 0 ? (
+                  filteredSubscriptions.map((sub: any) => {
+                    const now = new Date();
+                    const end = sub.endDate ? (sub.endDate.toDate ? sub.endDate.toDate() : new Date(sub.endDate.seconds * 1000)) : null;
+                    const isExpired = end ? end < now : false;
+
+                    return (
+                      <TableRow key={sub.id} className="hover:bg-muted/40 font-mono">
+                        <TableCell className="font-body font-medium">
+                          <UserCell userId={sub.userId} />
+                        </TableCell>
+                        <TableCell className="text-muted-foreground font-body text-xs">
+                          {sub.planId || 'mate_plus_monthly'}
+                        </TableCell>
+                        <TableCell>
+                          <Badge
+                            variant="outline"
+                            className={
+                              !isExpired
+                                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px] uppercase font-bold'
+                                : 'bg-muted text-muted-foreground text-[10px] uppercase'
+                            }
+                          >
+                            {!isExpired ? 'Active' : 'Expired'}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="font-body text-muted-foreground">
+                          {end ? format(end, 'PP') : '-'}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })
+                ) : (
+                  <TableRow>
+                    <TableCell colSpan={4} className="h-24 text-center text-muted-foreground font-body">
+                      No subscriptions found.
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
     </Card>
   );
 }
