@@ -1,0 +1,18 @@
+{
+    "title": "Bienvenue à nouveau",
+    "description": "Connectez-vous à votre compte EngineerMate.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "signIn": "Se connecter",
+    "noAccount": "Vous n'avez pas de compte ?",
+    "signUp": "S'inscrire",
+    "emailInvalid": "Veuillez saisir une adresse e-mail valide.",
+    "passwordRequired": "Le mot de passe est obligatoire.",
+    "toast": {
+        "successTitle": "Connexion réussie",
+        "successDescription": "Bienvenue à nouveau !",
+        "errorTitle": "Échec de la connexion",
+        "invalidCredentials": "E-mail ou mot de passe invalide. Veuillez réessayer.",
+        "errorDescription": "Une erreur inattendue est survenue. Veuillez réessayer plus tard."
+    }
+}

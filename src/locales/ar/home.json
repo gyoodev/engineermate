@@ -1,0 +1,53 @@
+{
+    "welcome": "احترف مجالك الهندسي مع ",
+    "appName": "EngineerMate",
+    "description": "بيئة هندسية موحدة تجمع بين الحاسبات الدقيقة، التشخيص بالذكاء الاصطناعي، وتبادل الخبرات الصناعية.",
+    "suiteSubtitle": "حزمة الهندسة الصناعية للجيل القادم",
+    "exploreCalculators": "استكشف الحاسبات",
+    "matePlusSuite": "حزمة Mate+",
+    "precisionCalculators": "حاسبات دقيقة",
+    "electricalAndMechanical": "الكهرباء والميكانيكا",
+    "matePlusAiSolvers": "حلول الذكاء الاصطناعي في Mate+",
+    "failurePredictionAndVision": "التنبؤ بالأعطال والرؤية الحاسوبية",
+    "communityTopics": "مواضيع المجتمع الهندسي",
+    "peerTroubleshooting": "حل المشكلات بين المهندسين",
+    "isoStandards": "معايير ISO",
+    "isoStandardsDesc": "ISO 10816, 281 و IEC",
+    "engineeringModules": "الوحدات الهندسية",
+    "engineeringModulesDesc": "اختر التخصص للوصول إلى الحاسبات والمعادلات والأدوات.",
+    "viewMatePlusFeatures": "عرض ميزات Mate+",
+    "launchModule": "فتح الوحدة",
+    "matePlusSubscription": "اشتراك Mate+",
+    "unlockAiDiagnostics": "فتح تشخيص الأعطال بالذكاء الاصطناعي والمحاكاة الفيزيائية",
+    "unlockAiDiagnosticsDesc": "احصل على وصول فوري لمساعد التشخيص الذكي، محاكي الدوائر الهيدروليكية، تحليل الاهتزازات والتعرف على قطع CAD.",
+    "upgradeToMatePlus": "الترقية إلى Mate+",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "features": {
+        "calculators": {
+            "name": "الكهرباء والحاسبات",
+            "description": "معادلات كهربائية شاملة، تحجيم المحركات، قانون أوم وقدرة التيار ثلاثي الأطوار.",
+            "tag": "حاسبات"
+        },
+        "maintenance": {
+            "name": "أدوات الصيانة",
+            "description": "سجلات معدات المصانع، حدود شدة الاهتزاز وفق ISO وأدوات المحاذاة.",
+            "tag": "العمليات"
+        },
+        "mateplus": {
+            "name": "تشخيص الأعطال الذكي Mate+",
+            "description": "التحليل التنبؤي للأعطال، التعرف على القطع بالذكاء الاصطناعي ومحاكي التدفق الهيدروليكي.",
+            "tag": "حزمة Mate+"
+        },
+        "community": {
+            "name": "مجتمع المهندسين",
+            "description": "تعاون مع زملائك من مهندسي الكهرباء والميكانيكا لحل التحديات الصناعية الحقيقية.",
+            "tag": "منتدى ونقاشات"
+        },
+        "reference": {
+            "name": "المكتبة الهندسية",
+            "description": "مخططات التوصيل القياسية، جداول درجات الحماية IP، عزم شد البراغي والكتيبات الفنية.",
+            "tag": "المعايير والمستندات"
+        }
+    }
+}

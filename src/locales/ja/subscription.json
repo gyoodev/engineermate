@@ -1,0 +1,115 @@
+{
+    "title": "Mate+ サブスクリプション",
+    "description": "プロフェッショナルなエンジニアリング業務を加速するプレミアム機能をアンロック。",
+    "discountBadge": "特別オファー",
+    "mostPopularBadge": "一番人気",
+    "planDescription": "全12種の高度ツールに無制限アクセス",
+    "headerBadge": "明確で透明な料金体系",
+    "headerTitle": "エンジニアリング業務を次のステージへ",
+    "headerDesc": "12種のAI故障診断、物理流体シミュレータ、優先サポート、監査対応PDFレポート出力を無制限でご利用いただけます。",
+    "planActiveTitle": "Mate+ プラン有効",
+    "planActiveValid": "サブスクリプション有効期限：{{date}} まで。",
+    "planActiveLifetime": "無期限アクセス権が付与されています。",
+    "openMatePlusBtn": "Mate+ Hub を開く",
+    "freeTierTitle": "標準ワークベンチ",
+    "freeTierBadge": "無料プラン",
+    "freeTierDesc": "電気技術者や学生に必要な基礎計算ツール群。",
+    "freeForever": "/ 永久無料",
+    "proTierTitle": "Mate+ プロフェッショナルスイート",
+    "proTierBadge": "全12ソルバー標準搭載",
+    "proTierDesc": "物理シミュレーション、予知保全AI、優先サポートへの完全アクセス。",
+    "perMonth": "/ 月",
+    "faqTitle": "よくある質問",
+    "faqSubtitle": "Mate+ サブスクリプションに関する詳細情報。",
+    "includedByDefault": "無料プランに標準搭載",
+    "specialPromotion": "特別キャンペーン",
+    "professionalChoice": "プロのエンジニアの選択",
+    "fullEngineeringSuite": "フルエンジニアリングスイート",
+    "fullSuiteDesc": "12種のAIツールおよび動的ソルバーへの完全アクセス。",
+    "loginToSubscribe": "ログインして登録",
+    "capturingPayment": "決済を確認し、プランを有効化しています...",
+    "freeFeatures": {
+        "f1": "オームの法則＆DC電力標準計算機",
+        "f2": "三相交流電力計算＆モーターFLA推定",
+        "f3": "フォーラムの閲覧および投稿権限",
+        "f4": "技術ナレッジベース標準早見表",
+        "f5": "AI 故障診断コパイロット",
+        "f6": "油圧流体＆圧力損失シミュレータ",
+        "f7": "予知保全テレメトリ分析",
+        "f8": "部品画像認識 (AI Vision)"
+    },
+    "proFeatures": {
+        "p1": "AI 診断コパイロット（モーター、ポンプ、減速機）",
+        "p2": "Darcy-Weisbach 管路流体ダイナミクスシミュレータ",
+        "p3": "ISO 10816 振動シビアリティ＆FFTアラーム診断",
+        "p4": "コンピュータビジョンによる産業部品画像認識",
+        "p5": "精密軸芯出し＆シム調整マトリクス計算機",
+        "p6": "ISO 281 L10h 軸受定格寿命モデリング",
+        "p7": "認定エンジニアバッジ付き優先フォーラムサポート",
+        "p8": "監査対応の印刷・PDF技術SOPレポート出力"
+    },
+    "faq": {
+        "q1": "PayPal での決済後、どのように自動有効化されますか？",
+        "a1": "決済完了後、サーバーが即座にアカウントを Mate+ ステータスへ自動アップグレードします。",
+        "q2": "いつでも解約できますか？",
+        "a2": "はい、PayPal アカウントまたは設定画面からいつでも自動更新を停止できます。",
+        "q3": "計算式は産業規格に準拠していますか？",
+        "a3": "はい、ISO 10816、ISO 281、IEC 60364、Darcy-Weisbach に厳格に準拠しています。"
+    },
+    "notLoggedIn": {
+        "title": "ログインしてください",
+        "description": "プランのご購入または管理にはログインが必要です。",
+        "loginButton": "ログイン"
+    },
+    "manage": {
+        "title": "Mate+ アクセス状況",
+        "description": "現在 Mate+ メンバーシップが有効です。",
+        "oneTimePurchaseDescription": "現在の一回払いアクセスが有効です。",
+        "currentPlan": "現在のプラン",
+        "planName": "Mate+",
+        "status": "ステータス",
+        "accessExpires": "有効期限",
+        "enjoyAccess": "プレミアムツールをご活用ください！"
+    },
+    "upgrade": {
+        "planName": "Mate+",
+        "planDescription": "プロの技術者に必要なすべてのツール。",
+        "oneMonthAccess": "1ヶ月間フルアクセスの1回払い。",
+        "purchaseButton": "1ヶ月アクセスを購入",
+        "month": "1回払い"
+    },
+    "features": [
+        "AI 予知保全＆故障モード分析",
+        "AI 部品画像認識＆コンピュータビジョン",
+        "部品バーコード＆QRコードスキャナー",
+        "ISO 10816 振動シビアリティ診断機",
+        "精密軸アライメント芯出しソルバー",
+        "力率改善＆無効電力補償 (cos φ)",
+        "21種以上の全計算ツールが無制限",
+        "広告表示なしの集中できる作業環境",
+        "フォーラム認定エンジニアバッジ付与"
+    ],
+    "success": {
+        "title": "決済が完了しました！",
+        "description": "ありがとうございます！Mate+ プランが有効になりました。",
+        "detailsTitle": "購入明細",
+        "paymentTitle": "商品名",
+        "paymentId": "決済 ID",
+        "paymentDate": "決済日",
+        "paymentTime": "時刻",
+        "amount": "支払金額",
+        "featuresTitle": "解放された Mate+ 機能",
+        "loadingDetails": "明細を読み込み中...",
+        "noDetails": "明細を取得できませんでした。"
+    },
+    "canceled": {
+        "title": "決済がキャンセルされました",
+        "description": "決済は完了していません。請求は発生しませんでした。",
+        "prompt": "いつでも再度お試しいただけます。",
+        "retryButton": "再試行"
+    },
+    "wip": {
+        "title": "開発中の機能",
+        "description": "決済システムの準備を進めております。"
+    }
+}

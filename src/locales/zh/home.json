@@ -1,0 +1,53 @@
+{
+    "welcome": "掌控您的工业工程领域：",
+    "appName": "EngineerMate",
+    "description": "集成了高精度物理计算、AI 故障诊断与工业社区智慧的下一代工程师工作台。",
+    "suiteSubtitle": "下一代工业工程与自动化工具套件",
+    "exploreCalculators": "探索计算器",
+    "matePlusSuite": "Mate+ 高级套件",
+    "precisionCalculators": "精准工程计算器",
+    "electricalAndMechanical": "电气与机械工程",
+    "matePlusAiSolvers": "Mate+ AI 求解引擎",
+    "failurePredictionAndVision": "故障预测与视觉识别",
+    "communityTopics": "社区热议主题",
+    "peerTroubleshooting": "同行专家排障协作",
+    "isoStandards": "国际 ISO 标准",
+    "isoStandardsDesc": "ISO 10816、281 与 IEC 规范",
+    "engineeringModules": "工程模块导航",
+    "engineeringModulesDesc": "选择专业学科以访问计算器、设计公式及专用工具。",
+    "viewMatePlusFeatures": "查看 Mate+ 专业特性",
+    "launchModule": "进入模块",
+    "matePlusSubscription": "Mate+ 订阅会员",
+    "unlockAiDiagnostics": "解锁 AI 智能诊断与物理仿真",
+    "unlockAiDiagnosticsDesc": "即刻使用 AI 诊断副驾驶、液压回路流动模拟器、ISO 振动烈度评估及 CAD 零部件识别。",
+    "upgradeToMatePlus": "升级至 Mate+",
+    "login": "登录",
+    "register": "注册",
+    "features": {
+        "calculators": {
+            "name": "电气与高精度计算",
+            "description": "全面的电气公式、电动机选型、欧姆定律及三相交流电参数计算。",
+            "tag": "计算器"
+        },
+        "maintenance": {
+            "name": "机械维护与设备管理",
+            "description": "工厂资产台账、ISO 机械振动烈度评定阈值与轴对中工具。",
+            "tag": "运维管理"
+        },
+        "mateplus": {
+            "name": "Mate+ AI 智能诊断",
+            "description": "预测性维护故障分析、AI 零件视觉识别以及液压流体动力学仿真器。",
+            "tag": "Mate+ 套件"
+        },
+        "community": {
+            "name": "工程师技术社区",
+            "description": "与电气、自动化和机械同行交流解决实际工业生产中的疑难故障。",
+            "tag": "论坛与问答"
+        },
+        "reference": {
+            "name": "技术资料与标准库",
+            "description": "标准接线图集、IP 防护等级速查表、螺栓紧固力矩及技术手册。",
+            "tag": "标准与文档"
+        }
+    }
+}

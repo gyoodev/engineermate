@@ -1,0 +1,53 @@
+{
+    "welcome": "Domine a sua área técnica com ",
+    "appName": "EngineerMate",
+    "description": "Uma plataforma unificada de engenharia integrando calculadoras de precisão, diagnósticos por IA e inteligência comunitária.",
+    "suiteSubtitle": "Suíte de Engenharia Industrial de Nova Geração",
+    "exploreCalculators": "Explorar Calculadoras",
+    "matePlusSuite": "Suíte Mate+",
+    "precisionCalculators": "Calculadoras de Precisão",
+    "electricalAndMechanical": "Elétrica e Mecânica",
+    "matePlusAiSolvers": "Solucionadores IA Mate+",
+    "failurePredictionAndVision": "Previsão de Falhas e Visão",
+    "communityTopics": "Tópicos da Comunidade",
+    "peerTroubleshooting": "Resolução de Problemas entre Pares",
+    "isoStandards": "Normas ISO",
+    "isoStandardsDesc": "ISO 10816, 281 e IEC",
+    "engineeringModules": "Módulos de Engenharia",
+    "engineeringModulesDesc": "Selecione uma disciplina para aceder a calculadoras, fórmulas e utilitários.",
+    "viewMatePlusFeatures": "Ver Recursos do Mate+",
+    "launchModule": "Abrir Módulo",
+    "matePlusSubscription": "Subscrição Mate+",
+    "unlockAiDiagnostics": "Desbloqueie Diagnóstico por IA e Simulação Física",
+    "unlockAiDiagnosticsDesc": "Acesso imediato ao copiloto IA, simulador de fluxo hidráulico, análise de vibração ISO e reconhecimento de peças CAD.",
+    "upgradeToMatePlus": "Atualizar para Mate+",
+    "login": "Entrar",
+    "register": "Registar",
+    "features": {
+        "calculators": {
+            "name": "Elétrica e Calculadoras",
+            "description": "Fórmulas elétricas completas, dimensionamento de motores, lei de Ohm e potência trifásica.",
+            "tag": "Calculadoras"
+        },
+        "maintenance": {
+            "name": "Utilitários de Manutenção",
+            "description": "Registo de ativos industriais, limites de severidade de vibração e ferramentas de alinhamento.",
+            "tag": "Operações"
+        },
+        "mateplus": {
+            "name": "Diagnósticos IA Mate+",
+            "description": "Análise preditiva de falhas, reconhecimento de peças por IA e simulador de fluxo hidráulico.",
+            "tag": "Suíte Mate+"
+        },
+        "community": {
+            "name": "Comunidade de Engenharia",
+            "description": "Colabore com engenheiros eletrotécnicos e mecânicos em desafios industriais do mundo real.",
+            "tag": "Fórum e Dúvidas"
+        },
+        "reference": {
+            "name": "Base de Conhecimento",
+            "description": "Esquemas de ligação padrão, tabelas de graus de proteção IP, binários de aperto e manuais.",
+            "tag": "Normas e Docs"
+        }
+    }
+}

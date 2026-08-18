@@ -1,0 +1,101 @@
+{
+    "layout": {
+        "title": "モデレーターパネル",
+        "description": "コミュニティコンテンツとユーザー報告の管理・対応。",
+        "accessDenied": "アクセスが拒否されました",
+        "accessDeniedDescription": "このページを閲覧する権限がありません。",
+        "goToDashboard": "ダッシュボードへ戻る",
+        "nav": {
+            "dashboard": "ダッシュボード",
+            "reports": "通報・報告一覧",
+            "warnings": "警告履歴",
+            "actions": "管理アクション"
+        }
+    },
+    "dashboard": {
+        "pendingReports": "保留中の通報",
+        "pendingReportsDesc": "確認待ちのコンテンツ通報件数。",
+        "recentWarnings": "最近の警告",
+        "recentWarningsDesc": "過去7日間に発行された警告処分。",
+        "welcome": {
+            "title": "モデレーターパネルへようこそ",
+            "description": "コミュニティの健全性を維持するための管理拠点です。",
+            "reportsLink": "ユーザーから寄せられた通報を確認・処置します。",
+            "warningsLink": "ユーザーに発行された警告の履歴を閲覧します。"
+        }
+    },
+    "reports": {
+        "title": "通報されたコンテンツ",
+        "description": "コミュニティの投稿およびコメントの通報を審査します。",
+        "deletedUser": "削除済みユーザー",
+        "unknownUser": "不明なユーザー",
+        "table": {
+            "content": "対象コンテンツ",
+            "type": "種別",
+            "reason": "通報理由",
+            "reporter": "通報者",
+            "date": "日時",
+            "status": "ステータス"
+        },
+        "actions": {
+            "title": "アクション",
+            "viewContent": "内容を確認",
+            "resolve": "対応完了とする"
+        },
+        "noReports": "通報はありません。",
+        "errorLoadingTitle": "通報読み込みエラー",
+        "errorLoadingDescription": "通報データの取得に失敗しました。",
+        "toast": {
+            "resolveSuccessTitle": "対応完了",
+            "resolveSuccessDescription": "通報を解決済みに変更しました。",
+            "resolveErrorTitle": "通報解決エラー"
+        }
+    },
+    "warnings": {
+        "title": "ユーザー警告履歴",
+        "description": "モデレーターによって発行された警告処分の全記録。",
+        "unknownUser": "不明なユーザー",
+        "noWarnings": "このユーザーには警告履歴がありません。",
+        "noUsers": "ユーザーが見つかりませんでした。",
+        "viewButton": "警告履歴を見る",
+        "userTable": {
+            "user": "ユーザー名",
+            "email": "メールアドレス",
+            "role": "ロール"
+        },
+        "dialog": {
+            "title": "{{name}} への警告一覧",
+            "description": "このユーザーの警告処分の確認・管理を行います。"
+        },
+        "table": {
+            "user": "対象ユーザー",
+            "moderator": "発行者",
+            "reason": "理由",
+            "date": "発行日時",
+            "relatedContent": "関連コンテンツ",
+            "issuedBy": "発行者",
+            "status": "ステータス"
+        },
+        "statuses": {
+            "active": "有効",
+            "forgiven": "解除済み"
+        },
+        "viewContent": "閲覧",
+        "issueNew": "新規警告を発行",
+        "close": "閉じる",
+        "forgive": "警告を解除",
+        "remove": "警告を削除",
+        "removeDialog": {
+            "title": "本当に削除しますか？",
+            "description": "この警告記録は完全に削除されます。",
+            "cancel": "キャンセル",
+            "confirm": "削除する"
+        },
+        "toast": {
+            "forgiveSuccessTitle": "警告を解除しました",
+            "forgiveSuccessDescription": "警告ステータスが更新されました。",
+            "removeSuccessTitle": "警告を削除しました",
+            "removeSuccessDescription": "警告データが完全に削除されました。"
+        }
+    }
+}

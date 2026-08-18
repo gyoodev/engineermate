@@ -1,0 +1,110 @@
+{
+    "title": "Tesis Ekipman Veritabanı",
+    "description": "Tüm makinelerinizi, bakım takvimlerinizi ve kritik yedek parçalarınızı tek bir merkezi yerden yönetin ve takip edin.",
+    "loginRequired": {
+        "title": "Giriş Yapılması Gerekiyor",
+        "description": "Ekipman veritabanınızı yönetmek için giriş yapmalısınız.",
+        "loginButton": "Giriş Yap"
+    },
+    "allEquipment": "Tüm Ekipmanlar",
+    "allEquipmentDescription": "Veritabanınızda kayıtlı tüm endüstriyel makinelerin listesi.",
+    "scanQr": "QR / Barkod Tara",
+    "generateReport": "Rapor Oluştur",
+    "addEquipment": "Ekipman Ekle",
+    "details": "Detaylar",
+    "table": {
+        "name": "Ekipman Adı",
+        "type": "Tür",
+        "manufacturer": "Üretici",
+        "model": "Model",
+        "actions": "İşlemler"
+    },
+    "noEquipment": {
+        "title": "Kayıtlı Ekipman Bulunamadı",
+        "description": "Veritabanına ilk ekipmanınızı ekleyerek başlayın."
+    },
+    "form": {
+        "editTitle": "Ekipmanı Düzenle",
+        "addTitle": "Yeni Ekipman Ekle",
+        "description": "Makinenin teknik bilgilerini girin. Yalnızca isim alanı zorunludur.",
+        "name": "Ekipman Adı",
+        "type": "Ekipman Türü",
+        "typePlaceholder": "örn. Santrifüj Pompa, Asenkron Motor, Sürücü (VFD)",
+        "manufacturer": "Üretici Firma",
+        "manufacturerPlaceholder": "örn. Siemens, ABB, Danfoss, SKF",
+        "model": "Model Numarası",
+        "serialNumber": "Seri Numarası",
+        "location": "Konum / Hat",
+        "locationPlaceholder": "örn. Üretim Hattı 3",
+        "maintenancePeriods": "Bakım Periyotları",
+        "maintenancePeriodsPlaceholder": "örn. '6 ayda bir rulman gresleme'",
+        "lubricants": "Yağlayıcılar ve Yağ Tipleri",
+        "lubricantsPlaceholder": "örn. 'ISO VG 46 Hidrolik Yağ'",
+        "maintenanceParts": "Düzenli Bakım Parçaları",
+        "maintenancePartsPlaceholder": "örn. 'Filtre Kartuşu P/N 12345'",
+        "criticalParts": "Kritik Yedek Parçalar",
+        "criticalPartsPlaceholder": "örn. 'Ana Kontaktör P/N 67890'",
+        "addButton": "Ekipmanı Ekle",
+        "saveButton": "Değişiklikleri Kaydet",
+        "toast": {
+            "addSuccess": "Ekipman Eklendi",
+            "addSuccessDescription": "Yeni ekipman veritabanınıza başarıyla kaydedildi.",
+            "updateSuccess": "Ekipman Güncellendi",
+            "updateSuccessDescription": "Ekipman detayları kaydedildi.",
+            "deleteSuccess": "Ekipman Silindi",
+            "deleteSuccessDescription": "Ekipman veritabanınızdan kaldırıldı.",
+            "error": "Bir Hata Oluştu"
+        }
+    },
+    "detailsDialog": {
+        "maintenanceAlerts": "Bu ekipman için bakım uyarılarını etkinleştir",
+        "delete": "Sil",
+        "edit": "Düzenle"
+    },
+    "barcodeScanner": {
+        "title": "Barkod / QR Kod Tara",
+        "videoError": "Kameraya erişim hatası:",
+        "scanning": "Taranıyor...",
+        "simulateScan": "Taramayı Simüle Et",
+        "toast": {
+            "cameraError": {
+                "title": "Kamera Erişimi Reddedildi",
+                "description": "Lütfen tarayıcı ayarlarınızdan kamera izinlerini etkinleştirin."
+            },
+            "scanSuccess": {
+                "title": "Parça Bulundu",
+                "description": "Parça ID: {{partId}} için bilgi bulundu."
+            }
+        },
+        "scanner": {
+            "title": "Tarayıcı",
+            "liveScanTab": "Canlı Kamera",
+            "uploadTab": "Resim Yükle",
+            "requestingPermission": "Kamera izni isteniyor...",
+            "permissionDenied": "Kamera izni reddedildi. Canlı tarayıcıyı kullanmak için tarayıcı ayarlarından izin verin.",
+            "scanningButton": "Taranıyor...",
+            "scanButton": "Barkodu Tara",
+            "uploadInstruction": "Barkod içeren bir resim yüklemek için tıklayın.",
+            "chooseImageButton": "Resim Seç",
+            "rescanButton": "Yeniden Tara"
+        },
+        "results": {
+            "title": "Tarama Sonucu",
+            "partId": "Parça ID / Kod",
+            "manufacturer": "Üretici",
+            "materialInfo": "Malzeme Bilgisi",
+            "description": "Açıklama",
+            "scanning": "Parça bilgileri aranıyor...",
+            "noScan": "Henüz tarama sonucu yok."
+        }
+    },
+    "reports": {
+        "json": "JSON Olarak Dışa Aktar",
+        "csv": "CSV Olarak Dışa Aktar",
+        "excel": "Excel (XLSX) Olarak Dışa Aktar",
+        "pdf": "PDF Olarak Dışa Aktar",
+        "comingSoon": "Yakında Gelecek",
+        "comingSoonDescription": "Excel dışa aktarma özelliği yakında eklenecektir.",
+        "comingSoonPdf": "PDF dışa aktarma yakında kullanıma sunulacaktır."
+    }
+}

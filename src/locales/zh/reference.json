@@ -1,0 +1,77 @@
+{
+    "title": "工程技术资料与标准库",
+    "description": "汇集了电气、自动化与机械工程领域的关键技术数据、电气图纸、规范与标准操作规程。",
+    "noContent": "管理员尚未添加参考资料内容。",
+    "requestButton": "申请新增资料",
+    "uploadButton": "上传技术资料",
+    "requestDialog": {
+        "title": "提交资料补充申请",
+        "description": "找不到您需要的技术标准？提交申请，我们将评估并收录至资料库。",
+        "form": {
+            "topic": "主题 / 资料名称",
+            "topicPlaceholder": "例如：'NEMA / IP 电气防护等级速查表'",
+            "description": "详细说明",
+            "descriptionPlaceholder": "请详细描述您希望增添的技术参数或资料内容...",
+            "submit": "提交申请"
+        },
+        "toast": {
+            "authError": "您必须登录后方可提交资料申请。",
+            "successTitle": "申请已提交",
+            "successDescription": "感谢您的反馈！管理员将对您的申请进行审核。",
+            "errorTitle": "提交申请失败"
+        }
+    },
+    "uploadDialog": {
+        "title": "上传文档至资料库",
+        "description": "提交技术文档进行审核，审核通过后将面向工程师社区发布。",
+        "form": {
+            "title": "文档名称",
+            "category": "资料分类",
+            "categoryPlaceholder": "请选择资料分类",
+            "description": "内容简介",
+            "descriptionPlaceholder": "请简述此文档的主要内容与适用范围？",
+            "file": "附件文件",
+            "submit": "提交审核"
+        },
+        "toast": {
+            "successTitle": "资料已提交",
+            "successDescription": "感谢您的贡献！管理员审核通过后即可上线。"
+        }
+    },
+    "tabs": {
+        "electrical": "电气工程",
+        "plc": "PLC 与自动化",
+        "safety": "电气与工业安全",
+        "mechanical": "机械工程",
+        "manuals": "设备手册中心",
+        "technicals": "技术规格中心"
+    },
+    "items": {
+        "electrical": {
+            "title": "电气工程基础与规范",
+            "content": "电气工程师必备的核心概念、设计公式、载流量与计算表格。"
+        },
+        "plc": {
+            "title": "PLC 编程基础与工控协议",
+            "content": "掌握工业可编程逻辑控制器（PLC）硬件架构、梯形图及结构化文本编程。"
+        },
+        "safety": {
+            "title": "电气与机械安全规程",
+            "content": "上锁挂牌（LOTO）、高低压配电作业与机电设备维护的关键安全规范。"
+        },
+        "mechanical": {
+            "title": "机械工程参考数据",
+            "content": "螺栓预紧力矩表、公差配合、轴承游隙与机械传动选型参考表。"
+        },
+        "manuals": {
+            "title": "设备手册中心",
+            "content": "查找并检索各类工业机械、变频器与自动化设备的官方技术说明书。",
+            "searchPlaceholder": "按设备型号或制造商名称搜索技术手册..."
+        },
+        "technicals": {
+            "title": "技术规格中心",
+            "content": "访问元器件技术数据表、引脚定义及电气特性规格数据库。",
+            "searchPlaceholder": "按零件号或型号搜索数据手册..."
+        }
+    }
+}

@@ -1,0 +1,110 @@
+{
+    "title": "工厂设备与资产档案库",
+    "description": "在一处统一记录与集中管理全厂机械设备台账、预防性维护计划及关键备件清单。",
+    "loginRequired": {
+        "title": "需要登录",
+        "description": "您必须登录后方可管理您的设备档案库。",
+        "loginButton": "前往登录"
+    },
+    "allEquipment": "全部设备列表",
+    "allEquipmentDescription": "当前数据库中已登记的所有工业机械设备档案清单。",
+    "scanQr": "扫描条码 / 二维码",
+    "generateReport": "导出台账报表",
+    "addEquipment": "新增设备档案",
+    "details": "详细参数",
+    "table": {
+        "name": "设备名称",
+        "type": "设备类型",
+        "manufacturer": "制造厂商",
+        "model": "型号规格",
+        "actions": "管理操作"
+    },
+    "noEquipment": {
+        "title": "未找到设备记录",
+        "description": "点击上方按钮，录入您的第一台工业设备档案。"
+    },
+    "form": {
+        "editTitle": "编辑设备档案",
+        "addTitle": "录入新设备",
+        "description": "填写该机械设备的技术铭牌参数。仅设备名称为必填项。",
+        "name": "设备名称",
+        "type": "设备类型",
+        "typePlaceholder": "例如：离心泵、三相异步电动机、变频器 (VFD)",
+        "manufacturer": "制造厂商",
+        "manufacturerPlaceholder": "例如：西门子 (Siemens)、ABB、施耐德、SKF",
+        "model": "设备型号",
+        "serialNumber": "出厂序列号",
+        "location": "安装工位 / 生产线",
+        "locationPlaceholder": "例如：3 号总装生产线 A 区",
+        "maintenancePeriods": "预防性维护周期",
+        "maintenancePeriodsPlaceholder": "例如：'每 6 个月加注润滑脂并检测振动'",
+        "lubricants": "指定润滑油与润滑脂",
+        "lubricantsPlaceholder": "例如：'ISO VG 46 抗磨液压油'",
+        "maintenanceParts": "常规易损易耗配件",
+        "maintenancePartsPlaceholder": "例如：'进气滤芯 P/N 12345'",
+        "criticalParts": "关键核心备件清单",
+        "criticalPartsPlaceholder": "例如：'主回路真空接触器 P/N 67890'",
+        "addButton": "录入设备",
+        "saveButton": "保存修改",
+        "toast": {
+            "addSuccess": "设备录入成功",
+            "addSuccessDescription": "新设备档案已成功保存至您的数据库中。",
+            "updateSuccess": "设备更新成功",
+            "updateSuccessDescription": "设备技术参数已成功更新。",
+            "deleteSuccess": "设备已删除",
+            "deleteSuccessDescription": "该设备档案已从数据库中移除。",
+            "error": "操作发生错误"
+        }
+    },
+    "detailsDialog": {
+        "maintenanceAlerts": "为此设备开启维护到期提醒通知",
+        "delete": "删除档案",
+        "edit": "编辑参数"
+    },
+    "barcodeScanner": {
+        "title": "扫描条形码 / QR 二维码",
+        "videoError": "访问摄像头时发生错误：",
+        "scanning": "正在扫描中...",
+        "simulateScan": "模拟测试扫描",
+        "toast": {
+            "cameraError": {
+                "title": "摄像头权限受限",
+                "description": "请在浏览器设置中允许此网站访问摄像头权限。"
+            },
+            "scanSuccess": {
+                "title": "成功识别零部件",
+                "description": "已匹配到零件编码：{{partId}} 的技术信息。"
+            }
+        },
+        "scanner": {
+            "title": "条码扫描器",
+            "liveScanTab": "实时相机扫描",
+            "uploadTab": "上传图片识别",
+            "requestingPermission": "正在请求相机权限...",
+            "permissionDenied": "相机权限被拒绝。请在浏览器设置中开启后使用实时扫描功能。",
+            "scanningButton": "识别中...",
+            "scanButton": "开始扫码",
+            "uploadInstruction": "点击上传带有条形码或二维码的零部件照片。",
+            "chooseImageButton": "选择图片",
+            "rescanButton": "重新扫描"
+        },
+        "results": {
+            "title": "识别结果",
+            "partId": "零件编号 / ID",
+            "manufacturer": "制造厂商",
+            "materialInfo": "材质与规格参数",
+            "description": "功能说明",
+            "scanning": "正在检索零件技术档案...",
+            "noScan": "暂无扫描结果。"
+        }
+    },
+    "reports": {
+        "json": "导出为 JSON",
+        "csv": "导出为 CSV 表格",
+        "excel": "导出为 Excel (XLSX)",
+        "pdf": "导出为 PDF 格式",
+        "comingSoon": "功能即将推出",
+        "comingSoonDescription": "Excel 导出功能将在后续版本中提供支持。",
+        "comingSoonPdf": "PDF 打印版报表正在上线中。"
+    }
+}

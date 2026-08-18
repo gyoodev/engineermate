@@ -1,0 +1,33 @@
+{
+    "title": "Elektrik Hesaplayıcıları",
+    "description": "Elektrik mühendisleri ve otomasyon teknisyenleri için hassas mühendislik hesaplayıcıları paketi.",
+    "ohmsLaw": "Ohm Kanunu ve DC Güç",
+    "ohmsLawDesc": "Gerilim, akım, direnç ve elektriksel gücü formül çarkı ile hesaplayın.",
+    "cableSizing": "Kablo Boyutlandırma ve Gerilim Düşümü",
+    "cableSizingDesc": "Akım taşıma kapasitesi, düzeltme faktörleri ve IEC standartlarına göre iletken kesitini belirleyin.",
+    "threePhasePower": "3 Fazlı AC Güç (kW/kVA)",
+    "threePhasePowerDesc": "Aktif, reaktif ve görünür güç, güç faktörü ve hat akımını hesaplayın.",
+    "motorCurrent": "Motor Tam Yük Akımı (FLA)",
+    "motorCurrentDesc": "Tek ve üç fazlı asenkron motorlar için anma ve kalkış akımlarını tahmin edin.",
+    "plcIoAddressing": "PLC G/Ç Adresleme Dönüştürücü",
+    "plcIoAddressingDesc": "Siemens, Rockwell ve Modbus bellek bayt ve bit kayıtlarını dönüştürün.",
+    "plcTimerConverter": "PLC Zamanlayıcı ve Zaman Tabanı Dönüştürücü",
+    "plcTimerConverterDesc": "Zamanlayıcı ön ayarlarını okunabilir sürelere dönüştürün.",
+    "resistorColorCode": "Direnç Renk Kodları (4/5/6 Bant)",
+    "resistorColorCodeDesc": "Direnç renk bantlarını, çarpan değerlerini ve toleranslarını çözün.",
+    "seriesParallelCalculator": "Seri ve Paralel Bağlantılar",
+    "seriesParallelCalculatorDesc": "Direnç, kapasitör ve indüktör devreleri için eşdeğer empedansı hesaplayın.",
+    "unitConverter": "Mühendislik Birim Dönüştürücü",
+    "unitConverterDesc": "Basınç, tork, uzunluk, güç, enerji ve sıcaklığı yüksek hassasiyetle dönüştürün.",
+    "categories": {
+        "all": "Tüm Hesaplayıcılar",
+        "power": "Güç ve Akım",
+        "motors": "Motorlar",
+        "plc": "PLC ve Otomasyon",
+        "components": "Bileşenler",
+        "general": "Genel Birimler"
+    },
+    "searchPlaceholder": "Elektrik hesaplayıcıları, Ohm kanunu, motorlar ara...",
+    "launchCalculator": "Hesaplayıcıyı Başlat",
+    "noCalculatorsFound": "Hesaplayıcı bulunamadı"
+}

@@ -1,0 +1,115 @@
+{
+    "title": "Accesso Mate+",
+    "description": "Sblocca le funzionalità premium per potenziare il tuo lavoro ingegneristico.",
+    "discountBadge": "Offerta Speciale",
+    "mostPopularBadge": "Il Più Scelto",
+    "planDescription": "Accesso completo a tutti i 12 strumenti avanzati",
+    "headerBadge": "Prezzi Semplici e Trasparenti",
+    "headerTitle": "Eleva il Tuo Flusso di Lavoro Tecnico",
+    "headerDesc": "Accedi senza limiti a 12 solutori IA, simulazioni fisiche, supporto prioritario e reportistica PDF conforme agli standard.",
+    "planActiveTitle": "Piano Mate+ Attivo",
+    "planActiveValid": "Il tuo abbonamento è valido fino al {{date}}.",
+    "planActiveLifetime": "Disponi di accesso completo senza limiti.",
+    "openMatePlusBtn": "Apri Hub Mate+",
+    "freeTierTitle": "Banco di Lavoro Standard",
+    "freeTierBadge": "Piano Gratuito",
+    "freeTierDesc": "Calcolatori essenziali per installatori elettrici e studenti.",
+    "freeForever": "/ sempre",
+    "proTierTitle": "Suite Professionale Mate+",
+    "proTierBadge": "Tutti i 12 Solutori Inclusi",
+    "proTierDesc": "Accesso totale a simulazioni fisiche, IA predittiva e supporto prioritario.",
+    "perMonth": "/ mese",
+    "faqTitle": "Domande Frequenti",
+    "faqSubtitle": "Tutto quello che c'è da sapere sull'abbonamento Mate+.",
+    "includedByDefault": "Incluso di default",
+    "specialPromotion": "Promozione Speciale",
+    "professionalChoice": "Scelta Professionale",
+    "fullEngineeringSuite": "Suite di Ingegneria Completa",
+    "fullSuiteDesc": "Accesso completo a tutti i 12 strumenti IA e calcolatori dinamici.",
+    "loginToSubscribe": "Accedi per Abbonarti",
+    "capturingPayment": "Elaborazione pagamento e attivazione piano...",
+    "freeFeatures": {
+        "f1": "Calcolatori standard Legge di Ohm e Potenza CC",
+        "f2": "Potenza trifase AC e stima corrente motore (FLA)",
+        "f3": "Accesso di lettura e scrittura al forum",
+        "f4": "Tabelle standard della Libreria Tecnica",
+        "f5": "Copilota Diagnostico IA",
+        "f6": "Simulatore di Flusso Idraulico e Caduta di Pressione",
+        "f7": "Telemetria predittiva dei guasti",
+        "f8": "Riconoscimento visivo componenti (Vision IA)"
+    },
+    "proFeatures": {
+        "p1": "Copilota Diagnostico IA (Motori, Pompe, Riduttori)",
+        "p2": "Simulatore Dinamica dei Fluidi Darcy-Weisbach",
+        "p3": "Analizzatore Vibrazioni ISO 10816 e Soglie FFT",
+        "p4": "Riconoscimento Visivo Componenti con Computer Vision",
+        "p5": "Solutore Allineamento Alberi e Spessoramento",
+        "p6": "Calcolo Durata Cuscinetti ISO 281 L10h",
+        "p7": "Domande prioritarie nel forum con badge verificato",
+        "p8": "Report tecnici in PDF pronti per l'audit"
+    },
+    "faq": {
+        "q1": "Come funziona l'attivazione automatica con PayPal?",
+        "a1": "Dopo il pagamento PayPal, il server aggiorna all'istante il tuo account al ruolo Mate+.",
+        "q2": "Posso disdire in qualsiasi momento?",
+        "a2": "Sì, puoi annullare l'abbonamento da PayPal o dalle impostazioni del profilo.",
+        "q3": "I calcoli rispettano gli standard tecnici?",
+        "a3": "Sì, sono conformi a ISO 10816, ISO 281, CEI/IEC 60364 e Darcy-Weisbach."
+    },
+    "notLoggedIn": {
+        "title": "Accedi per Continuare",
+        "description": "Devi effettuare l'accesso per acquistare o gestire il piano.",
+        "loginButton": "Accedi"
+    },
+    "manage": {
+        "title": "Il Tuo Accesso Mate+",
+        "description": "Attualmente possiedi un abbonamento Mate+ attivo.",
+        "oneTimePurchaseDescription": "Il tuo accesso deriva da un acquisto una tantum.",
+        "currentPlan": "Piano Attuale",
+        "planName": "Mate+",
+        "status": "Stato",
+        "accessExpires": "Scadenza accesso",
+        "enjoyAccess": "Buon lavoro con i tuoi strumenti premium!"
+    },
+    "upgrade": {
+        "planName": "Mate+",
+        "planDescription": "Tutto il necessario per l'ingegneria professionale.",
+        "oneMonthAccess": "Pagamento una tantum per 1 mese di accesso completo.",
+        "purchaseButton": "Ottieni 1 Mese di Accesso",
+        "month": "una tantum"
+    },
+    "features": [
+        "Analisi predittiva dei guasti con IA",
+        "Riconoscimento parti con Computer Vision",
+        "Scanner Codici a Barre e QR",
+        "Analizzatore severità vibrazionale ISO 10816",
+        "Solutore allineamento alberi",
+        "Rifasamento e correzione fattore di potenza (cos φ)",
+        "Accesso illimitato a tutti i 21+ Calcolatori",
+        "Esperienza senza pubblicità",
+        "Badge ingegnere verificato nella community"
+    ],
+    "success": {
+        "title": "Pagamento Riuscito!",
+        "description": "Grazie! Il tuo piano Mate+ è stato attivato.",
+        "detailsTitle": "Dettagli Acquisto",
+        "paymentTitle": "Pagamento per",
+        "paymentId": "ID Pagamento",
+        "paymentDate": "Data Pagamento",
+        "paymentTime": "Ora",
+        "amount": "Importo Pagato",
+        "featuresTitle": "Funzionalità Mate+ Sbloccate",
+        "loadingDetails": "Caricamento dettagli...",
+        "noDetails": "Impossibile recuperare i dettagli del pagamento."
+    },
+    "canceled": {
+        "title": "Pagamento Annullato",
+        "description": "Il processo è stato annullato. Nessun importo è stato addebitato.",
+        "prompt": "Puoi riprovare in qualsiasi momento.",
+        "retryButton": "Riprova"
+    },
+    "wip": {
+        "title": "Funzionalità in Sviluppo",
+        "description": "Il sistema di pagamento è in fase di completamento."
+    }
+}

@@ -1,0 +1,68 @@
+{
+    "title": "创建新账户",
+    "description": "加入 EngineerMate，使用专业级工程计算与诊断工具并融入工程师社区。",
+    "fullName": "姓名",
+    "email": "电子邮箱",
+    "password": "密码",
+    "confirmPassword": "确认密码",
+    "workplace": "工作单位 / 企业（选填）",
+    "workplacePlaceholder": "例如：某某自动化科技有限公司",
+    "jobType": "职位类型",
+    "jobTypePlaceholder": "请选择您的主要职业角色",
+    "jobTypes": {
+        "ElectricalEngineer": "电气工程师",
+        "MaintenanceEngineer": "设备维护工程师",
+        "AutomationEngineer": "自动化工程师",
+        "ControlSystemsEngineer": "控制系统工程师",
+        "ProjectEngineer": "项目工程师",
+        "FieldServiceEngineer": "现场服务 / 调试工程师",
+        "MaintenanceTechnician": "机电维修技师",
+        "Other": "其他"
+    },
+    "areaOfExpertise": "专业领域",
+    "areaOfExpertisePlaceholder": "请选择您的核心专业方向",
+    "areas": {
+        "Automation": "工业自动化",
+        "PowerSystems": "电力与配电系统",
+        "ControlSystems": "工控与过程控制",
+        "PLCProgramming": "PLC 编程与调试",
+        "Robotics": "工业机器人",
+        "MaintenanceAndRepair": "设备维护与大修",
+        "IndustrialMachinery": "机械设备制造",
+        "Other": "其他"
+    },
+    "yearsOfExperience": "从业年限（选填）",
+    "country": "国家 / 地区",
+    "countryPlaceholder": "请选择您所在的国家 / 地区",
+    "countrySearchPlaceholder": "搜索国家 / 地区...",
+    "countryNoResult": "未找到相关国家 / 地区。",
+    "iAgreeToThe": "我已阅读并同意",
+    "termsOfUse": "使用条款",
+    "and": "与",
+    "privacyPolicy": "隐私政策",
+    "createAccount": "立即注册账户",
+    "alreadyHaveAccount": "已有账户？",
+    "signIn": "登录",
+    "formErrors": {
+        "nameRequired": "姓名为必填项。",
+        "emailInvalid": "请输入有效的电子邮箱。",
+        "passwordLength": "密码长度必须至少为 8 位字符。",
+        "passwordsMismatch": "两次输入的密码不一致。",
+        "jobTypeRequired": "请选择您的职位类型。",
+        "areaRequired": "请选择您的专业领域。",
+        "countryRequired": "请选择您所在的国家 / 地区。",
+        "experiencePositive": "从业年限必须为正数。",
+        "acceptTermsRequired": "您必须勾选同意使用条款和隐私政策。"
+    },
+    "toast": {
+        "successTitle": "账户注册成功",
+        "successDescription": "欢迎加入 EngineerMate！您现在可以登录系统。",
+        "errorTitle": "注册失败",
+        "errorDescription": "发生意外错误，请重试。"
+    },
+    "passwordStrength": {
+        "weak": "弱",
+        "medium": "中",
+        "strong": "强"
+    }
+}

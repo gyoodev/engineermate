@@ -1,0 +1,115 @@
+{
+    "title": "Mate+ 会员权益与订阅",
+    "description": "解锁高级工程工具与 AI 算法，大幅提升您的工业设计与维保效率。",
+    "discountBadge": "限时特惠",
+    "mostPopularBadge": "最受欢迎",
+    "planDescription": "无限制使用全套 12 款进阶工程工具",
+    "headerBadge": "清晰透明的订阅定价",
+    "headerTitle": "全面升级您的工业工程工作流",
+    "headerDesc": "无限制使用 12 款 AI 故障诊断引擎、流体流动仿真器、优先专家支持以及导出符合审计规范的 PDF 报告。",
+    "planActiveTitle": "Mate+ 会员生效中",
+    "planActiveValid": "您的会员服务有效期至 {{date}}。",
+    "planActiveLifetime": "您享有终身管理员/全功能特权。",
+    "openMatePlusBtn": "进入 Mate+ 中心",
+    "freeTierTitle": "标准基础工作台",
+    "freeTierBadge": "免费社区版",
+    "freeTierDesc": "面向电气技术员和工科学生的基础计算工具。",
+    "freeForever": "/ 永久免费",
+    "proTierTitle": "Mate+ 专业工程套件",
+    "proTierBadge": "包含全部 12 款专业工具",
+    "proTierDesc": "全功能使用物理仿真、预测性 AI 维护算法与专属支持。",
+    "perMonth": "/ 月",
+    "faqTitle": "关于订阅的常见问题",
+    "faqSubtitle": "关于 Mate+ 会员权益与支付的所有细节说明。",
+    "includedByDefault": "默认包含在免费版中",
+    "specialPromotion": "特别促销",
+    "professionalChoice": "工业工程师之选",
+    "fullEngineeringSuite": "全套高级工程套件",
+    "fullSuiteDesc": "完整畅享 12 款 AI 诊断工具、动态求解器及优先问答特权。",
+    "loginToSubscribe": "登录以订阅会员",
+    "capturingPayment": "正在确认订单支付并秒级开通权限...",
+    "freeFeatures": {
+        "f1": "标准欧姆定律与直流功率计算器",
+        "f2": "基础三相交流电与电动机满载电流估算",
+        "f3": "社区论坛浏览与发帖提问权限",
+        "f4": "技术知识库标准参数与图表速查",
+        "f5": "AI 机械故障诊断副驾驶",
+        "f6": "液压管路流体流动与压力损失仿真器",
+        "f7": "预测性设备故障遥测分析",
+        "f8": "工业零部件视觉识别 (AI Vision)"
+    },
+    "proFeatures": {
+        "p1": "AI 机械故障诊断副驾驶（电动机、泵、减速齿轮箱）",
+        "p2": "基于 Darcy-Weisbach 方程的管路流体力学动态仿真器",
+        "p3": "ISO 10816 振动烈度评估与 FFT 频谱报警分析",
+        "p4": "基于计算机视觉的工业零部件与配件识别",
+        "p5": "高精度双表对中与调整垫片矩阵求解器",
+        "p6": "ISO 281 L10h 轴承额定寿命与疲劳建模",
+        "p7": "社区论坛优先解答与官方认证工程师专属徽章",
+        "p8": "符合企业审计规范的打印版 / PDF 标准检修 SOP 报告"
+    },
+    "faq": {
+        "q1": "PayPal 支付后如何自动秒级开通？",
+        "a1": "在 PayPal 成功付款后，服务器原子级捕获交易并实时升级您的账户，无需任何人工等待。",
+        "q2": "我可以随时取消订阅吗？",
+        "a2": "可以，您可在 PayPal 账户或个人中心设置中随时取消后续周期的自动续订。",
+        "q3": "算法公式是否符合国际工业标准？",
+        "a3": "是的，所有计算引擎均严格遵循 ISO 10816、ISO 281、IEC 60364 及 Darcy-Weisbach 规范。"
+    },
+    "notLoggedIn": {
+        "title": "请先登录",
+        "description": "您必须登录账号后方可购买或管理会员权益。",
+        "loginButton": "登录账号"
+    },
+    "manage": {
+        "title": "您的 Mate+ 会员权益",
+        "description": "您当前已开通 Mate+ 高级会员。",
+        "oneTimePurchaseDescription": "您的权益来自于一次性购买。",
+        "currentPlan": "当前计划",
+        "planName": "Mate+ 专业版",
+        "status": "状态",
+        "accessExpires": "会员到期时间",
+        "enjoyAccess": "祝您使用愉快，高效完成工程任务！"
+    },
+    "upgrade": {
+        "planName": "Mate+",
+        "planDescription": "专业工业工程师必备的全套工具集。",
+        "oneMonthAccess": "一次性支付即可享有 1 个月全功能访问权限。",
+        "purchaseButton": "开通 1 个月会员",
+        "month": "一次性"
+    },
+    "features": [
+        "AI 预测性故障与维护窗口分析",
+        "AI 零件视觉识别与计算机视觉",
+        "零件条形码与 QR 二维码快速识别",
+        "ISO 10816 机械振动烈度评定器",
+        "双表法精密轴对中与垫片求解",
+        "功率因数校正与无功补偿 (cos φ)",
+        "无限制畅享全部 21+ 款工程计算器",
+        "纯净无广告的沉浸式工作台",
+        "社区认证工程师徽章与优先解答"
+    ],
+    "success": {
+        "title": "支付成功！",
+        "description": "感谢您的支持！您的 Mate+ 权益已成功激活。",
+        "detailsTitle": "订单交易明细",
+        "paymentTitle": "购买服务",
+        "paymentId": "订单交易号",
+        "paymentDate": "支付日期",
+        "paymentTime": "支付时间",
+        "amount": "实付金额",
+        "featuresTitle": "已为您解锁的 Mate+ 特权",
+        "loadingDetails": "正在查询支付详情...",
+        "noDetails": "暂未能获取到支付订单信息。"
+    },
+    "canceled": {
+        "title": "支付已取消",
+        "description": "本次付款操作已取消，未产生任何扣费。",
+        "prompt": "如果您改变了主意，可以随时重新发起购买。",
+        "retryButton": "重新尝试"
+    },
+    "wip": {
+        "title": "功能维护中",
+        "description": "我们正在对支付系统进行升级优化，请稍候再试。"
+    }
+}

@@ -1,0 +1,101 @@
+{
+    "layout": {
+        "title": "Pannello Moderatore",
+        "description": "Gestisci i contenuti della community e le segnalazioni.",
+        "accessDenied": "Accesso Negato",
+        "accessDeniedDescription": "Non disponi dei permessi per visualizzare questa pagina.",
+        "goToDashboard": "Vai alla Dashboard",
+        "nav": {
+            "dashboard": "Dashboard",
+            "reports": "Segnalazioni",
+            "warnings": "Ammonizioni Utenti",
+            "actions": "Azioni"
+        }
+    },
+    "dashboard": {
+        "pendingReports": "Segnalazioni in Attesa",
+        "pendingReportsDesc": "Segnalazioni di contenuto da esaminare.",
+        "recentWarnings": "Ammonizioni Recenti",
+        "recentWarningsDesc": "Ammonizioni emesse negli ultimi 7 giorni.",
+        "welcome": {
+            "title": "Benvenuto nel Pannello Moderatore",
+            "description": "Il tuo centro di controllo per la moderazione del forum.",
+            "reportsLink": "Esamina le segnalazioni di discussioni e commenti.",
+            "warningsLink": "Visualizza lo storico delle ammonizioni."
+        }
+    },
+    "reports": {
+        "title": "Contenuti Segnalati",
+        "description": "Gestisci le segnalazioni inviate dagli utenti.",
+        "deletedUser": "Utente Eliminato",
+        "unknownUser": "Utente Sconosciuto",
+        "table": {
+            "content": "Contenuto",
+            "type": "Tipo",
+            "reason": "Motivo",
+            "reporter": "Segnalato da",
+            "date": "Data",
+            "status": "Stato"
+        },
+        "actions": {
+            "title": "Azioni",
+            "viewContent": "Vedi Contenuto",
+            "resolve": "Contrassegna come Risolto"
+        },
+        "noReports": "Nessuna segnalazione presente.",
+        "errorLoadingTitle": "Errore Caricamento Segnalazioni",
+        "errorLoadingDescription": "Impossibile caricare le segnalazioni.",
+        "toast": {
+            "resolveSuccessTitle": "Segnalazione Risolta",
+            "resolveSuccessDescription": "La segnalazione è stata contrassegnata come risolta.",
+            "resolveErrorTitle": "Errore durante la Risoluzione"
+        }
+    },
+    "warnings": {
+        "title": "Storico Ammonizioni",
+        "description": "Registro delle ammonizioni inviate dal team di moderazione.",
+        "unknownUser": "Utente Sconosciuto",
+        "noWarnings": "Nessuna ammonizione per questo utente.",
+        "noUsers": "Nessun utente trovato.",
+        "viewButton": "Vedi Ammonizioni",
+        "userTable": {
+            "user": "Utente",
+            "email": "Email",
+            "role": "Ruolo"
+        },
+        "dialog": {
+            "title": "Ammonizioni per {{name}}",
+            "description": "Gestisci le ammonizioni per questo utente."
+        },
+        "table": {
+            "user": "Utente",
+            "moderator": "Emessa da",
+            "reason": "Motivo",
+            "date": "Data",
+            "relatedContent": "Contenuto Correlato",
+            "issuedBy": "Emessa da",
+            "status": "Stato"
+        },
+        "statuses": {
+            "active": "Attiva",
+            "forgiven": "Condonata"
+        },
+        "viewContent": "Vedi",
+        "issueNew": "Emetti Ammonizione",
+        "close": "Chiudi",
+        "forgive": "Condona Ammonizione",
+        "remove": "Elimina Ammonizione",
+        "removeDialog": {
+            "title": "Sei sicuro?",
+            "description": "Questa azione cancellerà definitivamente l'ammonizione.",
+            "cancel": "Annulla",
+            "confirm": "Sì, elimina ammonizione"
+        },
+        "toast": {
+            "forgiveSuccessTitle": "Ammonizione Condonata",
+            "forgiveSuccessDescription": "Lo stato dell'ammonizione è stato aggiornato.",
+            "removeSuccessTitle": "Ammonizione Eliminata",
+            "removeSuccessDescription": "L'ammonizione è stata rimossa definitivamente."
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "title": "欢迎回来",
+    "description": "登录您的 EngineerMate 账户。",
+    "email": "电子邮箱",
+    "password": "密码",
+    "signIn": "登录",
+    "noAccount": "还没有账户？",
+    "signUp": "注册",
+    "emailInvalid": "请输入有效的电子邮箱地址。",
+    "passwordRequired": "密码为必填项。",
+    "toast": {
+        "successTitle": "登录成功",
+        "successDescription": "欢迎回来！",
+        "errorTitle": "登录失败",
+        "invalidCredentials": "电子邮箱或密码无效，请重试。",
+        "errorDescription": "发生意外错误，请稍后重试。"
+    }
+}

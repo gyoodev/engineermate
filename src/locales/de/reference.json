@@ -1,0 +1,77 @@
+{
+    "title": "Wissensdatenbank & Referenzbibliothek",
+    "description": "Sammlung wichtiger technischer Daten, Schaltpläne, Normen und Arbeitsanweisungen.",
+    "noContent": "Es wurden noch keine Referenzinhalte vom Administrator hinzugefügt.",
+    "requestButton": "Information anfordern",
+    "uploadButton": "Dokument hochladen",
+    "requestDialog": {
+        "title": "Neue Information anfordern",
+        "description": "Finden Sie nicht, was Sie suchen? Reichen Sie eine Anfrage ein und wir prüfen die Aufnahme in die Bibliothek.",
+        "form": {
+            "topic": "Thema / Betreff",
+            "topicPlaceholder": "z. B. 'NEMA Gehäuseschutzarten'",
+            "description": "Beschreibung",
+            "descriptionPlaceholder": "Beschreiben Sie die gewünschten Daten detailliert...",
+            "submit": "Anfrage senden"
+        },
+        "toast": {
+            "authError": "Sie müssen angemeldet sein, um eine Anfrage zu senden.",
+            "successTitle": "Anfrage übermittelt",
+            "successDescription": "Vielen Dank! Ihre Anfrage wird von einem Administrator geprüft.",
+            "errorTitle": "Fehler beim Senden der Anfrage"
+        }
+    },
+    "uploadDialog": {
+        "title": "In die Bibliothek hochladen",
+        "description": "Reichen Sie Ihr Dokument zur Überprüfung ein. Nach Genehmigung wird es veröffentlicht.",
+        "form": {
+            "title": "Dokumenttitel",
+            "category": "Kategorie",
+            "categoryPlaceholder": "Kategorie auswählen",
+            "description": "Kurzbeschreibung",
+            "descriptionPlaceholder": "Worum handelt es sich bei diesem Dokument?",
+            "file": "Datei",
+            "submit": "Zur Prüfung einreichen"
+        },
+        "toast": {
+            "successTitle": "Upload übermittelt",
+            "successDescription": "Vielen Dank! Ihre Einreichung wird von einem Admin geprüft."
+        }
+    },
+    "tabs": {
+        "electrical": "Elektrotechnik",
+        "plc": "SPS & Steuerung",
+        "safety": "Sicherheit",
+        "mechanical": "Mechanik",
+        "manuals": "Handbücher-Center",
+        "technicals": "Technisches Datenblatt-Center"
+    },
+    "items": {
+        "electrical": {
+            "title": "Grundlagen der Elektrotechnik",
+            "content": "Grundlegende Konzepte, Formeln und Kennwerte für Elektroingenieure."
+        },
+        "plc": {
+            "title": "SPS-Grundlagen & Programmierung",
+            "content": "Kernkonzepte für das Verständnis und die Programmierung von Speicherprogrammierbaren Steuerungen."
+        },
+        "safety": {
+            "title": "Elektrische Sicherheitsverfahren",
+            "content": "Wichtige Sicherheitsrichtlinien für Arbeiten an elektrischen Anlagen und Schaltgeräten."
+        },
+        "mechanical": {
+            "title": "Mechanische Referenzdaten",
+            "content": "Tabellen und Grenzwerte für mechanische Instandhaltungsaufgaben."
+        },
+        "manuals": {
+            "title": "Handbücher-Center",
+            "content": "Suchen und finden Sie technische Handbücher für eine Vielzahl von Industrieanlagen.",
+            "searchPlaceholder": "Handbücher nach Modell oder Hersteller suchen..."
+        },
+        "technicals": {
+            "title": "Technisches Datenblatt-Center",
+            "content": "Durchsuchen Sie eine Datenbank mit technischen Datenblättern und Spezifikationen.",
+            "searchPlaceholder": "Datenblätter nach Teilenummer durchsuchen..."
+        }
+    }
+}

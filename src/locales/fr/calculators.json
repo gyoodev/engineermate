@@ -1,0 +1,33 @@
+{
+    "title": "Calculateurs Électrotechniques",
+    "description": "Suite complète de calculateurs de précision pour ingénieurs et techniciens en génie électrique et automatisme.",
+    "ohmsLaw": "Loi d'Ohm & Puissance CC",
+    "ohmsLawDesc": "Calculez tension, intensité, résistance et puissance avec la roue des formules.",
+    "cableSizing": "Dimensionnement des Câbles & Chute de Tension",
+    "cableSizingDesc": "Déterminez la section des conducteurs selon le courant admissible, les facteurs de pose et normes IEC/NF C 15-100.",
+    "threePhasePower": "Puissance Triphasée AC (kW/kVA)",
+    "threePhasePowerDesc": "Calculez puissances active, réactive et apparente, facteur de puissance et courant de ligne.",
+    "motorCurrent": "Courant Nominal Moteur (FLA)",
+    "motorCurrentDesc": "Estimez les courants nominaux et d'appel pour moteurs asynchrones mono et triphasés.",
+    "plcIoAddressing": "Convertisseur d'Adressage E/S d'Automate (PLC)",
+    "plcIoAddressingDesc": "Convertissez les registres et mots mémoire Siemens, Rockwell et Modbus.",
+    "plcTimerConverter": "Convertisseur de Temporisations PLC",
+    "plcTimerConverterDesc": "Convertissez les valeurs de consigne des timers en durées lisibles.",
+    "resistorColorCode": "Code Couleur des Résistances (4/5/6 Anneaux)",
+    "resistorColorCodeDesc": "Décodez les bagues de couleur, multiplicateurs et tolérances des résistances.",
+    "seriesParallelCalculator": "Associations Série & Parallèle",
+    "seriesParallelCalculatorDesc": "Calculez l'impédance équivalente pour réseaux de résistances, condensateurs et inductances.",
+    "unitConverter": "Convertisseur d'Unités Industrielles",
+    "unitConverterDesc": "Convertissez pression, couple, longueur, puissance, énergie et température avec précision.",
+    "categories": {
+        "all": "Tous les Calculateurs",
+        "power": "Puissance & Courant",
+        "motors": "Moteurs",
+        "plc": "PLC & Automatisme",
+        "components": "Composants",
+        "general": "Unités Générales"
+    },
+    "searchPlaceholder": "Rechercher calculateurs électriques, loi d'Ohm, moteurs...",
+    "launchCalculator": "Lancer le Calculateur",
+    "noCalculatorsFound": "Aucun calculateur trouvé"
+}

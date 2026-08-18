@@ -1,0 +1,469 @@
+{
+    "layout": {
+        "adminPanel": "Admin-Panel",
+        "moderatorPanel": "Moderatoren-Panel",
+        "adminPanelDescription": "Benutzer, Inhalte und Einstellungen für die gesamte Plattform verwalten.",
+        "moderatorPanelDescription": "Community-Inhalte und Benutzerinteraktionen moderieren.",
+        "accessDenied": "Zugriff verweigert",
+        "accessDeniedDescription": "Sie haben keine Berechtigung, diese Seite anzuzeigen.",
+        "goToDashboard": "Zum Dashboard",
+        "nav": {
+            "overview": "Übersicht",
+            "users": "Benutzer",
+            "community": "Community",
+            "content": "Inhalte",
+            "settings": "Einstellungen",
+            "tools": "Tools",
+            "payments": "Zahlungen",
+            "subscriptions": "Abonnements",
+            "requests": "Anfragen",
+            "actions": "Aktionen"
+        }
+    },
+    "overview": {
+        "permissionDenied": "Berechtigung verweigert",
+        "permissionDeniedDescription": "Sie müssen Administrator sein, um diesen Bereich zu betreten.",
+        "activeUsers": "Aktive Benutzer online",
+        "activeUsersDescription": "Benutzer mit Aktivität in den letzten 5 Minuten.",
+        "welcome": "Willkommen, {{name}}!",
+        "hubDescription": "Dies ist Ihre Zentrale für die Verwaltung von EngineerMate.",
+        "hubNav": {
+            "users": "Benutzerrollen verwalten und Verwarnungen aussprechen.",
+            "community": "Kategorien verwalten und Diskussionen moderieren.",
+            "content": "Artikel und Referenzdokumente pflegen.",
+            "requests": "Benutzeranfragen für neue Fachinhalte prüfen.",
+            "settings": "Globale Plattform- und Preiseinstellungen konfigurieren.",
+            "tools": "Administrative Hilfsprogramme nutzen.",
+            "payments": "Zahlungsverlauf und manuelle Buchungen einsehen."
+        }
+    },
+    "requests": {
+        "title": "Informationsanfragen",
+        "description": "Prüfen Sie von Benutzern eingereichte Inhaltswünsche für die Bibliothek.",
+        "table": {
+            "topic": "Thema",
+            "user": "Benutzer",
+            "date": "Datum",
+            "status": "Status"
+        },
+        "noRequests": "Bisher wurden keine Informationsanfragen eingereicht.",
+        "actions": {
+            "view": "Details anzeigen",
+            "resolve": "Als gelöst markieren",
+            "reject": "Ablehnen"
+        },
+        "dialog": {
+            "title": "Anfragedetails",
+            "topic": "Gewünschtes Thema",
+            "description": "Vollständige Beschreibung"
+        },
+        "toast": {
+            "statusUpdated": "Anfragestatus aktualisiert."
+        },
+        "statuses": {
+            "pending": "Ausstehend",
+            "resolved": "Gelöst",
+            "rejected": "Abgelehnt"
+        }
+    },
+    "community": {
+        "categories": "Kategorien",
+        "threads": "Themen",
+        "reports": {
+            "tabTitle": "Meldungen",
+            "title": "Gemeldete Inhalte",
+            "description": "Benutzerberichte zu Themen und Kommentaren prüfen.",
+            "table": {
+                "content": "Inhalt",
+                "type": "Typ",
+                "reason": "Grund",
+                "reporter": "Gemeldet von",
+                "date": "Datum",
+                "status": "Status"
+            },
+            "actions": {
+                "viewContent": "Inhalt ansehen",
+                "resolve": "Als gelöst markieren"
+            },
+            "noReports": "Keine Meldungen vorhanden.",
+            "errorLoadingTitle": "Fehler beim Laden",
+            "errorLoadingDescription": "Meldungen konnten nicht geladen werden."
+        },
+        "manageCategories": "Kategorien verwalten",
+        "manageCategoriesDesc": "Erstellen, bearbeiten oder löschen Sie Forenkategorien.",
+        "newCategory": "Neue Kategorie",
+        "newCategoryTitle": "Neue Kategorie erstellen",
+        "newCategoryDesc": "Kategorien strukturieren die technischen Diskussionen.",
+        "formErrors": {
+            "nameLength": "Name muss mindestens 2 Zeichen lang sein.",
+            "descriptionLength": "Beschreibung muss mindestens 10 Zeichen lang sein."
+        },
+        "categoryName": "Kategoriename",
+        "categoryNamePlaceholder": "z. B. Motoren & Antriebe",
+        "categoryDescription": "Beschreibung",
+        "categoryDescriptionPlaceholder": "Diskussionen zu AC/DC Motoren, Frequenzumrichtern etc.",
+        "parentCategory": "Übergeordnete Kategorie (Optional)",
+        "parentCategoryPlaceholder": "Übergeordnete Kategorie wählen",
+        "noneParentCategory": "Keine (Hauptkategorie)",
+        "createCategory": "Kategorie erstellen",
+        "toast": {
+            "category": {
+                "successTitle": "Kategorie erstellt",
+                "successDescription": "Die Kategorie wurde erfolgreich hinzugefügt.",
+                "errorTitle": "Fehler beim Erstellen",
+                "errorDescription": "Ein unerwarteter Fehler ist aufgetreten."
+            },
+            "thread": {
+                "deleteSuccessTitle": "Thema gelöscht",
+                "deleteSuccessDescription": "Das Thema wurde entfernt.",
+                "deleteErrorTitle": "Fehler beim Löschen",
+                "deleteErrorDescription": "Das Thema konnte nicht gelöscht werden."
+            },
+            "report": {
+                "resolveSuccessTitle": "Meldung gelöst",
+                "resolveSuccessDescription": "Die Meldung wurde als erledigt markiert.",
+                "resolveErrorTitle": "Fehler beim Lösen"
+            }
+        },
+        "edit": "Bearbeiten",
+        "delete": "Löschen",
+        "noSubcategories": "Keine Unterkategorien vorhanden.",
+        "deletedUser": "Gelöschter Benutzer",
+        "unknownUser": "Unbekannter Benutzer",
+        "totalThreads": "Themen",
+        "deleteAllThreads": "Alle Themen löschen",
+        "deleteAllConfirmTitle": "Wirklich ALLE Forenthemen löschen?",
+        "deleteAllConfirmDesc": "Diese Aktion ist unwiderruflich. Alle Themen, Fragen und Antworten im Forum werden dauerhaft gelöscht.",
+        "cancel": "Abbrechen",
+        "confirmDeleteAll": "Ja, alle löschen",
+        "deletingAll": "Lösche Themen...",
+        "allThreadsDeleted": "Alle Themen gelöscht",
+        "allThreadsDeletedDesc": "Erfolgreich {{count}} Themen aus dem Forum gelöscht.",
+        "noThreadsToDelete": "Keine Themen vorhanden",
+        "noThreadsToDeleteDesc": "Das Community-Forum ist bereits leer.",
+        "threadManagementTitle": "Themenverwaltung",
+        "threadManagementDesc": "Alle Forenthemen einsehen und moderieren.",
+        "table": {
+            "title": "Titel",
+            "author": "Autor",
+            "category": "Kategorie",
+            "comments": "Kommentare",
+            "created": "Erstellt am"
+        },
+        "actions": "Aktionen",
+        "unknownCategory": "Ohne Kategorie",
+        "viewThread": "Thema ansehen",
+        "deleteThread": "Thema löschen",
+        "confirmDelete": {
+            "title": "Sind Sie sicher?",
+            "description": "Dies wird das Thema dauerhaft löschen.",
+            "cancel": "Abbrechen",
+            "confirm": "Löschen"
+        },
+        "noThreadsFound": "Bisher wurden keine Themen erstellt.",
+        "permissionDenied": {
+            "title": "Berechtigung verweigert",
+            "description": "Sie müssen Administrator sein, um diesen Bereich zu betreten."
+        }
+    },
+    "content": {
+        "title": "Inhaltsverwaltung",
+        "description": "Fachartikel in der Referenzbibliothek verwalten.",
+        "seedContent": "Initialinhalte laden",
+        "addSection": "Abschnitt hinzufügen",
+        "editSection": "Abschnitt bearbeiten",
+        "deleteSection": "Abschnitt löschen",
+        "sectionName": "Abschnittsname",
+        "sectionDescription": "Beschreibung des Abschnitts",
+        "iconName": "Icon-Name (Lucide)",
+        "order": "Reihenfolge",
+        "createSection": "Abschnitt erstellen",
+        "saveChanges": "Änderungen speichern",
+        "articles": "Artikel",
+        "addArticle": "Artikel hinzufügen",
+        "editArticle": "Artikel bearbeiten",
+        "articleTitle": "Artikeltitel",
+        "articleContent": "Artikelinhalt (Markdown unterstützt)",
+        "createArticle": "Artikel erstellen",
+        "attachFile": "Dokument anhängen",
+        "uploadFile": "Datei hochladen",
+        "uploadFileDesc": "PDF oder Dokument hochladen.",
+        "confirmDelete": "Sind Sie sicher, dass Sie dies löschen möchten?",
+        "toast": {
+            "sectionCreated": "Abschnitt erfolgreich erstellt.",
+            "sectionUpdated": "Abschnitt erfolgreich aktualisiert.",
+            "sectionDeleted": "Abschnitt wurde gelöscht.",
+            "articleCreated": "Artikel erfolgreich erstellt.",
+            "articleUpdated": "Artikel erfolgreich aktualisiert.",
+            "articleDeleted": "Artikel wurde gelöscht."
+        }
+    },
+    "settings": {
+        "title": "Plattform-Einstellungen",
+        "description": "Konfigurieren Sie globale Einstellungen der Website.",
+        "general": {
+            "title": "Allgemeine Einstellungen",
+            "siteName": "Name der Website",
+            "siteDescription": "Beschreibung (für SEO)",
+            "metaTags": "Meta-Schlüsselwörter (kommagetrennt)",
+            "metaTagsPlaceholder": "engineering, elektrotechnik, instandhaltung",
+            "siteAuthor": "Autor der Website",
+            "adminEmail": "Administrator E-Mail"
+        },
+        "payments": {
+            "title": "Preise & Tarife",
+            "matePlusPrice": "Mate+ Monatspreis (EUR)",
+            "matePlusDiscountPrice": "Mate+ Rabattpreis (EUR, optional)"
+        },
+        "paypal": {
+            "title": "PayPal Gateway Konfiguration",
+            "description": "Konfigurieren Sie die PayPal REST API Zugangsdaten.",
+            "paypalEmail": "PayPal Geschäfts-E-Mail",
+            "paypalEmailPlaceholder": "z. B. payments@ihre-firma.de",
+            "paypalClientId": "PayPal Client-ID",
+            "paypalClientIdPlaceholder": "Fügen Sie Ihre PayPal REST App Client-ID ein",
+            "paypalClientSecret": "PayPal Secret Key",
+            "paypalClientSecretPlaceholder": "Fügen Sie Ihren Secret Key ein",
+            "paypalEnvironment": "Umgebung",
+            "paypalEnvironmentLive": "Live (Produktion)",
+            "paypalEnvironmentSandbox": "Sandbox (Test)",
+            "paypalCurrency": "Währung",
+            "paypalWebhookId": "PayPal Webhook-ID (Optional)",
+            "paypalWebhookIdPlaceholder": "Optionale Webhook-ID für Signaturprüfung"
+        },
+        "banners": {
+            "title": "Seitenweite Banner",
+            "maintenanceMode": "Wartungsmodus",
+            "maintenanceModeDesc": "Zeigt einen Banner an, dass die Seite gewartet wird."
+        },
+        "notification": {
+            "title": "Benachrichtigungs-Banner",
+            "showNotification": "Banner anzeigen",
+            "showNotificationDesc": "Zeigt eine benutzerdefinierte Nachricht am oberen Bildschirmrand an.",
+            "notificationMessage": "Nachrichtentext",
+            "notificationMessagePlaceholder": "z. B. Neue Funktionen jetzt verfügbar!"
+        },
+        "saveChanges": "Änderungen speichern",
+        "toast": {
+            "successTitle": "Einstellungen gespeichert",
+            "successDescription": "Die Änderungen wurden erfolgreich übernommen.",
+            "errorTitle": "Fehler beim Speichern",
+            "errorDescription": "Die Einstellungen konnten nicht gespeichert werden."
+        },
+        "permissionDenied": {
+            "title": "Berechtigung verweigert",
+            "description": "Sie müssen Administrator sein, um diesen Bereich zu betreten."
+        }
+    },
+    "tools": {
+        "title": "Administrative Werkzeuge",
+        "description": "Zugriff auf Systemwerkzeuge und Wartungsfunktionen.",
+        "calculatorManagement": "Rechner-Verwaltung",
+        "calculatorManagementDesc": "Aktivieren oder deaktivieren Sie Rechner für alle Benutzer.",
+        "manage": "Verwalten",
+        "bulkEmail": "Rundmail an alle Benutzer",
+        "bulkEmailDesc": "E-Mail an alle registrierten Benutzer senden.",
+        "sendEmail": "E-Mail senden",
+        "databaseBackup": "Datenbank-Backup",
+        "databaseBackupDesc": "Erstellen Sie ein vollständiges Backup der Firestore-Datenbank.",
+        "createBackup": "Backup erstellen",
+        "clearCommunity": "Community-Daten bereinigen",
+        "clearCommunityDesc": "Löscht alle Themen und Kommentare unwiderruflich.",
+        "clearData": "Daten bereinigen"
+    },
+    "calculators": {
+        "title": "Rechner & Tools verwalten",
+        "description": "Aktivieren oder deaktivieren Sie Rechner auf der Plattform.",
+        "toast": {
+            "successTitle": "Einstellung aktualisiert",
+            "successDescription": "{{toolName}} wurde {{status}}.",
+            "enabled": "aktiviert",
+            "disabled": "deaktiviert",
+            "errorTitle": "Fehler bei Aktualisierung",
+            "errorDescription": "Die Einstellung konnte nicht aktualisiert werden."
+        },
+        "calculatorNames": {
+            "ohmsLaw": "Ohmsches Gesetz",
+            "cableSizing": "Kabelquerschnitt",
+            "threePhasePower": "Drehstromleistung",
+            "motorCurrent": "Motor-Nennstrom",
+            "plcIoAddressing": "SPS E/A Adressierung",
+            "plcTimerConverter": "SPS Timer Konverter",
+            "resistorColorCode": "Widerstandsfarbcode",
+            "seriesParallelCalculator": "Reihen- & Parallelschaltung",
+            "unitConverter": "Einheitenumrechner",
+            "beltAndPulley": "Riemen- & Riemenscheibengeschwindigkeit",
+            "pumpFlowAndEfficiency": "Pumpenleistung & Förderstrom",
+            "bearingLife": "Lagerlebensdauer",
+            "motorRPMCalculator": "Motor-Drehzahl",
+            "torqueConverter": "Drehmoment-Umrechner",
+            "beltLengthCalculator": "Riemenlängen-Rechner",
+            "thermalExpansion": "Thermische Längenausdehnung"
+        },
+        "calculatorDescriptions": {
+            "voltageCurrentResistance": "Berechnet Spannung, Strom, Widerstand oder Leistung.",
+            "calculateRequiredCableGauge": "Bestimmt den erforderlichen Leiterquerschnitt.",
+            "kwKvaAndPowerCalculations": "Berechnet kW, kVA und Blindleistung.",
+            "fullLoadCurrentEstimations": "Schätzt den Volllaststrom von Drehstrommotoren.",
+            "convertAddressesFormats": "Konvertiert SPS-Adressen zwischen Zahlensystemen.",
+            "convertPresetToDuration": "Berechnet Timerzeiten aus Vorgabewert und Zeitbasis.",
+            "readResistorValues": "Dekodiert Widerstandswerte aus Farbringen.",
+            "calculateCombinedResistance": "Berechnet Gesamtwiderstand oder Gesamtkapazität.",
+            "pressureLengthTempMore": "Rechnet verschiedene technische Einheiten um.",
+            "calculateSpeedAndRatios": "Berechnet Drehzahlen und Übersetzungen bei Riemenantrieben.",
+            "analyzePumpPerformance": "Analysiert hydraulische Leistung von Pumpen.",
+            "estimateBearingLifespan": "Schätzt die L10-Lebensdauer von Wälzlagern.",
+            "determineMotorSpeed": "Berechnet die Synchrondrehzahl von AC-Motoren.",
+            "convertTorqueUnits": "Rechnet zwischen Drehmomenteinheiten um.",
+            "calculateBeltLength": "Berechnet die Riemenlänge bei Zweischeibenantrieben.",
+            "calculateThermalExpansion": "Berechnet Längenänderung bei Temperaturdifferenzen."
+        }
+    },
+    "users": {
+        "title": "Benutzerverwaltung",
+        "description": "Benutzerkonten und Rollen suchen, einsehen und verwalten.",
+        "permissionDenied": "Berechtigung verweigert",
+        "permissionDeniedDescription": "Sie müssen Administrator sein, um diesen Bereich zu betreten.",
+        "errorTitle": "Fehler beim Laden der Benutzer",
+        "errorDescription": "Die Benutzerliste konnte nicht abgerufen werden.",
+        "searchPlaceholder": "Benutzer nach E-Mail suchen...",
+        "searchButton": "Suchen",
+        "user": "Benutzer",
+        "email": "E-Mail",
+        "role": "Rolle",
+        "jobType": "Beruf",
+        "actions": "Aktionen",
+        "unknownUser": "Unbekannter Benutzer",
+        "userListingDisabled": "Geben Sie eine E-Mail ein und klicken Sie auf Suchen.",
+        "issueWarning": "Verwarnung erteilen",
+        "issueWarningTo": "Verwarnung an {{name}} erteilen",
+        "issueWarningDescription": "Fügt dem Benutzerkonto eine offizielle Verwarnung hinzu.",
+        "warningReason": "Grund der Verwarnung",
+        "warningReasonPlaceholder": "Beschreiben Sie den Verwarnungsgrund...",
+        "submitWarning": "Verwarnung absenden",
+        "setRoleUser": "Rolle auf Benutzer setzen",
+        "setRoleModerator": "Rolle auf Moderator setzen",
+        "setRoleAdmin": "Rolle auf Admin setzen",
+        "toast": {
+            "roleUpdateSuccessTitle": "Rolle aktualisiert",
+            "roleUpdateSuccessDescription": "Die Rolle von {{name}} wurde auf {{role}} gesetzt.",
+            "roleUpdateErrorTitle": "Fehler bei Rollenänderung",
+            "warningSuccessTitle": "Verwarnung erteilt",
+            "warningSuccessDescription": "Eine Verwarnung wurde für {{name}} vermerkt.",
+            "warningErrorTitle": "Fehler beim Erteilen der Verwarnung"
+        }
+    },
+    "payments": {
+        "title": "Zahlungshistorie",
+        "description": "Alle Zahlungstransaktionen einsehen und verwalten.",
+        "addPaymentButton": "Manuelle Zahlung hinzufügen",
+        "dialog": {
+            "title": "Manuellen Zahlungsdatensatz erstellen",
+            "description": "Zur manuellen Erfassung von externen Zahlungen."
+        },
+        "form": {
+            "userId": "Benutzer-ID (UID)",
+            "userIdPlaceholder": "Firebase UID des Benutzers",
+            "subscriptionId": "Abonnement-ID (Optional)",
+            "subscriptionIdPlaceholder": "Zugehörige Abonnement-ID",
+            "amount": "Betrag (in Cent)",
+            "amountPlaceholder": "z. B. 1000 für 10,00 €",
+            "currency": "Währung",
+            "status": "Status",
+            "gateway": "Zahlungsanbieter",
+            "gatewayPlaceholder": "z. B. manual, paypal, stripe",
+            "addButton": "Manuelle Zahlung hinzufügen"
+        },
+        "statuses": {
+            "succeeded": "Erfolgreich",
+            "pending": "Ausstehend",
+            "failed": "Fehlgeschlagen"
+        },
+        "toast": {
+            "successTitle": "Zahlung hinzugefügt",
+            "successDescription": "Der Zahlungsdatensatz wurde erstellt.",
+            "errorTitle": "Fehler",
+            "errorDescription": "Zahlungsdatensatz konnte nicht erstellt werden."
+        },
+        "table": {
+            "user": "Benutzer",
+            "amount": "Betrag",
+            "status": "Status",
+            "date": "Datum",
+            "transactionId": "Transaktions-ID"
+        },
+        "noPayments": "Keine Zahlungsdatensätze gefunden.",
+        "viewDetails": "Details ansehen",
+        "issueRefund": "Rückerstattung veranlassen",
+        "permissionDenied": {
+            "title": "Berechtigung verweigert",
+            "description": "Sie müssen Administrator sein, um diesen Bereich zu betreten."
+        },
+        "errorLoadingTitle": "Fehler beim Laden der Zahlungen",
+        "errorLoadingDescription": "Zahlungsdaten konnten nicht abgerufen werden."
+    },
+    "subscriptions": {
+        "title": "Benutzer-Abonnements",
+        "description": "Mate+ Abonnements aller Benutzer verwalten.",
+        "addSubscriptionButton": "Manuelles Abonnement gewähren",
+        "dialog": {
+            "title": "Manuelles Abonnement hinzufügen",
+            "description": "Einem Benutzer manuell Mate+ Zugriff für eine bestimmte Dauer zuweisen."
+        },
+        "form": {
+            "userId": "Benutzer-ID (UID)",
+            "userIdPlaceholder": "Firebase UID des Benutzers",
+            "duration": "Dauer (in Monaten)",
+            "addButton": "Abonnement gewähren"
+        },
+        "plans": {
+            "mateplus": "Mate+"
+        },
+        "statuses": {
+            "active": "Aktiv",
+            "canceled": "Gekündigt",
+            "past_due": "Überfällig"
+        },
+        "toast": {
+            "successTitle": "Abonnement hinzugefügt",
+            "successDescription": "Der Benutzer wurde auf Mate+ hochgestuft.",
+            "errorTitle": "Fehler",
+            "errorDescription": "Abonnement konnte nicht gewährt werden.",
+            "updateSuccessTitle": "Abonnement aktualisiert",
+            "updateSuccessDescription": "Die Abonnementdaten wurden gespeichert.",
+            "updateErrorTitle": "Aktualisierung fehlgeschlagen",
+            "updateErrorDescription": "Abonnement konnte nicht aktualisiert werden.",
+            "cancelSuccessTitle": "Abonnement gekündigt",
+            "cancelSuccessDescription": "Das Abonnement wird nicht mehr verlängert.",
+            "cancelErrorTitle": "Kündigung fehlgeschlagen"
+        },
+        "table": {
+            "user": "Benutzer",
+            "plan": "Tarif",
+            "status": "Status",
+            "endDate": "Enddatum"
+        },
+        "cancelSubscription": "Abonnement kündigen",
+        "details": {
+            "editTitle": "Abonnement bearbeiten",
+            "editDescription": "Details für Benutzer {{userId}} anpassen.",
+            "startDate": "Startdatum",
+            "endDate": "Enddatum",
+            "pickDate": "Datum auswählen",
+            "saveChanges": "Änderungen speichern"
+        },
+        "cancelDialog": {
+            "title": "Abonnement kündigen?",
+            "description": "Dies entzieht dem Benutzer sofort den Mate+ Status.",
+            "cancel": "Abbrechen",
+            "confirm": "Ja, Abonnement kündigen"
+        },
+        "noSubscriptionsInStatus": "Keine Abonnements in diesem Status vorhanden.",
+        "permissionDenied": {
+            "title": "Berechtigung verweigert",
+            "description": "Sie müssen Administrator sein, um diesen Bereich zu betreten."
+        },
+        "errorLoadingTitle": "Fehler beim Laden der Abonnements",
+        "errorLoadingDescription": "Abonnements konnten nicht abgerufen werden."
+    }
+}

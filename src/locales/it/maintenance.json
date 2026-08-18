@@ -1,0 +1,29 @@
+{
+    "title": "Strumenti di Manutenzione e Dimensionamento",
+    "description": "Raccolta di utility essenziali per l'affidabilità d'impianto, il dimensionamento meccanico e la gestione degli asset.",
+    "beltAndPulley": "Rapporto di Trasmissione Cinghia e Puleggia",
+    "beltAndPulleyDesc": "Calcola RPM condotti, rapporto di velocità, interasse e trasmissione di coppia.",
+    "pumpFlowAndEfficiency": "Prestazioni Pompe Centrifughe",
+    "pumpFlowAndEfficiencyDesc": "Analizza prevalenza, portata, efficienza idraulica e curve di potenza.",
+    "bearingLife": "Durata dei Cuscinetti ISO 281",
+    "bearingLifeDesc": "Stima la durata nominale L10h in base al carico dinamico e alla velocità di rotazione.",
+    "motorRPMCalculator": "Velocità Sincrona del Motore (RPM)",
+    "motorRPMCalculatorDesc": "Determina velocità sincrona e percentuale di scorrimento da frequenza e numero di poli.",
+    "torqueConverter": "Convertitore Coppia e Potenza",
+    "torqueConverterDesc": "Converti tra Nm, ft-lb, in-lb e calcola la potenza meccanica (kW/CV).",
+    "beltLengthCalculator": "Lunghezza Cinghia Trapezoidale e Dentata",
+    "beltLengthCalculatorDesc": "Calcola lunghezza primitiva, archi di contatto e interasse per trasmissioni a due pulegge.",
+    "thermalExpansion": "Dilatazione Termica e Gioco",
+    "thermalExpansionDesc": "Calcola l'allungamento termico lineare di alberi e condotte alla temperatura d'esercizio.",
+    "equipmentDatabase": "Database Macchinari e Impianti",
+    "equipmentDatabaseDesc": "Cerca, registra e gestisci i dati di targa e i manuali tecnici dei macchinari.",
+    "categories": {
+        "all": "Tutti gli Strumenti",
+        "mechanical": "Meccanica",
+        "fluids": "Fluidi e Pompe",
+        "assets": "Asset e DB"
+    },
+    "searchPlaceholder": "Cerca strumenti di manutenzione, pompe, cuscinetti...",
+    "launchTool": "Avvia Strumento",
+    "noToolsFound": "Nessuno strumento di manutenzione trovato"
+}

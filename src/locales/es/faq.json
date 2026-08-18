@@ -1,0 +1,22 @@
+{
+    "title": "Preguntas Frecuentes (FAQ)",
+    "description": "Encuentre respuestas a preguntas comunes sobre EngineerMate, suscripciones Mate+, calculadoras y pagos.",
+    "q1_question": "¿Qué es EngineerMate?",
+    "q1_answer": "EngineerMate es una plataforma de ingeniería avanzada para contratistas eléctricos, jefes de mantenimiento e ingenieros mecánicos. Integra calculadoras físicas de precisión, diagnóstico de fallos por IA en tiempo real, base de datos de equipos y una comunidad técnica activa.",
+    "q2_question": "¿Es gratis usar EngineerMate?",
+    "q2_answer": "¡Sí! EngineerMate incluye un conjunto robusto de herramientas gratuitas: ley de Ohm, dimensionamiento de motores trifásicos, utilidades de mantenimiento, biblioteca de referencia y acceso completo al foro comunitario.",
+    "q3_question": "¿Qué incluye la suscripción Mate+?",
+    "q3_answer": "Mate+ es nuestro plan profesional premium ($9.99/mes). Desbloquea 12 herramientas avanzadas, como el copiloto de diagnóstico por IA, simulador hidráulico, analizador de vibraciones ISO 10816, reconocimiento visual de piezas y exportación de informes PDF/SOP.",
+    "q4_question": "¿Cómo funciona la activación automática con PayPal?",
+    "q4_answer": "Al completar el pago mediante PayPal, nuestro servidor procesa la transacción de forma atómica y actualiza su cuenta de inmediato al rol Mate+. El acceso queda activo al instante sin esperas.",
+    "q5_question": "¿Cómo diagnostica maquinaria el Copiloto de IA?",
+    "q5_answer": "El copiloto analiza telemetría física multiparámetro (vibraciones ISO 10816, temperatura de bobinados, firmas acústicas y estado de lubricantes) para calcular probabilidades de causa raíz y protocolos de remediación paso a paso.",
+    "q6_question": "¿Cumplen las fórmulas con las normas de ingeniería industrial?",
+    "q6_answer": "Sí. Nuestros solucionadores siguen normas reconocidas: ISO 10816 (Vibraciones), ISO 281 (Vida de Rodamientos L10h), IEC 60364 / NEC (Cables y Caída de Tensión) y ecuaciones de Darcy-Weisbach / Swamee-Jain.",
+    "q7_question": "¿Puedo cancelar mi suscripción a Mate+ en cualquier momento?",
+    "q7_answer": "Sí, puede cancelar en cualquier momento desde su cuenta de PayPal o ajustes de perfil. Mantendrá acceso total a todas las herramientas Mate+ hasta el final del periodo prepagado.",
+    "q8_question": "¿Cómo funciona el sistema de 'Solución Aceptada' en la Comunidad?",
+    "q8_answer": "Al publicar una consulta técnica en el foro, el autor del hilo o un moderador pueden marcar la respuesta más precisa como 'Solución Aceptada'. Las soluciones verificadas reciben una insignia destacada.",
+    "q9_question": "¿Están seguros mis datos y los registros de maquinaria?",
+    "q9_answer": "Sí, empleamos cifrado de nivel empresarial y reglas de seguridad de Firebase. Sus registros de maquinaria, calendarios de mantenimiento y datos están protegidos. Nunca almacenamos números de tarjetas en nuestros servidores."
+}

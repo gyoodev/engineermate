@@ -1,0 +1,18 @@
+{
+    "title": "Bienvenido de nuevo",
+    "description": "Inicie sesión en su cuenta de EngineerMate.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "signIn": "Iniciar sesión",
+    "noAccount": "¿No tienes una cuenta?",
+    "signUp": "Regístrate",
+    "emailInvalid": "Por favor, introduce una dirección de correo electrónico válida.",
+    "passwordRequired": "La contraseña es obligatoria.",
+    "toast": {
+        "successTitle": "Inicio de sesión exitoso",
+        "successDescription": "¡Bienvenido de nuevo!",
+        "errorTitle": "Error al iniciar sesión",
+        "invalidCredentials": "Correo electrónico o contraseña no válidos. Inténtalo de nuevo.",
+        "errorDescription": "Se produjo un error inesperado. Inténtalo de nuevo más tarde."
+    }
+}

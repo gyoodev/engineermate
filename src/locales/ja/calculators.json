@@ -1,0 +1,33 @@
+{
+    "title": "電気工学計算ツール",
+    "description": "電気エンジニアおよび自動化技術者のための高精度エンジニアリング計算ツール群。",
+    "ohmsLaw": "オームの法則＆DC電力計算",
+    "ohmsLawDesc": "公式ホイールを用いて電圧、電流、抵抗、および消費電力を計算します。",
+    "cableSizing": "ケーブルサイズ選定＆電圧降下計算",
+    "cableSizingDesc": "許容電流、補正係数、IEC/JIS規格に基づき導体断面積と電圧降下率を判定します。",
+    "threePhasePower": "三相交流電力計算 (kW/kVA)",
+    "threePhasePowerDesc": "有効電力、無効電力、皮相電力、力率、および線電流を算出します。",
+    "motorCurrent": "モーター全負荷電流 (FLA) 算出",
+    "motorCurrentDesc": "単相および三相誘導電動機の定格電流と始動突入電流を推定します。",
+    "plcIoAddressing": "PLC I/O アドレス変換ツール",
+    "plcIoAddressingDesc": "Siemens、Rockwell、Modbus のラック/スロット/ビット登録アドレスを変換します。",
+    "plcTimerConverter": "PLC タイマー＆タイムベース変換",
+    "plcTimerConverterDesc": "タイマー設定値（ms, s, タイムベース）を直感的な運転時間に変換します。",
+    "resistorColorCode": "抵抗カラーコード判読 (4/5/6 帯)",
+    "resistorColorCodeDesc": "リード抵抗器のカラーコード、乗数、および許容差を解読します。",
+    "seriesParallelCalculator": "直列＆並列回路の合成インピーダンス",
+    "seriesParallelCalculatorDesc": "抵抗・コンデンサ・インダクタ回路の等価インピーダンスを計算します。",
+    "unitConverter": "工学単位換算ツール",
+    "unitConverterDesc": "圧力、トルク、長さ、動力、エネルギー、温度を高精度に換算します。",
+    "categories": {
+        "all": "すべての計算機",
+        "power": "電力＆電流",
+        "motors": "モーター",
+        "plc": "PLC＆オートメーション",
+        "components": "電子部品",
+        "general": "一般単位"
+    },
+    "searchPlaceholder": "電気計算ツール、オームの法則、モーターを検索...",
+    "launchCalculator": "計算機を起動",
+    "noCalculatorsFound": "計算機が見つかりませんでした"
+}

@@ -6,6 +6,22 @@ import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, updateDoc } from 'firebase/firestore';
 import { Loader2 } from 'lucide-react';
 
+export const SUPPORTED_LANGUAGES = [
+  { code: 'en', name: 'English', nativeName: 'English', flag: '🇬🇧', dir: 'ltr' },
+  { code: 'bg', name: 'Bulgarian', nativeName: 'Български', flag: '🇧🇬', dir: 'ltr' },
+  { code: 'de', name: 'German', nativeName: 'Deutsch', flag: '🇩🇪', dir: 'ltr' },
+  { code: 'es', name: 'Spanish', nativeName: 'Español', flag: '🇪🇸', dir: 'ltr' },
+  { code: 'fr', name: 'French', nativeName: 'Français', flag: '🇫🇷', dir: 'ltr' },
+  { code: 'it', name: 'Italian', nativeName: 'Italiano', flag: '🇮🇹', dir: 'ltr' },
+  { code: 'pt', name: 'Portuguese', nativeName: 'Português', flag: '🇵🇹', dir: 'ltr' },
+  { code: 'tr', name: 'Turkish', nativeName: 'Türkçe', flag: '🇹🇷', dir: 'ltr' },
+  { code: 'ar', name: 'Arabic', nativeName: 'العربية', flag: '🇸🇦', dir: 'rtl' },
+  { code: 'zh', name: 'Chinese', nativeName: '简体中文', flag: '🇨🇳', dir: 'ltr' },
+  { code: 'ja', name: 'Japanese', nativeName: '日本語', flag: '🇯🇵', dir: 'ltr' },
+] as const;
+
+export type LanguageCode = typeof SUPPORTED_LANGUAGES[number]['code'];
+
 const LanguageContext = React.createContext<{
   lang: string;
   setLanguage: (language: string) => void;
@@ -74,6 +90,13 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
         setLangState(initialLang);
     }
     
+    // Update HTML dir and lang attributes
+    const langConfig = SUPPORTED_LANGUAGES.find(l => l.code === initialLang);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = initialLang;
+      document.documentElement.dir = langConfig?.dir || 'ltr';
+    }
+    
     setIsInitialLoading(false);
 
   }, [user, userProfile, isUserLoading, isProfileLoading, lang]);
@@ -81,6 +104,12 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   const setLanguage = async (newLang: string) => {
     localStorage.setItem('language', newLang);
     setLangState(newLang);
+
+    const langConfig = SUPPORTED_LANGUAGES.find(l => l.code === newLang);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = newLang;
+      document.documentElement.dir = langConfig?.dir || 'ltr';
+    }
 
     if (user && firestore) {
       try {

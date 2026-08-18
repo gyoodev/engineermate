@@ -1,0 +1,161 @@
+{
+    "title": "Mate+ 高级工程与诊断工具集",
+    "description": "由 12 款实时流体仿真器、AI 故障诊断引擎及高精度工业计算器组成的专业工具套件。",
+    "notSubscribedTitle": "此功能为 Mate+ 会员专属特权",
+    "notSubscribedDescription": "该工程工具仅供 Mate+ 订阅会员使用，您当前的免费计划尚未解锁此特权。",
+    "upgradeButton": "升级至 Mate+",
+    "searchPlaceholder": "搜索工具、物理仿真器、ISO 工业标准...",
+    "unlockedBadge": "已解锁",
+    "lockedBadge": "Mate+ 专属",
+    "launchTool": "启动工具",
+    "upgradeToUnlock": "开通会员以解锁",
+    "categories": {
+        "all": "全部工具",
+        "ai": "AI 与智能诊断",
+        "mechanical": "机械工程",
+        "electrical": "电气工程",
+        "fluid": "液压与流体力学"
+    },
+    "tools": {
+        "ai-copilot": {
+            "title": "AI 工业设备故障诊断副驾驶",
+            "description": "多维物理参数故障模式概率分析、设备危险度分级评定以及自动生成标准检修 SOP 指引。"
+        },
+        "hydraulic-simulator": {
+            "title": "液压与管路流体力学动态仿真器",
+            "description": "基于 Darcy-Weisbach 沿程阻力方程、雷诺数流态判定、沿程压降及水泵选型功率计算。"
+        },
+        "predictive-maintenance": {
+            "title": "AI 预测性维护与故障预警分析",
+            "description": "基于机器学习算法分析设备运行传感器遥测序列，智能预测最优停机检修窗口。"
+        },
+        "part-recognizer": {
+            "title": "AI 零部件图像视觉识别与分析",
+            "description": "上传机械零部件实物照片，AI 视觉自动识别元器件型号、生产厂商、材质及工程应用场景。",
+            "premiumFeature": {
+                "title": "此功能为 Mate+ 会员专属特权",
+                "description": "该工程工具仅供 Mate+ 订阅会员使用。",
+                "upgradeButton": "升级至 Mate+"
+            },
+            "input": {
+                "imageLabel": "零部件实物照片",
+                "uploadInstruction": "点击上传或将零件照片拖拽至此处。",
+                "descriptionLabel": "故障现象与补充说明（选填）",
+                "descriptionPlaceholder": "例如：'该轴承在运行时伴随尖锐异响' 或 '拆解自 2005 年总装流水线'",
+                "recognizeButton": "开始 AI 视觉识别",
+                "recognizingButton": "AI 深度识别中..."
+            },
+            "results": {
+                "title": "识别结果分析",
+                "loading": "正在通过工业计算机视觉模型深度解析零件特征...",
+                "errorTitle": "零件识别失败",
+                "partName": "零件名称 / 型号规格",
+                "materials": "可能构成的合金材质",
+                "description": "功能描述与典型工程应用",
+                "manufacturerUrl": "制造厂商官方网站",
+                "visitManufacturer": "访问制造商主页",
+                "productUrl": "官方技术规格书 (Datasheet)",
+                "viewProductPage": "查看产品详情页",
+                "noResults": "暂无识别结果。请上传照片后点击'开始 AI 视觉识别'。"
+            },
+            "toast": {
+                "noImage": {
+                    "title": "未选择图片",
+                    "description": "请在识别前先上传零部件照片。"
+                },
+                "error": {
+                    "title": "识别发生错误",
+                    "description": "零件视觉识别过程中发生意外异常。"
+                }
+            }
+        },
+        "barcode-scanner": {
+            "title": "工业零部件条形码与二维码扫码器",
+            "description": "扫描设备上的条码或二维码，秒级调取厂商出厂参数、技术规格书与材质档案。",
+            "premiumFeature": {
+                "title": "此功能为 Mate+ 会员专属特权",
+                "description": "该工程工具仅供 Mate+ 订阅会员使用。",
+                "upgradeButton": "升级至 Mate+"
+            },
+            "toast": {
+                "cameraError": {
+                    "title": "摄像头权限受限",
+                    "description": "请在浏览器设置中开启相机访问权限。"
+                },
+                "scanSuccess": {
+                    "title": "已识别零件编码",
+                    "description": "已成功检索到零件 ID：{{partId}} 的技术档案。"
+                }
+            },
+            "scanner": {
+                "title": "条码识别器",
+                "liveScanTab": "实时相机扫描",
+                "uploadTab": "上传图片识别",
+                "requestingPermission": "正在请求相机访问权限...",
+                "permissionDenied": "相机权限被拒绝，请在浏览器中开启以使用扫码功能。",
+                "scanningButton": "扫码识别中...",
+                "scanButton": "开始扫码",
+                "uploadInstruction": "点击上传带有条形码或 QR 码的照片。",
+                "chooseImageButton": "选择图片",
+                "rescanButton": "重新扫描"
+            },
+            "results": {
+                "title": "条码扫描结果",
+                "partId": "零件编号 / ID",
+                "manufacturer": "制造厂商",
+                "materialInfo": "材料与技术参数",
+                "description": "功能描述",
+                "scanning": "正在检索全球零件数据库...",
+                "noScan": "暂无扫描数据。"
+            }
+        },
+        "vibration-analysis": {
+            "title": "ISO 10816 机械振动烈度评估器",
+            "description": "将机械振动有效值速度（RMS mm/s）划分为符合 ISO 国际标准的 A/B/C/D 报警等级。"
+        },
+        "shaft-alignment": {
+            "title": "高精度双表法轴对中与垫片矩阵求解器",
+            "description": "根据径向与轴向千分表读数，精准计算各支撑脚调整垫片厚度，预防轴承早期磨损与断轴。"
+        },
+        "harmonic-distortion": {
+            "title": "IEEE 519 电网总谐波畸变率计算 (THD)",
+            "description": "根据各次谐波频谱计算电压与电流总谐波畸变率（THD-V / THD-I）。"
+        },
+        "cable-thermal-derating": {
+            "title": "IEC 60364 电缆敷设环境热降额矩阵",
+            "description": "根据环境温度、桥架多回路并排敷设及土壤热阻率，模拟电缆实际允许载流量降额。"
+        },
+        "bearing-life": {
+            "title": "ISO 281 轴承额定寿命与疲劳估算 (L10h)",
+            "description": "根据动负荷与工作转速，估算深沟球轴承与滚子轴承的基本额定寿命与修正寿命。"
+        },
+        "belt-pulley-speed": {
+            "title": "皮带与带轮传动参数综合计算",
+            "description": "求解从动轴转速、安装中心距、皮带节线线速度及扭矩放大速比。"
+        },
+        "power-factor": {
+            "title": "电网功率因数校正与无功补偿 (cos φ)",
+            "description": "计算将功率因数提升至目标值所需并联的电容器容量（kVAR），避免电网罚款。"
+        },
+        "thermal-expansion": {
+            "title": "热膨胀线性伸长量与膨胀弯选型",
+            "description": "计算高温梯度下长轴膨胀伸长量以及高温流体管道热补偿膨胀节参数。"
+        },
+        "cable-sizing": {
+            "title": "动力电缆截面选型与载流量校核",
+            "description": "根据设备额定功率与允许末端压降百分比，选定最优铜/铝导体截面积。"
+        },
+        "pump-flow": {
+            "title": "离心泵水力特性曲线与工况点分析",
+            "description": "分析离心泵流量-扬程曲线、水力轴功率（kW/HP）及管路总动态扬程（TDH）。"
+        }
+    },
+    "premiumFeature": {
+        "title": "此功能为 Mate+ 会员专属特权",
+        "description": "该工程工具仅供 Mate+ 订阅会员使用。",
+        "upgradeButton": "升级至 Mate+"
+    },
+    "equipmentData": "设备台账技术数据",
+    "componentType": "部件分类",
+    "runtimeHours": "累计运行小时数"
+}

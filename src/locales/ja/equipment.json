@@ -1,0 +1,110 @@
+{
+    "title": "設備台帳＆資産データベース",
+    "description": "全工場の機械設備、定期保全スケジュール、重要予備品を一元管理・追跡します。",
+    "loginRequired": {
+        "title": "ログインが必要です",
+        "description": "設備データベースを管理するにはログインしてください。",
+        "loginButton": "ログイン画面へ"
+    },
+    "allEquipment": "登録設備一覧",
+    "allEquipmentDescription": "データベースに登録されている全産業機械設備の一覧。",
+    "scanQr": "QR / バーコードスキャン",
+    "generateReport": "台帳レポート出力",
+    "addEquipment": "設備を追加",
+    "details": "詳細仕様",
+    "table": {
+        "name": "設備名",
+        "type": "種別",
+        "manufacturer": "メーカー",
+        "model": "型式・モデル",
+        "actions": "操作"
+    },
+    "noEquipment": {
+        "title": "設備データがありません",
+        "description": "最初の設備・機械をデータベースに登録してください。"
+    },
+    "form": {
+        "editTitle": "設備情報の編集",
+        "addTitle": "新規設備の登録",
+        "description": "設備の銘板仕様を入力してください。設備名のみ必須です。",
+        "name": "設備名称",
+        "type": "設備種別",
+        "typePlaceholder": "例：渦巻ポンプ、三相誘導モーター、インバータ（VFD）",
+        "manufacturer": "メーカー名",
+        "manufacturerPlaceholder": "例：Siemens, 三菱電機, 安川電機, SKF",
+        "model": "型式番号",
+        "serialNumber": "製造シリアル番号",
+        "location": "設置場所 / ライン",
+        "locationPlaceholder": "例：第3製造ライン A棟",
+        "maintenancePeriods": "保全周期・基準",
+        "maintenancePeriodsPlaceholder": "例：'6ヶ月ごとにベアリング給脂および振動測定'",
+        "lubricants": "指定潤滑油・グリス",
+        "lubricantsPlaceholder": "例：'ISO VG 46 作動油'",
+        "maintenanceParts": "定期交換消耗部品",
+        "maintenancePartsPlaceholder": "例：'吸気フィルター P/N 12345'",
+        "criticalParts": "重要予備品（クリティカルスペア）",
+        "criticalPartsPlaceholder": "例：'主電磁接触器 P/N 67890'",
+        "addButton": "設備を登録",
+        "saveButton": "変更を保存",
+        "toast": {
+            "addSuccess": "設備を登録しました",
+            "addSuccessDescription": "新規設備がデータベースに正常に保存されました。",
+            "updateSuccess": "設備情報を更新しました",
+            "updateSuccessDescription": "設備の詳細情報が更新されました。",
+            "deleteSuccess": "設備を削除しました",
+            "deleteSuccessDescription": "設備がデータベースから削除されました。",
+            "error": "エラーが発生しました"
+        }
+    },
+    "detailsDialog": {
+        "maintenanceAlerts": "この設備の定期保全アラートを有効化",
+        "delete": "削除",
+        "edit": "編集"
+    },
+    "barcodeScanner": {
+        "title": "バーコード / QRコード読取",
+        "videoError": "カメラ起動エラー：",
+        "scanning": "スキャン中...",
+        "simulateScan": "テスト読取実行",
+        "toast": {
+            "cameraError": {
+                "title": "カメラへのアクセスが拒否されました",
+                "description": "ブラウザ設定でカメラの許可を有効にしてください。"
+            },
+            "scanSuccess": {
+                "title": "部品情報を検出",
+                "description": "部品ID：{{partId}} の情報を取得しました。"
+            }
+        },
+        "scanner": {
+            "title": "スキャナー",
+            "liveScanTab": "リアルタイムカメラ",
+            "uploadTab": "画像アップロード",
+            "requestingPermission": "カメラの許可を要求中...",
+            "permissionDenied": "カメラのアクセス権限がありません。ブラウザ設定から許可してください。",
+            "scanningButton": "スキャン中...",
+            "scanButton": "コードを読み取る",
+            "uploadInstruction": "バーコードやQRコードの画像をアップロードしてください。",
+            "chooseImageButton": "画像を選択",
+            "rescanButton": "再スキャン"
+        },
+        "results": {
+            "title": "スキャン結果",
+            "partId": "部品型番 / ID",
+            "manufacturer": "メーカー",
+            "materialInfo": "材質・定格仕様",
+            "description": "説明",
+            "scanning": "部品データベースを検索中...",
+            "noScan": "スキャン結果はまだありません。"
+        }
+    },
+    "reports": {
+        "json": "JSON 形式で出力",
+        "csv": "CSV 形式で出力",
+        "excel": "Excel (XLSX) 形式で出力",
+        "pdf": "PDF 形式で出力",
+        "comingSoon": "近日提供予定",
+        "comingSoonDescription": "Excel エクスポート機能は今後のアップデートで提供されます。",
+        "comingSoonPdf": "PDF 出力機能は近日公開予定です。"
+    }
+}

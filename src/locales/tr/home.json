@@ -1,0 +1,53 @@
+{
+    "welcome": "Uzmanlık alanınıza hakim olun: ",
+    "appName": "EngineerMate",
+    "description": "Hassas mühendislik hesaplayıcıları, yapay zeka arıza teşhisi ve endüstriyel topluluk zekasını birleştiren entegre çalışma alanı.",
+    "suiteSubtitle": "Yeni Nesil Endüstriyel Mühendislik Paketi",
+    "exploreCalculators": "Hesaplayıcıları Keşfet",
+    "matePlusSuite": "Mate+ Paketi",
+    "precisionCalculators": "Hassas Hesaplayıcılar",
+    "electricalAndMechanical": "Elektrik ve Mekanik",
+    "matePlusAiSolvers": "Mate+ YZ Çözücüler",
+    "failurePredictionAndVision": "Arıza Tahmini ve Görsel Tanıma",
+    "communityTopics": "Topluluk Konuları",
+    "peerTroubleshooting": "Uzmanlar Arası Arıza Çözümü",
+    "isoStandards": "ISO Standartları",
+    "isoStandardsDesc": "ISO 10816, 281 ve IEC",
+    "engineeringModules": "Mühendislik Modülleri",
+    "engineeringModulesDesc": "Hesaplayıcılara, formüllere ve araçlara erişmek için bir disiplin seçin.",
+    "viewMatePlusFeatures": "Mate+ Özelliklerini İncele",
+    "launchModule": "Modülü Başlat",
+    "matePlusSubscription": "Mate+ Aboneliği",
+    "unlockAiDiagnostics": "YZ Arıza Teşhisini ve Fiziksel Simülasyonu Açın",
+    "unlockAiDiagnosticsDesc": "YZ Arıza Teşhis Asistanı, Hidrolik Akış Simülatörü, ISO Titreşim Şiddeti Analizi ve CAD parça tanımaya anında erişin.",
+    "upgradeToMatePlus": "Mate+'a Yükselt",
+    "login": "Giriş Yap",
+    "register": "Kayıt Ol",
+    "features": {
+        "calculators": {
+            "name": "Elektrik ve Hesaplayıcılar",
+            "description": "Kapsamlı elektrik formülleri, motor boyutlandırma, Ohm kanunu ve üç fazlı güç.",
+            "tag": "Hesaplayıcılar"
+        },
+        "maintenance": {
+            "name": "Bakım Araçları",
+            "description": "Tesis ekipman kayıtları, titreşim şiddeti sınırları ve mekanik ayar araçları.",
+            "tag": "Operasyonlar"
+        },
+        "mateplus": {
+            "name": "Mate+ YZ Arıza Teşhisi",
+            "description": "Kestirimci arıza analizi, YZ parça tanıma ve hidrolik akış dinamiği simülatörü.",
+            "tag": "Mate+ Paketi"
+        },
+        "community": {
+            "name": "Mühendislik Topluluğu",
+            "description": "Gerçek endüstriyel zorluklarda elektrik ve mekanik mühendisleriyle iş birliği yapın.",
+            "tag": "Forum ve Soru-Cevap"
+        },
+        "reference": {
+            "name": "Bilgi Bankası",
+            "description": "Standart bağlantı şemaları, IP koruma tabloları, cıvata tork tabloları ve teknik veri sayfaları.",
+            "tag": "Standartlar ve Belgeler"
+        }
+    }
+}

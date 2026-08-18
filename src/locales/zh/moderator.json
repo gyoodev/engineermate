@@ -1,0 +1,101 @@
+{
+    "layout": {
+        "title": "版主管理面板",
+        "description": "维护工程师社区秩序，审核违规内容与用户互动。",
+        "accessDenied": "拒绝访问",
+        "accessDeniedDescription": "您没有权限访问此页面，请联系管理员。",
+        "goToDashboard": "返回控制台",
+        "nav": {
+            "dashboard": "工作台",
+            "reports": "内容举报",
+            "warnings": "违规警告记录",
+            "actions": "管理操作"
+        }
+    },
+    "dashboard": {
+        "pendingReports": "待审核举报",
+        "pendingReportsDesc": "等待版主核查的社区帖子与评论。",
+        "recentWarnings": "近期警告记录",
+        "recentWarningsDesc": "过去 7 天内发出的违规警告处分。",
+        "welcome": {
+            "title": "欢迎进入版主控制台",
+            "description": "这里是技术社区内容治理与审核的工作中枢。",
+            "reportsLink": "核查用户提交的违规帖子与评论举报。",
+            "warningsLink": "查看已对用户下发的历史警告记录。"
+        }
+    },
+    "reports": {
+        "title": "被举报内容审核",
+        "description": "核查并处理社区成员提交的讨论帖与回复举报。",
+        "deletedUser": "已注销用户",
+        "unknownUser": "未知用户",
+        "table": {
+            "content": "举报内容摘要",
+            "type": "类型",
+            "reason": "举报理由",
+            "reporter": "举报人",
+            "date": "时间",
+            "status": "状态"
+        },
+        "actions": {
+            "title": "处理操作",
+            "viewContent": "查看完整内容",
+            "resolve": "标记为已解决"
+        },
+        "noReports": "当前没有待处理的举报记录。",
+        "errorLoadingTitle": "加载举报失败",
+        "errorLoadingDescription": "获取举报数据时发生错误，请稍后重试。",
+        "toast": {
+            "resolveSuccessTitle": "举报已处理",
+            "resolveSuccessDescription": "该举报已成功标记为已解决。",
+            "resolveErrorTitle": "处理举报失败"
+        }
+    },
+    "warnings": {
+        "title": "用户违规警告日志",
+        "description": "版主团队针对违规账号下发的处分历史记录。",
+        "unknownUser": "未知用户",
+        "noWarnings": "该用户尚无任何警告记录。",
+        "noUsers": "未找到用户记录。",
+        "viewButton": "查看警告",
+        "userTable": {
+            "user": "用户名",
+            "email": "电子邮箱",
+            "role": "角色身份"
+        },
+        "dialog": {
+            "title": "{{name}} 的违规警告列表",
+            "description": "核查、增添或撤销该用户的警告处分。"
+        },
+        "table": {
+            "user": "受处分用户",
+            "moderator": "执行版主",
+            "reason": "处分事由",
+            "date": "下发时间",
+            "relatedContent": "关联违规内容",
+            "issuedBy": "下发人",
+            "status": "处分状态"
+        },
+        "statuses": {
+            "active": "生效中",
+            "forgiven": "已撤销/豁免"
+        },
+        "viewContent": "查看详情",
+        "issueNew": "下发新警告",
+        "close": "关闭",
+        "forgive": "撤销警告处分",
+        "remove": "删除警告记录",
+        "removeDialog": {
+            "title": "确认删除该警告？",
+            "description": "此操作将永久从数据库清除该条警告记录。",
+            "cancel": "取消",
+            "confirm": "确认删除"
+        },
+        "toast": {
+            "forgiveSuccessTitle": "警告已撤销",
+            "forgiveSuccessDescription": "该处分状态已更新为已豁免。",
+            "removeSuccessTitle": "警告已删除",
+            "removeSuccessDescription": "警告记录已成功从系统删除。"
+        }
+    }
+}

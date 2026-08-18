@@ -1,0 +1,29 @@
+{
+    "title": "Utilidades de Mantenimiento y Dimensionamiento",
+    "description": "Colección de utilidades esenciales para la fiabilidad de planta, dimensionamiento mecánico y gestión de activos.",
+    "beltAndPulley": "Relación de Poleas y Correas",
+    "beltAndPulleyDesc": "Calcule RPM conducidas, relación de velocidad, distancia entre centros y transmisión de par.",
+    "pumpFlowAndEfficiency": "Rendimiento de Bomba Centrífuga",
+    "pumpFlowAndEfficiencyDesc": "Analice altura manométrica, caudal, eficiencia hidráulica y curvas de potencia.",
+    "bearingLife": "Vida Útil de Rodamientos ISO 281",
+    "bearingLifeDesc": "Estime la vida nominal L10h del rodamiento según carga dinámica y RPM.",
+    "motorRPMCalculator": "Velocidad Síncrona de Motor (RPM)",
+    "motorRPMCalculatorDesc": "Determine la velocidad síncrona y porcentaje de deslizamiento a partir de frecuencia y polos.",
+    "torqueConverter": "Conversor de Par y Potencia",
+    "torqueConverterDesc": "Convierta entre Nm, ft-lb, in-lb y resuelva potencia mecánica (kW/CV).",
+    "beltLengthCalculator": "Longitud de Correa Trapezoidal y Dentada",
+    "beltLengthCalculatorDesc": "Calcule longitud primitiva, ángulos de contacto y distancia entre centros.",
+    "thermalExpansion": "Dilatación Térmica y Holgura",
+    "thermalExpansionDesc": "Calcule la elongación lineal de ejes y tuberías bajo calor de operación.",
+    "equipmentDatabase": "Base de Datos de Activos y Equipos",
+    "equipmentDatabaseDesc": "Busque, registre y gestione placas de características y manuales de maquinaria.",
+    "categories": {
+        "all": "Todas las Utilidades",
+        "mechanical": "Mecánica",
+        "fluids": "Fluidos y Bombas",
+        "assets": "Activos y BD"
+    },
+    "searchPlaceholder": "Buscar utilidades de mantenimiento, bombas, rodamientos...",
+    "launchTool": "Abrir Utilidad",
+    "noToolsFound": "No se encontraron utilidades de mantenimiento"
+}

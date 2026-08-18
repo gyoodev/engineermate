@@ -1,0 +1,22 @@
+{
+    "title": "Häufig gestellte Fragen (FAQ)",
+    "description": "Finden Sie Antworten auf häufige Fragen zu EngineerMate, Mate+ Abonnements, Berechnungen und Zahlungen.",
+    "q1_question": "Was ist EngineerMate?",
+    "q1_answer": "EngineerMate ist eine moderne Engineering-Plattform für Elektroinstallateure, Instandhaltungsleiter und Maschinenbauingenieure. Sie kombiniert physikalische Präzisionsrechner, KI-Echtzeit-Fehlerdiagnose, eine Anlagendatenbank und eine aktive Ingenieur-Community.",
+    "q2_question": "Ist EngineerMate kostenlos nutzbar?",
+    "q2_answer": "Ja! EngineerMate bietet eine Vielzahl kostenloser Tools, darunter Rechner für das Ohmsche Gesetz, Drehstrommotoren, grundlegende Wartungsdienstprogramme, die Wissensdatenbank und vollen Zugriff auf das Forum.",
+    "q3_question": "Was beinhaltet das Mate+ Abonnement?",
+    "q3_answer": "Mate+ ist unser Premium-Tarif für Profis (9,99 $/Monat). Es schaltet 12 hochentwickelte Engineering-Tools frei, darunter den KI-Diagnose-Copiloten, den Hydraulik-Simulator, die ISO 10816 Schwingungsanalyse, KI-CAD-Teileerkennung und normkonforme PDF-Berichte.",
+    "q4_question": "Wie funktioniert die automatische Aktivierung über PayPal?",
+    "q4_answer": "Sobald Ihre PayPal-Zahlung bestätigt ist, aktualisiert unser Server Ihr Konto sofort und automatisch auf den Mate+ Status. Ein sicherer Zahlungsnachweis wird hinterlegt – ganz ohne manuelle Freischaltung.",
+    "q5_question": "Wie diagnostiziert der KI-Copilot Maschinenprobleme?",
+    "q5_answer": "Der KI-Copilot analysiert mehrdimensionale Telemetriedaten (Schwingungswerte nach ISO 10816, Wicklungstemperatur, akustische Frequenzen, Schmierstoffgüte) und berechnet Ursachenwahrscheinlichkeiten sowie Schritt-für-Schritt-Reparaturanweisungen.",
+    "q6_question": "Entsprechen die Berechnungen anerkannten Industriestandards?",
+    "q6_answer": "Ja. Unsere physikalischen Modelle basieren auf ISO 10816 (Schwingungen), ISO 281 (Lagerlebensdauer), IEC 60364 / DIN VDE (Kabeldimensionierung) sowie Darcy-Weisbach / Swamee-Jain für Fluidströmungen.",
+    "q7_question": "Kann ich mein Mate+ Abonnement jederzeit kündigen?",
+    "q7_answer": "Ja, Sie können Ihr Abonnement jederzeit über Ihr PayPal-Konto oder Ihre Profileinstellungen kündigen. Sie behalten vollen Zugriff auf alle Mate+ Tools bis zum Ende des bezahlten Abrechnungszeitraums.",
+    "q8_question": "Wie funktioniert das 'Akzeptierte Lösung'-System in der Community?",
+    "q8_answer": "Wenn ein Ingenieur eine Frage stellt, können der Verfasser oder ein Moderator die präziseste Antwort als 'Akzeptierte Lösung' markieren. Verifizierte Antworten erhalten ein Badge, damit andere Kollegen ähnliche Probleme sofort lösen können.",
+    "q9_question": "Sind meine Betriebs- und Anlagendaten sicher?",
+    "q9_answer": "Ja, wir nutzen Unternehmensverschlüsselung und Firebase-Sicherheitsregeln. Ihre Anlagendatenbanken und Wartungspläne sind geschützt. Kreditkartendaten werden niemals auf unseren Servern gespeichert."
+}

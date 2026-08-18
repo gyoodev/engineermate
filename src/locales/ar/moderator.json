@@ -1,0 +1,101 @@
+{
+    "layout": {
+        "title": "لوحة المشرفين",
+        "description": "إدارة محتوى المجتمع الهندسي ومتابعة تقارير المستخدمين.",
+        "accessDenied": "تم رفض الوصول",
+        "accessDeniedDescription": "ليس لديك صلاحية لعرض هذه الصفحة.",
+        "goToDashboard": "الذهاب للوحة التحكم",
+        "nav": {
+            "dashboard": "الرئيسية",
+            "reports": "بلاغات المحتوى",
+            "warnings": "إنذارات المستخدمين",
+            "actions": "الإجراءات"
+        }
+    },
+    "dashboard": {
+        "pendingReports": "البلاغات المعلقة",
+        "pendingReportsDesc": "بلاغات المحتوى في انتظار المراجعة.",
+        "recentWarnings": "الإنذارات الحديثة",
+        "recentWarningsDesc": "الإنذارات الصادرة خلال آخر 7 أيام.",
+        "welcome": {
+            "title": "مرحبًا بك في لوحة الإشراف",
+            "description": "مركز التحكم لمتابعة وإدارة محتوى المجتمع الهندسي.",
+            "reportsLink": "مراجعة بلاغات المواضيع والتعليقات.",
+            "warningsLink": "عرض سجل الإنذارات الصادرة للمستخدمين."
+        }
+    },
+    "reports": {
+        "title": "المحتوى المبلغ عنه",
+        "description": "مراجعة وإدارة البلاغات المقدمة من أعضاء المجتمع.",
+        "deletedUser": "مستخدم محذوف",
+        "unknownUser": "مستخدم غير معروف",
+        "table": {
+            "content": "المحتوى",
+            "type": "النوع",
+            "reason": "السبب",
+            "reporter": "مقدم البلاغ",
+            "date": "التاريخ",
+            "status": "الحالة"
+        },
+        "actions": {
+            "title": "الإجراءات",
+            "viewContent": "عرض المحتوى",
+            "resolve": "تعيين كمكتمل ومحلول"
+        },
+        "noReports": "لا توجد بلاغات معلقة حاليًا.",
+        "errorLoadingTitle": "خطأ في تحميل البلاغات",
+        "errorLoadingDescription": "حدث خطأ أثناء جلب البلاغات من الخادم.",
+        "toast": {
+            "resolveSuccessTitle": "تم حل البلاغ",
+            "resolveSuccessDescription": "تم تحديد البلاغ كمحلول بنجاح.",
+            "resolveErrorTitle": "خطأ أثناء حل البلاغ"
+        }
+    },
+    "warnings": {
+        "title": "سجل إنذارات المستخدمين",
+        "description": "سجل بجميع الإنذارات الصادرة من فريق الإشراف.",
+        "unknownUser": "مستخدم غير معروف",
+        "noWarnings": "لم يتم إصدار أي إنذارات لهذا المستخدم.",
+        "noUsers": "لم يتم العثور على مستخدمين.",
+        "viewButton": "عرض الإنذارات",
+        "userTable": {
+            "user": "المستخدم",
+            "email": "البريد الإلكتروني",
+            "role": "الرتبة"
+        },
+        "dialog": {
+            "title": "إنذارات {{name}}",
+            "description": "مراجعة وإدارة الإنذارات لهذا المستخدم."
+        },
+        "table": {
+            "user": "المستخدم المنذر",
+            "moderator": "المشرف الصادر عنه",
+            "reason": "السبب",
+            "date": "تاريخ الإصدار",
+            "relatedContent": "المحتوى المرتبط",
+            "issuedBy": "صادر عن",
+            "status": "الحالة"
+        },
+        "statuses": {
+            "active": "نشط",
+            "forgiven": "معفو عنه"
+        },
+        "viewContent": "عرض",
+        "issueNew": "إصدار إنذار جديد",
+        "close": "إغلاق",
+        "forgive": "العفو عن الإنذار",
+        "remove": "حذف الإنذار",
+        "removeDialog": {
+            "title": "هل أنت متأكد؟",
+            "description": "سيتم حذف هذا الإنذار نهائيًا.",
+            "cancel": "إلغاء",
+            "confirm": "نعم، احذف الإنذار"
+        },
+        "toast": {
+            "forgiveSuccessTitle": "تم العفو عن الإنذار",
+            "forgiveSuccessDescription": "تم تحديث حالة الإنذار.",
+            "removeSuccessTitle": "تم حذف الإنذار",
+            "removeSuccessDescription": "تم حذف الإنذار نهائيًا من السجل."
+        }
+    }
+}

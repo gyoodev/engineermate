@@ -1,0 +1,18 @@
+{
+    "title": "おかえりなさい",
+    "description": "EngineerMate アカウントにログインしてください。",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "signIn": "ログイン",
+    "noAccount": "アカウントをお持ちではありませんか？",
+    "signUp": "新規登録",
+    "emailInvalid": "有効なメールアドレスを入力してください。",
+    "passwordRequired": "パスワードは必須です。",
+    "toast": {
+        "successTitle": "ログイン成功",
+        "successDescription": "おかえりなさい！",
+        "errorTitle": "ログイン失敗",
+        "invalidCredentials": "メールアドレスまたはパスワードが無効です。もう一度お試しください。",
+        "errorDescription": "予期しないエラーが発生しました。しばらくしてからもう一度お試しください。"
+    }
+}

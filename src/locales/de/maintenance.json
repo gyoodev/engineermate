@@ -1,0 +1,29 @@
+{
+    "title": "Wartungswerkzeuge & Dimensionierung",
+    "description": "Sammlung wichtiger Engineering-Dienstprogramme für Zuverlässigkeit, mechanische Dimensionierung und Anlagenmanagement.",
+    "beltAndPulley": "Riemen- & Riemenscheiben-Übersetzung",
+    "beltAndPulleyDesc": "Berechnen Sie Abtriebs-Drehzahl, Übersetzungsverhältnis, Achsabstand und Drehmomentübertragung.",
+    "pumpFlowAndEfficiency": "Kreiselpumpen-Leistung",
+    "pumpFlowAndEfficiencyDesc": "Analysieren Sie Förderhöhe, Volumenstrom, hydraulischen Wirkungsgrad und Leistungskurven.",
+    "bearingLife": "ISO 281 Wälzlager-Lebensdauer",
+    "bearingLifeDesc": "Schätzen Sie die nominelle L10h-Lagerlebensdauer basierend auf dynamischer Tragzahl und Drehzahl.",
+    "motorRPMCalculator": "Synchrondrehzahl von Motoren (U/min)",
+    "motorRPMCalculatorDesc": "Bestimmen Sie Synchrondrehzahl und Schlupfprozentsatz aus Netzfrequenz und Polzahl.",
+    "torqueConverter": "Drehmoment- & Leistungsumrechner",
+    "torqueConverterDesc": "Konvertieren Sie zwischen Nm, ft-lb, in-lb und ermitteln Sie mechanische Leistung (kW/PS).",
+    "beltLengthCalculator": "Keilriemen- & Zahnriemenlänge",
+    "beltLengthCalculatorDesc": "Berechnen Sie Wirklänge, Umschlingungswinkel und Achsabstand für Zweischeibentriebe.",
+    "thermalExpansion": "Thermische Längenausdehnung",
+    "thermalExpansionDesc": "Berechnen Sie die lineare Wärmeausdehnung von Wellen und Rohrleitungen bei Betriebstemperatur.",
+    "equipmentDatabase": "Anlagen- & Maschinen-Datenbank",
+    "equipmentDatabaseDesc": "Typenschilder, Handbücher und historische Wartungsdaten von Maschinen erfassen und verwalten.",
+    "categories": {
+        "all": "Alle Werkzeuge",
+        "mechanical": "Mechanik",
+        "fluids": "Fluide & Pumpen",
+        "assets": "Anlagen & DB"
+    },
+    "searchPlaceholder": "Wartungswerkzeuge, Pumpen, Lager durchsuchen...",
+    "launchTool": "Werkzeug starten",
+    "noToolsFound": "Keine Wartungswerkzeuge gefunden"
+}

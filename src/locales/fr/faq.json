@@ -1,0 +1,22 @@
+{
+    "title": "Foire Aux Questions (FAQ)",
+    "description": "Trouvez les réponses aux questions fréquentes sur EngineerMate, les abonnements Mate+, les calculs et paiements.",
+    "q1_question": "Qu'est-ce qu'EngineerMate ?",
+    "q1_answer": "EngineerMate est un banc d'ingénierie nouvelle génération conçu pour les électriciens, responsables de maintenance et ingénieurs mécaniciens. Il combine calculateurs de précision, diagnostic de pannes par IA, base de données d'équipements et communauté d'experts.",
+    "q2_question": "EngineerMate est-il gratuit ?",
+    "q2_answer": "Oui ! EngineerMate propose de nombreux outils gratuits : calculateurs de loi d'Ohm, dimensionnement de moteurs triphasés, utilitaires de maintenance, bibliothèque technique et participation au forum.",
+    "q3_question": "Que comprend l'abonnement Mate+ ?",
+    "q3_answer": "Mate+ est notre formule professionnelle ($9.99/mois). Elle débloque 12 outils avancés : copilote diagnostic IA, simulateur d'écoulement hydraulique, analyse vibratoire ISO 10816, reconnaissance de pièces par vision IA et rapports PDF prêts à l'audit.",
+    "q4_question": "Comment fonctionne l'activation automatique avec PayPal ?",
+    "q4_answer": "Dès validation du paiement via PayPal, notre serveur met immédiatement à jour votre compte avec le rôle Mate+. L'accès à tous les modules premium est instantané.",
+    "q5_question": "Comment le copilote IA diagnostique-t-il les pannes ?",
+    "q5_answer": "Le copilote IA analyse les données télémétriques multi-paramètres (sévérité vibratoire ISO 10816, échauffement des bobinages, signatures acoustiques, lubrification) pour déterminer la cause première et fournir des procédures de réparation guidées.",
+    "q6_question": "Les formules sont-elles conformes aux normes industrielles ?",
+    "q6_answer": "Oui. Nos calculateurs respectent scrupuleusement les normes ISO 10816 (Vibrations mécaniques), ISO 281 (Durée de vie L10h), IEC 60364 / NF C 15-100 (Chute de tension) et Darcy-Weisbach en hydraulique.",
+    "q7_question": "Puis-je résilier mon abonnement Mate+ à tout moment ?",
+    "q7_answer": "Oui, vous pouvez résilier à tout moment depuis votre compte PayPal ou les paramètres de votre profil. Vous conservez l'accès complet jusqu'à la fin de la période de facturation en cours.",
+    "q8_question": "Comment fonctionne le système de 'Solution Acceptée' dans la communauté ?",
+    "q8_answer": "Lorsqu'une question est posée sur le forum, l'auteur ou un modérateur certifié peut désigner la meilleure réponse comme 'Solution Acceptée'. Les réponses vérifiées reçoivent un badge distinctif.",
+    "q9_question": "Mes données et équipements sont-ils sécurisés ?",
+    "q9_answer": "Oui, nous utilisons un chiffrement de niveau entreprise avec les règles de sécurité Firebase. Vos données d'équipements et plannings sont protégés. Nous ne stockons jamais vos coordonnées bancaires."
+}

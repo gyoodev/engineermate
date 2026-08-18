@@ -1,0 +1,33 @@
+{
+    "title": "Calculadoras Eléctricas",
+    "description": "Conjunto completo de calculadoras de precisión para ingenieros eléctricos y técnicos de automatización.",
+    "ohmsLaw": "Ley de Ohm y Potencia CC",
+    "ohmsLawDesc": "Calcule voltaje, corriente, resistencia y potencia eléctrica con rueda de fórmulas gráfica.",
+    "cableSizing": "Dimensionamiento de Cables y Caída de Tensión",
+    "cableSizingDesc": "Determine la sección transversal del conductor según ampacidad, factores de corrección y normas IEC/NEC.",
+    "threePhasePower": "Potencia Trifásica CA (kW/kVA)",
+    "threePhasePowerDesc": "Resuelva potencia activa, reactiva y aparente, factor de potencia y corriente de línea.",
+    "motorCurrent": "Corriente a Plena Carga de Motor (FLA)",
+    "motorCurrentDesc": "Estime corrientes nominales y de arranque para motores de inducción monofásicos y trifásicos.",
+    "plcIoAddressing": "Conversor de Direccionamiento E/S de PLC",
+    "plcIoAddressingDesc": "Convierta registros y palabras de memoria de Siemens, Rockwell y Modbus.",
+    "plcTimerConverter": "Conversor de Temporizadores y Base de Tiempo PLC",
+    "plcTimerConverterDesc": "Convierta valores de temporizador (ms, s, palabras de base de tiempo) en duraciones legibles.",
+    "resistorColorCode": "Código de Colores de Resistencias (4/5/6 Bandas)",
+    "resistorColorCodeDesc": "Decodifique bandas de color, valores multiplicadores y tolerancias de resistencias.",
+    "seriesParallelCalculator": "Combinaciones Serie y Paralelo",
+    "seriesParallelCalculatorDesc": "Calcule la impedancia equivalente para circuitos de resistencias, condensadores e inductores.",
+    "unitConverter": "Conversor de Unidades de Ingeniería",
+    "unitConverterDesc": "Convierta presión, par motor, longitud, potencia, energía y temperatura con alta precisión.",
+    "categories": {
+        "all": "Todas las Calculadoras",
+        "power": "Potencia y Corriente",
+        "motors": "Motores",
+        "plc": "PLC y Automatización",
+        "components": "Componentes",
+        "general": "Unidades Generales"
+    },
+    "searchPlaceholder": "Buscar calculadoras eléctricas, ley de Ohm, motores...",
+    "launchCalculator": "Abrir Calculadora",
+    "noCalculatorsFound": "No se encontraron calculadoras"
+}

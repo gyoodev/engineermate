@@ -1,0 +1,68 @@
+{
+    "title": "Hesap Oluştur",
+    "description": "Güçlü mühendislik araçlarına ve uzman topluluğuna erişmek için EngineerMate'e katılın.",
+    "fullName": "Ad Soyad",
+    "email": "E-posta",
+    "password": "Şifre",
+    "confirmPassword": "Şifreyi Onayla",
+    "workplace": "Çalıştığı Kurum / Şirket (İsteğe bağlı)",
+    "workplacePlaceholder": "örn. ACME Endüstri",
+    "jobType": "Meslek / Pozisyon",
+    "jobTypePlaceholder": "Ana görevinizi seçin",
+    "jobTypes": {
+        "ElectricalEngineer": "Elektrik Mühendisi",
+        "MaintenanceEngineer": "Bakım Mühendisi",
+        "AutomationEngineer": "Otomasyon Mühendisi",
+        "ControlSystemsEngineer": "Kontrol Sistemleri Mühendisi",
+        "ProjectEngineer": "Proje Mühendisi",
+        "FieldServiceEngineer": "Saha Servis Mühendisi",
+        "MaintenanceTechnician": "Bakım Teknisyeni",
+        "Other": "Diğer"
+    },
+    "areaOfExpertise": "Uzmanlık Alanı",
+    "areaOfExpertisePlaceholder": "Ana uzmanlık alanınızı seçin",
+    "areas": {
+        "Automation": "Otomasyon",
+        "PowerSystems": "Güç Sistemleri",
+        "ControlSystems": "Kontrol Sistemleri",
+        "PLCProgramming": "PLC Programlama",
+        "Robotics": "Robotik",
+        "MaintenanceAndRepair": "Bakım ve Onarım",
+        "IndustrialMachinery": "Endüstriyel Makineler",
+        "Other": "Diğer"
+    },
+    "yearsOfExperience": "Deneyim Yılı (İsteğe bağlı)",
+    "country": "Ülke",
+    "countryPlaceholder": "Ülkenizi seçin",
+    "countrySearchPlaceholder": "Ülke ara...",
+    "countryNoResult": "Ülke bulunamadı.",
+    "iAgreeToThe": "Şunları kabul ediyorum:",
+    "termsOfUse": "Kullanım Koşulları",
+    "and": "ve",
+    "privacyPolicy": "Gizlilik Politikası",
+    "createAccount": "Hesap Oluştur",
+    "alreadyHaveAccount": "Zaten bir hesabınız var mı?",
+    "signIn": "Giriş Yap",
+    "formErrors": {
+        "nameRequired": "Ad Soyad gereklidir.",
+        "emailInvalid": "Lütfen geçerli bir e-posta girin.",
+        "passwordLength": "Şifre en az 8 karakter olmalıdır.",
+        "passwordsMismatch": "Şifreler eşleşmiyor.",
+        "jobTypeRequired": "Lütfen mesleğinizi seçin.",
+        "areaRequired": "Lütfen uzmanlık alanınızı seçin.",
+        "countryRequired": "Lütfen ülkenizi seçin.",
+        "experiencePositive": "Deneyim yılı pozitif bir sayı olmalıdır.",
+        "acceptTermsRequired": "Kullanım koşullarını ve gizlilik politikasını kabul etmelisiniz."
+    },
+    "toast": {
+        "successTitle": "Hesap Oluşturuldu",
+        "successDescription": "EngineerMate'e hoş geldiniz! Artık giriş yapabilirsiniz.",
+        "errorTitle": "Kayıt Başarısız",
+        "errorDescription": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin."
+    },
+    "passwordStrength": {
+        "weak": "Zayıf",
+        "medium": "Orta",
+        "strong": "Güçlü"
+    }
+}

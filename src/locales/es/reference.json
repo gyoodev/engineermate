@@ -1,0 +1,77 @@
+{
+    "title": "Biblioteca de Referencia",
+    "description": "Colección de datos esenciales de ingeniería, esquemas y procedimientos técnicos.",
+    "noContent": "El administrador aún no ha añadido contenido de referencia.",
+    "requestButton": "Solicitar Información",
+    "uploadButton": "Subir Información",
+    "requestDialog": {
+        "title": "Solicitar Nueva Información",
+        "description": "¿No encuentras lo que buscas? Envía una solicitud para añadirlo a la biblioteca.",
+        "form": {
+            "topic": "Tema / Asunto",
+            "topicPlaceholder": "ej., 'Grados de protección NEMA'",
+            "description": "Descripción",
+            "descriptionPlaceholder": "Describe en detalle la información que te gustaría ver...",
+            "submit": "Enviar Solicitud"
+        },
+        "toast": {
+            "authError": "Debes iniciar sesión para enviar una solicitud.",
+            "successTitle": "Solicitud Enviada",
+            "successDescription": "¡Gracias! Tu solicitud será revisada por un administrador.",
+            "errorTitle": "Error al Enviar Solicitud"
+        }
+    },
+    "uploadDialog": {
+        "title": "Subir a la Biblioteca",
+        "description": "Envía tu documento para revisión. Si se aprueba, se añadirá a la biblioteca.",
+        "form": {
+            "title": "Título del Documento",
+            "category": "Categoría",
+            "categoryPlaceholder": "Selecciona una categoría",
+            "description": "Breve Descripción",
+            "descriptionPlaceholder": "¿De qué trata este documento?",
+            "file": "Archivo",
+            "submit": "Enviar para Revisión"
+        },
+        "toast": {
+            "successTitle": "Subida Enviada",
+            "successDescription": "¡Gracias! Tu documento será revisado por un administrador."
+        }
+    },
+    "tabs": {
+        "electrical": "Eléctrica",
+        "plc": "PLC",
+        "safety": "Seguridad",
+        "mechanical": "Mecánica",
+        "manuals": "Centro de Manuales",
+        "technicals": "Centro de Fichas Técnicas"
+    },
+    "items": {
+        "electrical": {
+            "title": "Principios de Ingeniería Eléctrica",
+            "content": "Conceptos fundamentales, fórmulas y tablas de datos para ingenieros eléctricos."
+        },
+        "plc": {
+            "title": "Fundamentos y Programación de PLC",
+            "content": "Conceptos clave para entender y programar autómatas programables."
+        },
+        "safety": {
+            "title": "Procedimientos de Seguridad Eléctrica",
+            "content": "Directrices críticas de seguridad para trabajos con equipos e instalaciones eléctricas."
+        },
+        "mechanical": {
+            "title": "Datos de Referencia Mecánica",
+            "content": "Gráficos y tolerancias para tareas de mantenimiento mecánico."
+        },
+        "manuals": {
+            "title": "Centro de Manuales",
+            "content": "Busque en manuales técnicos para una amplia gama de equipos industriales.",
+            "searchPlaceholder": "Buscar manuales por modelo o fabricante..."
+        },
+        "technicals": {
+            "title": "Centro de Fichas Técnicas",
+            "content": "Acceda a una base de datos con hojas técnicas y especificaciones de componentes.",
+            "searchPlaceholder": "Buscar fichas por número de referencia..."
+        }
+    }
+}

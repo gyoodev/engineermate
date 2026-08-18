@@ -1,0 +1,101 @@
+{
+    "layout": {
+        "title": "Panel de Moderación",
+        "description": "Gestione el contenido de la comunidad y las interacciones de los usuarios.",
+        "accessDenied": "Acceso Denegado",
+        "accessDeniedDescription": "No tienes permiso para ver esta página.",
+        "goToDashboard": "Ir al Panel Principal",
+        "nav": {
+            "dashboard": "Panel",
+            "reports": "Reportes de Contenido",
+            "warnings": "Advertencias de Usuarios",
+            "actions": "Acciones"
+        }
+    },
+    "dashboard": {
+        "pendingReports": "Reportes Pendientes",
+        "pendingReportsDesc": "Reportes en espera de revisión.",
+        "recentWarnings": "Advertencias Recientes",
+        "recentWarningsDesc": "Advertencias emitidas en los últimos 7 días.",
+        "welcome": {
+            "title": "Bienvenido al Panel de Moderación",
+            "description": "Este es su centro de moderación para la comunidad técnica.",
+            "reportsLink": "Revisar reportes de hilos y comentarios.",
+            "warningsLink": "Ver historial de advertencias a usuarios."
+        }
+    },
+    "reports": {
+        "title": "Contenido Reportado",
+        "description": "Revise y gestione los reportes enviados por usuarios.",
+        "deletedUser": "Usuario Eliminado",
+        "unknownUser": "Usuario Desconocido",
+        "table": {
+            "content": "Contenido",
+            "type": "Tipo",
+            "reason": "Motivo",
+            "reporter": "Reportado por",
+            "date": "Fecha",
+            "status": "Estado"
+        },
+        "actions": {
+            "title": "Acciones",
+            "viewContent": "Ver Contenido",
+            "resolve": "Marcar como Resuelto"
+        },
+        "noReports": "No se encontraron reportes.",
+        "errorLoadingTitle": "Error al Cargar Reportes",
+        "errorLoadingDescription": "Hubo un problema al obtener los reportes.",
+        "toast": {
+            "resolveSuccessTitle": "Reporte Resuelto",
+            "resolveSuccessDescription": "El reporte se ha marcado como resuelto.",
+            "resolveErrorTitle": "Error al Resolver Reporte"
+        }
+    },
+    "warnings": {
+        "title": "Historial de Advertencias",
+        "description": "Registro de advertencias emitidas por el equipo de moderación.",
+        "unknownUser": "Usuario Desconocido",
+        "noWarnings": "Este usuario no tiene advertencias.",
+        "noUsers": "No se encontraron usuarios.",
+        "viewButton": "Ver Advertencias",
+        "userTable": {
+            "user": "Usuario",
+            "email": "Correo",
+            "role": "Rol"
+        },
+        "dialog": {
+            "title": "Advertencias para {{name}}",
+            "description": "Revise o gestione las advertencias de este usuario."
+        },
+        "table": {
+            "user": "Usuario Advertido",
+            "moderator": "Emitido por",
+            "reason": "Motivo",
+            "date": "Fecha",
+            "relatedContent": "Contenido Relacionado",
+            "issuedBy": "Emitido por",
+            "status": "Estado"
+        },
+        "statuses": {
+            "active": "Activa",
+            "forgiven": "Perdonada"
+        },
+        "viewContent": "Ver",
+        "issueNew": "Emitir Advertencia",
+        "close": "Cerrar",
+        "forgive": "Perdonar Advertencia",
+        "remove": "Eliminar Advertencia",
+        "removeDialog": {
+            "title": "¿Estás seguro?",
+            "description": "Esto eliminará permanentemente la advertencia.",
+            "cancel": "Cancelar",
+            "confirm": "Sí, eliminar advertencia"
+        },
+        "toast": {
+            "forgiveSuccessTitle": "Advertencia Perdonada",
+            "forgiveSuccessDescription": "El estado de la advertencia se ha actualizado.",
+            "removeSuccessTitle": "Advertencia Eliminada",
+            "removeSuccessDescription": "La advertencia ha sido eliminada permanentemente."
+        }
+    }
+}

@@ -1,0 +1,115 @@
+{
+    "title": "Mate+ Mitgliedschaft",
+    "description": "Schalten Sie Premium-Funktionen frei, um Ihre Ingenieurarbeit zu beschleunigen.",
+    "discountBadge": "Sonderangebot",
+    "mostPopularBadge": "Beliebteste Wahl",
+    "planDescription": "Voller Zugriff auf alle 12 Profi-Tools",
+    "headerBadge": "Transparente Preise",
+    "headerTitle": "Bringen Sie Ihr Engineering auf das nächste Level",
+    "headerDesc": "Erhalten Sie uneingeschränkten Zugriff auf KI-Diagnosen, physikalische Strömungssimulationen, Prioritäts-Support und normkonforme PDF-Berichte.",
+    "planActiveTitle": "Mate+ Tarif Aktiv",
+    "planActiveValid": "Ihr Abonnement ist gültig bis {{date}}.",
+    "planActiveLifetime": "Sie verfügen über unbegrenzten Zugang.",
+    "openMatePlusBtn": "Mate+ Hub öffnen",
+    "freeTierTitle": "Standard-Workbench",
+    "freeTierBadge": "Kostenloser Tarif",
+    "freeTierDesc": "Wesentliche Basisrechner für Elektrotechniker und Studenten.",
+    "freeForever": "/ dauerhaft",
+    "proTierTitle": "Mate+ Professional Suite",
+    "proTierBadge": "Alle 12 Löser enthalten",
+    "proTierDesc": "Vollzugriff auf physikalische Simulationen, prädiktive KI und Support.",
+    "perMonth": "/ Monat",
+    "faqTitle": "Häufig gestellte Fragen",
+    "faqSubtitle": "Alles, was Sie über das Mate+ Abonnement wissen müssen.",
+    "includedByDefault": "Standardmäßig enthalten",
+    "specialPromotion": "Sonderaktion",
+    "professionalChoice": "Die Wahl für Profis",
+    "fullEngineeringSuite": "Komplette Engineering Suite",
+    "fullSuiteDesc": "Uneingeschränkter Zugriff auf alle 12 KI-Tools und dynamischen Rechner.",
+    "loginToSubscribe": "Anmelden zum Abonnieren",
+    "capturingPayment": "Zahlung wird erfasst & Tarif aktiviert...",
+    "freeFeatures": {
+        "f1": "Standard-Rechner für Ohmsches Gesetz & DC-Leistung",
+        "f2": "3-Phasen-Drehstromrechner & Motor-FLA",
+        "f3": "Community-Forum (Lesen & Schreiben)",
+        "f4": "Standardtabellen der Wissensdatenbank",
+        "f5": "KI-Diagnose-Copilot",
+        "f6": "Hydraulik- & Rohrströmungs-Simulator",
+        "f7": "Vorausschauende Fehleranalyse",
+        "f8": "KI-Bauteilerkennung (Vision ML)"
+    },
+    "proFeatures": {
+        "p1": "KI-Diagnose-Copilot (Motoren, Pumpen, Getriebe)",
+        "p2": "Hydraulik- & Rohrströmungs-Simulator (Darcy-Weisbach)",
+        "p3": "ISO 10816 Schwingungsanalyse & FFT-Alarmgrenzen",
+        "p4": "KI-Bauteilerkennung per Foto",
+        "p5": "Präzisions-Wellenausrichtungs- & Passplatten-Rechner",
+        "p6": "ISO 281 L10h Lagerlebensdauer-Berechnung",
+        "p7": "Prioritäre Community-Fragen mit Verifiziert-Badge",
+        "p8": "Druckfertige / PDF-Prüfberichte nach Industriestandard"
+    },
+    "faq": {
+        "q1": "Wie funktioniert die automatische Aktivierung?",
+        "a1": "Nach erfolgreicher PayPal-Zahlung schaltet unser Server Ihr Konto sofort und automatisch für alle Mate+ Funktionen frei.",
+        "q2": "Kann ich jederzeit kündigen?",
+        "a2": "Ja, Sie können Ihr Abonnement jederzeit über Ihr PayPal-Konto oder Ihre Profileinstellungen kündigen.",
+        "q3": "Entsprechen die Berechnungen Industriestandards?",
+        "a3": "Ja, alle Berechnungen basieren auf ISO 10816, ISO 281, IEC 60364 und Darcy-Weisbach."
+    },
+    "notLoggedIn": {
+        "title": "Bitte anmelden",
+        "description": "Sie müssen angemeldet sein, um ein Abonnement abzuschließen.",
+        "loginButton": "Anmelden"
+    },
+    "manage": {
+        "title": "Ihr Mate+ Zugang",
+        "description": "Sie besitzen eine aktive Mate+ Mitgliedschaft.",
+        "oneTimePurchaseDescription": "Ihr Zugang stammt aus einem Einmalkauf.",
+        "currentPlan": "Aktueller Tarif",
+        "planName": "Mate+",
+        "status": "Status",
+        "accessExpires": "Zugang läuft ab am",
+        "enjoyAccess": "Viel Erfolg mit Ihren Premium-Tools!"
+    },
+    "upgrade": {
+        "planName": "Mate+",
+        "planDescription": "Alles, was für professionelles Engineering benötigt wird.",
+        "oneMonthAccess": "Einmalzahlung für 1 Monat Vollzugriff.",
+        "purchaseButton": "1 Monat Zugang erhalten",
+        "month": "einmalig"
+    },
+    "features": [
+        "Vorausschauende KI-Fehleranalyse",
+        "KI-Bauteilerkennung mit Vision ML",
+        "Barcode- & QR-Code-Scanner",
+        "ISO 10816 Schwingungsschwere-Analysator",
+        "Wellenausrichtungs-Rechner",
+        "Leistungsfaktorkorrektur (cos φ)",
+        "Unbegrenzter Zugriff auf alle 21+ Rechner",
+        "Werbefreies Nutzererlebnis",
+        "Prioritäts-Badge in der Community"
+    ],
+    "success": {
+        "title": "Zahlung erfolgreich!",
+        "description": "Vielen Dank! Ihr Mate+ Tarif wurde aktiviert.",
+        "detailsTitle": "Kaufdetails",
+        "paymentTitle": "Zahlung für",
+        "paymentId": "Zahlungs-ID",
+        "paymentDate": "Zahlungsdatum",
+        "paymentTime": "Uhrzeit",
+        "amount": "Gezahlter Betrag",
+        "featuresTitle": "Ihre freigeschalteten Mate+ Funktionen",
+        "loadingDetails": "Zahlungsdetails werden geladen...",
+        "noDetails": "Zahlungsdetails konnten nicht abgerufen werden."
+    },
+    "canceled": {
+        "title": "Zahlung abgebrochen",
+        "description": "Der Zahlungsvorgang wurde abgebrochen. Es wurden keine Gebühren erhoben.",
+        "prompt": "Sie können es jederzeit erneut versuchen.",
+        "retryButton": "Erneut versuchen"
+    },
+    "wip": {
+        "title": "Funktion in Entwicklung",
+        "description": "Das Zahlungssystem wird derzeit finalisiert."
+    }
+}

@@ -1,0 +1,53 @@
+{
+    "welcome": "Domina il tuo settore con ",
+    "appName": "EngineerMate",
+    "description": "Un ambiente di lavoro integrato con calcolatori di precisione, diagnostica IA e intelligenza comunitaria per l'industria.",
+    "suiteSubtitle": "Suite di Ingegneria Industriale di Nuova Generazione",
+    "exploreCalculators": "Esplora i Calcolatori",
+    "matePlusSuite": "Suite Mate+",
+    "precisionCalculators": "Calcolatori di Precisione",
+    "electricalAndMechanical": "Elettrotecnica e Meccanica",
+    "matePlusAiSolvers": "Solutori IA Mate+",
+    "failurePredictionAndVision": "Predizione Guasti e Visione",
+    "communityTopics": "Discussioni nella Community",
+    "peerTroubleshooting": "Risoluzione Problemi tra Tecnici",
+    "isoStandards": "Standard ISO",
+    "isoStandardsDesc": "ISO 10816, 281 e IEC",
+    "engineeringModules": "Moduli Ingegneristici",
+    "engineeringModulesDesc": "Seleziona una disciplina per accedere a calcolatori, formule e strumenti.",
+    "viewMatePlusFeatures": "Scopri le Funzioni Mate+",
+    "launchModule": "Apri Modulo",
+    "matePlusSubscription": "Abbonamento Mate+",
+    "unlockAiDiagnostics": "Sblocca la Diagnostica IA e le Simulazioni Fisiche",
+    "unlockAiDiagnosticsDesc": "Ottieni accesso istantaneo al copilota IA, al simulatore idraulico, all'analisi vibrazionale ISO e al riconoscimento parti CAD.",
+    "upgradeToMatePlus": "Passa a Mate+",
+    "login": "Accedi",
+    "register": "Registrati",
+    "features": {
+        "calculators": {
+            "name": "Elettrotecnica e Calcoli",
+            "description": "Formule elettriche complete, dimensionamento motori, legge di Ohm e potenza trifase.",
+            "tag": "Calcolatori"
+        },
+        "maintenance": {
+            "name": "Strumenti di Manutenzione",
+            "description": "Registro macchinari, soglie di severità vibrazionale ISO e utility di allineamento.",
+            "tag": "Operazioni"
+        },
+        "mateplus": {
+            "name": "Diagnostica IA Mate+",
+            "description": "Analisi predittiva guasti, riconoscimento componenti con IA e simulatore di flussi idraulici.",
+            "tag": "Suite Mate+"
+        },
+        "community": {
+            "name": "Community Ingegneri",
+            "description": "Collabora con colleghi ingegneri elettrici e meccanici su problematiche industriali reali.",
+            "tag": "Forum e Q&A"
+        },
+        "reference": {
+            "name": "Libreria Tecnica",
+            "description": "Schemi elettrici standard, tabelle gradi IP, coppie di serraggio bulloni e schede tecniche.",
+            "tag": "Norme e Documenti"
+        }
+    }
+}

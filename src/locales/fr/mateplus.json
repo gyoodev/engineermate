@@ -1,0 +1,161 @@
+{
+    "title": "Outils d'Ingénierie Mate+ Premium",
+    "description": "Suite complète de 12 simulateurs en temps réel, moteurs de diagnostic par IA et solveurs de précision.",
+    "notSubscribedTitle": "Fonctionnalité Premium Mate+",
+    "notSubscribedDescription": "Cet outil est réservé aux abonnés Mate+.",
+    "upgradeButton": "Passer à Mate+",
+    "searchPlaceholder": "Rechercher outils, simulateurs, normes ISO...",
+    "unlockedBadge": "Débloqué",
+    "lockedBadge": "Mate+ Premium",
+    "launchTool": "Lancer l'Outil",
+    "upgradeToUnlock": "Débloquer",
+    "categories": {
+        "all": "Tous les Outils",
+        "ai": "IA & Diagnostic",
+        "mechanical": "Mécanique",
+        "electrical": "Électricité",
+        "fluid": "Hydraulique & Fluides"
+    },
+    "tools": {
+        "ai-copilot": {
+            "title": "Copilote Diagnostic Industriel IA",
+            "description": "Calcul des probabilités de défaillance, criticité et génération automatique de procédures SOP."
+        },
+        "hydraulic-simulator": {
+            "title": "Simulateur d'Écoulement Hydraulique",
+            "description": "Solveur de frottement Darcy-Weisbach en temps réel, régime de Reynolds, pertes de charge et dimensionnement de pompes."
+        },
+        "predictive-maintenance": {
+            "title": "Analyse Prédictive de Défaillances",
+            "description": "Exploitez le Machine Learning sur les données capteurs pour anticiper les interventions de maintenance."
+        },
+        "part-recognizer": {
+            "title": "Reconnaissance Visuelle de Pièces IA",
+            "description": "Téléversez des photos de composants mécaniques pour identifier automatiquement les références et matériaux.",
+            "premiumFeature": {
+                "title": "Fonctionnalité Premium Mate+",
+                "description": "Cet outil est réservé aux abonnés Mate+.",
+                "upgradeButton": "Passer à Mate+"
+            },
+            "input": {
+                "imageLabel": "Photo du Composant",
+                "uploadInstruction": "Cliquez ou glissez-déposez une image.",
+                "descriptionLabel": "Notes Complémentaires (Facultatif)",
+                "descriptionPlaceholder": "ex. 'Pièce émettant un cliquetis' ou 'Issue du convoyeur 2005'",
+                "recognizeButton": "Reconnaître la Pièce",
+                "recognizingButton": "Reconnaissance en cours..."
+            },
+            "results": {
+                "title": "Résultat de Reconnaissance",
+                "loading": "Analyse de l'image par vision artificielle...",
+                "errorTitle": "Échec de l'Analyse",
+                "partName": "Nom / Modèle de la Pièce",
+                "materials": "Matériaux Probables",
+                "description": "Description & Application",
+                "manufacturerUrl": "Site Web Constructeur",
+                "visitManufacturer": "Visiter le Constructeur",
+                "productUrl": "Fiche Technique Produit",
+                "viewProductPage": "Voir la Page Produit",
+                "noResults": "Aucun résultat pour le moment. Importez une image et cliquez sur 'Reconnaître la Pièce'."
+            },
+            "toast": {
+                "noImage": {
+                    "title": "Aucune image sélectionnée",
+                    "description": "Veuillez téléverser une photo avant de lancer la reconnaissance."
+                },
+                "error": {
+                    "title": "Échec de la Reconnaissance",
+                    "description": "Une erreur inattendue est survenue."
+                }
+            }
+        },
+        "barcode-scanner": {
+            "title": "Scanner Codes-Barres & QR Pièces",
+            "description": "Accédez immédiatement aux caractéristiques constructeur et fiches techniques en scannant les codes.",
+            "premiumFeature": {
+                "title": "Fonctionnalité Premium Mate+",
+                "description": "Cet outil est réservé aux abonnés Mate+.",
+                "upgradeButton": "Passer à Mate+"
+            },
+            "toast": {
+                "cameraError": {
+                    "title": "Accès Caméra Refusé",
+                    "description": "Veuillez autoriser l'accès à la caméra dans votre navigateur."
+                },
+                "scanSuccess": {
+                    "title": "Composant Identifié",
+                    "description": "Données trouvées pour la référence : {{partId}}."
+                }
+            },
+            "scanner": {
+                "title": "Scanner",
+                "liveScanTab": "Caméra en Direct",
+                "uploadTab": "Importer une Image",
+                "requestingPermission": "Demande d'accès caméra...",
+                "permissionDenied": "Accès refusé. Activez la caméra dans les paramètres.",
+                "scanningButton": "Scan en cours...",
+                "scanButton": "Scanner le Code",
+                "uploadInstruction": "Cliquez pour téléverser une image.",
+                "chooseImageButton": "Choisir une Image",
+                "rescanButton": "Scanner à Nouveau"
+            },
+            "results": {
+                "title": "Résultat du Scan",
+                "partId": "Référence Pièce",
+                "manufacturer": "Constructeur",
+                "materialInfo": "Informations Matériau",
+                "description": "Description",
+                "scanning": "Recherche dans la base de données...",
+                "noScan": "Aucun scan effectué."
+            }
+        },
+        "vibration-analysis": {
+            "title": "Analyseur Vibratoire ISO 10816",
+            "description": "Classez les vitesses vibratoires (RMS mm/s) selon les seuils d'alarme ISO pour moteurs et pompes."
+        },
+        "shaft-alignment": {
+            "title": "Calculateur d'Alignement d'Arbres",
+            "description": "Calculez les corrections de calage radiales et axiales pour préserver vos roulements et accouplements."
+        },
+        "harmonic-distortion": {
+            "title": "Distorsion Harmonique Totale IEEE 519 (THD)",
+            "description": "Calculez le taux de distorsion harmonique en tension (THD-V) et courant (THD-I)."
+        },
+        "cable-thermal-derating": {
+            "title": "Facteurs de Correction Thermique Câbles IEC 60364",
+            "description": "Simulez le déclassement du courant admissible selon la température et les modes de pose."
+        },
+        "bearing-life": {
+            "title": "Durée de Vie des Roulements ISO 281 (L10h)",
+            "description": "Estimez la durée de vie nominale sous charge dynamique et vitesse de rotation."
+        },
+        "belt-pulley-speed": {
+            "title": "Vitesse de Transmission Courroie & Poulie",
+            "description": "Calculez vitesse de sortie, entraxe, vitesse linéaire et couple transmis."
+        },
+        "power-factor": {
+            "title": "Compensation du Facteur de Puissance (cos φ)",
+            "description": "Dimensionnez la batterie de condensateurs (kVAR) pour éliminer les pénalités d'énergie réactive."
+        },
+        "thermal-expansion": {
+            "title": "Dilatation Thermique & Jeux de Fonctionnement",
+            "description": "Calculez l'allongement thermique des arbres et les boucles de dilatation sous fortes chaleurs."
+        },
+        "cable-sizing": {
+            "title": "Dimensionnement & Courant Admissible des Câbles",
+            "description": "Déterminez la section de câble optimale selon la charge et la chute de tension admissible."
+        },
+        "pump-flow": {
+            "title": "Courbes de Fonctionnement des Pompes",
+            "description": "Analysez les courbes débit/pression, la puissance hydraulique et la hauteur manométrique totale (HMT)."
+        }
+    },
+    "premiumFeature": {
+        "title": "Fonctionnalité Premium Mate+",
+        "description": "Cet outil est réservé aux abonnés Mate+.",
+        "upgradeButton": "Passer à Mate+"
+    },
+    "equipmentData": "Données de l'Équipement",
+    "componentType": "Type de Composant",
+    "runtimeHours": "Heures de Fonctionnement"
+}

@@ -1,0 +1,18 @@
+{
+    "title": "Bentornato",
+    "description": "Accedi al tuo account EngineerMate.",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Accedi",
+    "noAccount": "Non hai un account?",
+    "signUp": "Registrati",
+    "emailInvalid": "Inserisci un indirizzo email valido.",
+    "passwordRequired": "La password è obbligatoria.",
+    "toast": {
+        "successTitle": "Accesso riuscito",
+        "successDescription": "Bentornato!",
+        "errorTitle": "Accesso fallito",
+        "invalidCredentials": "Email o password non valide. Riprova.",
+        "errorDescription": "Si è verificato un errore imprevisto. Riprova più tardi."
+    }
+}

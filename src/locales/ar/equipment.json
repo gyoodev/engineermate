@@ -1,0 +1,110 @@
+{
+    "title": "قاعدة بيانات أصول ومعدات المصنع",
+    "description": "إدارة وتتبع جميع معداتك وجداول الصيانة الدورية وقطع الغيار الحرجة في مكان واحد.",
+    "loginRequired": {
+        "title": "تسجيل الدخول مطلوب",
+        "description": "يجب تسجيل الدخول لإدارة قاعدة بيانات المعدات الخاصة بك.",
+        "loginButton": "تسجيل الدخول"
+    },
+    "allEquipment": "جميع المعدات والآلات",
+    "allEquipmentDescription": "قائمة بجميع المعدات المسجلة في قاعدة بياناتك.",
+    "scanQr": "مسح QR / باركود",
+    "generateReport": "إنشاء تقرير",
+    "addEquipment": "إضافة معدة",
+    "details": "التفاصيل",
+    "table": {
+        "name": "اسم المعدة",
+        "type": "النوع",
+        "manufacturer": "الشركة المصنعة",
+        "model": "الطراز",
+        "actions": "الإجراءات"
+    },
+    "noEquipment": {
+        "title": "لم يتم العثور على معدات",
+        "description": "ابدأ بإضافة أول معدة صناعية إلى قاعدة البيانات."
+    },
+    "form": {
+        "editTitle": "تعديل بيانات المعدة",
+        "addTitle": "إضافة معدة جديدة",
+        "description": "املأ المواصفات الفنية للمعدة. حقل الاسم فقط هو الإلزامي.",
+        "name": "اسم المعدة",
+        "type": "نوع المعدة",
+        "typePlaceholder": "مثال: مضخة طاردة مركزية، محرك حثي، مغير سرعة VFD",
+        "manufacturer": "الشركة المصنعة",
+        "manufacturerPlaceholder": "مثال: Siemens, ABB, Danfoss, SKF",
+        "model": "رقم الطراز",
+        "serialNumber": "الرقم التسلسلي",
+        "location": "الموقع / خط الإنتاج",
+        "locationPlaceholder": "مثال: خط الإنتاج 3، العنبر B",
+        "maintenancePeriods": "فترات الصيانة الدورية",
+        "maintenancePeriodsPlaceholder": "مثال: 'تشحيم المحامل كل 6 أشهر'",
+        "lubricants": "الزيوت والمشاحم",
+        "lubricantsPlaceholder": "مثال: 'زيت هيدروليكي ISO VG 46'",
+        "maintenanceParts": "قطع الصيانة الدورية",
+        "maintenancePartsPlaceholder": "مثال: 'خرطوشة فلتر P/N 12345'",
+        "criticalParts": "قطع الغيار الحرجة",
+        "criticalPartsPlaceholder": "مثال: 'الكونتاكتور الرئيسي P/N 67890'",
+        "addButton": "إضافة المعدة",
+        "saveButton": "حفظ التغييرات",
+        "toast": {
+            "addSuccess": "تمت إضافة المعدة",
+            "addSuccessDescription": "تم حفظ المعدة بنجاح في قاعدة بياناتك.",
+            "updateSuccess": "تم تحديث المعدة",
+            "updateSuccessDescription": "تم حفظ تفاصيل المعدة بنجاح.",
+            "deleteSuccess": "تم حذف المعدة",
+            "deleteSuccessDescription": "تمت إزالة المعدة من قاعدة البيانات.",
+            "error": "حدث خطأ"
+        }
+    },
+    "detailsDialog": {
+        "maintenanceAlerts": "تفعيل تنبيهات الصيانة لهذه المعدة",
+        "delete": "حذف",
+        "edit": "تعديل"
+    },
+    "barcodeScanner": {
+        "title": "مسح الباركود / رمز QR",
+        "videoError": "خطأ في الوصول إلى الكاميرا:",
+        "scanning": "جارٍ المسح...",
+        "simulateScan": "محاكاة المسح",
+        "toast": {
+            "cameraError": {
+                "title": "تم رفض الوصول للكاميرا",
+                "description": "يرجى تمكين إذن الكاميرا في إعدادات المتصفح."
+            },
+            "scanSuccess": {
+                "title": "تم العثور على القطعة",
+                "description": "تم العثور على بيانات القطعة: {{partId}}."
+            }
+        },
+        "scanner": {
+            "title": "الماسح الضوئي",
+            "liveScanTab": "الكاميرا المباشرة",
+            "uploadTab": "رفع صورة",
+            "requestingPermission": "جارٍ طلب إذن الكاميرا...",
+            "permissionDenied": "تم رفض الإذن. يرجى تفعيله في المتصفح لاستخدام الماسح المباشر.",
+            "scanningButton": "جارٍ المسح...",
+            "scanButton": "مسح الباركود",
+            "uploadInstruction": "انقر لرفع صورة تحتوي على باركود أو كود QR.",
+            "chooseImageButton": "اختيار صورة",
+            "rescanButton": "إعادة المسح"
+        },
+        "results": {
+            "title": "نتيجة المسح",
+            "partId": "رقم القطعة",
+            "manufacturer": "الشركة المصنعة",
+            "materialInfo": "المواصفات الفنية",
+            "description": "الوصف",
+            "scanning": "جارٍ البحث عن بيانات القطعة...",
+            "noScan": "لا توجد نتائج مسح بعد."
+        }
+    },
+    "reports": {
+        "json": "تصدير بصيغة JSON",
+        "csv": "تصدير بصيغة CSV",
+        "excel": "تصدير بصيغة Excel (XLSX)",
+        "pdf": "تصدير بصيغة PDF",
+        "comingSoon": "ميزة قادمة قريبًا",
+        "comingSoonDescription": "سيتوفر تصدير Excel في تحديث قادم.",
+        "comingSoonPdf": "سيتوفر تصدير PDF قريبًا."
+    }
+}

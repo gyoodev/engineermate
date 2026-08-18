@@ -1,0 +1,469 @@
+{
+    "layout": {
+        "adminPanel": "Pannello di Amministrazione",
+        "moderatorPanel": "Pannello Moderatore",
+        "adminPanelDescription": "Gestisci utenti, contenuti e impostazioni generali della piattaforma.",
+        "moderatorPanelDescription": "Gestisci i contenuti della community e le segnalazioni.",
+        "accessDenied": "Accesso Negato",
+        "accessDeniedDescription": "Non disponi dei permessi per visualizzare questa pagina.",
+        "goToDashboard": "Vai alla Dashboard",
+        "nav": {
+            "overview": "Panoramica",
+            "users": "Utenti",
+            "community": "Community",
+            "content": "Contenuti",
+            "settings": "Impostazioni",
+            "tools": "Strumenti",
+            "payments": "Pagamenti",
+            "subscriptions": "Abbonamenti",
+            "requests": "Richieste",
+            "actions": "Azioni"
+        }
+    },
+    "overview": {
+        "permissionDenied": "Permesso Negato",
+        "permissionDeniedDescription": "Devi essere un amministratore per visualizzare questa pagina.",
+        "activeUsers": "Utenti Attivi Online",
+        "activeUsersDescription": "Utenti attivi negli ultimi 5 minuti.",
+        "welcome": "Benvenuto, {{name}}!",
+        "hubDescription": "Il tuo centro di controllo per la gestione di EngineerMate.",
+        "hubNav": {
+            "users": "Gestisci ruoli utente ed emetti ammonizioni.",
+            "community": "Gestisci categorie del forum e modera discussioni.",
+            "content": "Aggiungi e modifica articoli nella Libreria Tecnica.",
+            "requests": "Esamina le richieste di contenuti inviate dagli utenti.",
+            "settings": "Configura le impostazioni globali e i prezzi dei piani.",
+            "tools": "Accedi agli strumenti amministrativi e ai calcolatori.",
+            "payments": "Visualizza lo storico pagamenti e registra transazioni."
+        }
+    },
+    "requests": {
+        "title": "Richieste di Informazioni",
+        "description": "Gestisci le richieste di nuove schede tecniche per la libreria.",
+        "table": {
+            "topic": "Argomento",
+            "user": "Utente",
+            "date": "Data",
+            "status": "Stato"
+        },
+        "noRequests": "Nessuna richiesta di informazioni inviata finora.",
+        "actions": {
+            "view": "Dettagli",
+            "resolve": "Contrassegna come Risolto",
+            "reject": "Rifiuta"
+        },
+        "dialog": {
+            "title": "Dettagli della Richiesta",
+            "topic": "Argomento Richiesto",
+            "description": "Descrizione Completa"
+        },
+        "toast": {
+            "statusUpdated": "Stato della richiesta aggiornato."
+        },
+        "statuses": {
+            "pending": "In Attesa",
+            "resolved": "Risolto",
+            "rejected": "Rifiutato"
+        }
+    },
+    "community": {
+        "categories": "Categorie",
+        "threads": "Discussioni",
+        "reports": {
+            "tabTitle": "Segnalazioni",
+            "title": "Contenuti Segnalati",
+            "description": "Esamina le segnalazioni inviate dagli utenti della community.",
+            "table": {
+                "content": "Contenuto",
+                "type": "Tipo",
+                "reason": "Motivo",
+                "reporter": "Segnalato da",
+                "date": "Data",
+                "status": "Stato"
+            },
+            "actions": {
+                "viewContent": "Vedi Contenuto",
+                "resolve": "Risolvi"
+            },
+            "noReports": "Nessuna segnalazione trovata.",
+            "errorLoadingTitle": "Errore Caricamento Segnalazioni",
+            "errorLoadingDescription": "Impossibile recuperare le segnalazioni."
+        },
+        "manageCategories": "Gestisci Categorie",
+        "manageCategoriesDesc": "Aggiungi, modifica o elimina le categorie del forum.",
+        "newCategory": "Nuova Categoria",
+        "newCategoryTitle": "Crea una Nuova Categoria",
+        "newCategoryDesc": "Le categorie organizzano le discussioni tecniche.",
+        "formErrors": {
+            "nameLength": "Il nome deve avere almeno 2 caratteri.",
+            "descriptionLength": "La descrizione deve avere almeno 10 caratteri."
+        },
+        "categoryName": "Nome Categoria",
+        "categoryNamePlaceholder": "es., Motori & Inverter",
+        "categoryDescription": "Descrizione",
+        "categoryDescriptionPlaceholder": "Discussioni su motori AC/DC, VFD, ecc.",
+        "parentCategory": "Categoria Principale (Opzionale)",
+        "parentCategoryPlaceholder": "Seleziona categoria principale",
+        "noneParentCategory": "Nessuna (Categoria principale)",
+        "createCategory": "Crea Categoria",
+        "toast": {
+            "category": {
+                "successTitle": "Categoria Creata",
+                "successDescription": "La nuova categoria è stata aggiunta con successo.",
+                "errorTitle": "Errore Creazione Categoria",
+                "errorDescription": "Si è verificato un errore imprevisto."
+            },
+            "thread": {
+                "deleteSuccessTitle": "Discussione Eliminata",
+                "deleteSuccessDescription": "La discussione è stata rimossa.",
+                "deleteErrorTitle": "Errore Eliminazione Discussione",
+                "deleteErrorDescription": "Impossibile eliminare la discussione."
+            },
+            "report": {
+                "resolveSuccessTitle": "Segnalazione Risolta",
+                "resolveSuccessDescription": "La segnalazione è stata contrassegnata come risolta.",
+                "resolveErrorTitle": "Errore Risoluzione Segnalazione"
+            }
+        },
+        "edit": "Modifica",
+        "delete": "Elimina",
+        "noSubcategories": "Nessuna sottocategoria presente.",
+        "deletedUser": "Utente Eliminato",
+        "unknownUser": "Utente Sconosciuto",
+        "totalThreads": "discussioni",
+        "deleteAllThreads": "Elimina Tutte le Discussioni",
+        "deleteAllConfirmTitle": "Eliminare TUTTE le discussioni della community?",
+        "deleteAllConfirmDesc": "Questa azione è definitiva e irreversibile. Tutte le discussioni e i commenti verranno eliminati.",
+        "cancel": "Annulla",
+        "confirmDeleteAll": "Sì, Elimina Tutte",
+        "deletingAll": "Eliminazione in corso...",
+        "allThreadsDeleted": "Tutte le Discussioni Eliminate",
+        "allThreadsDeletedDesc": "Sono state eliminate {{count}} discussioni dal forum.",
+        "noThreadsToDelete": "Nessuna discussione da eliminare",
+        "noThreadsToDeleteDesc": "Il forum della community è già vuoto.",
+        "threadManagementTitle": "Gestione Discussioni",
+        "threadManagementDesc": "Visualizza e gestisci tutte le discussioni del forum.",
+        "table": {
+            "title": "Titolo",
+            "author": "Autore",
+            "category": "Categoria",
+            "comments": "Commenti",
+            "created": "Data Creazione"
+        },
+        "actions": "Azioni",
+        "unknownCategory": "Senza Categoria",
+        "viewThread": "Visualizza",
+        "deleteThread": "Elimina",
+        "confirmDelete": {
+            "title": "Sei sicuro?",
+            "description": "Questa azione eliminerà la discussione definitivamente.",
+            "cancel": "Annulla",
+            "confirm": "Elimina"
+        },
+        "noThreadsFound": "Nessuna discussione presente.",
+        "permissionDenied": {
+            "title": "Permesso Negato",
+            "description": "Devi essere un amministratore per visualizzare questa pagina."
+        }
+    },
+    "content": {
+        "title": "Gestione Contenuti",
+        "description": "Gestisci gli articoli della Libreria Tecnica.",
+        "seedContent": "Carica Contenuti Iniziali",
+        "addSection": "Aggiungi Sezione",
+        "editSection": "Modifica Sezione",
+        "deleteSection": "Elimina Sezione",
+        "sectionName": "Nome Sezione",
+        "sectionDescription": "Descrizione Sezione",
+        "iconName": "Nome Icona (Lucide)",
+        "order": "Ordinamento",
+        "createSection": "Crea Sezione",
+        "saveChanges": "Salva Modifiche",
+        "articles": "Articoli",
+        "addArticle": "Aggiungi Articolo",
+        "editArticle": "Modifica Articolo",
+        "articleTitle": "Titolo Articolo",
+        "articleContent": "Contenuto Articolo (Markdown)",
+        "createArticle": "Crea Articolo",
+        "attachFile": "Allega Documento",
+        "uploadFile": "Carica File",
+        "uploadFileDesc": "Carica un file PDF o tecnico.",
+        "confirmDelete": "Sei sicuro di voler eliminare questo elemento?",
+        "toast": {
+            "sectionCreated": "Sezione creata con successo.",
+            "sectionUpdated": "Sezione aggiornata con successo.",
+            "sectionDeleted": "Sezione eliminata.",
+            "articleCreated": "Articolo creato con successo.",
+            "articleUpdated": "Articolo aggiornato con successo.",
+            "articleDeleted": "Articolo eliminato."
+        }
+    },
+    "settings": {
+        "title": "Impostazioni Applicazione",
+        "description": "Configura le impostazioni generali del sito.",
+        "general": {
+            "title": "Impostazioni Generali",
+            "siteName": "Nome del Sito",
+            "siteDescription": "Descrizione del Sito (SEO)",
+            "metaTags": "Tag Meta (separati da virgola)",
+            "metaTagsPlaceholder": "ingegneria, elettrotecnica, manutenzione",
+            "siteAuthor": "Autore del Sito",
+            "adminEmail": "Email Amministratore"
+        },
+        "payments": {
+            "title": "Prezzi e Piani",
+            "matePlusPrice": "Prezzo Mensile Mate+ (EUR)",
+            "matePlusDiscountPrice": "Prezzo Promo Mate+ (EUR, opzionale)"
+        },
+        "paypal": {
+            "title": "Configurazione Gateway PayPal",
+            "description": "Configura le credenziali API REST PayPal.",
+            "paypalEmail": "Email PayPal Business",
+            "paypalEmailPlaceholder": "es., pagamenti@azienda.it",
+            "paypalClientId": "Client ID PayPal",
+            "paypalClientIdPlaceholder": "Incolla il Client ID PayPal REST",
+            "paypalClientSecret": "Chiave Segreta PayPal",
+            "paypalClientSecretPlaceholder": "Incolla il Secret Key PayPal REST",
+            "paypalEnvironment": "Ambiente Gateway",
+            "paypalEnvironmentLive": "Live (Produzione)",
+            "paypalEnvironmentSandbox": "Sandbox (Test)",
+            "paypalCurrency": "Valuta",
+            "paypalWebhookId": "Webhook ID PayPal (Opzionale)",
+            "paypalWebhookIdPlaceholder": "Webhook ID opzionale per la verifica delle firme"
+        },
+        "banners": {
+            "title": "Banner del Sito",
+            "maintenanceMode": "Modalità Manutenzione",
+            "maintenanceModeDesc": "Mostra un banner che indica manutenzione in corso."
+        },
+        "notification": {
+            "title": "Notifica del Sito",
+            "showNotification": "Mostra Banner Notifica",
+            "showNotificationDesc": "Mostra un messaggio personalizzato in alto.",
+            "notificationMessage": "Messaggio di Notifica",
+            "notificationMessagePlaceholder": "es., Nuove funzionalità disponibili ora!"
+        },
+        "saveChanges": "Salva Modifiche",
+        "toast": {
+            "successTitle": "Impostazioni Salvate",
+            "successDescription": "Le modifiche sono state applicate con successo.",
+            "errorTitle": "Errore Salvataggio",
+            "errorDescription": "Impossibile salvare le impostazioni."
+        },
+        "permissionDenied": {
+            "title": "Permesso Negato",
+            "description": "Devi essere un amministratore per visualizzare questa pagina."
+        }
+    },
+    "tools": {
+        "title": "Strumenti Amministrativi",
+        "description": "Accedi agli strumenti di gestione e manutenzione del sito.",
+        "calculatorManagement": "Gestione Calcolatori",
+        "calculatorManagementDesc": "Abilita o disabilita calcolatori e strumenti per gli utenti.",
+        "manage": "Gestisci",
+        "bulkEmail": "Email di Massa agli Utenti",
+        "bulkEmailDesc": "Invia un'email a tutti gli utenti registrati.",
+        "sendEmail": "Invia Email",
+        "databaseBackup": "Backup Database",
+        "databaseBackupDesc": "Crea un backup completo del database Firestore.",
+        "createBackup": "Crea Backup",
+        "clearCommunity": "Pulisci Dati Community",
+        "clearCommunityDesc": "Elimina definitivamente tutte le discussioni e i commenti.",
+        "clearData": "Pulisci Dati"
+    },
+    "calculators": {
+        "title": "Gestisci Calcolatori e Strumenti",
+        "description": "Abilita o disabilita calcolatori in tutta la piattaforma.",
+        "toast": {
+            "successTitle": "Impostazione Aggiornata",
+            "successDescription": "{{toolName}} è stato {{status}}.",
+            "enabled": "abilitato",
+            "disabled": "disabilitato",
+            "errorTitle": "Aggiornamento Fallito",
+            "errorDescription": "Impossibile aggiornare l'impostazione."
+        },
+        "calculatorNames": {
+            "ohmsLaw": "Legge di Ohm",
+            "cableSizing": "Dimensionamento Cavi",
+            "threePhasePower": "Potenza Trifase",
+            "motorCurrent": "Corrente Motore",
+            "plcIoAddressing": "Indirizzamento I/O PLC",
+            "plcTimerConverter": "Convertitore Timer PLC",
+            "resistorColorCode": "Codice Colori Resistori",
+            "seriesParallelCalculator": "Calcolatore Serie/Parallelo",
+            "unitConverter": "Convertitore Unità",
+            "beltAndPulley": "Cinghie e Pulegge",
+            "pumpFlowAndEfficiency": "Portata e Prevalenza Pompe",
+            "bearingLife": "Durata Cuscinetti",
+            "motorRPMCalculator": "Giri Motore",
+            "torqueConverter": "Convertitore di Coppia",
+            "beltLengthCalculator": "Lunghezza Cinghia",
+            "thermalExpansion": "Dilatazione Termica"
+        },
+        "calculatorDescriptions": {
+            "voltageCurrentResistance": "Calcola tensione, corrente, resistenza o potenza.",
+            "calculateRequiredCableGauge": "Determina la sezione del cavo necessaria.",
+            "kwKvaAndPowerCalculations": "Calcola kW, kVA e fattore di potenza.",
+            "fullLoadCurrentEstimations": "Stima la corrente a pieno carico per motori AC.",
+            "convertAddressesFormats": "Converte indirizzi PLC tra sistemi numerici.",
+            "convertPresetToDuration": "Calcola il tempo effettivo del timer.",
+            "readResistorValues": "Decodifica il valore dei resistori dalle bande.",
+            "calculateCombinedResistance": "Trova la resistenza o capacità equivalente.",
+            "pressureLengthTempMore": "Converte varie unità di misura tecniche.",
+            "calculateSpeedAndRatios": "Calcola velocità e rapporti di trasmissione.",
+            "analyzePumpPerformance": "Analizza le metriche di prestazione delle pompe.",
+            "estimateBearingLifespan": "Stima la durata nominale L10 di un cuscinetto.",
+            "determineMotorSpeed": "Determina la velocità sincrona di motori AC.",
+            "convertTorqueUnits": "Converte diverse unità di coppia.",
+            "calculateBeltLength": "Calcola lo sviluppo cinghia per due pulegge.",
+            "calculateThermalExpansion": "Calcola la dilatazione termica per gradiente termico."
+        }
+    },
+    "users": {
+        "title": "Gestione Utenti",
+        "description": "Cerca, visualizza e gestisci account e ruoli utente.",
+        "permissionDenied": "Permesso Negato",
+        "permissionDeniedDescription": "Devi essere un amministratore per visualizzare questa pagina.",
+        "errorTitle": "Errore Caricamento Utenti",
+        "errorDescription": "Impossibile recuperare l'elenco utenti.",
+        "searchPlaceholder": "Cerca utente per email...",
+        "searchButton": "Cerca",
+        "user": "Utente",
+        "email": "Email",
+        "role": "Ruolo",
+        "jobType": "Professione",
+        "actions": "Azioni",
+        "unknownUser": "Utente Sconosciuto",
+        "userListingDisabled": "Inserisci un'email e clicca su cerca.",
+        "issueWarning": "Emetti Ammonizione",
+        "issueWarningTo": "Emetti Ammonizione a {{name}}",
+        "issueWarningDescription": "Aggiunge un'ammonizione formale al profilo dell'utente.",
+        "warningReason": "Motivo Ammonizione",
+        "warningReasonPlaceholder": "Descrivi il motivo dell'ammonizione...",
+        "submitWarning": "Invia Ammonizione",
+        "setRoleUser": "Imposta Ruolo Utente",
+        "setRoleModerator": "Imposta Ruolo Moderatore",
+        "setRoleAdmin": "Imposta Ruolo Admin",
+        "toast": {
+            "roleUpdateSuccessTitle": "Ruolo Aggiornato",
+            "roleUpdateSuccessDescription": "Il ruolo di {{name}} è stato aggiornato a {{role}}.",
+            "roleUpdateErrorTitle": "Aggiornamento Ruolo Fallito",
+            "warningSuccessTitle": "Ammonizione Emessa",
+            "warningSuccessDescription": "Un'ammonizione è stata registrata per {{name}}.",
+            "warningErrorTitle": "Impossibile Emettere Ammonizione"
+        }
+    },
+    "payments": {
+        "title": "Storico Pagamenti",
+        "description": "Visualizza e gestisci tutte le transazioni di pagamento.",
+        "addPaymentButton": "Aggiungi Pagamento Manuale",
+        "dialog": {
+            "title": "Registra Pagamento Manuale",
+            "description": "Per registrare manualmente pagamenti esterni."
+        },
+        "form": {
+            "userId": "ID Utente (UID)",
+            "userIdPlaceholder": "Firebase UID dell'utente",
+            "subscriptionId": "ID Abbonamento (Opzionale)",
+            "subscriptionIdPlaceholder": "ID abbonamento associato",
+            "amount": "Importo (in centesimi)",
+            "amountPlaceholder": "es., 1000 per 10,00 €",
+            "currency": "Valuta",
+            "status": "Stato",
+            "gateway": "Gateway",
+            "gatewayPlaceholder": "es., manual, paypal, stripe",
+            "addButton": "Aggiungi Pagamento Manuale"
+        },
+        "statuses": {
+            "succeeded": "Riuscito",
+            "pending": "In Attesa",
+            "failed": "Fallito"
+        },
+        "toast": {
+            "successTitle": "Pagamento Aggiunto",
+            "successDescription": "Il pagamento manuale è stato registrato.",
+            "errorTitle": "Errore",
+            "errorDescription": "Impossibile registrare il pagamento."
+        },
+        "table": {
+            "user": "Utente",
+            "amount": "Importo",
+            "status": "Stato",
+            "date": "Data",
+            "transactionId": "ID Transazione"
+        },
+        "noPayments": "Nessun pagamento trovato.",
+        "viewDetails": "Vedi Dettagli",
+        "issueRefund": "Emetti Rimborso",
+        "permissionDenied": {
+            "title": "Permesso Negato",
+            "description": "Devi essere un amministratore per visualizzare questa pagina."
+        },
+        "errorLoadingTitle": "Errore Caricamento Pagamenti",
+        "errorLoadingDescription": "Impossibile recuperare i pagamenti."
+    },
+    "subscriptions": {
+        "title": "Abbonamenti Utenti",
+        "description": "Gestisci gli abbonamenti Mate+ per tutti gli utenti.",
+        "addSubscriptionButton": "Aggiungi Abbonamento Manuale",
+        "dialog": {
+            "title": "Assegna Abbonamento Manuale",
+            "description": "Assegna manualmente l'accesso Mate+ a un utente per una durata specifica."
+        },
+        "form": {
+            "userId": "ID Utente (UID)",
+            "userIdPlaceholder": "Firebase UID dell'utente",
+            "duration": "Durata (in mesi)",
+            "addButton": "Assegna Abbonamento"
+        },
+        "plans": {
+            "mateplus": "Mate+"
+        },
+        "statuses": {
+            "active": "Attivo",
+            "canceled": "Annullato",
+            "past_due": "Scaduto"
+        },
+        "toast": {
+            "successTitle": "Abbonamento Assegnato",
+            "successDescription": "L'utente è stato aggiornato a Mate+.",
+            "errorTitle": "Errore",
+            "errorDescription": "Impossibile assegnare l'abbonamento.",
+            "updateSuccessTitle": "Abbonamento Aggiornato",
+            "updateSuccessDescription": "I dati dell'abbonamento sono stati salvati.",
+            "updateErrorTitle": "Aggiornamento Fallito",
+            "updateErrorDescription": "Impossibile aggiornare l'abbonamento.",
+            "cancelSuccessTitle": "Abbonamento Annullato",
+            "cancelSuccessDescription": "L'abbonamento non si rinnoverà.",
+            "cancelErrorTitle": "Annullamento Fallito"
+        },
+        "table": {
+            "user": "Utente",
+            "plan": "Piano",
+            "status": "Stato",
+            "endDate": "Data Scadenza"
+        },
+        "cancelSubscription": "Annulla Abbonamento",
+        "details": {
+            "editTitle": "Modifica Abbonamento",
+            "editDescription": "Modifica i dettagli per l'utente {{userId}}.",
+            "startDate": "Data Inizio",
+            "endDate": "Data Fine",
+            "pickDate": "Scegli una data",
+            "saveChanges": "Salva Modifiche"
+        },
+        "cancelDialog": {
+            "title": "Annullare Abbonamento?",
+            "description": "Ciò revocherà immediatamente l'accesso Mate+ all'utente.",
+            "cancel": "Annulla",
+            "confirm": "Sì, Annulla"
+        },
+        "noSubscriptionsInStatus": "Nessun abbonamento presente.",
+        "permissionDenied": {
+            "title": "Permesso Negato",
+            "description": "Devi essere un amministratore per visualizzare questa pagina."
+        },
+        "errorLoadingTitle": "Errore Caricamento Abbonamenti",
+        "errorLoadingDescription": "Impossibile recuperare gli abonnements."
+    }
+}

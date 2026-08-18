@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCollection, useFirestore, useMemoFirebase, useDoc, useUser } from '@/firebase';
-import { collection, query, orderBy, where, doc, setDoc, deleteDoc, writeBatch, updateDoc } from 'firebase/firestore';
+import { collection, query, orderBy, where, doc, setDoc, deleteDoc, writeBatch, updateDoc, getDocs } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -288,6 +288,8 @@ function ThreadManager() {
   const { t } = useTranslation('admin');
   const { toast } = useToast();
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isDeletingAll, setIsDeletingAll] = useState(false);
+  const [isDeleteAllOpen, setIsDeleteAllOpen] = useState(false);
 
   const threadsQuery = useMemoFirebase(
     () => (firestore ? query(collection(firestore, 'community_threads'), orderBy('createdDate', 'desc')) : null),
@@ -322,15 +324,108 @@ function ThreadManager() {
     }
   };
 
+  const handleDeleteAllThreads = async () => {
+    if (!firestore) return;
+    setIsDeletingAll(true);
+    try {
+      const threadsSnapshot = await getDocs(collection(firestore, 'community_threads'));
+      if (threadsSnapshot.empty) {
+        toast({
+          title: t('community.noThreadsToDelete') || 'No threads to delete',
+          description: t('community.noThreadsToDeleteDesc') || 'The community forum is already empty.',
+        });
+        setIsDeletingAll(false);
+        setIsDeleteAllOpen(false);
+        return;
+      }
+
+      const docs = threadsSnapshot.docs;
+      const batchSize = 400;
+      for (let i = 0; i < docs.length; i += batchSize) {
+        const batch = writeBatch(firestore);
+        const chunk = docs.slice(i, i + batchSize);
+        chunk.forEach((d) => {
+          batch.delete(d.ref);
+        });
+        await batch.commit();
+      }
+
+      toast({
+        title: t('community.allThreadsDeleted') || 'All Threads Deleted',
+        description: t('community.allThreadsDeletedDesc')?.replace('{{count}}', String(docs.length)) || `Successfully deleted ${docs.length} thread(s) from the community.`,
+      });
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error Deleting Threads',
+        description: error.message || 'Failed to delete all community threads.',
+      });
+    } finally {
+      setIsDeletingAll(false);
+      setIsDeleteAllOpen(false);
+    }
+  };
+
   return (
     <Card className="glass-card card-top-accent">
-      <CardHeader className="pb-4">
-        <CardTitle className="text-xl flex items-center gap-2">
-          <MessageSquare className="w-5 h-5 text-primary" /> {t('community.threadManagementTitle') || 'Threads & Discussions Moderation'}
-        </CardTitle>
-        <CardDescription className="text-xs">
-          {t('community.threadManagementDesc') || 'Review, inspect, or remove reported discussions across the community.'}
-        </CardDescription>
+      <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4">
+        <div>
+          <CardTitle className="text-xl flex items-center gap-2">
+            <MessageSquare className="w-5 h-5 text-primary" /> {t('community.threadManagementTitle') || 'Threads & Discussions Moderation'}
+          </CardTitle>
+          <CardDescription className="text-xs">
+            {t('community.threadManagementDesc') || 'Review, inspect, or remove reported discussions across the community.'}
+          </CardDescription>
+        </div>
+
+        <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+          <Badge variant="outline" className="text-xs px-2.5 py-1 font-mono">
+            {threads?.length || 0} {t('community.totalThreads') || 'threads'}
+          </Badge>
+
+          <AlertDialog open={isDeleteAllOpen} onOpenChange={setIsDeleteAllOpen}>
+            <AlertDialogTrigger asChild>
+              <Button
+                variant="destructive"
+                size="sm"
+                disabled={isDeletingAll || !threads || threads.length === 0}
+                className="text-xs font-semibold gap-1.5 shadow-sm"
+              >
+                {isDeletingAll ? (
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    {t('community.deletingAll') || 'Deleting All...'}
+                  </>
+                ) : (
+                  <>
+                    <Trash2 className="w-3.5 h-3.5" />
+                    {t('community.deleteAllThreads') || 'Delete All Threads'}
+                  </>
+                )}
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle className="text-destructive flex items-center gap-2">
+                  <Trash2 className="w-5 h-5" />
+                  {t('community.deleteAllConfirmTitle') || 'Delete All Community Threads?'}
+                </AlertDialogTitle>
+                <AlertDialogDescription>
+                  {t('community.deleteAllConfirmDesc') || 'This action is permanent and cannot be undone. All threads, questions, and replies in the community forum will be permanently removed.'}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>{t('community.cancel') || 'Cancel'}</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={handleDeleteAllThreads}
+                  className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-semibold"
+                >
+                  {t('community.confirmDeleteAll') || 'Yes, Delete All'}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
       </CardHeader>
       <CardContent className="pt-0">
         {isLoading ? (

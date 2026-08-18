@@ -1,0 +1,18 @@
+{
+    "title": "Tekrar Hoş Geldiniz",
+    "description": "EngineerMate hesabınıza giriş yapın.",
+    "email": "E-posta",
+    "password": "Şifre",
+    "signIn": "Giriş Yap",
+    "noAccount": "Hesabınız yok mu?",
+    "signUp": "Kayıt Ol",
+    "emailInvalid": "Lütfen geçerli bir e-posta adresi girin.",
+    "passwordRequired": "Şifre gereklidir.",
+    "toast": {
+        "successTitle": "Giriş Başarılı",
+        "successDescription": "Tekrar hoş geldiniz!",
+        "errorTitle": "Giriş Başarısız",
+        "invalidCredentials": "Geçersiz e-posta veya şifre. Lütfen tekrar deneyin.",
+        "errorDescription": "Beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin."
+    }
+}

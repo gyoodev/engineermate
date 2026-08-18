@@ -1,0 +1,115 @@
+{
+    "title": "Mate+ Erişimi",
+    "description": "Mühendislik iş akışınızı hızlandırmak için premium özellikleri açın.",
+    "discountBadge": "Özel Fırsat",
+    "mostPopularBadge": "En Çok Tercih Edilen",
+    "planDescription": "Tüm gelişmiş 12 araca tam erişim",
+    "headerBadge": "Şeffaf ve Net Fiyatlandırma",
+    "headerTitle": "Mühendislik Standartlarınızı Yükseltin",
+    "headerDesc": "12 YZ arıza teşhis çözücüsüne, fiziksel akış simülatörlerine, öncelikli desteğe ve denetime hazır PDF raporlarına sınırsız erişin.",
+    "planActiveTitle": "Mate+ Planı Aktif",
+    "planActiveValid": "Aboneliğiniz {{date}} tarihine kadar geçerlidir.",
+    "planActiveLifetime": "Sınırsız tam erişim hakkına sahipsiniz.",
+    "openMatePlusBtn": "Mate+ Hub'ı Aç",
+    "freeTierTitle": "Standart Çalışma Alanı",
+    "freeTierBadge": "Ücretsiz Topluluk Planı",
+    "freeTierDesc": "Elektrik teknisyenleri ve öğrenciler için temel hesaplayıcılar.",
+    "freeForever": "/ süresiz",
+    "proTierTitle": "Mate+ Profesyonel Paketi",
+    "proTierBadge": "Tüm 12 Çözücü Dahil",
+    "proTierDesc": "Fizik simülasyonuna, kestirimci YZ'ye ve öncelikli desteğe tam erişim.",
+    "perMonth": "/ ay",
+    "faqTitle": "Sıkça Sorulan Sorular",
+    "faqSubtitle": "Mate+ aboneliği hakkında bilmeniz gereken her şey.",
+    "includedByDefault": "Varsayılan olarak dahil",
+    "specialPromotion": "Özel Promosyon",
+    "professionalChoice": "Profesyonellerin Seçimi",
+    "fullEngineeringSuite": "Tam Mühendislik Paketi",
+    "fullSuiteDesc": "12 YZ aracının tümüne ve dinamik çözücülere sınırsız erişim.",
+    "loginToSubscribe": "Abone Olmak İçin Giriş Yapın",
+    "capturingPayment": "Ödeme alınıyor ve plan etkinleştiriliyor...",
+    "freeFeatures": {
+        "f1": "Standart Ohm Kanunu ve DC Güç Hesaplayıcıları",
+        "f2": "Temel 3 Fazlı AC Güç ve Motor Akımı Tahmini",
+        "f3": "Topluluk forumunda okuma ve paylaşım erişimi",
+        "f4": "Referans Kütüphanesi standart veri tabloları",
+        "f5": "YZ Arıza Teşhis Asistanı",
+        "f6": "Hidrolik Akış ve Basınç Düşümü Simülatörü",
+        "f7": "Kestirimci makine arıza telemetrisi",
+        "f8": "Görsel parça tanıma (YZ Vision)"
+    },
+    "proFeatures": {
+        "p1": "YZ Arıza Teşhis Asistanı (Motorlar, Pompalar, Redüktörler)",
+        "p2": "Darcy-Weisbach Boru Akış Dinamiği Simülatörü",
+        "p3": "ISO 10816 Titreşim Şiddeti ve FFT Alarm Analizörü",
+        "p4": "Görsel Bilgisayarlı Görü ile Parça Tanıma",
+        "p5": "Hassas Şaft Hizalama ve Şim Hesaplayıcı",
+        "p6": "ISO 281 L10h Rulman Ömrü Modellemesi",
+        "p7": "Doğrulanmış mühendis rozeti ile öncelikli forum desteği",
+        "p8": "Denetime hazır yazdırılabilir / PDF mühendislik raporları"
+    },
+    "faq": {
+        "q1": "PayPal ile otomatik aktivasyon nasıl çalışır?",
+        "a1": "PayPal ödemesi başarıyla tamamlandığında hesabınız derhal Mate+ rolüne yükseltilir.",
+        "q2": "İstediğim zaman iptal edebilir miyim?",
+        "a2": "Evet, PayPal hesabınızdan veya profil ayarlarınızdan dilediğiniz zaman iptal edebilirsiniz.",
+        "q3": "Hesaplamalar endüstri standartlarına uygun mu?",
+        "a3": "Evet, ISO 10816, ISO 281, IEC 60364 ve Darcy-Weisbach standartlarına tam uygundur."
+    },
+    "notLoggedIn": {
+        "title": "Lütfen Giriş Yapın",
+        "description": "Plan satın almak veya yönetmek için giriş yapmalısınız.",
+        "loginButton": "Giriş Yap"
+    },
+    "manage": {
+        "title": "Mate+ Erişiminiz",
+        "description": "Aktif bir Mate+ üyeliğiniz bulunmaktadır.",
+        "oneTimePurchaseDescription": "Erişiminiz tek seferlik bir satın alımdır.",
+        "currentPlan": "Mevcut Plan",
+        "planName": "Mate+",
+        "status": "Durum",
+        "accessExpires": "Erişim Bitiş Tarihi",
+        "enjoyAccess": "Premium araçlarınızın keyfini çıkarın!"
+    },
+    "upgrade": {
+        "planName": "Mate+",
+        "planDescription": "Profesyonel mühendislik için gereken her şey.",
+        "oneMonthAccess": "1 aylık tam erişim için tek seferlik ödeme.",
+        "purchaseButton": "1 Aylık Erişim Al",
+        "month": "tek seferlik"
+    },
+    "features": [
+        "YZ Kestirimci Arıza Analizi",
+        "Bilgisayarlı Görü ile Parça Tanıma",
+        "Parça Barkod ve QR Tarayıcı",
+        "ISO 10816 Titreşim Şiddeti Analizörü",
+        "Hassas Şaft Hizalama Çözücüsü",
+        "Güç Faktörü ve Reaktif Güç Kompanzasyonu",
+        "21+ Hesaplayıcının tümüne sınırsız erişim",
+        "Reklamsız çalışma alanı",
+        "Toplulukta onaylı mühendis rozeti"
+    ],
+    "success": {
+        "title": "Ödeme Başarılı!",
+        "description": "Teşekkürler! Mate+ planınız aktif edildi.",
+        "detailsTitle": "Satın Alma Detayları",
+        "paymentTitle": "Ödeme Konusu",
+        "paymentId": "Ödeme ID",
+        "paymentDate": "Ödeme Tarihi",
+        "paymentTime": "Saat",
+        "amount": "Ödenen Tutar",
+        "featuresTitle": "Açılan Mate+ Özellikleri",
+        "loadingDetails": "Detaylar yükleniyor...",
+        "noDetails": "Ödeme detayları alınamadı."
+    },
+    "canceled": {
+        "title": "Ödeme İptal Edildi",
+        "description": "Ödeme işlemi iptal edildi. Hesabınızdan herhangi bir ücret alınmadı.",
+        "prompt": "Dilediğiniz zaman tekrar deneyebilirsiniz.",
+        "retryButton": "Tekrar Dene"
+    },
+    "wip": {
+        "title": "Özellik Geliştirme Aşamasında",
+        "description": "Ödeme sistemimizi tamamlamak üzereyiz."
+    }
+}

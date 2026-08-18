@@ -1,0 +1,101 @@
+{
+    "layout": {
+        "title": "Moderatoren-Panel",
+        "description": "Community-Inhalte und Benutzerinteraktionen moderieren.",
+        "accessDenied": "Zugriff verweigert",
+        "accessDeniedDescription": "Sie haben keine Berechtigung, diese Seite anzuzeigen. Bitte wenden Sie sich an einen Administrator.",
+        "goToDashboard": "Zum Dashboard",
+        "nav": {
+            "dashboard": "Dashboard",
+            "reports": "Inhaltsmeldungen",
+            "warnings": "Verwarnungen",
+            "actions": "Aktionen"
+        }
+    },
+    "dashboard": {
+        "pendingReports": "Ausstehende Meldungen",
+        "pendingReportsDesc": "Zur Überprüfung anstehende Meldungen.",
+        "recentWarnings": "Kürzliche Verwarnungen",
+        "recentWarningsDesc": "In den letzten 7 Tagen ausgesprochene Verwarnungen.",
+        "welcome": {
+            "title": "Willkommen im Moderatoren-Panel",
+            "description": "Dies ist Ihre Zentrale für die Community-Moderation.",
+            "reportsLink": "Meldungen zu Themen und Kommentaren überprüfen.",
+            "warningsLink": "Verlauf aller erteilten Verwarnungen ansehen."
+        }
+    },
+    "reports": {
+        "title": "Gemeldete Inhalte",
+        "description": "Von Benutzern gemeldete Forenbeiträge und Kommentare prüfen.",
+        "deletedUser": "Gelöschter Benutzer",
+        "unknownUser": "Unbekannter Benutzer",
+        "table": {
+            "content": "Inhalt",
+            "type": "Typ",
+            "reason": "Grund",
+            "reporter": "Gemeldet von",
+            "date": "Datum",
+            "status": "Status"
+        },
+        "actions": {
+            "title": "Aktionen",
+            "viewContent": "Inhalt ansehen",
+            "resolve": "Als gelöst markieren"
+        },
+        "noReports": "Keine ausstehenden oder gelösten Meldungen gefunden.",
+        "errorLoadingTitle": "Fehler beim Laden der Meldungen",
+        "errorLoadingDescription": "Meldungen konnten nicht geladen werden.",
+        "toast": {
+            "resolveSuccessTitle": "Meldung gelöst",
+            "resolveSuccessDescription": "Die Meldung wurde als gelöst markiert.",
+            "resolveErrorTitle": "Fehler beim Lösen der Meldung"
+        }
+    },
+    "warnings": {
+        "title": "Verwarnungsverlauf",
+        "description": "Protokoll aller durch das Moderatorenteam ausgesprochenen Verwarnungen.",
+        "unknownUser": "Unbekannter Benutzer",
+        "noWarnings": "Dieser Benutzer hat bisher keine Verwarnungen erhalten.",
+        "noUsers": "Keine Benutzer gefunden.",
+        "viewButton": "Verwarnungen ansehen",
+        "userTable": {
+            "user": "Benutzer",
+            "email": "E-Mail",
+            "role": "Rolle"
+        },
+        "dialog": {
+            "title": "Verwarnungen für {{name}}",
+            "description": "Verwarnungen für diesen Benutzer prüfen oder verwalten."
+        },
+        "table": {
+            "user": "Verwarnter Benutzer",
+            "moderator": "Erteilt von",
+            "reason": "Grund",
+            "date": "Datum",
+            "relatedContent": "Zugehöriger Inhalt",
+            "issuedBy": "Erteilt von",
+            "status": "Status"
+        },
+        "statuses": {
+            "active": "Aktiv",
+            "forgiven": "Begnadigt"
+        },
+        "viewContent": "Ansehen",
+        "issueNew": "Neue Verwarnung erteilen",
+        "close": "Schließen",
+        "forgive": "Verwarnung aufheben",
+        "remove": "Verwarnung löschen",
+        "removeDialog": {
+            "title": "Sind Sie sicher?",
+            "description": "Dies wird die Verwarnung dauerhaft löschen.",
+            "cancel": "Abbrechen",
+            "confirm": "Ja, Verwarnung löschen"
+        },
+        "toast": {
+            "forgiveSuccessTitle": "Verwarnung aufgehoben",
+            "forgiveSuccessDescription": "Der Verwarnungsstatus wurde aktualisiert.",
+            "removeSuccessTitle": "Verwarnung gelöscht",
+            "removeSuccessDescription": "Die Verwarnung wurde dauerhaft gelöscht."
+        }
+    }
+}

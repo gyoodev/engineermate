@@ -1,0 +1,29 @@
+{
+    "title": "机械维护与选型工具",
+    "description": "用于工厂可靠性、机械选型计算及设备资产管理的核心工程实用程序集。",
+    "beltAndPulley": "皮带与带轮传动速比",
+    "beltAndPulleyDesc": "计算从动转速（RPM）、速比、中心距以及扭矩传递。",
+    "pumpFlowAndEfficiency": "离心泵性能与效率分析",
+    "pumpFlowAndEfficiencyDesc": "分析泵扬程、流量、水力效率及功率曲线。",
+    "bearingLife": "ISO 281 轴承额定寿命计算",
+    "bearingLifeDesc": "根据动态额定负荷和转速估算额定 L10h 轴承寿命。",
+    "motorRPMCalculator": "电动机同步转速计算器",
+    "motorRPMCalculatorDesc": "根据供电频率与极对数确定同步转速及运行转差率百分比。",
+    "torqueConverter": "扭矩与机械功率换算器",
+    "torqueConverterDesc": "在 Nm、ft-lb、in-lb 之间转换，并求解机械输出功率（kW/HP）。",
+    "beltLengthCalculator": "三角带与同步带长度计算",
+    "beltLengthCalculatorDesc": "计算双带轮传动的节线长度、包角及轴中心距。",
+    "thermalExpansion": "热膨胀与间隙计算",
+    "thermalExpansionDesc": "计算轴类与管道在工作温度下的线性热膨胀量。",
+    "equipmentDatabase": "工厂资产与设备档案库",
+    "equipmentDatabaseDesc": "检索、记录与管理车间机械设备的铭牌参数与维护手册。",
+    "categories": {
+        "all": "全部工具",
+        "mechanical": "机械工程",
+        "fluids": "流体与泵系统",
+        "assets": "资产与数据库"
+    },
+    "searchPlaceholder": "搜索维护工具、离心泵、轴承计算...",
+    "launchTool": "启动工具",
+    "noToolsFound": "未找到相关维护工具"
+}

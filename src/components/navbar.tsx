@@ -49,7 +49,7 @@ import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/fireb
 import { signOut } from 'firebase/auth';
 import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation, useLanguage } from '@/hooks/use-translation';
+import { useTranslation, useLanguage, SUPPORTED_LANGUAGES } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 
 function AppLogo() {
@@ -75,6 +75,8 @@ export function Navbar({ settings }: { settings?: any }) {
   const { lang, setLanguage } = useLanguage();
   const { t } = useTranslation('common');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const currentLang = SUPPORTED_LANGUAGES.find((l) => l.code === lang) || SUPPORTED_LANGUAGES[0];
 
   const userProfileRef = useMemoFirebase(
     () => (user && firestore ? doc(firestore, 'users', user.uid) : null),
@@ -103,15 +105,6 @@ export function Navbar({ settings }: { settings?: any }) {
         description: error.message || 'Failed to sign out.',
       });
     }
-  };
-
-  const handleToggleLanguage = () => {
-    const next = lang === 'en' ? 'bg' : 'en';
-    setLanguage(next);
-    toast({
-      title: next === 'en' ? 'Language: English' : 'Език: Български',
-      description: next === 'en' ? 'Switched to English interface.' : 'Превключихте на български език.',
-    });
   };
 
   const siteName = settings?.siteName || 'EngineerMate';
@@ -280,17 +273,49 @@ export function Navbar({ settings }: { settings?: any }) {
 
         {/* 3. Right: Language Switcher, User Menu & Mobile Trigger */}
         <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-          {/* Language Switcher Pill */}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleToggleLanguage}
-            className="h-8 px-2.5 text-xs rounded-full gap-1.5 bg-card/80 border-border/80 hover:bg-muted font-semibold shadow-sm"
-            title={lang === 'en' ? 'Превключи на Български' : 'Switch to English'}
-          >
-            <Globe className="w-3.5 h-3.5 text-primary" />
-            <span>{lang === 'en' ? '🇬🇧 EN' : '🇧🇬 BG'}</span>
-          </Button>
+          {/* Language Switcher Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-8 px-2.5 text-xs rounded-full gap-1.5 bg-card/80 border-border/80 hover:bg-muted font-semibold shadow-sm"
+                title="Change language / Смяна на език"
+              >
+                <Globe className="w-3.5 h-3.5 text-primary flex-shrink-0" />
+                <span>{currentLang.flag} {currentLang.code.toUpperCase()}</span>
+                <ChevronDown className="w-3 h-3 opacity-60 ml-0.5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-48 p-1 glass-card max-h-80 overflow-y-auto">
+              <DropdownMenuLabel className="text-[10px] uppercase font-mono text-muted-foreground px-2 py-1">
+                {t('nav.selectLanguage') || 'Select Language'}
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {SUPPORTED_LANGUAGES.map((l) => (
+                <DropdownMenuItem
+                  key={l.code}
+                  onClick={() => {
+                    setLanguage(l.code);
+                    toast({
+                      title: `${l.flag} ${l.nativeName}`,
+                      description: `Interface switched to ${l.name}.`,
+                    });
+                  }}
+                  className={cn(
+                    "cursor-pointer text-xs flex items-center justify-between py-1.5 px-2 rounded-md",
+                    lang === l.code && "bg-primary/15 font-bold text-primary"
+                  )}
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="text-sm">{l.flag}</span>
+                    <span>{l.nativeName}</span>
+                  </span>
+                  {lang === l.code && <span className="text-xs text-primary font-bold">✓</span>}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           {/* User Profile Dropdown or Auth Buttons */}
           {user ? (
@@ -579,15 +604,45 @@ export function Navbar({ settings }: { settings?: any }) {
 
               {/* Bottom Mobile Footer */}
               <div className="p-4 border-t bg-card/40 space-y-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleToggleLanguage}
-                  className="w-full text-xs h-9 justify-center gap-2 font-semibold"
-                >
-                  <Globe className="w-3.5 h-3.5 text-primary" />
-                  <span>{lang === 'en' ? '🇬🇧 English' : '🇧🇬 Български'}</span>
-                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full text-xs h-9 justify-between px-3 gap-2 font-semibold"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Globe className="w-3.5 h-3.5 text-primary" />
+                        <span>{currentLang.flag} {currentLang.nativeName}</span>
+                      </span>
+                      <ChevronDown className="w-3.5 h-3.5 opacity-60" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="center" className="w-56 p-1 glass-card max-h-72 overflow-y-auto">
+                    {SUPPORTED_LANGUAGES.map((l) => (
+                      <DropdownMenuItem
+                        key={l.code}
+                        onClick={() => {
+                          setLanguage(l.code);
+                          toast({
+                            title: `${l.flag} ${l.nativeName}`,
+                            description: `Interface switched to ${l.name}.`,
+                          });
+                        }}
+                        className={cn(
+                          "cursor-pointer text-xs flex items-center justify-between py-2 px-2.5 rounded-md",
+                          lang === l.code && "bg-primary/15 font-bold text-primary"
+                        )}
+                      >
+                        <span className="flex items-center gap-2">
+                          <span className="text-base">{l.flag}</span>
+                          <span>{l.nativeName}</span>
+                        </span>
+                        {lang === l.code && <span className="text-xs text-primary font-bold">✓</span>}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
 
                 {user && (
                   <Button

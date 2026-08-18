@@ -1,0 +1,161 @@
+{
+    "title": "Mate+ Premium Mühendislik Araçları",
+    "description": "12 gerçek zamanlı simülatör, yapay zeka arıza teşhis motorları ve hassas fizik çözücülerinden oluşan kapsamlı paket.",
+    "notSubscribedTitle": "Bu bir Mate+ Premium Özelliğidir",
+    "notSubscribedDescription": "Bu araç sadece Mate+ abonelerine özeldir.",
+    "upgradeButton": "Mate+'a Yükselt",
+    "searchPlaceholder": "Araçları, simülatörleri, ISO standartlarını arayın...",
+    "unlockedBadge": "Açık",
+    "lockedBadge": "Mate+ Premium",
+    "launchTool": "Aracı Başlat",
+    "upgradeToUnlock": "Kilidi Açmak İçin Yükselt",
+    "categories": {
+        "all": "Tüm Araçlar",
+        "ai": "YZ ve Teşhis",
+        "mechanical": "Mekanik",
+        "electrical": "Elektrik",
+        "fluid": "Hidrolik ve Akışkanlar"
+    },
+    "tools": {
+        "ai-copilot": {
+            "title": "YZ Mühendislik Arıza Teşhis Asistanı",
+            "description": "Çok parametreli makine arıza modu olasılık hesabı, kritiklik derecelendirmesi ve otomatik onarım SOP'leri."
+        },
+        "hydraulic-simulator": {
+            "title": "Hidrolik ve Boru Akış Dinamiği Simülatörü",
+            "description": "Gerçek zamanlı Darcy-Weisbach sürtünme çözücüsü, Reynolds rejimi, basınç kaybı ve pompa gücü boyutlandırma."
+        },
+        "predictive-maintenance": {
+            "title": "Kestirimci Arıza Analizi",
+            "description": "Sensör telemetrisini analiz etmek ve bakım aralıklarını tahmin etmek için makine öğreniminden yararlanın."
+        },
+        "part-recognizer": {
+            "title": "YZ ile Parça ve Komponent Tanıma",
+            "description": "Üretici özelliklerini ve malzeme türlerini otomatik olarak belirlemek için makine parçalarının fotoğraflarını yükleyin.",
+            "premiumFeature": {
+                "title": "Bu bir Mate+ Premium Özelliğidir",
+                "description": "Bu araç sadece Mate+ abonelerine özeldir.",
+                "upgradeButton": "Mate+'a Yükselt"
+            },
+            "input": {
+                "imageLabel": "Parça Fotoğrafı",
+                "uploadInstruction": "Yüklemek için tıklayın veya bir resmi sürükleyip bırakın.",
+                "descriptionLabel": "Ek Notlar (İsteğe bağlı)",
+                "descriptionPlaceholder": "örn. 'Bu parça tıkırtı sesi çıkarıyor' veya '2005 model konveyörden'",
+                "recognizeButton": "Parçayı Tanı",
+                "recognizingButton": "Tanımlanıyor..."
+            },
+            "results": {
+                "title": "Tanıma Sonucu",
+                "loading": "Görüntü yapay zeka ile analiz ediliyor...",
+                "errorTitle": "Tanıma Başarısız",
+                "partName": "Parça Adı / Modeli",
+                "materials": "Olası Malzemeler",
+                "description": "Açıklama ve Uygulama Alanı",
+                "manufacturerUrl": "Üretici Web Sitesi",
+                "visitManufacturer": "Üreticiyi Ziyaret Et",
+                "productUrl": "Ürün Veri Sayfası URL",
+                "viewProductPage": "Ürün Sayfasını Görüntüle",
+                "noResults": "Henüz sonuç yok. Bir resim yükleyin ve 'Parçayı Tanı' butonuna tıklayın."
+            },
+            "toast": {
+                "noImage": {
+                    "title": "Resim Seçilmedi",
+                    "description": "Lütfen tanıma işleminden önce bir fotoğraf yükleyin."
+                },
+                "error": {
+                    "title": "Tanıma Başarısız",
+                    "description": "Parça tanıma sırasında beklenmeyen bir hata oluştu."
+                }
+            }
+        },
+        "barcode-scanner": {
+            "title": "Parça Barkod ve QR Kod Tarayıcı",
+            "description": "Barkodları tarayarak üretici ayrıntılarını, veri sayfalarını ve malzeme özelliklerini anında alın.",
+            "premiumFeature": {
+                "title": "Bu bir Mate+ Premium Özelliğidir",
+                "description": "Bu araç sadece Mate+ abonelerine özeldir.",
+                "upgradeButton": "Mate+'a Yükselt"
+            },
+            "toast": {
+                "cameraError": {
+                    "title": "Kamera Erişimi Reddedildi",
+                    "description": "Tarayıcıyı kullanmak için lütfen kamera izinlerini etkinleştirin."
+                },
+                "scanSuccess": {
+                    "title": "Parça Tanımlandı",
+                    "description": "Parça ID: {{partId}} için bilgi bulundu."
+                }
+            },
+            "scanner": {
+                "title": "Tarayıcı",
+                "liveScanTab": "Canlı Kamera",
+                "uploadTab": "Resim Yükle",
+                "requestingPermission": "Kamera izni isteniyor...",
+                "permissionDenied": "Kamera erişimi reddedildi. Canlı tarayıcıyı kullanmak için tarayıcı ayarlarından izin verin.",
+                "scanningButton": "Taranıyor...",
+                "scanButton": "Barkodu Tara",
+                "uploadInstruction": "Barkod resmi yüklemek için tıklayın.",
+                "chooseImageButton": "Resim Seç",
+                "rescanButton": "Yeniden Tara"
+            },
+            "results": {
+                "title": "Tarama Sonucu",
+                "partId": "Parça ID / Kod",
+                "manufacturer": "Üretici",
+                "materialInfo": "Malzeme Bilgisi",
+                "description": "Açıklama",
+                "scanning": "Parça veritabanı taranıyor...",
+                "noScan": "Henüz tarama sonucu yok."
+            }
+        },
+        "vibration-analysis": {
+            "title": "ISO 10816 Titreşim Şiddeti Analizörü",
+            "description": "Motorlar, pompalar ve fanlar için mekanik titreşim hızını (RMS mm/s) ISO alarm sınırlarına göre sınıflandırın."
+        },
+        "shaft-alignment": {
+            "title": "Hassas Şaft Hizalama ve Şim Çözücü",
+            "description": "Erken rulman aşınmasını önlemek için akuple edilmiş şaftlar için radyal ve eksenel şim düzeltmelerini hesaplayın."
+        },
+        "harmonic-distortion": {
+            "title": "IEEE 519 Toplam Harmonik Bozulma (THD)",
+            "description": "Gerilim ve akım harmonik spektrumundan THD-V ve THD-I değerlerini hesaplayın."
+        },
+        "cable-thermal-derating": {
+            "title": "IEC 60364 Termal Kablo Düzeltme Matrisi",
+            "description": "Ortam sıcaklığı ve kanal demetleme koşullarına göre kablo akım taşıma kapasitesini simüle edin."
+        },
+        "bearing-life": {
+            "title": "ISO 281 Rulman Ömrü Hesabı (L10h)",
+            "description": "Dinamik yük ve devir sayısına göre bilyalı ve makaralı rulmanlar için nominal yorulma ömrünü tahmin edin."
+        },
+        "belt-pulley-speed": {
+            "title": "Kasnak ve Kayış İletim Hızı",
+            "description": "Çıkış devrini, eksen mesafesini, hatve çizgisi hızını ve tork oranını çözün."
+        },
+        "power-factor": {
+            "title": "Güç Faktörü Düzeltme ve Kompanzasyon",
+            "description": "cos φ değerini optimize etmek ve reaktif cezalardan kaçınmak için gerekli kVAR kondansatör gücünü hesaplayın."
+        },
+        "thermal-expansion": {
+            "title": "Termal Doğrusal Genleşme ve Boşluk",
+            "description": "Farklı endüstriyel sıcaklık gradyanlarında şaft uzamasını ve genleşme döngüsü gereksinimlerini hesaplayın."
+        },
+        "cable-sizing": {
+            "title": "Kablo Boyutlandırma ve Akım Kapasitesi",
+            "description": "Çalışma yükü ve izin verilen gerilim düşümüne göre uygun iletken kesitini belirleyin."
+        },
+        "pump-flow": {
+            "title": "Santrifüj Pompa Çalışma Eğrileri",
+            "description": "Pompa performans eğrilerini, hidrolik güç çıkışını (kW/HP) ve toplam dinamik basma yüksekliğini (TDH) analiz edin."
+        }
+    },
+    "premiumFeature": {
+        "title": "Bu bir Mate+ Premium Özelliğidir",
+        "description": "Bu araç sadece Mate+ abonelerine özeldir.",
+        "upgradeButton": "Mate+'a Yükselt"
+    },
+    "equipmentData": "Ekipman Verileri",
+    "componentType": "Komponent Türü",
+    "runtimeHours": "Çalışma Saati"
+}

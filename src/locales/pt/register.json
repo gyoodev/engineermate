@@ -1,0 +1,68 @@
+{
+    "title": "Criar uma Conta",
+    "description": "Junte-se ao EngineerMate para aceder a ferramentas avançadas e a uma comunidade de especialistas.",
+    "fullName": "Nome Completo",
+    "email": "E-mail",
+    "password": "Palavra-passe",
+    "confirmPassword": "Confirmar Palavra-passe",
+    "workplace": "Empresa / Local de Trabalho (Opcional)",
+    "workplacePlaceholder": "ex. ACME Industries",
+    "jobType": "Função Profissional",
+    "jobTypePlaceholder": "Selecione a sua função principal",
+    "jobTypes": {
+        "ElectricalEngineer": "Engenheiro Eletrotécnico",
+        "MaintenanceEngineer": "Engenheiro de Manutenção",
+        "AutomationEngineer": "Engenheiro de Automação",
+        "ControlSystemsEngineer": "Engenheiro de Sistemas de Controlo",
+        "ProjectEngineer": "Engenheiro de Projetos",
+        "FieldServiceEngineer": "Técnico de Assistência Técnica",
+        "MaintenanceTechnician": "Técnico de Manutenção",
+        "Other": "Outro"
+    },
+    "areaOfExpertise": "Área de Especialização",
+    "areaOfExpertisePlaceholder": "Selecione a sua especialidade",
+    "areas": {
+        "Automation": "Automação",
+        "PowerSystems": "Sistemas de Energia",
+        "ControlSystems": "Sistemas de Controlo",
+        "PLCProgramming": "Programação de PLC",
+        "Robotics": "Robótica",
+        "MaintenanceAndRepair": "Manutenção e Reparação",
+        "IndustrialMachinery": "Máquinas Industriais",
+        "Other": "Outro"
+    },
+    "yearsOfExperience": "Anos de Experiência (Opcional)",
+    "country": "País",
+    "countryPlaceholder": "Selecione o seu país",
+    "countrySearchPlaceholder": "Pesquisar país...",
+    "countryNoResult": "Nenhum país encontrado.",
+    "iAgreeToThe": "Concordo com os",
+    "termsOfUse": "Termos de Uso",
+    "and": "e com a",
+    "privacyPolicy": "Política de Privacidade",
+    "createAccount": "Criar Conta",
+    "alreadyHaveAccount": "Já tem uma conta?",
+    "signIn": "Entrar",
+    "formErrors": {
+        "nameRequired": "O nome é obrigatório.",
+        "emailInvalid": "Por favor, introduza um e-mail válido.",
+        "passwordLength": "A palavra-passe deve ter pelo menos 8 caracteres.",
+        "passwordsMismatch": "As palavras-passe não coincidem.",
+        "jobTypeRequired": "Selecione a sua função profissional.",
+        "areaRequired": "Selecione a sua área de especialização.",
+        "countryRequired": "Selecione o seu país.",
+        "experiencePositive": "Os anos de experiência devem ser um número positivo.",
+        "acceptTermsRequired": "Deve aceitar os termos e a política de privacidade."
+    },
+    "toast": {
+        "successTitle": "Conta Criada",
+        "successDescription": "Bem-vindo ao EngineerMate! Já pode iniciar sessão.",
+        "errorTitle": "Falha no Registo",
+        "errorDescription": "Ocorreu um erro inesperado. Por favor, tente novamente."
+    },
+    "passwordStrength": {
+        "weak": "Fraca",
+        "medium": "Média",
+        "strong": "Forte"
+    }
+}

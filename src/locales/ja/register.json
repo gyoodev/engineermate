@@ -1,0 +1,68 @@
+{
+    "title": "アカウント作成",
+    "description": "EngineerMate に参加して、高度な計算ツールと専門家コミュニティを活用しましょう。",
+    "fullName": "氏名",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "confirmPassword": "パスワード（確認）",
+    "workplace": "勤務先 / 企業名（任意）",
+    "workplacePlaceholder": "例：〇〇重工株式会社",
+    "jobType": "職種・役職",
+    "jobTypePlaceholder": "主な職種を選択してください",
+    "jobTypes": {
+        "ElectricalEngineer": "電気エンジニア",
+        "MaintenanceEngineer": "保全エンジニア",
+        "AutomationEngineer": "自動化 / FAエンジニア",
+        "ControlSystemsEngineer": "制御システムエンジニア",
+        "ProjectEngineer": "プロジェクトエンジニア",
+        "FieldServiceEngineer": "フィールドサービスエンジニア",
+        "MaintenanceTechnician": "保全技術者",
+        "Other": "その他"
+    },
+    "areaOfExpertise": "専門分野",
+    "areaOfExpertisePlaceholder": "主な専門分野を選択してください",
+    "areas": {
+        "Automation": "オートメーション / FA",
+        "PowerSystems": "電力・受配電設備",
+        "ControlSystems": "制御システム",
+        "PLCProgramming": "PLC プログラミング",
+        "Robotics": "産業用ロボット",
+        "MaintenanceAndRepair": "保全・修理",
+        "IndustrialMachinery": "産業機械",
+        "Other": "その他"
+    },
+    "yearsOfExperience": "実務経験年数（任意）",
+    "country": "国・地域",
+    "countryPlaceholder": "国を選択してください",
+    "countrySearchPlaceholder": "国を検索...",
+    "countryNoResult": "該当する国が見つかりません。",
+    "iAgreeToThe": "私は",
+    "termsOfUse": "利用規約",
+    "and": "および",
+    "privacyPolicy": "プライバシーポリシー",
+    "createAccount": "アカウントを作成",
+    "alreadyHaveAccount": "すでにアカウントをお持ちですか？",
+    "signIn": "ログイン",
+    "formErrors": {
+        "nameRequired": "氏名は必須です。",
+        "emailInvalid": "有効なメールアドレスを入力してください。",
+        "passwordLength": "パスワードは8文字以上である必要があります。",
+        "passwordsMismatch": "パスワードが一致しません。",
+        "jobTypeRequired": "職種を選択してください。",
+        "areaRequired": "専門分野を選択してください。",
+        "countryRequired": "国を選択してください。",
+        "experiencePositive": "経験年数は正の数値を入力してください。",
+        "acceptTermsRequired": "利用規約およびプライバシーポリシーへの同意が必要です。"
+    },
+    "toast": {
+        "successTitle": "アカウント作成完了",
+        "successDescription": "EngineerMate へようこそ！ログインしてください。",
+        "errorTitle": "登録に失敗しました",
+        "errorDescription": "予期しないエラーが発生しました。もう一度お試しください。"
+    },
+    "passwordStrength": {
+        "weak": "弱い",
+        "medium": "中程度",
+        "strong": "強力"
+    }
+}

@@ -1,0 +1,110 @@
+{
+    "title": "Database Macchinari e Impianti",
+    "description": "Gestisci e monitora tutti i tuoi impianti, i piani di manutenzione e i ricambi critici in un unico posto.",
+    "loginRequired": {
+        "title": "Accesso Richiesto",
+        "description": "È necessario effettuare l'accesso per gestire il database impianti.",
+        "loginButton": "Vai al Login"
+    },
+    "allEquipment": "Tutti gli Impianti",
+    "allEquipmentDescription": "Elenco completo delle macchine e degli impianti registrati nel database.",
+    "scanQr": "Scansiona QR/Codice a Barre",
+    "generateReport": "Genera Report",
+    "addEquipment": "Aggiungi Impianto",
+    "details": "Dettagli",
+    "table": {
+        "name": "Nome Impianto",
+        "type": "Tipologia",
+        "manufacturer": "Costruttore",
+        "model": "Modello",
+        "actions": "Azioni"
+    },
+    "noEquipment": {
+        "title": "Nessun Impianto Trovato",
+        "description": "Inizia aggiungendo il tuo primo macchinario al database."
+    },
+    "form": {
+        "editTitle": "Modifica Impianto",
+        "addTitle": "Aggiungi Nuovo Impianto",
+        "description": "Inserisci i dati tecnici del macchinario. Solo il nome è obbligatorio.",
+        "name": "Nome del Macchinario",
+        "type": "Tipo di Impianto",
+        "typePlaceholder": "es. Pompa, Motore Asincrono, Inverter VFD",
+        "manufacturer": "Costruttore",
+        "manufacturerPlaceholder": "es. Siemens, ABB, Danfoss, SKF",
+        "model": "Numero Modello",
+        "serialNumber": "Numero di Matricola",
+        "location": "Ubicazione / Linea",
+        "locationPlaceholder": "es. Linea di Produzione 3",
+        "maintenancePeriods": "Intervalli di Manutenzione",
+        "maintenancePeriodsPlaceholder": "es. 'Ingrassaggio cuscinetti ogni 6 mesi'",
+        "lubricants": "Lubrificanti e Oli",
+        "lubricantsPlaceholder": "es. 'Olio idraulico ISO VG 46'",
+        "maintenanceParts": "Ricambi di Consumo Ordinari",
+        "maintenancePartsPlaceholder": "es. 'Cartuccia filtro P/N 12345'",
+        "criticalParts": "Ricambi Critici di Scorta",
+        "criticalPartsPlaceholder": "es. 'Teleruttore principale P/N 67890'",
+        "addButton": "Aggiungi Impianto",
+        "saveButton": "Salva Modifiche",
+        "toast": {
+            "addSuccess": "Impianto Aggiunto",
+            "addSuccessDescription": "Il nuovo macchinario è stato salvato nel database.",
+            "updateSuccess": "Impianto Aggiornato",
+            "updateSuccessDescription": "I dati dell'impianto sono stati aggiornati con successo.",
+            "deleteSuccess": "Impianto Eliminato",
+            "deleteSuccessDescription": "L'impianto è stato rimosso dal database.",
+            "error": "Si è verificato un errore"
+        }
+    },
+    "detailsDialog": {
+        "maintenanceAlerts": "Attiva promemoria di manutenzione per questo elemento",
+        "delete": "Elimina",
+        "edit": "Modifica"
+    },
+    "barcodeScanner": {
+        "title": "Scansione Codice a Barre / QR",
+        "videoError": "Errore di accesso alla fotocamera:",
+        "scanning": "Scansione in corso...",
+        "simulateScan": "Simula Scansione",
+        "toast": {
+            "cameraError": {
+                "title": "Accesso Fotocamera Negato",
+                "description": "Abilita i permessi della fotocamera nelle impostazioni del browser."
+            },
+            "scanSuccess": {
+                "title": "Componente Trovato",
+                "description": "Informazioni trovate per il codice: {{partId}}."
+            }
+        },
+        "scanner": {
+            "title": "Scanner",
+            "liveScanTab": "Fotocamera Live",
+            "uploadTab": "Carica Immagine",
+            "requestingPermission": "Richiesta permessi fotocamera...",
+            "permissionDenied": "Permesso fotocamera negato. Abilitalo nelle impostazioni del browser.",
+            "scanningButton": "Scansione in corso...",
+            "scanButton": "Scansiona Codice",
+            "uploadInstruction": "Fai clic per caricare un'immagine del codice a barre.",
+            "chooseImageButton": "Scegli Immagine",
+            "rescanButton": "Scansiona di Nuovo"
+        },
+        "results": {
+            "title": "Risultato Scansione",
+            "partId": "Codice Componente",
+            "manufacturer": "Costruttore",
+            "materialInfo": "Dati Materiale",
+            "description": "Descrizione",
+            "scanning": "Ricerca informazioni componente...",
+            "noScan": "Nessun risultato disponibile."
+        }
+    },
+    "reports": {
+        "json": "Esporta in JSON",
+        "csv": "Esporta in CSV",
+        "excel": "Esporta in Excel (XLSX)",
+        "pdf": "Esporta in PDF",
+        "comingSoon": "Funzionalità in Arrivo",
+        "comingSoonDescription": "L'esportazione in Excel sarà disponibile in un aggiornamento futuro.",
+        "comingSoonPdf": "L'esportazione PDF sarà presto disponibile."
+    }
+}

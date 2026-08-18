@@ -1,0 +1,469 @@
+{
+    "layout": {
+        "adminPanel": "Yönetici Paneli",
+        "moderatorPanel": "Moderatör Paneli",
+        "adminPanelDescription": "Tüm platform için kullanıcıları, içerikleri ve ayarları yönetin.",
+        "moderatorPanelDescription": "Topluluk içeriğini ve kullanıcı bildirimlerini denetleyin.",
+        "accessDenied": "Erişim Reddedildi",
+        "accessDeniedDescription": "Bu sayfayı görüntüleme yetkiniz yok.",
+        "goToDashboard": "Kontrol Paneline Git",
+        "nav": {
+            "overview": "Genel Bakış",
+            "users": "Kullanıcılar",
+            "community": "Topluluk",
+            "content": "İçerik",
+            "settings": "Ayarlar",
+            "tools": "Araçlar",
+            "payments": "Ödemeler",
+            "subscriptions": "Abonelikler",
+            "requests": "Talepler",
+            "actions": "İşlemler"
+        }
+    },
+    "overview": {
+        "permissionDenied": "Yetki Reddedildi",
+        "permissionDeniedDescription": "Bu sayfayı görüntülemek için yönetici olmalısınız.",
+        "activeUsers": "Çevrimiçi Aktif Kullanıcılar",
+        "activeUsersDescription": "Son 5 dakikada aktif olan kullanıcılar.",
+        "welcome": "Hoş Geldiniz, {{name}}!",
+        "hubDescription": "EngineerMate yönetim merkezine hoş geldiniz.",
+        "hubNav": {
+            "users": "Kullanıcı rollerini yönetin ve uyarılar verin.",
+            "community": "Forum kategorilerini ve konuları denetleyin.",
+            "content": "Referans Kütüphanesi makalelerini yönetin.",
+            "requests": "Kullanıcılardan gelen içerik taleplerini inceleyin.",
+            "settings": "Genel site ayarlarını ve fiyatlandırmayı yapılandırın.",
+            "tools": "Yönetici araçlarına ve çözücü ayarlarına erişin.",
+            "payments": "Ödeme geçmişini görüntüleyin ve manuel kayıt ekleyin."
+        }
+    },
+    "requests": {
+        "title": "Bilgi Talepleri",
+        "description": "Kullanıcıların kütüphane için ilettiği talepleri yönetin.",
+        "table": {
+            "topic": "Konu",
+            "user": "Kullanıcı",
+            "date": "Tarih",
+            "status": "Durum"
+        },
+        "noRequests": "Henüz bilgi talebi gönderilmedi.",
+        "actions": {
+            "view": "Detayları Gör",
+            "resolve": "Çözüldü Olarak İşaretle",
+            "reject": "Reddet"
+        },
+        "dialog": {
+            "title": "Talep Detayları",
+            "topic": "Talep Edilen Konu",
+            "description": "Tam Açıklama"
+        },
+        "toast": {
+            "statusUpdated": "Talep durumu güncellendi."
+        },
+        "statuses": {
+            "pending": "Beklemede",
+            "resolved": "Çözüldü",
+            "rejected": "Reddedildi"
+        }
+    },
+    "community": {
+        "categories": "Kategoriler",
+        "threads": "Konular",
+        "reports": {
+            "tabTitle": "Bildirimler",
+            "title": "Bildirilen İçerikler",
+            "description": "Kullanıcı şikayetlerini inceleyin ve çözüme kavuşturun.",
+            "table": {
+                "content": "İçerik",
+                "type": "Tür",
+                "reason": "Neden",
+                "reporter": "Bildiren",
+                "date": "Tarih",
+                "status": "Durum"
+            },
+            "actions": {
+                "viewContent": "İçeriği Gör",
+                "resolve": "Çözüldü İşaretle"
+            },
+            "noReports": "Bekleyen bildirim bulunamadı.",
+            "errorLoadingTitle": "Bildirimler Yüklenemedi",
+            "errorLoadingDescription": "Bildirim verileri alınamadı."
+        },
+        "manageCategories": "Kategorileri Yönet",
+        "manageCategoriesDesc": "Forum kategorilerini ekleyin, düzenleyin veya silin.",
+        "newCategory": "Yeni Kategori",
+        "newCategoryTitle": "Yeni Kategori Oluştur",
+        "newCategoryDesc": "Kategoriler teknik tartışmaları düzenler.",
+        "formErrors": {
+            "nameLength": "İsim en az 2 karakter olmalıdır.",
+            "descriptionLength": "Açıklama en az 10 karakter olmalıdır."
+        },
+        "categoryName": "Kategori Adı",
+        "categoryNamePlaceholder": "örn. Motorlar ve Sürücüler",
+        "categoryDescription": "Kategori Açıklaması",
+        "categoryDescriptionPlaceholder": "AC/DC motorlar ve VFD sürücüler hakkında konular...",
+        "parentCategory": "Üst Kategori (İsteğe bağlı)",
+        "parentCategoryPlaceholder": "Üst kategori seçin",
+        "noneParentCategory": "Yok (Ana Kategori)",
+        "createCategory": "Kategori Oluştur",
+        "toast": {
+            "category": {
+                "successTitle": "Kategori Oluşturuldu",
+                "successDescription": "Yeni kategori başarıyla eklendi.",
+                "errorTitle": "Kategori Oluşturulamadı",
+                "errorDescription": "Beklenmeyen bir hata oluştu."
+            },
+            "thread": {
+                "deleteSuccessTitle": "Konu Silindi",
+                "deleteSuccessDescription": "Konu forumdan kaldırıldı.",
+                "deleteErrorTitle": "Konu Silinemedi",
+                "deleteErrorDescription": "Konu silinirken bir hata oluştu."
+            },
+            "report": {
+                "resolveSuccessTitle": "Bildirim Çözüldü",
+                "resolveSuccessDescription": "Bildirim çözüldü olarak işaretlendi.",
+                "resolveErrorTitle": "Bildirim Çözülemedi"
+            }
+        },
+        "edit": "Düzenle",
+        "delete": "Sil",
+        "noSubcategories": "Bu bölümde alt kategori yok.",
+        "deletedUser": "Silinmiş Kullanıcı",
+        "unknownUser": "Bilinmeyen Kullanıcı",
+        "totalThreads": "konu",
+        "deleteAllThreads": "Tüm Konuları Sil",
+        "deleteAllConfirmTitle": "Topluluktaki TÜM konular silinsin mi?",
+        "deleteAllConfirmDesc": "Bu işlem kalıcıdır ve geri alınamaz. Forumdaki tüm konular ve yanıtlar kalıcı olarak silinecektir.",
+        "cancel": "İptal",
+        "confirmDeleteAll": "Evet, Hepsini Sil",
+        "deletingAll": "Konular siliniyor...",
+        "allThreadsDeleted": "Tüm Konular Silindi",
+        "allThreadsDeletedDesc": "Topluluktan {{count}} konu başarıyla silindi.",
+        "noThreadsToDelete": "Silinecek konu yok",
+        "noThreadsToDeleteDesc": "Topluluk forumu zaten boş.",
+        "threadManagementTitle": "Konu Yönetimi",
+        "threadManagementDesc": "Tüm topluluk konularını görüntüleyin ve yönetin.",
+        "table": {
+            "title": "Başlık",
+            "author": "Yazar",
+            "category": "Kategori",
+            "comments": "Yorumlar",
+            "created": "Oluşturulma"
+        },
+        "actions": "İşlemler",
+        "unknownCategory": "Kategorisiz",
+        "viewThread": "Konuyu Gör",
+        "deleteThread": "Konuyu Sil",
+        "confirmDelete": {
+            "title": "Emin misiniz?",
+            "description": "Bu işlem konuyu kalıcı olarak silecektir.",
+            "cancel": "İptal",
+            "confirm": "Sil"
+        },
+        "noThreadsFound": "Henüz konu oluşturulmadı.",
+        "permissionDenied": {
+            "title": "Yetki Reddedildi",
+            "description": "Bu sayfayı görüntülemek için yönetici olmalısınız."
+        }
+    },
+    "content": {
+        "title": "İçerik Yönetimi",
+        "description": "Referans Kütüphanesindeki makaleleri yönetin.",
+        "seedContent": "Başlangıç İçeriğini Yükle",
+        "addSection": "Yeni Bölüm Ekle",
+        "editSection": "Bölümü Düzenle",
+        "deleteSection": "Bölümü Sil",
+        "sectionName": "Bölüm Adı",
+        "sectionDescription": "Bölüm Açıklaması",
+        "iconName": "İkon Adı (Lucide)",
+        "order": "Sıralama",
+        "createSection": "Bölüm Oluştur",
+        "saveChanges": "Değişiklikleri Kaydet",
+        "articles": "Makaleler",
+        "addArticle": "Yeni Makale Ekle",
+        "editArticle": "Makaleyi Düzenle",
+        "articleTitle": "Makale Başlığı",
+        "articleContent": "Makale İçeriği (Markdown)",
+        "createArticle": "Makale Oluştur",
+        "attachFile": "Belge Ekle",
+        "uploadFile": "Dosya Yükle",
+        "uploadFileDesc": "PDF veya teknik doküman yükleyin.",
+        "confirmDelete": "Bunu silmek istediğinizden emin misiniz?",
+        "toast": {
+            "sectionCreated": "Bölüm başarıyla oluşturuldu.",
+            "sectionUpdated": "Bölüm başarıyla güncellendi.",
+            "sectionDeleted": "Bölüm silindi.",
+            "articleCreated": "Makale başarıyla oluşturuldu.",
+            "articleUpdated": "Makale başarıyla güncellendi.",
+            "articleDeleted": "Makale silindi."
+        }
+    },
+    "settings": {
+        "title": "Uygulama Ayarları",
+        "description": "Site geneli yapılandırmaları yönetin.",
+        "general": {
+            "title": "Genel Ayarlar",
+            "siteName": "Site Adı",
+            "siteDescription": "Site Açıklaması (SEO)",
+            "metaTags": "Meta Anahtar Kelimeler (virgülle ayırın)",
+            "metaTagsPlaceholder": "mühendislik, elektrik, bakım",
+            "siteAuthor": "Site Yazarı",
+            "adminEmail": "Yönetici E-posta"
+        },
+        "payments": {
+            "title": "Plan Fiyatlandırması",
+            "matePlusPrice": "Mate+ Aylık Fiyatı (EUR)",
+            "matePlusDiscountPrice": "Mate+ İndirimli Promosyon Fiyatı (EUR, isteğe bağlı)"
+        },
+        "paypal": {
+            "title": "PayPal Ödeme Ağ Geçidi Yapılandırması",
+            "description": "PayPal REST API kimlik bilgilerini yapılandırın.",
+            "paypalEmail": "PayPal Kurumsal E-posta",
+            "paypalEmailPlaceholder": "örn. payments@sirketiniz.com",
+            "paypalClientId": "PayPal Client ID",
+            "paypalClientIdPlaceholder": "PayPal REST Client ID'nizi yapıştırın",
+            "paypalClientSecret": "PayPal Secret Key",
+            "paypalClientSecretPlaceholder": "PayPal REST Secret Key'inizi yapıştırın",
+            "paypalEnvironment": "Ağ Geçidi Ortamı",
+            "paypalEnvironmentLive": "Canlı (Production)",
+            "paypalEnvironmentSandbox": "Sandbox (Test)",
+            "paypalCurrency": "İşlem Para Birimi",
+            "paypalWebhookId": "PayPal Webhook ID (İsteğe bağlı)",
+            "paypalWebhookIdPlaceholder": "İmza doğrulaması için Webhook ID"
+        },
+        "banners": {
+            "title": "Site Bannerları",
+            "maintenanceMode": "Bakım Modu",
+            "maintenanceModeDesc": "Sitede bakım yapıldığını belirten banner gösterir."
+        },
+        "notification": {
+            "title": "Site Bildirimi",
+            "showNotification": "Bildirim Bannerını Göster",
+            "showNotificationDesc": "Üst kısımda özel bildirim mesajı gösterir.",
+            "notificationMessage": "Bildirim Mesajı",
+            "notificationMessagePlaceholder": "örn. Yeni özellikler şimdi yayında!"
+        },
+        "saveChanges": "Değişiklikleri Kaydet",
+        "toast": {
+            "successTitle": "Ayarlar Kaydedildi",
+            "successDescription": "Değişiklikleriniz başarıyla uygulandı.",
+            "errorTitle": "Ayarlar Kaydedilemedi",
+            "errorDescription": "Beklenmeyen bir hata oluştu."
+        },
+        "permissionDenied": {
+            "title": "Yetki Reddedildi",
+            "description": "Bu sayfayı görüntülemek için yönetici olmalısınız."
+        }
+    },
+    "tools": {
+        "title": "Yönetici Araçları",
+        "description": "Sistem ve bakım araçlarına erişin.",
+        "calculatorManagement": "Hesaplayıcı Yönetimi",
+        "calculatorManagementDesc": "Kullanıcılar için araçları etkinleştirin veya devre dışı bırakın.",
+        "manage": "Yönet",
+        "bulkEmail": "Toplu E-posta",
+        "bulkEmailDesc": "Kayıtlı tüm kullanıcılara e-posta gönderin.",
+        "sendEmail": "E-posta Gönder",
+        "databaseBackup": "Veritabanı Yedeği",
+        "databaseBackupDesc": "Firestore veritabanının tam yedeğini alın.",
+        "createBackup": "Yedek Oluştur",
+        "clearCommunity": "Topluluk Verilerini Temizle",
+        "clearCommunityDesc": "Tüm konuları ve yorumları kalıcı olarak siler.",
+        "clearData": "Verileri Temizle"
+    },
+    "calculators": {
+        "title": "Hesaplayıcıları Yönet",
+        "description": "Platform genelinde araçları açın veya kapatın.",
+        "toast": {
+            "successTitle": "Ayar Güncellendi",
+            "successDescription": "{{toolName}} {{status}}.",
+            "enabled": "etkinleştirildi",
+            "disabled": "devre dışı bırakıldı",
+            "errorTitle": "Güncelleme Başarısız",
+            "errorDescription": "Hesaplayıcı ayarı güncellenemedi."
+        },
+        "calculatorNames": {
+            "ohmsLaw": "Ohm Kanunu",
+            "cableSizing": "Kablo Kesiti",
+            "threePhasePower": "Üç Fazlı Güç",
+            "motorCurrent": "Motor Akımı",
+            "plcIoAddressing": "PLC G/Ç Adresleme",
+            "plcTimerConverter": "PLC Zamanlayıcı Dönüştürücü",
+            "resistorColorCode": "Direnç Renk Kodu",
+            "seriesParallelCalculator": "Seri/Paralel Hesaplayıcı",
+            "unitConverter": "Birim Dönüştürücü",
+            "beltAndPulley": "Kasnak & Kayış",
+            "pumpFlowAndEfficiency": "Pompa Gücü & Debisi",
+            "bearingLife": "Rulman Ömrü",
+            "motorRPMCalculator": "Motor Devri",
+            "torqueConverter": "Tork Dönüştürücü",
+            "beltLengthCalculator": "Kayış Uzunluğu",
+            "thermalExpansion": "Termal Genleşme"
+        },
+        "calculatorDescriptions": {
+            "voltageCurrentResistance": "Gerilim, akım, direnç veya gücü hesaplar.",
+            "calculateRequiredCableGauge": "Devre için gereken kablo kesitini belirler.",
+            "kwKvaAndPowerCalculations": "kW, kVA ve güç faktörünü hesaplar.",
+            "fullLoadCurrentEstimations": "Motor tam yük akımını tahmin eder.",
+            "convertAddressesFormats": "PLC adreslerini sayı sistemleri arasında dönüştürür.",
+            "convertPresetToDuration": "Zamanlayıcı süresini hesaplar.",
+            "readResistorValues": "Renk bantlarından direnç değerini okur.",
+            "calculateCombinedResistance": "Eşdeğer direnç veya kapasiteyi bulur.",
+            "pressureLengthTempMore": "Mühendislik birimlerini dönüştürür.",
+            "calculateSpeedAndRatios": "Kasnak hızlarını ve aktarım oranlarını hesaplar.",
+            "analyzePumpPerformance": "Pompa performansını analiz eder.",
+            "estimateBearingLifespan": "Rulmanın L10 ömrünü tahmin eder.",
+            "determineMotorSpeed": "Motor senkron devrini hesaplar.",
+            "convertTorqueUnits": "Tork birimlerini dönüştürür.",
+            "calculateBeltLength": "İki kasnaklı sistemde kayış boyunu bulur.",
+            "calculateThermalExpansion": "Sıcaklığa bağlı boy uzamasını hesaplar."
+        }
+    },
+    "users": {
+        "title": "Kullanıcı Yönetimi",
+        "description": "Kullanıcı hesaplarını ve rollerini yönetin.",
+        "permissionDenied": "Yetki Reddedildi",
+        "permissionDeniedDescription": "Bu sayfayı görüntülemek için yönetici olmalısınız.",
+        "errorTitle": "Kullanıcılar Yüklenemedi",
+        "errorDescription": "Kullanıcı listesi alınamadı.",
+        "searchPlaceholder": "E-postaya göre ara...",
+        "searchButton": "Ara",
+        "user": "Kullanıcı",
+        "email": "E-posta",
+        "role": "Rol",
+        "jobType": "Meslek",
+        "actions": "İşlemler",
+        "unknownUser": "Bilinmeyen Kullanıcı",
+        "userListingDisabled": "Aramak için e-posta girin ve ara butonuna tıklayın.",
+        "issueWarning": "Uyarı Ver",
+        "issueWarningTo": "{{name}} için Uyarı Ver",
+        "issueWarningDescription": "Kullanıcının siciline resmi bir uyarı ekler.",
+        "warningReason": "Uyarı Nedeni",
+        "warningReasonPlaceholder": "Uyarı nedenini açıklayın...",
+        "submitWarning": "Uyarıyı Gönder",
+        "setRoleUser": "Rolü Kullanıcı Yap",
+        "setRoleModerator": "Rolü Moderatör Yap",
+        "setRoleAdmin": "Rolü Admin Yap",
+        "toast": {
+            "roleUpdateSuccessTitle": "Rol Güncellendi",
+            "roleUpdateSuccessDescription": "{{name}} kullanıcısının rolü {{role}} olarak güncellendi.",
+            "roleUpdateErrorTitle": "Rol Güncellenemedi",
+            "warningSuccessTitle": "Uyarı Verildi",
+            "warningSuccessDescription": "{{name}} için uyarı kaydedildi.",
+            "warningErrorTitle": "Uyarı Verilemedi"
+        }
+    },
+    "payments": {
+        "title": "Ödeme Geçmişi",
+        "description": "Tüm ödeme işlemlerini görüntüleyin ve yönetin.",
+        "addPaymentButton": "Manuel Ödeme Ekle",
+        "dialog": {
+            "title": "Manuel Ödeme Kaydı Ekle",
+            "description": "Harici ödemeleri sisteme kaydetmek için kullanılır."
+        },
+        "form": {
+            "userId": "Kullanıcı ID (UID)",
+            "userIdPlaceholder": "Kullanıcının Firebase UID değeri",
+            "subscriptionId": "Abonelik ID (İsteğe bağlı)",
+            "subscriptionIdPlaceholder": "İlişkili abonelik ID",
+            "amount": "Tutar (kuruş/cent cinsinden)",
+            "amountPlaceholder": "örn. 10.00 € için 1000",
+            "currency": "Para Birimi",
+            "status": "Durum",
+            "gateway": "Ödeme Sağlayıcı",
+            "gatewayPlaceholder": "örn. manual, paypal, stripe",
+            "addButton": "Manuel Ödeme Ekle"
+        },
+        "statuses": {
+            "succeeded": "Başarılı",
+            "pending": "Beklemede",
+            "failed": "Başarısız"
+        },
+        "toast": {
+            "successTitle": "Ödeme Eklendi",
+            "successDescription": "Manuel ödeme kaydı oluşturuldu.",
+            "errorTitle": "Hata",
+            "errorDescription": "Ödeme kaydı oluşturulamadı."
+        },
+        "table": {
+            "user": "Kullanıcı",
+            "amount": "Tutar",
+            "status": "Durum",
+            "date": "Tarih",
+            "transactionId": "İşlem ID"
+        },
+        "noPayments": "Ödeme kaydı bulunamadı.",
+        "viewDetails": "Detayları Gör",
+        "issueRefund": "İade Yap",
+        "permissionDenied": {
+            "title": "Yetki Reddedildi",
+            "description": "Bu sayfayı görüntülemek için yönetici olmalısınız."
+        },
+        "errorLoadingTitle": "Ödemeler Yüklenemedi",
+        "errorLoadingDescription": "Ödemeler alınırken sorun oluştu."
+    },
+    "subscriptions": {
+        "title": "Kullanıcı Abonelikleri",
+        "description": "Tüm kullanıcıların Mate+ aboneliklerini yönetin.",
+        "addSubscriptionButton": "Manuel Abonelik Ekle",
+        "dialog": {
+            "title": "Manuel Abonelik Tanımla",
+            "description": "Bir kullanıcıya belirli süreliğine Mate+ yetkisi verin."
+        },
+        "form": {
+            "userId": "Kullanıcı ID (UID)",
+            "userIdPlaceholder": "Kullanıcının Firebase UID değeri",
+            "duration": "Süre (Ay)",
+            "addButton": "Aboneliği Tanımla"
+        },
+        "plans": {
+            "mateplus": "Mate+"
+        },
+        "statuses": {
+            "active": "Aktif",
+            "canceled": "İptal Edildi",
+            "past_due": "Süresi Dolmuş"
+        },
+        "toast": {
+            "successTitle": "Abonelik Eklendi",
+            "successDescription": "Kullanıcı Mate+ statüsüne yükseltildi.",
+            "errorTitle": "Hata",
+            "errorDescription": "Abonelik tanımlanamadı.",
+            "updateSuccessTitle": "Abonelik Güncellendi",
+            "updateSuccessDescription": "Abonelik detayları kaydedildi.",
+            "updateErrorTitle": "Güncelleme Başarısız",
+            "updateErrorDescription": "Abonelik güncellenemedi.",
+            "cancelSuccessTitle": "Abonelik İptal Edildi",
+            "cancelSuccessDescription": "Abonelik yenilenmeyecektir.",
+            "cancelErrorTitle": "İptal Başarısız"
+        },
+        "table": {
+            "user": "Kullanıcı",
+            "plan": "Plan",
+            "status": "Durum",
+            "endDate": "Bitiş Tarihi"
+        },
+        "cancelSubscription": "Aboneliği İptal Et",
+        "details": {
+            "editTitle": "Aboneliği Düzenle",
+            "editDescription": "{{userId}} kullanıcısının abonelik detaylarını değiştirin.",
+            "startDate": "Başlangıç Tarihi",
+            "endDate": "Bitiş Tarihi",
+            "pickDate": "Tarih seçin",
+            "saveChanges": "Değişiklikleri Kaydet"
+        },
+        "cancelDialog": {
+            "title": "Abonelik İptal Edilsin mi?",
+            "description": "Bu işlem kullanıcının Mate+ erişimini derhal sonlandıracaktır.",
+            "cancel": "İptal",
+            "confirm": "Evet, İptal Et"
+        },
+        "noSubscriptionsInStatus": "Bu kategoride abonelik bulunmuyor.",
+        "permissionDenied": {
+            "title": "Yetki Reddedildi",
+            "description": "Bu sayfayı görüntülemek için yönetici olmalısınız."
+        },
+        "errorLoadingTitle": "Abonelikler Yüklenemedi",
+        "errorLoadingDescription": "Abonelikler alınamadı."
+    }
+}

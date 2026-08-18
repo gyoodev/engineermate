@@ -37,7 +37,7 @@ import { sendPasswordResetEmail, signOut } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
-import { useTranslation, useLanguage } from '@/hooks/use-translation';
+import { useTranslation, useLanguage, SUPPORTED_LANGUAGES } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { useUserRole } from '@/hooks/useUserRole';
@@ -257,9 +257,12 @@ function ProfilePageContent() {
                   <Globe className="w-3.5 h-3.5 text-primary flex-shrink-0" />
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent align="end">
-                  <SelectItem value="en" className="text-xs">🇬🇧 English</SelectItem>
-                  <SelectItem value="bg" className="text-xs">🇧🇬 Български</SelectItem>
+                <SelectContent align="end" className="max-h-72">
+                  {SUPPORTED_LANGUAGES.map((l) => (
+                    <SelectItem key={l.code} value={l.code} className="text-xs">
+                      {l.flag} {l.nativeName} ({l.code.toUpperCase()})
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
 
@@ -430,38 +433,28 @@ function ProfilePageContent() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3 text-xs">
-                <div className="grid grid-cols-2 gap-3">
-                  <Button
-                    type="button"
-                    variant={lang === 'en' ? 'default' : 'outline'}
-                    onClick={() => {
-                      setLanguage('en');
-                      toast({ title: 'Language Changed', description: 'Interface language set to English (UK).' });
-                    }}
-                    className={cn(
-                      "h-12 flex items-center justify-center gap-2 rounded-xl text-xs font-semibold",
-                      lang === 'en' ? "shadow-sm" : "bg-card/70 hover:bg-muted"
-                    )}
-                  >
-                    <span className="text-base">🇬🇧</span>
-                    <span>{t('english') || 'English'}</span>
-                  </Button>
-
-                  <Button
-                    type="button"
-                    variant={lang === 'bg' ? 'default' : 'outline'}
-                    onClick={() => {
-                      setLanguage('bg');
-                      toast({ title: 'Езикът е сменен', description: 'Интерфейсът е превключен на Български език.' });
-                    }}
-                    className={cn(
-                      "h-12 flex items-center justify-center gap-2 rounded-xl text-xs font-semibold",
-                      lang === 'bg' ? "shadow-sm" : "bg-card/70 hover:bg-muted"
-                    )}
-                  >
-                    <span className="text-base">🇧🇬</span>
-                    <span>{t('bulgarian') || 'Български'}</span>
-                  </Button>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  {SUPPORTED_LANGUAGES.map((l) => (
+                    <Button
+                      key={l.code}
+                      type="button"
+                      variant={lang === l.code ? 'default' : 'outline'}
+                      onClick={() => {
+                        setLanguage(l.code);
+                        toast({
+                          title: `${l.flag} ${l.nativeName}`,
+                          description: `Interface language set to ${l.name}.`,
+                        });
+                      }}
+                      className={cn(
+                        "h-11 flex items-center justify-start px-3 gap-2 rounded-xl text-xs font-semibold",
+                        lang === l.code ? "shadow-sm font-bold" : "bg-card/70 hover:bg-muted"
+                      )}
+                    >
+                      <span className="text-base flex-shrink-0">{l.flag}</span>
+                      <span className="truncate">{l.nativeName}</span>
+                    </Button>
+                  ))}
                 </div>
               </CardContent>
             </Card>

@@ -1,0 +1,33 @@
+{
+    "title": "电气工程计算器",
+    "description": "面向电气工程师与工业自动化技术人员的专业高精度计算工具套件。",
+    "ohmsLaw": "欧姆定律与直流功率计算",
+    "ohmsLawDesc": "通过可视化公式轮计算电压、电流、电阻以及电功率（瓦特）。",
+    "cableSizing": "电缆截面选型与电压降校验",
+    "cableSizingDesc": "根据载流量、环境降额系数以及 IEC/GB 规范确定导线截面积及压降。",
+    "threePhasePower": "三相交流电功率计算 (kW/kVA)",
+    "threePhasePowerDesc": "求解有功功率、无功功率、视在功率、功率因数（cosφ）及线电流。",
+    "motorCurrent": "电动机满载电流估算 (FLA)",
+    "motorCurrentDesc": "计算单相与三相异步电动机的额定运行电流及起动冲击电流。",
+    "plcIoAddressing": "PLC I/O 寄存器与地址换算",
+    "plcIoAddressingDesc": "在西门子（S7/TIA）、罗克韦尔（AB）和 Modbus 寄存器地址间换算。",
+    "plcTimerConverter": "PLC 定时器与时基转换器",
+    "plcTimerConverterDesc": "将 PLC 内部定时器预设值（ms、s、时基字）转换为直观运行时间。",
+    "resistorColorCode": "电阻色环阻值速查 (4/5/6 环)",
+    "resistorColorCodeDesc": "快速识别插件电阻色环、倍率以及允许误差精度等级。",
+    "seriesParallelCalculator": "串联与并联等效阻抗计算",
+    "seriesParallelCalculatorDesc": "计算电阻、电容及电感网络的总等效阻抗与参数值。",
+    "unitConverter": "工业工程单位换算工具",
+    "unitConverterDesc": "高精度换算压力、扭矩、长度、功率、能量及温度单位。",
+    "categories": {
+        "all": "全部计算器",
+        "power": "功率与电流",
+        "motors": "电动机",
+        "plc": "PLC 与自动化",
+        "components": "元器件",
+        "general": "通用工程单位"
+    },
+    "searchPlaceholder": "搜索电气计算器、欧姆定律、电机选型...",
+    "launchCalculator": "启动计算器",
+    "noCalculatorsFound": "未找到相关计算器"
+}

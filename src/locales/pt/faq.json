@@ -1,0 +1,22 @@
+{
+    "title": "Perguntas Frequentes (FAQ)",
+    "description": "Respostas às dúvidas mais frequentes sobre o EngineerMate, subscrições Mate+, cálculos e pagamentos.",
+    "q1_question": "O que é o EngineerMate?",
+    "q1_answer": "O EngineerMate é uma plataforma de engenharia avançada para técnicos eletrotécnicos, gestores de manutenção e engenheiros mecânicos. Combina calculadoras físicas, diagnóstico de avarias por IA em tempo real, base de dados de máquinas e fórum técnico.",
+    "q2_question": "O EngineerMate é gratuito?",
+    "q2_answer": "Sim! O EngineerMate oferece diversas ferramentas gratuitas: lei de Ohm, dimensionamento de motores trifásicos, utilitários mecânicos, biblioteca de referência e acesso ao fórum da comunidade.",
+    "q3_question": "O que está incluído na subscrição Mate+?",
+    "q3_answer": "O Mate+ é o nosso plano profissional ($9.99/mês). Desbloqueia 12 ferramentas avançadas, incluindo o copiloto IA de diagnóstico, simulador hidráulico, análise de vibrações ISO 10816, visão computacional de peças e relatórios em PDF.",
+    "q4_question": "Como funciona a ativação automática com o PayPal?",
+    "q4_answer": "Assim que conclui o pagamento via PayPal, o nosso servidor atualiza imediatamente a sua conta para o estatuto Mate+. O acesso a todas as funcionalidades premium é instantâneo.",
+    "q5_question": "Como é que o Copiloto IA diagnostica equipamentos?",
+    "q5_answer": "O copiloto analisa múltiplos parâmetros de telemetria (severidade vibratória ISO 10816, temperatura dos enrolamentos, acústica e lubrificação) para determinar causas-raiz de falhas e procedimentos de reparação.",
+    "q6_question": "As fórmulas cumprem as normas industriais?",
+    "q6_answer": "Sim. Os nossos algoritmos cumprem rigorosamente as normas ISO 10816 (Vibrações), ISO 281 (Vida Útil de Rolamentos L10h), IEC 60364 (Dimensionamento de Cabos) e Darcy-Weisbach em hidráulica.",
+    "q7_question": "Posso cancelar a minha subscrição Mate+ a qualquer momento?",
+    "q7_answer": "Sim, pode cancelar quando desejar diretamente na sua conta PayPal ou nas definições de perfil. Mantém acesso total até ao final do período já pago.",
+    "q8_question": "Como funciona o sistema de 'Solução Aceite' na Comunidade?",
+    "q8_answer": "Quando um utilizador coloca uma dúvida no fórum, o autor ou um moderador pode marcar a resposta mais exata como 'Solução Aceite'. As soluções verificadas recebem um crachá de destaque.",
+    "q9_question": "Os meus dados e registos de equipamentos estão seguros?",
+    "q9_answer": "Sim, utilizamos encriptação empresarial e regras de segurança Firebase. Os seus registos de equipamentos e planos de manutenção estão protegidos. Nunca guardamos dados de cartões de crédito."
+}

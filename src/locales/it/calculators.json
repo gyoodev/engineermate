@@ -1,0 +1,33 @@
+{
+    "title": "Calcolatori Elettrici",
+    "description": "Suite completa di calcolatori di precisione per ingegneri elettrici e tecnici dell'automazione industriale.",
+    "ohmsLaw": "Legge di Ohm e Potenza CC",
+    "ohmsLawDesc": "Calcola tensione, corrente, resistenza e potenza elettrica con la ruota delle formule.",
+    "cableSizing": "Dimensionamento Cavi e Caduta di Tensione",
+    "cableSizingDesc": "Determina la sezione del conduttore in base a portata, fattori di correzione e norme CEI/IEC.",
+    "threePhasePower": "Potenza Trifase AC (kW/kVA)",
+    "threePhasePowerDesc": "Calcola potenza attiva, reattiva e apparente, fattore di potenza e corrente di linea.",
+    "motorCurrent": "Corrente a Pieno Carico del Motore (FLA)",
+    "motorCurrentDesc": "Stima correnti nominali e di spunto per motori asincroni monofase e trifase.",
+    "plcIoAddressing": "Convertitore Indirizzamento I/O PLC",
+    "plcIoAddressingDesc": "Converti registri e memorie Siemens, Rockwell e registri Modbus.",
+    "plcTimerConverter": "Convertitore Temporizzatori PLC",
+    "plcTimerConverterDesc": "Converti i valori preimpostati dei timer in durate temporali comprensibili.",
+    "resistorColorCode": "Codice Colori Resistenze (4/5/6 Bande)",
+    "resistorColorCodeDesc": "Decodifica bande di colore, moltiplicatori e tolleranza delle resistenze a foro passante.",
+    "seriesParallelCalculator": "Combinazioni Serie e Parallelo",
+    "seriesParallelCalculatorDesc": "Calcola l'impedenza equivalente di reti con resistenze, condensatori e induttori.",
+    "unitConverter": "Convertitore Unità di Misura",
+    "unitConverterDesc": "Converti pressione, coppia, lunghezza, potenza, energia e temperatura ad alta precisione.",
+    "categories": {
+        "all": "Tutti i Calcolatori",
+        "power": "Potenza e Corrente",
+        "motors": "Motori",
+        "plc": "PLC e Automazione",
+        "components": "Componenti",
+        "general": "Unità Generali"
+    },
+    "searchPlaceholder": "Cerca calcolatori elettrici, legge di Ohm, motori...",
+    "launchCalculator": "Avvia Calcolatore",
+    "noCalculatorsFound": "Nessun calcolatore trovato"
+}

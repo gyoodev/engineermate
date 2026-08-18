@@ -1,0 +1,110 @@
+{
+    "title": "Base de Dados de Equipamentos",
+    "description": "Gerencie e acompanhe todos os seus equipamentos, planos de manutenção e peças críticas num só lugar.",
+    "loginRequired": {
+        "title": "Autenticação Obrigatória",
+        "description": "Precisa de ter sessão iniciada para gerir a base de dados de equipamentos.",
+        "loginButton": "Ir para o Login"
+    },
+    "allEquipment": "Todos os Equipamentos",
+    "allEquipmentDescription": "Lista completa de todas as máquinas registadas na base de dados.",
+    "scanQr": "Ler QR / Código de Barras",
+    "generateReport": "Gerar Relatório",
+    "addEquipment": "Adicionar Equipamento",
+    "details": "Detalhes",
+    "table": {
+        "name": "Nome",
+        "type": "Tipo",
+        "manufacturer": "Fabricante",
+        "model": "Modelo",
+        "actions": "Ações"
+    },
+    "noEquipment": {
+        "title": "Nenhum Equipamento Encontrado",
+        "description": "Comece por adicionar o seu primeiro equipamento à base de dados."
+    },
+    "form": {
+        "editTitle": "Editar Equipamento",
+        "addTitle": "Adicionar Novo Equipamento",
+        "description": "Preencha os dados técnicos da máquina. Apenas o nome é obrigatório.",
+        "name": "Nome do Equipamento",
+        "type": "Tipo de Equipamento",
+        "typePlaceholder": "ex.: Bomba, Motor Elétrico, Variador VFD",
+        "manufacturer": "Fabricante",
+        "manufacturerPlaceholder": "ex.: Siemens, ABB, Danfoss, WEG",
+        "model": "Número do Modelo",
+        "serialNumber": "Número de Série",
+        "location": "Localização / Linha",
+        "locationPlaceholder": "ex.: Linha de Produção 3",
+        "maintenancePeriods": "Periodicidade de Manutenção",
+        "maintenancePeriodsPlaceholder": "ex.: 'Lubrificar rolamentos a cada 6 meses'",
+        "lubricants": "Lubrificantes e Óleos",
+        "lubricantsPlaceholder": "ex.: 'Óleo hidráulico ISO VG 46'",
+        "maintenanceParts": "Peças de Desgaste Habitual",
+        "maintenancePartsPlaceholder": "ex.: 'Elemento filtrante P/N 12345'",
+        "criticalParts": "Peças Críticas Sobresselentes",
+        "criticalPartsPlaceholder": "ex.: 'Contactor principal P/N 67890'",
+        "addButton": "Adicionar Equipamento",
+        "saveButton": "Guardar Alterações",
+        "toast": {
+            "addSuccess": "Equipamento Adicionado",
+            "addSuccessDescription": "O equipamento foi guardado com sucesso na base de dados.",
+            "updateSuccess": "Equipamento Atualizado",
+            "updateSuccessDescription": "Os detalhes do equipamento foram atualizados.",
+            "deleteSuccess": "Equipamento Eliminado",
+            "deleteSuccessDescription": "O equipamento foi removido da base de dados.",
+            "error": "Ocorreu um Erro"
+        }
+    },
+    "detailsDialog": {
+        "maintenanceAlerts": "Ativar alertas de manutenção para este equipamento",
+        "delete": "Eliminar",
+        "edit": "Editar"
+    },
+    "barcodeScanner": {
+        "title": "Ler Código de Barras / QR",
+        "videoError": "Erro ao aceder à câmara:",
+        "scanning": "A ler código...",
+        "simulateScan": "Simular Leitura",
+        "toast": {
+            "cameraError": {
+                "title": "Acesso à Câmara Negado",
+                "description": "Ative as permissões da câmara nas definições do seu navegador."
+            },
+            "scanSuccess": {
+                "title": "Peça Encontrada",
+                "description": "Informação encontrada para a referência: {{partId}}."
+            }
+        },
+        "scanner": {
+            "title": "Scanner",
+            "liveScanTab": "Câmara em Direto",
+            "uploadTab": "Carregar Imagem",
+            "requestingPermission": "A pedir permissão da câmara...",
+            "permissionDenied": "Permissão de câmara recusada. Ative nas definições do navegador.",
+            "scanningButton": "A ler...",
+            "scanButton": "Ler Código",
+            "uploadInstruction": "Clique para carregar uma imagem com código de barras.",
+            "chooseImageButton": "Escolher Imagem",
+            "rescanButton": "Ler Novamente"
+        },
+        "results": {
+            "title": "Resultado da Leitura",
+            "partId": "Referência da Peça",
+            "manufacturer": "Fabricante",
+            "materialInfo": "Informação Técnica",
+            "description": "Descrição",
+            "scanning": "A pesquisar dados da peça...",
+            "noScan": "Ainda sem resultados de leitura."
+        }
+    },
+    "reports": {
+        "json": "Exportar como JSON",
+        "csv": "Exportar como CSV",
+        "excel": "Exportar como Excel (XLSX)",
+        "pdf": "Exportar como PDF",
+        "comingSoon": "Brevemente",
+        "comingSoonDescription": "A exportação para Excel estará disponível numa atualização futura.",
+        "comingSoonPdf": "A exportação em PDF estará disponível em breve."
+    }
+}

@@ -1,0 +1,53 @@
+{
+    "welcome": "Meistern Sie Ihr Fachgebiet mit ",
+    "appName": "EngineerMate",
+    "description": "Eine einheitliche Engineering-Workbench mit Präzisionsrechnern, KI-Diagnostik und industrieller Community-Intelligenz.",
+    "suiteSubtitle": "Die nächste Generation industrieller Engineering-Suiten",
+    "exploreCalculators": "Rechner erkunden",
+    "matePlusSuite": "Mate+ Suite",
+    "precisionCalculators": "Präzisionsrechner",
+    "electricalAndMechanical": "Elektrik & Mechanik",
+    "matePlusAiSolvers": "Mate+ KI-Löser",
+    "failurePredictionAndVision": "Ausfallvorhersage & Bilderkennung",
+    "communityTopics": "Community-Themen",
+    "peerTroubleshooting": "Peer-Fehlerbehebung",
+    "isoStandards": "ISO-Standards",
+    "isoStandardsDesc": "ISO 10816, 281 & IEC",
+    "engineeringModules": "Engineering-Module",
+    "engineeringModulesDesc": "Wählen Sie eine Disziplin, um auf Rechner, Formeln und Tools zuzugreifen.",
+    "viewMatePlusFeatures": "Mate+ Funktionen ansehen",
+    "launchModule": "Modul starten",
+    "matePlusSubscription": "Mate+ Abonnement",
+    "unlockAiDiagnostics": "KI-Diagnostik & physikalische Simulation freischalten",
+    "unlockAiDiagnosticsDesc": "Erhalten Sie sofortigen Zugriff auf KI-Diagnose-Copilot, Hydraulik-Simulator, ISO-Schwingungsanalyse und CAD-Teileerkennung.",
+    "upgradeToMatePlus": "Auf Mate+ upgraden",
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "features": {
+        "calculators": {
+            "name": "Elektrik & Rechner",
+            "description": "Umfassende Elektroformeln, Motordimensionierung, Ohmsches Gesetz und Drehstromleistung.",
+            "tag": "Rechner"
+        },
+        "maintenance": {
+            "name": "Instandhaltungswerkzeuge",
+            "description": "Anlagenregister, Schwingungsgrenzwerte nach ISO und Ausrichtungs-Tools.",
+            "tag": "Betrieb"
+        },
+        "mateplus": {
+            "name": "Mate+ KI-Diagnostik",
+            "description": "Vorausschauende Fehleranalyse, KI-Bauteilerkennung und hydraulische Strömungssimulation.",
+            "tag": "Mate+ Suite"
+        },
+        "community": {
+            "name": "Ingenieur-Community",
+            "description": "Arbeiten Sie mit Elektro- und Maschinenbauingenieuren an realen industriellen Herausforderungen.",
+            "tag": "Forum & Q&A"
+        },
+        "reference": {
+            "name": "Wissensdatenbank",
+            "description": "Schaltpläne, IP-Schutzart-Tabellen, Anzugsdrehmomente und technische Datenblätter.",
+            "tag": "Normen & Dokumente"
+        }
+    }
+}

@@ -1,0 +1,77 @@
+{
+    "title": "Base de Conhecimento e Referência",
+    "description": "Coleção de dados essenciais de engenharia, esquemas elétricos e procedimentos técnicos.",
+    "noContent": "Nenhum conteúdo de referência foi adicionado pelo administrador.",
+    "requestButton": "Solicitar Informação",
+    "uploadButton": "Carregar Documento",
+    "requestDialog": {
+        "title": "Solicitar Nova Informação",
+        "description": "Não encontra o que procura? Envie um pedido para adicionarmos à biblioteca.",
+        "form": {
+            "topic": "Tópico / Assunto",
+            "topicPlaceholder": "ex.: 'Graus de Proteção de Invólucros NEMA/IP'",
+            "description": "Descrição",
+            "descriptionPlaceholder": "Descreva em detalhe as informações técnicas pretendidas...",
+            "submit": "Enviar Pedido"
+        },
+        "toast": {
+            "authError": "Precisa de ter sessão iniciada para enviar um pedido.",
+            "successTitle": "Pedido Enviado",
+            "successDescription": "Obrigado! O seu pedido será analisado por um administrador.",
+            "errorTitle": "Erro ao Enviar Pedido"
+        }
+    },
+    "uploadDialog": {
+        "title": "Carregar para a Biblioteca",
+        "description": "Submeta o seu documento. Se aprovado, será disponibilizado na biblioteca.",
+        "form": {
+            "title": "Título do Documento",
+            "category": "Categoria",
+            "categoryPlaceholder": "Selecione uma categoria",
+            "description": "Breve Descrição",
+            "descriptionPlaceholder": "Qual é o conteúdo deste documento?",
+            "file": "Ficheiro",
+            "submit": "Submeter para Revisão"
+        },
+        "toast": {
+            "successTitle": "Carregamento Efetuado",
+            "successDescription": "Obrigado! O documento será analisado por um administrador."
+        }
+    },
+    "tabs": {
+        "electrical": "Eletrotécnica",
+        "plc": "PLC",
+        "safety": "Segurança",
+        "mechanical": "Mecânica",
+        "manuals": "Centro de Manuais",
+        "technicals": "Centro de Fichas Técnicas"
+    },
+    "items": {
+        "electrical": {
+            "title": "Princípios de Engenharia Eletrotécnica",
+            "content": "Conceitos fundamentais, fórmulas e tabelas para engenheiros eletrotécnicos."
+        },
+        "plc": {
+            "title": "Fundamentos e Programação de PLC",
+            "content": "Conceitos essenciais para compreensão e programação de controladores industriais."
+        },
+        "safety": {
+            "title": "Procedimentos de Segurança Elétrica",
+            "content": "Diretrizes críticas de segurança e bloqueio (LOTO) para trabalhos em instalações elétricas."
+        },
+        "mechanical": {
+            "title": "Dados de Referência Mecânica",
+            "content": "Tabelas e tolerâncias para tarefas de manutenção mecânica e lubrificação."
+        },
+        "manuals": {
+            "title": "Centro de Manuais",
+            "content": "Pesquise manuais técnicos e guias de serviço para máquinas industriais.",
+            "searchPlaceholder": "Pesquisar manuais por modelo ou fabricante..."
+        },
+        "technicals": {
+            "title": "Centro de Fichas Técnicas",
+            "content": "Aceda à base de dados de especificações e datasheets de componentes.",
+            "searchPlaceholder": "Pesquisar datasheets por número de peça..."
+        }
+    }
+}

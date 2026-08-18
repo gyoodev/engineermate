@@ -1,0 +1,29 @@
+{
+    "title": "Utilitários de Manutenção e Dimensionamento",
+    "description": "Coleção de utilitários essenciais para fiabilidade industrial, dimensionamento mecânico e gestão de ativos.",
+    "beltAndPulley": "Relação de Velocidade de Correia e Polia",
+    "beltAndPulleyDesc": "Calcule RPM acionada, relação de transmissão, distância entre centros e torque transmitido.",
+    "pumpFlowAndEfficiency": "Desempenho de Bomba Centrífuga",
+    "pumpFlowAndEfficiencyDesc": "Analise altura manométrica, vazão/caudal, eficiência hidráulica e curvas de potência.",
+    "bearingLife": "Vida Útil de Rolamentos ISO 281",
+    "bearingLifeDesc": "Estime a vida nominal L10h do rolamento com base na carga dinâmica e RPM.",
+    "motorRPMCalculator": "Velocidade Síncrona do Motor (RPM)",
+    "motorRPMCalculatorDesc": "Determine a velocidade síncrona e escorregamento com base na frequência e número de polos.",
+    "torqueConverter": "Conversor de Torque e Potência",
+    "torqueConverterDesc": "Converta entre Nm, ft-lb, in-lb e calcule a potência mecânica (kW/cv).",
+    "beltLengthCalculator": "Comprimento de Correia em V e Dentada",
+    "beltLengthCalculatorDesc": "Calcule comprimento primitivo, ângulos de abraçamento e distância entre eixos.",
+    "thermalExpansion": "Dilatação Térmica e Folga",
+    "thermalExpansionDesc": "Calcule o alongamento linear de veios e tubagens sob temperatura de operação.",
+    "equipmentDatabase": "Base de Dados de Equipamentos e Ativos",
+    "equipmentDatabaseDesc": "Pesquise, registe e gira placas de identificação e manuais de máquinas industriais.",
+    "categories": {
+        "all": "Todos os Utilitários",
+        "mechanical": "Mecânica",
+        "fluids": "Fluidos e Bombas",
+        "assets": "Ativos e BD"
+    },
+    "searchPlaceholder": "Pesquisar utilitários de manutenção, bombas, rolamentos...",
+    "launchTool": "Abrir Utilitário",
+    "noToolsFound": "Nenhum utilitário de manutenção encontrado"
+}

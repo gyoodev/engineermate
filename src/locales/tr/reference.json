@@ -1,0 +1,77 @@
+{
+    "title": "Referans Kütüphanesi",
+    "description": "Temel mühendislik verileri, bağlantı şemaları ve teknik prosedürler koleksiyonu.",
+    "noContent": "Yönetici tarafından henüz referans içeriği eklenmedi.",
+    "requestButton": "Bilgi Talep Et",
+    "uploadButton": "Belge Yükle",
+    "requestDialog": {
+        "title": "Yeni Bilgi Talep Et",
+        "description": "Aradığınızı bulamadınız mı? Bir talep gönderin, kütüphaneye ekleyelim.",
+        "form": {
+            "topic": "Konu / Başlık",
+            "topicPlaceholder": "örn. 'NEMA / IP Pano Koruma Sınıfları'",
+            "description": "Açıklama",
+            "descriptionPlaceholder": "Eklenmesini istediğiniz teknik bilgileri detaylıca açıklayın...",
+            "submit": "Talebi Gönder"
+        },
+        "toast": {
+            "authError": "Talep göndermek için giriş yapmalısınız.",
+            "successTitle": "Talep Gönderildi",
+            "successDescription": "Teşekkürler! Talebiniz yönetici tarafından incelenecektir.",
+            "errorTitle": "Talep Gönderilirken Hata Oluştu"
+        }
+    },
+    "uploadDialog": {
+        "title": "Kütüphaneye Belge Yükle",
+        "description": "Belgenizi incelemeye gönderin. Onaylandığında kütüphaneye eklenecektir.",
+        "form": {
+            "title": "Belge Başlığı",
+            "category": "Kategori",
+            "categoryPlaceholder": "Kategori seçin",
+            "description": "Kısa Açıklama",
+            "descriptionPlaceholder": "Bu belge ne hakkında?",
+            "file": "Dosya",
+            "submit": "İncelemeye Gönder"
+        },
+        "toast": {
+            "successTitle": "Yükleme Gönderildi",
+            "successDescription": "Teşekkürler! Gönderiniz yönetici tarafından incelenecektir."
+        }
+    },
+    "tabs": {
+        "electrical": "Elektrik",
+        "plc": "PLC",
+        "safety": "Güvenlik",
+        "mechanical": "Mekanik",
+        "manuals": "Kılavuzlar Merkezi",
+        "technicals": "Teknik Veri Sayfaları"
+    },
+    "items": {
+        "electrical": {
+            "title": "Elektrik Mühendisliği İlkeleri",
+            "content": "Elektrik mühendisleri için temel kavramlar, formüller ve veri tabloları."
+        },
+        "plc": {
+            "title": "PLC Temelleri ve Programlama",
+            "content": "Programlanabilir mantıksal denetleyicileri anlama ve programlama için temel kavramlar."
+        },
+        "safety": {
+            "title": "Elektriksel Güvenlik Prosedürleri",
+            "content": "Elektrikli ekipmanlarla çalışırken uyulması gereken kritik güvenlik yönergeleri."
+        },
+        "mechanical": {
+            "title": "Mekanik Referans Verileri",
+            "content": "Mekanik bakım görevleri için toleranslar, torklar ve tablolar."
+        },
+        "manuals": {
+            "title": "Kılavuzlar Merkezi",
+            "content": "Geniş bir endüstriyel ekipman yelpazesi için teknik kılavuzları arayın ve inceleyin.",
+            "searchPlaceholder": "Modele veya üreticiye göre kılavuz ara..."
+        },
+        "technicals": {
+            "title": "Teknik Veri Sayfaları",
+            "content": "Teknik veri sayfaları ve komponent özellikleri veritabanına erişin.",
+            "searchPlaceholder": "Parça numarasına göre veri sayfası ara..."
+        }
+    }
+}

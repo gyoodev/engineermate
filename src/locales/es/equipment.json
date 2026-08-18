@@ -1,0 +1,110 @@
+{
+    "title": "Base de Datos de Equipos",
+    "description": "Gestione y supervise todos sus equipos, planes de mantenimiento y repuestos críticos en un solo lugar.",
+    "loginRequired": {
+        "title": "Inicio de Sesión Obligatorio",
+        "description": "Debe iniciar sesión para administrar su base de datos de equipos.",
+        "loginButton": "Iniciar Sesión"
+    },
+    "allEquipment": "Todos los Equipos",
+    "allEquipmentDescription": "Lista de todos los equipos y maquinaria en su base de datos.",
+    "scanQr": "Escanear QR/Código de Barras",
+    "generateReport": "Generar Informe",
+    "addEquipment": "Añadir Equipo",
+    "details": "Detalles",
+    "table": {
+        "name": "Nombre",
+        "type": "Tipo",
+        "manufacturer": "Fabricante",
+        "model": "Modelo",
+        "actions": "Acciones"
+    },
+    "noEquipment": {
+        "title": "No se Encontraron Equipos",
+        "description": "Comience añadiendo su primer equipo a la base de datos."
+    },
+    "form": {
+        "editTitle": "Editar Equipo",
+        "addTitle": "Añadir Nuevo Equipo",
+        "description": "Rellene los datos de la maquinaria. Solo el nombre es obligatorio.",
+        "name": "Nombre del Equipo",
+        "type": "Tipo de Equipo",
+        "typePlaceholder": "ej. Bomba, Motor, Variador VFD",
+        "manufacturer": "Fabricante",
+        "manufacturerPlaceholder": "ej. Siemens, ABB, Danfoss",
+        "model": "Número de Modelo",
+        "serialNumber": "Número de Serie",
+        "location": "Ubicación / Línea",
+        "locationPlaceholder": "ej. Línea de Producción 3",
+        "maintenancePeriods": "Periodos de Mantenimiento",
+        "maintenancePeriodsPlaceholder": "ej. 'Comprobar rodamientos cada 6 meses'",
+        "lubricants": "Lubricantes y Aceites",
+        "lubricantsPlaceholder": "ej. 'Aceite hidráulico ISO VG 46'",
+        "maintenanceParts": "Repuestos de Mantenimiento",
+        "maintenancePartsPlaceholder": "ej. 'Filtro P/N 12345'",
+        "criticalParts": "Repuestos Críticos",
+        "criticalPartsPlaceholder": "ej. 'Contactor principal P/N 67890'",
+        "addButton": "Añadir Equipo",
+        "saveButton": "Guardar Cambios",
+        "toast": {
+            "addSuccess": "Equipo Añadido",
+            "addSuccessDescription": "El nuevo equipo se ha guardado en su base de datos.",
+            "updateSuccess": "Equipo Actualizado",
+            "updateSuccessDescription": "Los datos del equipo se han guardado correctamente.",
+            "deleteSuccess": "Equipo Eliminado",
+            "deleteSuccessDescription": "El equipo ha sido eliminado de la base de datos.",
+            "error": "Ocurrió un Error"
+        }
+    },
+    "detailsDialog": {
+        "maintenanceAlerts": "Activar alertas de mantenimiento para este equipo",
+        "delete": "Eliminar",
+        "edit": "Editar"
+    },
+    "barcodeScanner": {
+        "title": "Escanear Código de Barras / QR",
+        "videoError": "Error al acceder a la cámara:",
+        "scanning": "Escaneando...",
+        "simulateScan": "Simular Escaneo",
+        "toast": {
+            "cameraError": {
+                "title": "Acceso a Cámara Denegado",
+                "description": "Permita el acceso a la cámara en los ajustes de su navegador."
+            },
+            "scanSuccess": {
+                "title": "Pieza Encontrada",
+                "description": "Información encontrada para la pieza: {{partId}}."
+            }
+        },
+        "scanner": {
+            "title": "Escáner",
+            "liveScanTab": "Escaneo en Vivo",
+            "uploadTab": "Subir Imagen",
+            "requestingPermission": "Solicitando permiso de cámara...",
+            "permissionDenied": "Permiso denegado. Actívelo en los ajustes del navegador.",
+            "scanningButton": "Escaneando...",
+            "scanButton": "Escanear Código",
+            "uploadInstruction": "Haga clic para subir una imagen del código de barras.",
+            "chooseImageButton": "Elegir Imagen",
+            "rescanButton": "Escanear de Nuevo"
+        },
+        "results": {
+            "title": "Resultado del Escaneo",
+            "partId": "ID de Pieza",
+            "manufacturer": "Fabricante",
+            "materialInfo": "Información de Material",
+            "description": "Descripción",
+            "scanning": "Buscando información de la pieza...",
+            "noScan": "Aún no hay resultados de escaneo."
+        }
+    },
+    "reports": {
+        "json": "Exportar como JSON",
+        "csv": "Exportar como CSV",
+        "excel": "Exportar como Excel (XLSX)",
+        "pdf": "Exportar como PDF",
+        "comingSoon": "Próximamente",
+        "comingSoonDescription": "La exportación a Excel estará disponible en una actualización futura.",
+        "comingSoonPdf": "La exportación a PDF estará disponible próximamente."
+    }
+}

@@ -1,0 +1,469 @@
+{
+    "layout": {
+        "adminPanel": "لوحة الإدارة",
+        "moderatorPanel": "لوحة المشرفين",
+        "adminPanelDescription": "إدارة المستخدمين والمحتوى وإعدادات النظام بالكامل.",
+        "moderatorPanelDescription": "متابعة محتوى المجتمع الهندسي وتقارير الأعضاء.",
+        "accessDenied": "تم رفض الوصول",
+        "accessDeniedDescription": "ليس لديك صلاحية لعرض هذه الصفحة.",
+        "goToDashboard": "الذهاب للوحة التحكم",
+        "nav": {
+            "overview": "نظرة عامة",
+            "users": "المستخدمون",
+            "community": "المجتمع",
+            "content": "المحتوى",
+            "settings": "الإعدادات",
+            "tools": "الأدوات",
+            "payments": "المدفوعات",
+            "subscriptions": "الاشتراكات",
+            "requests": "الطلبات",
+            "actions": "الإجراءات"
+        }
+    },
+    "overview": {
+        "permissionDenied": "تم رفض الإذن",
+        "permissionDeniedDescription": "يجب أن تكون مسؤولاً لعرض هذه الصفحة.",
+        "activeUsers": "المستخدمون النشطون الآن",
+        "activeUsersDescription": "المستخدمون المتواجدون خلال آخر 5 دقائق.",
+        "welcome": "مرحبًا بك، {{name}}!",
+        "hubDescription": "مركز التحكم لإدارة منصة EngineerMate بالكامل.",
+        "hubNav": {
+            "users": "إدارة رتب المستخدمين وإصدار الإنذارات.",
+            "community": "إدارة أقسام المنتدى ومراجعة المواضيع.",
+            "content": "إضافة وتعديل مقالات المكتبة الهندسية المرجعية.",
+            "requests": "مراجعة طلبات المستخدمين للمحتوى الجديد.",
+            "settings": "تكوين إعدادات الموقع العامة وأسعار الباقات.",
+            "tools": "استخدام الأدوات الإدارية وإدارة الحاسبات.",
+            "payments": "عرض سجل المعاملات والمدفوعات اليدوية."
+        }
+    },
+    "requests": {
+        "title": "طلبات المحتوى والمعلومات",
+        "description": "مراجعة طلبات إضافة موضوعات جديدة إلى المكتبة.",
+        "table": {
+            "topic": "الموضوع",
+            "user": "المستخدم",
+            "date": "التاريخ",
+            "status": "الحالة"
+        },
+        "noRequests": "لم يتم تقديم أي طلبات معلومات بعد.",
+        "actions": {
+            "view": "عرض التفاصيل",
+            "resolve": "تعيين كمحلول",
+            "reject": "رفض"
+        },
+        "dialog": {
+            "title": "تفاصيل الطلب",
+            "topic": "الموضوع المطلوب",
+            "description": "الوصف الكامل"
+        },
+        "toast": {
+            "statusUpdated": "تم تحديث حالة الطلب."
+        },
+        "statuses": {
+            "pending": "معلق",
+            "resolved": "محلول",
+            "rejected": "مرفوض"
+        }
+    },
+    "community": {
+        "categories": "الأقسام",
+        "threads": "المواضيع",
+        "reports": {
+            "tabTitle": "البلاغات",
+            "title": "المحتوى المبلغ عنه",
+            "description": "مراجعة وإدارة بلاغات المواضيع والتعليقات.",
+            "table": {
+                "content": "المحتوى",
+                "type": "النوع",
+                "reason": "السبب",
+                "reporter": "مقدم البلاغ",
+                "date": "التاريخ",
+                "status": "الحالة"
+            },
+            "actions": {
+                "viewContent": "عرض المحتوى",
+                "resolve": "حل البلاغ"
+            },
+            "noReports": "لا توجد بلاغات معلقة.",
+            "errorLoadingTitle": "خطأ في تحميل البلاغات",
+            "errorLoadingDescription": "تعذر جلب البلاغات."
+        },
+        "manageCategories": "إدارة الأقسام",
+        "manageCategoriesDesc": "إضافة وتعديل وحذف أقسام المنتدى الهندسي.",
+        "newCategory": "قسم جديد",
+        "newCategoryTitle": "إنشاء قسم جديد",
+        "newCategoryDesc": "تساعد الأقسام في تنظيم النقاشات الهندسية.",
+        "formErrors": {
+            "nameLength": "يجب أن يتكون الاسم من حرفين على الأقل.",
+            "descriptionLength": "يجب ألا يقل الوصف عن 10 أحرف."
+        },
+        "categoryName": "اسم القسم",
+        "categoryNamePlaceholder": "مثال: المحركات والمغيرات",
+        "categoryDescription": "وصف القسم",
+        "categoryDescriptionPlaceholder": "مناقشات حول محركات AC/DC ومغيرات السرعة VFD...",
+        "parentCategory": "القسم الرئيسي (اختياري)",
+        "parentCategoryPlaceholder": "اختر قسمًا رئيسيًا",
+        "noneParentCategory": "لا يوجد (قسم رئيسي)",
+        "createCategory": "إنشاء القسم",
+        "toast": {
+            "category": {
+                "successTitle": "تم إنشاء القسم",
+                "successDescription": "تمت إضافة القسم الجديد بنجاح.",
+                "errorTitle": "خطأ في إنشاء القسم",
+                "errorDescription": "حدث خطأ غير متوقع."
+            },
+            "thread": {
+                "deleteSuccessTitle": "تم حذف الموضوع",
+                "deleteSuccessDescription": "تمت إزالة الموضوع من المنتدى.",
+                "deleteErrorTitle": "خطأ في حذف الموضوع",
+                "deleteErrorDescription": "تعذر حذف الموضوع."
+            },
+            "report": {
+                "resolveSuccessTitle": "تم حل البلاغ",
+                "resolveSuccessDescription": "تم تعيين البلاغ كمحلول.",
+                "resolveErrorTitle": "خطأ أثناء حل البلاغ"
+            }
+        },
+        "edit": "تعديل",
+        "delete": "حذف",
+        "noSubcategories": "لا توجد أقسام فرعية.",
+        "deletedUser": "مستخدم محذوف",
+        "unknownUser": "مستخدم غير معروف",
+        "totalThreads": "مواضيع",
+        "deleteAllThreads": "حذف جميع المواضيع",
+        "deleteAllConfirmTitle": "هل أنت متأكد من حذف جميع المواضيع في المنتدى؟",
+        "deleteAllConfirmDesc": "هذا الإجراء نهائي ولا يمكن التراجع عنه. سيتم مسح جميع المواضيع والتعليقات.",
+        "cancel": "إلغاء",
+        "confirmDeleteAll": "نعم، احذف الكل",
+        "deletingAll": "جارٍ حذف المواضيع...",
+        "allThreadsDeleted": "تم حذف جميع المواضيع",
+        "allThreadsDeletedDesc": "تم حذف {{count}} موضوع من المنتدى بنجاح.",
+        "noThreadsToDelete": "لا توجد مواضيع للحذف",
+        "noThreadsToDeleteDesc": "المنتدى فارغ بالفعل.",
+        "threadManagementTitle": "إدارة المواضيع",
+        "threadManagementDesc": "عرض وإدارة جميع مواضيع المنتدى.",
+        "table": {
+            "title": "العنوان",
+            "author": "الكاتب",
+            "category": "القسم",
+            "comments": "التعليقات",
+            "created": "تاريخ الإنشاء"
+        },
+        "actions": "الإجراءات",
+        "unknownCategory": "بدون تصنيف",
+        "viewThread": "عرض الموضوع",
+        "deleteThread": "حذف الموضوع",
+        "confirmDelete": {
+            "title": "هل أنت متأكد؟",
+            "description": "سيتم حذف هذا الموضوع نهائيًا.",
+            "cancel": "إلغاء",
+            "confirm": "حذف"
+        },
+        "noThreadsFound": "لم يتم إنشاء مواضيع بعد.",
+        "permissionDenied": {
+            "title": "تم رفض الإذن",
+            "description": "يجب أن تكون مسؤولاً لعرض هذه الصفحة."
+        }
+    },
+    "content": {
+        "title": "إدارة المحتوى",
+        "description": "إدارة المقالات في المكتبة المرجعية.",
+        "seedContent": "تعبئة المحتوى الأولي",
+        "addSection": "إضافة قسم جديد",
+        "editSection": "تعديل القسم",
+        "deleteSection": "حذف القسم",
+        "sectionName": "اسم القسم",
+        "sectionDescription": "وصف القسم",
+        "iconName": "اسم الأيقونة (Lucide)",
+        "order": "ترتيب العرض",
+        "createSection": "إنشاء القسم",
+        "saveChanges": "حفظ التغييرات",
+        "articles": "المقالات",
+        "addArticle": "إضافة مقال جديد",
+        "editArticle": "تعديل المقال",
+        "articleTitle": "عنوان المقال",
+        "articleContent": "محتوى المقال (يدعم Markdown)",
+        "createArticle": "إنشاء المقال",
+        "attachFile": "إرفاق مستند",
+        "uploadFile": "رفع ملف",
+        "uploadFileDesc": "رفع ملف PDF أو مستند فني.",
+        "confirmDelete": "هل أنت متأكد من رغبتك في حذف هذا العنصر؟",
+        "toast": {
+            "sectionCreated": "تم إنشاء القسم بنجاح.",
+            "sectionUpdated": "تم تحديث القسم بنجاح.",
+            "sectionDeleted": "تم حذف القسم.",
+            "articleCreated": "تم إنشاء المقال بنجاح.",
+            "articleUpdated": "تم تحديث المقال بنجاح.",
+            "articleDeleted": "تم حذف المقال."
+        }
+    },
+    "settings": {
+        "title": "إعدادات المنصة",
+        "description": "تكوين الخيارات العامة للموقع.",
+        "general": {
+            "title": "الإعدادات العامة",
+            "siteName": "اسم الموقع",
+            "siteDescription": "وصف الموقع (SEO)",
+            "metaTags": "الكلمات المفتاحية (مفصولة بفواصل)",
+            "metaTagsPlaceholder": "هندسة، كهرباء، صيانة، ميكانيكا",
+            "siteAuthor": "مطور الموقع",
+            "adminEmail": "بريد المشرف المسؤول"
+        },
+        "payments": {
+            "title": "أسعار الاشتراكات",
+            "matePlusPrice": "السعر الشهري لباقة Mate+ (EUR)",
+            "matePlusDiscountPrice": "السعر المخفض الترويجي (EUR، اختياري)"
+        },
+        "paypal": {
+            "title": "تكوين بوابة PayPal",
+            "description": "تكوين بيانات اعتماد PayPal REST API.",
+            "paypalEmail": "بريد PayPal للأعمال",
+            "paypalEmailPlaceholder": "مثال: payments@yourcompany.com",
+            "paypalClientId": "معرف العميل (Client ID)",
+            "paypalClientIdPlaceholder": "الصق Client ID لتطبيق PayPal REST",
+            "paypalClientSecret": "المفتاح السري (Secret Key)",
+            "paypalClientSecretPlaceholder": "الصق المفتاح السري لتطبيق PayPal REST",
+            "paypalEnvironment": "بيئة العمل",
+            "paypalEnvironmentLive": "مباشر (Production)",
+            "paypalEnvironmentSandbox": "تجريبي (Sandbox)",
+            "paypalCurrency": "عملة المعاملات",
+            "paypalWebhookId": "معرف Webhook (اختياري)",
+            "paypalWebhookIdPlaceholder": "معرف Webhook اختياري للتحقق من التوقيع"
+        },
+        "banners": {
+            "title": "إعلانات الموقع",
+            "maintenanceMode": "وضع الصيانة",
+            "maintenanceModeDesc": "عرض شريط علوي يوضح أن الموقع قيد الصيانة."
+        },
+        "notification": {
+            "title": "شريط التنبيهات العام",
+            "showNotification": "عرض شريط التنبيه",
+            "showNotificationDesc": "عرض رسالة مخصصة أعلى صفحات الموقع.",
+            "notificationMessage": "نص التنبيه",
+            "notificationMessagePlaceholder": "مثال: ميزات وأدوات جديدة متاحة الآن!"
+        },
+        "saveChanges": "حفظ التغييرات",
+        "toast": {
+            "successTitle": "تم حفظ الإعدادات",
+            "successDescription": "تم تطبيق التغييرات بنجاح.",
+            "errorTitle": "خطأ في الحفظ",
+            "errorDescription": "تعذر حفظ الإعدادات."
+        },
+        "permissionDenied": {
+            "title": "تم رفض الإذن",
+            "description": "يجب أن تكون مسؤولاً لعرض هذه الصفحة."
+        }
+    },
+    "tools": {
+        "title": "الأدوات الإدارية",
+        "description": "أدوات الصيانة والتحكم الإداري للنظام.",
+        "calculatorManagement": "إدارة الحاسبات",
+        "calculatorManagementDesc": "تفعيل أو تعطيل الحاسبات للأعضاء.",
+        "manage": "إدارة",
+        "bulkEmail": "بريد جماعي للأعضاء",
+        "bulkEmailDesc": "إرسال بريد إلكتروني لجميع الأعضاء المسجلين.",
+        "sendEmail": "إرسال البريد",
+        "databaseBackup": "نسخ احتياطي لقاعدة البيانات",
+        "databaseBackupDesc": "إنشاء نسخة احتياطية كاملة لقاعدة بيانات Firestore.",
+        "createBackup": "إنشاء نسخة",
+        "clearCommunity": "مسح بيانات المجتمع",
+        "clearCommunityDesc": "حذف جميع المواضيع والتعليقات نهائيًا.",
+        "clearData": "مسح البيانات"
+    },
+    "calculators": {
+        "title": "إدارة الحاسبات والأدوات",
+        "description": "تمكين أو تعطيل الحاسبات عبر المنصة.",
+        "toast": {
+            "successTitle": "تم تحديث الأداة",
+            "successDescription": "تمت {{status}} أداة {{toolName}}.",
+            "enabled": "إتاحة",
+            "disabled": "تعطيل",
+            "errorTitle": "فشل التحديث",
+            "errorDescription": "تعذر تحديث حالة الأداة."
+        },
+        "calculatorNames": {
+            "ohmsLaw": "قانون أوم",
+            "cableSizing": "مقاطع الكابلات",
+            "threePhasePower": "القدرة ثلاثية الأطوار",
+            "motorCurrent": "تيار المحرك",
+            "plcIoAddressing": "عناوين PLC I/O",
+            "plcTimerConverter": "مؤقتات الـ PLC",
+            "resistorColorCode": "ألوان المقاومات",
+            "seriesParallelCalculator": "حاسبة توالي/توازي",
+            "unitConverter": "محول الوحدات",
+            "beltAndPulley": "السيور والبكرات",
+            "pumpFlowAndEfficiency": "قدرة وتدفق المضخات",
+            "bearingLife": "عمر المحامل",
+            "motorRPMCalculator": "سرعة المحرك",
+            "torqueConverter": "محول العزم",
+            "beltLengthCalculator": "طول السير",
+            "thermalExpansion": "التمدد الحراري"
+        },
+        "calculatorDescriptions": {
+            "voltageCurrentResistance": "حساب الجهد، التيار، المقاومة أو القدرة.",
+            "calculateRequiredCableGauge": "تحديد مقطع الكابل المناسب للحمل.",
+            "kwKvaAndPowerCalculations": "حساب kW و kVA ومعامل القدرة.",
+            "fullLoadCurrentEstimations": "تقدير تيار الحمل الكامل للمحرك.",
+            "convertAddressesFormats": "تحويل عناوين PLC بين الأنظمة العددية.",
+            "convertPresetToDuration": "حساب زمن المؤقت من القيمة والقاعدة.",
+            "readResistorValues": "قراءة قيمة المقاومة من أشرطة الألوان.",
+            "calculateCombinedResistance": "إيجاد المقاومة أو السعة المكافئة.",
+            "pressureLengthTempMore": "تحويل الوحدات الهندسية المختلفة.",
+            "calculateSpeedAndRatios": "حساب سرعات ونسب نقل الحركة بالسيور.",
+            "analyzePumpPerformance": "تحليل منحنيات وكفاءة المضخات.",
+            "estimateBearingLifespan": "تقدير عمر المحامل الاسمي L10.",
+            "determineMotorSpeed": "حساب السرعة التزامنية لمحركات AC.",
+            "convertTorqueUnits": "التحويل بين وحدات عزم الدوران.",
+            "calculateBeltLength": "حساب طول السير لنظام ثنائي البكرات.",
+            "calculateThermalExpansion": "حساب التمدد الحراري الناتج عن فارق الحرارة."
+        }
+    },
+    "users": {
+        "title": "إدارة المستخدمين",
+        "description": "البحث عن الحسابات وتعديل رتب المستخدمين.",
+        "permissionDenied": "تم رفض الإذن",
+        "permissionDeniedDescription": "يجب أن تكون مسؤولاً لعرض هذه الصفحة.",
+        "errorTitle": "خطأ في تحميل المستخدمين",
+        "errorDescription": "تعذر جلب قائمة المستخدمين.",
+        "searchPlaceholder": "البحث بالبريد الإلكتروني...",
+        "searchButton": "بحث",
+        "user": "المستخدم",
+        "email": "البريد الإلكتروني",
+        "role": "الرتبة",
+        "jobType": "المسمى الوظيفي",
+        "actions": "الإجراءات",
+        "unknownUser": "مستخدم غير معروف",
+        "userListingDisabled": "أدخل بريدًا إلكترونيًا واضغط بحث.",
+        "issueWarning": "إصدار إنذار",
+        "issueWarningTo": "إصدار إنذار لـ {{name}}",
+        "issueWarningDescription": "سيؤدي هذا إلى تسجيل إنذار رسمي في حساب المستخدم.",
+        "warningReason": "سبب الإنذار",
+        "warningReasonPlaceholder": "اكتب سبب الإنذار بالتفصيل...",
+        "submitWarning": "إرسال الإنذار",
+        "setRoleUser": "تعيين كرتبة مستخدم",
+        "setRoleModerator": "تعيين كرتبة مشرف",
+        "setRoleAdmin": "تعيين كرتبة مسؤول",
+        "toast": {
+            "roleUpdateSuccessTitle": "تم تحديث الرتبة",
+            "roleUpdateSuccessDescription": "تم تحديث رتبة {{name}} إلى {{role}}.",
+            "roleUpdateErrorTitle": "فشل تحديث الرتبة",
+            "warningSuccessTitle": "تم إصدار الإنذار",
+            "warningSuccessDescription": "تم تسجيل الإنذار بحق {{name}}.",
+            "warningErrorTitle": "فشل إصدار الإنذار"
+        }
+    },
+    "payments": {
+        "title": "سجل المدفوعات",
+        "description": "عرض وإدارة جميع المعاملات المالية.",
+        "addPaymentButton": "إضافة دفعة يدوية",
+        "dialog": {
+            "title": "تسجيل دفعة يدوية",
+            "description": "لتسجيل المدفوعات الخارجية في النظام."
+        },
+        "form": {
+            "userId": "معرف المستخدم (UID)",
+            "userIdPlaceholder": "معرف Firebase UID للمستخدم",
+            "subscriptionId": "معرف الاشتراك (اختياري)",
+            "subscriptionIdPlaceholder": "معرف الاشتراك المرتبط",
+            "amount": "المبلغ (بالسنت)",
+            "amountPlaceholder": "مثال: 1000 تعني 10.00 €",
+            "currency": "العملة",
+            "status": "الحالة",
+            "gateway": "البوابة",
+            "gatewayPlaceholder": "مثال: manual, paypal, stripe",
+            "addButton": "إضافة دفعة يدوية"
+        },
+        "statuses": {
+            "succeeded": "ناجحة",
+            "pending": "معلقة",
+            "failed": "فاشلة"
+        },
+        "toast": {
+            "successTitle": "تمت إضافة الدفعة",
+            "successDescription": "تم تسجيل الدفعة اليدوية بنجاح.",
+            "errorTitle": "خطأ",
+            "errorDescription": "تعذر إنشاء سجل الدفع."
+        },
+        "table": {
+            "user": "المستخدم",
+            "amount": "المبلغ",
+            "status": "الحالة",
+            "date": "التاريخ",
+            "transactionId": "رقم المعاملة"
+        },
+        "noPayments": "لا توجد سجلات دفع.",
+        "viewDetails": "عرض التفاصيل",
+        "issueRefund": "إصدار استرداد",
+        "permissionDenied": {
+            "title": "تم رفض الإذن",
+            "description": "يجب أن تكون مسؤولاً لعرض هذه الصفحة."
+        },
+        "errorLoadingTitle": "خطأ في تحميل المدفوعات",
+        "errorLoadingDescription": "تعذر جلب بيانات الدفع."
+    },
+    "subscriptions": {
+        "title": "اشتراكات المستخدمين",
+        "description": "إدارة اشتراكات باقة Mate+ لجميع الأعضاء.",
+        "addSubscriptionButton": "إضافة اشتراك يدوي",
+        "dialog": {
+            "title": "منح اشتراك يدوي",
+            "description": "منح مستخدم صلاحية Mate+ يدويًا لفترة محددة."
+        },
+        "form": {
+            "userId": "معرف المستخدم (UID)",
+            "userIdPlaceholder": "معرف Firebase UID للمستخدم",
+            "duration": "المدة (بالشهور)",
+            "addButton": "منح الاشتراك"
+        },
+        "plans": {
+            "mateplus": "Mate+"
+        },
+        "statuses": {
+            "active": "نشط",
+            "canceled": "ملغي",
+            "past_due": "متأخر"
+        },
+        "toast": {
+            "successTitle": "تمت إضافة الاشتراك",
+            "successDescription": "تمت ترقية المستخدم إلى رتبة Mate+.",
+            "errorTitle": "خطأ",
+            "errorDescription": "تعذر منح الاشتراك.",
+            "updateSuccessTitle": "تم تحديث الاشتراك",
+            "updateSuccessDescription": "تم حفظ تفاصيل الاشتراك.",
+            "updateErrorTitle": "فشل التحديث",
+            "updateErrorDescription": "تعذر تحديث الاشتراك.",
+            "cancelSuccessTitle": "تم إلغاء الاشتراك",
+            "cancelSuccessDescription": "لن يتم تجديد الاشتراك.",
+            "cancelErrorTitle": "فشل الإلغاء"
+        },
+        "table": {
+            "user": "المستخدم",
+            "plan": "الباقة",
+            "status": "الحالة",
+            "endDate": "تاريخ الانتهاء"
+        },
+        "cancelSubscription": "إلغاء الاشتراك",
+        "details": {
+            "editTitle": "تعديل الاشتراك",
+            "editDescription": "تعديل بيانات اشتراك المستخدم {{userId}}.",
+            "startDate": "تاريخ البدء",
+            "endDate": "تاريخ الانتهاء",
+            "pickDate": "اختر تاريخًا",
+            "saveChanges": "حفظ التغييرات"
+        },
+        "cancelDialog": {
+            "title": "إلغاء الاشتراك؟",
+            "description": "سيؤدي هذا إلى سحب صلاحيات Mate+ من المستخدم فورًا.",
+            "cancel": "إلغاء",
+            "confirm": "نعم، ألغِ الاشتراك"
+        },
+        "noSubscriptionsInStatus": "لا توجد اشتراكات في هذه الحالة.",
+        "permissionDenied": {
+            "title": "تم رفض الإذن",
+            "description": "يجب أن تكون مسؤولاً لعرض هذه الصفحة."
+        },
+        "errorLoadingTitle": "خطأ في تحميل الاشتراكات",
+        "errorLoadingDescription": "تعذر جلب بيانات الاشتراكات."
+    }
+}

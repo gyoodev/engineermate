@@ -616,56 +616,12 @@ function CommunityPageContent() {
   const { isAdmin } = useUserRole();
   const { toast } = useToast();
   const [openNewThread, setOpenNewThread] = useState(false);
-  const [isDeletingAll, setIsDeletingAll] = useState(false);
-  const [isDeleteAllOpen, setIsDeleteAllOpen] = useState(false);
   const { t } = useTranslation('community');
 
   // Search & Filters state
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<'all' | 'trending' | 'solved' | 'wiki' | 'unanswered' | 'saved'>('all');
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]);
-
-  const handleDeleteAllThreads = async () => {
-    if (!firestore || !isAdmin) return;
-    setIsDeletingAll(true);
-    try {
-      const threadsSnapshot = await getDocs(collection(firestore, 'community_threads'));
-      if (threadsSnapshot.empty) {
-        toast({
-          title: t('admin.noThreadsToDelete') || 'No threads to delete',
-          description: t('admin.noThreadsToDeleteDesc') || 'The community forum is already empty.',
-        });
-        setIsDeletingAll(false);
-        setIsDeleteAllOpen(false);
-        return;
-      }
-
-      const docs = threadsSnapshot.docs;
-      const batchSize = 400;
-      for (let i = 0; i < docs.length; i += batchSize) {
-        const batch = writeBatch(firestore);
-        const chunk = docs.slice(i, i + batchSize);
-        chunk.forEach((d) => {
-          batch.delete(d.ref);
-        });
-        await batch.commit();
-      }
-
-      toast({
-        title: t('admin.allThreadsDeleted') || 'All Threads Deleted',
-        description: t('admin.allThreadsDeletedDesc')?.replace('{{count}}', String(docs.length)) || `Successfully deleted ${docs.length} thread(s) from the community.`,
-      });
-    } catch (error: any) {
-      toast({
-        variant: 'destructive',
-        title: 'Error Deleting Threads',
-        description: error.message || 'Failed to delete all community threads.',
-      });
-    } finally {
-      setIsDeletingAll(false);
-      setIsDeleteAllOpen(false);
-    }
-  };
 
   const handleDeleteSingleThread = async (threadId: string, e?: React.MouseEvent) => {
     if (e) {
@@ -875,69 +831,6 @@ function CommunityPageContent() {
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
-          )}
-
-          {/* Admin Direct Management Controls */}
-          {isAdmin && (
-            <div className="p-4 rounded-xl border border-destructive/30 bg-destructive/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-destructive/10 text-destructive flex-shrink-0">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm font-semibold text-destructive flex items-center gap-1.5">
-                    {t('admin.adminActions') || 'Admin Controls'}
-                    <Badge variant="destructive" className="text-[10px] py-0 px-1.5 h-4 font-mono">ADMIN</Badge>
-                  </h4>
-                  <p className="text-[11px] text-muted-foreground">
-                    Total active forum threads: <strong className="text-foreground">{threads?.length || 0}</strong>
-                  </p>
-                </div>
-              </div>
-
-              <AlertDialog open={isDeleteAllOpen} onOpenChange={setIsDeleteAllOpen}>
-                <AlertDialogTrigger asChild>
-                  <Button
-                    variant="destructive"
-                    size="sm"
-                    disabled={isDeletingAll || !threads || threads.length === 0}
-                    className="text-xs font-semibold gap-1.5 shrink-0 shadow-sm"
-                  >
-                    {isDeletingAll ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        {t('admin.deletingAll') || 'Deleting All...'}
-                      </>
-                    ) : (
-                      <>
-                        <Trash2 className="w-3.5 h-3.5" />
-                        {t('admin.deleteAllThreads') || 'Delete All Threads'}
-                      </>
-                    )}
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle className="text-destructive flex items-center gap-2">
-                      <Trash2 className="w-5 h-5" />
-                      {t('admin.deleteAllConfirmTitle') || 'Delete All Community Threads?'}
-                    </AlertDialogTitle>
-                    <AlertDialogDescription>
-                      {t('admin.deleteAllConfirmDesc') || 'This action is permanent and cannot be undone. All threads, questions, and replies in the community forum will be permanently removed.'}
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>{t('admin.cancel') || 'Cancel'}</AlertDialogCancel>
-                    <AlertDialogAction
-                      onClick={handleDeleteAllThreads}
-                      className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-semibold"
-                    >
-                      {t('admin.confirmDeleteAll') || 'Yes, Delete All'}
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </div>
           )}
 
           {/* Search and Discovery Filters */}

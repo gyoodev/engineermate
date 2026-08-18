@@ -1,0 +1,161 @@
+{
+    "title": "Mate+ Premium Engineering Tools",
+    "description": "Umfassende Suite von 12 Echtzeit-Simulatoren, KI-Diagnose-Engines und physikalischen Präzisionslösern.",
+    "notSubscribedTitle": "Dies ist ein Mate+ Premium-Feature",
+    "notSubscribedDescription": "Dieses Tool steht exklusiv Mate+ Abonnenten zur Verfügung.",
+    "upgradeButton": "Auf Mate+ upgraden",
+    "searchPlaceholder": "Tools, Simulatoren, ISO-Standards durchsuchen...",
+    "unlockedBadge": "Freigeschaltet",
+    "lockedBadge": "Mate+ Premium",
+    "launchTool": "Tool starten",
+    "upgradeToUnlock": "Upgrade zum Freischalten",
+    "categories": {
+        "all": "Alle Tools",
+        "ai": "KI & Diagnostik",
+        "mechanical": "Mechanik",
+        "electrical": "Elektrotechnik",
+        "fluid": "Hydraulik & Fluide"
+    },
+    "tools": {
+        "ai-copilot": {
+            "title": "KI-Diagnose-Copilot",
+            "description": "Mehrdimensionale Fehlerursachenanalyse, Kritikalitätsbewertung und automatisierte Reparatur-SOPs."
+        },
+        "hydraulic-simulator": {
+            "title": "Hydraulik- & Rohrströmungs-Simulator",
+            "description": "Darcy-Weisbach-Reibungslöser, Reynolds-Dynamik, Druckverlust und Pumpenleistungsauslegung in Echtzeit."
+        },
+        "predictive-maintenance": {
+            "title": "Vorausschauende Fehleranalyse",
+            "description": "Nutzen Sie Machine Learning zur Analyse von Sensorzeitreihen und zur Vorhersage von Wartungsfenstern."
+        },
+        "part-recognizer": {
+            "title": "KI-Bauteil- & Komponenten-Erkennung",
+            "description": "Laden Sie Fotos von Maschinenteilen hoch, um Herstellerspezifikationen und Werkstoffklassen automatisch zu identifizieren.",
+            "premiumFeature": {
+                "title": "Dies ist ein Mate+ Premium-Feature",
+                "description": "Dieses Tool steht exklusiv Mate+ Abonnenten zur Verfügung.",
+                "upgradeButton": "Auf Mate+ upgraden"
+            },
+            "input": {
+                "imageLabel": "Bauteilfoto",
+                "uploadInstruction": "Klicken oder Bild per Drag & Drop ablegen.",
+                "descriptionLabel": "Zusätzliche Hinweise (Optional)",
+                "descriptionPlaceholder": "z. B. 'Dieses Teil erzeugt ein Klappern' oder 'Aus Förderband Modell 2005'",
+                "recognizeButton": "Bauteil erkennen",
+                "recognizingButton": "Erkennung läuft..."
+            },
+            "results": {
+                "title": "Erkennungsergebnis",
+                "loading": "Bild wird mit Vision-ML analysiert...",
+                "errorTitle": "Erkennung fehlgeschlagen",
+                "partName": "Bauteilbezeichnung / Modell",
+                "materials": "Wahrscheinliche Werkstoffe",
+                "description": "Beschreibung & Anwendung",
+                "manufacturerUrl": "Hersteller-Website",
+                "visitManufacturer": "Hersteller besuchen",
+                "productUrl": "Produktdatenblatt-URL",
+                "viewProductPage": "Produktseite ansehen",
+                "noResults": "Noch keine Ergebnisse. Laden Sie ein Bild hoch und klicken Sie auf 'Bauteil erkennen'."
+            },
+            "toast": {
+                "noImage": {
+                    "title": "Kein Bild ausgewählt",
+                    "description": "Bitte laden Sie vor dem Start ein Foto hoch."
+                },
+                "error": {
+                    "title": "Erkennung fehlgeschlagen",
+                    "description": "Bei der Bauteilerkennung ist ein unerwarteter Fehler aufgetreten."
+                }
+            }
+        },
+        "barcode-scanner": {
+            "title": "Bauteil-Barcode & QR-Scanner",
+            "description": "Rufen Sie Herstellerdaten, Datenblätter und Materialeigenschaften durch Scannen von Barcodes sofort ab.",
+            "premiumFeature": {
+                "title": "Dies ist ein Mate+ Premium-Feature",
+                "description": "Dieses Tool steht exklusiv Mate+ Abonnenten zur Verfügung.",
+                "upgradeButton": "Auf Mate+ upgraden"
+            },
+            "toast": {
+                "cameraError": {
+                    "title": "Kamerazugriff verweigert",
+                    "description": "Bitte erlauben Sie den Zugriff in Ihren Browsereinstellungen."
+                },
+                "scanSuccess": {
+                    "title": "Bauteil identifiziert",
+                    "description": "Informationen für Teile-ID: {{partId}} gefunden."
+                }
+            },
+            "scanner": {
+                "title": "Scanner",
+                "liveScanTab": "Live-Kamera",
+                "uploadTab": "Bild hochladen",
+                "requestingPermission": "Kameraberechtigung wird angefordert...",
+                "permissionDenied": "Kamerazugriff verweigert. Bitte im Browser aktivieren.",
+                "scanningButton": "Scan läuft...",
+                "scanButton": "Barcode scannen",
+                "uploadInstruction": "Klicken Sie, um ein Barcode-Bild hochzuladen.",
+                "chooseImageButton": "Bild auswählen",
+                "rescanButton": "Erneut scannen"
+            },
+            "results": {
+                "title": "Scan-Ergebnis",
+                "partId": "Teile-ID",
+                "manufacturer": "Hersteller",
+                "materialInfo": "Materialinformationen",
+                "description": "Beschreibung",
+                "scanning": "Bauteildatenbank wird durchsucht...",
+                "noScan": "Noch keine Scan-Ergebnisse."
+            }
+        },
+        "vibration-analysis": {
+            "title": "ISO 10816 Schwingungsanalyse",
+            "description": "Klassifizieren Sie Schwinggeschwindigkeiten (RMS mm/s) nach ISO-Alarmgrenzen für Motoren, Pumpen und Lüfter."
+        },
+        "shaft-alignment": {
+            "title": "Präzisions-Wellenausrichtungs-Rechner",
+            "description": "Berechnen Sie Passplattenkorrekturen (Rim & Face) für gekoppelte Wellen zur Vermeidung von Lagerschäden."
+        },
+        "harmonic-distortion": {
+            "title": "IEEE 519 Oberschwingungsgehalt (THD)",
+            "description": "Berechnen Sie den THD-V und THD-I aus dem harmonischen Frequenzspektrum."
+        },
+        "cable-thermal-derating": {
+            "title": "IEC 60364 Thermische Kabelabminderung",
+            "description": "Simulieren Sie Kabelstrombelastbarkeiten unter Berücksichtigung von Umgebungswärme und Häufung."
+        },
+        "bearing-life": {
+            "title": "ISO 281 Lagerlebensdauer (L10h)",
+            "description": "Schätzen Sie die nominelle Lebensdauer von Kugel- und Rollenlagern basierend auf dynamischer Last und Drehzahl."
+        },
+        "belt-pulley-speed": {
+            "title": "Riemen- & Riemenscheiben-Geschwindigkeit",
+            "description": "Berechnen Sie Abtriebs-Drehzahl, Achsabstand, Riemengeschwindigkeit und Drehmomentverhältnis."
+        },
+        "power-factor": {
+            "title": "Leistungsfaktorkorrektur (cos φ)",
+            "description": "Ermitteln Sie die erforderliche Blindleistungskompensation (kVAR) zur Vermeidung von Blindarbeitskosten."
+        },
+        "thermal-expansion": {
+            "title": "Thermische Längenausdehnung & Spiel",
+            "description": "Berechnen Sie Wellenwachstum und Dehnungsausgleicher bei extremen Temperaturgradienten."
+        },
+        "cable-sizing": {
+            "title": "Kabelquerschnitt & Strombelastbarkeit",
+            "description": "Bestimmen Sie den optimalen Leiterquerschnitt unter Einhaltung des zulässigen Spannungsfalls."
+        },
+        "pump-flow": {
+            "title": "Kreiselpumpen-Betriebskurven",
+            "description": "Analysieren Sie Pumpenkennlinien, hydraulische Leistung (kW/PS) und Gesamtförderhöhe (TDH)."
+        }
+    },
+    "premiumFeature": {
+        "title": "Dies ist ein Mate+ Premium-Feature",
+        "description": "Dieses Tool steht exklusiv Mate+ Abonnenten zur Verfügung.",
+        "upgradeButton": "Auf Mate+ upgraden"
+    },
+    "equipmentData": "Anlagendaten",
+    "componentType": "Komponententyp",
+    "runtimeHours": "Betriebsstunden"
+}

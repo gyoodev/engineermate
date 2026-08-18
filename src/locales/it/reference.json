@@ -1,0 +1,77 @@
+{
+    "title": "Libreria Tecnica di Riferimento",
+    "description": "Raccolta di dati tecnici essenziali, schemi di collegamento e procedure operative.",
+    "noContent": "Nessun contenuto di riferimento è stato ancora inserito dall'amministratore.",
+    "requestButton": "Richiedi Informazioni",
+    "uploadButton": "Carica Documento",
+    "requestDialog": {
+        "title": "Richiedi Nuove Informazioni",
+        "description": "Non trovi ciò che cerchi? Invia una richiesta per includerlo nella libreria tecnica.",
+        "form": {
+            "topic": "Argomento / Oggetto",
+            "topicPlaceholder": "es. 'Gradi di Protezione Involucri NEMA/IP'",
+            "description": "Descrizione",
+            "descriptionPlaceholder": "Descrivi in dettaglio le informazioni tecniche richieste...",
+            "submit": "Invia Richiesta"
+        },
+        "toast": {
+            "authError": "Devi aver effettuato l'accesso per inviare una richiesta.",
+            "successTitle": "Richiesta Inviata",
+            "successDescription": "Grazie! La tua richiesta verrà esaminata da un amministratore.",
+            "errorTitle": "Errore durante l'invio della richiesta"
+        }
+    },
+    "uploadDialog": {
+        "title": "Carica nella Libreria",
+        "description": "Invia il tuo documento per la revisione. Se approvato, sarà aggiunto alla libreria.",
+        "form": {
+            "title": "Titolo del Documento",
+            "category": "Categoria",
+            "categoryPlaceholder": "Seleziona una categoria",
+            "description": "Breve Descrizione",
+            "descriptionPlaceholder": "Di cosa tratta questo documento?",
+            "file": "File",
+            "submit": "Invia per Revisione"
+        },
+        "toast": {
+            "successTitle": "Caricamento Inviato",
+            "successDescription": "Grazie! Il documento verrà revisionato da un amministratore."
+        }
+    },
+    "tabs": {
+        "electrical": "Elettrotecnica",
+        "plc": "PLC",
+        "safety": "Sicurezza",
+        "mechanical": "Meccanica",
+        "manuals": "Centro Manuali",
+        "technicals": "Centro Schede Tecniche"
+    },
+    "items": {
+        "electrical": {
+            "title": "Principi di Ingegneria Elettrica",
+            "content": "Concetti fondamentali, formule e tabelle per ingegneri elettrotecnici."
+        },
+        "plc": {
+            "title": "Basi e Programmazione PLC",
+            "content": "Concetti cardine per comprendere e programmare i controllori programmabili."
+        },
+        "safety": {
+            "title": "Procedure di Sicurezza Elettrica",
+            "content": "Linee guida di sicurezza essenziali per interventi su apparecchiature elettriche."
+        },
+        "mechanical": {
+            "title": "Dati di Riferimento Meccanico",
+            "content": "Tabelle, giochi e tolleranze per le attività di manutenzione meccanica."
+        },
+        "manuals": {
+            "title": "Centro Manuali",
+            "content": "Cerca e consulta manuali tecnici per una vasta gamma di macchinari industriali.",
+            "searchPlaceholder": "Cerca manuali per modello o produttore..."
+        },
+        "technicals": {
+            "title": "Centro Schede Tecniche",
+            "content": "Accedi al database di datasheet tecnici e specifiche di componenti industriali.",
+            "searchPlaceholder": "Cerca schede tecniche per codice componente..."
+        }
+    }
+}

@@ -1,0 +1,110 @@
+{
+    "title": "Base de Données Équipements & Machines",
+    "description": "Gérez et suivez l'ensemble de votre parc machines, plannings de maintenance et pièces critiques.",
+    "loginRequired": {
+        "title": "Connexion Requise",
+        "description": "Vous devez être connecté pour gérer votre base d'équipements.",
+        "loginButton": "Se Connecter"
+    },
+    "allEquipment": "Tous les Équipements",
+    "allEquipmentDescription": "Liste complète des équipements répertoriés dans votre base de données.",
+    "scanQr": "Scanner QR / Code-Barres",
+    "generateReport": "Générer un Rapport",
+    "addEquipment": "Ajouter un Équipement",
+    "details": "Détails",
+    "table": {
+        "name": "Nom",
+        "type": "Type",
+        "manufacturer": "Constructeur",
+        "model": "Modèle",
+        "actions": "Actions"
+    },
+    "noEquipment": {
+        "title": "Aucun Équipement",
+        "description": "Commencez par ajouter votre premier équipement à la base de données."
+    },
+    "form": {
+        "editTitle": "Modifier l'Équipement",
+        "addTitle": "Ajouter un Équipement",
+        "description": "Renseignez les spécifications techniques. Seul le nom est obligatoire.",
+        "name": "Désignation de l'Équipement",
+        "type": "Type d'Équipement",
+        "typePlaceholder": "ex. Pompe, Moteur Asynchrone, Variateur VFD",
+        "manufacturer": "Constructeur",
+        "manufacturerPlaceholder": "ex. Siemens, ABB, Schneider, SKF",
+        "model": "Référence Modèle",
+        "serialNumber": "Numéro de Série",
+        "location": "Emplacement / Ligne",
+        "locationPlaceholder": "ex. Ligne de Production 3",
+        "maintenancePeriods": "Périodicité de Maintenance",
+        "maintenancePeriodsPlaceholder": "ex. 'Contrôle roulements tous les 6 mois'",
+        "lubricants": "Lubrifiants & Huiles",
+        "lubricantsPlaceholder": "ex. 'Huile hydraulique ISO VG 46'",
+        "maintenanceParts": "Pièces d'Usure Périodiques",
+        "maintenancePartsPlaceholder": "ex. 'Cartouche filtre P/N 12345'",
+        "criticalParts": "Pièces de Rechange Critiques",
+        "criticalPartsPlaceholder": "ex. 'Contacteur principal P/N 67890'",
+        "addButton": "Ajouter l'Équipement",
+        "saveButton": "Enregistrer les Modifications",
+        "toast": {
+            "addSuccess": "Équipement Ajouté",
+            "addSuccessDescription": "L'équipement a été enregistré dans votre base de données.",
+            "updateSuccess": "Équipement Mis à Jour",
+            "updateSuccessDescription": "Les détails de l'équipement ont été mis à jour.",
+            "deleteSuccess": "Équipement Supprimé",
+            "deleteSuccessDescription": "L'équipement a été retiré de votre base de données.",
+            "error": "Une Erreur est Survenue"
+        }
+    },
+    "detailsDialog": {
+        "maintenanceAlerts": "Activer les rappels de maintenance pour cet équipement",
+        "delete": "Supprimer",
+        "edit": "Modifier"
+    },
+    "barcodeScanner": {
+        "title": "Scanner Code-Barres / QR",
+        "videoError": "Erreur d'accès à la caméra :",
+        "scanning": "Scan en cours...",
+        "simulateScan": "Simuler le Scan",
+        "toast": {
+            "cameraError": {
+                "title": "Accès Caméra Refusé",
+                "description": "Veuillez autoriser l'accès à la caméra dans les paramètres de votre navigateur."
+            },
+            "scanSuccess": {
+                "title": "Composant Trouvé",
+                "description": "Données trouvées pour la référence : {{partId}}."
+            }
+        },
+        "scanner": {
+            "title": "Scanner",
+            "liveScanTab": "Scan Caméra",
+            "uploadTab": "Importer une Image",
+            "requestingPermission": "Demande d'autorisation caméra...",
+            "permissionDenied": "Autorisation refusée. Veuillez l'activer dans votre navigateur.",
+            "scanningButton": "Scan en cours...",
+            "scanButton": "Scanner le Code",
+            "uploadInstruction": "Cliquez pour importer une image de code-barres.",
+            "chooseImageButton": "Choisir une Image",
+            "rescanButton": "Scanner à Nouveau"
+        },
+        "results": {
+            "title": "Résultat du Scan",
+            "partId": "Référence Pièce",
+            "manufacturer": "Constructeur",
+            "materialInfo": "Caractéristiques",
+            "description": "Description",
+            "scanning": "Recherche des informations composant...",
+            "noScan": "Aucun résultat pour le moment."
+        }
+    },
+    "reports": {
+        "json": "Exporter en JSON",
+        "csv": "Exporter en CSV",
+        "excel": "Exporter en Excel (XLSX)",
+        "pdf": "Exporter en PDF",
+        "comingSoon": "Fonctionnalité à Venir",
+        "comingSoonDescription": "L'export Excel sera disponible dans une prochaine mise à jour.",
+        "comingSoonPdf": "L'export PDF sera bientôt disponible."
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "title": "Sıkça Sorulan Sorular (SSS)",
+    "description": "EngineerMate, Mate+ aboneliği, mühendislik çözücüleri ve ödemeler hakkında sık sorulan soruların yanıtları.",
+    "q1_question": "EngineerMate nedir?",
+    "q1_answer": "EngineerMate; elektrik teknisyenleri, bakım şefleri ve mekanik mühendisleri için tasarlanmış yeni nesil bir mühendislik çalışma alanıdır. Hassas fiziksel hesaplayıcıları, gerçek zamanlı YZ arıza teşhisini, ekipman veritabanını ve aktif bir mühendis topluluğunu bir araya getirir.",
+    "q2_question": "EngineerMate'i kullanmak ücretsiz mi?",
+    "q2_answer": "Evet! EngineerMate, Ohm kanunu, 3 fazlı motor boyutlandırma, temel bakım araçları, Referans Kütüphanesi ve topluluk forumu dahil olmak üzere geniş bir ücretsiz araç setine sahiptir.",
+    "q3_question": "Mate+ abonelik planı neleri içerir?",
+    "q3_answer": "Mate+ profesyonel premium planımızdır (aylık $9.99). YZ Arıza Teşhis Asistanı, Hidrolik Akış Simülatörü, ISO 10816 Titreşim Şiddeti Analizörü, YZ Parça Tanıma ve denetime hazır PDF rapor dışa aktarma dahil 12 gelişmiş aracı açar.",
+    "q4_question": "PayPal ile otomatik aktivasyon nasıl çalışır?",
+    "q4_answer": "PayPal üzerinden ödemeyi tamamladığınızda, sunucumuz işlemi anında işler ve hesabınızı otomatik olarak Mate+ rolüne yükseltir. Manuel onay beklemeden tüm araçlar hemen aktifleşir.",
+    "q5_question": "YZ Teşhis Asistanı makineleri nasıl teşhis eder?",
+    "q5_answer": "YZ Asistanı; ISO 10816 titreşim şiddeti, sargı sıcaklığı artışı, akustik frekans spektrumu ve yağ kirlilik durumu gibi çok parametreli telemetri verilerini analiz ederek kök neden arıza olasılıklarını ve adım adım çözüm prosedürlerini hesaplar.",
+    "q6_question": "Formüller endüstriyel mühendislik standartlarına uygun mu?",
+    "q6_answer": "Evet. Hesaplayıcılarımız ISO 10816 (Mekanik Titreşim), ISO 281 (L10h Rulman Ömrü), IEC 60364 (Kablo Boyutlandırma ve Gerilim Düşümü) ve Darcy-Weisbach akışkanlar mekaniği standartlarına tam uyumludur.",
+    "q7_question": "Mate+ aboneliğimi istediğim zaman iptal edebilir miyim?",
+    "q7_answer": "Evet, aboneliğinizi PayPal hesabınızdan veya profil ayarlarınızdan dilediğiniz zaman iptal edebilirsiniz. Önceden ödenmiş dönemin sonuna kadar tüm Mate+ araçlarına tam erişiminiz devam eder.",
+    "q8_question": "Topluluk 'Kabul Edilen Çözüm' sistemi nasıl çalışır?",
+    "q8_answer": "Topluluk forumunda bir soru sorulduğunda, konu sahibi veya sertifikalı bir moderatör en doğru yanıtı 'Kabul Edilen Çözüm' olarak işaretleyebilir. Onaylanan yanıtlar özel bir rozet alır.",
+    "q9_question": "Tesis ekipman kayıtlarım ve verilerim güvende mi?",
+    "q9_answer": "Evet, kurumsal düzeyde şifreleme ve Firebase güvenlik kuralları kullanıyoruz. Ekipman veritabanınız ve bakım planlarınız tamamen korunmaktadır. Kredi kartı bilgileri sunucularımızda asla saklanmaz."
+}

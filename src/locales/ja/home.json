@@ -1,0 +1,53 @@
+{
+    "welcome": "専門分野を極めるエンジニアのために：",
+    "appName": "EngineerMate",
+    "description": "高精度物理計算、AI故障診断、産業コミュニティの知見を統合した次世代エンジニアリングワークベンチ。",
+    "suiteSubtitle": "次世代産業エンジニアリングスイート",
+    "exploreCalculators": "計算ツールを見る",
+    "matePlusSuite": "Mate+ スイート",
+    "precisionCalculators": "精密計算ツール",
+    "electricalAndMechanical": "電気＆機械工学",
+    "matePlusAiSolvers": "Mate+ AI ソルバー",
+    "failurePredictionAndVision": "故障予測＆画像認識",
+    "communityTopics": "コミュニティトピック",
+    "peerTroubleshooting": "技術者同士のトラブルシューティング",
+    "isoStandards": "ISO 規格準拠",
+    "isoStandardsDesc": "ISO 10816, 281 および IEC",
+    "engineeringModules": "エンジニアリングモジュール",
+    "engineeringModulesDesc": "分野を選択して、計算機・公式・ツールにアクセスします。",
+    "viewMatePlusFeatures": "Mate+ の機能を見る",
+    "launchModule": "モジュールを開く",
+    "matePlusSubscription": "Mate+ サブスクリプション",
+    "unlockAiDiagnostics": "AI 診断＆物理シミュレーションをアンロック",
+    "unlockAiDiagnosticsDesc": "AI 診断コパイロット、油圧シミュレータ、ISO 振動シビアリティ評価、CAD 部品認識に即座にアクセス。",
+    "upgradeToMatePlus": "Mate+ にアップグレード",
+    "login": "ログイン",
+    "register": "新規登録",
+    "features": {
+        "calculators": {
+            "name": "電気＆計算ツール",
+            "description": "電気計算公式、モーター選定、オームの法則、三相交流電力計算。",
+            "tag": "計算ツール"
+        },
+        "maintenance": {
+            "name": "保全＆機械ユーティリティ",
+            "description": "設備資産台帳、ISO 振動シビアリティ基準、芯出しアライメントツール。",
+            "tag": "保全運用"
+        },
+        "mateplus": {
+            "name": "Mate+ AI 診断スイート",
+            "description": "予知保全分析、AI 部品認識、油圧流体力学シミュレータ。",
+            "tag": "Mate+ スイート"
+        },
+        "community": {
+            "name": "エンジニアコミュニティ",
+            "description": "現場の電気・機械エンジニア同士で実際の産業課題を解決・共有。",
+            "tag": "フォーラム＆Q&A"
+        },
+        "reference": {
+            "name": "技術ナレッジベース",
+            "description": "結線図集、IP 保護等級表、ボルト締付トルク表、技術データシート。",
+            "tag": "規格＆ドキュメント"
+        }
+    }
+}

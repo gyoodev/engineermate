@@ -1,0 +1,101 @@
+{
+    "layout": {
+        "title": "Panneau de Modération",
+        "description": "Gérez les contenus de la communauté et les signalements.",
+        "accessDenied": "Accès Refusé",
+        "accessDeniedDescription": "Vous n'avez pas l'autorisation d'accéder à cette page.",
+        "goToDashboard": "Tableau de Bord",
+        "nav": {
+            "dashboard": "Tableau de Bord",
+            "reports": "Signalements",
+            "warnings": "Avertissements",
+            "actions": "Actions"
+        }
+    },
+    "dashboard": {
+        "pendingReports": "Signalements en Attente",
+        "pendingReportsDesc": "Signalements nécessitant un examen.",
+        "recentWarnings": "Avertissements Récents",
+        "recentWarningsDesc": "Avertissements émis lors des 7 derniers jours.",
+        "welcome": {
+            "title": "Bienvenue sur le Panneau de Modération",
+            "description": "Votre espace pour modérer les discussions de la communauté.",
+            "reportsLink": "Examiner les signalements de messages et sujets.",
+            "warningsLink": "Consulter l'historique des avertissements."
+        }
+    },
+    "reports": {
+        "title": "Contenus Signalés",
+        "description": "Examinez les signalements soumis par les membres.",
+        "deletedUser": "Utilisateur Supprimé",
+        "unknownUser": "Utilisateur Inconnu",
+        "table": {
+            "content": "Contenu",
+            "type": "Type",
+            "reason": "Motif",
+            "reporter": "Signalé par",
+            "date": "Date",
+            "status": "Statut"
+        },
+        "actions": {
+            "title": "Actions",
+            "viewContent": "Voir le Contenu",
+            "resolve": "Marquer comme Résolu"
+        },
+        "noReports": "Aucun signalement trouvé.",
+        "errorLoadingTitle": "Erreur de Chargement",
+        "errorLoadingDescription": "Impossible de récupérer les signalements.",
+        "toast": {
+            "resolveSuccessTitle": "Signalement Résolu",
+            "resolveSuccessDescription": "Le signalement a été marqué comme résolu.",
+            "resolveErrorTitle": "Erreur de Résolution"
+        }
+    },
+    "warnings": {
+        "title": "Historique des Avertissements",
+        "description": "Journal des avertissements émis par l'équipe de modération.",
+        "unknownUser": "Utilisateur Inconnu",
+        "noWarnings": "Cet utilisateur n'a aucun avertissement.",
+        "noUsers": "Aucun utilisateur trouvé.",
+        "viewButton": "Voir les Avertissements",
+        "userTable": {
+            "user": "Utilisateur",
+            "email": "E-mail",
+            "role": "Rôle"
+        },
+        "dialog": {
+            "title": "Avertissements pour {{name}}",
+            "description": "Gérer les avertissements de cet utilisateur."
+        },
+        "table": {
+            "user": "Utilisateur",
+            "moderator": "Émis par",
+            "reason": "Motif",
+            "date": "Date",
+            "relatedContent": "Contenu Associé",
+            "issuedBy": "Émis par",
+            "status": "Statut"
+        },
+        "statuses": {
+            "active": "Actif",
+            "forgiven": "Pardonné"
+        },
+        "viewContent": "Voir",
+        "issueNew": "Émettre un Avertissement",
+        "close": "Fermer",
+        "forgive": "Pardonner l'Avertissement",
+        "remove": "Supprimer l'Avertissement",
+        "removeDialog": {
+            "title": "Êtes-vous sûr ?",
+            "description": "Cette action supprimera définitivement l'avertissement.",
+            "cancel": "Annuler",
+            "confirm": "Oui, supprimer"
+        },
+        "toast": {
+            "forgiveSuccessTitle": "Avertissement Pardonné",
+            "forgiveSuccessDescription": "Le statut de l'avertissement a été mis à jour.",
+            "removeSuccessTitle": "Avertissement Supprimé",
+            "removeSuccessDescription": "L'avertissement a été définitivement supprimé."
+        }
+    }
+}

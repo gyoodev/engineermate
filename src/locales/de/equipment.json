@@ -1,0 +1,110 @@
+{
+    "title": "Anlagen- & Maschinen-Datenbank",
+    "description": "Verwalten und erfassen Sie all Ihre Maschinen, Wartungspläne und kritischen Ersatzteile an einem zentralen Ort.",
+    "loginRequired": {
+        "title": "Anmeldung erforderlich",
+        "description": "Sie müssen angemeldet sein, um Ihre Anlagendatenbank zu verwalten.",
+        "loginButton": "Zur Anmeldung"
+    },
+    "allEquipment": "Alle Anlagen & Maschinen",
+    "allEquipmentDescription": "Vollständige Liste aller in Ihrer Datenbank erfassten Industrieanlagen.",
+    "scanQr": "QR-/Barcode scannen",
+    "generateReport": "Bericht generieren",
+    "addEquipment": "Maschine hinzufügen",
+    "details": "Details",
+    "table": {
+        "name": "Bezeichnung",
+        "type": "Anlagentyp",
+        "manufacturer": "Hersteller",
+        "model": "Modell / Typ",
+        "actions": "Aktionen"
+    },
+    "noEquipment": {
+        "title": "Keine Maschinen erfasst",
+        "description": "Fügen Sie Ihre erste Anlage oder Maschine zur Datenbank hinzu."
+    },
+    "form": {
+        "editTitle": "Anlage bearbeiten",
+        "addTitle": "Neue Anlage erfassen",
+        "description": "Geben Sie die technischen Daten der Anlage ein. Nur die Bezeichnung ist erforderlich.",
+        "name": "Bezeichnung der Anlage",
+        "type": "Anlagentyp",
+        "typePlaceholder": "z. B. Kreiselpumpe, Drehstrommotor, Frequenzumrichter",
+        "manufacturer": "Hersteller",
+        "manufacturerPlaceholder": "z. B. Siemens, ABB, Danfoss, SKF",
+        "model": "Modell- / Typnummer",
+        "serialNumber": "Seriennummer",
+        "location": "Standort / Produktionslinie",
+        "locationPlaceholder": "z. B. Produktionslinie 3, Halle B",
+        "maintenancePeriods": "Wartungsintervalle",
+        "maintenancePeriodsPlaceholder": "z. B. 'Lagerschmierung alle 6 Monate'",
+        "lubricants": "Schmierstoffe & Öle",
+        "lubricantsPlaceholder": "z. B. 'ISO VG 46 Hydrauliköl'",
+        "maintenanceParts": "Reguläre Verschleißteile",
+        "maintenancePartsPlaceholder": "z. B. 'Filterpatrone P/N 12345'",
+        "criticalParts": "Kritische Ersatzteile",
+        "criticalPartsPlaceholder": "z. B. 'Hauptschütz P/N 67890'",
+        "addButton": "Anlage hinzufügen",
+        "saveButton": "Änderungen speichern",
+        "toast": {
+            "addSuccess": "Anlage hinzugefügt",
+            "addSuccessDescription": "Die neue Anlage wurde erfolgreich in Ihrer Datenbank gespeichert.",
+            "updateSuccess": "Anlage aktualisiert",
+            "updateSuccessDescription": "Die Anlagendaten wurden erfolgreich aktualisiert.",
+            "deleteSuccess": "Anlage gelöscht",
+            "deleteSuccessDescription": "Die Anlage wurde aus Ihrer Datenbank entfernt.",
+            "error": "Ein Fehler ist aufgetreten"
+        }
+    },
+    "detailsDialog": {
+        "maintenanceAlerts": "Wartungserinnerungen für diese Anlage aktivieren",
+        "delete": "Löschen",
+        "edit": "Bearbeiten"
+    },
+    "barcodeScanner": {
+        "title": "Barcode / QR-Code scannen",
+        "videoError": "Fehler beim Zugriff auf die Kamera:",
+        "scanning": "Scan läuft...",
+        "simulateScan": "Scan simulieren",
+        "toast": {
+            "cameraError": {
+                "title": "Kamerazugriff verweigert",
+                "description": "Bitte erlauben Sie den Kamerazugriff in Ihren Browsereinstellungen."
+            },
+            "scanSuccess": {
+                "title": "Bauteil gefunden",
+                "description": "Informationen für Teile-ID: {{partId}} gefunden."
+            }
+        },
+        "scanner": {
+            "title": "Scanner",
+            "liveScanTab": "Live-Kamera",
+            "uploadTab": "Bild hochladen",
+            "requestingPermission": "Kameraberechtigung wird angefordert...",
+            "permissionDenied": "Kameraberechtigung wurde verweigert. Bitte in den Browsereinstellungen aktivieren.",
+            "scanningButton": "Scan läuft...",
+            "scanButton": "Barcode scannen",
+            "uploadInstruction": "Klicken Sie hier, um ein Barcode-Bild hochzuladen.",
+            "chooseImageButton": "Bild auswählen",
+            "rescanButton": "Erneut scannen"
+        },
+        "results": {
+            "title": "Scan-Ergebnis",
+            "partId": "Teile-ID / Typ",
+            "manufacturer": "Hersteller",
+            "materialInfo": "Materialangaben",
+            "description": "Beschreibung",
+            "scanning": "Suche nach Teileinformationen...",
+            "noScan": "Noch keine Scan-Ergebnisse."
+        }
+    },
+    "reports": {
+        "json": "Als JSON exportieren",
+        "csv": "Als CSV exportieren",
+        "excel": "Als Excel (XLSX) exportieren",
+        "pdf": "Als PDF exportieren",
+        "comingSoon": "Funktion folgt in Kürze",
+        "comingSoonDescription": "Der Excel-Export wird in einem zukünftigen Update verfügbar sein.",
+        "comingSoonPdf": "Der PDF-Export wird in Kürze verfügbar sein."
+    }
+}

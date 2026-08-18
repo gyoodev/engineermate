@@ -1,0 +1,101 @@
+{
+    "layout": {
+        "title": "Moderatör Paneli",
+        "description": "Topluluk içeriğini ve kullanıcı etkileşimlerini yönetin.",
+        "accessDenied": "Erişim Reddedildi",
+        "accessDeniedDescription": "Bu sayfayı görüntüleme yetkiniz yok.",
+        "goToDashboard": "Kontrol Paneline Git",
+        "nav": {
+            "dashboard": "Kontrol Paneli",
+            "reports": "İçerik Bildirimleri",
+            "warnings": "Kullanıcı Uyarıları",
+            "actions": "İşlemler"
+        }
+    },
+    "dashboard": {
+        "pendingReports": "Bekleyen Bildirimler",
+        "pendingReportsDesc": "İnceleme bekleyen içerik bildirimleri.",
+        "recentWarnings": "Son Uyarılar",
+        "recentWarningsDesc": "Son 7 günde verilen uyarılar.",
+        "welcome": {
+            "title": "Moderatör Paneline Hoş Geldiniz",
+            "description": "Topluluk denetimi için yönetim merkeziniz.",
+            "reportsLink": "Konular ve yorumlar için kullanıcı bildirimlerini inceleyin.",
+            "warningsLink": "Kullanıcılara verilen tüm uyarıların geçmişini görüntüleyin."
+        }
+    },
+    "reports": {
+        "title": "Bildirilen İçerikler",
+        "description": "Kullanıcılar tarafından bildirilen şikayetleri inceleyin ve yönetin.",
+        "deletedUser": "Silinmiş Kullanıcı",
+        "unknownUser": "Bilinmeyen Kullanıcı",
+        "table": {
+            "content": "İçerik",
+            "type": "Tür",
+            "reason": "Neden",
+            "reporter": "Bildiren",
+            "date": "Tarih",
+            "status": "Durum"
+        },
+        "actions": {
+            "title": "İşlemler",
+            "viewContent": "İçeriği Gör",
+            "resolve": "Çözüldü Olarak İşaretle"
+        },
+        "noReports": "Bekleyen veya çözülmüş bildirim bulunamadı.",
+        "errorLoadingTitle": "Bildirimler Yüklenirken Hata Oluştu",
+        "errorLoadingDescription": "Bildirimler alınırken bir sorun oluştu.",
+        "toast": {
+            "resolveSuccessTitle": "Bildirim Çözüldü",
+            "resolveSuccessDescription": "Bildirim çözüldü olarak işaretlendi.",
+            "resolveErrorTitle": "Bildirim Çözülürken Hata Oluştu"
+        }
+    },
+    "warnings": {
+        "title": "Kullanıcı Uyarı Geçmişi",
+        "description": "Moderatör ekibi tarafından kullanıcılara verilen uyarıların kaydı.",
+        "unknownUser": "Bilinmeyen Kullanıcı",
+        "noWarnings": "Bu kullanıcıya henüz herhangi bir uyarı verilmedi.",
+        "noUsers": "Kullanıcı bulunamadı.",
+        "viewButton": "Uyarıları Gör",
+        "userTable": {
+            "user": "Kullanıcı",
+            "email": "E-posta",
+            "role": "Rol"
+        },
+        "dialog": {
+            "title": "{{name}} için Uyarılar",
+            "description": "Bu kullanıcıya ait uyarıları inceleyin veya yönetin."
+        },
+        "table": {
+            "user": "Uarılan Kullanıcı",
+            "moderator": "Uyaran Moderatör",
+            "reason": "Neden",
+            "date": "Veriliş Tarihi",
+            "relatedContent": "İlgili İçerik",
+            "issuedBy": "Uyaran Yetkili",
+            "status": "Durum"
+        },
+        "statuses": {
+            "active": "Aktif",
+            "forgiven": "Affedildi"
+        },
+        "viewContent": "Görüntüle",
+        "issueNew": "Yeni Uyarı Ver",
+        "close": "Kapat",
+        "forgive": "Uyarıyı Affet",
+        "remove": "Uyarıyı Sil",
+        "removeDialog": {
+            "title": "Emin misiniz?",
+            "description": "Bu işlem uyarıyı kalıcı olarak silecektir.",
+            "cancel": "İptal",
+            "confirm": "Evet, uyarıyı sil"
+        },
+        "toast": {
+            "forgiveSuccessTitle": "Uyarı Affedildi",
+            "forgiveSuccessDescription": "Uyarı durumu güncellendi.",
+            "removeSuccessTitle": "Uyarı Silindi",
+            "removeSuccessDescription": "Uyarı kalıcı olarak silindi."
+        }
+    }
+}

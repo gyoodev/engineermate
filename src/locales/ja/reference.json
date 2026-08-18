@@ -1,0 +1,77 @@
+{
+    "title": "技術リファレンス＆ナレッジベース",
+    "description": "電気・機械工学の重要技術データ、配線図、規格、標準作業手順書の統合ライブラリ。",
+    "noContent": "管理者によってリファレンスコンテンツがまだ登録されていません。",
+    "requestButton": "情報リクエスト",
+    "uploadButton": "資料をアップロード",
+    "requestDialog": {
+        "title": "新規情報の追加リクエスト",
+        "description": "お探しの資料が見つかりませんか？リクエストを送信していただければ、ライブラリへの追加を検討します。",
+        "form": {
+            "topic": "トピック / 件名",
+            "topicPlaceholder": "例：'NEMA / IP 盤保護等級一覧'",
+            "description": "詳細説明",
+            "descriptionPlaceholder": "追加を希望する技術情報について詳細にご記入ください...",
+            "submit": "リクエスト送信"
+        },
+        "toast": {
+            "authError": "リクエストを送信するにはログインが必要です。",
+            "successTitle": "リクエスト完了",
+            "successDescription": "ありがとうございます！管理者による確認後、対応いたします。",
+            "errorTitle": "リクエスト送信エラー"
+        }
+    },
+    "uploadDialog": {
+        "title": "ライブラリに資料を投稿",
+        "description": "技術資料を審査用に提出します。承認されるとライブラリに公開されます。",
+        "form": {
+            "title": "資料タイトル",
+            "category": "カテゴリー",
+            "categoryPlaceholder": "カテゴリーを選択",
+            "description": "概要説明",
+            "descriptionPlaceholder": "この資料の概要をご記入ください。",
+            "file": "ファイル",
+            "submit": "審査に提出"
+        },
+        "toast": {
+            "successTitle": "アップロード完了",
+            "successDescription": "ご提供ありがとうございます！管理者が内容を確認いたします。"
+        }
+    },
+    "tabs": {
+        "electrical": "電気工学",
+        "plc": "PLC・制御",
+        "safety": "安全規格",
+        "mechanical": "機械工学",
+        "manuals": "マニュアルセンター",
+        "technicals": "技術データシート"
+    },
+    "items": {
+        "electrical": {
+            "title": "電気工学の基本原則と公式",
+            "content": "電気エンジニアに必要な基礎概念、計算公式、許容電流早見表。"
+        },
+        "plc": {
+            "title": "PLC 基礎＆プログラミング技術",
+            "content": "産業用プログラマブルコントローラの設計・ラダー図・ST言語の基本概念。"
+        },
+        "safety": {
+            "title": "電気安全作業手順",
+            "content": "電気設備作業におけるLOTO（ロックアウト・タグアウト）等の重要安全基準。"
+        },
+        "mechanical": {
+            "title": "機械設計＆保全リファレンスデータ",
+            "content": "ボルト締付トルク、はめあい公差、軸受クリアランスなどの機械技術データ。"
+        },
+        "manuals": {
+            "title": "マニュアルセンター",
+            "content": "各種産業機械・インバータ・PLCの取扱説明書を検索・閲覧できます。",
+            "searchPlaceholder": "型式またはメーカー名でマニュアルを検索..."
+        },
+        "technicals": {
+            "title": "技術データシート",
+            "content": "部品仕様書、ピンアサイン、電気的特性データシートの検索データベース。",
+            "searchPlaceholder": "型番や部品番号でデータシートを検索..."
+        }
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "title": "Elektrotechnische Rechner",
+    "description": "Umfassende Suite von Präzisionsrechnern für Elektroingenieure und Automatisierungstechniker.",
+    "ohmsLaw": "Ohmsches Gesetz & Gleichstromleistung",
+    "ohmsLawDesc": "Berechnen Sie Spannung, Strom, Widerstand und elektrische Leistung mit Formelrad.",
+    "cableSizing": "Kabeldimensionierung & Spannungsfall",
+    "cableSizingDesc": "Ermitteln Sie den Leiterquerschnitt nach Strombelastbarkeit, Verlegeart und IEC/VDE-Grenzwerten.",
+    "threePhasePower": "3-Phasen-Drehstromleistung (kW/kVA)",
+    "threePhasePowerDesc": "Berechnen Sie Wirk-, Blind- und Scheinleistung, Leistungsfaktor und Außenleiterstrom.",
+    "motorCurrent": "Motor-Bemessungsstrom (FLA)",
+    "motorCurrentDesc": "Bestimmen Sie Nenn- und Anlaufströme für Ein- und Dreiphasen-Asynchronmotoren.",
+    "plcIoAddressing": "SPS E/A-Adressierungsrechner",
+    "plcIoAddressingDesc": "Konvertieren Sie Siemens (E/A/DB), Rockwell und Modbus Register- und Byte-Adressen.",
+    "plcTimerConverter": "SPS-Timer- & Zeitbasis-Konverter",
+    "plcTimerConverterDesc": "Wandeln Sie Timer-Vorgaben (ms, s, Zeitbasiswörter) in lesbare Laufzeiten um.",
+    "resistorColorCode": "Widerstands-Farbcode (4/5/6 Ringe)",
+    "resistorColorCodeDesc": "Dekodieren Sie Farbcodes, Multiplikatoren und Toleranzen von bedrahteten Widerständen.",
+    "seriesParallelCalculator": "Reihen- & Parallelschaltungen",
+    "seriesParallelCalculatorDesc": "Berechnen Sie die Gesamtimpedanz von Widerstands-, Kondensator- und Induktivitätsnetzwerken.",
+    "unitConverter": "Technischer Einheitenumrechner",
+    "unitConverterDesc": "Präzises Umrechnen von Druck, Drehmoment, Länge, Leistung, Energie und Temperatur.",
+    "categories": {
+        "all": "Alle Rechner",
+        "power": "Leistung & Strom",
+        "motors": "Motoren",
+        "plc": "SPS & Automation",
+        "components": "Bauelemente",
+        "general": "Allgemeine Einheiten"
+    },
+    "searchPlaceholder": "Elektro-Rechner, Ohmsches Gesetz, Motoren durchsuchen...",
+    "launchCalculator": "Rechner starten",
+    "noCalculatorsFound": "Keine Rechner gefunden"
+}

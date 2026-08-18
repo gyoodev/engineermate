@@ -1,0 +1,22 @@
+{
+    "title": "Domande Frequenti (FAQ)",
+    "description": "Risposte alle domande più frequenti su EngineerMate, abbonamenti Mate+, solutori di calcolo e pagamenti.",
+    "q1_question": "Cos'è EngineerMate?",
+    "q1_answer": "EngineerMate è una piattaforma di ingegneria avanzata progettata per installatori elettrici, responsabili di manutenzione e ingegneri meccanici. Integra calcolatori fisici di precisione, diagnostica guasti con IA in tempo reale, database macchinari e una community tecnica attiva.",
+    "q2_question": "EngineerMate è gratuito?",
+    "q2_answer": "Sì! EngineerMate include un ricco set di strumenti gratuiti: calcolatori legge di Ohm, dimensionamento motori trifase, utility di manutenzione, libreria tecnica e accesso al forum della community.",
+    "q3_question": "Cosa offre l'abbonamento Mate+?",
+    "q3_answer": "Mate+ è il nostro piano professionale premium ($9.99/mese). Sblocca 12 strumenti avanzati: copilota diagnostico IA, simulatore idraulico, analizzatore vibrazioni ISO 10816, riconoscimento visivo componenti IA ed esportazione report PDF/SOP.",
+    "q4_question": "Come funziona l'attivazione automatica con PayPal?",
+    "q4_answer": "Al completamento del pagamento tramite PayPal, il nostro server acquisisce la transazione e aggiorna all'istante il tuo account al livello Mate+. L'accesso ai moduli premium è immediato.",
+    "q5_question": "Come funziona la diagnosi macchinari con il Copilota IA?",
+    "q5_answer": "Il copilota IA analizza dati fisici multiparametrici (vibrazioni ISO 10816, riscaldamento avvolgimenti, spettro acustico, stato lubrificanti) per calcolare la probabilità di guasto e fornire procedure operative passo-passo.",
+    "q6_question": "Le formule sono conformi agli standard internazionali?",
+    "q6_answer": "Sì. I solutori rispettano le normative ISO 10816 (Vibrazioni), ISO 281 (Durata Cuscinetti L10h), CEI/IEC 60364 (Dimensionamento Cavi) e formule di fluidodinamica di Darcy-Weisbach.",
+    "q7_question": "Posso annullare l'abbonamento Mate+ in qualsiasi momento?",
+    "q7_answer": "Sì, puoi annullare l'abbonamento in qualsiasi momento dal tuo conto PayPal o dalle impostazioni del profilo. Manterrai l'accesso a tutti gli strumenti fino alla fine del periodo già pagato.",
+    "q8_question": "Come funziona il sistema 'Soluzione Accettata' nel Forum?",
+    "q8_answer": "Quando viene aperta una discussione nel forum, l'autore o un moderatore possono contrassegnare la risposta migliore come 'Soluzione Accettata', contrassegnandola con un badge di verifica.",
+    "q9_question": "I miei dati e i registri degli impianti sono al sicuro?",
+    "q9_answer": "Sì, utilizziamo crittografia di livello aziendale e regole di sicurezza Firebase. I tuoi database macchinari e i piani di manutenzione sono protetti. Non conserviamo dati di carte di credito sui nostri server."
+}

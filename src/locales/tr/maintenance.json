@@ -1,0 +1,29 @@
+{
+    "title": "Bakım Araçları ve Boyutlandırma",
+    "description": "Tesis güvenilirliği, mekanik boyutlandırma ve varlık yönetimi için temel mühendislik araçları koleksiyonu.",
+    "beltAndPulley": "Kayış ve Kasnak Hız Oranı",
+    "beltAndPulleyDesc": "Çıkış devrini (RPM), hız oranını, eksenler arası mesafeyi ve tork iletimini hesaplayın.",
+    "pumpFlowAndEfficiency": "Santrifüj Pompa Performansı",
+    "pumpFlowAndEfficiencyDesc": "Basma yüksekliği, debi, hidrolik verim ve güç eğrilerini analiz edin.",
+    "bearingLife": "ISO 281 Rulman Ömrü Hesabı",
+    "bearingLifeDesc": "Dinamik yük ve devir sayısına göre nominal L10h rulman ömrünü tahmin edin.",
+    "motorRPMCalculator": "Motor Senkron Hızı (RPM)",
+    "motorRPMCalculatorDesc": "Frekans ve kutup sayısından senkron hızı ve kayma yüzdesini belirleyin.",
+    "torqueConverter": "Tork ve Güç Dönüştürücü",
+    "torqueConverterDesc": "Nm, ft-lb, in-lb arasında dönüştürme yapın ve mekanik gücü (kW/HP) hesaplayın.",
+    "beltLengthCalculator": "V-Kayışı ve Triger Kayış Uzunluğu",
+    "beltLengthCalculatorDesc": "İki kasnaklı tahrikler için hatve uzunluğunu, sarım açılarını ve eksen mesafesini hesaplayın.",
+    "thermalExpansion": "Termal Genleşme ve Boşluk",
+    "thermalExpansionDesc": "Çalışma sıcaklığı altında şaft ve boru hatlarının lineer uzamasını hesaplayın.",
+    "equipmentDatabase": "Tesis Varlık ve Ekipman Veritabanı",
+    "equipmentDatabaseDesc": "Fabrika makinelerinin etiket kayıtlarını ve kılavuzlarını arayın, kaydedin ve yönetin.",
+    "categories": {
+        "all": "Tüm Araçlar",
+        "mechanical": "Mekanik",
+        "fluids": "Akışkanlar ve Pompalar",
+        "assets": "Varlıklar ve VT"
+    },
+    "searchPlaceholder": "Bakım araçları, pompalar, rulmanlar ara...",
+    "launchTool": "Aracı Başlat",
+    "noToolsFound": "Bakım aracı bulunamadı"
+}

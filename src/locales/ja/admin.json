@@ -1,0 +1,469 @@
+{
+    "layout": {
+        "adminPanel": "管理者パネル",
+        "moderatorPanel": "モデレーターパネル",
+        "adminPanelDescription": "ユーザー、コンテンツ、システム全体設定の一元管理。",
+        "moderatorPanelDescription": "コミュニティの投稿およびユーザー通報の監視と対応。",
+        "accessDenied": "アクセスが拒否されました",
+        "accessDeniedDescription": "このページを閲覧する権限がありません。",
+        "goToDashboard": "ダッシュボードへ戻る",
+        "nav": {
+            "overview": "概要",
+            "users": "ユーザー管理",
+            "community": "コミュニティ",
+            "content": "コンテンツ管理",
+            "settings": "設定",
+            "tools": "ツール",
+            "payments": "決済管理",
+            "subscriptions": "サブスクリプション",
+            "requests": "リクエスト",
+            "actions": "アクション"
+        }
+    },
+    "overview": {
+        "permissionDenied": "権限がありません",
+        "permissionDeniedDescription": "このページを閲覧するには管理者権限が必要です。",
+        "activeUsers": "リアルタイム接続ユーザー",
+        "activeUsersDescription": "過去5分間にアクセスがあったユーザー数。",
+        "welcome": "ようこそ、{{name}} さん！",
+        "hubDescription": "EngineerMate プラットフォームの管理コンソールです。",
+        "hubNav": {
+            "users": "ユーザーロールの変更と警告処分の発行。",
+            "community": "フォーラムのカテゴリ管理とトピック監視。",
+            "content": "技術リファレンス記事の追加・編集。",
+            "requests": "ユーザーからの資料追加リクエストの審査。",
+            "settings": "システム全体設定および料金プランの調整。",
+            "tools": "計算ツールの稼働管理とシステム保守。",
+            "payments": "決済トランザクションの確認と手動登録。"
+        }
+    },
+    "requests": {
+        "title": "資料追加リクエスト",
+        "description": "技術リファレンスへの追加要望を審査します。",
+        "table": {
+            "topic": "トピック",
+            "user": "申請ユーザー",
+            "date": "申請日",
+            "status": "ステータス"
+        },
+        "noRequests": "未処理のリクエストはありません。",
+        "actions": {
+            "view": "詳細を表示",
+            "resolve": "対応完了とする",
+            "reject": "却下する"
+        },
+        "dialog": {
+            "title": "リクエスト詳細",
+            "topic": "要望トピック",
+            "description": "詳細説明"
+        },
+        "toast": {
+            "statusUpdated": "リクエストステータスを更新しました。"
+        },
+        "statuses": {
+            "pending": "保留中",
+            "resolved": "完了",
+            "rejected": "却下"
+        }
+    },
+    "community": {
+        "categories": "カテゴリ",
+        "threads": "トピック",
+        "reports": {
+            "tabTitle": "通報一覧",
+            "title": "通報されたコンテンツ",
+            "description": "ユーザーから寄せられた通報を審査・対応します。",
+            "table": {
+                "content": "対象内容",
+                "type": "種別",
+                "reason": "通報理由",
+                "reporter": "通報者",
+                "date": "通報日時",
+                "status": "ステータス"
+            },
+            "actions": {
+                "viewContent": "内容を確認",
+                "resolve": "解決済みにする"
+            },
+            "noReports": "通報はありません。",
+            "errorLoadingTitle": "通報読み込みエラー",
+            "errorLoadingDescription": "通報データを取得できませんでした。"
+        },
+        "manageCategories": "カテゴリ管理",
+        "manageCategoriesDesc": "フォーラムのカテゴリを追加、編集、削除します。",
+        "newCategory": "新規カテゴリ",
+        "newCategoryTitle": "新しいカテゴリを作成",
+        "newCategoryDesc": "カテゴリを設定して技術ディスカッションを整理します。",
+        "formErrors": {
+            "nameLength": "カテゴリ名は2文字以上で入力してください。",
+            "descriptionLength": "説明は10文字以上で入力してください。"
+        },
+        "categoryName": "カテゴリ名",
+        "categoryNamePlaceholder": "例：モーター＆インバータ制御",
+        "categoryDescription": "カテゴリ説明",
+        "categoryDescriptionPlaceholder": "AC/DCモーター、VFDの選定や保全に関する議論...",
+        "parentCategory": "親カテゴリ（任意）",
+        "parentCategoryPlaceholder": "親カテゴリを選択",
+        "noneParentCategory": "なし（最上位カテゴリ）",
+        "createCategory": "カテゴリを作成",
+        "toast": {
+            "category": {
+                "successTitle": "カテゴリ作成完了",
+                "successDescription": "新しいカテゴリが正常に追加されました。",
+                "errorTitle": "カテゴリ作成エラー",
+                "errorDescription": "予期しないエラーが発生しました。"
+            },
+            "thread": {
+                "deleteSuccessTitle": "トピック削除完了",
+                "deleteSuccessDescription": "トピックが削除されました。",
+                "deleteErrorTitle": "トピック削除エラー",
+                "deleteErrorDescription": "トピックを削除できませんでした。"
+            },
+            "report": {
+                "resolveSuccessTitle": "対応完了",
+                "resolveSuccessDescription": "通報を解決済みに変更しました。",
+                "resolveErrorTitle": "通報解決エラー"
+            }
+        },
+        "edit": "編集",
+        "delete": "削除",
+        "noSubcategories": "サブカテゴリはありません。",
+        "deletedUser": "削除済みユーザー",
+        "unknownUser": "不明なユーザー",
+        "totalThreads": "件のトピック",
+        "deleteAllThreads": "全トピックを一括削除",
+        "deleteAllConfirmTitle": "フォーラム内の全トピックを削除しますか？",
+        "deleteAllConfirmDesc": "この操作は取り消せません。コミュニティ内のすべての質問、回答、コメントが完全に削除されます。",
+        "cancel": "キャンセル",
+        "confirmDeleteAll": "はい、すべて削除する",
+        "deletingAll": "トピックを削除中...",
+        "allThreadsDeleted": "全トピックを削除しました",
+        "allThreadsDeletedDesc": "コミュニティから {{count}} 件のトピックが削除されました。",
+        "noThreadsToDelete": "削除対象のトピックがありません",
+        "noThreadsToDeleteDesc": "フォーラムは既に空です。",
+        "threadManagementTitle": "トピック管理",
+        "threadManagementDesc": "コミュニティの全トピックを閲覧・管理します。",
+        "table": {
+            "title": "タイトル",
+            "author": "投稿者",
+            "category": "カテゴリ",
+            "comments": "コメント数",
+            "created": "作成日時"
+        },
+        "actions": "操作",
+        "unknownCategory": "未分類",
+        "viewThread": "トピックを見る",
+        "deleteThread": "トピックを削除",
+        "confirmDelete": {
+            "title": "本当に削除しますか？",
+            "description": "このトピックは完全に削除されます。",
+            "cancel": "キャンセル",
+            "confirm": "削除"
+        },
+        "noThreadsFound": "トピックがまだ作成されていません。",
+        "permissionDenied": {
+            "title": "権限がありません",
+            "description": "このページを閲覧するには管理者権限が必要です。"
+        }
+    },
+    "content": {
+        "title": "リファレンス管理",
+        "description": "技術リファレンスライブラリの文献を管理します。",
+        "seedContent": "初期データを投入",
+        "addSection": "新規セクション追加",
+        "editSection": "セクション編集",
+        "deleteSection": "セクション削除",
+        "sectionName": "セクション名",
+        "sectionDescription": "セクション説明",
+        "iconName": "アイコン名 (Lucide)",
+        "order": "表示順序",
+        "createSection": "セクション作成",
+        "saveChanges": "変更を保存",
+        "articles": "記事一覧",
+        "addArticle": "新規記事作成",
+        "editArticle": "記事を編集",
+        "articleTitle": "記事タイトル",
+        "articleContent": "記事本文 (Markdown対応)",
+        "createArticle": "記事を保存",
+        "attachFile": "資料を添付",
+        "uploadFile": "ファイルをアップロード",
+        "uploadFileDesc": "PDFなどの技術資料をアップロードします。",
+        "confirmDelete": "本当に削除してもよろしいですか？",
+        "toast": {
+            "sectionCreated": "セクションを作成しました。",
+            "sectionUpdated": "セクションを更新しました。",
+            "sectionDeleted": "セクションを削除しました。",
+            "articleCreated": "記事を作成しました。",
+            "articleUpdated": "記事を更新しました。",
+            "articleDeleted": "記事を削除しました。"
+        }
+    },
+    "settings": {
+        "title": "システム設定",
+        "description": "サイト全体の基本構成と決済設定を行います。",
+        "general": {
+            "title": "一般設定",
+            "siteName": "サイト名",
+            "siteDescription": "サイト説明 (SEO用)",
+            "metaTags": "メタキーワード (カンマ区切り)",
+            "metaTagsPlaceholder": "エンジニアリング, 電気設計, 保全技術, 機械工学",
+            "siteAuthor": "サイト作成者",
+            "adminEmail": "管理者メールアドレス"
+        },
+        "payments": {
+            "title": "料金プラン設定",
+            "matePlusPrice": "Mate+ 月額料金 (EUR)",
+            "matePlusDiscountPrice": "Mate+ プロモーション割引料金 (EUR, 任意)"
+        },
+        "paypal": {
+            "title": "PayPal 決済ゲートウェイ設定",
+            "description": "PayPal REST API 接続情報を設定します。",
+            "paypalEmail": "PayPal ビジネスメール",
+            "paypalEmailPlaceholder": "例：payments@company.co.jp",
+            "paypalClientId": "PayPal Client ID",
+            "paypalClientIdPlaceholder": "PayPal REST アプリの Client ID を入力",
+            "paypalClientSecret": "PayPal Secret Key",
+            "paypalClientSecretPlaceholder": "PayPal REST アプリの Secret Key を入力",
+            "paypalEnvironment": "ゲートウェイ環境",
+            "paypalEnvironmentLive": "本番環境 (Live)",
+            "paypalEnvironmentSandbox": "テスト環境 (Sandbox)",
+            "paypalCurrency": "決済通貨",
+            "paypalWebhookId": "PayPal Webhook ID (任意)",
+            "paypalWebhookIdPlaceholder": "署名検証用 Webhook ID"
+        },
+        "banners": {
+            "title": "サイト全体バナー",
+            "maintenanceMode": "メンテナンスモード",
+            "maintenanceModeDesc": "サイトがメンテナンス中であることを知らせるバナーを表示します。"
+        },
+        "notification": {
+            "title": "サイトお知らせバナー",
+            "showNotification": "お知らせバナーを表示",
+            "showNotificationDesc": "画面上部にカスタムメッセージバナーを表示します。",
+            "notificationMessage": "お知らせ本文",
+            "notificationMessagePlaceholder": "例：全12種類のAI工学診断ツールが公開されました！"
+        },
+        "saveChanges": "変更を保存",
+        "toast": {
+            "successTitle": "設定を保存しました",
+            "successDescription": "変更内容が正常に適用されました。",
+            "errorTitle": "設定保存エラー",
+            "errorDescription": "設定の保存中にエラーが発生しました。"
+        },
+        "permissionDenied": {
+            "title": "権限がありません",
+            "description": "このページを閲覧するには管理者権限が必要です。"
+        }
+    },
+    "tools": {
+        "title": "管理者ツール",
+        "description": "システム保守および計算ツールの管理。",
+        "calculatorManagement": "計算ツール管理",
+        "calculatorManagementDesc": "ユーザーに対する各計算ツールの有効/無効を切り替えます。",
+        "manage": "管理する",
+        "bulkEmail": "全ユーザーへの一括メール",
+        "bulkEmailDesc": "登録済み全ユーザーにメールを配信します。",
+        "sendEmail": "メールを送信",
+        "databaseBackup": "データベースバックアップ",
+        "databaseBackupDesc": "Firestore データベースの完全バックアップを作成します。",
+        "createBackup": "バックアップ作成",
+        "clearCommunity": "コミュニティデータ初期化",
+        "clearCommunityDesc": "すべてのトピックとコメントを完全に削除します。",
+        "clearData": "データを初期化"
+    },
+    "calculators": {
+        "title": "計算ツール・ソルバー管理",
+        "description": "プラットフォーム上のツールの公開状態を制御します。",
+        "toast": {
+            "successTitle": "設定を更新しました",
+            "successDescription": "{{toolName}} を{{status}}にしました。",
+            "enabled": "有効",
+            "disabled": "無効",
+            "errorTitle": "更新エラー",
+            "errorDescription": "ツールの設定を更新できませんでした。"
+        },
+        "calculatorNames": {
+            "ohmsLaw": "オームの法則",
+            "cableSizing": "電線サイズ選定",
+            "threePhasePower": "三相交流電力",
+            "motorCurrent": "モーター定格電流",
+            "plcIoAddressing": "PLC I/O アドレス変換",
+            "plcTimerConverter": "PLC タイマー変換",
+            "resistorColorCode": "カラーコード抵抗",
+            "seriesParallelCalculator": "直列・並列計算機",
+            "unitConverter": "工学単位換算",
+            "beltAndPulley": "プーリー＆ベルト",
+            "pumpFlowAndEfficiency": "ポンプ動力＆揚程",
+            "bearingLife": "ベアリング寿命",
+            "motorRPMCalculator": "モーター同期速度",
+            "torqueConverter": "トルク単位換算",
+            "beltLengthCalculator": "ベルト長さ計算",
+            "thermalExpansion": "線熱膨張量"
+        },
+        "calculatorDescriptions": {
+            "voltageCurrentResistance": "電圧、電流、抵抗、電力を算出。",
+            "calculateRequiredCableGauge": "許容電圧降下から必要導体サイズを決定。",
+            "kwKvaAndPowerCalculations": "kW、kVA、力率を計算。",
+            "fullLoadCurrentEstimations": "誘導電動機の全負荷電流を推定。",
+            "convertAddressesFormats": "PLCアドレスの基数を相互変換。",
+            "convertPresetToDuration": "設定値とタイムベースから実時間を算出。",
+            "readResistorValues": "カラーバンドから抵抗値を読み取り。",
+            "calculateCombinedResistance": "合成抵抗または合成静電容量を算出。",
+            "pressureLengthTempMore": "圧力、温度、流量など工学単位を換算。",
+            "calculateSpeedAndRatios": "プーリー速度および伝動比を計算。",
+            "analyzePumpPerformance": "遠心ポンプの水力性能を解析。",
+            "estimateBearingLifespan": "軸受の L10 定格寿命を推定。",
+            "determineMotorSpeed": "AC モーターの同期回転数を算出。",
+            "convertTorqueUnits": "異なるトルク単位を相互換算。",
+            "calculateBeltLength": "2軸プーリーのベルト理論長さを計算。",
+            "calculateThermalExpansion": "温度差による熱膨張伸び量を計算。"
+        }
+    },
+    "users": {
+        "title": "ユーザー管理",
+        "description": "ユーザーアカウントと権限ロールの検索・管理。",
+        "permissionDenied": "権限がありません",
+        "permissionDeniedDescription": "このページを閲覧するには管理者権限が必要です。",
+        "errorTitle": "ユーザー読み込みエラー",
+        "errorDescription": "ユーザーリストを取得できませんでした。",
+        "searchPlaceholder": "メールアドレスで検索...",
+        "searchButton": "検索",
+        "user": "ユーザー",
+        "email": "メールアドレス",
+        "role": "ロール",
+        "jobType": "職種",
+        "actions": "操作",
+        "unknownUser": "不明なユーザー",
+        "userListingDisabled": "検索するにはメールアドレスを入力して検索ボタンを押してください。",
+        "issueWarning": "警告を発行",
+        "issueWarningTo": "{{name}} への警告発行",
+        "issueWarningDescription": "ユーザーレコードに公式な警告処分を記録します。",
+        "warningReason": "警告理由",
+        "warningReasonPlaceholder": "処分の理由を詳しく記入してください...",
+        "submitWarning": "警告を発行する",
+        "setRoleUser": "一般ユーザーに変更",
+        "setRoleModerator": "モデレーターに変更",
+        "setRoleAdmin": "管理者に変更",
+        "toast": {
+            "roleUpdateSuccessTitle": "ロール更新完了",
+            "roleUpdateSuccessDescription": "{{name}} のロールを {{role}} に更新しました。",
+            "roleUpdateErrorTitle": "ロール更新エラー",
+            "warningSuccessTitle": "警告発行完了",
+            "warningSuccessDescription": "{{name}} に対する警告が記録されました。",
+            "warningErrorTitle": "警告発行エラー"
+        }
+    },
+    "payments": {
+        "title": "決済履歴",
+        "description": "決済トランザクションの一覧と管理。",
+        "addPaymentButton": "手動決済を登録",
+        "dialog": {
+            "title": "手動決済レコードの追加",
+            "description": "外部決済を記録するための管理者用機能です。"
+        },
+        "form": {
+            "userId": "ユーザー ID (UID)",
+            "userIdPlaceholder": "ユーザーの Firebase UID",
+            "subscriptionId": "サブスクリプション ID (任意)",
+            "subscriptionIdPlaceholder": "関連するサブスクリプション ID",
+            "amount": "金額 (セント単位)",
+            "amountPlaceholder": "例：€10.00 の場合は 1000",
+            "currency": "通貨",
+            "status": "ステータス",
+            "gateway": "決済ゲートウェイ",
+            "gatewayPlaceholder": "例：manual, paypal, stripe",
+            "addButton": "手動決済を登録"
+        },
+        "statuses": {
+            "succeeded": "成功",
+            "pending": "処理中",
+            "failed": "失敗"
+        },
+        "toast": {
+            "successTitle": "決済レコードを追加しました",
+            "successDescription": "手動決済データが保存されました。",
+            "errorTitle": "エラー",
+            "errorDescription": "決済データを登録できませんでした。"
+        },
+        "table": {
+            "user": "ユーザー",
+            "amount": "金額",
+            "status": "ステータス",
+            "date": "決済日",
+            "transactionId": "取引 ID"
+        },
+        "noPayments": "決済記録はありません。",
+        "viewDetails": "詳細を見る",
+        "issueRefund": "返金処理を行う",
+        "permissionDenied": {
+            "title": "権限がありません",
+            "description": "このページを閲覧するには管理者権限が必要です。"
+        },
+        "errorLoadingTitle": "決済データ取得エラー",
+        "errorLoadingDescription": "決済データの読み込みに失敗しました。"
+    },
+    "subscriptions": {
+        "title": "ユーザーサブスクリプション",
+        "description": "全ユーザーの Mate+ プラン利用状況の管理。",
+        "addSubscriptionButton": "手動でプランを付与",
+        "dialog": {
+            "title": "手動サブスクリプション付与",
+            "description": "指定した期間、ユーザーに Mate+ 権限を手動で付与します。"
+        },
+        "form": {
+            "userId": "ユーザー ID (UID)",
+            "userIdPlaceholder": "対象ユーザーの Firebase UID",
+            "duration": "付与期間 (月数)",
+            "addButton": "プランを付与する"
+        },
+        "plans": {
+            "mateplus": "Mate+"
+        },
+        "statuses": {
+            "active": "有効",
+            "canceled": "解約済み",
+            "past_due": "未払い・遅延"
+        },
+        "toast": {
+            "successTitle": "プランを付与しました",
+            "successDescription": "ユーザーが Mate+ に昇格されました。",
+            "errorTitle": "エラー",
+            "errorDescription": "プランを付与できませんでした。",
+            "updateSuccessTitle": "サブスクリプション更新完了",
+            "updateSuccessDescription": "プラン情報が更新されました。",
+            "updateErrorTitle": "更新エラー",
+            "updateErrorDescription": "プラン情報を更新できませんでした。",
+            "cancelSuccessTitle": "サブスクリプション解約完了",
+            "cancelSuccessDescription": "自動更新は行われません。",
+            "cancelErrorTitle": "解約エラー"
+        },
+        "table": {
+            "user": "ユーザー",
+            "plan": "プラン",
+            "status": "ステータス",
+            "endDate": "有効期限"
+        },
+        "cancelSubscription": "プランを解約",
+        "details": {
+            "editTitle": "サブスクリプション編集",
+            "editDescription": "ユーザー {{userId}} の有効期限を変更します。",
+            "startDate": "開始日",
+            "endDate": "終了日",
+            "pickDate": "日付を選択",
+            "saveChanges": "変更を保存"
+        },
+        "cancelDialog": {
+            "title": "プランを解約しますか？",
+            "description": "ユーザーの Mate+ 権限は即座に取り消されます。",
+            "cancel": "キャンセル",
+            "confirm": "はい、解約します"
+        },
+        "noSubscriptionsInStatus": "該当するサブスクリプションはありません。",
+        "permissionDenied": {
+            "title": "権限がありません",
+            "description": "このページを閲覧するには管理者権限が必要です。"
+        },
+        "errorLoadingTitle": "サブスクリプション取得エラー",
+        "errorLoadingDescription": "プランデータの取得に失敗しました。"
+    }
+}

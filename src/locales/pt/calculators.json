@@ -1,0 +1,33 @@
+{
+    "title": "Calculadoras Elétricas",
+    "description": "Conjunto completo de calculadoras de precisão para engenheiros eletrotécnicos e técnicos de automação.",
+    "ohmsLaw": "Lei de Ohm e Potência CC",
+    "ohmsLawDesc": "Calcule tensão, corrente, resistência e potência elétrica com roda de fórmulas.",
+    "cableSizing": "Dimensionamento de Cabos e Queda de Tensão",
+    "cableSizingDesc": "Determine a seção transversal do condutor com base na ampacidade, fatores de correção e normas IEC/NBR.",
+    "threePhasePower": "Potência Trifásica CA (kW/kVA)",
+    "threePhasePowerDesc": "Calcule potência ativa, reativa e aparente, fator de potência e corrente de linha.",
+    "motorCurrent": "Corrente de Plena Carga do Motor (FLA)",
+    "motorCurrentDesc": "Estime correntes nominais e de arranque para motores de indução monofásicos e trifásicos.",
+    "plcIoAddressing": "Conversor de Endereçamento E/S de PLC",
+    "plcIoAddressingDesc": "Converta palavras e registradores de memória Siemens, Rockwell e Modbus.",
+    "plcTimerConverter": "Conversor de Temporizadores PLC",
+    "plcTimerConverterDesc": "Converta predefinições de temporizadores em durações legíveis.",
+    "resistorColorCode": "Código de Cores de Resistores (4/5/6 Faixas)",
+    "resistorColorCodeDesc": "Decodifique faixas de cores, multiplicadores e tolerâncias de resistores.",
+    "seriesParallelCalculator": "Combinações Série e Paralelo",
+    "seriesParallelCalculatorDesc": "Calcule a impedância equivalente para circuitos de resistores, capacitores e indutores.",
+    "unitConverter": "Conversor de Unidades de Engenharia",
+    "unitConverterDesc": "Converta pressão, torque, comprimento, potência, energia e temperatura com precisão.",
+    "categories": {
+        "all": "Todas as Calculadoras",
+        "power": "Potência e Corrente",
+        "motors": "Motores",
+        "plc": "PLC e Automação",
+        "components": "Componentes",
+        "general": "Unidades Gerais"
+    },
+    "searchPlaceholder": "Pesquisar calculadoras elétricas, lei de Ohm, motores...",
+    "launchCalculator": "Abrir Calculadora",
+    "noCalculatorsFound": "Nenhuma calculadora encontrada"
+}

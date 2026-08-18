@@ -1,0 +1,101 @@
+{
+    "layout": {
+        "title": "Painel de Moderação",
+        "description": "Gerir conteúdos da comunidade e interações de utilizadores.",
+        "accessDenied": "Acesso Negado",
+        "accessDeniedDescription": "Não tem permissão para aceder a esta página.",
+        "goToDashboard": "Ir para o Painel",
+        "nav": {
+            "dashboard": "Painel",
+            "reports": "Denúncias de Conteúdo",
+            "warnings": "Avisos a Utilizadores",
+            "actions": "Ações"
+        }
+    },
+    "dashboard": {
+        "pendingReports": "Denúncias Pendentes",
+        "pendingReportsDesc": "Denúncias a aguardar revisão.",
+        "recentWarnings": "Avisos Recentes",
+        "recentWarningsDesc": "Avisos emitidos nos últimos 7 dias.",
+        "welcome": {
+            "title": "Bem-vindo ao Painel de Moderação",
+            "description": "O seu centro de gestão da comunidade técnica.",
+            "reportsLink": "Rever denúncias de tópicos e respostas.",
+            "warningsLink": "Ver histórico de avisos disciplinares."
+        }
+    },
+    "reports": {
+        "title": "Conteúdo Denunciado",
+        "description": "Reveja as denúncias enviadas pelos membros da comunidade.",
+        "deletedUser": "Utilizador Eliminado",
+        "unknownUser": "Utilizador Desconhecido",
+        "table": {
+            "content": "Conteúdo",
+            "type": "Tipo",
+            "reason": "Motivo",
+            "reporter": "Denunciado por",
+            "date": "Data",
+            "status": "Estado"
+        },
+        "actions": {
+            "title": "Ações",
+            "viewContent": "Ver Conteúdo",
+            "resolve": "Marcar como Resolvido"
+        },
+        "noReports": "Nenhuma denúncia encontrada.",
+        "errorLoadingTitle": "Erro ao Carregar Denúncias",
+        "errorLoadingDescription": "Ocorreu um erro ao obter os dados.",
+        "toast": {
+            "resolveSuccessTitle": "Denúncia Resolvida",
+            "resolveSuccessDescription": "A denúncia foi marcada como resolvida.",
+            "resolveErrorTitle": "Erro ao Resolver Denúncia"
+        }
+    },
+    "warnings": {
+        "title": "Histórico de Avisos",
+        "description": "Registo de avisos emitidos pela equipa de moderação.",
+        "unknownUser": "Utilizador Desconhecido",
+        "noWarnings": "Este utilizador não possui avisos registados.",
+        "noUsers": "Nenhum utilizador encontrado.",
+        "viewButton": "Ver Avisos",
+        "userTable": {
+            "user": "Utilizador",
+            "email": "E-mail",
+            "role": "Função"
+        },
+        "dialog": {
+            "title": "Avisos de {{name}}",
+            "description": "Gerir os avisos deste utilizador."
+        },
+        "table": {
+            "user": "Utilizador",
+            "moderator": "Emitido por",
+            "reason": "Motivo",
+            "date": "Data",
+            "relatedContent": "Conteúdo Relacionado",
+            "issuedBy": "Emitido por",
+            "status": "Estado"
+        },
+        "statuses": {
+            "active": "Ativo",
+            "forgiven": "Perdoado"
+        },
+        "viewContent": "Ver",
+        "issueNew": "Emitir Novo Aviso",
+        "close": "Fechar",
+        "forgive": "Perdoar Aviso",
+        "remove": "Remover Aviso",
+        "removeDialog": {
+            "title": "Tem a certeza?",
+            "description": "Esta ação eliminará permanentemente o aviso.",
+            "cancel": "Cancelar",
+            "confirm": "Sim, remover aviso"
+        },
+        "toast": {
+            "forgiveSuccessTitle": "Aviso Perdoado",
+            "forgiveSuccessDescription": "O estado do aviso foi atualizado.",
+            "removeSuccessTitle": "Aviso Removido",
+            "removeSuccessDescription": "O aviso foi removido permanentemente."
+        }
+    }
+}

@@ -1,0 +1,77 @@
+{
+    "title": "Bibliothèque de Référence",
+    "description": "Recueil de données techniques essentielles, schémas et procédures industrielles.",
+    "noContent": "Aucun contenu de référence n'a encore été ajouté par l'administrateur.",
+    "requestButton": "Demander une Information",
+    "uploadButton": "Téléverser un Document",
+    "requestDialog": {
+        "title": "Demander une Nouvelle Information",
+        "description": "Vous ne trouvez pas ce que vous cherchez ? Soumettez une demande pour enrichir la bibliothèque.",
+        "form": {
+            "topic": "Sujet / Thème",
+            "topicPlaceholder": "ex. 'Indices d'étanchéité NEMA/IP'",
+            "description": "Description",
+            "descriptionPlaceholder": "Décrivez en détail les données techniques souhaitées...",
+            "submit": "Envoyer la Demande"
+        },
+        "toast": {
+            "authError": "Vous devez être connecté pour soumettre une demande.",
+            "successTitle": "Demande Envoyée",
+            "successDescription": "Merci ! Votre demande sera examinée par un administrateur.",
+            "errorTitle": "Erreur lors de l'envoi"
+        }
+    },
+    "uploadDialog": {
+        "title": "Téléverser dans la Bibliothèque",
+        "description": "Soumettez votre document. Une fois approuvé, il sera publié dans la bibliothèque.",
+        "form": {
+            "title": "Titre du Document",
+            "category": "Catégorie",
+            "categoryPlaceholder": "Sélectionnez une catégorie",
+            "description": "Brève Description",
+            "descriptionPlaceholder": "Quel est le sujet de ce document ?",
+            "file": "Fichier",
+            "submit": "Soumettre pour Examen"
+        },
+        "toast": {
+            "successTitle": "Téléversement Envoyé",
+            "successDescription": "Merci ! Votre document sera examiné par un administrateur."
+        }
+    },
+    "tabs": {
+        "electrical": "Électrotechnique",
+        "plc": "Automates (PLC)",
+        "safety": "Sécurité",
+        "mechanical": "Mécanique",
+        "manuals": "Centre des Manuels",
+        "technicals": "Centre Fiches Techniques"
+    },
+    "items": {
+        "electrical": {
+            "title": "Principes de Génie Électrique",
+            "content": "Concepts fondamentaux, abaques et formules pour ingénieurs électriciens."
+        },
+        "plc": {
+            "title": "Bases & Programmation des Automates (PLC)",
+            "content": "Concepts fondamentaux pour la programmation et le diagnostic des automates."
+        },
+        "safety": {
+            "title": "Procédures de Sécurité Électrique",
+            "content": "Règles de consignation et de sécurité pour interventions sous tension et hors tension."
+        },
+        "mechanical": {
+            "title": "Données de Référence Mécanique",
+            "content": "Abaques et tolérances pour la maintenance et l'usinage mécanique."
+        },
+        "manuals": {
+            "title": "Centre des Manuels",
+            "content": "Recherchez parmi les notices et manuels techniques d'équipements industriels.",
+            "searchPlaceholder": "Rechercher par modèle ou constructeur..."
+        },
+        "technicals": {
+            "title": "Centre Fiches Techniques",
+            "content": "Accédez à une base de données de spécifications et datasheets composants.",
+            "searchPlaceholder": "Rechercher par référence produit..."
+        }
+    }
+}

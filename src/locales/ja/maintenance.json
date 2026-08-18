@@ -1,0 +1,29 @@
+{
+    "title": "保全ユーティリティ＆サイジング計算",
+    "description": "プラント信頼性、機械サイジング、設備資産管理のための重要エンジニアリングツール集。",
+    "beltAndPulley": "ベルト＆プーリー変速比計算",
+    "beltAndPulleyDesc": "従動回転数（RPM）、変速比、軸間距離、伝達トルクを計算します。",
+    "pumpFlowAndEfficiency": "遠心ポンプ性能＆効率分析",
+    "pumpFlowAndEfficiencyDesc": "ポンプ全揚程、吐出流量、水力効率、消費電力カーブを解析します。",
+    "bearingLife": "ISO 281 ベアリング定格寿命",
+    "bearingLifeDesc": "動定格荷重と回転数から公称 L10h 軸受寿命を推定します。",
+    "motorRPMCalculator": "モーター同期速度（RPM）",
+    "motorRPMCalculatorDesc": "周波数と極数から同期速度および運転すべり率を算出します。",
+    "torqueConverter": "トルク＆動力換算ツール",
+    "torqueConverterDesc": "Nm、ft-lb、in-lb 間の変換を行い、機械出力（kW/PS）を算出します。",
+    "beltLengthCalculator": "Vベルト＆タイミングベルト長さ",
+    "beltLengthCalculatorDesc": "2軸プーリ駆動のピッチ長さ、接触角、軸間距離を計算します。",
+    "thermalExpansion": "熱膨張＆クリアランス計算",
+    "thermalExpansionDesc": "運転温度におけるシャフトや配管の線熱膨張伸び量を計算します。",
+    "equipmentDatabase": "プラント設備＆機械データベース",
+    "equipmentDatabaseDesc": "工場設備の銘板仕様データや取扱説明書を検索・登録・管理します。",
+    "categories": {
+        "all": "すべてのツール",
+        "mechanical": "機械工学",
+        "fluids": "流体＆ポンプ",
+        "assets": "資産＆データベース"
+    },
+    "searchPlaceholder": "保全ツール、ポンプ、ベアリングを検索...",
+    "launchTool": "ツールを起動",
+    "noToolsFound": "保全ツールが見つかりませんでした"
+}

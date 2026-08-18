@@ -1,0 +1,29 @@
+{
+    "title": "Utilitaires de Maintenance & Dimensionnement",
+    "description": "Ensemble d'outils essentiels pour la fiabilité industrielle, le dimensionnement mécanique et la gestion des équipements.",
+    "beltAndPulley": "Rapport de Vitesse Courroie & Poulie",
+    "beltAndPulleyDesc": "Calculez la vitesse de sortie (tr/min), le rapport, l'entraxe et le transfert de couple.",
+    "pumpFlowAndEfficiency": "Performance des Pompes Centrifuges",
+    "pumpFlowAndEfficiencyDesc": "Analysez la hauteur manométrique, le débit, le rendement hydraulique et les courbes de puissance.",
+    "bearingLife": "Durée de Vie des Roulements ISO 281",
+    "bearingLifeDesc": "Estimez la durée de vie nominale L10h en fonction de la charge dynamique et de la vitesse.",
+    "motorRPMCalculator": "Vitesse Synchrone du Moteur (tr/min)",
+    "motorRPMCalculatorDesc": "Déterminez la vitesse synchrone et le glissement à partir de la fréquence et du nombre de pôles.",
+    "torqueConverter": "Convertisseur Couple & Puissance",
+    "torqueConverterDesc": "Convertissez entre Nm, ft-lb, in-lb et calculez la puissance mécanique (kW/ch).",
+    "beltLengthCalculator": "Longueur de Courroie Trapézoïdale & Synchrone",
+    "beltLengthCalculatorDesc": "Calculez la longueur primitive, l'angle d'enroulement et l'entraxe pour transmissions à deux poulies.",
+    "thermalExpansion": "Dilatation Thermique & Jeu",
+    "thermalExpansionDesc": "Calculez l'allongement linéaire des arbres et tuyauteries sous l'effet de la température de service.",
+    "equipmentDatabase": "Base de Données Équipements & Machines",
+    "equipmentDatabaseDesc": "Recherchez, enregistrez et gérez les plaques signalétiques et manuels des machines.",
+    "categories": {
+        "all": "Tous les Utilitaires",
+        "mechanical": "Mécanique",
+        "fluids": "Fluides & Pompes",
+        "assets": "Équipements & BD"
+    },
+    "searchPlaceholder": "Rechercher des utilitaires, pompes, roulements...",
+    "launchTool": "Lancer l'Utilitaire",
+    "noToolsFound": "Aucun utilitaire de maintenance trouvé"
+}
