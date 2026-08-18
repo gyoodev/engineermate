@@ -98,99 +98,99 @@ const PREMIUM_TOOLS: ToolItem[] = [
     name: 'part-recognizer',
     category: 'ai',
     title: 'AI Component & Part Recognizer',
-    description: 'Upload visual photos of industrial components to automatically detect part numbers and specs.',
-    href: '/tools/part-recognizer',
+    description: 'Upload photographs of machinery parts to automatically classify manufacturer specs and material types.',
+    href: '/part-recognizer',
     icon: Eye,
-    tag: 'AI Vision',
-    statsHighlight: 'Computer Vision',
-  },
-  {
-    id: 'barcode-scanner',
-    name: 'barcode-scanner',
-    category: 'ai',
-    title: 'Industrial Barcode & QR Scanner',
-    description: 'Instant camera-based part identification, datasheet lookup, and inventory linking.',
-    href: '/tools/barcode-scanner',
-    icon: Barcode,
-    tag: 'Scanner',
-    statsHighlight: '1D / 2D Codes',
+    tag: 'Computer Vision',
+    statsHighlight: 'Instant Vision ML',
   },
   {
     id: 'vibration-analysis',
     name: 'vibration-analysis',
     category: 'mechanical',
-    title: 'ISO 10816 Vibration Severity Analysis',
-    description: 'Evaluate machine health velocity RMS, peak acceleration, and spectral frequency alarms.',
+    title: 'ISO 10816 Vibration Severity Analyzer',
+    description: 'Classify mechanical vibration velocity (RMS mm/s) into ISO alarm boundaries for motors, pumps, and fans.',
     href: '/tools/vibration-analysis',
     icon: Activity,
-    tag: 'Mechanical',
+    tag: 'Vibration',
     statsHighlight: 'ISO 10816-3',
   },
   {
     id: 'shaft-alignment',
     name: 'shaft-alignment',
     category: 'mechanical',
-    title: 'Precision Shaft Alignment & Shimming',
-    description: 'Calculate front and rear foot shimming corrections for dial indicator and laser alignment.',
+    title: 'Precision Shaft Alignment Solver',
+    description: 'Calculate rim-and-face dial indicator shim corrections for coupled shafts to prevent premature bearing wear.',
     href: '/tools/shaft-alignment',
     icon: GitCommitHorizontal,
-    tag: 'Mechanical',
-    statsHighlight: 'Laser / Rim-Face',
+    tag: 'Alignment',
+    statsHighlight: 'Dial & Laser Math',
+  },
+  {
+    id: 'harmonic-distortion',
+    name: 'harmonic-distortion',
+    category: 'electrical',
+    title: 'IEEE 519 Total Harmonic Distortion (THD)',
+    description: 'Compute voltage and current harmonic distortion (THD-V / THD-I) from individual harmonic spectra.',
+    href: '/tools/harmonic-distortion',
+    icon: Zap,
+    tag: 'Power Quality',
+    statsHighlight: 'IEEE 519 Standards',
+  },
+  {
+    id: 'cable-thermal-derating',
+    name: 'cable-thermal-derating',
+    category: 'electrical',
+    title: 'IEC 60364 Thermal Derating Matrix',
+    description: 'Simulate cable ampacity derating based on ambient heat, raceway bundling, and soil thermal resistivity.',
+    href: '/tools/cable-thermal-derating',
+    icon: Flame,
+    tag: 'Ampacity',
+    statsHighlight: 'IEC 60364-5-52',
   },
   {
     id: 'bearing-life',
     name: 'bearing-life',
     category: 'mechanical',
     title: 'ISO 281 Bearing Rating Life (L10h)',
-    description: 'Calculate basic and modified rating life considering dynamic load and lubrication viscosity ratio.',
+    description: 'Estimate nominal and modified fatigue life for ball and roller bearings based on dynamic load and speed.',
     href: '/tools/bearing-life',
-    icon: RotateCw,
-    tag: 'Mechanical',
+    icon: CircleDot,
+    tag: 'Bearings',
     statsHighlight: 'L10h Calculator',
   },
   {
-    id: 'thermal-expansion',
-    name: 'thermal-expansion',
+    id: 'belt-pulley-speed',
+    name: 'belt-pulley-speed',
     category: 'mechanical',
-    title: 'Thermal Growth & Expansion Solver',
-    description: 'Compute thermal elongation for shafts, piping runs, and machine frames under thermal gradients.',
-    href: '/tools/thermal-expansion',
-    icon: Thermometer,
-    tag: 'Thermal',
-    statsHighlight: 'Multi-Material',
-  },
-  {
-    id: 'power-factor',
-    name: 'power-factor',
-    category: 'electrical',
-    title: 'Power Factor & Capacitor Bank Sizing',
-    description: 'Determine required kVAR compensation to eliminate utility reactive power penalties.',
-    href: '/tools/power-factor',
-    icon: Scaling,
-    tag: 'Electrical',
-    statsHighlight: 'kVAR Optimizer',
-  },
-  {
-    id: 'cable-sizing',
-    name: 'cable-sizing',
-    category: 'electrical',
-    title: 'IEC/NEC Voltage Drop & Cable Sizing',
-    description: 'Determine optimal conductor cross-section based on ampacity, derating factors, and voltage drop.',
-    href: '/tools/cable-sizing',
-    icon: Zap,
-    tag: 'Electrical',
-    statsHighlight: 'IEC 60364 & NEC',
+    title: 'Pulley & Belt Transmission Speed',
+    description: 'Solve driven RPM, center-to-center distance, pitch line velocity, and torque multiplication ratio.',
+    href: '/tools/belt-pulley-speed',
+    icon: RotateCw,
+    tag: 'Transmission',
+    statsHighlight: 'Dynamic Ratios',
   },
   {
     id: 'pump-flow',
     name: 'pump-flow',
     category: 'fluid',
-    title: 'Centrifugal Pump Performance & Affinity',
-    description: 'Calculate pump affinity law scaling for impeller diameter trims and speed changes.',
+    title: 'Centrifugal Pump Operating Curves',
+    description: 'Analyze pump performance curves, hydraulic power output (kW/HP), and total dynamic head (TDH).',
     href: '/tools/pump-flow',
-    icon: Gauge,
-    tag: 'Fluid',
-    statsHighlight: 'Affinity Laws',
+    icon: Droplets,
+    tag: 'Hydraulics',
+    statsHighlight: 'TDH & Power',
+  },
+  {
+    id: 'thermal-expansion',
+    name: 'thermal-expansion',
+    category: 'mechanical',
+    title: 'Thermal Linear Elongation & Clearance',
+    description: 'Calculate shaft growth and expansion loop requirements across varying industrial temperature gradients.',
+    href: '/tools/thermal-expansion',
+    icon: Thermometer,
+    tag: 'Thermal',
+    statsHighlight: 'Multi-Alloy DB',
   },
 ];
 
@@ -229,13 +229,13 @@ export default function MatePlusPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-7xl space-y-10">
+    <div className="container mx-auto px-4 py-6 sm:py-8 max-w-7xl space-y-8 sm:space-y-10">
       {/* Hero Header Section */}
-      <div className="relative overflow-hidden rounded-3xl border border-role-mateplus/30 bg-gradient-to-br from-role-mateplus/15 via-card/80 to-card p-8 md:p-12 glass-panel">
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-role-mateplus/30 bg-gradient-to-br from-role-mateplus/15 via-card/80 to-card p-5 sm:p-8 md:p-12 glass-panel">
         <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 bg-role-mateplus/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 -mb-16 w-60 h-60 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 max-w-3xl space-y-4">
+        <div className="relative z-10 max-w-3xl space-y-3 sm:space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="bg-role-mateplus text-white font-semibold text-xs px-3 py-1 shadow-md gap-1.5">
               <Crown className="w-3.5 h-3.5 fill-current" /> Mate+ Professional Suite
@@ -251,25 +251,25 @@ export default function MatePlusPage() {
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-headline tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold font-headline tracking-tight text-foreground leading-tight">
             Next-Gen AI Diagnostics &amp; Physical Simulation
           </h1>
 
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+          <p className="text-xs sm:text-base text-muted-foreground leading-relaxed">
             Engineered for maintenance superintendents, electrical contractors, and plant engineers who require verified precision modeling, ISO standards compliance, and real-time failure prediction.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             {!isPremium ? (
-              <Button asChild size="lg" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-lg shadow-role-mateplus/25 gap-2">
+              <Button asChild size="lg" className="w-full sm:w-auto bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-lg shadow-role-mateplus/25 gap-2">
                 <Link href="/subscription">
                   <Crown className="w-4 h-4" /> Activate Mate+ for $9.99/mo <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>
             ) : (
-              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-4 py-2 rounded-xl border border-emerald-500/20">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>You have unlimited access to all 12 Mate+ diagnostic simulators and export features.</span>
+              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3.5 py-2 rounded-xl border border-emerald-500/20 w-full sm:w-auto">
+                <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                <span>You have full unlocked access to all 12 Mate+ diagnostic simulators and export tools.</span>
               </div>
             )}
           </div>
@@ -277,7 +277,7 @@ export default function MatePlusPage() {
       </div>
 
       {/* Value Pillars Ribbon */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
         {[
           {
             title: 'Real-Time Physics Solvers',
@@ -297,8 +297,8 @@ export default function MatePlusPage() {
         ].map((pillar, i) => {
           const Icon = pillar.icon;
           return (
-            <div key={i} className="glass-card p-5 rounded-2xl border flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-role-mateplus/10 text-role-mateplus flex-shrink-0 mt-0.5">
+            <div key={i} className="glass-card p-4 sm:p-5 rounded-2xl border flex items-start gap-3.5">
+              <div className="p-2.5 sm:p-3 rounded-xl bg-role-mateplus/10 text-role-mateplus flex-shrink-0 mt-0.5">
                 <Icon className="w-5 h-5" />
               </div>
               <div className="space-y-1">
@@ -311,9 +311,9 @@ export default function MatePlusPage() {
       </div>
 
       {/* Search and Category Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 pt-1">
         {/* Category Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 sm:pb-0">
           {[
             { id: 'all', label: 'All Tools (12)' },
             { id: 'ai', label: 'AI & Diagnostics' },
@@ -326,7 +326,7 @@ export default function MatePlusPage() {
               variant={selectedCategory === cat.id ? "default" : "outline"}
               size="sm"
               onClick={() => setSelectedCategory(cat.id)}
-              className="rounded-full text-xs font-medium px-4 h-9 whitespace-nowrap"
+              className="rounded-full text-xs font-medium px-3.5 h-8 sm:h-9 whitespace-nowrap"
             >
               {cat.label}
             </Button>
@@ -334,28 +334,28 @@ export default function MatePlusPage() {
         </div>
 
         {/* Search Input */}
-        <div className="relative min-w-[240px] sm:w-72">
+        <div className="relative w-full sm:w-72">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Search premium tools & solvers..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 h-9 text-xs rounded-full bg-card/60"
+            className="pl-9 h-9 text-xs rounded-full bg-card/60 w-full"
           />
         </div>
       </div>
 
       {/* Tools Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {filteredTools.map((tool) => {
           const Icon = tool.icon;
           return (
             <Link href={tool.href} key={tool.id} className="flex group">
               <Card className="glass-card card-top-accent w-full flex flex-col justify-between cursor-pointer border hover:border-role-mateplus/60 transition-all duration-300">
-                <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="p-3 rounded-2xl bg-role-mateplus/10 text-role-mateplus group-hover:bg-role-mateplus group-hover:text-white transition-all duration-300 shadow-sm">
-                      <Icon className="w-6 h-6" />
+                <CardHeader className="p-4 sm:p-6 pb-2 sm:pb-3">
+                  <div className="flex items-start justify-between mb-2 sm:mb-3">
+                    <div className="p-2.5 sm:p-3 rounded-2xl bg-role-mateplus/10 text-role-mateplus group-hover:bg-role-mateplus group-hover:text-white transition-all duration-300 shadow-sm">
+                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <div className="flex items-center gap-1.5">
                       {tool.isNew && (
@@ -374,12 +374,12 @@ export default function MatePlusPage() {
                     {tool.title}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="flex-grow pb-4">
+                <CardContent className="flex-grow p-4 sm:p-6 pt-0 pb-3 sm:pb-4">
                   <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
                     {tool.description}
                   </p>
                 </CardContent>
-                <div className="px-6 pb-4 pt-0 flex items-center justify-between text-xs font-semibold text-role-mateplus group-hover:translate-x-0.5 transition-transform">
+                <div className="px-4 sm:px-6 pb-4 pt-0 flex items-center justify-between text-xs font-semibold text-role-mateplus group-hover:translate-x-0.5 transition-transform">
                   <span className="flex items-center">
                     Launch Solver <ArrowRight className="w-3.5 h-3.5 ml-1" />
                   </span>

@@ -262,14 +262,14 @@ export default function AdminOverviewPage() {
               </CardDescription>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-2 w-full sm:w-auto">
               <Dialog open={openGrantModal} onOpenChange={setOpenGrantModal}>
                 <DialogTrigger asChild>
-                  <Button size="sm" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white font-medium text-xs gap-1.5 shadow-sm">
+                  <Button size="sm" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white font-medium text-xs gap-1.5 shadow-sm w-full sm:w-auto">
                     <Crown className="w-3.5 h-3.5" /> Grant Mate+ Plan
                   </Button>
                 </DialogTrigger>
-                <DialogContent>
+                <DialogContent className="max-w-lg w-[95vw]">
                   <DialogHeader>
                     <DialogTitle>Grant Mate+ Subscription</DialogTitle>
                     <DialogDescription>
@@ -306,13 +306,13 @@ export default function AdminOverviewPage() {
                 </DialogContent>
               </Dialog>
 
-              <Button asChild variant="outline" size="sm" className="text-xs gap-1.5">
+              <Button asChild variant="outline" size="sm" className="text-xs gap-1.5 w-full sm:w-auto">
                 <Link href="/admin/settings">
                   <Settings className="w-3.5 h-3.5" /> Site Banner &amp; Maintenance
                 </Link>
               </Button>
 
-              <Button asChild variant="outline" size="sm" className="text-xs gap-1.5">
+              <Button asChild variant="outline" size="sm" className="text-xs gap-1.5 w-full sm:w-auto">
                 <Link href="/admin/community">
                   <MessageSquare className="w-3.5 h-3.5" /> Reports &amp; Moderation
                 </Link>
@@ -324,7 +324,7 @@ export default function AdminOverviewPage() {
 
       {/* Recent Payments & Transaction Activity Table */}
       <Card className="glass-card">
-        <CardHeader className="flex flex-row items-center justify-between pb-3">
+        <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3">
           <div>
             <CardTitle className="text-base flex items-center gap-2">
               <CreditCard className="w-4 h-4 text-primary" /> Recent Payment Transactions
@@ -333,59 +333,61 @@ export default function AdminOverviewPage() {
               Live PayPal captures and automatic Mate+ plan activations.
             </CardDescription>
           </div>
-          <Button asChild variant="ghost" size="sm" className="text-primary text-xs">
+          <Button asChild variant="ghost" size="sm" className="text-primary text-xs self-start sm:self-auto p-0 sm:px-3">
             <Link href="/admin/payments">View All Payments <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
           </Button>
         </CardHeader>
         <CardContent className="pt-0">
-          <Table>
-            <TableHeader>
-              <TableRow className="text-xs">
-                <TableHead>Transaction ID</TableHead>
-                <TableHead>User / Customer</TableHead>
-                <TableHead>Amount</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Date</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody className="text-xs font-mono">
-              {paymentsLoading ? (
-                <TableRow>
-                  <TableCell colSpan={5} className="text-center py-6">
-                    <Loader2 className="animate-spin h-5 w-5 mx-auto text-primary" />
-                  </TableCell>
+          <div className="overflow-x-auto w-full">
+            <Table>
+              <TableHeader>
+                <TableRow className="text-xs">
+                  <TableHead>Transaction ID</TableHead>
+                  <TableHead>User / Customer</TableHead>
+                  <TableHead>Amount</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Date</TableHead>
                 </TableRow>
-              ) : recentPayments && recentPayments.length > 0 ? (
-                recentPayments.map((payment: any) => (
-                  <TableRow key={payment.id}>
-                    <TableCell className="font-semibold text-primary truncate max-w-[160px]">
-                      {payment.id}
-                    </TableCell>
-                    <TableCell className="font-body">{payment.email || payment.userId}</TableCell>
-                    <TableCell className="font-bold">
-                      ${(payment.amount / 100).toFixed(2)} {payment.currency?.toUpperCase() || 'USD'}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant="outline" className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px] uppercase font-bold">
-                        {payment.status || 'succeeded'}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="font-body text-muted-foreground">
-                      {payment.createdDate
-                        ? new Date(payment.createdDate.seconds * 1000).toLocaleDateString()
-                        : 'Just now'}
+              </TableHeader>
+              <TableBody className="text-xs font-mono">
+                {paymentsLoading ? (
+                  <TableRow>
+                    <TableCell colSpan={5} className="text-center py-6">
+                      <Loader2 className="animate-spin h-5 w-5 mx-auto text-primary" />
                     </TableCell>
                   </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={5} className="text-center py-6 text-muted-foreground font-body">
-                    No payment records found.
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
+                ) : recentPayments && recentPayments.length > 0 ? (
+                  recentPayments.map((payment: any) => (
+                    <TableRow key={payment.id}>
+                      <TableCell className="font-semibold text-primary truncate max-w-[160px]">
+                        {payment.id}
+                      </TableCell>
+                      <TableCell className="font-body">{payment.email || payment.userId}</TableCell>
+                      <TableCell className="font-bold">
+                        ${(payment.amount / 100).toFixed(2)} {payment.currency?.toUpperCase() || 'USD'}
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant="outline" className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px] uppercase font-bold">
+                          {payment.status || 'succeeded'}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="font-body text-muted-foreground">
+                        {payment.createdDate
+                          ? new Date(payment.createdDate.seconds * 1000).toLocaleDateString()
+                          : 'Just now'}
+                      </TableCell>
+                    </TableRow>
+                  ))
+                ) : (
+                  <TableRow>
+                    <TableCell colSpan={5} className="text-center py-6 text-muted-foreground font-body">
+                      No payment records found.
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
         </CardContent>
       </Card>
     </div>

@@ -1,41 +1,40 @@
-
 'use client';
 
-import { useState, useMemo, memo } from 'react';
+import React, { useState, useMemo, memo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCollection, useFirestore, useMemoFirebase, useUser, useDoc } from '@/firebase';
-import { collection, query, doc, updateDoc, addDoc, serverTimestamp, where, Timestamp, orderBy } from 'firebase/firestore';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import { collection, query, doc, updateDoc, addDoc, serverTimestamp, orderBy } from 'firebase/firestore';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, AlertCircle, Info, MoreHorizontal, CalendarIcon, Shield } from 'lucide-react';
+import {
+  Loader2,
+  PlusCircle,
+  AlertCircle,
+  Crown,
+  Shield,
+  Search,
+  CheckCircle2,
+  Clock,
+  XCircle,
+  Calendar
+} from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { format } from 'date-fns';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-
-
-type Subscription = {
-  id: string;
-  userId: string;
-  planId: string;
-  status: 'active' | 'canceled' | 'past_due';
-  startDate: Timestamp;
-  endDate: Timestamp;
-};
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const addSubSchema = z.object({
   userId: z.string().min(1, 'User ID is required.'),
-  duration: z.coerce.number().min(1, 'Duration must be at least 1 month.').max(24, 'Duration cannot exceed 24 months.'),
+  duration: z.coerce.number().min(1, 'Duration must be at least 1 month.').max(36, 'Duration cannot exceed 36 months.'),
 });
 
 function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
@@ -57,16 +56,32 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
       const endDate = new Date();
       endDate.setMonth(endDate.getMonth() + values.duration);
 
-      await updateDoc(userRef, { 
-          roleId: 'mate+',
-          subscriptionEndDate: endDate
+      await updateDoc(userRef, {
+        roleId: 'mate+',
+        subscriptionEndDate: endDate,
       });
-      
-      toast({ title: t('subscriptions.toast.successTitle'), description: t('subscriptions.toast.successDescription') });
+
+      await addDoc(collection(firestore, 'subscriptions'), {
+        userId: values.userId,
+        status: 'active',
+        planId: 'mate_plus_manual_grant',
+        startDate: serverTimestamp(),
+        endDate: endDate,
+        createdDate: serverTimestamp(),
+      });
+
+      toast({
+        title: t('subscriptions.toast.successTitle') || 'Subscription Granted',
+        description: t('subscriptions.toast.successDescription') || `Mate+ activated for ${values.duration} month(s).`,
+      });
       onFormSubmit();
       form.reset();
     } catch (error: any) {
-      toast({ variant: 'destructive', title: t('subscriptions.toast.errorTitle'), description: error.message || t('subscriptions.toast.errorDescription') });
+      toast({
+        variant: 'destructive',
+        title: t('subscriptions.toast.errorTitle') || 'Error',
+        description: error.message || 'Failed to update subscription.',
+      });
     } finally {
       setLoading(false);
     }
@@ -75,14 +90,34 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        <FormField control={form.control} name="userId" render={({ field }) => (
-          <FormItem><FormLabel>{t('subscriptions.form.userId')}</FormLabel><FormControl><Input placeholder={t('subscriptions.form.userIdPlaceholder')} {...field} /></FormControl><FormMessage /></FormItem>
-        )} />
-        <FormField control={form.control} name="duration" render={({ field }) => (
-          <FormItem><FormLabel>{t('subscriptions.form.duration')}</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
-        )} />
-        <Button type="submit" disabled={loading} className="w-full">
-          {loading ? <Loader2 className="animate-spin" /> : t('subscriptions.form.addButton')}
+        <FormField
+          control={form.control}
+          name="userId"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>User UID in Firestore</FormLabel>
+              <FormControl>
+                <Input placeholder="e.g., 4n7T8q... or paste user UID" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="duration"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Duration (Months)</FormLabel>
+              <FormControl>
+                <Input type="number" min="1" max="36" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <Button type="submit" disabled={loading} className="w-full bg-role-mateplus text-white font-semibold">
+          {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : 'Confirm & Grant Mate+'}
         </Button>
       </form>
     </Form>
@@ -90,171 +125,225 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
 }
 
 const getInitials = (name: string) => {
-    const names = name.split(' ');
-    const initials = names.map(n => n[0]).join('');
-    return initials.toUpperCase();
-}
+  const names = name.split(' ');
+  const initials = names.map((n) => n[0]).join('');
+  return initials.toUpperCase();
+};
 
 const UserCell = memo(({ userId }: { userId: string }) => {
-    const firestore = useFirestore();
-    const userRef = useMemoFirebase(() => firestore ? doc(firestore, 'users', userId) : null, [firestore, userId]);
-    const { data: user, isLoading, error } = useDoc(userRef);
+  const firestore = useFirestore();
+  const userRef = useMemoFirebase(() => (firestore ? doc(firestore, 'users', userId) : null), [firestore, userId]);
+  const { data: user, isLoading } = useDoc(userRef);
 
-    if (isLoading) {
-        return <div className="flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /></div>;
-    }
-    
-    if (error || !user) {
-        return <div className="flex items-center gap-2 font-code text-xs"><span>{userId}</span></div>;
-    }
-
-    return (
-        <div className="flex items-center gap-2">
-            <Avatar className="h-6 w-6">
-                {user?.photoURL && <AvatarImage src={user.photoURL} />}
-                <AvatarFallback className="text-xs">
-                    {user?.name ? getInitials(user.name) : 'U'}
-                </AvatarFallback>
-            </Avatar>
-            <span>{user?.name || 'Unknown User'}</span>
-        </div>
-    )
-});
-UserCell.displayName = 'UserCell';
-
-function UserTable({ users, isLoading, onEdit }: { users: any[], isLoading: boolean, onEdit: (user: any) => void }) {
-  const { t } = useTranslation('admin');
-  
-  const statusVariantMap: { [key: string]: 'default' | 'secondary' | 'destructive' } = {
-    active: 'default',
-    expired: 'destructive',
-  };
-
-  const getStatus = (sub: any) => {
-      if(sub.status !== 'active') return sub.status;
-      if(sub.endDate && sub.endDate.toDate() < new Date()) {
-          return 'expired';
-      }
-      return 'active';
+  if (isLoading) {
+    return <div className="flex items-center gap-1.5"><Loader2 className="h-3.5 w-3.5 animate-spin" /></div>;
   }
 
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>{t('subscriptions.table.user')}</TableHead>
-          <TableHead>{t('subscriptions.table.status')}</TableHead>
-          <TableHead>{t('subscriptions.table.endDate')}</TableHead>
-          <TableHead><span className="sr-only">{t('layout.nav.actions')}</span></TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {isLoading ? (
-          <TableRow><TableCell colSpan={4} className="h-24 text-center"><Loader2 className="animate-spin" /></TableCell></TableRow>
-        ) : users && users.length > 0 ? (
-          users.map((sub: any) => (
-            <TableRow key={sub.id}>
-              <TableCell className="font-medium">
-                  <UserCell userId={sub.userId} />
-              </TableCell>
-              <TableCell><Badge variant={statusVariantMap[getStatus(sub)] || 'secondary'}>{t(`subscriptions.statuses.${getStatus(sub)}`)}</Badge></TableCell>
-              <TableCell>{sub.endDate ? format(sub.endDate.toDate(), "PPP") : '-'}</TableCell>
-              <TableCell className="text-right">
-                <Button variant="ghost" size="sm" onClick={() => onEdit(sub)}>
-                    Edit
-                </Button>
-              </TableCell>
-            </TableRow>
-          ))
-        ) : (
-          <TableRow>
-            <TableCell colSpan={4} className="h-24 text-center">{t('subscriptions.noSubscriptionsInStatus')}</TableCell>
-          </TableRow>
+    <div className="flex items-center gap-2">
+      <Avatar className="h-6 w-6">
+        {user?.photoURL && <AvatarImage src={user.photoURL} />}
+        <AvatarFallback className="text-[10px]">
+          {user?.name ? getInitials(user.name) : 'U'}
+        </AvatarFallback>
+      </Avatar>
+      <div className="leading-none truncate max-w-[140px]">
+        <span className="font-semibold text-foreground">{user?.name || userId}</span>
+        {user?.email && (
+          <span className="text-[10px] text-muted-foreground block truncate">{user.email}</span>
         )}
-      </TableBody>
-    </Table>
+      </div>
+    </div>
   );
-}
-
+});
+UserCell.displayName = 'UserCell';
 
 export default function AdminSubscriptionsPage() {
   const { t } = useTranslation('admin');
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const [openNewSub, setOpenNewSub] = useState(false);
-  const [editingUser, setEditingUser] = useState<any | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
 
-  const userProfileRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const userProfileRef = useMemoFirebase(
+    () => (user && firestore ? doc(firestore, 'users', user.uid) : null),
+    [user, firestore]
+  );
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
   const isAdmin = userProfile?.roleId === 'admin';
-  const isLoadingPermissions = isUserLoading || isProfileLoading;
-  
+
   const subsQuery = useMemoFirebase(() => {
     if (!firestore || !isAdmin) return null;
     return query(collection(firestore, 'subscriptions'), orderBy('endDate', 'desc'));
   }, [firestore, isAdmin]);
 
-  const { data: subscribedUsers, isLoading: subsLoading, error } = useCollection(subsQuery);
-  
-  const handleFormSubmit = () => {
-    setOpenNewSub(false);
-    setEditingUser(null);
-  };
-  
-  if (isLoadingPermissions) {
-    return <div className="flex justify-center items-center h-64"><Loader2 className="animate-spin h-8 w-8" /></div>;
+  const { data: rawSubscriptions, isLoading: subsLoading, error } = useCollection(subsQuery);
+
+  const filteredSubscriptions = useMemo(() => {
+    if (!rawSubscriptions) return [];
+    const now = new Date();
+    return rawSubscriptions.filter((sub: any) => {
+      const isExpired = sub.endDate ? (sub.endDate.toDate ? sub.endDate.toDate() < now : new Date(sub.endDate.seconds * 1000) < now) : false;
+      const subStatus = isExpired ? 'expired' : 'active';
+      const matchesStatus = statusFilter === 'all' || (statusFilter === 'active' && !isExpired) || (statusFilter === 'expired' && isExpired);
+      const q = searchQuery.toLowerCase().trim();
+      const matchesSearch =
+        q === '' ||
+        sub.id?.toLowerCase().includes(q) ||
+        sub.userId?.toLowerCase().includes(q) ||
+        sub.planId?.toLowerCase().includes(q);
+      return matchesStatus && matchesSearch;
+    });
+  }, [rawSubscriptions, statusFilter, searchQuery]);
+
+  if (isUserLoading || isProfileLoading) {
+    return (
+      <div className="flex justify-center items-center h-64">
+        <Loader2 className="animate-spin h-8 w-8 text-primary" />
+      </div>
+    );
   }
 
   if (!isAdmin) {
     return (
-        <Card className="w-full max-w-lg text-center mx-auto">
-            <CardHeader>
-                 <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
-                    <Shield className="h-12 w-12 text-destructive" />
-                </div>
-                <CardTitle className="pt-4">{t('subscriptions.permissionDenied.title')}</CardTitle>
-                <CardDescription>{t('subscriptions.permissionDenied.description')}</CardDescription>
-            </CardHeader>
-        </Card>
+      <Card className="w-full max-w-lg text-center mx-auto glass-card">
+        <CardHeader>
+          <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
+            <Shield className="h-12 w-12 text-destructive" />
+          </div>
+          <CardTitle className="pt-4 text-xl">Access Denied</CardTitle>
+          <CardDescription>You need administrator permissions to view subscriptions.</CardDescription>
+        </CardHeader>
+      </Card>
     );
   }
 
   return (
-    <Card>
-      <CardHeader className="flex-row items-center justify-between">
-        <div>
-          <CardTitle>{t('subscriptions.title')}</CardTitle>
-          <CardDescription>{t('subscriptions.description')}</CardDescription>
+    <Card className="glass-card card-top-accent">
+      <CardHeader className="pb-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <CardTitle className="text-xl flex items-center gap-2">
+              <Crown className="w-5 h-5 text-role-mateplus" /> Subscriptions Management
+            </CardTitle>
+            <CardDescription className="text-xs">
+              Manage Mate+ recurring memberships and grant manual subscription overrides.
+            </CardDescription>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto">
+            <div className="relative flex-1 sm:w-56">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                placeholder="Search user UID, plan..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-9 h-9 text-xs rounded-full bg-card/60 w-full"
+              />
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Select value={statusFilter} onValueChange={setStatusFilter}>
+                <SelectTrigger className="h-9 text-xs flex-1 sm:w-28 rounded-full">
+                  <SelectValue placeholder="Status" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Plans</SelectItem>
+                  <SelectItem value="active">Active</SelectItem>
+                  <SelectItem value="expired">Expired</SelectItem>
+                </SelectContent>
+              </Select>
+
+              <Dialog open={openNewSub} onOpenChange={setOpenNewSub}>
+                <DialogTrigger asChild>
+                  <Button size="sm" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white text-xs h-9 font-medium gap-1.5 shadow-sm whitespace-nowrap">
+                    <PlusCircle className="w-3.5 h-3.5" /> Grant Plan
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-lg w-[95vw]">
+                  <DialogHeader>
+                    <DialogTitle>Grant Mate+ Subscription</DialogTitle>
+                    <DialogDescription>
+                      Assign Mate+ role and extend subscription access for any user account.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <NewSubscriptionForm onFormSubmit={() => setOpenNewSub(false)} />
+                </DialogContent>
+              </Dialog>
+            </div>
+          </div>
         </div>
-        <Dialog open={openNewSub || !!editingUser} onOpenChange={(isOpen) => {
-            if (!isOpen) {
-                setOpenNewSub(false);
-                setEditingUser(null);
-            } else {
-                 setOpenNewSub(true);
-            }
-        }}>
-          <DialogTrigger asChild>
-            <Button size="sm"><PlusCircle className="mr-2" /> {t('subscriptions.addSubscriptionButton')}</Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>{editingUser ? t('subscriptions.details.editTitle') : t('subscriptions.dialog.title')}</DialogTitle>
-              <DialogDescription>{editingUser ? `Editing subscription for ${editingUser.name}` : t('subscriptions.dialog.description')}</DialogDescription>
-            </DialogHeader>
-            <NewSubscriptionForm onFormSubmit={handleFormSubmit} />
-          </DialogContent>
-        </Dialog>
       </CardHeader>
-      <CardContent>
+
+      <CardContent className="pt-0">
         {error && (
           <Alert variant="destructive" className="mb-4">
             <AlertCircle className="h-4 w-4" />
-            <AlertTitle>{t('subscriptions.errorLoadingTitle')}</AlertTitle>
-            <AlertDescription>{t('subscriptions.errorLoadingDescription')}</AlertDescription>
+            <AlertTitle>Error Loading Subscriptions</AlertTitle>
+            <AlertDescription>{error.message}</AlertDescription>
           </Alert>
         )}
-        <UserTable users={subscribedUsers || []} isLoading={subsLoading} onEdit={setEditingUser} />
+
+        <div className="overflow-x-auto w-full">
+          <Table>
+            <TableHeader>
+              <TableRow className="text-xs">
+                <TableHead>User Account</TableHead>
+                <TableHead>Plan ID</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Expiration Date</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody className="text-xs">
+              {subsLoading ? (
+                <TableRow>
+                  <TableCell colSpan={4} className="h-24 text-center">
+                    <Loader2 className="animate-spin h-6 w-6 mx-auto text-primary" />
+                  </TableCell>
+                </TableRow>
+              ) : filteredSubscriptions.length > 0 ? (
+                filteredSubscriptions.map((sub: any) => {
+                  const now = new Date();
+                  const end = sub.endDate ? (sub.endDate.toDate ? sub.endDate.toDate() : new Date(sub.endDate.seconds * 1000)) : null;
+                  const isExpired = end ? end < now : false;
+
+                  return (
+                    <TableRow key={sub.id} className="hover:bg-muted/40 font-mono">
+                      <TableCell className="font-body font-medium">
+                        <UserCell userId={sub.userId} />
+                      </TableCell>
+                      <TableCell className="text-muted-foreground font-body text-xs">
+                        {sub.planId || 'mate_plus_monthly'}
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant="outline"
+                          className={
+                            !isExpired
+                              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px] uppercase font-bold'
+                              : 'bg-muted text-muted-foreground text-[10px] uppercase'
+                          }
+                        >
+                          {!isExpired ? 'Active' : 'Expired'}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="font-body text-muted-foreground">
+                        {end ? format(end, 'PP') : '-'}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={4} className="h-24 text-center text-muted-foreground font-body">
+                    No subscriptions found.
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </div>
       </CardContent>
     </Card>
   );
