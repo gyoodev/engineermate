@@ -45,7 +45,7 @@ function HomeContent() {
       description: t('features.calculators.description') || 'Comprehensive electrical formulas, motor sizing, Ohm\'s law, and three-phase power.',
       icon: Calculator,
       href: '/electrical',
-      tag: 'Calculators',
+      tag: t('features.calculators.tag') || 'Calculators',
       accent: 'text-primary bg-primary/10 group-hover:bg-primary group-hover:text-primary-foreground',
     },
     {
@@ -53,15 +53,15 @@ function HomeContent() {
       description: t('features.maintenance.description') || 'Asset equipment registers, vibration severity thresholds, and alignment utilities.',
       icon: Wrench,
       href: '/maintenance',
-      tag: 'Operations',
+      tag: t('features.maintenance.tag') || 'Operations',
       accent: 'text-sky-500 bg-sky-500/10 group-hover:bg-sky-500 group-hover:text-white',
     },
     {
-      name: 'Mate+ AI Diagnostics',
-      description: 'Predictive failure analysis, AI part recognizer, and hydraulic flow dynamics simulator.',
+      name: t('features.mateplus.name') || 'Mate+ AI Diagnostics',
+      description: t('features.mateplus.description') || 'Predictive failure analysis, AI part recognizer, and hydraulic flow dynamics simulator.',
       icon: Crown,
       href: '/mateplus',
-      tag: 'Mate+ Suite',
+      tag: t('features.mateplus.tag') || 'Mate+ Suite',
       isPremium: true,
       accent: 'text-role-mateplus bg-role-mateplus/10 group-hover:bg-role-mateplus group-hover:text-white',
     },
@@ -70,7 +70,7 @@ function HomeContent() {
       description: t('features.community.description') || 'Collaborate with peer electrical and mechanical engineers on real-world industrial challenges.',
       icon: Users,
       href: '/community',
-      tag: 'Forum & Q&A',
+      tag: t('features.community.tag') || 'Forum & Q&A',
       accent: 'text-emerald-500 bg-emerald-500/10 group-hover:bg-emerald-500 group-hover:text-white',
     },
     {
@@ -78,7 +78,7 @@ function HomeContent() {
       description: t('features.reference.description') || 'Standard wiring diagrams, IP rating charts, bolt torque tables, and technical datasheets.',
       icon: Book,
       href: '/reference',
-      tag: 'Standards & Docs',
+      tag: t('features.reference.tag') || 'Standards & Docs',
       accent: 'text-violet-500 bg-violet-500/10 group-hover:bg-violet-500 group-hover:text-white',
     },
   ];
@@ -142,7 +142,7 @@ function HomeContent() {
         {/* Hero Header Section */}
         <div ref={headerRef} className="text-center max-w-3xl mx-auto space-y-4 pt-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary shadow-sm">
-            <Sparkles className="w-3.5 h-3.5" /> Next-Generation Industrial Engineering Suite
+            <Sparkles className="w-3.5 h-3.5" /> {t('suiteSubtitle') || 'Next-Generation Industrial Engineering Suite'}
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-headline tracking-tight text-foreground leading-[1.15]">
@@ -158,12 +158,12 @@ function HomeContent() {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Button asChild size="lg" className="w-full sm:w-auto font-semibold shadow-lg shadow-primary/25 gap-2 h-11 text-xs sm:text-sm">
               <Link href="/electrical">
-                Explore Calculators <ArrowRight className="w-4 h-4" />
+                {t('exploreCalculators') || 'Explore Calculators'} <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="w-full sm:w-auto font-semibold glass-panel gap-2 h-11 text-xs sm:text-sm border-role-mateplus/40 hover:bg-role-mateplus/10">
               <Link href="/mateplus">
-                <Crown className="w-4 h-4 text-role-mateplus" /> Mate+ Suite
+                <Crown className="w-4 h-4 text-role-mateplus" /> {t('matePlusSuite') || 'Mate+ Suite'}
               </Link>
             </Button>
           </div>
@@ -173,10 +173,10 @@ function HomeContent() {
       {/* Quick Metrics & Stats Ribbon */}
       <div ref={statsRef} className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto">
         {[
-          { label: 'Precision Calculators', value: '21+', icon: Calculator, desc: 'Electrical & Mechanical' },
-          { label: 'Mate+ AI Solvers', value: '12', icon: BrainCircuit, desc: 'Failure Prediction & Vision' },
-          { label: 'Community Topics', value: 'Live', icon: Users, desc: 'Peer Troubleshooting' },
-          { label: 'ISO Standards', value: '100%', icon: ShieldCheck, desc: 'ISO 10816, 281 & IEC' },
+          { label: t('precisionCalculators') || 'Precision Calculators', value: '21+', icon: Calculator, desc: t('electricalAndMechanical') || 'Electrical & Mechanical' },
+          { label: t('matePlusAiSolvers') || 'Mate+ AI Solvers', value: '12', icon: BrainCircuit, desc: t('failurePredictionAndVision') || 'Failure Prediction & Vision' },
+          { label: t('communityTopics') || 'Community Topics', value: 'Live', icon: Users, desc: t('peerTroubleshooting') || 'Peer Troubleshooting' },
+          { label: t('isoStandards') || 'ISO Standards', value: '100%', icon: ShieldCheck, desc: t('isoStandardsDesc') || 'ISO 10816, 281 & IEC' },
         ].map((stat, i) => {
           const Icon = stat.icon;
           return (
@@ -198,11 +198,11 @@ function HomeContent() {
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold font-headline">Engineering Modules</h2>
-            <p className="text-xs text-muted-foreground">Select a discipline to access calculators, formulas, and tools.</p>
+            <h2 className="text-xl sm:text-2xl font-bold font-headline">{t('engineeringModules') || 'Engineering Modules'}</h2>
+            <p className="text-xs text-muted-foreground">{t('engineeringModulesDesc') || 'Select a discipline to access calculators, formulas, and tools.'}</p>
           </div>
           <Button asChild variant="ghost" size="sm" className="text-primary text-xs self-start sm:self-auto p-0 sm:px-3">
-            <Link href="/mateplus">View Mate+ Features <ArrowRight className="w-3 h-3 ml-1" /></Link>
+            <Link href="/mateplus">{t('viewMatePlusFeatures') || 'View Mate+ Features'} <ArrowRight className="w-3 h-3 ml-1" /></Link>
           </Button>
         </div>
 
@@ -238,7 +238,7 @@ function HomeContent() {
                     </p>
                   </CardContent>
                   <div className="px-4 sm:px-6 pb-4 pt-0 flex items-center text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
-                    Launch Module <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                    {t('launchModule') || 'Launch Module'} <ArrowRight className="w-3.5 h-3.5 ml-1" />
                   </div>
                 </Card>
               </Link>
@@ -254,19 +254,19 @@ function HomeContent() {
             <div className="space-y-2 max-w-xl">
               <div className="flex items-center gap-2">
                 <Badge className="bg-role-mateplus text-white text-xs font-semibold px-2.5 py-0.5">
-                  <Crown className="w-3.5 h-3.5 mr-1 inline" /> Mate+ Subscription
+                  <Crown className="w-3.5 h-3.5 mr-1 inline" /> {t('matePlusSubscription') || 'Mate+ Subscription'}
                 </Badge>
               </div>
               <h3 className="text-lg sm:text-2xl font-bold font-headline text-foreground">
-                Unlock AI Diagnostics &amp; Physical Simulation
+                {t('unlockAiDiagnostics') || 'Unlock AI Diagnostics & Physical Simulation'}
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Gain instant access to the AI Diagnostics Co-Pilot, Hydraulic Flow Simulator, ISO Vibration Severity Analysis, and CAD part recognition.
+                {t('unlockAiDiagnosticsDesc') || 'Gain instant access to the AI Diagnostics Co-Pilot, Hydraulic Flow Simulator, ISO Vibration Severity Analysis, and CAD part recognition.'}
               </p>
             </div>
             <Button asChild size="lg" className="w-full sm:w-auto bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold flex-shrink-0 shadow-lg shadow-role-mateplus/25 h-10 sm:h-11 text-xs sm:text-sm">
               <Link href="/subscription">
-                Upgrade to Mate+ <ArrowRight className="w-4 h-4 ml-2" />
+                {t('upgradeToMatePlus') || 'Upgrade to Mate+'} <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
             </Button>
           </CardContent>

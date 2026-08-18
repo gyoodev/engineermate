@@ -1,180 +1,167 @@
 'use client';
 
-import React, { Suspense, useState, useEffect } from 'react';
-import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
-import {
-  Loader2,
-  Crown,
-  CheckCircle2,
-  ShieldCheck,
-  ArrowRight,
-  Sparkles,
-  Zap,
-  Check,
-  X,
-  Lock,
-  Shield,
-  HelpCircle,
-  Clock,
-  Star
-} from 'lucide-react';
-import { useTranslation } from "@/hooks/use-translation";
-import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from "@/components/ui/card";
+import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
+import { Check, Loader2, Sparkles, ShieldCheck, Zap, ArrowRight, CheckCircle2, Crown, X } from "lucide-react";
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { useUserRole } from '@/hooks/useUserRole';
-import { doc, updateDoc, setDoc, Timestamp } from 'firebase/firestore';
+import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
+import { Badge } from '@/components/ui/badge';
+import { useTranslation } from '@/hooks/use-translation';
+import { useUserRole } from '@/hooks/useUserRole';
+import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+interface PayPalConfig {
+  clientId: string;
+  currency: string;
+}
 
 function SubscriptionPageContent() {
-  const { t, isLoading: isTranslationsLoading } = useTranslation('subscription');
   const { user } = useUser();
-  const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
   const { toast } = useToast();
-  const router = useRouter();
   const firestore = useFirestore();
+  const router = useRouter();
+  const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
+  const { t, isLoading: isTranslationsLoading } = useTranslation('subscription');
   const [isClient, setIsClient] = useState(false);
   const [isCapturing, setIsCapturing] = useState(false);
-  const [paypalConfig, setPaypalConfig] = useState<{ clientId: string; currency: string } | null>(null);
+  const [paypalConfig, setPaypalConfig] = useState<PayPalConfig | null>(null);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'app_settings', 'general') : null), [firestore]);
   const { data: settings, isLoading: isLoadingSettings } = useDoc(settingsRef);
 
   useEffect(() => {
-    setIsClient(true);
-    fetch('/api/paypal/config')
-      .then((res) => res.json())
-      .then((data) => {
-        setPaypalConfig({
-          clientId: data.clientId || process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || 'sb',
-          currency: data.currency || 'EUR',
-        });
-      })
-      .catch(() => {
-        setPaypalConfig({
-          clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || 'sb',
-          currency: 'EUR',
-        });
-      });
+    async function loadPayPalConfig() {
+      try {
+        const res = await fetch('/api/paypal/config');
+        if (res.ok) {
+          const data = await res.json();
+          if (data.clientId) {
+            setPaypalConfig({
+              clientId: data.clientId,
+              currency: data.currency || 'EUR',
+            });
+          }
+        }
+      } catch (err) {
+        console.error("Error loading paypal client id:", err);
+      }
+    }
+    loadPayPalConfig();
   }, []);
 
-  const price = (settings?.matePlusDiscountPrice && settings.matePlusDiscountPrice > 0)
-    ? settings.matePlusDiscountPrice
-    : (settings?.matePlusPrice || 9.99);
-
-  const isDiscounted = (settings?.matePlusDiscountPrice && settings.matePlusDiscountPrice > 0 && settings.matePlusDiscountPrice < (settings?.matePlusPrice || 9.99)) ? true : false;
+  const isDiscounted = (settings?.matePlusDiscountPrice && settings.matePlusDiscountPrice > 0);
+  const price = isDiscounted ? settings.matePlusDiscountPrice : (settings?.matePlusPrice || 9.99);
 
   const createOrder = async () => {
-    if (!user) {
-      toast({
-        title: "Authentication Required",
-        description: "Please log in or create an account to activate your subscription.",
-        variant: "destructive",
-      });
-      throw new Error("User not logged in");
-    }
-
     try {
-      const response = await fetch('/api/paypal/create-order', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          price: price,
-          email: user.email,
-          userId: user.uid,
-        }),
-      });
-
-      const order = await response.json();
-
-      if (response.ok && order.id) {
-        return order.id;
-      } else {
-        const errMsg = order.error || "Failed to initialize PayPal order.";
+      if (!user) {
         toast({
-          title: "PayPal Gateway Notice",
-          description: errMsg,
+          title: t('notLoggedIn.title') || "Please Sign In",
+          description: t('notLoggedIn.description') || "You must be signed in to purchase a subscription.",
           variant: "destructive",
         });
-        throw new Error(errMsg);
+        router.push('/login');
+        throw new Error("User not logged in");
       }
-    } catch (error: any) {
-      console.error("PayPal createOrder error:", error);
-      throw error;
+
+      const res = await fetch('/api/paypal/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId: user.uid }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.orderId) {
+        throw new Error(data.error || 'Failed to initialize PayPal order.');
+      }
+      return data.orderId;
+    } catch (err: any) {
+      toast({
+        title: "PayPal Gateway Notice",
+        description: err.message || "Failed to start checkout. Please verify gateway settings in Admin Panel.",
+        variant: "destructive",
+      });
+      throw err;
     }
   };
 
-  const onApprove = async (data: any, actions: any) => {
+  const onApprove = async (data: any) => {
     setIsCapturing(true);
-    toast({
-      title: "Processing Payment...",
-      description: "Capturing PayPal order and activating your Mate+ subscription.",
-    });
-
     try {
-      const response = await fetch('/api/paypal/capture-order', {
+      const res = await fetch('/api/paypal/capture-order', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           orderId: data.orderID,
           userId: user?.uid,
         }),
       });
 
-      const result = await response.json();
-
-      if (!response.ok || result.error) {
-        throw new Error(result.error || "Failed to capture payment with PayPal.");
+      const result = await res.json();
+      if (!res.ok) {
+        throw new Error(result.error || 'Failed to capture payment with PayPal.');
       }
 
-      // Instant client-side state activation & payment recording
-      if (user?.uid && firestore) {
-        const nextMonthDate = new Date();
-        nextMonthDate.setMonth(nextMonthDate.getMonth() + 1);
-
+      // Execute immediate client-side Firestore synchronization
+      if (user && firestore) {
         try {
-          // 1. Activate Mate+ on user profile document
-          await updateDoc(doc(firestore, 'users', user.uid), {
+          const { setDoc, updateDoc, serverTimestamp, Timestamp } = await import('firebase/firestore');
+          const userDocRef = doc(firestore, 'users', user.uid);
+          const paymentId = data.orderID || `paypal_${Date.now()}`;
+          const paymentDocRef = doc(firestore, 'payments', paymentId);
+          const now = new Date();
+          const thirtyDaysLater = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+
+          await updateDoc(userDocRef, {
             roleId: 'mate+',
             isMatePlus: true,
             subscriptionStatus: 'active',
-            subscriptionEndDate: Timestamp.fromDate(nextMonthDate),
+            subscriptionStartDate: Timestamp.fromDate(now),
+            subscriptionEndDate: Timestamp.fromDate(thirtyDaysLater),
+            updatedAt: serverTimestamp(),
+          }).catch(async () => {
+            await setDoc(userDocRef, {
+              roleId: 'mate+',
+              isMatePlus: true,
+              subscriptionStatus: 'active',
+              subscriptionStartDate: Timestamp.fromDate(now),
+              subscriptionEndDate: Timestamp.fromDate(thirtyDaysLater),
+              updatedAt: serverTimestamp(),
+            }, { merge: true });
           });
 
-          // 2. Record payment in client payments collection
-          const captureId = result.captureId || data.orderID;
-          await setDoc(
-            doc(firestore, 'payments', captureId),
-            {
-              id: captureId,
-              orderId: data.orderID,
-              userId: user.uid,
-              email: user.email || '',
-              amount: Math.round(Number(price || 9.99) * 100),
-              currency: 'eur',
-              status: 'succeeded',
-              gateway: 'paypal',
-              createdDate: Timestamp.fromDate(new Date()),
-            },
-            { merge: true }
-          );
-        } catch (clientSyncErr) {
-          console.log('[Client Sync Note]:', clientSyncErr);
+          await setDoc(paymentDocRef, {
+            userId: user.uid,
+            amount: Number(price) * 100,
+            currency: 'EUR',
+            status: 'succeeded',
+            plan: 'mate+',
+            createdDate: Timestamp.fromDate(now),
+            paymentMethod: 'paypal',
+            orderId: data.orderID,
+          }, { merge: true });
+        } catch (dbSyncErr) {
+          console.warn("Client Firestore direct sync notice:", dbSyncErr);
         }
       }
 
       toast({
-        title: "Subscription Activated!",
-        description: "Welcome to Mate+! You now have full access to all professional tools.",
+        title: t('success.title') || "Subscription Activated!",
+        description: t('success.description') || "Welcome to Mate+! You now have full access to all 12 premium solvers and tools.",
       });
 
       setTimeout(() => {
@@ -214,13 +201,13 @@ function SubscriptionPageContent() {
       {/* Header Banner */}
       <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 pt-2">
         <Badge className="bg-role-mateplus text-white font-semibold text-xs px-3 py-1 shadow-md gap-1.5 mb-1">
-          <Crown className="w-3.5 h-3.5 fill-current" /> Simple, Transparent Pricing
+          <Crown className="w-3.5 h-3.5 fill-current" /> {t('headerBadge') || 'Simple, Transparent Pricing'}
         </Badge>
         <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold font-headline tracking-tight text-foreground">
-          Elevate Your Engineering Workflow
+          {t('headerTitle') || 'Elevate Your Engineering Workflow'}
         </h1>
         <p className="text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-          Gain unrestricted access to all 12 AI-powered diagnostics, physical simulation solvers, priority peer reviews, and audit-ready report generation.
+          {t('headerDesc') || 'Gain unrestricted access to all 12 AI-powered diagnostics, physical simulation solvers, priority peer reviews, and audit-ready report generation.'}
         </p>
       </div>
 
@@ -235,17 +222,17 @@ function SubscriptionPageContent() {
                 </div>
                 <div>
                   <CardTitle className="text-base font-semibold text-emerald-600 dark:text-emerald-400">
-                    Mate+ Plan Active
+                    {t('planActiveTitle') || 'Mate+ Plan Active'}
                   </CardTitle>
                   <CardDescription className="text-xs">
                     {formattedExpiry
-                      ? `Your subscription access is valid until ${formattedExpiry}.`
-                      : 'You have full lifetime administrative/premium access.'}
+                      ? (t('planActiveValid', { date: formattedExpiry }) || `Your subscription access is valid until ${formattedExpiry}.`)
+                      : (t('planActiveLifetime') || 'You have full lifetime administrative/premium access.')}
                   </CardDescription>
                 </div>
               </div>
               <Button asChild size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs">
-                <Link href="/mateplus">Open Mate+ Hub <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
+                <Link href="/mateplus">{t('openMatePlusBtn') || 'Open Mate+ Hub'} <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
               </Button>
             </CardHeader>
           </Card>
@@ -259,30 +246,30 @@ function SubscriptionPageContent() {
           <CardHeader className="pb-4">
             <div className="flex justify-between items-center mb-1">
               <Badge variant="secondary" className="text-xs font-semibold">
-                Free Community Tier
+                {t('freeTierBadge') || 'Free Community Tier'}
               </Badge>
             </div>
-            <CardTitle className="text-2xl font-bold font-headline">Standard Workbench</CardTitle>
+            <CardTitle className="text-2xl font-bold font-headline">{t('freeTierTitle') || 'Standard Workbench'}</CardTitle>
             <CardDescription className="text-xs">
-              Essential baseline calculators for electrical technicians and students.
+              {t('freeTierDesc') || 'Essential baseline calculators for electrical technicians and students.'}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6 flex-grow">
             <div className="flex items-baseline gap-1">
               <span className="text-4xl font-bold font-headline">€0</span>
-              <span className="text-xs text-muted-foreground font-medium">/ forever</span>
+              <span className="text-xs text-muted-foreground font-medium">{t('freeForever') || '/ forever'}</span>
             </div>
 
             <ul className="space-y-3 text-xs">
               {[
-                { text: 'Standard Ohm\'s Law & DC Power Calculators', ok: true },
-                { text: 'Basic 3-Phase AC Power & FLA Estimator', ok: true },
-                { text: 'Community Forum Read & Post Access', ok: true },
-                { text: 'Reference Library Standard Charts', ok: true },
-                { text: 'AI Engineering Diagnostics Co-Pilot', ok: false },
-                { text: 'Hydraulic Flow & Pressure Drop Simulator', ok: false },
-                { text: 'Predictive Machinery Failure Telemetry', ok: false },
-                { text: 'CAD & Visual Part Recognition (AI Vision)', ok: false },
+                { text: t('freeFeatures.f1') || 'Standard Ohm\'s Law & DC Power Calculators', ok: true },
+                { text: t('freeFeatures.f2') || 'Basic 3-Phase AC Power & FLA Estimator', ok: true },
+                { text: t('freeFeatures.f3') || 'Community Forum Read & Post Access', ok: true },
+                { text: t('freeFeatures.f4') || 'Reference Library Standard Charts', ok: true },
+                { text: t('freeFeatures.f5') || 'AI Engineering Diagnostics Co-Pilot', ok: false },
+                { text: t('freeFeatures.f6') || 'Hydraulic Flow & Pressure Drop Simulator', ok: false },
+                { text: t('freeFeatures.f7') || 'Predictive Machinery Failure Telemetry', ok: false },
+                { text: t('freeFeatures.f8') || 'CAD & Visual Part Recognition (AI Vision)', ok: false },
               ].map((item, i) => (
                 <li key={i} className="flex items-center gap-2.5">
                   {item.ok ? (
@@ -299,7 +286,7 @@ function SubscriptionPageContent() {
           </CardContent>
           <CardFooter className="pt-0">
             <Button variant="outline" className="w-full text-xs font-medium" disabled>
-              Included by Default
+              {t('includedByDefault') || 'Included by Default'}
             </Button>
           </CardFooter>
         </Card>
@@ -307,20 +294,20 @@ function SubscriptionPageContent() {
         {/* Mate+ Pro Card */}
         <Card className="glass-card card-top-accent border-role-mateplus shadow-xl relative overflow-hidden flex flex-col justify-between">
           <div className="absolute top-0 right-0 bg-role-mateplus text-white px-3 py-1 rounded-bl-xl text-[11px] font-bold uppercase tracking-wider shadow-sm">
-            {isDiscounted ? 'Special Promotion' : 'Professional Choice'}
+            {isDiscounted ? (t('specialPromotion') || 'Special Promotion') : (t('professionalChoice') || 'Professional Choice')}
           </div>
 
           <CardHeader className="pb-4">
             <div className="flex items-center gap-2 mb-1">
               <Badge className="bg-role-mateplus text-white text-xs font-semibold gap-1">
-                <Crown className="w-3 h-3 fill-current" /> Mate+ Pro
+                <Crown className="w-3 h-3 fill-current" /> {t('proTierBadge') || 'Mate+ Pro'}
               </Badge>
             </div>
             <CardTitle className="text-2xl font-bold font-headline flex items-center gap-2">
-              Full Engineering Suite
+              {t('fullEngineeringSuite') || 'Full Engineering Suite'}
             </CardTitle>
             <CardDescription className="text-xs">
-              Complete access to all 12 AI tools, dynamic solvers, and priority support.
+              {t('fullSuiteDesc') || 'Complete access to all 12 AI tools, dynamic solvers, and priority support.'}
             </CardDescription>
           </CardHeader>
 
@@ -332,19 +319,19 @@ function SubscriptionPageContent() {
                   €{settings?.matePlusPrice}
                 </span>
               )}
-              <span className="text-xs text-muted-foreground font-medium">/ month</span>
+              <span className="text-xs text-muted-foreground font-medium">{t('perMonth') || '/ month'}</span>
             </div>
 
             <ul className="space-y-3 text-xs">
               {[
-                'AI Engineering Diagnostics Co-Pilot (Motors, Pumps, Gearboxes)',
-                'Hydraulic & Pipe Flow Dynamics Darcy-Weisbach Simulator',
-                'ISO 10816 Vibration Severity & FFT Alarm Analyzer',
-                'AI Visual Component & Part Recognition',
-                'Precision Shaft Alignment & Shimming Matrix Solver',
-                'ISO 281 L10h Bearing Rating Lifespan Modeling',
-                'Priority Community Q&A with Verified Engineer Badge',
-                'Audit-Ready Printable / PDF SOP Engineering Reports',
+                t('proFeatures.p1') || 'AI Engineering Diagnostics Co-Pilot (Motors, Pumps, Gearboxes)',
+                t('proFeatures.p2') || 'Hydraulic & Pipe Flow Dynamics Darcy-Weisbach Simulator',
+                t('proFeatures.p3') || 'ISO 10816 Vibration Severity & FFT Alarm Analyzer',
+                t('proFeatures.p4') || 'AI Visual Component & Part Recognition',
+                t('proFeatures.p5') || 'Precision Shaft Alignment & Shimming Matrix Solver',
+                t('proFeatures.p6') || 'ISO 281 L10h Bearing Rating Lifespan Modeling',
+                t('proFeatures.p7') || 'Priority Community Q&A with Verified Engineer Badge',
+                t('proFeatures.p8') || 'Audit-Ready Printable / PDF SOP Engineering Reports',
               ].map((feature, i) => (
                 <li key={i} className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-role-mateplus flex-shrink-0" />
@@ -359,11 +346,11 @@ function SubscriptionPageContent() {
               {isCapturing ? (
                 <div className="flex flex-col items-center justify-center py-4 gap-2 text-muted-foreground">
                   <Loader2 className="h-7 w-7 animate-spin text-role-mateplus" />
-                  <p className="text-xs font-semibold">Capturing payment & activating plan...</p>
+                  <p className="text-xs font-semibold">{t('capturingPayment') || 'Capturing payment & activating plan...'}</p>
                 </div>
               ) : !user ? (
                 <Button asChild size="lg" className="w-full bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-lg">
-                  <Link href="/login">Log In to Subscribe</Link>
+                  <Link href="/login">{t('loginToSubscribe') || 'Log In to Subscribe'}</Link>
                 </Button>
               ) : !paypalConfig ? (
                 <div className="flex justify-center py-4">
@@ -387,8 +374,8 @@ function SubscriptionPageContent() {
                     }}
                     onCancel={() => {
                       toast({
-                        title: "Payment Cancelled",
-                        description: "You cancelled the PayPal checkout.",
+                        title: t('canceled.title') || "Payment Cancelled",
+                        description: t('canceled.description') || "You cancelled the PayPal checkout.",
                       });
                     }}
                     style={{ layout: "vertical", shape: "rect", color: "gold", height: 44 }}
@@ -403,35 +390,35 @@ function SubscriptionPageContent() {
       {/* Frequently Asked Questions */}
       <div className="max-w-3xl mx-auto pt-8 space-y-4">
         <div className="text-center space-y-1">
-          <h2 className="text-2xl font-bold font-headline">Frequently Asked Questions</h2>
-          <p className="text-xs text-muted-foreground">Everything you need to know about the Mate+ subscription.</p>
+          <h2 className="text-2xl font-bold font-headline">{t('faqTitle') || 'Frequently Asked Questions'}</h2>
+          <p className="text-xs text-muted-foreground">{t('faqSubtitle') || 'Everything you need to know about the Mate+ subscription.'}</p>
         </div>
 
         <Accordion type="single" collapsible className="w-full space-y-2">
           <AccordionItem value="item-1" className="glass-card px-4 rounded-xl border">
             <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-              How does the automatic Mate+ plan activation work?
+              {t('faq.q1') || 'How does the automatic Mate+ plan activation work?'}
             </AccordionTrigger>
             <AccordionContent className="text-xs text-muted-foreground leading-relaxed">
-              Upon successful payment through PayPal, our server captures the transaction atomically and upgrades your account with the Mate+ role immediately. You can access all 12 premium solvers without delay.
+              {t('faq.a1') || 'Upon successful payment through PayPal, our server captures the transaction atomically and upgrades your account with the Mate+ role immediately. You can access all 12 premium solvers without delay.'}
             </AccordionContent>
           </AccordionItem>
 
           <AccordionItem value="item-2" className="glass-card px-4 rounded-xl border">
             <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-              Can I cancel my subscription at any time?
+              {t('faq.q2') || 'Can I cancel my subscription at any time?'}
             </AccordionTrigger>
             <AccordionContent className="text-xs text-muted-foreground leading-relaxed">
-              Yes, you can manage or cancel your subscription at any time directly through your PayPal dashboard or user account settings. You will retain full access until the end of your billing cycle.
+              {t('faq.a2') || 'Yes, you can manage or cancel your subscription at any time directly through your PayPal dashboard or user account settings. You will retain full access until the end of your billing cycle.'}
             </AccordionContent>
           </AccordionItem>
 
           <AccordionItem value="item-3" className="glass-card px-4 rounded-xl border">
             <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-              Are the physical simulation formulas compliant with engineering standards?
+              {t('faq.q3') || 'Are the physical simulation formulas compliant with engineering standards?'}
             </AccordionTrigger>
             <AccordionContent className="text-xs text-muted-foreground leading-relaxed">
-              Yes, all Mate+ engineering tools adhere strictly to ISO 10816 (Vibration Severity), ISO 281 (Bearing Life), IEC 60364 & NEC (Cable Sizing), and standard Darcy-Weisbach / Swamee-Jain fluid flow formulations.
+              {t('faq.a3') || 'Yes, all Mate+ engineering tools adhere strictly to ISO 10816 (Vibration Severity), ISO 281 (Bearing Life), IEC 60364 & NEC (Cable Sizing), and standard Darcy-Weisbach / Swamee-Jain fluid flow formulations.'}
             </AccordionContent>
           </AccordionItem>
         </Accordion>

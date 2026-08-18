@@ -27,8 +27,8 @@ import { Badge } from '@/components/ui/badge';
 
 interface CalculatorItem {
   id: string;
-  name: string;
   category: 'power' | 'motors' | 'plc' | 'components' | 'general';
+  name: string;
   description: string;
   href: string;
   icon: React.ComponentType<{ className?: string }>;
@@ -60,14 +60,16 @@ export default function ElectricalPage() {
     return CALCULATORS.filter((item) => {
       const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
       const q = searchQuery.toLowerCase().trim();
+      const localizedName = (t(item.id) || item.name).toLowerCase();
+      const localizedDesc = (t(item.id + 'Desc') || item.description).toLowerCase();
       const matchesSearch =
         q === '' ||
-        item.name.toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q) ||
+        localizedName.includes(q) ||
+        localizedDesc.includes(q) ||
         item.tag.toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, searchQuery, t]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -99,14 +101,14 @@ export default function ElectricalPage() {
             {t('title') || 'Electrical Calculators & Tools'}
           </PageHeaderTitle>
           <PageHeaderDescription className="text-xs text-muted-foreground">
-            {t('description') || 'Comprehensive calculators for electrical sizing, motor circuits, Ohm\'s law, and automation logic.'}
+            {t('description') || 'Comprehensive suite of precision calculators for electrical engineers and technicians.'}
           </PageHeaderDescription>
         </div>
 
         <div className="relative w-full md:w-72">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search electrical tools..."
+            placeholder={t('searchPlaceholder') || 'Search electrical calculators...'}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-9 h-9 text-xs rounded-full bg-card/60 w-full"
@@ -118,12 +120,12 @@ export default function ElectricalPage() {
       <div className="w-full overflow-x-auto pb-1 -mx-1 px-1">
         <div className="flex items-center gap-1.5 min-w-max">
           {[
-            { id: 'all', label: 'All Tools' },
-            { id: 'power', label: '⚡ Power & Wiring' },
-            { id: 'motors', label: '⚙️ Motors & Drives' },
-            { id: 'plc', label: '💻 PLC & Automation' },
-            { id: 'components', label: '🔌 Components' },
-            { id: 'general', label: '📐 Converters' },
+            { id: 'all', labelKey: 'categories.all', defaultLabel: 'All Calculators' },
+            { id: 'power', labelKey: 'categories.power', defaultLabel: '⚡ Power & Current' },
+            { id: 'motors', labelKey: 'categories.motors', defaultLabel: '🔄 Motors & Sizing' },
+            { id: 'plc', labelKey: 'categories.plc', defaultLabel: '💻 PLC & Automation' },
+            { id: 'components', labelKey: 'categories.components', defaultLabel: '🎛️ Circuit Components' },
+            { id: 'general', labelKey: 'categories.general', defaultLabel: '📐 Unit Conversion' },
           ].map((cat) => (
             <Button
               key={cat.id}
@@ -132,7 +134,7 @@ export default function ElectricalPage() {
               onClick={() => setSelectedCategory(cat.id)}
               className="rounded-full text-xs font-medium px-3.5 h-7 sm:h-8 whitespace-nowrap"
             >
-              {cat.label}
+              {t(cat.labelKey) || cat.defaultLabel}
             </Button>
           ))}
         </div>
@@ -155,16 +157,16 @@ export default function ElectricalPage() {
                     </Badge>
                   </div>
                   <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-primary transition-colors line-clamp-1">
-                    {calc.name}
+                    {t(calc.id) || calc.name}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow p-4 sm:p-6 pt-0 pb-3 sm:pb-4">
                   <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-3">
-                    {calc.description}
+                    {t(calc.id + 'Desc') || calc.description}
                   </p>
                 </CardContent>
                 <div className="px-4 sm:px-6 pb-3 sm:pb-4 pt-0 flex items-center text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
-                  Open Calculator <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                  {t('launchCalculator') || 'Launch Calculator'} <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </div>
               </Card>
             </Link>
@@ -175,7 +177,7 @@ export default function ElectricalPage() {
       {filteredCalculators.length === 0 && (
         <div className="text-center py-12 text-muted-foreground glass-panel rounded-2xl">
           <Search className="w-8 h-8 mx-auto mb-2 opacity-40 text-primary" />
-          <p className="font-semibold text-sm text-foreground">No calculators found</p>
+          <p className="font-semibold text-sm text-foreground">{t('noCalculatorsFound') || 'No calculators found'}</p>
           <p className="text-xs mt-1">Try adjusting your search query or selected category.</p>
         </div>
       )}

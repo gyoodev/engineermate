@@ -19,15 +19,12 @@ import {
   Globe,
   ChevronDown,
   Menu,
-  X,
   User,
   LogOut,
   Settings,
   Shield,
   CreditCard,
   LogIn,
-  ExternalLink,
-  LifeBuoy
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -54,7 +51,6 @@ import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation, useLanguage } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 
 function AppLogo() {
   return (
@@ -137,7 +133,7 @@ export function Navbar({ settings }: { settings?: any }) {
                 {siteName}
               </span>
               <span className="text-[10px] text-muted-foreground -mt-1 font-mono hidden sm:inline-block">
-                Industrial Engineering Platform
+                {t('nav.platformSubtitle') || 'Industrial Engineering Platform'}
               </span>
             </div>
           </Link>
@@ -155,7 +151,7 @@ export function Navbar({ settings }: { settings?: any }) {
               )}
             >
               <Home className="w-4 h-4" />
-              <span>{t('sidebar.home') || 'Home'}</span>
+              <span>{t('nav.home') || 'Home'}</span>
             </Link>
 
             {/* Electrical Calculators */}
@@ -169,7 +165,7 @@ export function Navbar({ settings }: { settings?: any }) {
               )}
             >
               <CircuitBoard className="w-4 h-4" />
-              <span>{t('sidebar.electrical') || 'Electrical'}</span>
+              <span>{t('nav.electrical') || 'Electrical'}</span>
             </Link>
 
             {/* Maintenance Dropdown */}
@@ -184,21 +180,21 @@ export function Navbar({ settings }: { settings?: any }) {
                   )}
                 >
                   <Wrench className="w-4 h-4" />
-                  <span>{t('sidebar.maintenance') || 'Maintenance'}</span>
+                  <span>{t('nav.maintenance') || 'Maintenance'}</span>
                   <ChevronDown className="w-3 h-3 ml-0.5 opacity-70" />
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-48 p-1.5 glass-card">
+              <DropdownMenuContent align="start" className="w-52 p-1.5 glass-card">
                 <DropdownMenuItem asChild className="cursor-pointer text-xs">
                   <Link href="/maintenance" className="flex items-center gap-2">
                     <Wrench className="w-3.5 h-3.5 text-primary" />
-                    <span>{t('sidebar.utilities') || 'Utilities & Tools'}</span>
+                    <span>{t('nav.utilities') || 'Utilities & Tools'}</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="cursor-pointer text-xs">
                   <Link href="/equipment" className="flex items-center gap-2">
                     <Database className="w-3.5 h-3.5 text-primary" />
-                    <span>{t('sidebar.equipmentDb') || 'Equipment Database'}</span>
+                    <span>{t('nav.equipmentDb') || 'Equipment Database'}</span>
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -216,37 +212,37 @@ export function Navbar({ settings }: { settings?: any }) {
                   )}
                 >
                   <Crown className="w-4 h-4 fill-current text-role-mateplus" />
-                  <span>{t('sidebar.mateplus') || 'Mate+ Pro'}</span>
+                  <span>{t('nav.mateplus') || 'Mate+ Pro'}</span>
                   <Badge className="bg-role-mateplus text-white text-[9px] px-1 py-0 h-4 font-bold ml-0.5">
                     PRO
                   </Badge>
                   <ChevronDown className="w-3 h-3 ml-0.5 opacity-70" />
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-56 p-1.5 glass-card">
+              <DropdownMenuContent align="start" className="w-60 p-1.5 glass-card">
                 <DropdownMenuItem asChild className="cursor-pointer text-xs font-semibold">
                   <Link href="/mateplus" className="flex items-center gap-2 text-role-mateplus">
                     <Layers className="w-4 h-4" />
-                    <span>Mate+ Hub &amp; All 12 Tools</span>
+                    <span>{t('nav.mateplusHub') || 'Mate+ Hub & All Tools'}</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild className="cursor-pointer text-xs">
                   <Link href="/tools/ai-copilot" className="flex items-center gap-2">
                     <BrainCircuit className="w-3.5 h-3.5 text-primary" />
-                    <span>AI Diagnostics Co-Pilot</span>
+                    <span>{t('nav.aiCopilot') || 'AI Diagnostics Co-Pilot'}</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="cursor-pointer text-xs">
                   <Link href="/tools/hydraulic-simulator" className="flex items-center gap-2">
                     <Droplets className="w-3.5 h-3.5 text-blue-500" />
-                    <span>Hydraulic Simulator</span>
+                    <span>{t('nav.hydraulicSimulator') || 'Hydraulic Simulator'}</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="cursor-pointer text-xs">
                   <Link href="/predictive-maintenance" className="flex items-center gap-2">
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                    <span>Predictive Failure AI</span>
+                    <span>{t('nav.predictiveFailure') || 'Predictive Failure AI'}</span>
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -263,7 +259,7 @@ export function Navbar({ settings }: { settings?: any }) {
               )}
             >
               <Book className="w-4 h-4" />
-              <span>{t('sidebar.referenceLibrary') || 'Knowledge Base'}</span>
+              <span>{t('nav.reference') || 'Knowledge Base'}</span>
             </Link>
 
             {/* Community Forum */}
@@ -277,7 +273,7 @@ export function Navbar({ settings }: { settings?: any }) {
               )}
             >
               <Users className="w-4 h-4" />
-              <span>{t('sidebar.community') || 'Community'}</span>
+              <span>{t('nav.community') || 'Community'}</span>
             </Link>
           </nav>
         </div>
@@ -321,7 +317,7 @@ export function Navbar({ settings }: { settings?: any }) {
                   <div className="flex flex-col space-y-1">
                     <div className="flex items-center gap-1.5">
                       <span className="font-semibold text-xs text-foreground truncate">
-                        {userProfile?.name || user.displayName || 'Engineer User'}
+                        {userProfile?.name || user.displayName || 'User'}
                       </span>
                       {userProfile?.roleId === 'mate+' && (
                         <Badge className="bg-role-mateplus text-white text-[9px] px-1.5 py-0 h-4">
@@ -342,14 +338,14 @@ export function Navbar({ settings }: { settings?: any }) {
                 <DropdownMenuItem asChild className="cursor-pointer text-xs">
                   <Link href="/profile" className="flex items-center gap-2">
                     <User className="w-3.5 h-3.5 text-primary" />
-                    <span>My Profile &amp; Settings</span>
+                    <span>{t('nav.myProfileAndSettings') || 'My Profile & Settings'}</span>
                   </Link>
                 </DropdownMenuItem>
 
                 <DropdownMenuItem asChild className="cursor-pointer text-xs">
                   <Link href="/subscription" className="flex items-center gap-2">
                     <CreditCard className="w-3.5 h-3.5 text-role-mateplus" />
-                    <span>Subscription Plan</span>
+                    <span>{t('nav.subscriptionPlan') || 'Subscription Plan'}</span>
                   </Link>
                 </DropdownMenuItem>
 
@@ -359,7 +355,7 @@ export function Navbar({ settings }: { settings?: any }) {
                     <DropdownMenuItem asChild className="cursor-pointer text-xs text-primary font-semibold">
                       <Link href="/admin/dashboard" className="flex items-center gap-2">
                         <Shield className="w-3.5 h-3.5" />
-                        <span>Admin Control Panel</span>
+                        <span>{t('nav.adminControlPanel') || 'Admin Control Panel'}</span>
                       </Link>
                     </DropdownMenuItem>
                   </>
@@ -371,17 +367,17 @@ export function Navbar({ settings }: { settings?: any }) {
                   className="cursor-pointer text-xs text-destructive focus:text-destructive focus:bg-destructive/10 flex items-center gap-2"
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                  <span>Sign Out</span>
+                  <span>{t('nav.signOut') || 'Sign Out'}</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <div className="hidden sm:flex items-center gap-2">
               <Button variant="ghost" size="sm" asChild className="text-xs h-8 px-3">
-                <Link href="/login">{t('login') || 'Sign In'}</Link>
+                <Link href="/login">{t('nav.signIn') || 'Sign In'}</Link>
               </Button>
               <Button size="sm" asChild className="text-xs h-8 px-3 font-semibold shadow-md">
-                <Link href="/register">{t('register') || 'Get Started'}</Link>
+                <Link href="/register">{t('nav.getStarted') || 'Register'}</Link>
               </Button>
             </div>
           )}
@@ -401,7 +397,7 @@ export function Navbar({ settings }: { settings?: any }) {
                     <AppLogo />
                     <div>
                       <SheetTitle className="text-base font-bold font-headline">{siteName}</SheetTitle>
-                      <p className="text-[10px] text-muted-foreground font-mono">Mobile Navigation</p>
+                      <p className="text-[10px] text-muted-foreground font-mono">{t('nav.mobileNav') || 'Mobile Navigation'}</p>
                     </div>
                   </div>
                 </SheetHeader>
@@ -416,7 +412,7 @@ export function Navbar({ settings }: { settings?: any }) {
                       </AvatarFallback>
                     </Avatar>
                     <div className="min-w-0 flex-1">
-                      <div className="font-semibold text-xs truncate">{userProfile?.name || 'Engineer User'}</div>
+                      <div className="font-semibold text-xs truncate">{userProfile?.name || 'User'}</div>
                       <div className="text-[10px] text-muted-foreground truncate">{user.email}</div>
                     </div>
                   </div>
@@ -424,12 +420,12 @@ export function Navbar({ settings }: { settings?: any }) {
                   <div className="grid grid-cols-2 gap-2">
                     <SheetClose asChild>
                       <Button variant="outline" size="sm" asChild className="text-xs h-8">
-                        <Link href="/login">Sign In</Link>
+                        <Link href="/login">{t('nav.signIn') || 'Sign In'}</Link>
                       </Button>
                     </SheetClose>
                     <SheetClose asChild>
                       <Button size="sm" asChild className="text-xs h-8 font-semibold">
-                        <Link href="/register">Register</Link>
+                        <Link href="/register">{t('nav.getStarted') || 'Register'}</Link>
                       </Button>
                     </SheetClose>
                   </div>
@@ -446,7 +442,7 @@ export function Navbar({ settings }: { settings?: any }) {
                       )}
                     >
                       <Home className="w-4 h-4" />
-                      <span>{t('sidebar.home') || 'Home'}</span>
+                      <span>{t('nav.home') || 'Home'}</span>
                     </Link>
                   </SheetClose>
 
@@ -459,7 +455,7 @@ export function Navbar({ settings }: { settings?: any }) {
                       )}
                     >
                       <CircuitBoard className="w-4 h-4" />
-                      <span>{t('sidebar.electrical') || 'Electrical Calculators'}</span>
+                      <span>{t('nav.electrical') || 'Electrical Calculators'}</span>
                     </Link>
                   </SheetClose>
 
@@ -472,7 +468,7 @@ export function Navbar({ settings }: { settings?: any }) {
                       )}
                     >
                       <Wrench className="w-4 h-4" />
-                      <span>{t('sidebar.utilities') || 'Maintenance Utilities'}</span>
+                      <span>{t('nav.utilities') || 'Maintenance Utilities'}</span>
                     </Link>
                   </SheetClose>
 
@@ -485,7 +481,7 @@ export function Navbar({ settings }: { settings?: any }) {
                       )}
                     >
                       <Database className="w-4 h-4" />
-                      <span>{t('sidebar.equipmentDb') || 'Equipment Database'}</span>
+                      <span>{t('nav.equipmentDb') || 'Equipment Database'}</span>
                     </Link>
                   </SheetClose>
 
@@ -502,7 +498,7 @@ export function Navbar({ settings }: { settings?: any }) {
                     >
                       <div className="flex items-center gap-2.5">
                         <Crown className="w-4 h-4 fill-current" />
-                        <span>Mate+ Pro Tools Hub</span>
+                        <span>{t('nav.mateplusHub') || 'Mate+ Pro Tools Hub'}</span>
                       </div>
                       <Badge className="bg-role-mateplus text-white text-[9px] px-1 py-0 h-4">
                         PRO
@@ -519,7 +515,7 @@ export function Navbar({ settings }: { settings?: any }) {
                       )}
                     >
                       <Book className="w-4 h-4" />
-                      <span>{t('sidebar.referenceLibrary') || 'Knowledge Base'}</span>
+                      <span>{t('nav.reference') || 'Knowledge Base'}</span>
                     </Link>
                   </SheetClose>
 
@@ -532,7 +528,7 @@ export function Navbar({ settings }: { settings?: any }) {
                       )}
                     >
                       <Users className="w-4 h-4" />
-                      <span>{t('sidebar.community') || 'Community Forum'}</span>
+                      <span>{t('nav.communityForum') || 'Community Forum'}</span>
                     </Link>
                   </SheetClose>
 
@@ -548,7 +544,7 @@ export function Navbar({ settings }: { settings?: any }) {
                           )}
                         >
                           <User className="w-4 h-4" />
-                          <span>My Profile</span>
+                          <span>{t('nav.myProfile') || 'My Profile'}</span>
                         </Link>
                       </SheetClose>
 
@@ -561,7 +557,7 @@ export function Navbar({ settings }: { settings?: any }) {
                           )}
                         >
                           <CreditCard className="w-4 h-4 text-role-mateplus" />
-                          <span>Subscription</span>
+                          <span>{t('nav.subscriptionPlan') || 'Subscription'}</span>
                         </Link>
                       </SheetClose>
 
@@ -572,7 +568,7 @@ export function Navbar({ settings }: { settings?: any }) {
                             className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-primary font-semibold hover:bg-primary/10"
                           >
                             <Shield className="w-4 h-4" />
-                            <span>Admin Panel</span>
+                            <span>{t('nav.adminControlPanel') || 'Admin Panel'}</span>
                           </Link>
                         </SheetClose>
                       )}
@@ -590,7 +586,7 @@ export function Navbar({ settings }: { settings?: any }) {
                   className="w-full text-xs h-9 justify-center gap-2 font-semibold"
                 >
                   <Globe className="w-3.5 h-3.5 text-primary" />
-                  <span>Language: {lang === 'en' ? '🇬🇧 English' : '🇧🇬 Български'}</span>
+                  <span>{lang === 'en' ? '🇬🇧 English' : '🇧🇬 Български'}</span>
                 </Button>
 
                 {user && (
@@ -603,7 +599,7 @@ export function Navbar({ settings }: { settings?: any }) {
                     }}
                     className="w-full text-xs h-9 text-destructive hover:bg-destructive/10 gap-2 font-semibold"
                   >
-                    <LogOut className="w-3.5 h-3.5" /> Sign Out
+                    <LogOut className="w-3.5 h-3.5" /> {t('nav.signOut') || 'Sign Out'}
                   </Button>
                 )}
               </div>

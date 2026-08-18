@@ -1,25 +1,53 @@
 {
-  "welcome": "Welcome to",
+  "welcome": "Master Your Field with ",
   "appName": "EngineerMate",
-  "description": "Your all-in-one partner for engineering challenges. Access calculators, maintenance utilities, a reference library, and a community of experts.",
+  "description": "A unified engineering workbench integrating precision physical calculators, AI diagnostics, and industrial community intelligence.",
+  "suiteSubtitle": "Next-Generation Industrial Engineering Suite",
+  "exploreCalculators": "Explore Calculators",
+  "matePlusSuite": "Mate+ Suite",
+  "precisionCalculators": "Precision Calculators",
+  "electricalAndMechanical": "Electrical & Mechanical",
+  "matePlusAiSolvers": "Mate+ AI Solvers",
+  "failurePredictionAndVision": "Failure Prediction & Vision",
+  "communityTopics": "Community Topics",
+  "peerTroubleshooting": "Peer Troubleshooting",
+  "isoStandards": "ISO Standards",
+  "isoStandardsDesc": "ISO 10816, 281 & IEC",
+  "engineeringModules": "Engineering Modules",
+  "engineeringModulesDesc": "Select a discipline to access calculators, formulas, and tools.",
+  "viewMatePlusFeatures": "View Mate+ Features",
+  "launchModule": "Launch Module",
+  "matePlusSubscription": "Mate+ Subscription",
+  "unlockAiDiagnostics": "Unlock AI Diagnostics & Physical Simulation",
+  "unlockAiDiagnosticsDesc": "Gain instant access to the AI Diagnostics Co-Pilot, Hydraulic Flow Simulator, ISO Vibration Severity Analysis, and CAD part recognition.",
+  "upgradeToMatePlus": "Upgrade to Mate+",
   "login": "Login",
   "register": "Register",
   "features": {
     "calculators": {
-      "name": "Calculators",
-      "description": "Access a suite of essential electrical engineering calculators."
+      "name": "Electrical & Calculators",
+      "description": "Comprehensive electrical formulas, motor sizing, Ohm's law, and three-phase power.",
+      "tag": "Calculators"
     },
     "maintenance": {
       "name": "Maintenance Utilities",
-      "description": "Find tools to streamline your maintenance workflow."
+      "description": "Asset equipment registers, vibration severity thresholds, and alignment utilities.",
+      "tag": "Operations"
+    },
+    "mateplus": {
+      "name": "Mate+ AI Diagnostics",
+      "description": "Predictive failure analysis, AI part recognizer, and hydraulic flow dynamics simulator.",
+      "tag": "Mate+ Suite"
     },
     "community": {
-      "name": "Community Forum",
-      "description": "Connect with peers, ask questions, and share solutions."
+      "name": "Engineer Community",
+      "description": "Collaborate with peer electrical and mechanical engineers on real-world industrial challenges.",
+      "tag": "Forum & Q&A"
     },
     "reference": {
       "name": "Reference Library",
-      "description": "Browse articles on electrical, PLC, and safety topics."
+      "description": "Standard wiring diagrams, IP rating charts, bolt torque tables, and technical datasheets.",
+      "tag": "Standards & Docs"
     }
   }
 }

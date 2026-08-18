@@ -28,8 +28,8 @@ import { Badge } from '@/components/ui/badge';
 
 interface MaintenanceItem {
   id: string;
-  name: string;
   category: 'mechanical' | 'fluids' | 'assets';
+  name: string;
   description: string;
   href: string;
   icon: React.ComponentType<{ className?: string }>;
@@ -60,14 +60,16 @@ export default function MaintenancePage() {
     return UTILITIES.filter((item) => {
       const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
       const q = searchQuery.toLowerCase().trim();
+      const localizedName = (t(item.id) || item.name).toLowerCase();
+      const localizedDesc = (t(item.id + 'Desc') || item.description).toLowerCase();
       const matchesSearch =
         q === '' ||
-        item.name.toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q) ||
+        localizedName.includes(q) ||
+        localizedDesc.includes(q) ||
         item.tag.toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, searchQuery, t]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -106,7 +108,7 @@ export default function MaintenancePage() {
         <div className="relative w-full md:w-72">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search maintenance utilities..."
+            placeholder={t('searchPlaceholder') || 'Search maintenance utilities...'}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-9 h-9 text-xs rounded-full bg-card/60 w-full"
@@ -118,10 +120,10 @@ export default function MaintenancePage() {
       <div className="w-full overflow-x-auto pb-1 -mx-1 px-1">
         <div className="flex items-center gap-1.5 min-w-max">
           {[
-            { id: 'all', label: 'All Utilities' },
-            { id: 'mechanical', label: '⚙️ Mechanical & Drives' },
-            { id: 'fluids', label: '💧 Hydraulics & Pumps' },
-            { id: 'assets', label: '📦 Asset Database' },
+            { id: 'all', labelKey: 'categories.all', defaultLabel: 'All Utilities' },
+            { id: 'mechanical', labelKey: 'categories.mechanical', defaultLabel: '⚙️ Mechanical & Drives' },
+            { id: 'fluids', labelKey: 'categories.fluids', defaultLabel: '💧 Hydraulics & Pumps' },
+            { id: 'assets', labelKey: 'categories.assets', defaultLabel: '📦 Asset Database' },
           ].map((cat) => (
             <Button
               key={cat.id}
@@ -130,7 +132,7 @@ export default function MaintenancePage() {
               onClick={() => setSelectedCategory(cat.id)}
               className="rounded-full text-xs font-medium px-3.5 h-7 sm:h-8 whitespace-nowrap"
             >
-              {cat.label}
+              {t(cat.labelKey) || cat.defaultLabel}
             </Button>
           ))}
         </div>
@@ -153,16 +155,16 @@ export default function MaintenancePage() {
                     </Badge>
                   </div>
                   <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-primary transition-colors line-clamp-1">
-                    {util.name}
+                    {t(util.id) || util.name}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow p-4 sm:p-6 pt-0 pb-3 sm:pb-4">
                   <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-3">
-                    {util.description}
+                    {t(util.id + 'Desc') || util.description}
                   </p>
                 </CardContent>
                 <div className="px-4 sm:px-6 pb-3 sm:pb-4 pt-0 flex items-center text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
-                  Launch Utility <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                  {t('launchTool') || 'Launch Utility'} <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </div>
               </Card>
             </Link>
@@ -173,7 +175,7 @@ export default function MaintenancePage() {
       {filteredUtilities.length === 0 && (
         <div className="text-center py-12 text-muted-foreground glass-panel rounded-2xl">
           <Search className="w-8 h-8 mx-auto mb-2 opacity-40 text-primary" />
-          <p className="font-semibold text-sm text-foreground">No utilities found</p>
+          <p className="font-semibold text-sm text-foreground">{t('noToolsFound') || 'No utilities found'}</p>
           <p className="text-xs mt-1">Try adjusting your search query or selected category.</p>
         </div>
       )}

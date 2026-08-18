@@ -190,11 +190,11 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
             name="tag"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Topic Tag</FormLabel>
+                <FormLabel>{t('form.tag') || 'Topic Tag'}</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value || 'General'}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Select topic tag" />
+                      <SelectValue placeholder={t('form.tagPlaceholder') || 'Select topic tag'} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>

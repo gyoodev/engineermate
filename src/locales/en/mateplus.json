@@ -1,9 +1,21 @@
 {
-    "title": "Mate+ Premium Tools",
-    "description": "Unlock advanced diagnostics and AI-powered tools.",
+    "title": "Mate+ Premium Engineering Tools",
+    "description": "Comprehensive suite of 12 real-time simulators, AI diagnostic engines, and precision physical solvers.",
     "notSubscribedTitle": "This is a Mate+ Premium Feature",
     "notSubscribedDescription": "This tool is exclusive to Mate+ subscribers. Your current plan does not include access.",
     "upgradeButton": "Upgrade to Mate+",
+    "searchPlaceholder": "Search tools, simulators, ISO standards...",
+    "unlockedBadge": "Unlocked",
+    "lockedBadge": "Mate+ Premium",
+    "launchTool": "Launch Tool",
+    "upgradeToUnlock": "Upgrade to Unlock",
+    "categories": {
+        "all": "All Tools",
+        "ai": "AI & Diagnostics",
+        "mechanical": "Mechanical",
+        "electrical": "Electrical",
+        "fluid": "Hydraulics & Fluids"
+    },
     "tools": {
         "ai-copilot": {
             "title": "AI Engineering Diagnostics Co-Pilot",
@@ -15,51 +27,51 @@
         },
         "predictive-maintenance": {
             "title": "Predictive Failure Analysis",
-            "description": "Leverage AI to analyze runtime data and predict potential equipment failures."
+            "description": "Leverage machine learning to analyze runtime sensor telemetry and predict maintenance windows."
         },
         "part-recognizer": {
-            "title": "AI Part Recognizer",
-            "description": "Upload a photo of a component to identify it using AI.",
+            "title": "AI Component & Part Recognizer",
+            "description": "Upload photographs of machinery parts to automatically classify manufacturer specs and material types.",
             "premiumFeature": {
                 "title": "This is a Mate+ Premium Feature",
                 "description": "This tool is exclusive to Mate+ subscribers. Your current plan does not include access.",
                 "upgradeButton": "Upgrade to Mate+"
             },
             "input": {
-                "imageLabel": "Component Image",
+                "imageLabel": "Component Photograph",
                 "uploadInstruction": "Click to upload or drag & drop an image.",
                 "descriptionLabel": "Additional Notes (Optional)",
-                "descriptionPlaceholder": "e.g., 'This part is making a rattling noise.' or 'From a 2005 model conveyor.'",
+                "descriptionPlaceholder": "e.g., 'This part makes a rattling noise' or 'From conveyor model 2005'",
                 "recognizeButton": "Recognize Part",
                 "recognizingButton": "Recognizing..."
             },
             "results": {
                 "title": "Recognition Result",
-                "loading": "Analyzing image...",
+                "loading": "Analyzing image with vision ML...",
                 "errorTitle": "Recognition Failed",
-                "partName": "Part Name/Model",
-                "materials": "Likely Materials",
+                "partName": "Part Name / Model",
+                "materials": "Probable Materials",
                 "description": "Description & Application",
                 "manufacturerUrl": "Manufacturer Website",
                 "visitManufacturer": "Visit Manufacturer",
-                "productUrl": "Product/Datasheet URL",
+                "productUrl": "Product Datasheet URL",
                 "viewProductPage": "View Product Page",
-                "noResults": "No results yet. Upload an image and click 'Recognize Part' to start."
+                "noResults": "No recognition results yet. Upload an image and click 'Recognize Part'."
             },
             "toast": {
                 "noImage": {
                     "title": "No Image Selected",
-                    "description": "Please upload an image of the part before recognizing."
+                    "description": "Please upload a photo of the part before recognizing."
                 },
                 "error": {
                     "title": "Recognition Failed",
-                    "description": "An unknown error occurred during recognition."
+                    "description": "An unexpected error occurred during part recognition."
                 }
             }
         },
         "barcode-scanner": {
-            "title": "Part Barcode Scanner",
-            "description": "Instantly get manufacturer and material info by scanning a part's barcode.",
+            "title": "Part Barcode & QR Scanner",
+            "description": "Instantly retrieve manufacturer details, datasheets, and material properties by scanning barcodes.",
             "premiumFeature": {
                 "title": "This is a Mate+ Premium Feature",
                 "description": "This tool is exclusive to Mate+ subscribers. Your current plan does not include access.",
@@ -68,22 +80,22 @@
             "toast": {
                 "cameraError": {
                     "title": "Camera Access Denied",
-                    "description": "Please enable camera permissions in your browser settings to use this app."
+                    "description": "Please grant camera permissions in your browser settings to use the scanner."
                 },
                 "scanSuccess": {
-                    "title": "Part Found",
-                    "description": "Found info for Part ID: {{partId}}."
+                    "title": "Part Identified",
+                    "description": "Found information for part ID: {{partId}}."
                 }
             },
             "scanner": {
                 "title": "Scanner",
-                "liveScanTab": "Live Scan",
+                "liveScanTab": "Live Camera",
                 "uploadTab": "Upload Image",
-                "requestingPermission": "Requesting camera permission...",
-                "permissionDenied": "Camera permission was denied. Please enable it in your browser settings to use the live scanner.",
+                "requestingPermission": "Requesting camera permissions...",
+                "permissionDenied": "Camera access denied. Enable camera in browser settings to use live scanner.",
                 "scanningButton": "Scanning...",
                 "scanButton": "Scan Barcode",
-                "uploadInstruction": "Click to upload an image of a barcode.",
+                "uploadInstruction": "Click to upload a barcode image.",
                 "chooseImageButton": "Choose Image",
                 "rescanButton": "Scan Again"
             },
@@ -91,39 +103,51 @@
                 "title": "Scan Result",
                 "partId": "Part ID",
                 "manufacturer": "Manufacturer",
-                "materialInfo": "Material Info",
+                "materialInfo": "Material Information",
                 "description": "Description",
-                "scanning": "Scanning for part information...",
+                "scanning": "Scanning part database...",
                 "noScan": "No scan results yet."
             }
         },
         "vibration-analysis": {
-            "title": "Vibration Analysis",
-            "description": "Assess machine health based on vibration severity standards."
+            "title": "ISO 10816 Vibration Severity Analyzer",
+            "description": "Classify mechanical vibration velocity (RMS mm/s) into ISO alarm boundaries for motors, pumps, and fans."
         },
         "shaft-alignment": {
-            "title": "Shaft Alignment",
-            "description": "Calculate shimming requirements for machinery alignment."
+            "title": "Precision Shaft Alignment Solver",
+            "description": "Calculate rim-and-face dial indicator shim corrections for coupled shafts to prevent premature bearing wear."
+        },
+        "harmonic-distortion": {
+            "title": "IEEE 519 Total Harmonic Distortion (THD)",
+            "description": "Compute voltage and current harmonic distortion (THD-V / THD-I) from individual harmonic spectra."
+        },
+        "cable-thermal-derating": {
+            "title": "IEC 60364 Thermal Derating Matrix",
+            "description": "Simulate cable ampacity derating based on ambient heat, raceway bundling, and soil thermal resistivity."
+        },
+        "bearing-life": {
+            "title": "ISO 281 Bearing Rating Life (L10h)",
+            "description": "Estimate nominal and modified fatigue life for ball and roller bearings based on dynamic load and speed."
+        },
+        "belt-pulley-speed": {
+            "title": "Pulley & Belt Transmission Speed",
+            "description": "Solve driven RPM, center-to-center distance, pitch line velocity, and torque multiplication ratio."
         },
         "power-factor": {
             "title": "Power Factor Correction",
-            "description": "Calculate kVAR needed to improve system efficiency."
-        },
-        "bearing-life": {
-            "title": "Bearing Life Calculator",
-            "description": "Estimate L10 life of bearings based on load and speed."
+            "description": "Calculate kVAR capacitors required to optimize cos φ and minimize reactive power penalties."
         },
         "thermal-expansion": {
-            "title": "Thermal Expansion",
-            "description": "Calculate dimensional changes due to temperature variations."
+            "title": "Thermal Linear Elongation & Clearance",
+            "description": "Calculate shaft growth and expansion loop requirements across varying industrial temperature gradients."
         },
         "cable-sizing": {
-            "title": "Cable Sizing",
-            "description": "Determine required cable size based on current and voltage drop."
+            "title": "Cable Sizing & Ampacity",
+            "description": "Determine appropriate conductor cross-section based on operating load and allowable voltage drop."
         },
         "pump-flow": {
-            "title": "Pump Flow Analysis",
-            "description": "Analyze pump performance and flow characteristics."
+            "title": "Centrifugal Pump Operating Curves",
+            "description": "Analyze pump performance curves, hydraulic power output (kW/HP), and total dynamic head (TDH)."
         }
     },
     "premiumFeature": {

@@ -23,6 +23,7 @@ import {
   HelpCircle
 } from 'lucide-react';
 import { useUserRole } from '@/hooks/useUserRole';
+import { useTranslation } from '@/hooks/use-translation';
 import Link from 'next/link';
 
 interface FluidPreset {
@@ -49,6 +50,7 @@ const PIPE_MATERIALS: Record<string, { name: string; roughnessMm: number }> = {
 
 export default function HydraulicSimulatorPage() {
   const { isPremium, isLoading } = useUserRole();
+  const { t } = useTranslation('mateplus');
 
   // Inputs
   const [fluidKey, setFluidKey] = useState('oil_vg46');
@@ -63,7 +65,7 @@ export default function HydraulicSimulatorPage() {
   const fluid = FLUIDS[fluidKey] || FLUIDS.oil_vg46;
   const material = PIPE_MATERIALS[pipeMaterialKey] || PIPE_MATERIALS.steel;
 
-  // Real-time Fluid Dynamics Calculations
+  // Real-time Fluid Dynamics Calculations (Darcy-Weisbach / Swamee-Jain)
   const results = useMemo(() => {
     // Convert to SI Units
     const D = innerDiameterMm / 1000; // meters
@@ -92,15 +94,14 @@ export default function HydraulicSimulatorPage() {
     } else {
       // Swamee-Jain Equation for turbulent flow
       const relRoughness = epsilon / (3.7 * D);
-      const reTerm = 5.74 / Math.pow(Re, 0.9);
+      const reTerm = 5.74 / Math.pow(Math.max(Re, 1), 0.9);
       f = 0.25 / Math.pow(Math.log10(relRoughness + reTerm), 2);
     }
 
     // 5. Major Frictional Pressure Drop (Darcy-Weisbach)
     const deltaP_major_Pa = f * (L / D) * (rho * Math.pow(v, 2)) / 2;
 
-    // 6. Minor Fitting Losses
-    // Elbow 90: K ~ 0.75, Ball Valve: K ~ 0.15
+    // 6. Minor Fitting Losses (Elbow: K~0.75, Valve: K~0.15)
     const K_total = (elbowCount * 0.75) + (valveCount * 0.15);
     const deltaP_minor_Pa = K_total * (rho * Math.pow(v, 2)) / 2;
 
@@ -115,7 +116,7 @@ export default function HydraulicSimulatorPage() {
     // 8. Required Theoretical & Motor Power (kW)
     const hydPowerWatts = Q * deltaP_total_Pa;
     const hydPowerKw = hydPowerWatts / 1000;
-    const motorPowerKw = hydPowerKw / (pumpEfficiencyPct / 100);
+    const motorPowerKw = pumpEfficiencyPct > 0 ? hydPowerKw / (pumpEfficiencyPct / 100) : 0;
 
     return {
       velocityMs: v,
@@ -138,10 +139,10 @@ export default function HydraulicSimulatorPage() {
         <PageHeader>
           <PageHeaderTitle>
             <Droplets className="w-8 h-8 mr-2 inline-block text-role-mateplus" />
-            Hydraulic & Pipe Flow Dynamics Simulator
+            {t('tools.hydraulic-simulator.title') || 'Hydraulic & Pipe Flow Dynamics Simulator'}
           </PageHeaderTitle>
           <PageHeaderDescription>
-            Compute Reynolds numbers, Darcy friction factors, head losses, and hydraulic pumping requirements with real-time fluid regime visualization.
+            {t('tools.hydraulic-simulator.description') || 'Compute Reynolds numbers, Darcy friction factors, head losses, and hydraulic pumping requirements with real-time fluid regime visualization.'}
           </PageHeaderDescription>
         </PageHeader>
         <Card className="border-role-mateplus/50 shadow-xl mt-8 glass-card">
@@ -149,15 +150,15 @@ export default function HydraulicSimulatorPage() {
             <div className="mx-auto bg-role-mateplus/10 p-4 rounded-full w-fit mb-4">
               <Sparkles className="w-10 h-10 text-role-mateplus" />
             </div>
-            <CardTitle className="text-2xl">Mate+ Exclusive Tool</CardTitle>
+            <CardTitle className="text-2xl">{t('notSubscribedTitle') || 'Mate+ Exclusive Tool'}</CardTitle>
             <CardDescription className="text-base max-w-md mx-auto">
-              The Hydraulic Simulator is exclusive to Mate+ subscribers. Upgrade now to access real-time pipe network modeling, pressure drop solvers, and pump sizing calculations.
+              {t('notSubscribedDescription') || 'The Hydraulic Simulator is exclusive to Mate+ subscribers. Upgrade now to access real-time pipe network modeling, pressure drop solvers, and pump sizing calculations.'}
             </CardDescription>
           </CardHeader>
           <CardFooter className="flex justify-center pt-4 pb-8">
             <Button asChild size="lg" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold">
               <Link href="/subscription">
-                Upgrade to Mate+ Plan <ArrowRight className="w-4 h-4 ml-2" />
+                {t('upgradeButton') || 'Upgrade to Mate+ Plan'} <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
             </Button>
           </CardFooter>

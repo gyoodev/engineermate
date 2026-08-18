@@ -51,15 +51,15 @@ const EditProfileDialog = dynamic(
   }
 );
 
-const roleConfig: Record<string, { icon: any; color: string; bg: string; label: string }> = {
-  user: { icon: Star, color: 'text-muted-foreground', bg: 'bg-muted/50 border-border', label: 'User' },
-  'mate+': { icon: Crown, color: 'text-role-mateplus', bg: 'bg-role-mateplus/15 border-role-mateplus/30 text-role-mateplus', label: 'Mate+ Pro' },
-  moderator: { icon: ShieldCheck, color: 'text-primary', bg: 'bg-primary/15 border-primary/30 text-primary', label: 'Moderator' },
-  admin: { icon: Shield, color: 'text-destructive', bg: 'bg-destructive/15 border-destructive/30 text-destructive', label: 'Admin' },
+const roleConfig: Record<string, { icon: any; color: string; bg: string; labelKey: string; defaultLabel: string }> = {
+  user: { icon: Star, color: 'text-muted-foreground', bg: 'bg-muted/50 border-border', labelKey: 'freeTier', defaultLabel: 'User' },
+  'mate+': { icon: Crown, color: 'text-role-mateplus', bg: 'bg-role-mateplus/15 border-role-mateplus/30 text-role-mateplus', labelKey: 'matePlusActive', defaultLabel: 'Mate+ Pro' },
+  moderator: { icon: ShieldCheck, color: 'text-primary', bg: 'bg-primary/15 border-primary/30 text-primary', labelKey: 'moderator', defaultLabel: 'Moderator' },
+  admin: { icon: Shield, color: 'text-destructive', bg: 'bg-destructive/15 border-destructive/30 text-destructive', labelKey: 'admin', defaultLabel: 'Admin' },
 };
 
 const getInitials = (name: string) => {
-  if (!name) return '';
+  if (!name) return 'U';
   const names = name.split(' ');
   const initials = names.map((n) => n[0]).join('');
   return initials.toUpperCase().slice(0, 2);
@@ -153,12 +153,12 @@ function ProfilePageContent() {
         <div className="bg-muted/40 p-6 rounded-full mb-4">
           <User className="h-12 w-12 text-muted-foreground opacity-50" />
         </div>
-        <h1 className="text-2xl font-bold mb-2">Access Restricted</h1>
+        <h1 className="text-2xl font-bold mb-2">{t('notLoggedIn') || 'Access Restricted'}</h1>
         <p className="text-sm text-muted-foreground mb-6 max-w-sm">
-          Please sign in to access your EngineerMate profile, account settings, and subscriptions.
+          {t('description') || 'Please sign in to access your EngineerMate profile, account settings, and subscriptions.'}
         </p>
         <Button asChild size="lg" className="rounded-full px-8 shadow-lg font-semibold">
-          <Link href="/login">Sign In</Link>
+          <Link href="/login">{t('login') || 'Sign In'}</Link>
         </Button>
       </div>
     );
@@ -180,6 +180,7 @@ function ProfilePageContent() {
 
   const role = roleConfig[profileData.roleId] || roleConfig.user;
   const RoleIcon = role.icon;
+  const roleLabel = t(role.labelKey) || role.defaultLabel;
 
   const getRemainingDays = () => {
     if (!profileData.subscriptionEndDate) return null;
@@ -208,7 +209,7 @@ function ProfilePageContent() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/30 via-transparent to-transparent pointer-events-none" />
           <div className="absolute top-3 right-3 flex items-center gap-2 bg-card/60 backdrop-blur-md px-3 py-1.5 rounded-full border text-xs text-muted-foreground font-mono">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Active Session</span>
+            <span>{t('activeSession') || 'Active Session'}</span>
           </div>
         </div>
 
@@ -237,7 +238,7 @@ function ProfilePageContent() {
                   </h1>
                   <Badge variant="outline" className={cn("text-xs font-semibold px-3 py-0.5 gap-1.5 shadow-sm", role.bg, role.color)}>
                     <RoleIcon className="w-3.5 h-3.5" />
-                    {role.label}
+                    {roleLabel}
                   </Badge>
                 </div>
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-xs text-muted-foreground">
@@ -265,7 +266,7 @@ function ProfilePageContent() {
               <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
                 <DialogTrigger asChild>
                   <Button size="sm" className="rounded-full text-xs h-9 px-4 gap-1.5 shadow-sm font-semibold">
-                    <Settings className="w-3.5 h-3.5" /> Edit Profile
+                    <Settings className="w-3.5 h-3.5" /> {t('editProfile') || 'Edit Profile'}
                   </Button>
                 </DialogTrigger>
                 {userProfile && <EditProfileDialog userProfile={userProfile} onOpenChange={setIsEditDialogOpen} />}
@@ -277,7 +278,7 @@ function ProfilePageContent() {
                 onClick={handleSignOut}
                 className="rounded-full text-xs h-9 px-4 text-destructive border-destructive/30 hover:bg-destructive/10 gap-1.5 font-semibold"
               >
-                <LogOut className="w-3.5 h-3.5" /> Sign Out
+                <LogOut className="w-3.5 h-3.5" /> {t('signOut') || 'Sign Out'}
               </Button>
             </div>
           </div>
@@ -289,49 +290,49 @@ function ProfilePageContent() {
         {/* Metric 1: Forum Discussions */}
         <Card className="glass-card card-top-accent p-3.5 sm:p-4 space-y-1">
           <div className="flex items-center justify-between text-muted-foreground">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">Discussions</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider">{t('discussions') || 'Discussions'}</span>
             <MessageSquare className="w-4 h-4 text-primary" />
           </div>
           <div className="text-xl sm:text-2xl font-bold font-headline">
             {threadsLoading ? <Loader2 className="animate-spin w-4 h-4" /> : userThreads.length}
           </div>
-          <p className="text-[10px] text-muted-foreground">Topics initiated in Community</p>
+          <p className="text-[10px] text-muted-foreground">{t('discussionsDesc') || 'Topics initiated in Community'}</p>
         </Card>
 
         {/* Metric 2: Solutions Verified */}
         <Card className="glass-card card-top-accent p-3.5 sm:p-4 space-y-1">
           <div className="flex items-center justify-between text-muted-foreground">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">Solved Q&amp;A</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider">{t('solvedQA') || 'Solved Q&A'}</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-500" />
           </div>
           <div className="text-xl sm:text-2xl font-bold font-headline text-emerald-500">
             {threadsLoading ? <Loader2 className="animate-spin w-4 h-4" /> : solvedThreadsCount}
           </div>
-          <p className="text-[10px] text-muted-foreground">Peer-verified technical answers</p>
+          <p className="text-[10px] text-muted-foreground">{t('solvedQADesc') || 'Peer-verified technical answers'}</p>
         </Card>
 
         {/* Metric 3: Plan Status */}
         <Card className="glass-card card-top-accent p-3.5 sm:p-4 space-y-1">
           <div className="flex items-center justify-between text-muted-foreground">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">Plan Status</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider">{t('planStatus') || 'Plan Status'}</span>
             <Crown className="w-4 h-4 text-role-mateplus" />
           </div>
           <div className="text-xl sm:text-2xl font-bold font-headline text-role-mateplus truncate">
-            {isPremium ? 'Mate+ Pro' : 'Free Tier'}
+            {isPremium ? (t('matePlusActive') || 'Mate+ Pro') : (t('freeTier') || 'Free Tier')}
           </div>
-          <p className="text-[10px] text-muted-foreground">{isPremium ? '12 AI Solvers Unlocked' : 'Standard Calculators'}</p>
+          <p className="text-[10px] text-muted-foreground">{isPremium ? (t('solversUnlocked') || '12 AI Solvers Unlocked') : (t('standardCalculators') || 'Standard Calculators')}</p>
         </Card>
 
         {/* Metric 4: Language Active */}
         <Card className="glass-card card-top-accent p-3.5 sm:p-4 space-y-1">
           <div className="flex items-center justify-between text-muted-foreground">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">Language</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider">{t('language') || 'Language'}</span>
             <Globe className="w-4 h-4 text-blue-500" />
           </div>
           <div className="text-xl sm:text-2xl font-bold font-headline truncate">
             {lang === 'en' ? '🇬🇧 English' : '🇧🇬 Български'}
           </div>
-          <p className="text-[10px] text-muted-foreground">Active site localization</p>
+          <p className="text-[10px] text-muted-foreground">{t('activeSiteLocale') || 'Active site localization'}</p>
         </Card>
       </div>
 
@@ -339,9 +340,9 @@ function ProfilePageContent() {
       <Tabs defaultValue="overview" className="w-full space-y-6">
         <div className="overflow-x-auto pb-1">
           <TabsList className="grid grid-cols-3 w-full sm:w-auto sm:inline-flex h-11 p-1 bg-muted/60 rounded-xl">
-            <TabsTrigger value="overview" className="text-xs font-semibold px-5">Overview &amp; Settings</TabsTrigger>
-            <TabsTrigger value="activity" className="text-xs font-semibold px-5">Activity ({userThreads.length})</TabsTrigger>
-            <TabsTrigger value="subscription" className="text-xs font-semibold px-5">Plan &amp; Billing ({userPayments.length})</TabsTrigger>
+            <TabsTrigger value="overview" className="text-xs font-semibold px-5">{t('overviewAndSettings') || 'Overview & Settings'}</TabsTrigger>
+            <TabsTrigger value="activity" className="text-xs font-semibold px-5">{t('activity') || 'Activity'} ({userThreads.length})</TabsTrigger>
+            <TabsTrigger value="subscription" className="text-xs font-semibold px-5">{t('planAndBilling') || 'Plan & Billing'} ({userPayments.length})</TabsTrigger>
           </TabsList>
         </div>
 
@@ -352,20 +353,20 @@ function ProfilePageContent() {
             <Card className="glass-card">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2 font-mono">
-                  <Briefcase className="w-4 h-4 text-primary" /> Professional Credentials
+                  <Briefcase className="w-4 h-4 text-primary" /> {t('professionalCredentials') || 'Professional Credentials'}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-xs">
                 <div className="flex items-center justify-between p-3 rounded-xl bg-card/60 border">
-                  <span className="text-muted-foreground">Job Title</span>
+                  <span className="text-muted-foreground">{t('jobTitle') || 'Job Title'}</span>
                   <span className="font-semibold text-foreground">{profileData.jobType}</span>
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-xl bg-card/60 border">
-                  <span className="text-muted-foreground">Expertise Domain</span>
+                  <span className="text-muted-foreground">{t('expertiseDomain') || 'Expertise Domain'}</span>
                   <span className="font-semibold text-foreground">{profileData.area}</span>
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-xl bg-card/60 border">
-                  <span className="text-muted-foreground">Workplace / Plant</span>
+                  <span className="text-muted-foreground">{t('workplacePlant') || 'Workplace / Plant'}</span>
                   <span className="font-semibold text-foreground">{profileData.workplace}</span>
                 </div>
               </CardContent>
@@ -380,10 +381,10 @@ function ProfilePageContent() {
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 font-mono">
                     <Crown className={cn("w-4 h-4", isPremium ? "text-role-mateplus" : "text-muted-foreground")} />
-                    Membership Status
+                    {t('membershipStatus') || 'Membership Status'}
                   </CardTitle>
                   <Badge className={isPremium ? "bg-role-mateplus text-white text-xs font-semibold px-2.5" : "text-xs"}>
-                    {isPremium ? "Mate+ Pro Active" : "Free Plan"}
+                    {isPremium ? (t('matePlusProActive') || "Mate+ Pro Active") : (t('freePlan') || "Free Plan")}
                   </Badge>
                 </div>
               </CardHeader>
@@ -391,25 +392,25 @@ function ProfilePageContent() {
                 {isPremium ? (
                   <div className="space-y-3">
                     <p className="text-muted-foreground">
-                      You have full unlocked access to all 12 AI diagnostic solvers, hydraulic dynamics, and audit reports.
+                      {t('unlockedToolsDesc') || 'You have full unlocked access to all 12 AI diagnostic solvers, hydraulic dynamics, and audit reports.'}
                     </p>
                     {remainingDays !== null && (
                       <div className="flex items-center gap-2 p-2.5 rounded-xl bg-card/80 border text-foreground font-medium">
                         <Clock className="w-4 h-4 text-role-mateplus" />
-                        <span>{remainingDays} days remaining on current billing period.</span>
+                        <span>{remainingDays} {t('daysRemaining') || 'days remaining on current billing period.'}</span>
                       </div>
                     )}
                     <Button asChild size="sm" className="w-full bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-md">
-                      <Link href="/mateplus">Open Mate+ Tools Hub <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
+                      <Link href="/mateplus">{t('openMatePlusHub') || 'Open Mate+ Tools Hub'} <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
                     </Button>
                   </div>
                 ) : (
                   <div className="space-y-3">
                     <p className="text-muted-foreground">
-                      Upgrade to Mate+ to access real-time AI machinery diagnostics, vibration analysis, and priority peer Q&amp;A.
+                      {t('upgradePrompt') || 'Upgrade to Mate+ to access real-time AI machinery diagnostics, vibration analysis, and priority peer Q&A.'}
                     </p>
                     <Button asChild size="sm" className="w-full bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-md">
-                      <Link href="/subscription">Upgrade for €{price}/mo <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
+                      <Link href="/subscription">{t('upgradeFor', { price }) || `Upgrade for €${price}/mo`} <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
                     </Button>
                   </div>
                 )}
@@ -422,10 +423,10 @@ function ProfilePageContent() {
             <Card className="glass-card">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2 font-mono">
-                  <Globe className="w-4 h-4 text-primary" /> Language &amp; Localization
+                  <Globe className="w-4 h-4 text-primary" /> {t('languageAndLocalization') || 'Language & Localization'}
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  Choose your preferred interface language across the entire platform.
+                  {t('languageDescription') || 'Choose your preferred interface language across the entire platform.'}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3 text-xs">
@@ -443,7 +444,7 @@ function ProfilePageContent() {
                     )}
                   >
                     <span className="text-base">🇬🇧</span>
-                    <span>English</span>
+                    <span>{t('english') || 'English'}</span>
                   </Button>
 
                   <Button
@@ -459,7 +460,7 @@ function ProfilePageContent() {
                     )}
                   >
                     <span className="text-base">🇧🇬</span>
-                    <span>Български</span>
+                    <span>{t('bulgarian') || 'Български'}</span>
                   </Button>
                 </div>
               </CardContent>
@@ -469,30 +470,30 @@ function ProfilePageContent() {
             <Card className="glass-card">
               <CardHeader className="pb-3">
                 <CardTitle className="text-sm font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2 font-mono">
-                  <KeyRound className="w-4 h-4 text-primary" /> Security &amp; Credentials
+                  <KeyRound className="w-4 h-4 text-primary" /> {t('securityAndCredentials') || 'Security & Credentials'}
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  Unique platform account identifier and authentication password management.
+                  {t('securityDescription') || 'Unique platform account identifier and authentication password management.'}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3 text-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-card/60 border">
                   <div>
-                    <span className="font-semibold text-foreground block">Firebase User ID (UID)</span>
+                    <span className="font-semibold text-foreground block">{t('firebaseUid') || 'Firebase User ID (UID)'}</span>
                     <span className="font-mono text-[11px] text-muted-foreground break-all">{user.uid}</span>
                   </div>
                   <Button variant="outline" size="sm" onClick={handleCopyUid} className="text-xs h-8 gap-1 self-start sm:self-auto rounded-lg">
-                    <Copy className="w-3 h-3" /> Copy UID
+                    <Copy className="w-3 h-3" /> {t('copyUid') || 'Copy UID'}
                   </Button>
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-card/60 border">
                   <div>
-                    <span className="font-semibold text-foreground block">Account Password</span>
-                    <span className="text-[11px] text-muted-foreground">Send a password reset link to your registered email.</span>
+                    <span className="font-semibold text-foreground block">{t('accountPassword') || 'Account Password'}</span>
+                    <span className="text-[11px] text-muted-foreground">{t('passwordResetPrompt') || 'Send a password reset link to your registered email.'}</span>
                   </div>
                   <Button variant="outline" size="sm" onClick={handlePasswordReset} className="text-xs h-8 self-start sm:self-auto rounded-lg font-semibold">
-                    Reset Password
+                    {t('resetPassword') || 'Reset Password'}
                   </Button>
                 </div>
               </CardContent>
@@ -505,10 +506,10 @@ function ProfilePageContent() {
           <Card className="glass-card">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-primary" /> My Discussion Threads ({userThreads.length})
+                <MessageSquare className="w-4 h-4 text-primary" /> {t('myDiscussionThreads') || 'My Discussion Threads'} ({userThreads.length})
               </CardTitle>
               <CardDescription className="text-xs">
-                Engineering questions and technical topics you started in the Community Forum.
+                {t('discussionDescription') || 'Engineering questions and technical topics you started in the Community Forum.'}
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-0">
@@ -535,8 +536,8 @@ function ProfilePageContent() {
                           </span>
                         </div>
                         <div className="flex items-center gap-3 text-xs text-muted-foreground self-end sm:self-auto">
-                          <span>{th.commentCount || 0} replies</span>
-                          <span>{th.likeCount || 0} likes</span>
+                          <span>{th.commentCount || 0} {t('replies') || 'replies'}</span>
+                          <span>{th.likeCount || 0} {t('likes') || 'likes'}</span>
                         </div>
                       </div>
                     </Link>
@@ -544,7 +545,7 @@ function ProfilePageContent() {
                 </div>
               ) : (
                 <p className="text-xs text-muted-foreground text-center py-8">
-                  You haven&apos;t started any community discussions yet.
+                  {t('noThreadsYet') || "You haven't started any community discussions yet."}
                 </p>
               )}
             </CardContent>
@@ -556,10 +557,10 @@ function ProfilePageContent() {
           <Card className="glass-card">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-primary" /> Payment History &amp; Receipts
+                <CreditCard className="w-4 h-4 text-primary" /> {t('paymentHistory') || 'Payment History & Receipts'}
               </CardTitle>
               <CardDescription className="text-xs">
-                Transactions processed via PayPal and automated Mate+ plan renewals.
+                {t('paymentHistoryDescription') || 'Transactions processed via PayPal and automated Mate+ plan renewals.'}
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-0">
@@ -572,13 +573,13 @@ function ProfilePageContent() {
                       <div>
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-foreground">
-                            ${(typeof p.amount === 'number' && p.amount > 100 ? p.amount / 100 : Number(p.amount || 0)).toFixed(2)} {p.currency?.toUpperCase() || 'EUR'}
+                            €{(typeof p.amount === 'number' && p.amount > 100 ? p.amount / 100 : Number(p.amount || 0)).toFixed(2)} {p.currency?.toUpperCase() || 'EUR'}
                           </span>
                           <Badge variant="outline" className="bg-emerald-500/15 text-emerald-600 text-[10px] uppercase">
                             {p.status || 'succeeded'}
                           </Badge>
                         </div>
-                        <span className="font-mono text-[10px] text-muted-foreground">Transaction ID: {p.id}</span>
+                        <span className="font-mono text-[10px] text-muted-foreground">{t('transactionId') || 'Transaction ID'}: {p.id}</span>
                       </div>
                       <span className="text-[11px] text-muted-foreground font-mono">
                         {p.createdDate ? new Date(p.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}
@@ -588,7 +589,7 @@ function ProfilePageContent() {
                 </div>
               ) : (
                 <p className="text-xs text-muted-foreground text-center py-8">
-                  No payment records found on this account.
+                  {t('noPaymentRecords') || 'No payment records found on this account.'}
                 </p>
               )}
             </CardContent>

@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from '@/hooks/use-translation';
 import Link from 'next/link';
 
 interface DiagnosisResult {
@@ -45,6 +46,7 @@ interface DiagnosisResult {
 export default function AiCopilotPage() {
   const { isPremium, isLoading } = useUserRole();
   const { toast } = useToast();
+  const { t } = useTranslation('mateplus');
 
   const [equipmentType, setEquipmentType] = useState('motor');
   const [operatingHours, setOperatingHours] = useState(4500);
@@ -219,10 +221,10 @@ export default function AiCopilotPage() {
         <PageHeader>
           <PageHeaderTitle>
             <BrainCircuit className="w-8 h-8 mr-2 inline-block text-role-mateplus" />
-            AI Engineering Diagnostics Co-Pilot
+            {t('tools.ai-copilot.title') || 'AI Engineering Diagnostics Co-Pilot'}
           </PageHeaderTitle>
           <PageHeaderDescription>
-            Multi-parameter machinery diagnostic analysis, root-cause probability modeling, and automated remediation SOP generator.
+            {t('tools.ai-copilot.description') || 'Multi-parameter machinery diagnostic analysis, root-cause probability modeling, and automated remediation SOP generator.'}
           </PageHeaderDescription>
         </PageHeader>
         <Card className="border-role-mateplus/50 shadow-xl mt-8 glass-card">
@@ -230,15 +232,15 @@ export default function AiCopilotPage() {
             <div className="mx-auto bg-role-mateplus/10 p-4 rounded-full w-fit mb-4">
               <Sparkles className="w-10 h-10 text-role-mateplus" />
             </div>
-            <CardTitle className="text-2xl">Mate+ Exclusive Feature</CardTitle>
+            <CardTitle className="text-2xl">{t('notSubscribedTitle') || 'Mate+ Exclusive Feature'}</CardTitle>
             <CardDescription className="text-base max-w-md mx-auto">
-              The AI Diagnostics Co-Pilot is exclusive to Mate+ subscribers. Upgrade now to unlock instant predictive failure diagnosis, SOP generation, and professional engineering audit reports.
+              {t('notSubscribedDescription') || 'The AI Diagnostics Co-Pilot is exclusive to Mate+ subscribers. Upgrade now to unlock instant predictive failure diagnosis, SOP generation, and professional engineering audit reports.'}
             </CardDescription>
           </CardHeader>
           <CardFooter className="flex justify-center pt-4 pb-8">
             <Button asChild size="lg" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold">
               <Link href="/subscription">
-                Upgrade to Mate+ Plan <ArrowRight className="w-4 h-4 ml-2" />
+                {t('upgradeButton') || 'Upgrade to Mate+ Plan'} <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
             </Button>
           </CardFooter>

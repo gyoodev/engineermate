@@ -1,46 +1,97 @@
-
 {
     "title": "Mate+ Access",
-    "description": "Unlock premium features to supercharge your engineering workflow.",
+    "description": "Unlock premium features to accelerate your engineering workflow.",
     "discountBadge": "Special Offer",
     "mostPopularBadge": "Most Popular",
-    "planDescription": "Get full access to all advanced tools",
+    "planDescription": "Full access to all advanced tools",
+    "headerBadge": "Simple, Transparent Pricing",
+    "headerTitle": "Elevate Your Engineering Workflow",
+    "headerDesc": "Gain unrestricted access to all 12 AI-powered diagnostics, physical simulation solvers, priority peer reviews, and audit-ready report generation.",
+    "planActiveTitle": "Mate+ Plan Active",
+    "planActiveValid": "Your subscription access is valid until {{date}}.",
+    "planActiveLifetime": "You have full lifetime administrative/premium access.",
+    "openMatePlusBtn": "Open Mate+ Hub",
+    "freeTierTitle": "Standard Workbench",
+    "freeTierBadge": "Free Community Tier",
+    "freeTierDesc": "Essential baseline calculators for electrical technicians and students.",
+    "freeForever": "/ forever",
+    "proTierTitle": "Mate+ Professional Suite",
+    "proTierBadge": "All 12 Solvers Included",
+    "proTierDesc": "Full access to physics simulation, predictive AI, and priority support.",
+    "perMonth": "/ month",
+    "faqTitle": "Frequently Asked Questions",
+    "faqSubtitle": "Everything you need to know about the Mate+ subscription.",
+    "includedByDefault": "Included by Default",
+    "specialPromotion": "Special Promotion",
+    "professionalChoice": "Professional Choice",
+    "fullEngineeringSuite": "Full Engineering Suite",
+    "fullSuiteDesc": "Complete access to all 12 AI tools, dynamic solvers, and priority support.",
+    "loginToSubscribe": "Log In to Subscribe",
+    "capturingPayment": "Capturing payment & activating plan...",
+    "freeFeatures": {
+      "f1": "Standard Ohm's Law & DC Power Calculators",
+      "f2": "Basic 3-Phase AC Power & FLA Estimator",
+      "f3": "Community Forum Read & Post Access",
+      "f4": "Reference Library Standard Charts",
+      "f5": "AI Engineering Diagnostics Co-Pilot",
+      "f6": "Hydraulic Flow & Pressure Drop Simulator",
+      "f7": "Predictive Machinery Failure Telemetry",
+      "f8": "CAD & Visual Part Recognition (AI Vision)"
+    },
+    "proFeatures": {
+      "p1": "AI Engineering Diagnostics Co-Pilot (Motors, Pumps, Gearboxes)",
+      "p2": "Hydraulic & Pipe Flow Dynamics Darcy-Weisbach Simulator",
+      "p3": "ISO 10816 Vibration Severity & FFT Alarm Analyzer",
+      "p4": "AI Visual Component & Part Recognition",
+      "p5": "Precision Shaft Alignment & Shimming Matrix Solver",
+      "p6": "ISO 281 L10h Bearing Rating Lifespan Modeling",
+      "p7": "Priority Community Q&A with Verified Engineer Badge",
+      "p8": "Audit-Ready Printable / PDF SOP Engineering Reports"
+    },
+    "faq": {
+      "q1": "How does the automatic Mate+ plan activation work?",
+      "a1": "Upon successful payment through PayPal, our server captures the transaction atomically and upgrades your account with the Mate+ role immediately. You can access all 12 premium solvers without delay.",
+      "q2": "Can I cancel my subscription at any time?",
+      "a2": "Yes, you can manage or cancel your subscription at any time directly through your PayPal dashboard or user account settings. You will retain full access until the end of your billing cycle.",
+      "q3": "Are the physical simulation formulas compliant with engineering standards?",
+      "a3": "Yes, all Mate+ engineering tools adhere strictly to ISO 10816 (Vibration Severity), ISO 281 (Bearing Life), IEC 60364 & NEC (Cable Sizing), and standard Darcy-Weisbach / Swamee-Jain fluid flow formulations."
+    },
     "notLoggedIn": {
-        "title": "Please Log In",
-        "description": "You need to be logged in to purchase or manage your access.",
-        "loginButton": "Log In"
+        "title": "Please Sign In",
+        "description": "You must be signed in to purchase or manage your access.",
+        "loginButton": "Sign In"
     },
     "manage": {
         "title": "Your Mate+ Access",
-        "description": "You currently have access to the Mate+ plan.",
-        "oneTimePurchaseDescription": "Your current access was from a one-time payment.",
+        "description": "You currently have active Mate+ membership.",
+        "oneTimePurchaseDescription": "Your current access is from a one-time purchase.",
         "currentPlan": "Current Plan",
         "planName": "Mate+",
         "status": "Status",
         "accessExpires": "Access Expires On",
-        "enjoyAccess": "Enjoy your premium access! You will be notified when it's time to renew."
+        "enjoyAccess": "Enjoy your premium access! You'll be notified when it's time to renew."
     },
     "upgrade": {
         "planName": "Mate+",
-        "planDescription": "Everything you need for professional engineering.",
-        "oneMonthAccess": "One-time payment for 1 month of access.",
-        "purchaseButton": "Purchase 1 Month Access",
+        "planDescription": "Everything needed for professional engineering.",
+        "oneMonthAccess": "One-time payment for 1 month full access.",
+        "purchaseButton": "Get 1 Month Access",
         "month": "one-time"
     },
     "features": [
         "AI Predictive Failure Analysis",
-        "AI Part Recognizer",
-        "Barcode Part Scanner & Inventory",
-        "Advanced Vibration Analysis",
-        "Shaft Alignment Calculator",
-        "Power Factor Correction Calculator",
-        "Access to ALL Calculators",
-        "Ad-Free Experience",
-        "Priority Support"
+        "AI Part Recognizer & Computer Vision",
+        "Part Barcode & QR Scanner",
+        "ISO 10816 Advanced Vibration Severity Analyzer",
+        "Precision Rim-and-Face Shaft Alignment Solver",
+        "Power Factor & Reactive Compensation Calculator",
+        "Full unrestricted access to ALL 21+ Calculators",
+        "Ad-free focused workbench experience",
+        "Priority community badge & verified answers"
     ],
     "success": {
         "title": "Payment Successful!",
-        "description": "Thank you! Your Mate+ plan has now been activated.",
+        "description": "Thank you! Your Mate+ plan has been activated.",
         "detailsTitle": "Purchase Details",
         "paymentTitle": "Payment For",
         "paymentId": "Payment ID",
@@ -53,12 +104,12 @@
     },
     "canceled": {
         "title": "Payment Canceled",
-        "description": "Your payment process was canceled. You have not been charged.",
-        "prompt": "If this was a mistake, or you've changed your mind, you can try again at any time.",
+        "description": "The payment process was canceled. You have not been charged.",
+        "prompt": "If this was a mistake or you changed your mind, you can try again anytime.",
         "retryButton": "Try Again"
     },
     "wip": {
-        "title": "Feature Under Construction",
-        "description": "We are currently working on the subscriptions and payments system. Please check back later."
+        "title": "Feature Under Development",
+        "description": "We are currently finalizing the payments system. Please check back soon."
     }
 }

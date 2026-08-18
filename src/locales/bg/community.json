@@ -27,10 +27,17 @@
         "titlePlaceholder": "напр. „Най-добри практики за поддръжка на VFD?“",
         "category": "Категория",
         "categoryPlaceholder": "Изберете категория за вашата публикация",
+        "tag": "Етикет на тема",
+        "tagPlaceholder": "Изберете етикет на темата",
         "content": "Съдържание",
         "contentPlaceholder": "Обяснете подробно своя въпрос или тема...",
         "submit": "Публикувай дискусия"
     },
+    "searchPlaceholder": "Търсене на дискусии и казуси...",
+    "solvedQuestions": "Решени въпроси",
+    "allTopics": "Всички теми",
+    "filterDiscussions": "Филтриране на дискусии",
+    "activeEngineers": "Активни инженери",
     "threadCount": {
         "one": "Тема",
         "other": "Теми"

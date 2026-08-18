@@ -316,11 +316,11 @@ export default function MatePlusPage() {
         <div className="w-full sm:w-auto overflow-x-auto pb-1 -mx-1 px-1">
           <div className="flex items-center gap-1.5 min-w-max">
             {[
-              { id: 'all', label: 'All Tools (12)' },
-              { id: 'ai', label: 'AI Diagnostics' },
-              { id: 'mechanical', label: 'Mechanical' },
-              { id: 'electrical', label: 'Electrical' },
-              { id: 'fluid', label: 'Hydraulics & Fluid' },
+              { id: 'all', labelKey: 'categories.all', defaultLabel: 'All Tools (12)' },
+              { id: 'ai', labelKey: 'categories.ai', defaultLabel: 'AI Diagnostics' },
+              { id: 'mechanical', labelKey: 'categories.mechanical', defaultLabel: 'Mechanical' },
+              { id: 'electrical', labelKey: 'categories.electrical', defaultLabel: 'Electrical' },
+              { id: 'fluid', labelKey: 'categories.fluid', defaultLabel: 'Hydraulics & Fluid' },
             ].map((cat) => (
               <Button
                 key={cat.id}
@@ -329,7 +329,7 @@ export default function MatePlusPage() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className="rounded-full text-xs font-medium px-3 h-7 sm:h-8 whitespace-nowrap"
               >
-                {cat.label}
+                {t(cat.labelKey) || cat.defaultLabel}
               </Button>
             ))}
           </div>
@@ -339,7 +339,7 @@ export default function MatePlusPage() {
         <div className="relative w-full sm:w-64">
           <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search tools & solvers..."
+            placeholder={t('searchPlaceholder') || 'Search tools & solvers...'}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-8 h-8 sm:h-9 text-xs rounded-full bg-card/60 w-full"
@@ -373,17 +373,17 @@ export default function MatePlusPage() {
                     </div>
                   </div>
                   <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-role-mateplus transition-colors line-clamp-1">
-                    {tool.title}
+                    {t('tools.' + tool.name + '.title') || tool.title}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow p-3.5 sm:p-5 pt-0 pb-3">
                   <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-3">
-                    {tool.description}
+                    {t('tools.' + tool.name + '.description') || tool.description}
                   </p>
                 </CardContent>
                 <div className="px-3.5 sm:p-5 pb-3 sm:pb-4 pt-0 flex items-center justify-between text-xs font-semibold text-role-mateplus group-hover:translate-x-0.5 transition-transform">
                   <span className="flex items-center text-xs">
-                    Launch Solver <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                    {isPremium ? (t('launchTool') || 'Launch Solver') : (t('upgradeToUnlock') || 'Upgrade to Unlock')} <ArrowRight className="w-3.5 h-3.5 ml-1" />
                   </span>
                   {!isPremium && <Lock className="w-3.5 h-3.5 text-muted-foreground/60" />}
                 </div>
@@ -396,8 +396,8 @@ export default function MatePlusPage() {
       {filteredTools.length === 0 && (
         <div className="text-center py-12 text-muted-foreground glass-panel rounded-2xl">
           <Search className="w-8 h-8 mx-auto mb-2 opacity-40 text-role-mateplus" />
-          <p className="font-semibold text-sm text-foreground">No tools found</p>
-          <p className="text-xs mt-1">Try adjusting your search query or selected category.</p>
+          <p className="font-semibold text-sm text-foreground">Няма намерени инструменти</p>
+          <p className="text-xs mt-1">Опитайте с друга ключова дума или изчистете категорията.</p>
         </div>
       )}
     </div>

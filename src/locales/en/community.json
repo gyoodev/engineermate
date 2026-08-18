@@ -24,13 +24,20 @@
     },
     "form": {
         "title": "Thread Title",
-        "titlePlaceholder": "e.g., 'Best practices for VFD maintenance?'",
+        "titlePlaceholder": "e.g., 'Best practices for VFD motor bearing maintenance?'",
         "category": "Category",
         "categoryPlaceholder": "Select a category for your post",
+        "tag": "Topic Tag",
+        "tagPlaceholder": "Select topic tag",
         "content": "Content",
-        "contentPlaceholder": "Explain your question or topic in detail...",
+        "contentPlaceholder": "Explain your question or technical discussion topic in detail...",
         "submit": "Post Discussion"
     },
+    "searchPlaceholder": "Search discussions, troubleshooting cases...",
+    "solvedQuestions": "Solved Questions",
+    "allTopics": "All Topics",
+    "filterDiscussions": "Filter Discussions",
+    "activeEngineers": "Active Engineers",
     "threadCount": {
         "one": "Thread",
         "other": "Threads"
