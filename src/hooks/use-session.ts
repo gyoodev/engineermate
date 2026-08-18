@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -29,43 +28,48 @@ export function useSession() {
     setSessionId(currentSessionId);
 
     const sessionRef = doc(firestore, 'sessions', currentSessionId);
-    
     const today = new Date().toDateString();
     const lastVisit = localStorage.getItem(LAST_VISIT_KEY);
 
     const updateSession = async () => {
+      try {
         const sessionData: any = {
-            id: currentSessionId,
-            lastActivityDate: serverTimestamp(),
-            isGuest: !user,
-            userId: user ? user.uid : null,
+          id: currentSessionId,
+          lastActivityDate: serverTimestamp(),
+          isGuest: !user,
+          userId: user ? user.uid : null,
         };
 
         const sessionDoc = await getDoc(sessionRef);
 
         if (!sessionDoc.exists()) {
-            sessionData.createdDate = serverTimestamp();
-            if (lastVisit !== today) {
-                toast({
-                    title: t('welcomeBackToast.title'),
-                    description: t('welcomeBackToast.description'),
-                });
-                localStorage.setItem(LAST_VISIT_KEY, today);
-            }
+          sessionData.createdDate = serverTimestamp();
+          if (lastVisit !== today) {
+            toast({
+              title: t('welcomeBackToast.title') || 'Welcome Back',
+              description: t('welcomeBackToast.description') || 'Welcome back to EngineerMate.',
+            });
+            localStorage.setItem(LAST_VISIT_KEY, today);
+          }
         }
-        
+
         await setDoc(sessionRef, sessionData, { merge: true });
+      } catch (err) {
+        // Silently catch session update errors so they never crash the UI
+        console.debug('Session telemetry update notice:', err);
+      }
     };
 
     updateSession();
 
-    // Set up an interval to update the last activity timestamp periodically
+    // Update activity timestamp periodically
     const intervalId = setInterval(() => {
-        setDoc(sessionRef, { lastActivityDate: serverTimestamp() }, { merge: true });
-    }, 60 * 1000); // Update every minute
+      try {
+        setDoc(sessionRef, { lastActivityDate: serverTimestamp() }, { merge: true }).catch(() => {});
+      } catch {}
+    }, 60 * 1000);
 
     return () => clearInterval(intervalId);
-
   }, [firestore, user, toast, t]);
 
   return sessionId;

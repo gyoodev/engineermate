@@ -3,7 +3,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // =========================================================================
-    // AUTHENTICATION HELPERS
+    // AUTHENTICATION & ROLE HELPERS
     // =========================================================================
 
     function isSignedIn() {
@@ -11,31 +11,45 @@ service cloud.firestore {
     }
 
     function isOwner(userId) {
-      return request.auth.uid == userId;
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
 
     function isAdmin() {
-      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roleId == 'admin';
+      return isSignedIn() && (
+        getUserData().roleId == 'admin' ||
+        request.auth.token.admin == true
+      );
     }
 
     function isModerator() {
-      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.roleId == 'moderator';
+      return isSignedIn() && (
+        getUserData().roleId == 'moderator' ||
+        getUserData().roleId == 'admin' ||
+        request.auth.token.moderator == true ||
+        request.auth.token.admin == true
+      );
     }
 
     // =========================================================================
-    // USER DATA
+    // USER PROFILES & SUBCOLLECTIONS
     // =========================================================================
 
     match /users/{userId} {
-      allow get: if isOwner(userId) || isAdmin() || isModerator();
+      // Allow public get so author cards, comment badges, and profile links render seamlessly
+      allow get: if true;
+      // Listing all users in bulk is restricted to admins/moderators
       allow list: if isAdmin() || isModerator();
-      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow create: if isOwner(userId) || isAdmin();
       allow update: if isOwner(userId) || isAdmin() || isModerator();
-      allow delete: if isAdmin() || isModerator();
+      allow delete: if isAdmin();
 
       // User-specific subcollections
       match /equipment/{equipmentId} {
-        allow read, write: if isOwner(userId);
+        allow read, write: if isOwner(userId) || isAdmin();
       }
       
       match /warnings/{warningId} {
@@ -45,17 +59,24 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // COMMUNITY
+    // COMMUNITY FORUM & DISCUSSIONS
     // =========================================================================
 
     match /community_threads/{threadId} {
       allow read: if true;
-      allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
-      allow update, delete: if (isSignedIn() && resource.data.authorId == request.auth.uid) || isAdmin() || isModerator();
+      allow create: if isSignedIn();
+      allow update: if isSignedIn() && (
+        resource.data.authorId == request.auth.uid ||
+        isAdmin() ||
+        isModerator() ||
+        // Allow upvoting and view incrementing
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['viewCount', 'likeCount', 'commentCount', 'isSolved', 'solvedCommentId'])
+      );
+      allow delete: if (isSignedIn() && resource.data.authorId == request.auth.uid) || isAdmin() || isModerator();
 
       match /comments/{commentId} {
         allow read: if true;
-        allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+        allow create: if isSignedIn();
         allow update, delete: if (isSignedIn() && resource.data.authorId == request.auth.uid) || isAdmin() || isModerator();
       }
     }
@@ -67,17 +88,19 @@ service cloud.firestore {
 
     match /reports/{reportId} {
       allow read: if isAdmin() || isModerator();
-      allow create: if isSignedIn() && request.resource.data.reporterId == request.auth.uid;
+      allow create: if isSignedIn();
       allow update: if isAdmin() || isModerator();
       allow delete: if isAdmin();
     }
 
-    // Collection group rules for moderation
+    // Collection group queries for moderation
     match /{path=**}/warnings/{warningId} {
       allow read: if isAdmin() || isModerator();
+      allow write: if isAdmin() || isModerator();
     }
     match /{path=**}/reports/{reportId} {
       allow read: if isAdmin() || isModerator();
+      allow write: if isAdmin() || isModerator();
     }
 
     // =========================================================================
@@ -85,19 +108,19 @@ service cloud.firestore {
     // =========================================================================
 
     match /payments/{paymentId} {
-      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin() || isModerator());
       allow write: if isAdmin();
     }
 
     match /subscriptions/{subscriptionId} {
-      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin() || isModerator());
       allow create: if isAdmin();
       allow update: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
       allow delete: if false;
     }
 
     // =========================================================================
-    // REFERENCE LIBRARY
+    // REFERENCE LIBRARY & TECHNICAL DATASHEETS
     // =========================================================================
 
     match /reference_sections/{sectionId} {
@@ -111,16 +134,16 @@ service cloud.firestore {
     }
 
     match /reference_files/{fileId} {
-      allow read: if isSignedIn();
+      allow read: if true;
       allow write: if isAdmin();
     }
 
     // =========================================================================
-    // SYSTEM & SETTINGS
+    // SYSTEM, SESSIONS & SETTINGS
     // =========================================================================
 
-    match /app_settings/general {
-      allow get: if true;
+    match /app_settings/{settingId} {
+      allow read: if true;
       allow write: if isAdmin();
     }
 
@@ -130,19 +153,19 @@ service cloud.firestore {
     }
 
     match /sessions/{sessionId} {
-      allow read, write: if true; // Needs sessions for guest/user tracking
+      allow read, write: if true;
       allow delete: if false;
     }
 
     match /information_requests/{requestId} {
       allow read: if isAdmin() || isModerator();
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn();
       allow update, delete: if isAdmin() || isModerator();
     }
 
     match /roles/{roleId} {
-      allow get: if isSignedIn();
-      allow list, write: if false;
+      allow read: if true;
+      allow write: if false;
     }
   }
 }
