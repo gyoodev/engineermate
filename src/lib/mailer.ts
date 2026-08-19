@@ -41,11 +41,24 @@ export function createTransporter(config: SmtpConfig) {
   const port = Number(config.smtpPort) || 587;
   const secure = config.smtpSecure ?? (port === 465);
   const user = (config.smtpUser || '').trim();
-  // Strip any accidental spaces from password (especially 16-character Google App Passwords)
-  const pass = (config.smtpPass || '').trim().replace(/\s+/g, '');
+  // Strip any accidental spaces, quotes, or dashes from app passwords
+  const pass = (config.smtpPass || '').trim().replace(/[\s\-"]/g, '');
 
   if (!host || !user || !pass) {
     throw new Error('SMTP credentials incomplete. Host, username, and password are required.');
+  }
+
+  // If using Gmail, use Nodemailer's built-in 'service: gmail' which handles all TLS/Port/Auth nuances automatically
+  const isGmail = host.toLowerCase().includes('gmail') || user.toLowerCase().endsWith('@gmail.com') || user.toLowerCase().endsWith('@googlemail.com');
+
+  if (isGmail) {
+    return nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user,
+        pass,
+      },
+    });
   }
 
   return nodemailer.createTransport({
