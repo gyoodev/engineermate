@@ -201,6 +201,16 @@
                 "other": "Outro"
             },
             "submit": "Submeter Denúncia"
-        }
+        },
+        "lockedBadge": "Bloqueado",
+        "lockThread": "Bloquear discussão",
+        "unlockThread": "Desbloquear discussão",
+        "lockedThreadTitle": "Esta discussão está bloqueada",
+        "lockedThreadDescription": "A publicação de respostas e comentários foi desativada por um moderador.",
+        "lockedModeratorNote": "Este tópico está bloqueado para membros padrão. Como administrador ou moderador, ainda pode responder ou desbloqueá-lo.",
+        "lockSuccessTitle": "Discussão bloqueada",
+        "lockSuccessDescription": "Este tópico está agora bloqueado. Utilizadores padrão não podem responder.",
+        "unlockSuccessTitle": "Discussão desbloqueada",
+        "unlockSuccessDescription": "Este tópico está agora aberto para novas respostas."
     }
 }

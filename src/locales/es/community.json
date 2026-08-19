@@ -201,6 +201,16 @@
                 "other": "Otro"
             },
             "submit": "Enviar Reporte"
-        }
+        },
+        "lockedBadge": "Bloqueado",
+        "lockThread": "Bloquear debate",
+        "unlockThread": "Desbloquear debate",
+        "lockedThreadTitle": "Este debate está bloqueado",
+        "lockedThreadDescription": "Un moderador ha deshabilitado la publicación de respuestas y comentarios.",
+        "lockedModeratorNote": "Este hilo está bloqueado para miembros regulares. Como administrador o moderador, aún puedes responder o desbloquearlo.",
+        "lockSuccessTitle": "Debate bloqueado",
+        "lockSuccessDescription": "Este hilo ahora está bloqueado. Los usuarios regulares no pueden responder.",
+        "unlockSuccessTitle": "Debate desbloqueado",
+        "unlockSuccessDescription": "Este hilo ahora está abierto para nuevas respuestas."
     }
 }

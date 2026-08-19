@@ -117,7 +117,11 @@
                 "deleteSuccessTitle": "Tópico Eliminado",
                 "deleteSuccessDescription": "O tópico foi removido da comunidade.",
                 "deleteErrorTitle": "Erro ao Eliminar Tópico",
-                "deleteErrorDescription": "Não foi possível eliminar o tópico."
+                "deleteErrorDescription": "Não foi possível eliminar o tópico.",
+                "lockSuccessTitle": "Estado atualizado",
+                "lockSuccessDescription": "A discussão foi bloqueada.",
+                "unlockSuccessTitle": "Estado atualizado",
+                "unlockSuccessDescription": "A discussão foi desbloqueada."
             },
             "report": {
                 "resolveSuccessTitle": "Denúncia Resolvida",
@@ -164,7 +168,11 @@
         "permissionDenied": {
             "title": "Permissão Negada",
             "description": "Deve ser administrador para visualizar esta página."
-        }
+        },
+        "locked": "Bloqueado",
+        "unlocked": "Aberto",
+        "lockThread": "Bloquear discussão",
+        "unlockThread": "Desbloquear discussão"
     },
     "content": {
         "title": "Gestão de Conteúdos",

@@ -9,7 +9,7 @@ import { collection, query, orderBy, where, doc, setDoc, deleteDoc, writeBatch, 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, Trash2, ChevronDown, MessageSquare, MoreHorizontal, Flag, Eye, CheckCircle, AlertCircle, FolderTree } from 'lucide-react';
+import { Loader2, PlusCircle, Trash2, ChevronDown, MessageSquare, MoreHorizontal, Flag, Eye, CheckCircle, AlertCircle, FolderTree, Lock, LockOpen } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -366,6 +366,27 @@ function ThreadManager() {
     }
   };
 
+  const handleToggleLock = async (threadId: string, currentStatus?: boolean) => {
+    if (!firestore) return;
+    const nextLocked = !currentStatus;
+    try {
+      const threadRef = doc(firestore, 'community_threads', threadId);
+      await updateDoc(threadRef, { isLocked: nextLocked });
+      toast({
+        title: nextLocked ? (t('community.locked') || 'Thread Locked') : (t('community.unlocked') || 'Thread Unlocked'),
+        description: nextLocked
+          ? (t('community.toast.thread.lockSuccessDescription') || 'Discussion has been locked.')
+          : (t('community.toast.thread.unlockSuccessDescription') || 'Discussion has been unlocked.'),
+      });
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: error.message || 'Failed to update thread lock status.',
+      });
+    }
+  };
+
   return (
     <Card className="glass-card card-top-accent">
       <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4">
@@ -440,17 +461,40 @@ function ThreadManager() {
                 threads.map((thread) => (
                   <div key={thread.id} className="glass-panel p-3.5 rounded-xl border space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="font-semibold text-xs text-foreground leading-snug line-clamp-2">{thread.title}</p>
-                      <Badge variant="secondary" className="text-[9px] flex-shrink-0">
-                        {categoriesById[thread.categoryId] || 'General'}
-                      </Badge>
+                      <div className="flex items-center gap-1.5 flex-1 min-w-0">
+                        {thread.isLocked && (
+                          <span title="Locked" className="text-amber-500 flex-shrink-0">
+                            <Lock className="w-3 h-3" />
+                          </span>
+                        )}
+                        <p className="font-semibold text-xs text-foreground leading-snug line-clamp-2">{thread.title}</p>
+                      </div>
+                      <div className="flex items-center gap-1 flex-shrink-0">
+                        {thread.isLocked && (
+                          <Badge variant="outline" className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[9px] px-1 py-0">
+                            {t('community.locked') || 'Locked'}
+                          </Badge>
+                        )}
+                        <Badge variant="secondary" className="text-[9px]">
+                          {categoriesById[thread.categoryId] || 'General'}
+                        </Badge>
+                      </div>
                     </div>
                     <div className="flex items-center justify-between text-xs pt-1 border-t border-border/50">
                       <AuthorCell authorId={thread.authorId} />
-                      <div className="flex items-center gap-2">
-                        <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <div className="flex items-center gap-1.5">
+                        <span className="flex items-center gap-1 text-[11px] text-muted-foreground mr-1">
                           <MessageSquare className="w-3 h-3" /> {thread.commentCount || 0}
                         </span>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => handleToggleLock(thread.id, thread.isLocked)}
+                          className="h-7 w-7 text-xs"
+                          title={thread.isLocked ? "Unlock Discussion" : "Lock Discussion"}
+                        >
+                          {thread.isLocked ? <Lock className="w-3.5 h-3.5 text-amber-500" /> : <LockOpen className="w-3.5 h-3.5 text-muted-foreground" />}
+                        </Button>
                         <Button variant="ghost" size="sm" asChild className="h-7 text-xs px-2">
                           <Link href={`/community/${thread.numericId}`} target="_blank">
                             <Eye className="w-3.5 h-3.5 mr-1" /> View
@@ -482,7 +526,16 @@ function ThreadManager() {
                   {threads && threads.length > 0 ? (
                     threads.map((thread) => (
                       <TableRow key={thread.id} className="hover:bg-muted/40">
-                        <TableCell className="font-medium max-w-[200px] truncate">{thread.title}</TableCell>
+                        <TableCell className="font-medium max-w-[220px]">
+                          <div className="flex items-center gap-1.5">
+                            {thread.isLocked && (
+                              <span title="Thread is locked" className="text-amber-500 flex-shrink-0">
+                                <Lock className="w-3.5 h-3.5" />
+                              </span>
+                            )}
+                            <span className="truncate">{thread.title}</span>
+                          </div>
+                        </TableCell>
                         <TableCell>
                           <AuthorCell authorId={thread.authorId} />
                         </TableCell>
@@ -511,6 +564,19 @@ function ThreadManager() {
                                 <Link href={`/community/${thread.numericId}`} target="_blank">
                                   <Eye className="w-3.5 h-3.5 mr-2" /> View Discussion
                                 </Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuItem onClick={() => handleToggleLock(thread.id, thread.isLocked)} className="cursor-pointer">
+                                {thread.isLocked ? (
+                                  <>
+                                    <LockOpen className="mr-2 h-3.5 w-3.5 text-emerald-500" />
+                                    <span>{t('community.unlockThread') || 'Unlock Discussion'}</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Lock className="mr-2 h-3.5 w-3.5 text-amber-500" />
+                                    <span>{t('community.lockThread') || 'Lock Discussion'}</span>
+                                  </>
+                                )}
                               </DropdownMenuItem>
                               <DropdownMenuSeparator />
                               <AlertDialog>

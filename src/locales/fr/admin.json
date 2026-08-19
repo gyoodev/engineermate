@@ -117,7 +117,11 @@
                 "deleteSuccessTitle": "Sujet Supprimé",
                 "deleteSuccessDescription": "Le sujet a été retiré.",
                 "deleteErrorTitle": "Erreur de Suppression",
-                "deleteErrorDescription": "Impossible de supprimer le sujet."
+                "deleteErrorDescription": "Impossible de supprimer le sujet.",
+                "lockSuccessTitle": "Statut mis à jour",
+                "lockSuccessDescription": "La discussion a été verrouillée.",
+                "unlockSuccessTitle": "Statut mis à jour",
+                "unlockSuccessDescription": "La discussion a été déverrouillée."
             },
             "report": {
                 "resolveSuccessTitle": "Signalement Résolu",
@@ -164,7 +168,11 @@
         "permissionDenied": {
             "title": "Permission Refusée",
             "description": "Vous devez être administrateur pour voir cette page."
-        }
+        },
+        "locked": "Verrouillé",
+        "unlocked": "Ouvert",
+        "lockThread": "Verrouiller la discussion",
+        "unlockThread": "Déverrouiller la discussion"
     },
     "content": {
         "title": "Gestion des Contenus",

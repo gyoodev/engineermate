@@ -29,7 +29,8 @@ import {
   Clock,
   Globe,
   Award,
-  Layers
+  Layers,
+  Lock
 } from 'lucide-react';
 import { useUser, useFirestore, useAuth, useMemoFirebase, useCollection, useDoc } from '@/firebase';
 import { collection, query, where, doc, Timestamp } from 'firebase/firestore';
@@ -515,6 +516,11 @@ function ProfilePageContent() {
                       <div className="p-3.5 rounded-xl bg-card/60 border hover:border-primary/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
+                            {th.isLocked && (
+                              <Badge variant="outline" className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px] px-1.5 py-0 flex items-center gap-1">
+                                <Lock className="w-2.5 h-2.5" /> Locked
+                              </Badge>
+                            )}
                             {th.isSolved && (
                               <Badge className="bg-emerald-500/15 text-emerald-600 text-[10px] px-1.5 py-0">
                                 Solved

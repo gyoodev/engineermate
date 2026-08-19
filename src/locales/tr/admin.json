@@ -117,7 +117,11 @@
                 "deleteSuccessTitle": "Konu Silindi",
                 "deleteSuccessDescription": "Konu forumdan kaldırıldı.",
                 "deleteErrorTitle": "Konu Silinemedi",
-                "deleteErrorDescription": "Konu silinirken bir hata oluştu."
+                "deleteErrorDescription": "Konu silinirken bir hata oluştu.",
+                "lockSuccessTitle": "Durum Güncellendi",
+                "lockSuccessDescription": "Tartışma kilitlendi.",
+                "unlockSuccessTitle": "Durum Güncellendi",
+                "unlockSuccessDescription": "Tartışmanın kilidi açıldı."
             },
             "report": {
                 "resolveSuccessTitle": "Bildirim Çözüldü",
@@ -164,7 +168,11 @@
         "permissionDenied": {
             "title": "Yetki Reddedildi",
             "description": "Bu sayfayı görüntülemek için yönetici olmalısınız."
-        }
+        },
+        "locked": "Kilitli",
+        "unlocked": "Açık",
+        "lockThread": "Tartışmayı Kilitle",
+        "unlockThread": "Tartışmanın Kilidini Aç"
     },
     "content": {
         "title": "İçerik Yönetimi",

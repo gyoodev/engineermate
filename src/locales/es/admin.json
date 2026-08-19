@@ -117,7 +117,11 @@
                 "deleteSuccessTitle": "Hilo Eliminado",
                 "deleteSuccessDescription": "El hilo ha sido eliminado del foro.",
                 "deleteErrorTitle": "Error al Eliminar Hilo",
-                "deleteErrorDescription": "No se pudo eliminar el hilo."
+                "deleteErrorDescription": "No se pudo eliminar el hilo.",
+                "lockSuccessTitle": "Estado actualizado",
+                "lockSuccessDescription": "El debate ha sido bloqueado.",
+                "unlockSuccessTitle": "Estado actualizado",
+                "unlockSuccessDescription": "El debate ha sido desbloqueado."
             },
             "report": {
                 "resolveSuccessTitle": "Reporte Resuelto",
@@ -164,7 +168,11 @@
         "permissionDenied": {
             "title": "Permiso Denegado",
             "description": "Debe ser administrador para ver esta página."
-        }
+        },
+        "locked": "Bloqueado",
+        "unlocked": "Abierto",
+        "lockThread": "Bloquear debate",
+        "unlockThread": "Desbloquear debate"
     },
     "content": {
         "title": "Gestión de Contenido",

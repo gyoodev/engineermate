@@ -201,6 +201,16 @@
                 "other": "Sonstiges"
             },
             "submit": "Meldung absenden"
-        }
+        },
+        "lockedBadge": "Gesperrt",
+        "lockThread": "Diskussion sperren",
+        "unlockThread": "Diskussion entsperren",
+        "lockedThreadTitle": "Diese Diskussion ist gesperrt",
+        "lockedThreadDescription": "Das Verfassen von Antworten und Kommentaren wurde von einem Moderator deaktiviert.",
+        "lockedModeratorNote": "Dieser Thread ist für reguläre Mitglieder gesperrt. Als Administrator oder Moderator können Sie weiterhin antworten oder ihn entsperren.",
+        "lockSuccessTitle": "Diskussion gesperrt",
+        "lockSuccessDescription": "Dieser Thread ist nun gesperrt. Reguläre Benutzer können nicht antworten.",
+        "unlockSuccessTitle": "Diskussion entsperrt",
+        "unlockSuccessDescription": "Dieser Thread ist wieder für neue Antworten geöffnet."
     }
 }

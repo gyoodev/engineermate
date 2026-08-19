@@ -201,6 +201,16 @@
                 "other": "Autre"
             },
             "submit": "Envoyer le Signalement"
-        }
+        },
+        "lockedBadge": "Verrouillé",
+        "lockThread": "Verrouiller la discussion",
+        "unlockThread": "Déverrouiller la discussion",
+        "lockedThreadTitle": "Cette discussion est verrouillée",
+        "lockedThreadDescription": "La publication de réponses et de commentaires a été désactivée par un modérateur.",
+        "lockedModeratorNote": "Ce fil est verrouillé pour les membres réguliers. En tant qu'administrateur ou modérateur, vous pouvez toujours répondre ou le déverrouiller.",
+        "lockSuccessTitle": "Discussion verrouillée",
+        "lockSuccessDescription": "Ce fil est désormais verrouillé. Les utilisateurs réguliers ne peuvent pas répondre.",
+        "unlockSuccessTitle": "Discussion déverrouillée",
+        "unlockSuccessDescription": "Ce fil est maintenant ouvert aux nouvelles réponses."
     }
 }

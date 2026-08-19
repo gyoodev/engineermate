@@ -117,7 +117,11 @@
                 "deleteSuccessTitle": "トピック削除完了",
                 "deleteSuccessDescription": "トピックが削除されました。",
                 "deleteErrorTitle": "トピック削除エラー",
-                "deleteErrorDescription": "トピックを削除できませんでした。"
+                "deleteErrorDescription": "トピックを削除できませんでした。",
+                "lockSuccessTitle": "ステータスを更新しました",
+                "lockSuccessDescription": "ディスカッションがロックされました。",
+                "unlockSuccessTitle": "ステータスを更新しました",
+                "unlockSuccessDescription": "ディスカッションのロックが解除されました。"
             },
             "report": {
                 "resolveSuccessTitle": "対応完了",
@@ -164,7 +168,11 @@
         "permissionDenied": {
             "title": "権限がありません",
             "description": "このページを閲覧するには管理者権限が必要です。"
-        }
+        },
+        "locked": "ロック中",
+        "unlocked": "公開中",
+        "lockThread": "ディスカッションをロック",
+        "unlockThread": "ディスカッションのロック解除"
     },
     "content": {
         "title": "リファレンス管理",

@@ -117,7 +117,11 @@
                 "deleteSuccessTitle": "Discussione Eliminata",
                 "deleteSuccessDescription": "La discussione è stata rimossa.",
                 "deleteErrorTitle": "Errore Eliminazione Discussione",
-                "deleteErrorDescription": "Impossibile eliminare la discussione."
+                "deleteErrorDescription": "Impossibile eliminare la discussione.",
+                "lockSuccessTitle": "Stato aggiornato",
+                "lockSuccessDescription": "La discussione è stata bloccata.",
+                "unlockSuccessTitle": "Stato aggiornato",
+                "unlockSuccessDescription": "La discussione è stata sbloccata."
             },
             "report": {
                 "resolveSuccessTitle": "Segnalazione Risolta",
@@ -164,7 +168,11 @@
         "permissionDenied": {
             "title": "Permesso Negato",
             "description": "Devi essere un amministratore per visualizzare questa pagina."
-        }
+        },
+        "locked": "Bloccato",
+        "unlocked": "Aperto",
+        "lockThread": "Blocca discussione",
+        "unlockThread": "Sblocca discussione"
     },
     "content": {
         "title": "Gestione Contenuti",

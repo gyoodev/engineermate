@@ -201,6 +201,16 @@
                 "other": "Altro"
             },
             "submit": "Invia Segnalazione"
-        }
+        },
+        "lockedBadge": "Bloccato",
+        "lockThread": "Blocca discussione",
+        "unlockThread": "Sblocca discussione",
+        "lockedThreadTitle": "Questa discussione è bloccata",
+        "lockedThreadDescription": "L'invio di risposte e commenti è stato disabilitato da un moderatore.",
+        "lockedModeratorNote": "Questo thread è bloccato per i membri standard. Come amministratore o moderatore, puoi ancora rispondere o sbloccarlo.",
+        "lockSuccessTitle": "Discussione bloccata",
+        "lockSuccessDescription": "Questo thread è ora bloccato. Gli utenti standard non possono rispondere.",
+        "unlockSuccessTitle": "Discussione sbloccata",
+        "unlockSuccessDescription": "Questo thread è ora aperto a nuove risposte."
     }
 }

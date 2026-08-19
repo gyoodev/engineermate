@@ -117,7 +117,11 @@
                 "deleteSuccessTitle": "Thema gelöscht",
                 "deleteSuccessDescription": "Das Thema wurde entfernt.",
                 "deleteErrorTitle": "Fehler beim Löschen",
-                "deleteErrorDescription": "Das Thema konnte nicht gelöscht werden."
+                "deleteErrorDescription": "Das Thema konnte nicht gelöscht werden.",
+                "lockSuccessTitle": "Status aktualisiert",
+                "lockSuccessDescription": "Die Diskussion wurde gesperrt.",
+                "unlockSuccessTitle": "Status aktualisiert",
+                "unlockSuccessDescription": "Die Diskussion wurde entsperrt."
             },
             "report": {
                 "resolveSuccessTitle": "Meldung gelöst",
@@ -164,7 +168,11 @@
         "permissionDenied": {
             "title": "Berechtigung verweigert",
             "description": "Sie müssen Administrator sein, um diesen Bereich zu betreten."
-        }
+        },
+        "locked": "Gesperrt",
+        "unlocked": "Offen",
+        "lockThread": "Diskussion sperren",
+        "unlockThread": "Diskussion entsperren"
     },
     "content": {
         "title": "Inhaltsverwaltung",

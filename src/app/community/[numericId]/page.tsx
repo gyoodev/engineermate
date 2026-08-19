@@ -42,7 +42,9 @@ import {
   AlertTriangle,
   Tag,
   ArrowLeft,
-  Trash2
+  Trash2,
+  Lock,
+  LockOpen
 } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
@@ -342,7 +344,7 @@ export default function ThreadDetailPage() {
   const { numericId } = useParams();
   const router = useRouter();
   const { user, isUserLoading } = useUser();
-  const { isAdmin } = useUserRole();
+  const { isAdmin, isModerator } = useUserRole();
   const firestore = useFirestore();
   const { toast } = useToast();
   const [openReport, setOpenReport] = useState(false);
@@ -459,12 +461,14 @@ export default function ThreadDetailPage() {
   );
   const { data: currentUserProfile } = useDoc(currentUserProfileRef);
 
+  const canModerate = isAdmin || isModerator || currentUserProfile?.roleId === 'admin' || currentUserProfile?.roleId === 'moderator';
+
   const isAuthorOrAdmin = useMemo(() => {
     if (!user || !liveThread) return false;
     if (user.uid === liveThread.authorId) return true;
-    if (currentUserProfile?.roleId === 'admin' || currentUserProfile?.roleId === 'moderator') return true;
+    if (canModerate) return true;
     return false;
-  }, [user, liveThread, currentUserProfile]);
+  }, [user, liveThread, canModerate]);
 
   const categoryRef = useMemoFirebase(
     () => (firestore && liveThread?.categoryId ? doc(firestore, 'thread_categories', liveThread.categoryId) : null),
@@ -484,6 +488,31 @@ export default function ThreadDetailPage() {
   const [newComment, setNewComment] = useState('');
   const [isPosting, setIsPosting] = useState(false);
 
+  const handleToggleLock = async () => {
+    if (!firestore || !liveThread || !canModerate) return;
+    const nextLocked = !liveThread.isLocked;
+    try {
+      const threadRef = doc(firestore, 'community_threads', liveThread.id);
+      await updateDoc(threadRef, {
+        isLocked: nextLocked,
+      });
+      toast({
+        title: nextLocked
+          ? (t('thread.lockSuccessTitle') || 'Thread Locked')
+          : (t('thread.unlockSuccessTitle') || 'Thread Unlocked'),
+        description: nextLocked
+          ? (t('thread.lockSuccessDescription') || 'This thread is now locked. Regular users cannot reply.')
+          : (t('thread.unlockSuccessDescription') || 'This thread is now open for new replies.'),
+      });
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: t('toast.errorTitle'),
+        description: error.message || 'Failed to update thread lock status.',
+      });
+    }
+  };
+
   const handlePostComment = async () => {
     if (!user) {
       toast({
@@ -494,6 +523,16 @@ export default function ThreadDetailPage() {
       return;
     }
     if (!firestore || !liveThread) return;
+
+    if (liveThread.isLocked && !canModerate) {
+      toast({
+        variant: 'destructive',
+        title: t('thread.lockedThreadTitle') || 'Discussion is locked',
+        description: t('thread.lockedThreadDescription') || 'Posting replies has been disabled by a moderator.',
+      });
+      return;
+    }
+
     if (!newComment.trim()) {
       toast({ variant: 'destructive', title: 'Empty comment', description: 'Cannot post an empty comment.' });
       return;
@@ -637,6 +676,11 @@ export default function ThreadDetailPage() {
       <Card className="glass-card card-top-accent">
         <CardHeader className="pb-4">
           <div className="flex flex-wrap items-center gap-2 mb-2">
+            {liveThread.isLocked && (
+              <Badge variant="outline" className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-semibold flex items-center gap-1">
+                <Lock className="w-3.5 h-3.5" /> {t('thread.lockedBadge') || 'Locked'}
+              </Badge>
+            )}
             {liveThread.isSolved && (
               <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Solved Discussion
@@ -675,6 +719,22 @@ export default function ThreadDetailPage() {
             </div>
 
             <div className="flex items-center gap-1">
+              {canModerate && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleToggleLock}
+                  className={cn(
+                    'h-8 w-8 transition-colors',
+                    liveThread.isLocked
+                      ? 'text-amber-500 hover:text-amber-600 bg-amber-500/10'
+                      : 'text-muted-foreground hover:text-primary'
+                  )}
+                  title={liveThread.isLocked ? (t('thread.unlockThread') || 'Unlock Discussion') : (t('thread.lockThread') || 'Lock Discussion')}
+                >
+                  {liveThread.isLocked ? <Lock className="w-4 h-4" /> : <LockOpen className="w-4 h-4 opacity-70" />}
+                </Button>
+              )}
               <Button
                 variant="ghost"
                 size="icon"
@@ -706,6 +766,21 @@ export default function ThreadDetailPage() {
                             <Flag className="mr-2 h-4 w-4" /> {t('thread.reportThread')}
                           </DropdownMenuItem>
                         </DialogTrigger>
+                        {canModerate && (
+                          <DropdownMenuItem onSelect={handleToggleLock} className="cursor-pointer">
+                            {liveThread.isLocked ? (
+                              <>
+                                <LockOpen className="mr-2 h-4 w-4 text-emerald-500" />
+                                <span>{t('thread.unlockThread') || 'Unlock Discussion'}</span>
+                              </>
+                            ) : (
+                              <>
+                                <Lock className="mr-2 h-4 w-4 text-amber-500" />
+                                <span>{t('thread.lockThread') || 'Lock Discussion'}</span>
+                              </>
+                            )}
+                          </DropdownMenuItem>
+                        )}
                         {isAdmin && (
                           <DropdownMenuItem
                             className="text-destructive focus:text-destructive focus:bg-destructive/10 font-semibold cursor-pointer"
@@ -802,53 +877,81 @@ export default function ThreadDetailPage() {
         </h2>
       </div>
 
-      {/* Reply Input Box */}
-      {user ? (
-        <Card className="glass-card mb-8">
-          <CardHeader className="pb-2">
-            <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-primary" /> {t('thread.replyInsightTitle') || 'Share Engineering Insight / Reply'}
-              </CardTitle>
-              <div className="flex items-center gap-1.5">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setNewComment((prev) => prev + `\n\`\`\`scl\n// Siemens SCL Diagnostic Logic\nIF #FaultBit THEN\n    #ResetAction := TRUE;\nEND_IF;\n\`\`\`\n`)}
-                  className="h-6 px-2 text-[10px] font-mono gap-1"
-                >
-                  <Code2 className="w-3 h-3 text-teal-500" /> {t('form.addCodeSnippet') || '+PLC SCL'}
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setNewComment((prev) => prev + `\n[calc:ohms-law]\n`)}
-                  className="h-6 px-2 text-[10px] gap-1"
-                >
-                  <Calculator className="w-3 h-3 text-primary" /> {t('form.addCalculator') || '+Solver'}
-                </Button>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <Textarea
-              id="comment-textarea"
-              value={newComment}
-              onChange={(e) => setNewComment(e.target.value)}
-              placeholder={t('thread.replyPlaceholder') || 'Write your technical explanation, calculations, or diagnostic suggestions...'}
-              rows={4}
-              className="text-sm bg-card/60"
-            />
-            <div className="flex justify-end">
-              <Button onClick={handlePostComment} disabled={isPosting} className="font-semibold gap-1.5">
-                {isPosting ? <Loader2 className="animate-spin w-4 h-4" /> : <Send className="w-4 h-4" />}
-                {t('thread.postReply')}
+      {/* Reply Input Box or Locked Notice */}
+      {liveThread.isLocked && !canModerate ? (
+        <Alert className="mb-8 glass-panel border-amber-500/40 bg-amber-500/10 text-foreground">
+          <Lock className="h-4 w-4 text-amber-500" />
+          <AlertTitle className="font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+            {t('thread.lockedThreadTitle') || 'This discussion is locked'}
+          </AlertTitle>
+          <AlertDescription className="text-xs text-muted-foreground mt-1">
+            {t('thread.lockedThreadDescription') || 'Posting replies and comments has been disabled by a moderator.'}
+          </AlertDescription>
+        </Alert>
+      ) : user ? (
+        <div className="mb-8 space-y-3">
+          {liveThread.isLocked && canModerate && (
+            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-600 dark:text-amber-400">
+              <span className="flex items-center gap-1.5 font-medium">
+                <Lock className="w-3.5 h-3.5 flex-shrink-0" />
+                {t('thread.lockedModeratorNote') || 'This thread is locked for regular members. You can reply as a moderator or unlock it.'}
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleToggleLock}
+                className="h-7 text-xs px-2.5 border-amber-500/40 hover:bg-amber-500/20 font-semibold text-amber-600 dark:text-amber-400"
+              >
+                <LockOpen className="w-3 h-3 mr-1" /> {t('thread.unlockThread') || 'Unlock'}
               </Button>
             </div>
-          </CardContent>
-        </Card>
+          )}
+          <Card className="glass-card">
+            <CardHeader className="pb-2">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-sm font-semibold flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-primary" /> {t('thread.replyInsightTitle') || 'Share Engineering Insight / Reply'}
+                </CardTitle>
+                <div className="flex items-center gap-1.5">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setNewComment((prev) => prev + `\n\`\`\`scl\n// Siemens SCL Diagnostic Logic\nIF #FaultBit THEN\n    #ResetAction := TRUE;\nEND_IF;\n\`\`\`\n`)}
+                    className="h-6 px-2 text-[10px] font-mono gap-1"
+                  >
+                    <Code2 className="w-3 h-3 text-teal-500" /> {t('form.addCodeSnippet') || '+PLC SCL'}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setNewComment((prev) => prev + `\n[calc:ohms-law]\n`)}
+                    className="h-6 px-2 text-[10px] gap-1"
+                  >
+                    <Calculator className="w-3 h-3 text-primary" /> {t('form.addCalculator') || '+Solver'}
+                  </Button>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <Textarea
+                id="comment-textarea"
+                value={newComment}
+                onChange={(e) => setNewComment(e.target.value)}
+                placeholder={t('thread.replyPlaceholder') || 'Write your technical explanation, calculations, or diagnostic suggestions...'}
+                rows={4}
+                className="text-sm bg-card/60"
+              />
+              <div className="flex justify-end">
+                <Button onClick={handlePostComment} disabled={isPosting} className="font-semibold gap-1.5">
+                  {isPosting ? <Loader2 className="animate-spin w-4 h-4" /> : <Send className="w-4 h-4" />}
+                  {t('thread.postReply')}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       ) : (
         <Alert className="mb-8 glass-panel border-primary/30">
           <AlertCircle className="h-4 w-4 text-primary" />

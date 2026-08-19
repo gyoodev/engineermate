@@ -201,6 +201,16 @@
                 "other": "其他违规理由"
             },
             "submit": "提交举报"
-        }
+        },
+        "lockedBadge": "已锁定",
+        "lockThread": "锁定讨论",
+        "unlockThread": "解锁讨论",
+        "lockedThreadTitle": "此讨论已被锁定",
+        "lockedThreadDescription": "版主已禁用发布回复和评论功能。",
+        "lockedModeratorNote": "此帖子已对普通成员锁定。作为管理员或版主，您仍可发布回复或解除锁定。",
+        "lockSuccessTitle": "讨论已锁定",
+        "lockSuccessDescription": "此讨论现已锁定，普通用户无法回复。",
+        "unlockSuccessTitle": "讨论已解锁",
+        "unlockSuccessDescription": "此讨论现已重新开放回复。"
     }
 }

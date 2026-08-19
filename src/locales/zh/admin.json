@@ -117,7 +117,11 @@
                 "deleteSuccessTitle": "讨论帖已删除",
                 "deleteSuccessDescription": "该讨论帖已从社区数据库中移除。",
                 "deleteErrorTitle": "删除讨论帖失败",
-                "deleteErrorDescription": "无法删除指定的讨论帖。"
+                "deleteErrorDescription": "无法删除指定的讨论帖。",
+                "lockSuccessTitle": "状态已更新",
+                "lockSuccessDescription": "讨论已锁定。",
+                "unlockSuccessTitle": "状态已更新",
+                "unlockSuccessDescription": "讨论已解锁。"
             },
             "report": {
                 "resolveSuccessTitle": "举报已处理",
@@ -164,7 +168,11 @@
         "permissionDenied": {
             "title": "权限不足",
             "description": "您必须具备系统管理员权限方可访问此页面。"
-        }
+        },
+        "locked": "已锁定",
+        "unlocked": "开放",
+        "lockThread": "锁定讨论",
+        "unlockThread": "解锁讨论"
     },
     "content": {
         "title": "工程资料库内容管理",

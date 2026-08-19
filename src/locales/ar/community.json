@@ -201,6 +201,16 @@
                 "other": "سبب آخر"
             },
             "submit": "إرسال البلاغ"
-        }
+        },
+        "lockedBadge": "مغلق",
+        "lockThread": "قفل المناقشة",
+        "unlockThread": "إلغاء قفل المناقشة",
+        "lockedThreadTitle": "هذه المناقشة مغلقة",
+        "lockedThreadDescription": "تم تعطيل نشر الردود والتعليقات بواسطة المشرف.",
+        "lockedModeratorNote": "هذا الموضوع مقفل للأعضاء العاديين. بصفتك مشرفًا أو مديرًا، لا يزال بإمكانك الرد أو إلغاء القفل.",
+        "lockSuccessTitle": "تم قفل المناقشة",
+        "lockSuccessDescription": "هذا الموضوع مغلق الآن. لا يمكن للمستخدمين العاديين الرد.",
+        "unlockSuccessTitle": "تم إلغاء قفل المناقشة",
+        "unlockSuccessDescription": "هذا الموضوع مفتوح الآن للردود الجديدة."
     }
 }

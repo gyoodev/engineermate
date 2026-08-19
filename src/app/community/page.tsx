@@ -39,7 +39,9 @@ import {
   BarChart3,
   BookOpen,
   Image as ImageIcon,
-  Check
+  Check,
+  Lock,
+  LockOpen
 } from 'lucide-react';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -486,6 +488,11 @@ function ThreadListItem({
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1.5 flex-1">
               <div className="flex flex-wrap items-center gap-2">
+                {thread.isLocked && (
+                  <Badge variant="outline" className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[10px] font-semibold flex items-center gap-1">
+                    <Lock className="w-3 h-3" /> {t('thread.lockedBadge') || 'Locked'}
+                  </Badge>
+                )}
                 {thread.isSolved && (
                   <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" /> Solved

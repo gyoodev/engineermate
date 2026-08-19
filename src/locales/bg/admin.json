@@ -1,4 +1,3 @@
-
 {
     "layout": {
         "adminPanel": "Админ Панел",
@@ -38,7 +37,7 @@
             "payments": "Преглеждайте история на плащанията и ръчно добавяйте транзакции."
         }
     },
-     "requests": {
+    "requests": {
         "title": "Заявки за информация",
         "description": "Преглеждайте и управлявайте потребителски заявки за ново съдържание в Справочната библиотека.",
         "table": {
@@ -118,7 +117,11 @@
                 "deleteSuccessTitle": "Темата е изтрита",
                 "deleteSuccessDescription": "Темата е премахната.",
                 "deleteErrorTitle": "Грешка при изтриване на тема",
-                "deleteErrorDescription": "Не може да се изтрие темата."
+                "deleteErrorDescription": "Не може да се изтрие темата.",
+                "lockSuccessTitle": "Статусът е обновен",
+                "lockSuccessDescription": "Дискусията беше успешно заключена.",
+                "unlockSuccessTitle": "Статусът е обновен",
+                "unlockSuccessDescription": "Дискусията беше успешно отключена."
             },
             "report": {
                 "resolveSuccessTitle": "Докладът е разрешен",
@@ -165,7 +168,11 @@
         "permissionDenied": {
             "title": "Достъп отказан",
             "description": "Нямате необходимите права, за да видите този раздел."
-        }
+        },
+        "locked": "Заключена",
+        "unlocked": "Отворена",
+        "lockThread": "Заключи дискусия",
+        "unlockThread": "Отключи дискусия"
     },
     "content": {
         "title": "Управление на съдържанието",

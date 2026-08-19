@@ -201,6 +201,16 @@
                 "other": "Diğer"
             },
             "submit": "Bildirimi Gönder"
-        }
+        },
+        "lockedBadge": "Kilitli",
+        "lockThread": "Tartışmayı Kilitle",
+        "unlockThread": "Tartışmanın Kilidini Aç",
+        "lockedThreadTitle": "Bu tartışma kilitlendi",
+        "lockedThreadDescription": "Yanıt ve yorum gönderme bir moderatör tarafından devre dışı bırakıldı.",
+        "lockedModeratorNote": "Bu konu normal üyeler için kilitlidir. Yönetici veya moderatör olarak yanıt gönderebilir veya kilidi açabilirsiniz.",
+        "lockSuccessTitle": "Tartışma Kilitlendi",
+        "lockSuccessDescription": "Bu konu artık kilitli. Normal kullanıcılar yanıt yazamaz.",
+        "unlockSuccessTitle": "Tartışmanın Kilidi Açıldı",
+        "unlockSuccessDescription": "Bu konu artık yeni yanıtlar için açıktır."
     }
 }

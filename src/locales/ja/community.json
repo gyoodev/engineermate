@@ -201,6 +201,16 @@
                 "other": "その他"
             },
             "submit": "通報を送信"
-        }
+        },
+        "lockedBadge": "ロック中",
+        "lockThread": "ディスカッションをロック",
+        "unlockThread": "ディスカッションのロック解除",
+        "lockedThreadTitle": "このディスカッションはロックされています",
+        "lockedThreadDescription": "モデレーターにより返信とコメントの投稿が無効化されています。",
+        "lockedModeratorNote": "このスレッドは一般メンバーに対してロックされています。管理者またはモデレーターとして返信するか、ロックを解除できます。",
+        "lockSuccessTitle": "ディスカッションをロックしました",
+        "lockSuccessDescription": "このスレッドはロックされました。一般ユーザーは返信できません。",
+        "unlockSuccessTitle": "ディスカッションのロックを解除しました",
+        "unlockSuccessDescription": "このスレッドへの新しい返信が再開されました。"
     }
 }
