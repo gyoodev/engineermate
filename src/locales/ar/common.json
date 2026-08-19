@@ -43,7 +43,8 @@
         "signIn": "تسجيل الدخول",
         "getStarted": "ابدأ الآن",
         "mobileNav": "القائمة السريعة",
-        "platformSubtitle": "منصة الهندسة الصناعية المتكاملة"
+        "platformSubtitle": "منصة الهندسة الصناعية المتكاملة",
+        "selectLanguage": "اختر اللغة"
     },
     "logoutToast": {
         "title": "تم تسجيل الخروج",

@@ -43,7 +43,8 @@
         "signIn": "Giriş Yap",
         "getStarted": "Hemen Başla",
         "mobileNav": "Mobil Menü",
-        "platformSubtitle": "Endüstriyel Mühendislik Platformu"
+        "platformSubtitle": "Endüstriyel Mühendislik Platformu",
+        "selectLanguage": "Dil Seçin"
     },
     "logoutToast": {
         "title": "Çıkış Yapıldı",

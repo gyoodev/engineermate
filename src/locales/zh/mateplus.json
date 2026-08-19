@@ -7,147 +7,63 @@
     "searchPlaceholder": "搜索工具、物理仿真器、ISO 工业标准...",
     "unlockedBadge": "已解锁",
     "lockedBadge": "Mate+ 专属",
-    "launchTool": "启动工具",
-    "upgradeToUnlock": "开通会员以解锁",
+    "launchTool": "启动计算器",
+    "upgradeToUnlock": "升级 Mate+ 解锁",
     "categories": {
-        "all": "全部工具",
-        "ai": "AI 与智能诊断",
-        "mechanical": "机械工程",
+        "all": "所有工程工具 (12)",
+        "ai": "AI 智能诊断",
         "electrical": "电气工程",
-        "fluid": "液压与流体力学"
+        "mechanical": "机械工程",
+        "fluid": "流体与液压"
     },
     "tools": {
-        "ai-copilot": {
-            "title": "AI 工业设备故障诊断副驾驶",
-            "description": "多维物理参数故障模式概率分析、设备危险度分级评定以及自动生成标准检修 SOP 指引。"
-        },
-        "hydraulic-simulator": {
-            "title": "液压与管路流体力学动态仿真器",
-            "description": "基于 Darcy-Weisbach 沿程阻力方程、雷诺数流态判定、沿程压降及水泵选型功率计算。"
+        "hydraulics-flow": {
+            "title": "达西-威斯巴赫水力学与管网仿真器",
+            "description": "模拟承压流体管网、层流/湍流转变、雷诺数与泵送沿程阻力损失。"
         },
         "predictive-maintenance": {
-            "title": "AI 预测性维护与故障预警分析",
-            "description": "基于机器学习算法分析设备运行传感器遥测序列，智能预测最优停机检修窗口。"
+            "title": "工业设备预测性故障分析",
+            "description": "利用机器学习深度分析传感器运行时序数据，智能预测维保周期。"
         },
         "part-recognizer": {
-            "title": "AI 零部件图像视觉识别与分析",
-            "description": "上传机械零部件实物照片，AI 视觉自动识别元器件型号、生产厂商、材质及工程应用场景。",
-            "premiumFeature": {
-                "title": "此功能为 Mate+ 会员专属特权",
-                "description": "该工程工具仅供 Mate+ 订阅会员使用。",
-                "upgradeButton": "升级至 Mate+"
-            },
-            "input": {
-                "imageLabel": "零部件实物照片",
-                "uploadInstruction": "点击上传或将零件照片拖拽至此处。",
-                "descriptionLabel": "故障现象与补充说明（选填）",
-                "descriptionPlaceholder": "例如：'该轴承在运行时伴随尖锐异响' 或 '拆解自 2005 年总装流水线'",
-                "recognizeButton": "开始 AI 视觉识别",
-                "recognizingButton": "AI 深度识别中..."
-            },
-            "results": {
-                "title": "识别结果分析",
-                "loading": "正在通过工业计算机视觉模型深度解析零件特征...",
-                "errorTitle": "零件识别失败",
-                "partName": "零件名称 / 型号规格",
-                "materials": "可能构成的合金材质",
-                "description": "功能描述与典型工程应用",
-                "manufacturerUrl": "制造厂商官方网站",
-                "visitManufacturer": "访问制造商主页",
-                "productUrl": "官方技术规格书 (Datasheet)",
-                "viewProductPage": "查看产品详情页",
-                "noResults": "暂无识别结果。请上传照片后点击'开始 AI 视觉识别'。"
-            },
-            "toast": {
-                "noImage": {
-                    "title": "未选择图片",
-                    "description": "请在识别前先上传零部件照片。"
-                },
-                "error": {
-                    "title": "识别发生错误",
-                    "description": "零件视觉识别过程中发生意外异常。"
-                }
-            }
-        },
-        "barcode-scanner": {
-            "title": "工业零部件条形码与二维码扫码器",
-            "description": "扫描设备上的条码或二维码，秒级调取厂商出厂参数、技术规格书与材质档案。",
-            "premiumFeature": {
-                "title": "此功能为 Mate+ 会员专属特权",
-                "description": "该工程工具仅供 Mate+ 订阅会员使用。",
-                "upgradeButton": "升级至 Mate+"
-            },
-            "toast": {
-                "cameraError": {
-                    "title": "摄像头权限受限",
-                    "description": "请在浏览器设置中开启相机访问权限。"
-                },
-                "scanSuccess": {
-                    "title": "已识别零件编码",
-                    "description": "已成功检索到零件 ID：{{partId}} 的技术档案。"
-                }
-            },
-            "scanner": {
-                "title": "条码识别器",
-                "liveScanTab": "实时相机扫描",
-                "uploadTab": "上传图片识别",
-                "requestingPermission": "正在请求相机访问权限...",
-                "permissionDenied": "相机权限被拒绝，请在浏览器中开启以使用扫码功能。",
-                "scanningButton": "扫码识别中...",
-                "scanButton": "开始扫码",
-                "uploadInstruction": "点击上传带有条形码或 QR 码的照片。",
-                "chooseImageButton": "选择图片",
-                "rescanButton": "重新扫描"
-            },
-            "results": {
-                "title": "条码扫描结果",
-                "partId": "零件编号 / ID",
-                "manufacturer": "制造厂商",
-                "materialInfo": "材料与技术参数",
-                "description": "功能描述",
-                "scanning": "正在检索全球零件数据库...",
-                "noScan": "暂无扫描数据。"
-            }
+            "title": "AI 工业零部件视觉识别仪",
+            "description": "拍照上传机械构件，自动识别厂商规格、材质参数与技术标准。"
         },
         "vibration-analysis": {
-            "title": "ISO 10816 机械振动烈度评估器",
-            "description": "将机械振动有效值速度（RMS mm/s）划分为符合 ISO 国际标准的 A/B/C/D 报警等级。"
+            "title": "ISO 10816 振动烈度评估分析器",
+            "description": "将机械振动速度均方根值 (RMS mm/s) 映射至 ISO 标准设备告警区间。"
         },
         "shaft-alignment": {
-            "title": "高精度双表法轴对中与垫片矩阵求解器",
-            "description": "根据径向与轴向千分表读数，精准计算各支撑脚调整垫片厚度，预防轴承早期磨损与断轴。"
+            "title": "高精度激光对中与垫片计算器",
+            "description": "快速解算旋转设备前脚与后脚垫片调整量及联轴器对中偏差。"
         },
-        "harmonic-distortion": {
-            "title": "IEEE 519 电网总谐波畸变率计算 (THD)",
-            "description": "根据各次谐波频谱计算电压与电流总谐波畸变率（THD-V / THD-I）。"
+        "thermal-imaging": {
+            "title": "AI 红外热像智能分析仪",
+            "description": "自动识别电气接头热点、接触不良、三相不平衡与热异常。"
         },
-        "cable-thermal-derating": {
-            "title": "IEC 60364 电缆敷设环境热降额矩阵",
-            "description": "根据环境温度、桥架多回路并排敷设及土壤热阻率，模拟电缆实际允许载流量降额。"
+        "harmonics-analyzer": {
+            "title": "THD 总谐波与电能质量分析器",
+            "description": "评估 IEEE 519 标准电网谐波畸变率、无功补偿与滤波电容器配置。"
+        },
+        "motor-diagnostics": {
+            "title": "三相交流异步电动机综合诊断",
+            "description": "精确计算满载扭矩、堵转电流倍数、转差率与绕组绝缘老化寿命。"
         },
         "bearing-life": {
-            "title": "ISO 281 轴承额定寿命与疲劳估算 (L10h)",
-            "description": "根据动负荷与工作转速，估算深沟球轴承与滚子轴承的基本额定寿命与修正寿命。"
+            "title": "ISO 281 轴承 L10h 疲劳寿命计算器",
+            "description": "解算基本额定动载荷、转速疲劳修正因子、润滑粘度及 MTBF 指标。"
         },
-        "belt-pulley-speed": {
-            "title": "皮带与带轮传动参数综合计算",
-            "description": "求解从动轴转速、安装中心距、皮带节线线速度及扭矩放大速比。"
+        "compressed-air": {
+            "title": "压缩空气能效审计与泄漏评估器",
+            "description": "量化小孔泄漏 CFM 损失、年化电费开销与管路压降惩罚。"
         },
-        "power-factor": {
-            "title": "电网功率因数校正与无功补偿 (cos φ)",
-            "description": "计算将功率因数提升至目标值所需并联的电容器容量（kVAR），避免电网罚款。"
+        "steam-properties": {
+            "title": "IAPWS-IF97 水蒸气与焓值热力计算器",
+            "description": "求解饱和蒸汽与过热蒸汽物性、比容、比焓及锅炉热效率。"
         },
-        "thermal-expansion": {
-            "title": "热膨胀线性伸长量与膨胀弯选型",
-            "description": "计算高温梯度下长轴膨胀伸长量以及高温流体管道热补偿膨胀节参数。"
-        },
-        "cable-sizing": {
-            "title": "动力电缆截面选型与载流量校核",
-            "description": "根据设备额定功率与允许末端压降百分比，选定最优铜/铝导体截面积。"
-        },
-        "pump-flow": {
-            "title": "离心泵水力特性曲线与工况点分析",
-            "description": "分析离心泵流量-扬程曲线、水力轴功率（kW/HP）及管路总动态扬程（TDH）。"
+        "oee-calculator": {
+            "title": "OEE 全员设备综合效率分析器",
+            "description": "依据时间开动率、性能开动率与合格品率三维评估精益生产指标。"
         }
     },
     "premiumFeature": {

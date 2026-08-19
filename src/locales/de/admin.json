@@ -254,7 +254,7 @@
         "saveChanges": "Änderungen speichern",
         "toast": {
             "successTitle": "Einstellungen gespeichert",
-            "successDescription": "Die Änderungen wurden erfolgreich übernommen.",
+            "successDescription": "Plattform-, PayPal- und Mailer-Konfiguration erfolgreich aktualisiert.",
             "errorTitle": "Fehler beim Speichern",
             "errorDescription": "Die Einstellungen konnten nicht gespeichert werden."
         },
@@ -365,9 +365,9 @@
         "issueWarning": "Verwarnung erteilen",
         "issueWarningTo": "Verwarnung an {{name}} erteilen",
         "issueWarningDescription": "Fügt dem Benutzerkonto eine offizielle Verwarnung hinzu.",
-        "warningReason": "Grund der Verwarnung",
-        "warningReasonPlaceholder": "Beschreiben Sie den Verwarnungsgrund...",
-        "submitWarning": "Verwarnung absenden",
+        "warningReason": "Verwarngrund / Notizen",
+        "warningReasonPlaceholder": "Erläutern Sie den Richtlinienverstoß...",
+        "submitWarning": "Verwarnung aussprechen",
         "setRoleUser": "Rolle auf Benutzer setzen",
         "setRoleModerator": "Rolle auf Moderator setzen",
         "setRoleAdmin": "Rolle auf Admin setzen",
@@ -379,7 +379,8 @@
             "warningSuccessDescription": "Eine Verwarnung wurde für {{name}} vermerkt.",
             "warningErrorTitle": "Fehler beim Erteilen der Verwarnung"
         },
-        "subtitle": "Bearbeiten Sie Benutzerdaten, verwalten Sie Systemrollen und Mate+ Abonnements."
+        "subtitle": "Bearbeiten Sie Benutzerdaten, verwalten Sie Systemrollen und Mate+ Abonnements.",
+        "userWarnings": "Benutzerverwarnungen"
     },
     "payments": {
         "title": "Zahlungshistorie",

@@ -211,6 +211,15 @@
         "lockSuccessTitle": "Discussione bloccata",
         "lockSuccessDescription": "Questo thread è ora bloccato. Gli utenti standard non possono rispondere.",
         "unlockSuccessTitle": "Discussione sbloccata",
-        "unlockSuccessDescription": "Questo thread è ora aperto a nuove risposte."
+        "unlockSuccessDescription": "Questo thread è ora aperto a nuove risposte.",
+        "reportToast": {
+            "errorTitle": "Errore",
+            "loginError": "Devi aver effettuato l'accesso per segnalare contenuti.",
+            "successTitle": "Segnalazione inviata",
+            "successDescription": "Grazie. Il nostro team di moderazione esaminerà il contenuto.",
+            "errorDescription": "Invio della segnalazione non riuscito."
+        },
+        "likeError": "Aggiornamento Mi piace non riuscito.",
+        "likeSuccess": "Mi piace"
     }
 }

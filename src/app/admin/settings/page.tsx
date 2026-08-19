@@ -128,8 +128,11 @@ export default function AdminSettingsPage() {
     },
   });
 
+  const isInitialResetRef = React.useRef(false);
+
   useEffect(() => {
-    if (settings) {
+    if (settings && !isInitialResetRef.current) {
+      isInitialResetRef.current = true;
       form.reset({
         siteName: settings.siteName || 'EngineerMate',
         description: settings.description || '',
@@ -360,6 +363,66 @@ export default function AdminSettingsPage() {
               </div>
 
               <div className="p-4 rounded-xl border glass-panel space-y-4">
+                {/* Presets Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+                  <span className="text-[11px] font-semibold text-muted-foreground">Quick Provider Presets:</span>
+                  <div className="flex items-center gap-1.5">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        form.setValue('smtpHost', 'smtp.gmail.com');
+                        form.setValue('smtpPort', 587);
+                        form.setValue('smtpSecure', false);
+                      }}
+                      className="h-6 text-[10px] px-2.5"
+                    >
+                      Gmail (Port 587)
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        form.setValue('smtpHost', 'smtp.office365.com');
+                        form.setValue('smtpPort', 587);
+                        form.setValue('smtpSecure', false);
+                      }}
+                      className="h-6 text-[10px] px-2.5"
+                    >
+                      Outlook / 365
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Google App Password Guidance Tip */}
+                {(form.watch('smtpHost')?.toLowerCase().includes('gmail') || form.watch('smtpUser')?.toLowerCase().includes('@gmail')) && (
+                  <div className="p-3 rounded-lg bg-sky-500/10 border border-sky-500/30 text-xs space-y-1 text-sky-800 dark:text-sky-200">
+                    <div className="font-semibold flex items-center gap-1.5 text-sky-600 dark:text-sky-400">
+                      <Shield className="w-3.5 h-3.5" /> Gmail / Google Workspace Setup Instructions
+                    </div>
+                    <p className="text-[11px] leading-relaxed text-muted-foreground">
+                      Google does not accept regular Google account passwords for SMTP. You must generate a <strong>16-character App Password</strong>:
+                    </p>
+                    <ol className="list-decimal pl-4 space-y-0.5 text-[11px] text-muted-foreground">
+                      <li>Enable <strong>2-Step Verification</strong> on your Google Account.</li>
+                      <li>
+                        Visit{' '}
+                        <a
+                          href="https://myaccount.google.com/apppasswords"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-primary hover:underline inline-flex items-center gap-0.5"
+                        >
+                          myaccount.google.com/apppasswords ↗
+                        </a>
+                      </li>
+                      <li>Create an app named <strong>EngineerMate</strong> and copy the 16-character code.</li>
+                      <li>Paste the 16-character code directly into the <strong>SMTP Password</strong> field below.</li>
+                    </ol>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                   {/* SMTP Host */}
                   <FormField

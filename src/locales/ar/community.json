@@ -211,6 +211,15 @@
         "lockSuccessTitle": "تم قفل المناقشة",
         "lockSuccessDescription": "هذا الموضوع مغلق الآن. لا يمكن للمستخدمين العاديين الرد.",
         "unlockSuccessTitle": "تم إلغاء قفل المناقشة",
-        "unlockSuccessDescription": "هذا الموضوع مفتوح الآن للردود الجديدة."
+        "unlockSuccessDescription": "هذا الموضوع مفتوح الآن للردود الجديدة.",
+        "reportToast": {
+            "errorTitle": "خطأ",
+            "loginError": "يجب تسجيل الدخول للإبلاغ عن المحتوى.",
+            "successTitle": "تم إرسال البلاغ",
+            "successDescription": "شكراً لك. سيقوم فريق الإشراف بمراجعة المحتوى.",
+            "errorDescription": "تعذر إرسال البلاغ. يرجى المحاولة مرة أخرى."
+        },
+        "likeError": "تعذر تحديث الإعجاب.",
+        "likeSuccess": "تم الإعجاب"
     }
 }

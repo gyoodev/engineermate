@@ -253,8 +253,8 @@
         },
         "saveChanges": "Salva Modifiche",
         "toast": {
-            "successTitle": "Impostazioni Salvate",
-            "successDescription": "Le modifiche sono state applicate con successo.",
+            "successTitle": "Impostazioni salvate",
+            "successDescription": "Configurazione della piattaforma, di PayPal e del mailer aggiornata con successo.",
             "errorTitle": "Errore Salvataggio",
             "errorDescription": "Impossibile salvare le impostazioni."
         },
@@ -365,9 +365,9 @@
         "issueWarning": "Emetti Ammonizione",
         "issueWarningTo": "Emetti Ammonizione a {{name}}",
         "issueWarningDescription": "Aggiunge un'ammonizione formale al profilo dell'utente.",
-        "warningReason": "Motivo Ammonizione",
-        "warningReasonPlaceholder": "Descrivi il motivo dell'ammonizione...",
-        "submitWarning": "Invia Ammonizione",
+        "warningReason": "Motivo dell'avvertimento",
+        "warningReasonPlaceholder": "Spiega la violazione delle linee guida...",
+        "submitWarning": "Conferma ed emetti avvertimento",
         "setRoleUser": "Imposta Ruolo Utente",
         "setRoleModerator": "Imposta Ruolo Moderatore",
         "setRoleAdmin": "Imposta Ruolo Admin",
@@ -379,7 +379,8 @@
             "warningSuccessDescription": "Un'ammonizione è stata registrata per {{name}}.",
             "warningErrorTitle": "Impossibile Emettere Ammonizione"
         },
-        "subtitle": "Modifica i profili utente, configura i ruoli e gestisci gli abbonamenti Mate+."
+        "subtitle": "Modifica i profili utente, configura i ruoli e gestisci gli abbonamenti Mate+.",
+        "userWarnings": "Avvertimenti utente"
     },
     "payments": {
         "title": "Storico Pagamenti",

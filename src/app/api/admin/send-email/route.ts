@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createTransporter, getSmtpConfig, generateContactReplyHtml } from '@/lib/mailer';
+import { createTransporter, getSmtpConfig, generateContactReplyHtml, parseSmtpError } from '@/lib/mailer';
 import { adminDb } from '@/firebase/admin';
 
 export const dynamic = 'force-dynamic';
@@ -64,10 +64,11 @@ export async function POST(req: NextRequest) {
     });
   } catch (error: any) {
     console.error('[SMTP Send Email Error]:', error);
+    const parsedError = parseSmtpError(error);
     return NextResponse.json(
       {
         success: false,
-        error: error.message || 'Failed to dispatch email via SMTP.',
+        error: parsedError,
       },
       { status: 500 }
     );

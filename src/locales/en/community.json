@@ -211,6 +211,15 @@
         "lockSuccessTitle": "Discussion Locked",
         "lockSuccessDescription": "This thread is now locked. Regular users cannot reply.",
         "unlockSuccessTitle": "Discussion Unlocked",
-        "unlockSuccessDescription": "This thread is now open for new replies."
+        "unlockSuccessDescription": "This thread is now open for new replies.",
+        "reportToast": {
+            "errorTitle": "Error",
+            "loginError": "You must be logged in to report content.",
+            "successTitle": "Report Submitted",
+            "successDescription": "Thank you. Our moderation team will review this report.",
+            "errorDescription": "Failed to submit report. Please try again."
+        },
+        "likeError": "Failed to update like status.",
+        "likeSuccess": "Liked"
     }
 }

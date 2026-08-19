@@ -253,8 +253,8 @@
         },
         "saveChanges": "Guardar Cambios",
         "toast": {
-            "successTitle": "Ajustes Guardados",
-            "successDescription": "Sus cambios han sido aplicados con éxito.",
+            "successTitle": "Configuración guardada",
+            "successDescription": "La configuración de la plataforma, PayPal y correo se actualizó correctamente.",
             "errorTitle": "Error al Guardar Ajustes",
             "errorDescription": "Ocurrió un error inesperado al guardar."
         },
@@ -365,9 +365,9 @@
         "issueWarning": "Emitir Advertencia",
         "issueWarningTo": "Emitir Advertencia a {{name}}",
         "issueWarningDescription": "Esto añadirá una advertencia formal al registro del usuario.",
-        "warningReason": "Motivo de la Advertencia",
-        "warningReasonPlaceholder": "Describa el motivo de la advertencia...",
-        "submitWarning": "Enviar Advertencia",
+        "warningReason": "Motivo de la advertencia",
+        "warningReasonPlaceholder": "Explique la infracción de las normas...",
+        "submitWarning": "Confirmar y emitir advertencia",
         "setRoleUser": "Asignar Rol Usuario",
         "setRoleModerator": "Asignar Rol Moderador",
         "setRoleAdmin": "Asignar Rol Admin",
@@ -379,7 +379,8 @@
             "warningSuccessDescription": "Se ha registrado una advertencia para {{name}}.",
             "warningErrorTitle": "Error al Emitir Advertencia"
         },
-        "subtitle": "Edite datos de perfil, configure roles del sistema y administre suscripciones Mate+."
+        "subtitle": "Edite datos de perfil, configure roles del sistema y administre suscripciones Mate+.",
+        "userWarnings": "Advertencias del usuario"
     },
     "payments": {
         "title": "Historial de Pagos",

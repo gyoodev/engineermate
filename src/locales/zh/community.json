@@ -211,6 +211,15 @@
         "lockSuccessTitle": "讨论已锁定",
         "lockSuccessDescription": "此讨论现已锁定，普通用户无法回复。",
         "unlockSuccessTitle": "讨论已解锁",
-        "unlockSuccessDescription": "此讨论现已重新开放回复。"
+        "unlockSuccessDescription": "此讨论现已重新开放回复。",
+        "reportToast": {
+            "errorTitle": "错误",
+            "loginError": "您必须先登录账户才能举报内容。",
+            "successTitle": "举报已提交",
+            "successDescription": "感谢您的反馈，社区管理员将尽快核查该内容。",
+            "errorDescription": "举报提交失败，请稍后重试。"
+        },
+        "likeError": "点赞状态更新失败。",
+        "likeSuccess": "已点赞"
     }
 }

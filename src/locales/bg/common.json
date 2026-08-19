@@ -43,7 +43,8 @@
         "signIn": "Вход",
         "getStarted": "Регистрация",
         "mobileNav": "Мобилна навигация",
-        "platformSubtitle": "Индустриална Инженерна Платформа"
+        "platformSubtitle": "Индустриална Инженерна Платформа",
+        "selectLanguage": "Изберете език"
     },
     "logoutToast": {
         "title": "Успешен изход",

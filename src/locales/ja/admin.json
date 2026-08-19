@@ -254,7 +254,7 @@
         "saveChanges": "変更を保存",
         "toast": {
             "successTitle": "設定を保存しました",
-            "successDescription": "変更内容が正常に適用されました。",
+            "successDescription": "プラットフォーム、PayPal、メールサーバーの設定を更新しました。",
             "errorTitle": "設定保存エラー",
             "errorDescription": "設定の保存中にエラーが発生しました。"
         },
@@ -365,9 +365,9 @@
         "issueWarning": "警告を発行",
         "issueWarningTo": "{{name}} への警告発行",
         "issueWarningDescription": "ユーザーレコードに公式な警告処分を記録します。",
-        "warningReason": "警告理由",
-        "warningReasonPlaceholder": "処分の理由を詳しく記入してください...",
-        "submitWarning": "警告を発行する",
+        "warningReason": "警告理由・詳細",
+        "warningReasonPlaceholder": "ガイドライン違反の内容を記入してください...",
+        "submitWarning": "警告を発行",
         "setRoleUser": "一般ユーザーに変更",
         "setRoleModerator": "モデレーターに変更",
         "setRoleAdmin": "管理者に変更",
@@ -379,7 +379,8 @@
             "warningSuccessDescription": "{{name}} に対する警告が記録されました。",
             "warningErrorTitle": "警告発行エラー"
         },
-        "subtitle": "プロフィール情報の編集、システムロールの設定、Mate+ サブスクリプション管理を行います。"
+        "subtitle": "プロフィール情報の編集、システムロールの設定、Mate+ サブスクリプション管理を行います。",
+        "userWarnings": "警告履歴"
     },
     "payments": {
         "title": "決済履歴",

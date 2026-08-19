@@ -7,147 +7,63 @@
     "searchPlaceholder": "Cerca strumenti, simulatori, norme ISO...",
     "unlockedBadge": "Sbloccato",
     "lockedBadge": "Mate+ Premium",
-    "launchTool": "Avvia Strumento",
+    "launchTool": "Avvia simulatore",
     "upgradeToUnlock": "Sblocca con Mate+",
     "categories": {
-        "all": "Tutti gli Strumenti",
-        "ai": "IA e Diagnostica",
-        "mechanical": "Meccanica",
-        "electrical": "Elettrotecnica",
-        "fluid": "Idraulica e Fluidi"
+        "all": "Tutti gli strumenti (12)",
+        "ai": "Diagnostica IA",
+        "electrical": "Elettrico",
+        "mechanical": "Meccanico",
+        "fluid": "Fluidi e Idraulica"
     },
     "tools": {
-        "ai-copilot": {
-            "title": "Copilota Diagnostico IA per Macchinari",
-            "description": "Calcolo probabilità modi di guasto multiparametro, indice di criticità e procedure SOP automatizzate."
-        },
-        "hydraulic-simulator": {
-            "title": "Simulatore di Flusso Idraulico e Condotte",
-            "description": "Solutore attrito Darcy-Weisbach in tempo reale, regime di Reynolds, perdite di carico e dimensionamento pompe."
+        "hydraulics-flow": {
+            "title": "Simulatore Idraulico Darcy-Weisbach",
+            "description": "Modellazione di condotte in pressione, regimi di Reynolds e perdite di carico."
         },
         "predictive-maintenance": {
             "title": "Analisi Predittiva dei Guasti",
-            "description": "Applica il Machine Learning sui dati di telemetria dei sensori per anticipare gli interventi di manutenzione."
+            "description": "Machine learning per prevedere le finestre di manutenzione."
         },
         "part-recognizer": {
-            "title": "Riconoscimento Componenti con Visione IA",
-            "description": "Carica fotografie di componenti industriali per identificare automaticamente specifiche del costruttore e materiali.",
-            "premiumFeature": {
-                "title": "Funzionalità Premium Mate+",
-                "description": "Questo strumento è riservato agli abbonati Mate+.",
-                "upgradeButton": "Passa a Mate+"
-            },
-            "input": {
-                "imageLabel": "Fotografia del Componente",
-                "uploadInstruction": "Fai clic per caricare o trascina un'immagine.",
-                "descriptionLabel": "Note Aggiuntive (Opzionale)",
-                "descriptionPlaceholder": "es. 'Questo pezzo emette un forte rumore' o 'Dal nastro trasportatore mod. 2005'",
-                "recognizeButton": "Riconosci Componente",
-                "recognizingButton": "Riconoscimento in corso..."
-            },
-            "results": {
-                "title": "Risultato del Riconoscimento",
-                "loading": "Analisi immagine con visione artificiale...",
-                "errorTitle": "Riconoscimento Fallito",
-                "partName": "Nome / Modello del Componente",
-                "materials": "Materiali Probabili",
-                "description": "Descrizione e Applicazione",
-                "manufacturerUrl": "Sito Web del Costruttore",
-                "visitManufacturer": "Visita il Costruttore",
-                "productUrl": "Scheda Tecnica del Prodotto",
-                "viewProductPage": "Vedi Pagina Prodotto",
-                "noResults": "Nessun risultato. Carica un'immagine e clicca su 'Riconosci Componente'."
-            },
-            "toast": {
-                "noImage": {
-                    "title": "Nessuna immagine selezionata",
-                    "description": "Carica una foto prima di avviare il riconoscimento."
-                },
-                "error": {
-                    "title": "Riconoscimento Fallito",
-                    "description": "Si è verificato un errore imprevisto durante l'analisi."
-                }
-            }
-        },
-        "barcode-scanner": {
-            "title": "Scanner Codici a Barre e QR per Ricambi",
-            "description": "Ottieni istantaneamente dati del costruttore, datasheet e materiali scansionando i codici.",
-            "premiumFeature": {
-                "title": "Funzionalità Premium Mate+",
-                "description": "Questo strumento è riservato agli abbonati Mate+.",
-                "upgradeButton": "Passa a Mate+"
-            },
-            "toast": {
-                "cameraError": {
-                    "title": "Accesso Fotocamera Negato",
-                    "description": "Concedi i permessi fotocamera nelle impostazioni del browser."
-                },
-                "scanSuccess": {
-                    "title": "Componente Identificato",
-                    "description": "Informazioni trovate per il codice: {{partId}}."
-                }
-            },
-            "scanner": {
-                "title": "Scanner",
-                "liveScanTab": "Fotocamera Live",
-                "uploadTab": "Carica Immagine",
-                "requestingPermission": "Richiesta permessi fotocamera...",
-                "permissionDenied": "Accesso negato. Abilita la fotocamera nelle impostazioni.",
-                "scanningButton": "Scansione in corso...",
-                "scanButton": "Scansiona Codice",
-                "uploadInstruction": "Fai clic per caricare un'immagine di codice a barre.",
-                "chooseImageButton": "Scegli Immagine",
-                "rescanButton": "Scansiona di Nuovo"
-            },
-            "results": {
-                "title": "Risultato Scansione",
-                "partId": "Codice Componente",
-                "manufacturer": "Costruttore",
-                "materialInfo": "Dati Materiale",
-                "description": "Descrizione",
-                "scanning": "Ricerca nel database ricambi...",
-                "noScan": "Nessun risultato disponibile."
-            }
+            "title": "Riconoscitore Componenti con IA",
+            "description": "Riconoscimento automatico di parti meccaniche da immagini."
         },
         "vibration-analysis": {
-            "title": "Analizzatore Vibrazioni ISO 10816",
-            "description": "Classifica la velocità di vibrazione (RMS mm/s) secondo i limiti d'allarme ISO per motori, pompe e ventilatori."
+            "title": "Analisi delle Vibrazioni ISO 10816",
+            "description": "Valutazione dei livelli di vibrazione secondo le soglie di allarme ISO."
         },
         "shaft-alignment": {
-            "title": "Solutore Allineamento Alberi di Precisione",
-            "description": "Calcola le correzioni radiali e assiali degli spessori per evitare l'usura prematura dei cuscinetti."
+            "title": "Allineamento Alberi Laser",
+            "description": "Calcolo spessori per correzione allineamento macchine rotanti."
         },
-        "harmonic-distortion": {
-            "title": "Distorsione Armonica Totale IEEE 519 (THD)",
-            "description": "Calcola THD-V e THD-I a partire dallo spettro delle armoniche di tensione e corrente."
+        "thermal-imaging": {
+            "title": "Ispezione Termografica con IA",
+            "description": "Rilevamento di punti caldi, morsetti allentati e squilibri di fase."
         },
-        "cable-thermal-derating": {
-            "title": "Declassamento Termico Cavi IEC 60364",
-            "description": "Simula la portata termica dei cavi in base a temperatura ambiente e raggruppamento in passerella."
+        "harmonics-analyzer": {
+            "title": "Analizzatore di Armoniche e THD",
+            "description": "Analisi della distorsione armonica IEEE 519 e rifasamento."
+        },
+        "motor-diagnostics": {
+            "title": "Diagnostica Motori Asincroni",
+            "description": "Calcolo coppia nominale, corrente di spunto e vita utile dell'isolamento."
         },
         "bearing-life": {
-            "title": "Durata Cuscinetti ISO 281 (L10h)",
-            "description": "Stima la durata a fatica nominale per cuscinetti a sfere e a rulli sotto carico dinamico e velocità."
+            "title": "Stima Vita Cuscinetti ISO 281 (L10h)",
+            "description": "Calcolo dei coefficienti di carico, fatica e intervallo MTBF."
         },
-        "belt-pulley-speed": {
-            "title": "Velocità Trasmissione Cinghia e Puleggia",
-            "description": "Calcola RPM condotti, interasse, velocità lineare della cinghia e rapporto di coppia."
+        "compressed-air": {
+            "title": "Audit Energetico Aria Compressa",
+            "description": "Stima dei costi di perdita d'aria e calo di pressione."
         },
-        "power-factor": {
-            "title": "Rifasamento e Correzione Fattore di Potenza",
-            "description": "Calcola i kVAR di condensatori necessari per ottimizzare cos φ ed eliminare le penali per energia reattiva."
+        "steam-properties": {
+            "title": "Proprietà del Vapore IAPWS-IF97",
+            "description": "Calcolo vapore saturo e surriscaldato, entalpia ed efficienza della caldaia."
         },
-        "thermal-expansion": {
-            "title": "Dilatazione Termica Lineare e Giochi",
-            "description": "Calcola l'allungamento termico degli alberi e i giunti di dilatazione sotto forti escursioni termiche."
-        },
-        "cable-sizing": {
-            "title": "Dimensionamento e Portata Cavi",
-            "description": "Determina la sezione ottimale del cavo in base al carico e alla caduta di tensione massima ammessa."
-        },
-        "pump-flow": {
-            "title": "Curve Caratteristiche Pompe Centrifughe",
-            "description": "Analizza curve di prestazione, potenza idraulica (kW/CV) e prevalenza manometrica totale (TDH)."
+        "oee-calculator": {
+            "title": "Analizzatore OEE e Rendimento Impianti",
+            "description": "Monitoraggio dell'efficienza con disponibilità, prestazioni e qualità."
         }
     },
     "premiumFeature": {

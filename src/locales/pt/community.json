@@ -211,6 +211,15 @@
         "lockSuccessTitle": "Discussão bloqueada",
         "lockSuccessDescription": "Este tópico está agora bloqueado. Utilizadores padrão não podem responder.",
         "unlockSuccessTitle": "Discussão desbloqueada",
-        "unlockSuccessDescription": "Este tópico está agora aberto para novas respostas."
+        "unlockSuccessDescription": "Este tópico está agora aberto para novas respostas.",
+        "reportToast": {
+            "errorTitle": "Erro",
+            "loginError": "Você precisa estar conectado para denunciar conteúdo.",
+            "successTitle": "Denúncia enviada",
+            "successDescription": "Obrigado. Nossa equipe de moderação irá analisar.",
+            "errorDescription": "Falha ao enviar denúncia."
+        },
+        "likeError": "Falha ao atualizar curtida.",
+        "likeSuccess": "Curtido"
     }
 }

@@ -179,16 +179,18 @@ export function useTranslation(namespace: string) {
             translation = keyParts.reduce((obj, part) => obj && obj[part], translations.fallback);
         }
 
-        const finalTranslation = translation || `${namespace}.${key}`;
-
-        if (options && typeof finalTranslation === 'string') {
-            return Object.entries(options).reduce((acc, [optKey, value]) => {
-                return acc.replace(`{{${optKey}}}`, String(value));
-            }, finalTranslation);
+        if (translation === undefined) {
+            return undefined;
         }
 
-        return finalTranslation;
-    }, [namespace, translations, isLoading]);
+        if (options && typeof translation === 'string') {
+            return Object.entries(options).reduce((acc, [optKey, value]) => {
+                return acc.replace(new RegExp(`{{${optKey}}}`, 'g'), String(value));
+            }, translation);
+        }
+
+        return translation;
+    }, [translations, isLoading]);
 
     return { t, lang: lang, isLoading: isLoading || isInitialLoading };
 }

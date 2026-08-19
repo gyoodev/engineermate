@@ -253,8 +253,8 @@
         },
         "saveChanges": "保存修改",
         "toast": {
-            "successTitle": "设置已保存",
-            "successDescription": "全局配置已成功生效。",
+            "successTitle": "系统配置已保存",
+            "successDescription": "平台基础设置、PayPal 网关与邮件服务器配置已成功更新。",
             "errorTitle": "保存配置失败",
             "errorDescription": "发生意外错误，无法写入设置。"
         },
@@ -365,9 +365,9 @@
         "issueWarning": "下发处分警告",
         "issueWarningTo": "向 {{name}} 下发警告",
         "issueWarningDescription": "此操作将在该用户的违规档案中记录一次正式警告。",
-        "warningReason": "处分事由",
-        "warningReasonPlaceholder": "请详细描述下发此警告的事由说明...",
-        "submitWarning": "提交警告处分",
+        "warningReason": "警告原因 / 违规说明",
+        "warningReasonPlaceholder": "请详细说明该用户违反的社区规范...",
+        "submitWarning": "确认并下发警告",
         "setRoleUser": "设为普通用户",
         "setRoleModerator": "设为认证版主",
         "setRoleAdmin": "设为系统管理员",
@@ -379,7 +379,8 @@
             "warningSuccessDescription": "已为用户 {{name}} 记录了违规警告。",
             "warningErrorTitle": "下发警告失败"
         },
-        "subtitle": "编辑用户档案信息、配置系统角色、管理 Mate+ 会员订阅并监控账户健康状态。"
+        "subtitle": "编辑用户档案信息、配置系统角色、管理 Mate+ 会员订阅并监控账户健康状态。",
+        "userWarnings": "用户警告记录"
     },
     "payments": {
         "title": "财务流水与支付记录",

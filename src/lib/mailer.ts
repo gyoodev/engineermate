@@ -37,11 +37,12 @@ export async function getSmtpConfig(): Promise<SmtpConfig | null> {
 }
 
 export function createTransporter(config: SmtpConfig) {
-  const host = config.smtpHost;
-  const port = config.smtpPort || 587;
+  const host = (config.smtpHost || '').trim();
+  const port = Number(config.smtpPort) || 587;
   const secure = config.smtpSecure ?? (port === 465);
-  const user = config.smtpUser;
-  const pass = config.smtpPass;
+  const user = (config.smtpUser || '').trim();
+  // Strip any accidental spaces from password (especially 16-character Google App Passwords)
+  const pass = (config.smtpPass || '').trim().replace(/\s+/g, '');
 
   if (!host || !user || !pass) {
     throw new Error('SMTP credentials incomplete. Host, username, and password are required.');
@@ -59,6 +60,20 @@ export function createTransporter(config: SmtpConfig) {
       rejectUnauthorized: false,
     },
   });
+}
+
+export function parseSmtpError(error: any): string {
+  const msg = error?.message || String(error);
+
+  if (msg.includes('535') || msg.includes('5.7.8') || msg.includes('BadCredentials') || msg.includes('Username and Password not accepted')) {
+    return 'Gmail / Google Authentication Failed (535 5.7.8): Google requires a 16-character App Password (not your standard Google account password). Go to https://myaccount.google.com/apppasswords with 2-Step Verification enabled, create an App Password named "EngineerMate", and paste the 16-character code into the SMTP Password field.';
+  }
+
+  if (msg.includes('ECONNREFUSED') || msg.includes('ETIMEDOUT')) {
+    return `Connection to ${error.address || 'SMTP server'} timed out or was refused. Please verify your SMTP Host and Port (use Port 587 for TLS or Port 465 for SSL).`;
+  }
+
+  return msg;
 }
 
 export function generateContactReplyHtml({

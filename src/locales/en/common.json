@@ -43,7 +43,8 @@
         "signIn": "Sign In",
         "getStarted": "Get Started",
         "mobileNav": "Mobile Navigation",
-        "platformSubtitle": "Industrial Engineering Platform"
+        "platformSubtitle": "Industrial Engineering Platform",
+        "selectLanguage": "Select Language"
     },
     "logoutToast": {
         "title": "Logged Out",

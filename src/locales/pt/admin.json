@@ -253,8 +253,8 @@
         },
         "saveChanges": "Guardar Alterações",
         "toast": {
-            "successTitle": "Definições Guardadas",
-            "successDescription": "As alterações foram aplicadas com sucesso.",
+            "successTitle": "Configurações salvas",
+            "successDescription": "Configuração da plataforma, PayPal e e-mail atualizada com sucesso.",
             "errorTitle": "Erro ao Guardar Definições",
             "errorDescription": "Ocorreu um erro inesperado."
         },
@@ -365,9 +365,9 @@
         "issueWarning": "Emitir Aviso",
         "issueWarningTo": "Emitir Aviso a {{name}}",
         "issueWarningDescription": "Adiciona um aviso formal ao registo do utilizador.",
-        "warningReason": "Motivo do Aviso",
-        "warningReasonPlaceholder": "Descreva o motivo do aviso...",
-        "submitWarning": "Enviar Aviso",
+        "warningReason": "Motivo do aviso",
+        "warningReasonPlaceholder": "Explique a violação das diretrizes...",
+        "submitWarning": "Confirmar e emitir aviso",
         "setRoleUser": "Atribuir Função Utilizador",
         "setRoleModerator": "Atribuir Função Moderador",
         "setRoleAdmin": "Atribuir Função Admin",
@@ -379,7 +379,8 @@
             "warningSuccessDescription": "Foi registado um aviso para {{name}}.",
             "warningErrorTitle": "Erro ao Registar Aviso"
         },
-        "subtitle": "Edite dados de perfil, configure funções do sistema e gerencie assinaturas Mate+."
+        "subtitle": "Edite dados de perfil, configure funções do sistema e gerencie assinaturas Mate+.",
+        "userWarnings": "Avisos do usuário"
     },
     "payments": {
         "title": "Histórico de Pagamentos",

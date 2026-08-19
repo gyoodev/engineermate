@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createTransporter, getSmtpConfig, SmtpConfig } from '@/lib/mailer';
+import { createTransporter, getSmtpConfig, SmtpConfig, parseSmtpError } from '@/lib/mailer';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -60,10 +60,11 @@ export async function POST(req: NextRequest) {
     });
   } catch (error: any) {
     console.error('[SMTP Test Error]:', error);
+    const parsedError = parseSmtpError(error);
     return NextResponse.json(
       {
         success: false,
-        error: error.message || 'Failed to connect to SMTP server. Please verify your credentials and port.',
+        error: parsedError,
       },
       { status: 500 }
     );

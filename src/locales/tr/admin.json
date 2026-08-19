@@ -254,7 +254,7 @@
         "saveChanges": "Değişiklikleri Kaydet",
         "toast": {
             "successTitle": "Ayarlar Kaydedildi",
-            "successDescription": "Değişiklikleriniz başarıyla uygulandı.",
+            "successDescription": "Platform, PayPal ve Posta yapılandırması başarıyla güncellendi.",
             "errorTitle": "Ayarlar Kaydedilemedi",
             "errorDescription": "Beklenmeyen bir hata oluştu."
         },
@@ -366,8 +366,8 @@
         "issueWarningTo": "{{name}} için Uyarı Ver",
         "issueWarningDescription": "Kullanıcının siciline resmi bir uyarı ekler.",
         "warningReason": "Uyarı Nedeni",
-        "warningReasonPlaceholder": "Uyarı nedenini açıklayın...",
-        "submitWarning": "Uyarıyı Gönder",
+        "warningReasonPlaceholder": "Kural ihlalini açıklayın...",
+        "submitWarning": "Uyarıyı Onayla ve Gönder",
         "setRoleUser": "Rolü Kullanıcı Yap",
         "setRoleModerator": "Rolü Moderatör Yap",
         "setRoleAdmin": "Rolü Admin Yap",
@@ -379,7 +379,8 @@
             "warningSuccessDescription": "{{name}} için uyarı kaydedildi.",
             "warningErrorTitle": "Uyarı Verilemedi"
         },
-        "subtitle": "Profil verilerini düzenleyin, sistem rollerini yapılandırın ve Mate+ aboneliklerini yönetin."
+        "subtitle": "Profil verilerini düzenleyin, sistem rollerini yapılandırın ve Mate+ aboneliklerini yönetin.",
+        "userWarnings": "Kullanıcı Uyarıları"
     },
     "payments": {
         "title": "Ödeme Geçmişi",

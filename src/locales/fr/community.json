@@ -211,6 +211,15 @@
         "lockSuccessTitle": "Discussion verrouillée",
         "lockSuccessDescription": "Ce fil est désormais verrouillé. Les utilisateurs réguliers ne peuvent pas répondre.",
         "unlockSuccessTitle": "Discussion déverrouillée",
-        "unlockSuccessDescription": "Ce fil est maintenant ouvert aux nouvelles réponses."
+        "unlockSuccessDescription": "Ce fil est maintenant ouvert aux nouvelles réponses.",
+        "reportToast": {
+            "errorTitle": "Erreur",
+            "loginError": "Vous devez être connecté pour signaler un contenu.",
+            "successTitle": "Signalement envoyé",
+            "successDescription": "Merci. Notre équipe de modération va examiner ce signalement.",
+            "errorDescription": "Impossible d'envoyer le signalement."
+        },
+        "likeError": "Échec de la mise à jour du like.",
+        "likeSuccess": "J'aime"
     }
 }

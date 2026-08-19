@@ -8,146 +8,62 @@
     "unlockedBadge": "解放済み",
     "lockedBadge": "Mate+ 限定",
     "launchTool": "ツールを起動",
-    "upgradeToUnlock": "アップグレードして解放",
+    "upgradeToUnlock": "Mate+ でロック解除",
     "categories": {
-        "all": "すべてのツール",
-        "ai": "AI＆診断",
-        "mechanical": "機械工学",
+        "all": "全ツール (12)",
+        "ai": "AI診断",
         "electrical": "電気工学",
-        "fluid": "油圧＆流体"
+        "mechanical": "機械工学",
+        "fluid": "流体・油圧"
     },
     "tools": {
-        "ai-copilot": {
-            "title": "AI 産業設備故障診断コパイロット",
-            "description": "複合物理テレメトリ解析、故障モード確率判定、危険度評価および自動復旧SOP手順の提示。"
-        },
-        "hydraulic-simulator": {
-            "title": "油圧＆管路流体ダイナミクスシミュレータ",
-            "description": "Darcy-Weisbach摩擦ソルバー、レイノルズ数領域判定、管路圧力損失およびポンプ動力選定。"
+        "hydraulics-flow": {
+            "title": "ダルシー・ワイスバッハ流体・油圧計算シミュレーター",
+            "description": "加圧流体配管網、層流/乱流遷移、レイノルズ数、圧力損失をシミュレートします。"
         },
         "predictive-maintenance": {
-            "title": "予知保全＆故障予測分析",
-            "description": "機械学習を活用してセンサー時系列データを解析し、最適な保全時期を予測します。"
+            "title": "予知保全・故障予測AIアナライザー",
+            "description": "機械学習を用いて稼働センサーデータを解析し、最適な保全時期を予測します。"
         },
         "part-recognizer": {
-            "title": "AI 部品画像認識＆仕様判読",
-            "description": "機械部品の写真をアップロードし、メーカー仕様、材質、用途を自動分類します。",
-            "premiumFeature": {
-                "title": "これは Mate+ プレミアム限定機能です",
-                "description": "このツールは Mate+ 会員限定です。",
-                "upgradeButton": "Mate+ にアップグレード"
-            },
-            "input": {
-                "imageLabel": "部品写真",
-                "uploadInstruction": "クリックして選択、または画像をドラッグ＆ドロップしてください。",
-                "descriptionLabel": "補足情報（任意）",
-                "descriptionPlaceholder": "例：'異音が発生している減速機部品' または '2005年製ラインのベアリング'",
-                "recognizeButton": "AI 認識を実行",
-                "recognizingButton": "AI 解析中..."
-            },
-            "results": {
-                "title": "解析結果",
-                "loading": "ビジョンAIモデルで画像を解析中...",
-                "errorTitle": "認識に失敗しました",
-                "partName": "部品名称 / 型式",
-                "materials": "推定材質",
-                "description": "説明＆主な用途",
-                "manufacturerUrl": "メーカー公式サイト",
-                "visitManufacturer": "メーカーサイトへ",
-                "productUrl": "データシート URL",
-                "viewProductPage": "製品ページを見る",
-                "noResults": "解析結果がありません。画像をアップロードして「AI 認識を実行」をクリックしてください。"
-            },
-            "toast": {
-                "noImage": {
-                    "title": "画像が選択されていません",
-                    "description": "認識を実行する前に部品写真をアップロードしてください。"
-                },
-                "error": {
-                    "title": "認識エラー",
-                    "description": "部品認識中に予期しないエラーが発生しました。"
-                }
-            }
-        },
-        "barcode-scanner": {
-            "title": "部品バーコード＆QRコードスキャナー",
-            "description": "バーコードをスキャンして、メーカー仕様、データシート、材質データを即座に取得します。",
-            "premiumFeature": {
-                "title": "これは Mate+ プレミアム限定機能です",
-                "description": "このツールは Mate+ 会員限定です。",
-                "upgradeButton": "Mate+ にアップグレード"
-            },
-            "toast": {
-                "cameraError": {
-                    "title": "カメラアクセスが拒否されました",
-                    "description": "ブラウザ設定でカメラのアクセス許可を有効にしてください。"
-                },
-                "scanSuccess": {
-                    "title": "部品を特定しました",
-                    "description": "部品ID：{{partId}} の情報を取得しました。"
-                }
-            },
-            "scanner": {
-                "title": "スキャナー",
-                "liveScanTab": "リアルタイムカメラ",
-                "uploadTab": "画像アップロード",
-                "requestingPermission": "カメラ許可をリクエスト中...",
-                "permissionDenied": "カメラアクセスが拒否されました。ブラウザ設定から許可してください。",
-                "scanningButton": "スキャン中...",
-                "scanButton": "コードをスキャン",
-                "uploadInstruction": "バーコード画像をアップロードするにはクリックしてください。",
-                "chooseImageButton": "画像を選択",
-                "rescanButton": "再スキャン"
-            },
-            "results": {
-                "title": "スキャン結果",
-                "partId": "部品型番 / ID",
-                "manufacturer": "メーカー",
-                "materialInfo": "材質・仕様情報",
-                "description": "説明",
-                "scanning": "部品データベースを検索中...",
-                "noScan": "スキャン結果はまだありません。"
-            }
+            "title": "AI 機械部品・コンポーネント画像認識",
+            "description": "部品の写真をアップロードして、型番スペックや材質を自動識別します。"
         },
         "vibration-analysis": {
-            "title": "ISO 10816 振動シビアリティ診断機",
-            "description": "モーター、ポンプ、ファンの振動速度（RMS mm/s）を ISO 評価基準に基づいて判定します。"
+            "title": "ISO 10816 振動シビアリティ診断器",
+            "description": "振動速度実効値 (RMS mm/s) をISO基準のアラーム閾値に分類・評価します。"
         },
         "shaft-alignment": {
-            "title": "精密軸芯出し＆シム調整ソルバー",
-            "description": "カップリング軸のダイヤルゲージ（ラジアル・アキシャル）測定値からシム調整厚を計算します。"
+            "title": "レーザー軸心出し・シム調整計算機",
+            "description": "回転機械の芯出しにおけるフロント/リア脚のシム調整量を自動計算します。"
         },
-        "harmonic-distortion": {
-            "title": "IEEE 519 総合高調波歪率 (THD) 計算",
-            "description": "高調波スペクトルから電圧および電流の総合高調波歪率（THD-V / THD-I）を算出します。"
+        "thermal-imaging": {
+            "title": "AI サーモグラフィ熱画像診断",
+            "description": "電気盤のホットスポット、端子緩み、三相不平衡を自動検出・レポート化します。"
         },
-        "cable-thermal-derating": {
-            "title": "IEC 60364 ケーブル熱補正マトリクス",
-            "description": "周囲温度や多条敷設による低減係数を考慮し、電線の実効許容電流をシミュレーションします。"
+        "harmonics-analyzer": {
+            "title": "THD 高調波歪み＆電力品質アナライザー",
+            "description": "IEEE 519基準の高調波歪み、力率改善、フィルタ容量を計算します。"
+        },
+        "motor-diagnostics": {
+            "title": "三相誘導電動機 状態診断ツール",
+            "description": "定格トルク、拘束始動電流、すべり率、巻線絶縁寿命を解析します。"
         },
         "bearing-life": {
-            "title": "ISO 281 ベアリング定格寿命計算 (L10h)",
-            "description": "動定格荷重と運転回転数から、玉軸受およびころ軸受の基本定格寿命を算出します。"
+            "title": "ISO 281 軸受 L10h 寿命予測計算機",
+            "description": "基本動定格荷重、回転疲労、潤滑粘度補正係数、MTBFを計算します。"
         },
-        "belt-pulley-speed": {
-            "title": "プーリー＆ベルト伝動特性計算",
-            "description": "従動回転数、軸間距離、ベルト周速、およびトルク伝達比を算出します。"
+        "compressed-air": {
+            "title": "圧縮空気エアー漏れ・省エネ診断",
+            "description": "エア漏れによる損失流量(CFM)、年間電気代損失、圧損を定量化します。"
         },
-        "power-factor": {
-            "title": "力率改善＆進相コンデンサ選定 (cos φ)",
-            "description": "目標力率を達成するために必要なコンデンサ容量（kVAR）を計算し、電気料金の力率割引を最大化します。"
+        "steam-properties": {
+            "title": "IAPWS-IF97 蒸気表・比エンタルピー計算機",
+            "description": "飽和蒸気・過熱蒸気の熱力学物性、比体積、ボイラー効率を計算します。"
         },
-        "thermal-expansion": {
-            "title": "熱膨張伸び量＆クリアランス計算",
-            "description": "高温環境下におけるシャフトの熱伸長および配管エキスパンションループの必要量を計算します。"
-        },
-        "cable-sizing": {
-            "title": "動力ケーブル選定＆許容電流計算",
-            "description": "負荷電流と許容電圧降下率に基づき、最適な導体サイズ（sq）を決定します。"
-        },
-        "pump-flow": {
-            "title": "遠心ポンプ運転特性カーブ解析",
-            "description": "ポンプ性能曲線、水力動力（kW/PS）、全揚程（TDH）を総合的に解析します。"
+        "oee-calculator": {
+            "title": "OEE 総合設備効率＆TPMアナライザー",
+            "description": "稼働率・性能稼働率・良品率から生産設備の総合効率を算出します。"
         }
     },
     "premiumFeature": {

@@ -211,6 +211,15 @@
         "lockSuccessTitle": "Tartışma Kilitlendi",
         "lockSuccessDescription": "Bu konu artık kilitli. Normal kullanıcılar yanıt yazamaz.",
         "unlockSuccessTitle": "Tartışmanın Kilidi Açıldı",
-        "unlockSuccessDescription": "Bu konu artık yeni yanıtlar için açıktır."
+        "unlockSuccessDescription": "Bu konu artık yeni yanıtlar için açıktır.",
+        "reportToast": {
+            "errorTitle": "Hata",
+            "loginError": "İçeriği bildirmek için giriş yapmalısınız.",
+            "successTitle": "Bildirim Gönderildi",
+            "successDescription": "Teşekkürler. Moderasyon ekibimiz bu bildirimi inceleyecektir.",
+            "errorDescription": "Bildirim gönderilemedi. Lütfen tekrar deneyin."
+        },
+        "likeError": "Beğeni durumu güncellenemedi.",
+        "likeSuccess": "Beğenildi"
     }
 }

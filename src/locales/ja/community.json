@@ -211,6 +211,15 @@
         "lockSuccessTitle": "ディスカッションをロックしました",
         "lockSuccessDescription": "このスレッドはロックされました。一般ユーザーは返信できません。",
         "unlockSuccessTitle": "ディスカッションのロックを解除しました",
-        "unlockSuccessDescription": "このスレッドへの新しい返信が再開されました。"
+        "unlockSuccessDescription": "このスレッドへの新しい返信が再開されました。",
+        "reportToast": {
+            "errorTitle": "エラー",
+            "loginError": "通報するにはログインが必要です。",
+            "successTitle": "通報を送信しました",
+            "successDescription": "ありがとうございます。管理チームが確認します。",
+            "errorDescription": "通報の送信に失敗しました。"
+        },
+        "likeError": "いいねの更新に失敗しました。",
+        "likeSuccess": "いいね済み"
     }
 }

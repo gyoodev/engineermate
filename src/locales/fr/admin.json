@@ -253,8 +253,8 @@
         },
         "saveChanges": "Enregistrer les Modifications",
         "toast": {
-            "successTitle": "Paramètres Enregistrés",
-            "successDescription": "Les modifications ont été enregistrées avec succès.",
+            "successTitle": "Paramètres enregistrés",
+            "successDescription": "La configuration de la plateforme, de PayPal et de la messagerie a été mise à jour.",
             "errorTitle": "Erreur d'Enregistrement",
             "errorDescription": "Impossible d'enregistrer les paramètres."
         },
@@ -365,9 +365,9 @@
         "issueWarning": "Émettre un Avertissement",
         "issueWarningTo": "Avertissement pour {{name}}",
         "issueWarningDescription": "Ajoute un avertissement disciplinaire au compte.",
-        "warningReason": "Motif de l'Avertissement",
-        "warningReasonPlaceholder": "Précisez le motif de l'avertissement...",
-        "submitWarning": "Envoyer l'Avertissement",
+        "warningReason": "Motif de l'avertissement",
+        "warningReasonPlaceholder": "Expliquez l'infraction commise...",
+        "submitWarning": "Confirmer et émettre l'avertissement",
         "setRoleUser": "Attribuer Rôle Utilisateur",
         "setRoleModerator": "Attribuer Rôle Modérateur",
         "setRoleAdmin": "Attribuer Rôle Administrateur",
@@ -379,7 +379,8 @@
             "warningSuccessDescription": "Un avertissement a été notifié à {{name}}.",
             "warningErrorTitle": "Échec d'Envoi de l'Avertissement"
         },
-        "subtitle": "Modifiez les profils, configurez les rôles et gérez les abonnements Mate+."
+        "subtitle": "Modifiez les profils, configurez les rôles et gérez les abonnements Mate+.",
+        "userWarnings": "Avertissements de l'utilisateur"
     },
     "payments": {
         "title": "Historique des Paiements",

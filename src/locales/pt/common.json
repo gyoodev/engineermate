@@ -43,7 +43,8 @@
         "signIn": "Entrar",
         "getStarted": "Começar",
         "mobileNav": "Navegação Móvel",
-        "platformSubtitle": "Plataforma de Engenharia Industrial"
+        "platformSubtitle": "Plataforma de Engenharia Industrial",
+        "selectLanguage": "Selecionar idioma"
     },
     "logoutToast": {
         "title": "Sessão Encerrada",

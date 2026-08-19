@@ -43,7 +43,8 @@
         "signIn": "Anmelden",
         "getStarted": "Jetzt starten",
         "mobileNav": "Mobile Navigation",
-        "platformSubtitle": "Plattform für Industrie-Ingenieure"
+        "platformSubtitle": "Plattform für Industrie-Ingenieure",
+        "selectLanguage": "Sprache auswählen"
     },
     "logoutToast": {
         "title": "Abgemeldet",

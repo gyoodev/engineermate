@@ -43,7 +43,8 @@
         "signIn": "ログイン",
         "getStarted": "今すぐ始める",
         "mobileNav": "モバイルメニュー",
-        "platformSubtitle": "産業エンジニアリング統合プラットフォーム"
+        "platformSubtitle": "産業エンジニアリング統合プラットフォーム",
+        "selectLanguage": "言語を選択"
     },
     "logoutToast": {
         "title": "ログアウトしました",

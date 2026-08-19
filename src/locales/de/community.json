@@ -211,6 +211,15 @@
         "lockSuccessTitle": "Diskussion gesperrt",
         "lockSuccessDescription": "Dieser Thread ist nun gesperrt. Reguläre Benutzer können nicht antworten.",
         "unlockSuccessTitle": "Diskussion entsperrt",
-        "unlockSuccessDescription": "Dieser Thread ist wieder für neue Antworten geöffnet."
+        "unlockSuccessDescription": "Dieser Thread ist wieder für neue Antworten geöffnet.",
+        "reportToast": {
+            "errorTitle": "Fehler",
+            "loginError": "Sie müssen angemeldet sein, um Inhalte zu melden.",
+            "successTitle": "Meldung gesendet",
+            "successDescription": "Vielen Dank. Unser Moderationsteam wird dies überprüfen.",
+            "errorDescription": "Meldung konnte nicht übermittelt werden."
+        },
+        "likeError": "Gefällt-mir-Status konnte nicht aktualisiert werden.",
+        "likeSuccess": "Gefällt mir"
     }
 }

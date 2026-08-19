@@ -7,147 +7,63 @@
     "searchPlaceholder": "Tools, Simulatoren, ISO-Standards durchsuchen...",
     "unlockedBadge": "Freigeschaltet",
     "lockedBadge": "Mate+ Premium",
-    "launchTool": "Tool starten",
-    "upgradeToUnlock": "Upgrade zum Freischalten",
+    "launchTool": "Solver starten",
+    "upgradeToUnlock": "Freischalten mit Mate+",
     "categories": {
-        "all": "Alle Tools",
-        "ai": "KI & Diagnostik",
-        "mechanical": "Mechanik",
+        "all": "Alle Werkzeuge (12)",
+        "ai": "KI-Diagnostik",
         "electrical": "Elektrotechnik",
+        "mechanical": "Mechanik",
         "fluid": "Hydraulik & Fluide"
     },
     "tools": {
-        "ai-copilot": {
-            "title": "KI-Diagnose-Copilot",
-            "description": "Mehrdimensionale Fehlerursachenanalyse, Kritikalitätsbewertung und automatisierte Reparatur-SOPs."
-        },
-        "hydraulic-simulator": {
-            "title": "Hydraulik- & Rohrströmungs-Simulator",
-            "description": "Darcy-Weisbach-Reibungslöser, Reynolds-Dynamik, Druckverlust und Pumpenleistungsauslegung in Echtzeit."
+        "hydraulics-flow": {
+            "title": "Hydraulik & Darcy-Weisbach Strömungsrechner",
+            "description": "Modellierung hydraulischer Rohrnetze, Reynolds-Zahlen und Druckverluste von Pumpen."
         },
         "predictive-maintenance": {
             "title": "Vorausschauende Fehleranalyse",
-            "description": "Nutzen Sie Machine Learning zur Analyse von Sensorzeitreihen und zur Vorhersage von Wartungsfenstern."
+            "description": "Maschinelles Lernen zur Sensordatenanalyse und Vorhersage von Wartungsintervallen."
         },
         "part-recognizer": {
-            "title": "KI-Bauteil- & Komponenten-Erkennung",
-            "description": "Laden Sie Fotos von Maschinenteilen hoch, um Herstellerspezifikationen und Werkstoffklassen automatisch zu identifizieren.",
-            "premiumFeature": {
-                "title": "Dies ist ein Mate+ Premium-Feature",
-                "description": "Dieses Tool steht exklusiv Mate+ Abonnenten zur Verfügung.",
-                "upgradeButton": "Auf Mate+ upgraden"
-            },
-            "input": {
-                "imageLabel": "Bauteilfoto",
-                "uploadInstruction": "Klicken oder Bild per Drag & Drop ablegen.",
-                "descriptionLabel": "Zusätzliche Hinweise (Optional)",
-                "descriptionPlaceholder": "z. B. 'Dieses Teil erzeugt ein Klappern' oder 'Aus Förderband Modell 2005'",
-                "recognizeButton": "Bauteil erkennen",
-                "recognizingButton": "Erkennung läuft..."
-            },
-            "results": {
-                "title": "Erkennungsergebnis",
-                "loading": "Bild wird mit Vision-ML analysiert...",
-                "errorTitle": "Erkennung fehlgeschlagen",
-                "partName": "Bauteilbezeichnung / Modell",
-                "materials": "Wahrscheinliche Werkstoffe",
-                "description": "Beschreibung & Anwendung",
-                "manufacturerUrl": "Hersteller-Website",
-                "visitManufacturer": "Hersteller besuchen",
-                "productUrl": "Produktdatenblatt-URL",
-                "viewProductPage": "Produktseite ansehen",
-                "noResults": "Noch keine Ergebnisse. Laden Sie ein Bild hoch und klicken Sie auf 'Bauteil erkennen'."
-            },
-            "toast": {
-                "noImage": {
-                    "title": "Kein Bild ausgewählt",
-                    "description": "Bitte laden Sie vor dem Start ein Foto hoch."
-                },
-                "error": {
-                    "title": "Erkennung fehlgeschlagen",
-                    "description": "Bei der Bauteilerkennung ist ein unerwarteter Fehler aufgetreten."
-                }
-            }
-        },
-        "barcode-scanner": {
-            "title": "Bauteil-Barcode & QR-Scanner",
-            "description": "Rufen Sie Herstellerdaten, Datenblätter und Materialeigenschaften durch Scannen von Barcodes sofort ab.",
-            "premiumFeature": {
-                "title": "Dies ist ein Mate+ Premium-Feature",
-                "description": "Dieses Tool steht exklusiv Mate+ Abonnenten zur Verfügung.",
-                "upgradeButton": "Auf Mate+ upgraden"
-            },
-            "toast": {
-                "cameraError": {
-                    "title": "Kamerazugriff verweigert",
-                    "description": "Bitte erlauben Sie den Zugriff in Ihren Browsereinstellungen."
-                },
-                "scanSuccess": {
-                    "title": "Bauteil identifiziert",
-                    "description": "Informationen für Teile-ID: {{partId}} gefunden."
-                }
-            },
-            "scanner": {
-                "title": "Scanner",
-                "liveScanTab": "Live-Kamera",
-                "uploadTab": "Bild hochladen",
-                "requestingPermission": "Kameraberechtigung wird angefordert...",
-                "permissionDenied": "Kamerazugriff verweigert. Bitte im Browser aktivieren.",
-                "scanningButton": "Scan läuft...",
-                "scanButton": "Barcode scannen",
-                "uploadInstruction": "Klicken Sie, um ein Barcode-Bild hochzuladen.",
-                "chooseImageButton": "Bild auswählen",
-                "rescanButton": "Erneut scannen"
-            },
-            "results": {
-                "title": "Scan-Ergebnis",
-                "partId": "Teile-ID",
-                "manufacturer": "Hersteller",
-                "materialInfo": "Materialinformationen",
-                "description": "Beschreibung",
-                "scanning": "Bauteildatenbank wird durchsucht...",
-                "noScan": "Noch keine Scan-Ergebnisse."
-            }
+            "title": "KI-Bauteilerkennung",
+            "description": "Fotobasierte Klassifizierung von Maschinenteilen und Herstellerspezifikationen."
         },
         "vibration-analysis": {
             "title": "ISO 10816 Schwingungsanalyse",
-            "description": "Klassifizieren Sie Schwinggeschwindigkeiten (RMS mm/s) nach ISO-Alarmgrenzen für Motoren, Pumpen und Lüfter."
+            "description": "Klassifizierung der Schwinggeschwindigkeit nach ISO-Grenzwerten für Motoren und Pumpen."
         },
         "shaft-alignment": {
-            "title": "Präzisions-Wellenausrichtungs-Rechner",
-            "description": "Berechnen Sie Passplattenkorrekturen (Rim & Face) für gekoppelte Wellen zur Vermeidung von Lagerschäden."
+            "title": "Laser-Wellenausrichtung",
+            "description": "Berechnung von Passplatten-Korrekturen für Wellen- und Kupplungsausrichtungen."
         },
-        "harmonic-distortion": {
-            "title": "IEEE 519 Oberschwingungsgehalt (THD)",
-            "description": "Berechnen Sie den THD-V und THD-I aus dem harmonischen Frequenzspektrum."
+        "thermal-imaging": {
+            "title": "KI-Thermografie-Prüfung",
+            "description": "Erkennung elektrischer Hotspots, Phasenungleichgewichte und thermischer Anomalien."
         },
-        "cable-thermal-derating": {
-            "title": "IEC 60364 Thermische Kabelabminderung",
-            "description": "Simulieren Sie Kabelstrombelastbarkeiten unter Berücksichtigung von Umgebungswärme und Häufung."
+        "harmonics-analyzer": {
+            "title": "THD & Oberschwingungsanalyse",
+            "description": "Bewertung von Netzrückwirkungen nach IEEE 519 und Dimensionierung von Filteranlagen."
+        },
+        "motor-diagnostics": {
+            "title": "Asynchronmotor-Zustandsanalyse",
+            "description": "Berechnung von Drehmoment, Anlaufströmen, Schlupf und Isolationslebensdauer."
         },
         "bearing-life": {
             "title": "ISO 281 Lagerlebensdauer (L10h)",
-            "description": "Schätzen Sie die nominelle Lebensdauer von Kugel- und Rollenlagern basierend auf dynamischer Last und Drehzahl."
+            "description": "Berechnung dynamischer Tragzahlen, Ermüdungslebensdauer und MTBF."
         },
-        "belt-pulley-speed": {
-            "title": "Riemen- & Riemenscheiben-Geschwindigkeit",
-            "description": "Berechnen Sie Abtriebs-Drehzahl, Achsabstand, Riemengeschwindigkeit und Drehmomentverhältnis."
+        "compressed-air": {
+            "title": "Druckluft-Energie- & Leckage-Audit",
+            "description": "Quantifizierung von Leckageverlusten und jährlichen Stromkosten."
         },
-        "power-factor": {
-            "title": "Leistungsfaktorkorrektur (cos φ)",
-            "description": "Ermitteln Sie die erforderliche Blindleistungskompensation (kVAR) zur Vermeidung von Blindarbeitskosten."
+        "steam-properties": {
+            "title": "IAPWS-IF97 Dampf- & Enthalpierechner",
+            "description": "Eigenschaften von Satt- und Heißdampf, spezifisches Volumen und Kesselwirkungsgrade."
         },
-        "thermal-expansion": {
-            "title": "Thermische Längenausdehnung & Spiel",
-            "description": "Berechnen Sie Wellenwachstum und Dehnungsausgleicher bei extremen Temperaturgradienten."
-        },
-        "cable-sizing": {
-            "title": "Kabelquerschnitt & Strombelastbarkeit",
-            "description": "Bestimmen Sie den optimalen Leiterquerschnitt unter Einhaltung des zulässigen Spannungsfalls."
-        },
-        "pump-flow": {
-            "title": "Kreiselpumpen-Betriebskurven",
-            "description": "Analysieren Sie Pumpenkennlinien, hydraulische Leistung (kW/PS) und Gesamtförderhöhe (TDH)."
+        "oee-calculator": {
+            "title": "OEE & Gesamtanlageneffektivität",
+            "description": "Benchmarking der Anlageneffektivität anhand von Verfügbarkeit, Leistung und Qualität."
         }
     },
     "premiumFeature": {

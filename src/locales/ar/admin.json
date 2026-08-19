@@ -254,7 +254,7 @@
         "saveChanges": "حفظ التغييرات",
         "toast": {
             "successTitle": "تم حفظ الإعدادات",
-            "successDescription": "تم تطبيق التغييرات بنجاح.",
+            "successDescription": "تم تحديث إعدادات المنصة و PayPal وخادم البريد بنجاح.",
             "errorTitle": "خطأ في الحفظ",
             "errorDescription": "تعذر حفظ الإعدادات."
         },
@@ -365,9 +365,9 @@
         "issueWarning": "إصدار إنذار",
         "issueWarningTo": "إصدار إنذار لـ {{name}}",
         "issueWarningDescription": "سيؤدي هذا إلى تسجيل إنذار رسمي في حساب المستخدم.",
-        "warningReason": "سبب الإنذار",
-        "warningReasonPlaceholder": "اكتب سبب الإنذار بالتفصيل...",
-        "submitWarning": "إرسال الإنذار",
+        "warningReason": "سبب التحذير",
+        "warningReasonPlaceholder": "اشرح سبب مخالفة القواعد...",
+        "submitWarning": "تأكيد وإصدار التحذير",
         "setRoleUser": "تعيين كرتبة مستخدم",
         "setRoleModerator": "تعيين كرتبة مشرف",
         "setRoleAdmin": "تعيين كرتبة مسؤول",
@@ -379,7 +379,8 @@
             "warningSuccessDescription": "تم تسجيل الإنذار بحق {{name}}.",
             "warningErrorTitle": "فشل إصدار الإنذار"
         },
-        "subtitle": "تعديل بيانات المستخدمين، وتهيئة الأدوار، وإدارة اشتراكات Mate+ ومتابعة الحسابات."
+        "subtitle": "تعديل بيانات المستخدمين، وتهيئة الأدوار، وإدارة اشتراكات Mate+ ومتابعة الحسابات.",
+        "userWarnings": "تحذيرات المستخدم"
     },
     "payments": {
         "title": "سجل المدفوعات",

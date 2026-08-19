@@ -8,146 +8,62 @@
     "unlockedBadge": "Açık",
     "lockedBadge": "Mate+ Premium",
     "launchTool": "Aracı Başlat",
-    "upgradeToUnlock": "Kilidi Açmak İçin Yükselt",
+    "upgradeToUnlock": "Mate+ ile Kilidi Aç",
     "categories": {
-        "all": "Tüm Araçlar",
-        "ai": "YZ ve Teşhis",
-        "mechanical": "Mekanik",
+        "all": "Tüm Araçlar (12)",
+        "ai": "Yapay Zeka Teşhisi",
         "electrical": "Elektrik",
-        "fluid": "Hidrolik ve Akışkanlar"
+        "mechanical": "Mekanik",
+        "fluid": "Akışkan ve Hidrolik"
     },
     "tools": {
-        "ai-copilot": {
-            "title": "YZ Mühendislik Arıza Teşhis Asistanı",
-            "description": "Çok parametreli makine arıza modu olasılık hesabı, kritiklik derecelendirmesi ve otomatik onarım SOP'leri."
-        },
-        "hydraulic-simulator": {
-            "title": "Hidrolik ve Boru Akış Dinamiği Simülatörü",
-            "description": "Gerçek zamanlı Darcy-Weisbach sürtünme çözücüsü, Reynolds rejimi, basınç kaybı ve pompa gücü boyutlandırma."
+        "hydraulics-flow": {
+            "title": "Darcy-Weisbach Hidrolik Simülatörü",
+            "description": "Basınçlı boru ağları, Reynolds sayıları ve pompa basma yüksekliği kayıpları."
         },
         "predictive-maintenance": {
             "title": "Kestirimci Arıza Analizi",
-            "description": "Sensör telemetrisini analiz etmek ve bakım aralıklarını tahmin etmek için makine öğreniminden yararlanın."
+            "description": "Sensör verilerini analiz ederek bakım aralıklarını tahmin eden yapay zeka."
         },
         "part-recognizer": {
-            "title": "YZ ile Parça ve Komponent Tanıma",
-            "description": "Üretici özelliklerini ve malzeme türlerini otomatik olarak belirlemek için makine parçalarının fotoğraflarını yükleyin.",
-            "premiumFeature": {
-                "title": "Bu bir Mate+ Premium Özelliğidir",
-                "description": "Bu araç sadece Mate+ abonelerine özeldir.",
-                "upgradeButton": "Mate+'a Yükselt"
-            },
-            "input": {
-                "imageLabel": "Parça Fotoğrafı",
-                "uploadInstruction": "Yüklemek için tıklayın veya bir resmi sürükleyip bırakın.",
-                "descriptionLabel": "Ek Notlar (İsteğe bağlı)",
-                "descriptionPlaceholder": "örn. 'Bu parça tıkırtı sesi çıkarıyor' veya '2005 model konveyörden'",
-                "recognizeButton": "Parçayı Tanı",
-                "recognizingButton": "Tanımlanıyor..."
-            },
-            "results": {
-                "title": "Tanıma Sonucu",
-                "loading": "Görüntü yapay zeka ile analiz ediliyor...",
-                "errorTitle": "Tanıma Başarısız",
-                "partName": "Parça Adı / Modeli",
-                "materials": "Olası Malzemeler",
-                "description": "Açıklama ve Uygulama Alanı",
-                "manufacturerUrl": "Üretici Web Sitesi",
-                "visitManufacturer": "Üreticiyi Ziyaret Et",
-                "productUrl": "Ürün Veri Sayfası URL",
-                "viewProductPage": "Ürün Sayfasını Görüntüle",
-                "noResults": "Henüz sonuç yok. Bir resim yükleyin ve 'Parçayı Tanı' butonuna tıklayın."
-            },
-            "toast": {
-                "noImage": {
-                    "title": "Resim Seçilmedi",
-                    "description": "Lütfen tanıma işleminden önce bir fotoğraf yükleyin."
-                },
-                "error": {
-                    "title": "Tanıma Başarısız",
-                    "description": "Parça tanıma sırasında beklenmeyen bir hata oluştu."
-                }
-            }
-        },
-        "barcode-scanner": {
-            "title": "Parça Barkod ve QR Kod Tarayıcı",
-            "description": "Barkodları tarayarak üretici ayrıntılarını, veri sayfalarını ve malzeme özelliklerini anında alın.",
-            "premiumFeature": {
-                "title": "Bu bir Mate+ Premium Özelliğidir",
-                "description": "Bu araç sadece Mate+ abonelerine özeldir.",
-                "upgradeButton": "Mate+'a Yükselt"
-            },
-            "toast": {
-                "cameraError": {
-                    "title": "Kamera Erişimi Reddedildi",
-                    "description": "Tarayıcıyı kullanmak için lütfen kamera izinlerini etkinleştirin."
-                },
-                "scanSuccess": {
-                    "title": "Parça Tanımlandı",
-                    "description": "Parça ID: {{partId}} için bilgi bulundu."
-                }
-            },
-            "scanner": {
-                "title": "Tarayıcı",
-                "liveScanTab": "Canlı Kamera",
-                "uploadTab": "Resim Yükle",
-                "requestingPermission": "Kamera izni isteniyor...",
-                "permissionDenied": "Kamera erişimi reddedildi. Canlı tarayıcıyı kullanmak için tarayıcı ayarlarından izin verin.",
-                "scanningButton": "Taranıyor...",
-                "scanButton": "Barkodu Tara",
-                "uploadInstruction": "Barkod resmi yüklemek için tıklayın.",
-                "chooseImageButton": "Resim Seç",
-                "rescanButton": "Yeniden Tara"
-            },
-            "results": {
-                "title": "Tarama Sonucu",
-                "partId": "Parça ID / Kod",
-                "manufacturer": "Üretici",
-                "materialInfo": "Malzeme Bilgisi",
-                "description": "Açıklama",
-                "scanning": "Parça veritabanı taranıyor...",
-                "noScan": "Henüz tarama sonucu yok."
-            }
+            "title": "Yapay Zeka Parça Tanıma",
+            "description": "Makine parçalarını fotoğraftan otomatik sınıflandıran görüntü işleme aracı."
         },
         "vibration-analysis": {
-            "title": "ISO 10816 Titreşim Şiddeti Analizörü",
-            "description": "Motorlar, pompalar ve fanlar için mekanik titreşim hızını (RMS mm/s) ISO alarm sınırlarına göre sınıflandırın."
+            "title": "ISO 10816 Titreşim Analizörü",
+            "description": "Titreşim hızını (RMS mm/s) ISO alarm eşiklerine göre değerlendirme."
         },
         "shaft-alignment": {
-            "title": "Hassas Şaft Hizalama ve Şim Çözücü",
-            "description": "Erken rulman aşınmasını önlemek için akuple edilmiş şaftlar için radyal ve eksenel şim düzeltmelerini hesaplayın."
+            "title": "Lazerli Şaft Hizalama",
+            "description": "Ayak şim düzeltmelerini ve kaplin hizalamasını hesaplama."
         },
-        "harmonic-distortion": {
-            "title": "IEEE 519 Toplam Harmonik Bozulma (THD)",
-            "description": "Gerilim ve akım harmonik spektrumundan THD-V ve THD-I değerlerini hesaplayın."
+        "thermal-imaging": {
+            "title": "Yapay Zeka Termal Muayene",
+            "description": "Sıcak noktaları, gevşek bağlantıları ve faz dengesizliklerini tespit etme."
         },
-        "cable-thermal-derating": {
-            "title": "IEC 60364 Termal Kablo Düzeltme Matrisi",
-            "description": "Ortam sıcaklığı ve kanal demetleme koşullarına göre kablo akım taşıma kapasitesini simüle edin."
+        "harmonics-analyzer": {
+            "title": "THD ve Harmonik Güç Analizörü",
+            "description": "IEEE 519 harmonik bozulma ve güç faktörü düzeltme hesaplamaları."
+        },
+        "motor-diagnostics": {
+            "title": "Asenkron Motor Sağlık Analizi",
+            "description": "Tam yük torku, kalkış akımı, kayma ve izolasyon ömrü hesaplama."
         },
         "bearing-life": {
             "title": "ISO 281 Rulman Ömrü Hesabı (L10h)",
-            "description": "Dinamik yük ve devir sayısına göre bilyalı ve makaralı rulmanlar için nominal yorulma ömrünü tahmin edin."
+            "description": "Dinamik yük katsayıları, yorulma ömrü ve MTBF tahmini."
         },
-        "belt-pulley-speed": {
-            "title": "Kasnak ve Kayış İletim Hızı",
-            "description": "Çıkış devrini, eksen mesafesini, hatve çizgisi hızını ve tork oranını çözün."
+        "compressed-air": {
+            "title": "Basınçlı Hava ve Kaçak Denetimi",
+            "description": "Kaçak debi kayıpları ve yıllık elektrik maliyeti hesaplama."
         },
-        "power-factor": {
-            "title": "Güç Faktörü Düzeltme ve Kompanzasyon",
-            "description": "cos φ değerini optimize etmek ve reaktif cezalardan kaçınmak için gerekli kVAR kondansatör gücünü hesaplayın."
+        "steam-properties": {
+            "title": "IAPWS-IF97 Buhar ve Entalpi Özellikleri",
+            "description": "Doymuş ve kızgın buhar özellikleri, entalpi ve kazan verimi."
         },
-        "thermal-expansion": {
-            "title": "Termal Doğrusal Genleşme ve Boşluk",
-            "description": "Farklı endüstriyel sıcaklık gradyanlarında şaft uzamasını ve genleşme döngüsü gereksinimlerini hesaplayın."
-        },
-        "cable-sizing": {
-            "title": "Kablo Boyutlandırma ve Akım Kapasitesi",
-            "description": "Çalışma yükü ve izin verilen gerilim düşümüne göre uygun iletken kesitini belirleyin."
-        },
-        "pump-flow": {
-            "title": "Santrifüj Pompa Çalışma Eğrileri",
-            "description": "Pompa performans eğrilerini, hidrolik güç çıkışını (kW/HP) ve toplam dinamik basma yüksekliğini (TDH) analiz edin."
+        "oee-calculator": {
+            "title": "OEE ve Toplam Ekipman Verimliliği",
+            "description": "Kullanılabilirlik, performans ve kalite parametreleriyle verimlilik analizi."
         }
     },
     "premiumFeature": {

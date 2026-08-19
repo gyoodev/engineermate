@@ -7,147 +7,63 @@
     "searchPlaceholder": "Pesquisar ferramentas, simuladores, normas ISO...",
     "unlockedBadge": "Desbloqueado",
     "lockedBadge": "Mate+ Premium",
-    "launchTool": "Abrir Ferramenta",
-    "upgradeToUnlock": "Atualizar para Desbloquear",
+    "launchTool": "Iniciar simulador",
+    "upgradeToUnlock": "Desbloquear com Mate+",
     "categories": {
-        "all": "Todas as Ferramentas",
-        "ai": "IA e Diagnóstico",
+        "all": "Todas as ferramentas (12)",
+        "ai": "Diagnóstico IA",
+        "electrical": "Elétrica",
         "mechanical": "Mecânica",
-        "electrical": "Eletrotécnica",
-        "fluid": "Hidráulica e Fluidos"
+        "fluid": "Fluidos e Hidráulica"
     },
     "tools": {
-        "ai-copilot": {
-            "title": "Copiloto de Diagnóstico Industrial IA",
-            "description": "Cálculo de probabilidades de modos de falha, índice de criticidade e procedimentos SOP automatizados."
-        },
-        "hydraulic-simulator": {
-            "title": "Simulador de Dinâmica de Fluidos em Tubagens",
-            "description": "Solucionador de atrito Darcy-Weisbach em tempo real, regime de Reynolds, perdas de carga e dimensionamento de bombas."
+        "hydraulics-flow": {
+            "title": "Simulador Hidráulico Darcy-Weisbach",
+            "description": "Modelagem de redes de tubulações sob pressão, regimes de Reynolds e perdas de carga."
         },
         "predictive-maintenance": {
             "title": "Análise Preditiva de Falhas",
-            "description": "Aplique Machine Learning na telemetria de sensores para prever janelas de manutenção com precisão."
+            "description": "Machine learning para prever janelas de manutenção preventiva."
         },
         "part-recognizer": {
-            "title": "Reconhecimento de Peças por Visão IA",
-            "description": "Carregue fotografias de componentes para identificar especificações de fabricantes e ligas metálicas.",
-            "premiumFeature": {
-                "title": "Esta é uma Funcionalidade Premium Mate+",
-                "description": "Esta ferramenta é exclusiva para subscritores Mate+.",
-                "upgradeButton": "Atualizar para Mate+"
-            },
-            "input": {
-                "imageLabel": "Fotografia do Componente",
-                "uploadInstruction": "Clique para carregar ou arraste uma imagem.",
-                "descriptionLabel": "Notas Adicionais (Opcional)",
-                "descriptionPlaceholder": "ex.: 'Esta peça produz ruído metálico' ou 'Do transportador mod. 2005'",
-                "recognizeButton": "Reconhecer Peça",
-                "recognizingButton": "A reconhecer..."
-            },
-            "results": {
-                "title": "Resultado do Reconhecimento",
-                "loading": "A analisar imagem com visão computacional...",
-                "errorTitle": "Falha no Reconhecimento",
-                "partName": "Designação / Modelo da Peça",
-                "materials": "Materiais Prováveis",
-                "description": "Descrição e Aplicação",
-                "manufacturerUrl": "Website do Fabricante",
-                "visitManufacturer": "Visitar Fabricante",
-                "productUrl": "Ficha Técnica do Produto",
-                "viewProductPage": "Ver Página do Produto",
-                "noResults": "Sem resultados. Carregue uma imagem e clique em 'Reconhecer Peça'."
-            },
-            "toast": {
-                "noImage": {
-                    "title": "Nenhuma imagem selecionada",
-                    "description": "Carregue uma fotografia antes de iniciar o reconhecimento."
-                },
-                "error": {
-                    "title": "Falha no Reconhecimento",
-                    "description": "Ocorreu um erro inesperado durante a análise."
-                }
-            }
-        },
-        "barcode-scanner": {
-            "title": "Leitor de Código de Barras e QR para Peças",
-            "description": "Obtenha dados de fabricantes, fichas técnicas e materiais através da leitura de códigos de barras.",
-            "premiumFeature": {
-                "title": "Esta é uma Funcionalidade Premium Mate+",
-                "description": "Esta ferramenta é exclusiva para subscritores Mate+.",
-                "upgradeButton": "Atualizar para Mate+"
-            },
-            "toast": {
-                "cameraError": {
-                    "title": "Acesso à Câmara Recusado",
-                    "description": "Autorize o acesso à câmara nas definições do navegador."
-                },
-                "scanSuccess": {
-                    "title": "Peça Identificada",
-                    "description": "Informação encontrada para a referência: {{partId}}."
-                }
-            },
-            "scanner": {
-                "title": "Scanner",
-                "liveScanTab": "Câmara em Direto",
-                "uploadTab": "Carregar Imagem",
-                "requestingPermission": "A pedir autorização da câmara...",
-                "permissionDenied": "Acesso recusado. Ative nas definições do navegador.",
-                "scanningButton": "A ler...",
-                "scanButton": "Ler Código",
-                "uploadInstruction": "Clique para carregar uma imagem com código de barras.",
-                "chooseImageButton": "Escolher Imagem",
-                "rescanButton": "Ler Novamente"
-            },
-            "results": {
-                "title": "Resultado da Leitura",
-                "partId": "Referência da Peça",
-                "manufacturer": "Fabricante",
-                "materialInfo": "Informação do Material",
-                "description": "Descrição",
-                "scanning": "A pesquisar na base de dados de peças...",
-                "noScan": "Sem resultados de leitura."
-            }
+            "title": "Reconhecimento de Peças por IA",
+            "description": "Classificação automática de componentes através de fotos."
         },
         "vibration-analysis": {
             "title": "Analisador de Vibrações ISO 10816",
-            "description": "Classifique a velocidade de vibração (RMS mm/s) segundo os limites de alarme ISO para motores e bombas."
+            "description": "Classificação de velocidade de vibração conforme limites de alarme ISO."
         },
         "shaft-alignment": {
-            "title": "Solucionador de Alinhamento de Veios",
-            "description": "Calcule correções de calços radiais e axiais para evitar o desgaste prematuro de rolamentos e acoplamentos."
+            "title": "Alinhamento de Eixos a Laser",
+            "description": "Cálculo de calços para alinhamento preciso de máquinas rotativas."
         },
-        "harmonic-distortion": {
-            "title": "Distorção Harmónica Total IEEE 519 (THD)",
-            "description": "Calcule a taxa de distorção harmónica de tensão (THD-V) e corrente (THD-I)."
+        "thermal-imaging": {
+            "title": "Inspeção Termográfica por IA",
+            "description": "Detecção de pontos quentes, conexões frouxas e desbalanceamento de fases."
         },
-        "cable-thermal-derating": {
-            "title": "Matriz de Fatores de Correção Térmica IEC 60364",
-            "description": "Simule a redução de ampacidade de condutores com base na temperatura ambiente e agrupamento."
+        "harmonics-analyzer": {
+            "title": "Analisador de Harmônicos e THD",
+            "description": "Avaliação de distorção harmônica IEEE 519 e correção de fator de potência."
+        },
+        "motor-diagnostics": {
+            "title": "Diagnóstico de Motores de Indução",
+            "description": "Cálculo de torque nominal, corrente de partida e vida útil do isolamento."
         },
         "bearing-life": {
-            "title": "Vida Útil de Rolamentos ISO 281 (L10h)",
-            "description": "Estime a vida à fadiga nominal para rolamentos de esferas e rolos sob carga dinâmica e velocidade."
+            "title": "Estimativa de Vida de Rolamentos ISO 281",
+            "description": "Cálculo de vida útil L10h, fadiga e tempo médio entre falhas (MTBF)."
         },
-        "belt-pulley-speed": {
-            "title": "Velocidade de Transmissão por Correias e Polias",
-            "description": "Calcule RPM acionada, distância entre centros, velocidade linear e relação de binário."
+        "compressed-air": {
+            "title": "Auditoria Energética de Ar Comprimido",
+            "description": "Quantificação de vazamentos e custos anuais de energia."
         },
-        "power-factor": {
-            "title": "Compensação do Fator de Potência (cos φ)",
-            "description": "Dimensione a potência reativa (kVAR) necessária para otimizar o cos φ e eliminar penalizações tarifárias."
+        "steam-properties": {
+            "title": "Propriedades do Vapor IAPWS-IF97",
+            "description": "Cálculo de vapor saturado, superaquecido, entalpia e eficiência térmica."
         },
-        "thermal-expansion": {
-            "title": "Dilatação Térmica Linear e Folgas",
-            "description": "Calcule o crescimento térmico de veios e juntas de dilatação sob variações elevadas de temperatura."
-        },
-        "cable-sizing": {
-            "title": "Dimensionamento e Capacidade de Corrente de Cabos",
-            "description": "Determine a seção condutora adequada com base na carga e na queda de tensão máxima admissível."
-        },
-        "pump-flow": {
-            "title": "Curvas de Operação de Bombas Centrífugas",
-            "description": "Analise curvas características, potência hidráulica (kW/cv) e altura manométrica total (HMT)."
+        "oee-calculator": {
+            "title": "Calculadora de Eficiência Global (OEE)",
+            "description": "Métricas de disponibilidade, desempenho e qualidade operacional."
         }
     },
     "premiumFeature": {

@@ -43,7 +43,8 @@
         "signIn": "Se connecter",
         "getStarted": "Commencer",
         "mobileNav": "Navigation Mobile",
-        "platformSubtitle": "Plateforme d'Ingénierie Industrielle"
+        "platformSubtitle": "Plateforme d'Ingénierie Industrielle",
+        "selectLanguage": "Choisir la langue"
     },
     "logoutToast": {
         "title": "Déconnecté",

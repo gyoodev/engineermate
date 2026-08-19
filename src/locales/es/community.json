@@ -211,6 +211,15 @@
         "lockSuccessTitle": "Debate bloqueado",
         "lockSuccessDescription": "Este hilo ahora está bloqueado. Los usuarios regulares no pueden responder.",
         "unlockSuccessTitle": "Debate desbloqueado",
-        "unlockSuccessDescription": "Este hilo ahora está abierto para nuevas respuestas."
+        "unlockSuccessDescription": "Este hilo ahora está abierto para nuevas respuestas.",
+        "reportToast": {
+            "errorTitle": "Error",
+            "loginError": "Debes iniciar sesión para reportar contenido.",
+            "successTitle": "Reporte enviado",
+            "successDescription": "Gracias. Nuestro equipo de moderación lo revisará.",
+            "errorDescription": "No se pudo enviar el reporte."
+        },
+        "likeError": "Error al actualizar Me gusta.",
+        "likeSuccess": "Me gusta"
     }
 }
