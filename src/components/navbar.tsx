@@ -378,7 +378,7 @@ export function Navbar({ settings }: { settings?: any }) {
                   <>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild className="cursor-pointer text-xs text-primary font-semibold">
-                      <Link href="/admin/dashboard" className="flex items-center gap-2">
+                      <Link href="/admin" className="flex items-center gap-2">
                         <Shield className="w-3.5 h-3.5" />
                         <span>{t('nav.adminControlPanel') || 'Admin Control Panel'}</span>
                       </Link>
@@ -589,7 +589,7 @@ export function Navbar({ settings }: { settings?: any }) {
                       {(isAdmin || isModerator) && (
                         <SheetClose asChild>
                           <Link
-                            href="/admin/dashboard"
+                            href="/admin"
                             className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-primary font-semibold hover:bg-primary/10"
                           >
                             <Shield className="w-4 h-4" />
