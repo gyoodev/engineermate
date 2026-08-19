@@ -24,7 +24,8 @@ import {
   Sparkles,
   LayoutGrid,
   Menu,
-  ChevronDown
+  ChevronDown,
+  Mail
 } from 'lucide-react';
 import { PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
@@ -36,6 +37,7 @@ import { cn } from '@/lib/utils';
 
 const adminNavLinks = [
   { href: '/admin', label: 'overview', icon: Shield, adminOnly: false },
+  { href: '/admin/contact', label: 'contact', icon: Mail, adminOnly: false },
   { href: '/admin/users', label: 'users', icon: Users, adminOnly: true },
   { href: '/admin/subscriptions', label: 'subscriptions', icon: Crown, adminOnly: true },
   { href: '/admin/payments', label: 'payments', icon: CreditCard, adminOnly: true },

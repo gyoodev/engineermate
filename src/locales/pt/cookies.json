@@ -1,4 +1,31 @@
 {
     "consent": "Este site utiliza cookies para garantir que você tenha a melhor experiência. Ao continuar a navegar neste site, você concorda com o uso de cookies.",
-    "accept": "Aceitar"
+    "accept": "Aceitar",
+    "policy": {
+        "badge": "Governança de Dados e Armazenamento",
+        "title": "Política de Cookies",
+        "lastUpdated": "Última atualização",
+        "whatAreCookiesTitle": "1. O que são Cookies?",
+        "whatAreCookiesContent": "Cookies e armazenamento local são pequenos arquivos de dados armazenados no seu dispositivo para fornecer uma experiência segura e personalizada no EngineerMate.",
+        "categoriesTitle": "2. Categorias de Cookies utilizadas",
+        "essentialTitle": "Estritamente Necessários",
+        "essentialBadge": "Obrigatório",
+        "essentialContent": "Essenciais para autenticação de sessões e controle de níveis de acesso de usuários.",
+        "preferencesTitle": "Preferências e Idioma",
+        "preferencesBadge": "Funcional",
+        "preferencesContent": "Armazena seu idioma entre os 11 idiomas suportados, tema claro/escuro e padrões de cálculo.",
+        "performanceTitle": "Desempenho e Cache",
+        "performanceBadge": "Otimização",
+        "performanceContent": "Cache de esquemas e ferramentas de diagnóstico para respostas instantâneas.",
+        "thirdPartyTitle": "3. Serviços de Terceiros e Segurança",
+        "thirdPartyContent": "Integramos parceiros confiáveis para infraestrutura e pagamentos:",
+        "firebaseNote": "Sincronização em tempo real e segurança de tokens de autenticação.",
+        "paymentGatewaysNote": "Gateways de pagamento criptografados para assinaturas Mate+ com proteção contra fraudes.",
+        "managingTitle": "4. Como gerenciar ou excluir cookies?",
+        "managingContent": "Você pode alterar as preferências de cookies nas configurações do seu navegador a qualquer momento.",
+        "disablingWarning": "Aviso: Desativar cookies essenciais pode impedir o login e o uso correto de calculadoras.",
+        "contactTitle": "5. Dúvidas ou consultas?",
+        "contactContent": "Se tiver dúvidas sobre nossa política de cookies, fale conosco através da nossa",
+        "contactLink": "página de contato"
+    }
 }

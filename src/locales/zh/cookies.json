@@ -1,4 +1,31 @@
 {
     "consent": "本网站使用 Cookie 来确保您获得最佳的使用体验。继续使用本网站即表示您同意我们使用 Cookie。",
-    "accept": "接受"
+    "accept": "接受",
+    "policy": {
+        "badge": "数据治理与存储",
+        "title": "Cookie 政策",
+        "lastUpdated": "最后更新",
+        "whatAreCookiesTitle": "1. 什么是 Cookie？",
+        "whatAreCookiesContent": "Cookie 和浏览器本地存储是在您访问 EngineerMate 时保存在设备上的小型数据文件，用于确保会话安全并存储工程偏好设置。",
+        "categoriesTitle": "2. 我们使用的 Cookie 类别",
+        "essentialTitle": "严格必需",
+        "essentialBadge": "必需",
+        "essentialContent": "用于用户会话认证、防范安全威胁以及管理权限级别（管理员、版主、Mate+）。",
+        "preferencesTitle": "偏好与语言",
+        "preferencesBadge": "功能性",
+        "preferencesContent": "保存您在 11 种支持语言中的界面选择、深色/浅色主题以及工程计算单位。",
+        "performanceTitle": "性能与缓存",
+        "performanceBadge": "优化",
+        "performanceContent": "临时缓存诊断求解器参数和机械计算数据，以提供毫秒级响应。",
+        "thirdPartyTitle": "3. 第三方集成与安全",
+        "thirdPartyContent": "我们与业界领先的服务商集成以提供基础设施和支付处理：",
+        "firebaseNote": "提供实时数据库同步和基于令牌的认证会话安全。",
+        "paymentGatewaysNote": "为 Mate+ 订阅结算提供防欺诈和加密令牌的安全支付网关。",
+        "managingTitle": "4. 如何管理或清除 Cookie？",
+        "managingContent": "您可以随时通过浏览器设置修改 Cookie 偏好或清除本地存储。",
+        "disablingWarning": "注意：禁用必需的 Cookie 可能会导致登录状态失效并影响计算器运行。",
+        "contactTitle": "5. 疑问或咨询？",
+        "contactContent": "如果您对我们的 Cookie 政策有任何疑问，请通过我们的",
+        "contactLink": "联系我们页面"
+    }
 }

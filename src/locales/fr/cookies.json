@@ -1,4 +1,31 @@
 {
     "consent": "Ce site Web utilise des cookies pour vous garantir la meilleure expérience possible. En continuant à utiliser ce site, vous consentez à notre utilisation des cookies.",
-    "accept": "Accepter"
+    "accept": "Accepter",
+    "policy": {
+        "badge": "Gouvernance des données et stockage",
+        "title": "Politique relative aux Cookies",
+        "lastUpdated": "Dernière mise à jour",
+        "whatAreCookiesTitle": "1. Que sont les cookies ?",
+        "whatAreCookiesContent": "Les cookies et le stockage local sont de petits fichiers de données placés sur votre appareil lors de votre visite sur EngineerMate afin d'assurer sécurité et personnalisation.",
+        "categoriesTitle": "2. Catégories de cookies utilisées",
+        "essentialTitle": "Strictement nécessaires",
+        "essentialBadge": "Requis",
+        "essentialContent": "Indispensables pour authentifier les sessions utilisateurs et protéger les autorisations d'accès.",
+        "preferencesTitle": "Préférences et langue",
+        "preferencesBadge": "Fonctionnel",
+        "preferencesContent": "Mémorise votre langue parmi les 11 langues prises en charge, le thème visuel et les unités de calcul.",
+        "performanceTitle": "Performance et cache",
+        "performanceBadge": "Optimisation",
+        "performanceContent": "Mise en cache temporaire des schémas et diagnostics pour une réactivité instantanée.",
+        "thirdPartyTitle": "3. Intégrations tierces et sécurité",
+        "thirdPartyContent": "Nous collaborons avec des partenaires de confiance pour l'infrastructure et les paiements :",
+        "firebaseNote": "Assure la synchronisation en temps réel et la sécurité des jetons d'authentification.",
+        "paymentGatewaysNote": "Passerelles de paiement sécurisées pour les abonnements Mate+ avec prévention des fraudes.",
+        "managingTitle": "4. Comment gérer ou supprimer les cookies ?",
+        "managingContent": "Vous pouvez configurer votre navigateur pour accepter ou refuser les cookies à tout moment.",
+        "disablingWarning": "Remarque : La désactivation des cookies nécessaires peut empêcher la connexion et le calcul technique.",
+        "contactTitle": "5. Questions ou demandes ?",
+        "contactContent": "Pour toute question relative aux cookies, veuillez nous contacter via notre",
+        "contactLink": "page de contact"
+    }
 }

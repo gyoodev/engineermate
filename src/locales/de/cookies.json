@@ -1,4 +1,31 @@
 {
     "consent": "Diese Website verwendet Cookies, um Ihnen die bestmögliche Benutzererfahrung zu bieten. Durch die weitere Nutzung dieser Website stimmen Sie der Verwendung von Cookies zu.",
-    "accept": "Akzeptieren"
+    "accept": "Akzeptieren",
+    "policy": {
+        "badge": "Datenverwaltung & Speicherung",
+        "title": "Cookie-Richtlinie",
+        "lastUpdated": "Zuletzt aktualisiert",
+        "whatAreCookiesTitle": "1. Was sind Cookies?",
+        "whatAreCookiesContent": "Cookies und lokaler Browser-Speicher sind kleine Textdateien oder Datenstrukturen, die auf Ihrem Gerät abgelegt werden, wenn Sie EngineerMate besuchen. Sie gewährleisten einen reibungslosen Ablauf, Sitzungssicherheit und persönliche Einstellungen.",
+        "categoriesTitle": "2. Kategorien von Cookies, die wir verwenden",
+        "essentialTitle": "Unbedingt erforderlich",
+        "essentialBadge": "Erforderlich",
+        "essentialContent": "Unerlässlich für die Authentifizierung von Benutzersitzungen, Schutz vor Angriffen und Verwaltung von Zugriffsrechten (Admin, Moderator, Mate+).",
+        "preferencesTitle": "Präferenzen & Sprache",
+        "preferencesBadge": "Funktional",
+        "preferencesContent": "Speichert Ihre Spracheinstellung aus 11 unterstützten Sprachen, Farbschema (Dunkel/Hell) und Maßeinheiten.",
+        "performanceTitle": "Leistung & Cache",
+        "performanceBadge": "Optimierung",
+        "performanceContent": "Zwischenspeicherung von Diagnosedaten und Berechnungen zur Bereitstellung ultraschneller Ergebnisse.",
+        "thirdPartyTitle": "3. Drittanbieter-Integrationen & Sicherheit",
+        "thirdPartyContent": "Wir nutzen vertrauenswürdige Industriepartner für Infrastruktur und Zahlungen:",
+        "firebaseNote": "Bietet Echtzeit-Datenbanksynchronisierung und tokenbasierte Authentifizierung.",
+        "paymentGatewaysNote": "Sichere Zahlungsgateways mit Betrugsschutz und verschlüsselter Tokenisierung für Mate+ Abonnements.",
+        "managingTitle": "4. Wie können Sie Cookies verwalten oder löschen?",
+        "managingContent": "Sie können Cookie-Einstellungen jederzeit in Ihrem Browser anpassen oder lokale Speicherdaten löschen.",
+        "disablingWarning": "Hinweis: Das Deaktivieren notwendiger Cookies kann die Funktionalität von Sitzungen und Rechnern beeinträchtigen.",
+        "contactTitle": "5. Fragen oder Anliegen?",
+        "contactContent": "Bei Fragen zu unserer Cookie-Nutzung kontaktieren Sie uns bitte über unsere",
+        "contactLink": "Kontaktseite"
+    }
 }

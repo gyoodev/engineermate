@@ -1,4 +1,31 @@
 {
     "consent": "Questo sito Web utilizza i cookie per offrirti la migliore esperienza possibile. Continuando a utilizzare questo sito, acconsenti all'uso dei cookie.",
-    "accept": "Accetta"
+    "accept": "Accetta",
+    "policy": {
+        "badge": "Gestione dati e archiviazione",
+        "title": "Informativa sui Cookie",
+        "lastUpdated": "Ultimo aggiornamento",
+        "whatAreCookiesTitle": "1. Cosa sono i Cookie?",
+        "whatAreCookiesContent": "I cookie e l'archiviazione locale sono piccoli file di testo salvati sul dispositivo durante l'uso di EngineerMate per garantire efficienza, sicurezza e preferenze personali.",
+        "categoriesTitle": "2. Categorie di cookie utilizzate",
+        "essentialTitle": "Strettamente necessari",
+        "essentialBadge": "Obbligatorio",
+        "essentialContent": "Essenziali per l'autenticazione delle sessioni e la gestione delle autorizzazioni (Admin, Moderatore, Mate+).",
+        "preferencesTitle": "Preferenze e lingua",
+        "preferencesBadge": "Funzionale",
+        "preferencesContent": "Memorizza la lingua scelta tra 11 lingue supportate, il tema (chiaro/scuro) e le unità di misura.",
+        "performanceTitle": "Prestazioni e cache",
+        "performanceBadge": "Ottimizzazione",
+        "performanceContent": "Archiviazione temporanea dei parametri di calcolo per una risposta immediata.",
+        "thirdPartyTitle": "3. Integrazioni di terze parti e sicurezza",
+        "thirdPartyContent": "Integrazione con fornitori leader per infrastruttura e pagamenti:",
+        "firebaseNote": "Sincronizzazione del database in tempo reale e sicurezza dell'accesso.",
+        "paymentGatewaysNote": "Gateway di pagamento protetti con prevenzione frodi per abbonamenti Mate+.",
+        "managingTitle": "4. Come gestire o cancellare i cookie?",
+        "managingContent": "È possibile modificare le impostazioni dei cookie nel browser in qualunque momento.",
+        "disablingWarning": "Nota: Disattivare i cookie necessari può compromettere l'accesso e l'uso degli strumenti.",
+        "contactTitle": "5. Domande o chiarimenti?",
+        "contactContent": "Per qualsiasi domanda sui cookie, contattateci tramite la nostra",
+        "contactLink": "pagina di contatto"
+    }
 }

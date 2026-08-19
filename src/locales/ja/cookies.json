@@ -1,4 +1,31 @@
 {
     "consent": "当ウェブサイトでは、最適なユーザー体験を提供するためにクッキーを使用しています。サイトの利用を継続することにより、クッキーの使用に同意したものとみなされます。",
-    "accept": "同意する"
+    "accept": "同意する",
+    "policy": {
+        "badge": "データ管理とストレージ",
+        "title": "クッキーポリシー",
+        "lastUpdated": "最終更新日",
+        "whatAreCookiesTitle": "1. クッキーとは？",
+        "whatAreCookiesContent": "クッキーおよびブラウザのローカルストレージは、EngineerMate をご利用いただく際にお客様の端末に保存される小さなデータファイルであり、セッションセキュリティや設定の保持に役立ちます。",
+        "categoriesTitle": "2. 使用するクッキーの分類",
+        "essentialTitle": "必須クッキー",
+        "essentialBadge": "必須",
+        "essentialContent": "ユーザーセッションの認証、セキュリティ保護、権限レベルの管理に不可欠です。",
+        "preferencesTitle": "設定と表示言語",
+        "preferencesBadge": "機能性",
+        "preferencesContent": "11の対応言語からの選択、ダーク/ライトモード、計算単位の設定を保持します。",
+        "performanceTitle": "パフォーマンスとキャッシュ",
+        "performanceBadge": "最適化",
+        "performanceContent": "診断ソルバーや計算パラメーターを一時キャッシュし、即時応答を実現します。",
+        "thirdPartyTitle": "3. サードパーティ連携とセキュリティ",
+        "thirdPartyContent": "信頼できるパートナーと連携してインフラと決済を処理しています：",
+        "firebaseNote": "リアルタイムデータベース同期と安全なトークン認証を提供します。",
+        "paymentGatewaysNote": "Mate+ サブスクリプション決済時の安全な暗号化決済ゲートウェイ。",
+        "managingTitle": "4. クッキーの管理・削除方法",
+        "managingContent": "ブラウザの設定からいつでもクッキーの管理や削除が可能です。",
+        "disablingWarning": "注意：必須クッキーを無効にすると、ログインや一部の計算ツールが正しく機能しない場合があります。",
+        "contactTitle": "5. お問い合わせ",
+        "contactContent": "クッキーポリシーに関するご質問は、当サイトの",
+        "contactLink": "お問い合わせページ"
+    }
 }

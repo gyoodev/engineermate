@@ -1,4 +1,31 @@
 {
     "consent": "This website uses cookies to ensure you get the best experience. By continuing to use this site, you consent to our use of cookies.",
-    "accept": "Accept"
+    "accept": "Accept",
+    "policy": {
+        "badge": "Data Governance & Storage",
+        "title": "Cookie Policy",
+        "lastUpdated": "Last Updated",
+        "whatAreCookiesTitle": "1. What Are Cookies?",
+        "whatAreCookiesContent": "Cookies and browser local storage are small text files or key-value data structures placed on your computer or mobile device when you access EngineerMate. They are widely utilized by modern web applications to make platforms work efficiently, ensure session security, and store personal engineering preferences.",
+        "categoriesTitle": "2. Categories of Cookies & Local Storage We Use",
+        "essentialTitle": "Strictly Necessary",
+        "essentialBadge": "Required",
+        "essentialContent": "Essential for authenticating user sessions, protecting against CSRF attacks, maintaining role access levels (e.g., Admin, Moderator, Mate+), and managing database security tokens.",
+        "preferencesTitle": "Preferences & Locale",
+        "preferencesBadge": "Functional",
+        "preferencesContent": "Stores your chosen interface language across 11 supported locales, theme mode (dark/light), sidebar collapse state, and engineering calculator unit standards.",
+        "performanceTitle": "Performance & Cache",
+        "performanceBadge": "Optimization",
+        "performanceContent": "Temporarily caches schema definitions, diagnostic solver parameters, and machinery calculations to deliver sub-millisecond calculation response times.",
+        "thirdPartyTitle": "3. Third-Party Integrations & Security",
+        "thirdPartyContent": "We integrate with trusted industry partners for infrastructure, authentication, and payment processing:",
+        "firebaseNote": "Provides real-time database synchronization and token-based authentication session security.",
+        "paymentGatewaysNote": "Secure checkout gateways that use fraud prevention identifiers and encrypted tokenization during Mate+ subscription billing.",
+        "managingTitle": "4. How Can You Manage or Clear Cookies?",
+        "managingContent": "Most modern web browsers allow you to modify cookie preferences through their settings menu. You can configure your browser to reject cookies or prompt you before accepting them, or clear your local storage at any time.",
+        "disablingWarning": "Note: Disabling strictly necessary cookies may prevent authentication sessions from functioning and may cause degradation in specialized engineering calculators.",
+        "contactTitle": "5. Questions or Inquiries?",
+        "contactContent": "If you have any questions regarding our use of cookies or privacy practices, please contact our data governance team via our",
+        "contactLink": "Contact Us page"
+    }
 }

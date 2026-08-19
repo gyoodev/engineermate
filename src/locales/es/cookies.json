@@ -1,4 +1,31 @@
 {
     "consent": "Este sitio web utiliza cookies para garantizar que obtenga la mejor experiencia. Al continuar utilizando este sitio, acepta nuestro uso de cookies.",
-    "accept": "Aceptar"
+    "accept": "Aceptar",
+    "policy": {
+        "badge": "Gobernanza de Datos y Almacenamiento",
+        "title": "Política de Cookies",
+        "lastUpdated": "Última actualización",
+        "whatAreCookiesTitle": "1. ¿Qué son las Cookies?",
+        "whatAreCookiesContent": "Las cookies y el almacenamiento local son pequeños archivos de texto o datos guardados en su dispositivo cuando visita EngineerMate para garantizar un funcionamiento eficiente y seguro.",
+        "categoriesTitle": "2. Categorías de Cookies que utilizamos",
+        "essentialTitle": "Estrictamente necesarias",
+        "essentialBadge": "Requerido",
+        "essentialContent": "Esenciales para autenticar sesiones, proteger contra ataques y gestionar niveles de acceso.",
+        "preferencesTitle": "Preferencias e idioma",
+        "preferencesBadge": "Funcional",
+        "preferencesContent": "Guarda su idioma seleccionado entre 11 idiomas compatibles, modo oscuro/claro y unidades de cálculo.",
+        "performanceTitle": "Rendimiento y caché",
+        "performanceBadge": "Optimización",
+        "performanceContent": "Almacenamiento en caché de parámetros de diagnóstico para respuestas inmediatas.",
+        "thirdPartyTitle": "3. Servicios de terceros y seguridad",
+        "thirdPartyContent": "Integración con socios líderes en infraestructura y procesamiento de pagos:",
+        "firebaseNote": "Sincronización de base de datos en tiempo real y autenticación segura.",
+        "paymentGatewaysNote": "Pasarelas de pago seguras para suscripciones de Mate+ con protección antifraude.",
+        "managingTitle": "4. ¿Cómo administrar o eliminar cookies?",
+        "managingContent": "Puede modificar la configuración de cookies en su navegador o borrar el almacenamiento local en cualquier momento.",
+        "disablingWarning": "Nota: Deshabilitar cookies esenciales puede impedir el inicio de sesión y el funcionamiento de calculadoras.",
+        "contactTitle": "5. ¿Preguntas o consultas?",
+        "contactContent": "Si tiene preguntas sobre nuestras cookies, contáctenos mediante nuestra",
+        "contactLink": "página de contacto"
+    }
 }

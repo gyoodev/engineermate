@@ -1,4 +1,31 @@
 {
     "consent": "Bu web sitesi, en iyi deneyimi yaşamanızı sağlamak için çerezleri kullanır. Bu siteyi kullanmaya devam ederek çerez kullanımımızı kabul etmiş olursunuz.",
-    "accept": "Kabul Et"
+    "accept": "Kabul Et",
+    "policy": {
+        "badge": "Veri Yönetişimi ve Depolama",
+        "title": "Çerez Politikası",
+        "lastUpdated": "Son Güncelleme",
+        "whatAreCookiesTitle": "1. Çerezler Nedir?",
+        "whatAreCookiesContent": "Çerezler ve tarayıcı yerel depolaması, EngineerMate platformunu ziyaret ettiğinizde cihazınıza kaydedilen küçük veri dosyalarıdır. Güvenli ve verimli bir deneyim sunarlar.",
+        "categoriesTitle": "2. Kullandığımız Çerez Kategorileri",
+        "essentialTitle": "Kesinlikle Gerekli",
+        "essentialBadge": "Zorunlu",
+        "essentialContent": "Kullanıcı oturumlarını doğrulamak ve yetkilendirmeleri yönetmek için gereklidir.",
+        "preferencesTitle": "Tercihler ve Dil",
+        "preferencesBadge": "İşlevsel",
+        "preferencesContent": "11 desteklenen dil arasından seçiminizi, tema modunu ve hesaplama birimlerini kaydeder.",
+        "performanceTitle": "Performans ve Önbellek",
+        "performanceBadge": "Optimizasyon",
+        "performanceContent": "Anında hesaplama yanıtları sağlamak için şemaları ve parametreleri önbelleğe alır.",
+        "thirdPartyTitle": "3. Üçüncü Taraf Entegrasyonları ve Güvenlik",
+        "thirdPartyContent": "Altyapı ve ödemeler için güvenilir endüstri ortaklarıyla çalışıyoruz:",
+        "firebaseNote": "Gerçek zamanlı veri senkronizasyonu ve güvenli oturum yönetimi sağlar.",
+        "paymentGatewaysNote": "Mate+ abonelikleri için dolandırıcılık önlemeli güvenli ödeme ağ geçitleri.",
+        "managingTitle": "4. Çerezleri Nasıl Yönetebilirsiniz?",
+        "managingContent": "Tarayıcı ayarlarınızdan çerezleri dilediğiniz zaman silebilir veya engelleyebilirsiniz.",
+        "disablingWarning": "Not: Gerekli çerezleri devre dışı bırakmak oturum açmayı ve araçları engelleyebilir.",
+        "contactTitle": "5. Sorularınız mı var?",
+        "contactContent": "Çerez uygulamalarımız hakkında sorularınız için lütfen bizimle iletişime geçin:",
+        "contactLink": "İletişim sayfamız"
+    }
 }
