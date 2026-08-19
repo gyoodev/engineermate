@@ -70,7 +70,7 @@ service cloud.firestore {
         isAdmin() ||
         isModerator() ||
         // Allow upvoting and view incrementing
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['viewCount', 'likeCount', 'commentCount', 'isSolved', 'solvedCommentId'])
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['viewCount', 'likeCount', 'commentCount', 'isSolved', 'solvedCommentId', 'isLocked'])
       );
       allow delete: if (isSignedIn() && resource.data.authorId == request.auth.uid) || isAdmin() || isModerator();
 
@@ -161,6 +161,21 @@ service cloud.firestore {
       allow read: if isAdmin() || isModerator();
       allow create: if isSignedIn();
       allow update, delete: if isAdmin() || isModerator();
+    }
+
+    // =========================================================================
+    // CONTACT US & SUPPORT SUBMISSIONS (Admin Only Access)
+    // =========================================================================
+
+    match /contact_submissions/{submissionId} {
+      // Anyone (guests and authenticated members) can submit a contact inquiry
+      allow create: if true;
+      // Only Root Administrators can read submissions in the admin panel
+      allow read: if isAdmin();
+      // Only Root Administrators can reply, update status, or resolve inquiries
+      allow update: if isAdmin();
+      // Only Root Administrators can remove submissions
+      allow delete: if isAdmin();
     }
 
     match /roles/{roleId} {

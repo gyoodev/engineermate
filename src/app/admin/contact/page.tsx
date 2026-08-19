@@ -92,7 +92,9 @@ export default function AdminContactPage() {
   const { t } = useTranslation('admin');
 
   const userProfileRef = useMemoFirebase(() => (user && firestore ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
-  const { data: userProfile } = useDoc(userProfileRef);
+  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
+
+  const isAdmin = userProfile?.roleId === 'admin';
 
   const [activeTab, setActiveTab] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -103,12 +105,28 @@ export default function AdminContactPage() {
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // Submissions Query
+  // Submissions Query - Only runs for Root Administrators
   const submissionsQuery = useMemoFirebase(
-    () => (firestore ? query(collection(firestore, 'contact_submissions'), orderBy('createdDate', 'desc')) : null),
-    [firestore]
+    () => (firestore && isAdmin ? query(collection(firestore, 'contact_submissions'), orderBy('createdDate', 'desc')) : null),
+    [firestore, isAdmin]
   );
   const { data: submissions, isLoading } = useCollection(submissionsQuery);
+
+  if (!isProfileLoading && userProfile && !isAdmin) {
+    return (
+      <Card className="glass-card text-center p-8">
+        <CardHeader>
+          <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
+            <Shield className="h-10 w-10 text-destructive" />
+          </div>
+          <CardTitle className="pt-2 text-lg">Administrator Access Only</CardTitle>
+          <CardDescription className="text-xs">
+            Contact inquiries and direct responses are restricted strictly to Root Administrators.
+          </CardDescription>
+        </CardHeader>
+      </Card>
+    );
+  }
 
   // Compute Metrics
   const metrics = useMemo(() => {

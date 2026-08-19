@@ -37,7 +37,7 @@ import { cn } from '@/lib/utils';
 
 const adminNavLinks = [
   { href: '/admin', label: 'overview', icon: Shield, adminOnly: false },
-  { href: '/admin/contact', label: 'contact', icon: Mail, adminOnly: false },
+  { href: '/admin/contact', label: 'contact', icon: Mail, adminOnly: true },
   { href: '/admin/users', label: 'users', icon: Users, adminOnly: true },
   { href: '/admin/subscriptions', label: 'subscriptions', icon: Crown, adminOnly: true },
   { href: '/admin/payments', label: 'payments', icon: CreditCard, adminOnly: true },
