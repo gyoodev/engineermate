@@ -261,6 +261,25 @@
         "permissionDenied": {
             "title": "Permesso Negato",
             "description": "Devi essere un amministratore per visualizzare questa pagina."
+        },
+        "smtp": {
+            "title": "Impostazioni Mailer e SMTP",
+            "description": "Configura il server SMTP in uscita per inviare automaticamente risposte alle richieste di contatto.",
+            "host": "Host SMTP",
+            "port": "Porta",
+            "username": "Nome utente / Email SMTP",
+            "password": "Password SMTP / Password per app",
+            "senderName": "Nome mittente",
+            "senderEmail": "Email mittente (Reply-To)",
+            "secureSsl": "SSL (Porta 465)",
+            "testSectionTitle": "Test di connessione SMTP",
+            "testSectionDesc": "Invia un'email di verifica per testare le credenziali.",
+            "sendTest": "Invia email di prova",
+            "testing": "Verifica in corso...",
+            "testSuccessTitle": "Connessione SMTP verificata",
+            "testFailedTitle": "Test SMTP non riuscito",
+            "missingCredsTitle": "Credenziali SMTP mancanti",
+            "missingCredsDesc": "Compila Host, Nome utente e Password prima di testare."
         }
     },
     "tools": {
@@ -328,13 +347,13 @@
         }
     },
     "users": {
-        "title": "Gestione Utenti",
+        "title": "Account utente e gestione accessi",
         "description": "Cerca, visualizza e gestisci account e ruoli utente.",
         "permissionDenied": "Permesso Negato",
         "permissionDeniedDescription": "Devi essere un amministratore per visualizzare questa pagina.",
         "errorTitle": "Errore Caricamento Utenti",
         "errorDescription": "Impossibile recuperare l'elenco utenti.",
-        "searchPlaceholder": "Cerca utente per email...",
+        "searchPlaceholder": "Cerca utente, email, azienda, ID...",
         "searchButton": "Cerca",
         "user": "Utente",
         "email": "Email",
@@ -359,7 +378,8 @@
             "warningSuccessTitle": "Ammonizione Emessa",
             "warningSuccessDescription": "Un'ammonizione è stata registrata per {{name}}.",
             "warningErrorTitle": "Impossibile Emettere Ammonizione"
-        }
+        },
+        "subtitle": "Modifica i profili utente, configura i ruoli e gestisci gli abbonamenti Mate+."
     },
     "payments": {
         "title": "Storico Pagamenti",
@@ -515,6 +535,26 @@
         "cancel": "Annulla",
         "confirmDelete": "Elimina richiesta",
         "replySaved": "Risposta salvata",
-        "replySavedDesc": "La risposta è stata registrata."
+        "replySavedDesc": "La risposta è stata registrata.",
+        "replyAndEmailed": "Risposta salvata e inviata via email",
+        "smtpDisabledNote": "Registrato nella cronologia. Nota: Il server SMTP in uscita è disabilitato nelle impostazioni."
+    },
+    "userEdit": {
+        "title": "Modifica dettagli utente",
+        "subtitle": "Modifica dati profilo, ruoli di sistema, stato abbonamento e sospensione.",
+        "fullName": "Nome completo",
+        "email": "Indirizzo email",
+        "systemRole": "Ruolo di sistema",
+        "planAction": "Azione abbonamento Mate+",
+        "company": "Azienda / Stabilimento",
+        "jobTitle": "Ruolo / Specializzazione",
+        "phone": "Numero di telefono",
+        "suspendAccount": "Sospendi accesso all'account",
+        "suspendAccountDesc": "Disabilita temporaneamente il login e l'accesso ai calcolatori.",
+        "adminNotes": "Note amministrative interne",
+        "cancel": "Annulla",
+        "saveButton": "Salva dettagli utente",
+        "savedTitle": "Profilo utente aggiornato",
+        "savedDesc": "I dati sono stati salvati con successo."
     }
 }

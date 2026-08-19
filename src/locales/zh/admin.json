@@ -261,6 +261,25 @@
         "permissionDenied": {
             "title": "权限不足",
             "description": "您必须具备系统管理员权限方可访问此页面。"
+        },
+        "smtp": {
+            "title": "邮件发送与 SMTP 配置",
+            "description": "配置外发 SMTP 邮件服务器，以便自动向联系咨询者发送答复邮件。",
+            "host": "SMTP 主机",
+            "port": "端口",
+            "username": "SMTP 用户名 / 邮箱",
+            "password": "SMTP 密码 / 授权应用密码",
+            "senderName": "发件人名称",
+            "senderEmail": "发件人邮箱 (Reply-To)",
+            "secureSsl": "SSL 安全连接 (465 端口)",
+            "testSectionTitle": "SMTP 服务器握手测试",
+            "testSectionDesc": "发送一封验证邮件以测试凭据有效性与网络投递。",
+            "sendTest": "发送测试邮件",
+            "testing": "正在验证...",
+            "testSuccessTitle": "SMTP 连接验证成功",
+            "testFailedTitle": "SMTP 连接测试失败",
+            "missingCredsTitle": "SMTP 凭据不完整",
+            "missingCredsDesc": "请在测试前完整填写主机、用户名和密码。"
         }
     },
     "tools": {
@@ -328,13 +347,13 @@
         }
     },
     "users": {
-        "title": "用户账号与权限管理",
+        "title": "用户账户与访问控制中心",
         "description": "检索、查看并管理平台注册用户账户与权限角色。",
         "permissionDenied": "权限不足",
         "permissionDeniedDescription": "您必须具备系统管理员权限方可访问此页面。",
         "errorTitle": "加载用户列表失败",
         "errorDescription": "获取用户数据时发生错误，请刷新重试。",
-        "searchPlaceholder": "按电子邮箱搜索用户...",
+        "searchPlaceholder": "搜索用户、邮箱、企业、ID...",
         "searchButton": "搜索",
         "user": "用户名称",
         "email": "电子邮箱",
@@ -359,7 +378,8 @@
             "warningSuccessTitle": "警告处分已下发",
             "warningSuccessDescription": "已为用户 {{name}} 记录了违规警告。",
             "warningErrorTitle": "下发警告失败"
-        }
+        },
+        "subtitle": "编辑用户档案信息、配置系统角色、管理 Mate+ 会员订阅并监控账户健康状态。"
     },
     "payments": {
         "title": "财务流水与支付记录",
@@ -515,6 +535,26 @@
         "cancel": "取消",
         "confirmDelete": "确认删除",
         "replySaved": "答复已保存",
-        "replySavedDesc": "答复已成功记录至咨询档案中。"
+        "replySavedDesc": "答复已成功记录至咨询档案中。",
+        "replyAndEmailed": "答复已保存并已通过邮件发出",
+        "smtpDisabledNote": "已记录至历史档案。注意：外发 SMTP 服务在系统设置中处于停用状态。"
+    },
+    "userEdit": {
+        "title": "编辑用户账户详情",
+        "subtitle": "修改用户资料、系统角色、订阅周期以及账户停用设置。",
+        "fullName": "用户全名",
+        "email": "电子邮箱",
+        "systemRole": "系统角色",
+        "planAction": "Mate+ 订阅操作",
+        "company": "所属企业 / 厂区",
+        "jobTitle": "职位 / 专业方向",
+        "phone": "联系电话",
+        "suspendAccount": "停用 / 封禁账户",
+        "suspendAccountDesc": "临时禁止该用户登录系统并锁定高级计算器访问权限。",
+        "adminNotes": "内部管理员备注",
+        "cancel": "取消",
+        "saveButton": "保存用户详情",
+        "savedTitle": "用户档案已更新",
+        "savedDesc": "用户信息已成功保存。"
     }
 }

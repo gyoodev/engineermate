@@ -216,10 +216,46 @@ export default function AdminContactPage() {
         lastRepliedDate: serverTimestamp(),
       });
 
-      toast({
-        title: t('contactAdmin.replySaved') || 'Reply Saved & Logged',
-        description: t('contactAdmin.replySavedDesc') || 'Response has been logged into the inquiry record.',
-      });
+      // Automated SMTP Dispatch via Backend Mailer
+      try {
+        const emailRes = await fetch('/api/admin/send-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            to: selectedSubmission.email,
+            recipientName: selectedSubmission.name,
+            subject: `Re: ${selectedSubmission.subject} [EngineerMate Support]`,
+            replyText: replyText.trim(),
+            originalMessage: selectedSubmission.message,
+            adminName: userProfile?.name || user?.displayName || 'EngineerMate Support',
+            submissionId: selectedSubmission.id,
+          }),
+        });
+
+        const emailData = await emailRes.json();
+        if (emailRes.ok && emailData.success) {
+          toast({
+            title: t('contactAdmin.replyAndEmailed') || 'Reply Saved & Emailed',
+            description: `Response successfully dispatched via SMTP to ${selectedSubmission.email}.`,
+          });
+        } else if (emailData.skipped) {
+          toast({
+            title: t('contactAdmin.replySaved') || 'Reply Saved & Logged',
+            description: t('contactAdmin.smtpDisabledNote') || 'Logged in inquiry history. Note: Outgoing SMTP is disabled in Settings.',
+          });
+        } else {
+          toast({
+            variant: 'destructive',
+            title: 'Reply Saved (Email Delivery Issue)',
+            description: emailData.error || 'Reply logged in database, but SMTP email could not be sent.',
+          });
+        }
+      } catch (emailErr: any) {
+        toast({
+          title: t('contactAdmin.replySaved') || 'Reply Saved & Logged',
+          description: t('contactAdmin.replySavedDesc') || 'Response has been logged into the inquiry record.',
+        });
+      }
 
       // Update local state in modal
       setSelectedSubmission((prev: any) => ({

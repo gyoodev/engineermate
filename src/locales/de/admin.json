@@ -261,6 +261,25 @@
         "permissionDenied": {
             "title": "Berechtigung verweigert",
             "description": "Sie müssen Administrator sein, um diesen Bereich zu betreten."
+        },
+        "smtp": {
+            "title": "Mailer & SMTP-Einstellungen",
+            "description": "Konfigurieren Sie den ausgehenden SMTP-Server, um Antworten auf Kontaktanfragen automatisch per E-Mail zu versenden.",
+            "host": "SMTP-Host",
+            "port": "Port",
+            "username": "SMTP-Benutzername / E-Mail",
+            "password": "SMTP-Passwort / App-Passwort",
+            "senderName": "Absendername",
+            "senderEmail": "Absender-E-Mail (Reply-To)",
+            "secureSsl": "SSL (Port 465)",
+            "testSectionTitle": "SMTP-Verbindungstest",
+            "testSectionDesc": "Senden Sie eine Test-E-Mail zur Überprüfung der Anmeldedaten.",
+            "sendTest": "Test-E-Mail senden",
+            "testing": "Wird überprüft...",
+            "testSuccessTitle": "SMTP-Verbindung verifiziert",
+            "testFailedTitle": "SMTP-Test fehlgeschlagen",
+            "missingCredsTitle": "Fehlende SMTP-Zugangsdaten",
+            "missingCredsDesc": "Bitte geben Sie Host, Benutzername und Passwort ein."
         }
     },
     "tools": {
@@ -328,13 +347,13 @@
         }
     },
     "users": {
-        "title": "Benutzerverwaltung",
+        "title": "Benutzerkonten & Zugriffsverwaltung",
         "description": "Benutzerkonten und Rollen suchen, einsehen und verwalten.",
         "permissionDenied": "Berechtigung verweigert",
         "permissionDeniedDescription": "Sie müssen Administrator sein, um diesen Bereich zu betreten.",
         "errorTitle": "Fehler beim Laden der Benutzer",
         "errorDescription": "Die Benutzerliste konnte nicht abgerufen werden.",
-        "searchPlaceholder": "Benutzer nach E-Mail suchen...",
+        "searchPlaceholder": "Benutzer, E-Mail, Firma, ID suchen...",
         "searchButton": "Suchen",
         "user": "Benutzer",
         "email": "E-Mail",
@@ -359,7 +378,8 @@
             "warningSuccessTitle": "Verwarnung erteilt",
             "warningSuccessDescription": "Eine Verwarnung wurde für {{name}} vermerkt.",
             "warningErrorTitle": "Fehler beim Erteilen der Verwarnung"
-        }
+        },
+        "subtitle": "Bearbeiten Sie Benutzerdaten, verwalten Sie Systemrollen und Mate+ Abonnements."
     },
     "payments": {
         "title": "Zahlungshistorie",
@@ -515,6 +535,26 @@
         "cancel": "Abbrechen",
         "confirmDelete": "Anfrage löschen",
         "replySaved": "Antwort gespeichert",
-        "replySavedDesc": "Die Antwort wurde im Datensatz protokolliert."
+        "replySavedDesc": "Die Antwort wurde im Datensatz protokolliert.",
+        "replyAndEmailed": "Antwort gespeichert & per E-Mail versendet",
+        "smtpDisabledNote": "Im Verlauf protokolliert. Hinweis: Ausgehender SMTP-Server ist in den Einstellungen deaktiviert."
+    },
+    "userEdit": {
+        "title": "Benutzerdetails bearbeiten",
+        "subtitle": "Ändern Sie Profildaten, Systemrollen, Abonnementstatus und Kontosperren.",
+        "fullName": "Vollständiger Name",
+        "email": "E-Mail-Adresse",
+        "systemRole": "Systemrolle",
+        "planAction": "Mate+ Abonnement-Aktion",
+        "company": "Unternehmen / Werk",
+        "jobTitle": "Berufsbezeichnung / Fachgebiet",
+        "phone": "Telefonnummer",
+        "suspendAccount": "Konto sperren",
+        "suspendAccountDesc": "Deaktiviert die Anmeldung und den Zugriff auf Rechner vorübergehend.",
+        "adminNotes": "Interne Admin-Notizen",
+        "cancel": "Abbrechen",
+        "saveButton": "Benutzerdaten speichern",
+        "savedTitle": "Benutzerprofil aktualisiert",
+        "savedDesc": "Die Details wurden erfolgreich gespeichert."
     }
 }

@@ -261,6 +261,25 @@
         "permissionDenied": {
             "title": "Permission Denied",
             "description": "You do not have the required permissions to view this section."
+        },
+        "smtp": {
+            "title": "Mailer & SMTP Settings",
+            "description": "Configure outgoing SMTP mail server to automatically email responses to contact inquiries.",
+            "host": "SMTP Host",
+            "port": "Port",
+            "username": "SMTP Username / Email",
+            "password": "SMTP Password / App Password",
+            "senderName": "From Name",
+            "senderEmail": "From Email (Reply-To)",
+            "secureSsl": "SSL (Port 465)",
+            "testSectionTitle": "Test SMTP Server Handshake",
+            "testSectionDesc": "Send a verification email to test credentials and network delivery.",
+            "sendTest": "Send Test Email",
+            "testing": "Verifying...",
+            "testSuccessTitle": "SMTP Connection Verified",
+            "testFailedTitle": "SMTP Test Failed",
+            "missingCredsTitle": "Missing SMTP Credentials",
+            "missingCredsDesc": "Please fill in Host, Username, and Password before testing."
         }
     },
     "tools": {
@@ -328,13 +347,13 @@
         }
     },
     "users": {
-        "title": "User Management",
+        "title": "User Accounts & Access Governance",
         "description": "Search for, view, and manage user accounts and roles.",
         "permissionDenied": "Permission Denied",
         "permissionDeniedDescription": "You do not have the required permissions to view user data.",
         "errorTitle": "Error Loading Users",
         "errorDescription": "There was an issue fetching the user list. Please try again.",
-        "searchPlaceholder": "Search for a user by email...",
+        "searchPlaceholder": "Search user, email, company, ID...",
         "searchButton": "Search",
         "user": "User",
         "email": "Email",
@@ -359,7 +378,8 @@
             "warningSuccessTitle": "Warning Issued",
             "warningSuccessDescription": "A warning has been recorded for {{name}}.",
             "warningErrorTitle": "Failed to Issue Warning"
-        }
+        },
+        "subtitle": "Edit user profile data, configure system roles, manage Mate+ subscriptions, and monitor account health."
     },
     "payments": {
         "title": "Payment History",
@@ -515,6 +535,26 @@
         "cancel": "Cancel",
         "confirmDelete": "Delete Submission",
         "replySaved": "Reply Saved & Logged",
-        "replySavedDesc": "Response has been logged into the inquiry record."
+        "replySavedDesc": "Response has been logged into the inquiry record.",
+        "replyAndEmailed": "Reply Saved & Emailed",
+        "smtpDisabledNote": "Logged in inquiry history. Note: Outgoing SMTP is disabled in Settings."
+    },
+    "userEdit": {
+        "title": "Edit User Account Details",
+        "subtitle": "Modify profile credentials, system roles, subscription state, and suspension.",
+        "fullName": "Full Name",
+        "email": "Email Address",
+        "systemRole": "System Role",
+        "planAction": "Mate+ Subscription Action",
+        "company": "Company / Plant",
+        "jobTitle": "Job Title / Specialization",
+        "phone": "Phone Number",
+        "suspendAccount": "Suspend Account Access",
+        "suspendAccountDesc": "Temporarily disable user login and block access to calculators.",
+        "adminNotes": "Internal Administrative Notes",
+        "cancel": "Cancel",
+        "saveButton": "Save User Details",
+        "savedTitle": "User Profile Updated",
+        "savedDesc": "Details were updated successfully."
     }
 }

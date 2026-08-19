@@ -261,6 +261,25 @@
         "permissionDenied": {
             "title": "تم رفض الإذن",
             "description": "يجب أن تكون مسؤولاً لعرض هذه الصفحة."
+        },
+        "smtp": {
+            "title": "إعدادات البريد و SMTP",
+            "description": "قم بتهيئة خادم SMTP الصادر لإرسال الردود التلقائية على استفسارات التواصل.",
+            "host": "مضيف SMTP",
+            "port": "المنفذ",
+            "username": "اسم مستخدم / بريد SMTP",
+            "password": "كلمة مرور SMTP / كلمة مرور التطبيق",
+            "senderName": "اسم المرسل",
+            "senderEmail": "بريد المرسل (Reply-To)",
+            "secureSsl": "SSL (منفذ 465)",
+            "testSectionTitle": "اختبار اتصال خادم SMTP",
+            "testSectionDesc": "أرسل بريداً تجريبياً لاختبار صحة بيانات الاعتماد.",
+            "sendTest": "إرسال بريد تجريبي",
+            "testing": "جارٍ التحقق...",
+            "testSuccessTitle": "تم التحقق من اتصال SMTP بنجاح",
+            "testFailedTitle": "فشل اختبار SMTP",
+            "missingCredsTitle": "بيانات SMTP غير مكتملة",
+            "missingCredsDesc": "يرجى إدخال المضيف واسم المستخدم وكلمة المرور قبل الاختبار."
         }
     },
     "tools": {
@@ -328,13 +347,13 @@
         }
     },
     "users": {
-        "title": "إدارة المستخدمين",
+        "title": "حسابات المستخدمين وإدارة الوصول",
         "description": "البحث عن الحسابات وتعديل رتب المستخدمين.",
         "permissionDenied": "تم رفض الإذن",
         "permissionDeniedDescription": "يجب أن تكون مسؤولاً لعرض هذه الصفحة.",
         "errorTitle": "خطأ في تحميل المستخدمين",
         "errorDescription": "تعذر جلب قائمة المستخدمين.",
-        "searchPlaceholder": "البحث بالبريد الإلكتروني...",
+        "searchPlaceholder": "البحث عن مستخدم، بريد، شركة، معرف...",
         "searchButton": "بحث",
         "user": "المستخدم",
         "email": "البريد الإلكتروني",
@@ -359,7 +378,8 @@
             "warningSuccessTitle": "تم إصدار الإنذار",
             "warningSuccessDescription": "تم تسجيل الإنذار بحق {{name}}.",
             "warningErrorTitle": "فشل إصدار الإنذار"
-        }
+        },
+        "subtitle": "تعديل بيانات المستخدمين، وتهيئة الأدوار، وإدارة اشتراكات Mate+ ومتابعة الحسابات."
     },
     "payments": {
         "title": "سجل المدفوعات",
@@ -515,6 +535,26 @@
         "cancel": "إلغاء",
         "confirmDelete": "حذف الاستفسار",
         "replySaved": "تم حفظ الرد",
-        "replySavedDesc": "تم تسجيل الرد بنجاح في سجل الاستفسار."
+        "replySavedDesc": "تم تسجيل الرد بنجاح في سجل الاستفسار.",
+        "replyAndEmailed": "تم حفظ الرد وإرساله عبر البريد",
+        "smtpDisabledNote": "تم التسجيل في السجل. ملاحظة: خادم SMTP الصادر معطل في الإعدادات."
+    },
+    "userEdit": {
+        "title": "تعديل بيانات المستخدم",
+        "subtitle": "تعديل بيانات الحساب، والأدوار، وحالة الاشتراك، وتعليق الحساب.",
+        "fullName": "الاسم الكامل",
+        "email": "البريد الإلكتروني",
+        "systemRole": "الدور في النظام",
+        "planAction": "إجراء اشتراك Mate+",
+        "company": "الشركة / المنشأة",
+        "jobTitle": "المسمى الوظيفي / التخصص",
+        "phone": "رقم الهاتف",
+        "suspendAccount": "تعليق وصول الحساب",
+        "suspendAccountDesc": "تعطيل تسجيل الدخول والوصول للآلات الحاسبة مؤقتاً.",
+        "adminNotes": "ملاحظات إدارية داخلية",
+        "cancel": "إلغاء",
+        "saveButton": "حفظ بيانات المستخدم",
+        "savedTitle": "تم تحديث ملف المستخدم",
+        "savedDesc": "تم تحديث البيانات بنجاح."
     }
 }

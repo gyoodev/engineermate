@@ -25,7 +25,12 @@ import {
   Globe,
   Sparkles,
   CheckCircle2,
-  DollarSign
+  DollarSign,
+  Mail,
+  Send,
+  Check,
+  Server,
+  Lock
 } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
@@ -34,23 +39,32 @@ import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/hooks/use-translation';
 
 const settingsSchema = z.object({
-  siteName: z.string().min(1, "Site name is required"),
+  siteName: z.string().min(1, 'Site name is required'),
   description: z.string(),
   metaTags: z.string(),
   siteAuthor: z.string(),
-  adminEmail: z.string().email("Invalid email address"),
+  adminEmail: z.string().email('Invalid email address'),
   maintenanceMode: z.boolean(),
   showNotification: z.boolean(),
   notificationMessage: z.string(),
   matePlusPrice: z.coerce.number().min(0).optional(),
   matePlusDiscountPrice: z.coerce.number().min(0).optional(),
   // PayPal Gateway Details
-  paypalEmail: z.string().email("Invalid email address").or(z.literal('')).optional(),
+  paypalEmail: z.string().email('Invalid email address').or(z.literal('')).optional(),
   paypalClientId: z.string().optional(),
   paypalClientSecret: z.string().optional(),
   paypalEnvironment: z.enum(['live', 'sandbox']).default('live'),
   paypalCurrency: z.string().default('EUR'),
   paypalWebhookId: z.string().optional(),
+  // Mailer / SMTP Configuration
+  smtpEnabled: z.boolean().default(false),
+  smtpHost: z.string().optional(),
+  smtpPort: z.coerce.number().min(1).max(65535).default(587),
+  smtpSecure: z.boolean().default(false),
+  smtpUser: z.string().optional(),
+  smtpPass: z.string().optional(),
+  smtpSenderName: z.string().default('EngineerMate Support'),
+  smtpSenderEmail: z.string().email('Invalid email address').or(z.literal('')).optional(),
 });
 
 type SettingsFormValues = z.infer<typeof settingsSchema>;
@@ -62,6 +76,12 @@ export default function AdminSettingsPage() {
   const { t } = useTranslation('admin');
   const [loading, setLoading] = useState(false);
   const [showSecret, setShowSecret] = useState(false);
+  const [showSmtpPass, setShowSmtpPass] = useState(false);
+
+  // Test SMTP state
+  const [testEmailAddress, setTestEmailAddress] = useState('');
+  const [isTestingSmtp, setIsTestingSmtp] = useState(false);
+  const [smtpTestResult, setSmtpTestResult] = useState<{ success: boolean; message: string } | null>(null);
 
   const userProfileRef = useMemoFirebase(
     () => (user && firestore ? doc(firestore, 'users', user.uid) : null),
@@ -97,6 +117,14 @@ export default function AdminSettingsPage() {
       paypalEnvironment: 'live',
       paypalCurrency: 'EUR',
       paypalWebhookId: '',
+      smtpEnabled: false,
+      smtpHost: '',
+      smtpPort: 587,
+      smtpSecure: false,
+      smtpUser: '',
+      smtpPass: '',
+      smtpSenderName: 'EngineerMate Support',
+      smtpSenderEmail: '',
     },
   });
 
@@ -119,9 +147,21 @@ export default function AdminSettingsPage() {
         paypalEnvironment: settings.paypalEnvironment || 'live',
         paypalCurrency: settings.paypalCurrency || 'EUR',
         paypalWebhookId: settings.paypalWebhookId || '',
+        smtpEnabled: !!settings.smtpEnabled,
+        smtpHost: settings.smtpHost || '',
+        smtpPort: typeof settings.smtpPort === 'number' ? settings.smtpPort : 587,
+        smtpSecure: !!settings.smtpSecure,
+        smtpUser: settings.smtpUser || '',
+        smtpPass: settings.smtpPass || '',
+        smtpSenderName: settings.smtpSenderName || 'EngineerMate Support',
+        smtpSenderEmail: settings.smtpSenderEmail || '',
       });
+
+      if (settings.adminEmail && !testEmailAddress) {
+        setTestEmailAddress(settings.adminEmail);
+      }
     }
-  }, [settings, form]);
+  }, [settings, form, testEmailAddress]);
 
   const onSubmit = async (values: SettingsFormValues) => {
     if (!firestore || !isAdmin || !settingsRef) return;
@@ -131,12 +171,71 @@ export default function AdminSettingsPage() {
       await setDoc(settingsRef, values, { merge: true });
       toast({
         title: t('settings.toast.successTitle') || 'Settings Saved',
-        description: t('settings.toast.successDescription') || 'Platform and PayPal configuration updated successfully.',
+        description: t('settings.toast.successDescription') || 'Platform, PayPal, and Mailer configuration updated successfully.',
       });
     } catch (error: any) {
       toast({ variant: 'destructive', title: 'Error', description: error.message });
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleTestSmtp = async () => {
+    const currentValues = form.getValues();
+    if (!currentValues.smtpHost || !currentValues.smtpUser || !currentValues.smtpPass) {
+      toast({
+        variant: 'destructive',
+        title: t('settings.smtp.missingCredsTitle') || 'Missing SMTP Credentials',
+        description: t('settings.smtp.missingCredsDesc') || 'Please fill in Host, Username, and Password before testing.',
+      });
+      return;
+    }
+
+    setIsTestingSmtp(true);
+    setSmtpTestResult(null);
+
+    try {
+      const res = await fetch('/api/admin/test-smtp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          testEmail: testEmailAddress || currentValues.adminEmail || currentValues.smtpUser,
+          configOverride: {
+            smtpHost: currentValues.smtpHost,
+            smtpPort: currentValues.smtpPort,
+            smtpSecure: currentValues.smtpSecure,
+            smtpUser: currentValues.smtpUser,
+            smtpPass: currentValues.smtpPass,
+            smtpSenderName: currentValues.smtpSenderName,
+            smtpSenderEmail: currentValues.smtpSenderEmail,
+          },
+        }),
+      });
+
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setSmtpTestResult({ success: true, message: data.message });
+        toast({
+          title: t('settings.smtp.testSuccessTitle') || 'SMTP Connection Verified',
+          description: data.message,
+        });
+      } else {
+        setSmtpTestResult({ success: false, message: data.error || 'Connection failed.' });
+        toast({
+          variant: 'destructive',
+          title: t('settings.smtp.testFailedTitle') || 'SMTP Test Failed',
+          description: data.error || 'Could not connect to SMTP server.',
+        });
+      }
+    } catch (err: any) {
+      setSmtpTestResult({ success: false, message: err.message || 'Network error.' });
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: err.message || 'Failed to trigger test email.',
+      });
+    } finally {
+      setIsTestingSmtp(false);
     }
   };
 
@@ -171,7 +270,7 @@ export default function AdminSettingsPage() {
               <Settings className="w-5 h-5 text-primary" /> {t('settings.title') || 'Platform & Gateway Settings'}
             </CardTitle>
             <CardDescription className="text-xs">
-              {t('settings.description') || 'Configure site metadata, subscription monetization, PayPal payment gateway, and banners.'}
+              {t('settings.description') || 'Configure site metadata, subscription monetization, SMTP mailer, PayPal gateway, and banners.'}
             </CardDescription>
           </div>
           <Badge variant="outline" className="w-fit text-xs gap-1 py-1">
@@ -227,7 +326,251 @@ export default function AdminSettingsPage() {
 
             <Separator />
 
-            {/* 2. PayPal Gateway Configuration (NEW) */}
+            {/* 2. Mailer & Outgoing SMTP Configuration (NEW) */}
+            <div className="space-y-3.5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono flex items-center gap-1.5">
+                    <Mail className="w-4 h-4 text-primary" /> {t('settings.smtp.title') || 'Mailer & SMTP Settings'}
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    {t('settings.smtp.description') || 'Configure outgoing SMTP mail server to automatically email responses to contact inquiries.'}
+                  </p>
+                </div>
+                <FormField
+                  control={form.control}
+                  name="smtpEnabled"
+                  render={({ field }) => (
+                    <FormItem className="flex items-center gap-2 space-y-0">
+                      <FormLabel className="text-xs font-semibold">
+                        {field.value ? (
+                          <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
+                            SMTP Active
+                          </Badge>
+                        ) : (
+                          <Badge variant="outline" className="text-muted-foreground text-[10px]">
+                            SMTP Disabled
+                          </Badge>
+                        )}
+                      </FormLabel>
+                      <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} /></FormControl>
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <div className="p-4 rounded-xl border glass-panel space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  {/* SMTP Host */}
+                  <FormField
+                    control={form.control}
+                    name="smtpHost"
+                    render={({ field }) => (
+                      <FormItem className="sm:col-span-2">
+                        <FormLabel className="text-xs">{t('settings.smtp.host') || 'SMTP Host'}</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="e.g., smtp.gmail.com, mail.engineermate.com"
+                            className="h-9 text-xs font-mono"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* SMTP Port */}
+                  <FormField
+                    control={form.control}
+                    name="smtpPort"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs">{t('settings.smtp.port') || 'Port'}</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            placeholder="587"
+                            className="h-9 text-xs font-mono"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {/* SMTP Username */}
+                  <FormField
+                    control={form.control}
+                    name="smtpUser"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs">{t('settings.smtp.username') || 'SMTP Username / Email'}</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="support@engineermate.com"
+                            className="h-9 text-xs font-mono"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* SMTP Password */}
+                  <FormField
+                    control={form.control}
+                    name="smtpPass"
+                    render={({ field }) => (
+                      <FormItem>
+                        <div className="flex items-center justify-between">
+                          <FormLabel className="text-xs">{t('settings.smtp.password') || 'SMTP Password / App Password'}</FormLabel>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="h-5 px-1 text-[10px] text-muted-foreground"
+                            onClick={() => setShowSmtpPass(!showSmtpPass)}
+                          >
+                            {showSmtpPass ? <EyeOff className="w-3 h-3 mr-1" /> : <Eye className="w-3 h-3 mr-1" />}
+                            {showSmtpPass ? 'Hide' : 'Show'}
+                          </Button>
+                        </div>
+                        <FormControl>
+                          <Input
+                            type={showSmtpPass ? 'text' : 'password'}
+                            placeholder="••••••••••••••••"
+                            className="h-9 text-xs font-mono"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  {/* Sender Display Name */}
+                  <FormField
+                    control={form.control}
+                    name="smtpSenderName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs">{t('settings.smtp.senderName') || 'From Name'}</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="EngineerMate Support"
+                            className="h-9 text-xs"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* Sender Email */}
+                  <FormField
+                    control={form.control}
+                    name="smtpSenderEmail"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs">{t('settings.smtp.senderEmail') || 'From Email (Reply-To)'}</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="email"
+                            placeholder="support@engineermate.com"
+                            className="h-9 text-xs font-mono"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* SSL / Secure Toggle */}
+                  <FormField
+                    control={form.control}
+                    name="smtpSecure"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-row items-center justify-between rounded-lg border p-2.5 bg-card/60 mt-auto h-9">
+                        <div className="space-y-0.5">
+                          <FormLabel className="text-xs font-semibold cursor-pointer">
+                            {t('settings.smtp.secureSsl') || 'SSL (Port 465)'}
+                          </FormLabel>
+                        </div>
+                        <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} /></FormControl>
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Test Connection Card */}
+                <div className="pt-3 border-t border-border/50">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="space-y-0.5">
+                      <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                        <Server className="w-3.5 h-3.5 text-primary" /> {t('settings.smtp.testSectionTitle') || 'Test SMTP Server Handshake'}
+                      </span>
+                      <p className="text-[11px] text-muted-foreground">
+                        {t('settings.smtp.testSectionDesc') || 'Send a verification email to test credentials and network delivery.'}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <Input
+                        type="email"
+                        placeholder="test-recipient@example.com"
+                        value={testEmailAddress}
+                        onChange={(e) => setTestEmailAddress(e.target.value)}
+                        className="h-8 text-xs w-48 font-mono bg-card"
+                      />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleTestSmtp}
+                        disabled={isTestingSmtp}
+                        className="h-8 text-xs font-semibold gap-1.5 flex-shrink-0"
+                      >
+                        {isTestingSmtp ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5 text-primary" />}
+                        {isTestingSmtp ? (t('settings.smtp.testing') || 'Verifying...') : (t('settings.smtp.sendTest') || 'Send Test Email')}
+                      </Button>
+                    </div>
+                  </div>
+
+                  {smtpTestResult && (
+                    <div
+                      className={`mt-2.5 p-2.5 rounded-lg text-xs flex items-start gap-2 border ${
+                        smtpTestResult.success
+                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+                          : 'bg-destructive/10 border-destructive/30 text-destructive'
+                      }`}
+                    >
+                      {smtpTestResult.success ? (
+                        <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                      ) : (
+                        <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                      )}
+                      <div className="space-y-0.5">
+                        <p className="font-semibold">{smtpTestResult.success ? 'SMTP Connection Succeeded' : 'SMTP Error'}</p>
+                        <p className="text-[11px] leading-tight font-mono">{smtpTestResult.message}</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* 3. PayPal Gateway Configuration */}
             <div className="space-y-3.5">
               <div className="flex items-center justify-between">
                 <div>
@@ -252,9 +595,9 @@ export default function AdminSettingsPage() {
                         <FormControl>
                           <Input
                             type="email"
-                            placeholder={t('settings.paypal.paypalEmailPlaceholder') || 'e.g., payments@yourbusiness.com'}
+                            placeholder="billing@engineermate.com"
                             {...field}
-                            className="h-9 text-xs"
+                            className="h-9 text-xs font-mono"
                           />
                         </FormControl>
                         <FormMessage />
@@ -262,7 +605,60 @@ export default function AdminSettingsPage() {
                     )}
                   />
 
-                  {/* Gateway Environment */}
+                  {/* PayPal Client ID */}
+                  <FormField
+                    control={form.control}
+                    name="paypalClientId"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs">{t('settings.paypal.paypalClientId') || 'PayPal REST Client ID'}</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="Axxxxxx..."
+                            {...field}
+                            className="h-9 text-xs font-mono"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  {/* PayPal Secret */}
+                  <FormField
+                    control={form.control}
+                    name="paypalClientSecret"
+                    render={({ field }) => (
+                      <FormItem className="sm:col-span-2">
+                        <div className="flex items-center justify-between">
+                          <FormLabel className="text-xs">{t('settings.paypal.paypalClientSecret') || 'PayPal Secret Key'}</FormLabel>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="h-5 px-1 text-[10px] text-muted-foreground"
+                            onClick={() => setShowSecret(!showSecret)}
+                          >
+                            {showSecret ? <EyeOff className="w-3 h-3 mr-1" /> : <Eye className="w-3 h-3 mr-1" />}
+                            {showSecret ? 'Hide' : 'Show'}
+                          </Button>
+                        </div>
+                        <FormControl>
+                          <Input
+                            type={showSecret ? 'text' : 'password'}
+                            placeholder="Exxxxxx..."
+                            {...field}
+                            className="h-9 text-xs font-mono"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* Environment */}
                   <FormField
                     control={form.control}
                     name="paypalEnvironment"
@@ -271,16 +667,16 @@ export default function AdminSettingsPage() {
                         <FormLabel className="text-xs">{t('settings.paypal.paypalEnvironment') || 'Gateway Environment'}</FormLabel>
                         <Select onValueChange={field.onChange} value={field.value}>
                           <FormControl>
-                            <SelectTrigger className="h-9 text-xs">
-                              <SelectValue placeholder="Select environment" />
+                            <SelectTrigger className="h-9 text-xs font-semibold">
+                              <SelectValue placeholder="Select mode" />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="live" className="text-xs">
-                              🟢 {t('settings.paypal.paypalEnvironmentLive') || 'Live (Production)'}
+                            <SelectItem value="live" className="text-xs text-emerald-600 font-semibold">
+                              Live Production
                             </SelectItem>
-                            <SelectItem value="sandbox" className="text-xs">
-                              🟡 {t('settings.paypal.paypalEnvironmentSandbox') || 'Sandbox (Testing)'}
+                            <SelectItem value="sandbox" className="text-xs text-amber-600 font-semibold">
+                              Sandbox Test
                             </SelectItem>
                           </SelectContent>
                         </Select>
@@ -291,58 +687,7 @@ export default function AdminSettingsPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {/* PayPal Client ID */}
-                  <FormField
-                    control={form.control}
-                    name="paypalClientId"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-xs">{t('settings.paypal.paypalClientId') || 'PayPal Client ID'}</FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder={t('settings.paypal.paypalClientIdPlaceholder') || 'Paste PayPal REST App Client ID'}
-                            {...field}
-                            className="h-9 text-xs font-mono"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  {/* PayPal Client Secret */}
-                  <FormField
-                    control={form.control}
-                    name="paypalClientSecret"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-xs flex items-center justify-between">
-                          <span>{t('settings.paypal.paypalClientSecret') || 'PayPal Secret Key'}</span>
-                          <button
-                            type="button"
-                            onClick={() => setShowSecret(!showSecret)}
-                            className="text-[11px] text-primary hover:underline flex items-center gap-1 font-normal"
-                          >
-                            {showSecret ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
-                            {showSecret ? 'Hide' : 'Show'}
-                          </button>
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            type={showSecret ? 'text' : 'password'}
-                            placeholder={t('settings.paypal.paypalClientSecretPlaceholder') || 'Paste PayPal REST App Secret Key'}
-                            {...field}
-                            className="h-9 text-xs font-mono"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {/* Transaction Currency */}
+                  {/* Currency */}
                   <FormField
                     control={form.control}
                     name="paypalCurrency"
@@ -369,7 +714,7 @@ export default function AdminSettingsPage() {
                     )}
                   />
 
-                  {/* Webhook ID (Optional) */}
+                  {/* Webhook ID */}
                   <FormField
                     control={form.control}
                     name="paypalWebhookId"
@@ -378,7 +723,7 @@ export default function AdminSettingsPage() {
                         <FormLabel className="text-xs">{t('settings.paypal.paypalWebhookId') || 'PayPal Webhook ID (Optional)'}</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder={t('settings.paypal.paypalWebhookIdPlaceholder') || 'e.g., 4LH837190V...'}
+                            placeholder="e.g., 4LH837190V..."
                             {...field}
                             className="h-9 text-xs font-mono"
                           />
@@ -393,7 +738,7 @@ export default function AdminSettingsPage() {
 
             <Separator />
 
-            {/* 3. Pricing & Monetization */}
+            {/* 4. Pricing & Monetization */}
             <div className="space-y-3">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono">
                 {t('settings.payments.title') || 'Plan Pricing'}
@@ -426,7 +771,7 @@ export default function AdminSettingsPage() {
 
             <Separator />
 
-            {/* 4. Maintenance & Banners */}
+            {/* 5. Maintenance & Banners */}
             <div className="space-y-3">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono">
                 {t('settings.banners.title') || 'System Banners & Notifications'}

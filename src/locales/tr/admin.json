@@ -261,6 +261,25 @@
         "permissionDenied": {
             "title": "Yetki Reddedildi",
             "description": "Bu sayfayı görüntülemek için yönetici olmalısınız."
+        },
+        "smtp": {
+            "title": "Posta ve SMTP Ayarları",
+            "description": "İletişim taleplerine doğrudan yanıt göndermek için giden SMTP posta sunucusunu yapılandırın.",
+            "host": "SMTP Sunucusu",
+            "port": "Bağlantı Noktası",
+            "username": "SMTP Kullanıcı Adı / E-posta",
+            "password": "SMTP Parolası / Uygulama Parolası",
+            "senderName": "Gönderen Adı",
+            "senderEmail": "Gönderen E-postası (Reply-To)",
+            "secureSsl": "SSL (Port 465)",
+            "testSectionTitle": "SMTP Bağlantı Testi",
+            "testSectionDesc": "Kimlik bilgilerini ve teslimatı doğrulamak için bir test e-postası gönderin.",
+            "sendTest": "Test E-postası Gönder",
+            "testing": "Doğrulanıyor...",
+            "testSuccessTitle": "SMTP Bağlantısı Doğrulandı",
+            "testFailedTitle": "SMTP Testi Başarısız",
+            "missingCredsTitle": "Eksik SMTP Bilgileri",
+            "missingCredsDesc": "Lütfen test etmeden önce Sunucu, Kullanıcı Adı ve Parola alanlarını doldurun."
         }
     },
     "tools": {
@@ -328,13 +347,13 @@
         }
     },
     "users": {
-        "title": "Kullanıcı Yönetimi",
+        "title": "Kullanıcı Hesapları ve Erişim Yönetimi",
         "description": "Kullanıcı hesaplarını ve rollerini yönetin.",
         "permissionDenied": "Yetki Reddedildi",
         "permissionDeniedDescription": "Bu sayfayı görüntülemek için yönetici olmalısınız.",
         "errorTitle": "Kullanıcılar Yüklenemedi",
         "errorDescription": "Kullanıcı listesi alınamadı.",
-        "searchPlaceholder": "E-postaya göre ara...",
+        "searchPlaceholder": "Kullanıcı, e-posta, şirket, ID ara...",
         "searchButton": "Ara",
         "user": "Kullanıcı",
         "email": "E-posta",
@@ -359,7 +378,8 @@
             "warningSuccessTitle": "Uyarı Verildi",
             "warningSuccessDescription": "{{name}} için uyarı kaydedildi.",
             "warningErrorTitle": "Uyarı Verilemedi"
-        }
+        },
+        "subtitle": "Profil verilerini düzenleyin, sistem rollerini yapılandırın ve Mate+ aboneliklerini yönetin."
     },
     "payments": {
         "title": "Ödeme Geçmişi",
@@ -515,6 +535,26 @@
         "cancel": "İptal",
         "confirmDelete": "Talebi Sil",
         "replySaved": "Yanıt Kaydedildi",
-        "replySavedDesc": "Yanıt talep kaydına başarıyla eklendi."
+        "replySavedDesc": "Yanıt talep kaydına başarıyla eklendi.",
+        "replyAndEmailed": "Yanıt Kaydedildi ve E-postalandı",
+        "smtpDisabledNote": "Geçmişe kaydedildi. Not: Giden SMTP posta sunucusu Ayarlar kısmında devre dışı bırakılmıştır."
+    },
+    "userEdit": {
+        "title": "Kullanıcı Bilgilerini Düzenle",
+        "subtitle": "Profil bilgilerini, sistem rollerini, abonelik durumunu ve askıya alma ayarlarını değiştirin.",
+        "fullName": "Tam Adı",
+        "email": "E-posta Adresi",
+        "systemRole": "Sistem Rolü",
+        "planAction": "Mate+ Abonelik İşlemi",
+        "company": "Şirket / Tesis",
+        "jobTitle": "Unvan / Uzmanlık",
+        "phone": "Telefon Numarası",
+        "suspendAccount": "Hesap Erişimini Askıya Al",
+        "suspendAccountDesc": "Kullanıcı girişini ve araçlara erişimi geçici olarak engeller.",
+        "adminNotes": "Dahili Yönetici Notları",
+        "cancel": "İptal",
+        "saveButton": "Bilgileri Kaydet",
+        "savedTitle": "Kullanıcı Profili Güncellendi",
+        "savedDesc": "Bilgiler başarıyla güncellendi."
     }
 }

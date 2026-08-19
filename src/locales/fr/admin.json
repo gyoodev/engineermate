@@ -261,6 +261,25 @@
         "permissionDenied": {
             "title": "Permission Refusée",
             "description": "Vous devez être administrateur pour voir cette page."
+        },
+        "smtp": {
+            "title": "Configuration de la messagerie (SMTP)",
+            "description": "Configurez le serveur SMTP sortant pour envoyer automatiquement les réponses aux demandes de contact.",
+            "host": "Hôte SMTP",
+            "port": "Port",
+            "username": "Nom d'utilisateur / E-mail SMTP",
+            "password": "Mot de passe SMTP / Mot de passe d'application",
+            "senderName": "Nom de l'expéditeur",
+            "senderEmail": "E-mail de l'expéditeur (Reply-To)",
+            "secureSsl": "SSL (Port 465)",
+            "testSectionTitle": "Test de connexion SMTP",
+            "testSectionDesc": "Envoyez un e-mail de test pour vérifier la configuration et la livraison.",
+            "sendTest": "Envoyer un e-mail de test",
+            "testing": "Vérification...",
+            "testSuccessTitle": "Connexion SMTP vérifiée",
+            "testFailedTitle": "Échec du test SMTP",
+            "missingCredsTitle": "Identifiants SMTP manquants",
+            "missingCredsDesc": "Veuillez renseigner l'hôte, le nom d'utilisateur et le mot de passe."
         }
     },
     "tools": {
@@ -328,13 +347,13 @@
         }
     },
     "users": {
-        "title": "Gestion des Utilisateurs",
+        "title": "Comptes utilisateurs & Gouvernance des accès",
         "description": "Recherchez et gérez les comptes utilisateurs et rôles.",
         "permissionDenied": "Permission Refusée",
         "permissionDeniedDescription": "Vous devez être administrateur pour voir cette page.",
         "errorTitle": "Erreur de Chargement des Utilisateurs",
         "errorDescription": "Impossible d'obtenir la liste des utilisateurs.",
-        "searchPlaceholder": "Rechercher par adresse e-mail...",
+        "searchPlaceholder": "Rechercher utilisateur, e-mail, entreprise, ID...",
         "searchButton": "Rechercher",
         "user": "Utilisateur",
         "email": "E-mail",
@@ -359,7 +378,8 @@
             "warningSuccessTitle": "Avertissement Enregistré",
             "warningSuccessDescription": "Un avertissement a été notifié à {{name}}.",
             "warningErrorTitle": "Échec d'Envoi de l'Avertissement"
-        }
+        },
+        "subtitle": "Modifiez les profils, configurez les rôles et gérez les abonnements Mate+."
     },
     "payments": {
         "title": "Historique des Paiements",
@@ -515,6 +535,26 @@
         "cancel": "Annuler",
         "confirmDelete": "Supprimer la demande",
         "replySaved": "Réponse enregistrée",
-        "replySavedDesc": "La réponse a été consignée dans le dossier."
+        "replySavedDesc": "La réponse a été consignée dans le dossier.",
+        "replyAndEmailed": "Réponse enregistrée et envoyée par e-mail",
+        "smtpDisabledNote": "Enregistré dans l'historique. Remarque : Le serveur SMTP sortant est désactivé dans les paramètres."
+    },
+    "userEdit": {
+        "title": "Modifier les détails de l'utilisateur",
+        "subtitle": "Modifiez les informations du profil, les rôles, l'abonnement et la suspension.",
+        "fullName": "Nom complet",
+        "email": "Adresse e-mail",
+        "systemRole": "Rôle système",
+        "planAction": "Action d'abonnement Mate+",
+        "company": "Entreprise / Usine",
+        "jobTitle": "Poste / Spécialisation",
+        "phone": "Numéro de téléphone",
+        "suspendAccount": "Suspendre l'accès au compte",
+        "suspendAccountDesc": "Désactive temporairement la connexion et l'accès aux outils.",
+        "adminNotes": "Notes administratives internes",
+        "cancel": "Annuler",
+        "saveButton": "Enregistrer les modifications",
+        "savedTitle": "Profil utilisateur mis à jour",
+        "savedDesc": "Les détails ont été mis à jour avec succès."
     }
 }

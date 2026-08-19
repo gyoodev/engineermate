@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useCollection, useFirestore, useMemoFirebase, useUser } from '@/firebase';
-import { collection, doc, addDoc, serverTimestamp, updateDoc, query, where, getDocs } from 'firebase/firestore';
+import { collection, doc, addDoc, serverTimestamp, updateDoc, query, where, getDocs, Timestamp } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -26,7 +26,16 @@ import {
   ShieldAlert,
   Flame,
   MinusCircle,
-  PlusCircle
+  PlusCircle,
+  UserCog,
+  Edit,
+  Building,
+  Briefcase,
+  Phone,
+  Ban,
+  FileText,
+  Save,
+  Check
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -38,18 +47,34 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useTranslation } from '@/hooks/use-translation';
 import { Input } from '@/components/ui/input';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
 import * as z from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Textarea } from '@/components/ui/textarea';
+import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const warningSchema = z.object({
   reason: z.string().min(10, 'Reason must be at least 10 characters long.'),
 });
+
+const editUserSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters.'),
+  email: z.string().email('Please enter a valid email address.').or(z.literal('')),
+  roleId: z.enum(['user', 'mate+', 'moderator', 'admin']),
+  subscriptionStatus: z.enum(['active', 'deactivated', 'lifetime', 'trial']),
+  planDurationAction: z.enum(['keep', 'reset_free', '1m', '3m', '6m', '12m', 'lifetime']),
+  company: z.string().optional(),
+  jobTitle: z.string().optional(),
+  phone: z.string().optional(),
+  isSuspended: z.boolean().default(false),
+  adminNotes: z.string().optional(),
+});
+
+type EditUserFormValues = z.infer<typeof editUserSchema>;
 
 const getInitials = (name: string) => {
   if (!name) return 'U';
@@ -58,12 +83,344 @@ const getInitials = (name: string) => {
   return initials.toUpperCase();
 };
 
+function EditUserModal({
+  user,
+  isOpen,
+  onClose,
+}: {
+  user: any;
+  isOpen: boolean;
+  onClose: () => void;
+}) {
+  const { toast } = useToast();
+  const firestore = useFirestore();
+  const { t } = useTranslation('admin');
+  const [isSaving, setIsSaving] = useState(false);
+
+  const form = useForm<EditUserFormValues>({
+    resolver: zodResolver(editUserSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+      roleId: 'user',
+      subscriptionStatus: 'deactivated',
+      planDurationAction: 'keep',
+      company: '',
+      jobTitle: '',
+      phone: '',
+      isSuspended: false,
+      adminNotes: '',
+    },
+  });
+
+  useEffect(() => {
+    if (user) {
+      form.reset({
+        name: user.name || '',
+        email: user.email || '',
+        roleId: user.roleId || 'user',
+        subscriptionStatus: user.roleId === 'mate+' || user.isMatePlus ? 'active' : 'deactivated',
+        planDurationAction: 'keep',
+        company: user.company || '',
+        jobTitle: user.jobTitle || user.specialty || '',
+        phone: user.phone || '',
+        isSuspended: !!user.isSuspended,
+        adminNotes: user.adminNotes || '',
+      });
+    }
+  }, [user, form]);
+
+  const onEditSubmit = async (values: EditUserFormValues) => {
+    if (!firestore || !user) return;
+    setIsSaving(true);
+
+    try {
+      const userRef = doc(firestore, 'users', user.id);
+      const isGrantingMatePlus = values.roleId === 'mate+' || values.subscriptionStatus === 'active' || values.subscriptionStatus === 'lifetime';
+
+      let newExpiry = user.subscriptionEndDate || null;
+      let newIsMatePlus = isGrantingMatePlus;
+
+      if (values.planDurationAction === 'reset_free') {
+        newExpiry = null;
+        newIsMatePlus = false;
+        // Cancel active subscriptions in collection
+        const subsRef = collection(firestore, 'subscriptions');
+        const q = query(subsRef, where('userId', '==', user.id), where('status', '==', 'active'));
+        const activeSubs = await getDocs(q);
+        activeSubs.forEach(async (subDoc) => {
+          await updateDoc(doc(firestore, 'subscriptions', subDoc.id), {
+            status: 'canceled',
+            updatedDate: serverTimestamp(),
+          });
+        });
+      } else if (values.planDurationAction === 'lifetime') {
+        newExpiry = null;
+        newIsMatePlus = true;
+      } else if (values.planDurationAction !== 'keep') {
+        const months = parseInt(values.planDurationAction, 10) || 1;
+        const expiryDate = new Date();
+        expiryDate.setMonth(expiryDate.getMonth() + months);
+        newExpiry = Timestamp.fromDate(expiryDate);
+        newIsMatePlus = true;
+
+        await addDoc(collection(firestore, 'subscriptions'), {
+          userId: user.id,
+          status: 'active',
+          planId: `mate_plus_${months}m_admin_edit`,
+          startDate: serverTimestamp(),
+          endDate: expiryDate,
+          createdDate: serverTimestamp(),
+        });
+      }
+
+      await updateDoc(userRef, {
+        name: values.name.trim(),
+        email: values.email.trim().toLowerCase(),
+        roleId: values.roleId,
+        isMatePlus: newIsMatePlus,
+        subscriptionStatus: newIsMatePlus ? 'active' : 'deactivated',
+        subscriptionEndDate: newExpiry,
+        company: values.company?.trim() || '',
+        jobTitle: values.jobTitle?.trim() || '',
+        phone: values.phone?.trim() || '',
+        isSuspended: values.isSuspended,
+        adminNotes: values.adminNotes?.trim() || '',
+        updatedAt: serverTimestamp(),
+      });
+
+      toast({
+        title: t('userEdit.savedTitle') || 'User Profile Updated',
+        description: t('userEdit.savedDesc') || `Details for ${values.name} were updated successfully.`,
+      });
+
+      onClose();
+    } catch (err: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Update Failed',
+        description: err.message || 'Could not save user changes.',
+      });
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-w-xl w-[95vw] max-h-[90vh] overflow-y-auto">
+        <DialogHeader className="space-y-1 pb-2 border-b">
+          <div className="flex items-center gap-2">
+            <div className="p-2 rounded-lg bg-primary/10 text-primary">
+              <UserCog className="w-5 h-5" />
+            </div>
+            <div>
+              <DialogTitle className="text-lg font-bold text-foreground">
+                {t('userEdit.title') || 'Edit User Account Details'}
+              </DialogTitle>
+              <DialogDescription className="text-xs">
+                {t('userEdit.subtitle') || 'Modify profile credentials, system roles, subscription state, and suspension.'}
+              </DialogDescription>
+            </div>
+          </div>
+        </DialogHeader>
+
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onEditSubmit)} className="space-y-4 pt-2 text-xs">
+            {/* Basic Info */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs font-semibold">{t('userEdit.fullName') || 'Full Name'} *</FormLabel>
+                    <FormControl>
+                      <Input placeholder="John Doe" className="h-9 text-xs bg-card/60" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs font-semibold">{t('userEdit.email') || 'Email Address'}</FormLabel>
+                    <FormControl>
+                      <Input type="email" placeholder="john@example.com" className="h-9 text-xs bg-card/60 font-mono" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            {/* Role & Subscription Selection */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <FormField
+                control={form.control}
+                name="roleId"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs font-semibold">{t('userEdit.systemRole') || 'System Role'} *</FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="h-9 text-xs bg-card/60 font-semibold">
+                          <SelectValue placeholder="Select Role" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="user" className="text-xs">Standard User</SelectItem>
+                        <SelectItem value="mate+" className="text-xs text-role-mateplus font-semibold">👑 Mate+ Pro Member</SelectItem>
+                        <SelectItem value="moderator" className="text-xs text-blue-600 font-semibold">🛡️ Moderator</SelectItem>
+                        <SelectItem value="admin" className="text-xs text-destructive font-semibold">🔑 Administrator</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="planDurationAction"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs font-semibold">{t('userEdit.planAction') || 'Mate+ Subscription Action'}</FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="h-9 text-xs bg-card/60">
+                          <SelectValue placeholder="Subscription action" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="keep" className="text-xs">Keep Current Plan State</SelectItem>
+                        <SelectItem value="1m" className="text-xs">Grant / Extend 1 Month</SelectItem>
+                        <SelectItem value="3m" className="text-xs">Grant / Extend 3 Months</SelectItem>
+                        <SelectItem value="6m" className="text-xs">Grant / Extend 6 Months</SelectItem>
+                        <SelectItem value="12m" className="text-xs">Grant / Extend 1 Year</SelectItem>
+                        <SelectItem value="lifetime" className="text-xs text-role-mateplus font-semibold">Grant Lifetime Access</SelectItem>
+                        <SelectItem value="reset_free" className="text-xs text-destructive font-semibold">Revoke & Revert to Free</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            {/* Organization / Work Info */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <FormField
+                control={form.control}
+                name="company"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs">{t('userEdit.company') || 'Company / Plant'}</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g. Siemens Energy" className="h-9 text-xs bg-card/60" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="jobTitle"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs">{t('userEdit.jobTitle') || 'Job Title / Specialization'}</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g. Lead Vibration Engineer" className="h-9 text-xs bg-card/60" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="phone"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs">{t('userEdit.phone') || 'Phone Number'}</FormLabel>
+                    <FormControl>
+                      <Input placeholder="+1 234 567 890" className="h-9 text-xs bg-card/60 font-mono" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            {/* Suspension / Account Security */}
+            <FormField
+              control={form.control}
+              name="isSuspended"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-center justify-between rounded-xl border p-3 glass-panel">
+                  <div className="space-y-0.5 pr-2">
+                    <FormLabel className="text-xs font-semibold flex items-center gap-1.5 text-foreground cursor-pointer">
+                      <Ban className="w-3.5 h-3.5 text-destructive" />
+                      {t('userEdit.suspendAccount') || 'Suspend Account Access'}
+                    </FormLabel>
+                    <p className="text-[11px] text-muted-foreground">
+                      {t('userEdit.suspendAccountDesc') || 'Temporarily disable user login and block access to calculators.'}
+                    </p>
+                  </div>
+                  <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} /></FormControl>
+                </FormItem>
+              )}
+            />
+
+            {/* Admin Notes */}
+            <FormField
+              control={form.control}
+              name="adminNotes"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-xs">{t('userEdit.adminNotes') || 'Internal Administrative Notes'}</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      placeholder="Private notes visible only to Administrators..."
+                      rows={2}
+                      className="text-xs bg-card/60"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <DialogFooter className="pt-3 border-t">
+              <Button type="button" variant="outline" size="sm" onClick={onClose} className="text-xs">
+                {t('userEdit.cancel') || 'Cancel'}
+              </Button>
+              <Button type="submit" size="sm" disabled={isSaving} className="text-xs font-semibold gap-1.5 shadow-md">
+                {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+                {t('userEdit.saveButton') || 'Save User Details'}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function UserActions({
   targetUser,
   onActivateModalOpen,
+  onEditModalOpen,
 }: {
   targetUser: any;
   onActivateModalOpen: (user: any) => void;
+  onEditModalOpen: (user: any) => void;
 }) {
   const { toast } = useToast();
   const { user: currentUser } = useUser();
@@ -153,7 +510,14 @@ function UserActions({
             <MoreHorizontal className="w-4 h-4" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-52">
+        <DropdownMenuContent align="end" className="w-52 text-xs">
+          <DropdownMenuItem
+            onClick={() => onEditModalOpen(targetUser)}
+            className="font-semibold text-primary cursor-pointer"
+          >
+            <UserCog className="w-3.5 h-3.5 mr-2 text-primary" /> Edit User Details
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
           <DropdownMenuLabel className="text-xs">Subscription Controls</DropdownMenuLabel>
           {!isMatePlus ? (
             <DropdownMenuItem
@@ -233,6 +597,7 @@ export default function AdminUsersPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedRole, setSelectedRole] = useState('all');
   const [activateTargetUser, setActivateTargetUser] = useState<any | null>(null);
+  const [editTargetUser, setEditTargetUser] = useState<any | null>(null);
   const [selectedDuration, setSelectedDuration] = useState('1');
   const [isActivating, setIsActivating] = useState(false);
 
@@ -248,7 +613,8 @@ export default function AdminUsersPage() {
         q === '' ||
         u.name?.toLowerCase().includes(q) ||
         u.email?.toLowerCase().includes(q) ||
-        u.id?.toLowerCase().includes(q);
+        u.id?.toLowerCase().includes(q) ||
+        u.company?.toLowerCase().includes(q);
       return matchesRole && matchesSearch;
     });
   }, [users, selectedRole, searchQuery]);
@@ -330,10 +696,10 @@ export default function AdminUsersPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <CardTitle className="text-xl flex items-center gap-2">
-              <Users className="w-5 h-5 text-primary" /> User Accounts &amp; Mate+ Access
+              <Users className="w-5 h-5 text-primary" /> {t('users.title') || 'User Accounts & Access Governance'}
             </CardTitle>
             <CardDescription className="text-xs">
-              Manage roles, grant or revoke Mate+ subscriptions, and issue account warnings.
+              {t('users.subtitle') || 'Edit user profile data, configure system roles, manage Mate+ subscriptions, and monitor account health.'}
             </CardDescription>
           </div>
 
@@ -341,7 +707,7 @@ export default function AdminUsersPage() {
             <div className="relative flex-1 sm:w-60">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search user, email, ID..."
+                placeholder={t('users.searchPlaceholder') || 'Search user, email, company, ID...'}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-9 h-9 text-xs rounded-full bg-card/60 w-full"
@@ -365,7 +731,7 @@ export default function AdminUsersPage() {
       </CardHeader>
 
       <CardContent className="pt-0">
-        {/* Mobile Cards View (sm:hidden) to prevent narrow screen cutting */}
+        {/* Mobile Cards View (sm:hidden) */}
         <div className="block sm:hidden space-y-3">
           {isLoading ? (
             <div className="flex justify-center items-center py-12">
@@ -375,7 +741,7 @@ export default function AdminUsersPage() {
             filteredUsers.map((targetUser) => {
               const isMatePlus = targetUser.roleId === 'mate+';
               const isAdmin = targetUser.roleId === 'admin';
-              const isMod = targetUser.roleId === 'moderator';
+              const isSuspended = !!targetUser.isSuspended;
 
               return (
                 <div
@@ -391,9 +757,16 @@ export default function AdminUsersPage() {
                         </AvatarFallback>
                       </Avatar>
                       <div className="min-w-0">
-                        <p className="font-semibold text-xs text-foreground truncate">
-                          {targetUser.name || 'Anonymous User'}
-                        </p>
+                        <div className="flex items-center gap-1.5">
+                          <p className="font-semibold text-xs text-foreground truncate">
+                            {targetUser.name || 'Anonymous User'}
+                          </p>
+                          {isSuspended && (
+                            <Badge variant="destructive" className="text-[9px] px-1 py-0">
+                              Suspended
+                            </Badge>
+                          )}
+                        </div>
                         <p className="text-[11px] text-muted-foreground truncate">{targetUser.email || 'No email'}</p>
                       </div>
                     </div>
@@ -421,13 +794,22 @@ export default function AdminUsersPage() {
                     </div>
 
                     <div className="flex items-center gap-1.5">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setEditTargetUser(targetUser)}
+                        className="h-7 text-[11px] px-2 font-medium gap-1"
+                      >
+                        <Edit className="w-3 h-3" /> Edit
+                      </Button>
+
                       {!isMatePlus ? (
                         <Button
                           size="sm"
                           onClick={() => setActivateTargetUser(targetUser)}
                           className="h-7 text-[11px] bg-role-mateplus hover:bg-role-mateplus/90 text-white font-medium px-2.5 rounded-lg shadow-sm"
                         >
-                          <Crown className="w-3 h-3 mr-1" /> Activate Mate+
+                          <Crown className="w-3 h-3 mr-1" /> Mate+
                         </Button>
                       ) : (
                         <Button
@@ -442,6 +824,7 @@ export default function AdminUsersPage() {
                       <UserActions
                         targetUser={targetUser}
                         onActivateModalOpen={setActivateTargetUser}
+                        onEditModalOpen={setEditTargetUser}
                       />
                     </div>
                   </div>
@@ -453,14 +836,14 @@ export default function AdminUsersPage() {
           )}
         </div>
 
-        {/* Desktop & Tablet Table View (hidden sm:block) with min-w to prevent squishing */}
+        {/* Desktop & Tablet Table View */}
         <div className="hidden sm:block overflow-x-auto w-full">
-          <Table className="w-full min-w-[720px]">
+          <Table className="w-full min-w-[760px]">
             <TableHeader>
               <TableRow className="text-xs">
                 <TableHead className="w-[240px]">User Account</TableHead>
-                <TableHead className="w-[200px]">Email</TableHead>
-                <TableHead className="w-[100px]">Role</TableHead>
+                <TableHead className="w-[200px]">Email &amp; Organization</TableHead>
+                <TableHead className="w-[110px]">Role</TableHead>
                 <TableHead className="w-[180px]">Subscription Status</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
@@ -476,9 +859,10 @@ export default function AdminUsersPage() {
                 filteredUsers.map((targetUser) => {
                   const isMatePlus = targetUser.roleId === 'mate+';
                   const isAdmin = targetUser.roleId === 'admin';
+                  const isSuspended = !!targetUser.isSuspended;
 
                   return (
-                    <TableRow key={targetUser.id} className="hover:bg-muted/40">
+                    <TableRow key={targetUser.id} className="hover:bg-muted/40 transition-colors">
                       <TableCell className="font-medium">
                         <div className="flex items-center gap-2.5">
                           <Avatar className="h-7 w-7 flex-shrink-0">
@@ -488,17 +872,33 @@ export default function AdminUsersPage() {
                             </AvatarFallback>
                           </Avatar>
                           <div className="min-w-0">
-                            <p className="font-semibold text-xs truncate max-w-[180px]">
-                              {targetUser.name || 'Anonymous User'}
-                            </p>
+                            <div className="flex items-center gap-1.5">
+                              <p className="font-semibold text-xs truncate max-w-[170px]">
+                                {targetUser.name || 'Anonymous User'}
+                              </p>
+                              {isSuspended && (
+                                <Badge variant="destructive" className="text-[8px] px-1 py-0">
+                                  Suspended
+                                </Badge>
+                              )}
+                            </div>
                             <span className="text-[10px] text-muted-foreground font-mono truncate max-w-[150px] block">
                               {targetUser.id}
                             </span>
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell className="text-muted-foreground truncate max-w-[190px]">
-                        {targetUser.email || 'No email'}
+                      <TableCell className="text-muted-foreground">
+                        <div className="space-y-0.5">
+                          <span className="truncate max-w-[190px] block font-mono text-xs text-foreground">
+                            {targetUser.email || 'No email'}
+                          </span>
+                          {targetUser.company && (
+                            <span className="text-[10px] text-muted-foreground flex items-center gap-1">
+                              <Building className="w-2.5 h-2.5" /> {targetUser.company}
+                            </span>
+                          )}
+                        </div>
                       </TableCell>
                       <TableCell>
                         <Badge
@@ -524,6 +924,15 @@ export default function AdminUsersPage() {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end gap-1.5">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setEditTargetUser(targetUser)}
+                            className="h-7 text-xs font-semibold gap-1 px-2.5 hover:bg-primary hover:text-primary-foreground transition-all"
+                          >
+                            <Edit className="w-3 h-3" /> Edit
+                          </Button>
+
                           {!isMatePlus ? (
                             <Button
                               size="sm"
@@ -546,6 +955,7 @@ export default function AdminUsersPage() {
                           <UserActions
                             targetUser={targetUser}
                             onActivateModalOpen={setActivateTargetUser}
+                            onEditModalOpen={setEditTargetUser}
                           />
                         </div>
                       </TableCell>
@@ -562,6 +972,15 @@ export default function AdminUsersPage() {
             </TableBody>
           </Table>
         </div>
+
+        {/* Edit User Modal */}
+        {editTargetUser && (
+          <EditUserModal
+            user={editTargetUser}
+            isOpen={!!editTargetUser}
+            onClose={() => setEditTargetUser(null)}
+          />
+        )}
 
         {/* Activate Mate+ Modal with Duration Selection */}
         {activateTargetUser && (

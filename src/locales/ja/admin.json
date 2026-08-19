@@ -261,6 +261,25 @@
         "permissionDenied": {
             "title": "権限がありません",
             "description": "このページを閲覧するには管理者権限が必要です。"
+        },
+        "smtp": {
+            "title": "メール送信・SMTP設定",
+            "description": "お問い合わせへの返信を自動送信するための送信SMTPサーバーを設定します。",
+            "host": "SMTPホスト",
+            "port": "ポート",
+            "username": "SMTPユーザー名 / メールアドレス",
+            "password": "SMTPパスワード / アプリパスワード",
+            "senderName": "送信者名",
+            "senderEmail": "送信元アドレス (Reply-To)",
+            "secureSsl": "SSL接続 (ポート465)",
+            "testSectionTitle": "SMTP接続テスト",
+            "testSectionDesc": "認証情報と送信疎通を確認するためのテストメールを送信します。",
+            "sendTest": "テストメール送信",
+            "testing": "確認中...",
+            "testSuccessTitle": "SMTP接続を確認しました",
+            "testFailedTitle": "SMTPテストに失敗しました",
+            "missingCredsTitle": "SMTP認証情報が不足しています",
+            "missingCredsDesc": "テスト前にホスト、ユーザー名、パスワードを入力してください。"
         }
     },
     "tools": {
@@ -328,13 +347,13 @@
         }
     },
     "users": {
-        "title": "ユーザー管理",
+        "title": "ユーザーアカウント＆アクセス管理",
         "description": "ユーザーアカウントと権限ロールの検索・管理。",
         "permissionDenied": "権限がありません",
         "permissionDeniedDescription": "このページを閲覧するには管理者権限が必要です。",
         "errorTitle": "ユーザー読み込みエラー",
         "errorDescription": "ユーザーリストを取得できませんでした。",
-        "searchPlaceholder": "メールアドレスで検索...",
+        "searchPlaceholder": "ユーザー名、メール、企業名、IDで検索...",
         "searchButton": "検索",
         "user": "ユーザー",
         "email": "メールアドレス",
@@ -359,7 +378,8 @@
             "warningSuccessTitle": "警告発行完了",
             "warningSuccessDescription": "{{name}} に対する警告が記録されました。",
             "warningErrorTitle": "警告発行エラー"
-        }
+        },
+        "subtitle": "プロフィール情報の編集、システムロールの設定、Mate+ サブスクリプション管理を行います。"
     },
     "payments": {
         "title": "決済履歴",
@@ -515,6 +535,26 @@
         "cancel": "キャンセル",
         "confirmDelete": "削除を実行",
         "replySaved": "回答を保存しました",
-        "replySavedDesc": "回答内容が履歴に記録されました。"
+        "replySavedDesc": "回答内容が履歴に記録されました。",
+        "replyAndEmailed": "回答を保存しメール送信しました",
+        "smtpDisabledNote": "履歴に記録されました。注: 送信SMTPサーバーは設定画面で無効化されています。"
+    },
+    "userEdit": {
+        "title": "ユーザー情報の編集",
+        "subtitle": "プロフィール情報、権限ロール、サブスクリプション状態、アカウント停止を設定します。",
+        "fullName": "氏名",
+        "email": "メールアドレス",
+        "systemRole": "システム権限",
+        "planAction": "Mate+ サブスクリプション操作",
+        "company": "会社名・所属工場",
+        "jobTitle": "役職・専門分野",
+        "phone": "電話番号",
+        "suspendAccount": "アカウント利用停止",
+        "suspendAccountDesc": "ログインおよび計算ツールへのアクセスを一時的に制限します。",
+        "adminNotes": "管理者用内部メモ",
+        "cancel": "キャンセル",
+        "saveButton": "ユーザー情報を保存",
+        "savedTitle": "ユーザー情報を更新しました",
+        "savedDesc": "アカウント情報が正常に保存されました。"
     }
 }

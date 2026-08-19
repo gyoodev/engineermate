@@ -261,6 +261,25 @@
         "permissionDenied": {
             "title": "Permiso Denegado",
             "description": "Debe ser administrador para ver esta página."
+        },
+        "smtp": {
+            "title": "Configuración de Correo y SMTP",
+            "description": "Configure el servidor de correo SMTP saliente para enviar respuestas automáticas a consultas.",
+            "host": "Host SMTP",
+            "port": "Puerto",
+            "username": "Usuario / Correo SMTP",
+            "password": "Contraseña SMTP / Contraseña de aplicación",
+            "senderName": "Nombre del remitente",
+            "senderEmail": "Correo del remitente (Reply-To)",
+            "secureSsl": "SSL (Puerto 465)",
+            "testSectionTitle": "Prueba de conexión SMTP",
+            "testSectionDesc": "Envíe un correo de prueba para verificar las credenciales y la entrega.",
+            "sendTest": "Enviar correo de prueba",
+            "testing": "Verificando...",
+            "testSuccessTitle": "Conexión SMTP verificada",
+            "testFailedTitle": "Prueba SMTP fallida",
+            "missingCredsTitle": "Credenciales SMTP incompletas",
+            "missingCredsDesc": "Complete Host, Usuario y Contraseña antes de probar."
         }
     },
     "tools": {
@@ -328,13 +347,13 @@
         }
     },
     "users": {
-        "title": "Gestión de Usuarios",
+        "title": "Cuentas de usuario y gobernanza de acceso",
         "description": "Busque, consulte y gestione cuentas y roles de usuario.",
         "permissionDenied": "Permiso Denegado",
         "permissionDeniedDescription": "Debe ser administrador para ver esta página.",
         "errorTitle": "Error al Cargar Usuarios",
         "errorDescription": "Hubo un problema al obtener la lista de usuarios.",
-        "searchPlaceholder": "Buscar usuario por correo...",
+        "searchPlaceholder": "Buscar usuario, correo, empresa, ID...",
         "searchButton": "Buscar",
         "user": "Usuario",
         "email": "Correo",
@@ -359,7 +378,8 @@
             "warningSuccessTitle": "Advertencia Emitida",
             "warningSuccessDescription": "Se ha registrado una advertencia para {{name}}.",
             "warningErrorTitle": "Error al Emitir Advertencia"
-        }
+        },
+        "subtitle": "Edite datos de perfil, configure roles del sistema y administre suscripciones Mate+."
     },
     "payments": {
         "title": "Historial de Pagos",
@@ -515,6 +535,26 @@
         "cancel": "Cancelar",
         "confirmDelete": "Eliminar consulta",
         "replySaved": "Respuesta guardada",
-        "replySavedDesc": "La respuesta se ha registrado correctamente."
+        "replySavedDesc": "La respuesta se ha registrado correctamente.",
+        "replyAndEmailed": "Respuesta guardada y enviada por correo",
+        "smtpDisabledNote": "Registrado en el historial. Nota: El servidor SMTP saliente está desactivado en la configuración."
+    },
+    "userEdit": {
+        "title": "Editar detalles del usuario",
+        "subtitle": "Modifique datos de perfil, roles de sistema, suscripción y suspensiones.",
+        "fullName": "Nombre completo",
+        "email": "Correo electrónico",
+        "systemRole": "Rol en el sistema",
+        "planAction": "Acción de suscripción Mate+",
+        "company": "Empresa / Planta",
+        "jobTitle": "Cargo / Especialidad",
+        "phone": "Número de teléfono",
+        "suspendAccount": "Suspender acceso a la cuenta",
+        "suspendAccountDesc": "Deshabilita temporalmente el inicio de sesión y el uso de calculadoras.",
+        "adminNotes": "Notas administrativas internas",
+        "cancel": "Cancelar",
+        "saveButton": "Guardar detalles",
+        "savedTitle": "Perfil de usuario actualizado",
+        "savedDesc": "Los datos se han guardado correctamente."
     }
 }
