@@ -39,26 +39,13 @@ export async function getSmtpConfig(): Promise<SmtpConfig | null> {
 export function createTransporter(config: SmtpConfig) {
   const host = (config.smtpHost || '').trim();
   const port = Number(config.smtpPort) || 587;
-  const secure = config.smtpSecure ?? (port === 465);
+  const secure = config.smtpSecure !== undefined ? Boolean(config.smtpSecure) : (port === 465);
   const user = (config.smtpUser || '').trim();
-  // Strip any accidental spaces, quotes, or dashes from app passwords
-  const pass = (config.smtpPass || '').trim().replace(/[\s\-"]/g, '');
+  // Strip whitespace only (preserve all punctuation and special characters)
+  const pass = (config.smtpPass || '').trim().replace(/\s+/g, '');
 
   if (!host || !user || !pass) {
     throw new Error('SMTP credentials incomplete. Host, username, and password are required.');
-  }
-
-  // If using Gmail, use Nodemailer's built-in 'service: gmail' which handles all TLS/Port/Auth nuances automatically
-  const isGmail = host.toLowerCase().includes('gmail') || user.toLowerCase().endsWith('@gmail.com') || user.toLowerCase().endsWith('@googlemail.com');
-
-  if (isGmail) {
-    return nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user,
-        pass,
-      },
-    });
   }
 
   return nodemailer.createTransport({
@@ -71,6 +58,7 @@ export function createTransporter(config: SmtpConfig) {
     },
     tls: {
       rejectUnauthorized: false,
+      minVersion: 'TLSv1.2',
     },
   });
 }

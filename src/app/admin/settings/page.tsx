@@ -202,15 +202,15 @@ export default function AdminSettingsPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          testEmail: testEmailAddress || currentValues.adminEmail || currentValues.smtpUser,
+          testEmail: (testEmailAddress || currentValues.adminEmail || currentValues.smtpUser || '').trim(),
           configOverride: {
-            smtpHost: currentValues.smtpHost,
-            smtpPort: currentValues.smtpPort,
-            smtpSecure: currentValues.smtpSecure,
-            smtpUser: currentValues.smtpUser,
-            smtpPass: currentValues.smtpPass,
-            smtpSenderName: currentValues.smtpSenderName,
-            smtpSenderEmail: currentValues.smtpSenderEmail,
+            smtpHost: (currentValues.smtpHost || '').trim(),
+            smtpPort: Number(currentValues.smtpPort) || 587,
+            smtpSecure: Boolean(currentValues.smtpSecure),
+            smtpUser: (currentValues.smtpUser || '').trim(),
+            smtpPass: (currentValues.smtpPass || '').trim(),
+            smtpSenderName: (currentValues.smtpSenderName || '').trim(),
+            smtpSenderEmail: (currentValues.smtpSenderEmail || '').trim(),
           },
         }),
       });
