@@ -16,7 +16,8 @@ import {
   Search,
   ArrowRight,
   Sparkles,
-  Database
+  Database,
+  Gauge
 } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -37,6 +38,7 @@ interface MaintenanceItem {
 }
 
 const UTILITIES: MaintenanceItem[] = [
+  { id: 'reliabilityCalculator', name: 'RAMS Reliability, MTBF & MTTR Solver', category: 'assets', description: 'Calculate MTBF, MTTR, failure rate λ, availability, and mission survival probability per ISO 14224.', href: '/tools/reliability-mtbf-mttr', icon: Gauge, tag: 'RAMS / Mate+' },
   { id: 'beltAndPulley', name: 'Belt & Pulley Speed Ratio', category: 'mechanical', description: 'Calculate driven RPM, speed ratios, center distance, and torque transfer.', href: '/tools/belt-pulley-speed', icon: Cog, tag: 'Transmission' },
   { id: 'pumpFlowAndEfficiency', name: 'Centrifugal Pump Performance', category: 'fluids', description: 'Analyze pump head, flow rate, hydraulic efficiency, and power curves.', href: '/tools/pump-flow', icon: Droplets, tag: 'Hydraulics' },
   { id: 'bearingLife', name: 'ISO 281 Bearing Rating Life', category: 'mechanical', description: 'Estimate nominal L10h bearing lifespan based on dynamic load and RPM.', href: '/tools/bearing-life', icon: CircleDot, tag: 'Bearings' },

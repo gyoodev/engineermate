@@ -233,5 +233,54 @@
         "aluminum": "Aluminum",
         "copper": "Copper"
       }
+    },
+    "reliabilityMtbfMttr": {
+      "title": "Industrial Reliability & RAMS Suite",
+      "subtitle": "MTBF, MTTR, MTTF, Malfunction Rate (λ) & Operational Availability",
+      "description": "Certified reliability calculations adhering to ISO 14224, IEEE 493 (Gold Book), and MIL-HDBK-217.",
+      "tabs": {
+        "aggregate": "Aggregate Estimator",
+        "incidentLog": "Incident Log & Stats",
+        "missionCurve": "Reliability Curve R(t)",
+        "availability": "Availability & Cost Impact"
+      },
+      "inputs": {
+        "totalOperatingTime": "Total Operating Time (T_op / T_total)",
+        "totalDowntime": "Total Repair Downtime (T_down)",
+        "failureCount": "Failure Count (N_failures)",
+        "timeUnit": "Operating Time Base",
+        "hourlyCost": "Hourly Downtime Cost Rate ($/hr)",
+        "repairCost": "Average Repair Labor & Parts Cost ($/incident)",
+        "missionTime": "Target Continuous Mission Duration (t)",
+        "presetLabel": "Load Industrial Benchmark Preset"
+      },
+      "metrics": {
+        "mtbf": "Mean Time Between Failures (MTBF)",
+        "mttr": "Mean Time To Repair (MTTR)",
+        "mttf": "Mean Time To Failure (MTTF)",
+        "failureRate": "Malfunction / Failure Rate (λ)",
+        "availability": "Operational Availability (Ao)",
+        "unavailability": "System Unavailability (Q)",
+        "reliabilityR": "Mission Survival Probability R(t)",
+        "unreliabilityF": "Failure Probability F(t)",
+        "annualCost": "Annualized Downtime Financial Impact",
+        "fit": "Failures in Time (FIT / 10⁹ hrs)",
+        "afr": "Annualized Failure Rate (AFR %)"
+      },
+      "presets": {
+        "pump": "Continuous Centrifugal Pump",
+        "cnc": "CNC High-Speed Spindle Drive",
+        "packaging": "Automated Packaging Line",
+        "chiller": "Industrial Screw Chiller Package",
+        "robot": "6-Axis Robotic Welding Cell",
+        "vfd": "Inverter-Duty VFD & Motor System"
+      },
+      "units": {
+        "hours": "Hours",
+        "days": "Days",
+        "shifts": "8h Shifts",
+        "cycles": "Cycles"
+      },
+      "isoCompliance": "ISO 14224 & IEEE 493 RAMS Standard Compliance"
     }
 }

@@ -14,6 +14,7 @@ import {
   Droplets,
   Sparkles,
   Layers,
+  Gauge,
   Book,
   Users,
   Globe,
@@ -220,6 +221,12 @@ export function Navbar({ settings }: { settings?: any }) {
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
+                <DropdownMenuItem asChild className="cursor-pointer text-xs">
+                  <Link href="/tools/reliability-mtbf-mttr" className="flex items-center gap-2">
+                    <Gauge className="w-3.5 h-3.5 text-emerald-500" />
+                    <span>{t('nav.reliabilitySolver') || 'Reliability & MTBF/MTTR'}</span>
+                  </Link>
+                </DropdownMenuItem>
                 <DropdownMenuItem asChild className="cursor-pointer text-xs">
                   <Link href="/tools/ai-copilot" className="flex items-center gap-2">
                     <BrainCircuit className="w-3.5 h-3.5 text-primary" />

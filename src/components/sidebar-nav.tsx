@@ -17,7 +17,8 @@ import {
   CircuitBoard,
   Droplets,
   Sparkles,
-  Layers
+  Layers,
+  Gauge
 } from 'lucide-react';
 import {
   SidebarMenu,
@@ -41,6 +42,7 @@ const maintenanceLinks = [
 
 const matePlusLinks = [
   { href: '/mateplus', label: 'Overview & All Tools', icon: Layers },
+  { href: '/tools/reliability-mtbf-mttr', label: 'Reliability & MTBF/MTTR', icon: Gauge },
   { href: '/tools/ai-copilot', label: 'AI Diagnostics Co-Pilot', icon: BrainCircuit },
   { href: '/tools/hydraulic-simulator', label: 'Hydraulic Simulator', icon: Droplets },
   { href: '/predictive-maintenance', label: 'Predictive Failure', icon: Sparkles },
@@ -64,7 +66,7 @@ export function SidebarNav() {
   const isMaintenanceActive = maintenanceLinks.some((link) => pathname.startsWith(link.href));
   const [isMaintenanceOpen, setMaintenanceOpen] = useState(isMaintenanceActive);
 
-  const isMatePlusActive = pathname.startsWith('/mateplus') || pathname.startsWith('/tools/ai-copilot') || pathname.startsWith('/tools/hydraulic-simulator') || pathname.startsWith('/predictive-maintenance');
+  const isMatePlusActive = pathname.startsWith('/mateplus') || pathname.startsWith('/tools/reliability-mtbf-mttr') || pathname.startsWith('/tools/ai-copilot') || pathname.startsWith('/tools/hydraulic-simulator') || pathname.startsWith('/predictive-maintenance');
   const [isMatePlusOpen, setMatePlusOpen] = useState(isMatePlusActive);
 
   const handleLinkClick = () => {

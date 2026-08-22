@@ -59,6 +59,18 @@ interface ToolItem {
 
 const PREMIUM_TOOLS: ToolItem[] = [
   {
+    id: 'reliability-mtbf-mttr',
+    name: 'reliability-mtbf-mttr',
+    category: 'mechanical',
+    title: 'Industrial RAMS & MTBF/MTTR Solver',
+    description: 'Model MTBF, MTTR, MTTF, failure rate λ, inherent availability Ao, and exponential mission reliability curves R(t).',
+    href: '/tools/reliability-mtbf-mttr',
+    icon: Gauge,
+    isNew: true,
+    tag: 'Reliability & RAMS',
+    statsHighlight: 'ISO 14224 & IEEE',
+  },
+  {
     id: 'ai-copilot',
     name: 'ai-copilot',
     category: 'ai',

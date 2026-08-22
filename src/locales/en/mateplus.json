@@ -10,13 +10,17 @@
     "launchTool": "Launch Solver",
     "upgradeToUnlock": "Upgrade to Unlock",
     "categories": {
-        "all": "All Tools (12)",
+        "all": "All Tools (13)",
         "ai": "AI Diagnostics",
         "electrical": "Electrical",
         "mechanical": "Mechanical",
         "fluid": "Fluid & Hydraulics"
     },
     "tools": {
+        "reliability-mtbf-mttr": {
+            "title": "Industrial Reliability & RAMS Solver (MTBF / MTTR)",
+            "description": "Calculate MTBF, MTTR, MTTF, failure rate λ, inherent availability Ao, and exponential mission reliability curves R(t) per ISO 14224."
+        },
         "hydraulics-flow": {
             "title": "Hydraulics & Darcy-Weisbach Solver",
             "description": "Model pressurized hydraulic pipe networks, laminar/turbulent transition, Reynolds numbers, and pump head losses."

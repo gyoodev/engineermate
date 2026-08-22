@@ -17,6 +17,8 @@
     "thermalExpansionDesc": "Compute linear elongation of shafts and piping runs under operating heat.",
     "equipmentDatabase": "Plant Asset & Equipment Database",
     "equipmentDatabaseDesc": "Search, log, and manage factory machinery nameplate records and manuals.",
+    "reliabilityCalculator": "RAMS Reliability, MTBF & MTTR Solver",
+    "reliabilityCalculatorDesc": "Calculate MTBF, MTTR, failure rate λ, availability, and mission survival probability per ISO 14224.",
     "categories": {
       "all": "All Utilities",
       "mechanical": "Mechanical",
