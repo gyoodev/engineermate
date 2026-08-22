@@ -14,6 +14,7 @@ import { Thermometer } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const materialCoefficients: Record<string, number> = {
   steel: 12e-6,
@@ -66,6 +67,23 @@ export default function ThermalExpansionPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('thermalExpansion.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="Linear Thermal Strain"
+        standards={["ASTM E228", "ISO 11359"]}
+        howItWorks="Solids expand as temperature rises due to atomic lattice vibrations. Dimensional growth (ΔL) is directly proportional to initial length (L₀), thermal differential (ΔT), and the material's specific Coefficient of Linear Thermal Expansion (α)."
+        howToUse={[
+          "Select the Alloy / Material (Carbon Steel, Aluminum, Copper, or Custom α).",
+          "Enter Initial Component / Pipe Length L0.",
+          "Enter Temperature Delta ΔT (T_operating - T_ambient).",
+          "Click Calculate to derive total elongation ΔL in same length units."
+        ]}
+        formula="ΔL = α × L₀ × ΔT  |  L_final = L₀ + ΔL"
+        tips={[
+          "Long steam and boiler lines require expansion joints or omega loops to prevent destructive nozzle loads on connected equipment.",
+          "Structural steel expands ~1.2 mm per 10 meters for every 10°C temperature rise."
+        ]}
+      />
 
       <PremiumFeatureGuard>
         <Card>

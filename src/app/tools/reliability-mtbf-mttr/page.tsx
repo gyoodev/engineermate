@@ -40,6 +40,7 @@ import {
 import { useUserRole } from '@/hooks/useUserRole';
 import { useTranslation } from '@/hooks/use-translation';
 import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 interface PresetItem {
   name: string;
@@ -451,6 +452,24 @@ Timestamp: ${new Date().toISOString()}
           </PageHeaderDescription>
         </div>
       </div>
+
+      <ToolHelpBanner
+        badge="ISO 14224 &amp; IEEE 493 RAMS"
+        standards={["ISO 14224 (Equipment Reliability)", "IEEE 493 (Gold Book)", "MIL-HDBK-217"]}
+        howItWorks="RAMS frameworks mathematically evaluate machinery health: MTBF measures average operational uptime between breakdowns (T_op / N), MTTR measures mean corrective downtime to restore operation (T_down / N), and Failure Intensity λ (1 / MTBF) models the exponential mission survival probability R(t) = exp(-λt)."
+        howToUse={[
+          "Select an Industrial Benchmark Preset (Slurry Pump, CNC Spindle, Packaging Line, Chiller, Robot, VFD) or input custom data.",
+          "Aggregate Sizing: enter operating timeframe, accumulated downtime, and verified breakdown incident counts.",
+          "Incident Log: log failure events with subsystem tags and maintenance costs to analyze empirical standard deviation (σ).",
+          "Mission Decay: adjust continuous run goal (t) to plot survival curve R(t) and inspect B10/B50 life thresholds.",
+          "Availability & Loss: benchmark against Six Sigma 'Nines of Availability' and simulate financial ROI from MTTR reduction."
+        ]}
+        formula="MTBF = (T_total - T_down) / N  |  MTTR = T_down / N  |  λ = 1 / MTBF  |  Ao = MTBF / (MTBF + MTTR)  |  R(t) = e^(-λt)"
+        tips={[
+          "Inherent Availability (Ao) reflects equipment design capability, whereas Operational Availability factors in real-world maintenance logistics.",
+          "A 30% reduction in MTTR via rapid response SOPs and parts kitting often delivers faster ROI than increasing MTBF alone."
+        ]}
+      />
 
       <PremiumFeatureGuard>
         {/* Preset Selector Bar */}

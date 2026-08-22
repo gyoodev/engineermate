@@ -14,6 +14,7 @@ import { Droplets, ChevronsRight, Crown, Loader2, AlertTriangle } from 'lucide-r
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
   flowRate: z.coerce.number().positive(),
@@ -53,6 +54,24 @@ export default function PumpFlowPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('pumpFlow.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="Centrifugal Pump Power &amp; TDH"
+        standards={["Hydraulic Institute (HI)", "ISO 9906"]}
+        howItWorks="Pumps convert mechanical shaft energy into fluid pressure and flow. Hydraulic Water Power (kW) is the net energy transferred directly to the fluid. Shaft Brake Power (kW / BHP) is the mechanical driving power required from the electric motor, accounting for internal hydraulic and volumetric losses."
+        howToUse={[
+          "Enter Volumetric Flow Rate Q (m³/h).",
+          "Enter Total Dynamic Head TDH (meters, summing static lift and friction loss).",
+          "Enter Fluid Density ρ (1000 kg/m³ for water).",
+          "Enter Pump Efficiency % at operating point (typically 65–85%).",
+          "Click Calculate to derive Hydraulic Power (kW) and required Motor Brake Power (kW)."
+        ]}
+        formula="P_hyd (kW) = (Q [m³/h] × H [m] × ρ [kg/m³] × 9.81) / 3,600,000  |  P_brake = P_hyd / (η / 100)"
+        tips={[
+          "Add a 15–20% safety margin when selecting the electric motor to avoid overload during runout conditions.",
+          "If pumping viscous liquids or heavy slurries, multiply brake power by the fluid's specific gravity (SG)."
+        ]}
+      />
 
       <PremiumFeatureGuard>
         <Card>

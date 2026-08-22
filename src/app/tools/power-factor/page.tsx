@@ -14,6 +14,7 @@ import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useUserRole } from '@/hooks/useUserRole';
 import Link from 'next/link';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
   realPower: z.coerce.number().positive(),
@@ -90,6 +91,23 @@ export default function PowerFactorPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('powerFactor.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="PFC Capacitor Sizing"
+        standards={["IEEE 1459", "IEC 61921"]}
+        howItWorks="Inductive loads (motors and transformers) demand reactive magnetizing power (kVAR) that lags voltage. Power Factor Correction (PFC) calculates the exact capacitance rating (kVAR) needed to supply this reactive flux locally, eliminating utility penalty surcharges and reducing distribution conductor I²R heating."
+        howToUse={[
+          "Enter total plant or feeder Real Active Power in kW.",
+          "Enter the measured Current Power Factor (e.g., 0.70 to 0.85).",
+          "Specify the desired Target Power Factor (typically 0.95 to 0.98).",
+          "Click Calculate to derive the exact capacitor bank size in kVAR."
+        ]}
+        formula="Q_comp (kVAR) = P_kW × [tan(arccos(PF_current)) - tan(arccos(PF_target))]"
+        tips={[
+          "Targeting 0.95–0.98 PF is ideal; never overcompensate past 1.0 (leading PF), which causes grid overvoltage resonance.",
+          "If harmonics (THD-V > 5%) or VFDs exist, install detuned harmonic blocking reactors with capacitor banks."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

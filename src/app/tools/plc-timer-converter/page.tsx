@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Timer, ChevronsRight } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
   preset: z.coerce.number().int().positive('Preset must be a positive integer'),
@@ -46,6 +47,22 @@ export default function PlcTimerConverterPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('plcTimerConverter.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="PLC Timer Preset &amp; Base"
+        standards={["IEC 61131-3 (TON/TOF)", "Allen-Bradley & Siemens S7"]}
+        howItWorks="PLCs calculate elapsed delay in timer instructions (TON, TOF, RTO) by counting accumulator ticks where each tick equals the configured Timebase. Total delay is the integer Preset multiplied by the Timebase resolution."
+        howToUse={[
+          "Enter the integer Preset value from the PLC ladder logic.",
+          "Select the timer Timebase (1.0s, 0.1s, 0.01s, or 0.001s / 1ms).",
+          "Click Calculate to derive total actual delay time in seconds and milliseconds."
+        ]}
+        formula="Delay Duration (Seconds) = Preset (Integer) × Timebase (Seconds)"
+        tips={[
+          "Example: A Preset of 50 on a 0.1s timebase yields exactly 5.0 seconds delay.",
+          "Modern IEC 61131-3 controllers express time constants using TIME literals like T#5s200ms."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

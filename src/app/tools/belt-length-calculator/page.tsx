@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Ruler } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
   d1: z.coerce.number().positive(),
@@ -47,6 +48,23 @@ export default function BeltLengthCalculatorPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('beltLengthCalculator.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="V-Belt &amp; Timing Belt Sizing"
+        standards={["ISO 4184", "RMA / MPTA Standards"]}
+        howItWorks="A continuous power transmission belt spans two rotating sheaves. Total pitch length (L) comprises both straight tangent spans plus the arc-of-contact wrap angles around the driver (D₁) and driven (D₂) pitch diameters."
+        howToUse={[
+          "Enter Driver Sheave Pitch Diameter D1 (mm or inches).",
+          "Enter Driven Sheave Pitch Diameter D2 (mm or inches).",
+          "Enter Center-to-Center shaft distance C (same units).",
+          "Click Calculate to derive total pitch belt length."
+        ]}
+        formula="L ≈ 2·C + (π/2)·(D₁ + D₂) + (D₂ - D₁)² / (4·C)"
+        tips={[
+          "Ensure all dimensions (D1, D2, C) use the same units (all mm or all inches).",
+          "Use the pitch datum diameter, not the outer physical sheave flange diameter."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

@@ -15,6 +15,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Separator } from '@/components/ui/separator';
 import { useUserRole } from '@/hooks/useUserRole';
 import Link from 'next/link';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
   dialA: z.coerce.number(),
@@ -96,6 +97,23 @@ export default function ShaftAlignmentPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('shaftAlignment.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="Rim &amp; Face Method"
+        standards={["ISO 10816", "ANSI/ASA S2.75"]}
+        howItWorks="Coupling misalignment causes high 1× and 2× vibration frequencies and extreme bearing radial loading. The Rim-and-Face dial indicator method uses geometric trigonometry to solve the exact shim thickness needed under the front and rear feet of the moveable machine."
+        howToUse={[
+          "Mount Dial A on Face (axial angularity) and Dial B on Rim (radial parallel offset).",
+          "Zero the dials at 12:00, sweep 180° to 6:00, and record Total Indicator Readings (TIR).",
+          "Measure distances: C (dial sweep diameter), D (coupling center to front foot), and E (front to back foot spacing).",
+          "Click Calculate to derive required shim adjustments (+ to add shims, - to remove shims)."
+        ]}
+        formula="θ = (Dial_A - Dial_B) / (2·C)  |  Front Foot = -Parallel + (θ · D)  |  Back Foot = -Parallel - (θ · (D + 2E))"
+        tips={[
+          "Inspect and correct Soft Foot (< 0.05 mm / 0.002 in) before making final shim corrections.",
+          "Target tolerances: Angular < 0.05 mm/100mm, Parallel < 0.05 mm for standard 1500/1800 RPM drives."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Bolt, ChevronsRight } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 
 const formSchema = z.object({
@@ -106,6 +107,22 @@ export default function OhmsLawPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('ohmsLaw.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="DC Circuits & Power"
+        standards={["Ohm's Law", "Joule's Law"]}
+        howItWorks="Ohm's Law defines the fundamental linear relationship between Voltage (V), Current (I), and Resistance (R): V = I × R. Combined with Joule's Law of electrical power (P = V × I), providing any two known parameters completely resolves all circuit characteristics."
+        howToUse={[
+          "Select the parameter you wish to solve for (Voltage, Current, Resistance, or Power).",
+          "Enter the two known operating values in the displayed fields.",
+          "Click Calculate to derive the exact result with proper electrical engineering units."
+        ]}
+        formula="V = I × R  |  P = V × I  |  P = I² × R  |  P = V² / R"
+        tips={[
+          "Ensure inputs use standard base units (Volts, Amps, Ohms, Watts).",
+          "For complex AC inductive or capacitive loads, account for power factor and impedance (Z)."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

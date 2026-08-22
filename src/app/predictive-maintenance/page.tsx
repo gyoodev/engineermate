@@ -15,6 +15,7 @@ import { useUserRole } from '@/hooks/useUserRole';
 import Link from 'next/link';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useTranslation } from '@/hooks/use-translation';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 export default function PredictiveMaintenancePage() {
   const [predictionLoading, setPredictionLoading] = useState(false);
@@ -106,6 +107,22 @@ export default function PredictiveMaintenancePage() {
         <PageHeaderDescription>{t('tools.predictive-maintenance.description')}</PageHeaderDescription>
       </PageHeader>
       
+      <ToolHelpBanner
+        badge="Predictive Maintenance (PdM)"
+        standards={["ISO 13374 (Condition Monitoring)", "PdM 4.0"]}
+        howItWorks="Predictive Maintenance uses machine learning classifiers and thermal/vibrational aging models to analyze runtime sensor telemetry. It detects subtle multi-sensor degradation signatures before catastrophic functional breakdown occurs."
+        howToUse={[
+          "Option A (Batch Data Analysis): Paste CSV telemetry (e.g. equipment_id, runtime_hours, temperature, vibration_level) and click Analyze Data.",
+          "Option B (Component Failure Mode Lookup): Enter component category and operating hours to retrieve known failure modes and inspection intervals.",
+          "Review prioritized risk classifications and schedule proactive maintenance tasks."
+        ]}
+        formula="Telemetry Feature Matrix → Time-Series Anomaly Detection → Remaining Useful Life (RUL)"
+        tips={[
+          "Provide normal baseline operating temperatures and vibration levels for more accurate anomaly detection.",
+          "Acting on early warnings prevents secondary damage to shafts, couplings, and motor windings."
+        ]}
+      />
+
       <div className="grid lg:grid-cols-2 gap-8">
         <Card>
           <CardHeader>

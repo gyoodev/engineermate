@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { RotateCw, ArrowRightLeft } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Button } from '@/components/ui/button';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const factors: Record<string, number> = {
   'Nm': 1,
@@ -71,6 +72,23 @@ export default function TorqueConverterPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('torqueConverter.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="Rotational Moment &amp; Torque"
+        standards={["ISO 80000-4", "ASME B107"]}
+        howItWorks="Torque (moment of force, τ = F × r) measures rotational force acting at a radial distance from a shaft axis. This converter scales between SI Newton-meters (Nm), US Pound-force feet (lbf·ft), and Kilogram-force meters (kgf·m)."
+        howToUse={[
+          "Enter the torque value in the input field.",
+          "Select the source unit (Nm, lbf·ft, or kgf·m).",
+          "Select the destination unit to view converted torque.",
+          "Use the Swap button (⇄) to reverse conversion directions."
+        ]}
+        formula="1 Nm = 0.73756 lbf·ft = 0.10197 kgf·m  |  1 lbf·ft = 1.35582 Nm"
+        tips={[
+          "Always confirm torque wrench calibration units before tightening critical flanges and motor mount bolts.",
+          "Electric motor shaft torque is related to power by: Torque (Nm) = (9550 × Power_kW) / RPM."
+        ]}
+      />
 
       <Card>
         <CardHeader>

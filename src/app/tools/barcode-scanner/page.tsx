@@ -13,6 +13,7 @@ import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 type PartInfo = {
   id: string;
@@ -151,6 +152,23 @@ export default function BarcodeScannerPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('tools.barcode-scanner.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="1D / 2D Industrial Code Scanner"
+        standards={["ISO/IEC 15417 (Code 128)", "ISO/IEC 18004 (QR)", "DataMatrix"]}
+        howItWorks="Optical scanning decodes 1D linear barcodes (Code 128, EAN, UPC) and 2D matrix symbologies (QR Code, DataMatrix) on equipment nameplates, spare parts packaging, and warehouse inventory bins, linking directly to technical datasheets and OEM parts."
+        howToUse={[
+          "Choose between Live Camera Scan or Upload Image mode.",
+          "For Live Camera: aim camera squarely at the barcode under adequate lighting.",
+          "For Image Upload: select a captured photo from your mobile device or PC.",
+          "Review the decoded component identifier, manufacturer metadata, and part specs."
+        ]}
+        formula="Optical Luminance Thresholding → Edge Transition Decode → Radix Payload Mapping"
+        tips={[
+          "Tilt the camera 10–20° to avoid direct specular reflections from glossy steel machine nameplates.",
+          "Wipe away oily film and dust from barcode labels to improve contrast and instant lock-on."
+        ]}
+      />
 
       <div className="grid md:grid-cols-2 gap-8">
         <Card>

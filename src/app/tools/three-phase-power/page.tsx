@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Zap, ChevronsRight } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
   voltage: z.coerce.number().positive(),
@@ -58,6 +59,23 @@ export default function ThreePhasePowerPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('threePhasePower.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="3-Phase AC Power Triangle"
+        standards={["IEC 60038", "IEEE 1459"]}
+        howItWorks="In a balanced 3-phase AC system, power is transferred through three AC waveforms displaced by 120°. The Power Triangle links Real Active Power (kW, usable mechanical work), Reactive Power (kVAR, magnetizing flux for inductive loads), and Total Apparent Power (kVA, required generation/cable capacity)."
+        howToUse={[
+          "Enter the Line-to-Line RMS Voltage (V_LL, e.g., 400V or 480V).",
+          "Input the measured Line Current (A) per phase.",
+          "Set the load Power Factor (cos φ, typically 0.80 to 0.95 for AC induction motors).",
+          "Click Calculate to derive Active Power (kW), Apparent Power (kVA), and Reactive Power (kVAR)."
+        ]}
+        formula="P (kW) = (√3 × V_LL × I × cos φ) / 1000  |  S (kVA) = (√3 × V_LL × I) / 1000  |  Q (kVAR) = √(S² - P²)"
+        tips={[
+          "Always input Line-to-Line voltage (V_LL), not phase-to-neutral (V_LN = V_LL / √3).",
+          "Low power factor increases conductor heating (I²R loss) without producing extra mechanical output."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

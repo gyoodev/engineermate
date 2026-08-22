@@ -25,6 +25,7 @@ import {
 import { useUserRole } from '@/hooks/useUserRole';
 import { useTranslation } from '@/hooks/use-translation';
 import Link from 'next/link';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 interface FluidPreset {
   name: string;
@@ -195,6 +196,24 @@ export default function HydraulicSimulatorPage() {
           </div>
         </div>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="Darcy-Weisbach &amp; Reynolds"
+        standards={["ISO 4413", "Moody Chart", "Colebrook-White"]}
+        howItWorks="Fluids flowing through pressurized conduits experience viscous shear friction and wall turbulence. The dimensionless Reynolds Number (Re = v·D / ν) determines the flow regime (Laminar: Re < 2,300, Transition: 2,300–4,000, Turbulent: Re > 4,000). Total pressure drop is computed from Darcy-Weisbach friction plus minor fitting head losses."
+        howToUse={[
+          "Select the Fluid Medium (ISO VG 32/46/68 Oil, Water, or Glycol Mix) to automatically set kinematic viscosity (ν) and density (ρ).",
+          "Select the Pipe Material (Steel, Stainless, Copper, PVC) to load surface roughness (ε).",
+          "Adjust Inner Diameter (mm), Line Length (meters), and Flow Rate (L/min).",
+          "Specify fitting counts (Elbows and Valves) to evaluate minor head loss (ΣK·v²/2g).",
+          "Review velocity (m/s), regime classification, total friction drop (bar), and required motor shaft power (kW)."
+        ]}
+        formula="Re = (v × D) / ν  |  ΔP = [f × (L / D) + ΣK] × (ρ·v² / 2)  |  P_hyd (kW) = (Q × ΔP) / 1000"
+        tips={[
+          "Recommended fluid velocity in hydraulic pressure lines: 2.0 to 4.5 m/s (6.5–15 ft/s); suction lines: 0.5 to 1.2 m/s.",
+          "High flow velocities (>5 m/s) generate excessive turbulence, fluid overheating, oil oxidation, and cavitation."
+        ]}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
         {/* Left Inputs Panel */}

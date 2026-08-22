@@ -33,6 +33,7 @@ import { useUserRole } from '@/hooks/useUserRole';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
 import Link from 'next/link';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 interface DiagnosisResult {
   riskLevel: 'LOW' | 'MODERATE' | 'HIGH' | 'CRITICAL';
@@ -283,6 +284,23 @@ export default function AiCopilotPage() {
           )}
         </div>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="AI Multi-Parameter Diagnostics"
+        standards={["ISO 13374 (Condition Monitoring)", "ISO 14224 FMEA"]}
+        howItWorks="The AI Diagnostic Engine cross-correlates multi-sensor telemetry—including accumulated runtime hours, thermal temperature gradients, vibration severity spectra, acoustic timbre, and lubricant degradation—against failure mode probability models (FMEA / FMECA) and Arrhenius thermal aging physics to predict root causes."
+        howToUse={[
+          "Select the Equipment Classification (Electric Motor, Centrifugal Pump, Gearbox, Compressor, Hydraulic Power Unit).",
+          "Input Operating Runtime Hours, Load Factor %, and Skin/Bearing Temperature (°C).",
+          "Select observed Vibration Level (Normal, Elevated, Severe, Critical) and Acoustic Profile.",
+          "Click Run AI Diagnostics to generate risk rankings, failure mode probabilities, and step-by-step corrective SOPs."
+        ]}
+        formula="Risk Index = f(Thermal Delta, Vibration Velocity, Acoustic Signature, Runtime Aging) | Arrhenius: ΔT=+10°C → 50% Insulation Life"
+        tips={[
+          "For electric motors, exceeding Class F insulation temperature (155°C) by 10°C reduces dielectric lifespan by 50%.",
+          "Use the Print / Export SOP button to attach verified diagnostic reports to maintenance work orders."
+        ]}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
         {/* Input Parameters Panel */}

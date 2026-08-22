@@ -15,6 +15,7 @@ import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useUserRole } from '@/hooks/useUserRole';
 import Link from 'next/link';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
   frequency: z.coerce.number().positive('Frequency must be positive'),
@@ -114,6 +115,23 @@ export default function VibrationAnalysisPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('vibrationAnalysis.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="ISO 10816-3 Severity"
+        standards={["ISO 10816-3", "ISO 20816-1"]}
+        howItWorks="Overall mechanical vibration velocity (RMS mm/s over 10 Hz – 1,000 Hz) directly reflects destructive dynamic forces on bearings and foundations. ISO 10816-3 categorizes severity into 4 operational health zones: Good (Zone A), Satisfactory (Zone B), Unsatisfactory / Warning (Zone C), and Unacceptable / Critical (Zone D)."
+        howToUse={[
+          "Select the Machine Class (Motor, Pump, Fan, or Compressor).",
+          "Enter measured Dominant Frequency (Hz) and overall Vibration Velocity Amplitude (RMS mm/s).",
+          "Click Analyze to evaluate ISO severity level and recommended corrective actions."
+        ]}
+        formula="v_RMS = √[ (1/T) ∫ v(t)² dt ]  |  Alarm Zones: A (Good) < B (OK) < C (Warning) < D (Danger)"
+        tips={[
+          "1× Running Speed vibration primarily signifies mechanical mass unbalance.",
+          "2× Running Speed vibration indicates coupling angular or parallel offset misalignment.",
+          "Vibration > 7.1 mm/s RMS on standard motors warrants immediate shutdown and inspection."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

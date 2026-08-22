@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { CircleDot, ChevronsRight, Crown, Loader2 } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
   dynamicLoadRating: z.coerce.number().positive(),
@@ -53,6 +54,24 @@ export default function BearingLifePage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('bearingLife.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="ISO 281 L10h Life"
+        standards={["ISO 281", "ANSI/ABMA Std 9 & 11"]}
+        howItWorks="Rolling bearings experience sub-surface cyclic shear stress fatigue. The ISO 281 L10h rating life is the duration in running hours that 90% of identical bearings will achieve without flaking or spalling under dynamic load rating (C), applied load (P), and speed (RPM), with life exponent p = 3 (ball) or p = 10/3 (roller)."
+        howToUse={[
+          "Select Rolling Element Geometry (Ball Bearing: p=3, or Roller Bearing: p=3.33).",
+          "Enter Dynamic Load Rating (C) from manufacturer datasheet (SKF, FAG, NSK, Timken).",
+          "Enter Equivalent Dynamic Applied Load (P = X·F_r + Y·F_a).",
+          "Enter Shaft Operating Speed (RPM).",
+          "Click Calculate to derive L10h nominal operating life hours."
+        ]}
+        formula="L₁₀ (10⁶ revs) = (C / P)^p  |  L₁₀h (hours) = (1,000,000 / (60 × RPM)) × (C / P)^p"
+        tips={[
+          "Halving the radial load P increases ball bearing fatigue life by 8× (2³ = 8) and roller bearing life by ~10×.",
+          "For continuous industrial service (8,760 hrs/yr), design for an L10h rating exceeding 40,000–60,000 hours."
+        ]}
+      />
 
       <PremiumFeatureGuard>
         <Card>

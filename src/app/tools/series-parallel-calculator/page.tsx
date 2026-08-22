@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Combine } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
   componentType: z.enum(['resistor', 'capacitor']),
@@ -77,6 +78,23 @@ export default function SeriesParallelCalculatorPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('seriesParallelCalculator.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="Circuit Network Analysis"
+        standards={["Kirchhoff's Laws"]}
+        howItWorks="Equivalent impedance depends on component physics: Resistors in series add directly (R_eq = ΣR_i) while in parallel their conductances add (1/R_eq = Σ(1/R_i)). Capacitors behave conversely: parallel capacitors add surface area directly (C_eq = ΣC_i), while series capacitors add reciprocally (1/C_eq = Σ(1/C_i))."
+        howToUse={[
+          "Choose the Component Type (Resistors or Capacitors).",
+          "Select Circuit Configuration (Series or Parallel).",
+          "Enter values separated by commas (e.g., 100, 220, 470).",
+          "Click Calculate to derive the exact equivalent network value."
+        ]}
+        formula="Resistors: R_series = ΣR_i | 1/R_parallel = Σ(1/R_i)  ||  Capacitors: C_parallel = ΣC_i | 1/C_series = Σ(1/C_i)"
+        tips={[
+          "Ensure all input values use consistent units (e.g. all in Ohms, or all in µF).",
+          "The equivalent resistance of any parallel combination is always strictly less than the smallest individual resistor."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

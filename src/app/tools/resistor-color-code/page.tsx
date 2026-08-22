@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Button } from '@/components/ui/button';
 import { Palette } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const colors = {
   black: { value: 0, multiplier: 1, tolerance: 20 },
@@ -122,6 +123,24 @@ export default function ResistorColorCodePage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('resistorColorCode.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="IEC 60062 Color Bands"
+        standards={["IEC 60062", "EIA-RS-279"]}
+        howItWorks="Axial leaded resistors use standardized colored rings to encode resistance and manufacturing tolerance. On a 4-band resistor: Band 1 is 1st significant digit, Band 2 is 2nd digit, Band 3 is the decimal power multiplier (10ⁿ), and Band 4 is tolerance percentage (Gold = ±5%, Silver = ±10%, Brown = ±1%)."
+        howToUse={[
+          "Orient the resistor so the tolerance band (Gold/Silver, separated by a wider gap) is on the right.",
+          "Select the colors for Band 1 (first digit) and Band 2 (second digit).",
+          "Select the color for Band 3 (multiplier).",
+          "Select the color for Band 4 (tolerance).",
+          "Click Calculate to get the nominal resistance value with metric prefix (Ω, kΩ, MΩ)."
+        ]}
+        formula="R = (Digit₁ × 10 + Digit₂) × 10^Multiplier  ± Tolerance%"
+        tips={[
+          "Mnemonic for color digits 0-9: Black(0), Brown(1), Red(2), Orange(3), Yellow(4), Green(5), Blue(6), Violet(7), Grey(8), White(9).",
+          "Gold on the multiplier band multiplies by 0.1; Silver multiplies by 0.01."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

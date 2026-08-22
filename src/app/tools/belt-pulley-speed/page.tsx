@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Cog, ChevronsRight } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
   driverRpm: z.coerce.number().min(0, "RPM must be positive"),
@@ -49,6 +50,23 @@ export default function BeltPulleySpeedPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('beltAndPulley.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="Transmission Speed Ratio"
+        standards={["ISO 10816", "Machinery's Handbook"]}
+        howItWorks="In mechanical belt transmissions, pitch line linear surface velocity is conserved across both sheaves (v = π·D₁·N₁ = π·D₂·N₂). Rotational output velocity is strictly inversely proportional to pulley pitch diameters."
+        howToUse={[
+          "Enter Driver Shaft Speed N1 (e.g. motor RPM).",
+          "Enter Driver Pulley Pitch Diameter D1.",
+          "Enter Driven Pulley Pitch Diameter D2.",
+          "Click Calculate to derive Driven Shaft Speed N2 (RPM)."
+        ]}
+        formula="N₂ = (N₁ × D₁) / D₂  |  Transmission Ratio i = D₂ / D₁  |  Output Torque T₂ ≈ T₁ × i"
+        tips={[
+          "Larger driven pulley (D2 > D1) reduces output speed while multiplying mechanical output torque.",
+          "Maintain belt linear pitch velocity under 30 m/s (~6,000 ft/min) for standard cast iron sheaves."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

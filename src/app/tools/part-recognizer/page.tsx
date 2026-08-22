@@ -15,6 +15,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { recognizePart, RecognizePartOutput } from '@/ai/flows/recognize-part-flow';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 export default function PartRecognizerPage() {
   const { t } = useTranslation('mateplus');
@@ -109,6 +110,22 @@ export default function PartRecognizerPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('tools.part-recognizer.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="Vision AI Component Identification"
+        standards={["Multimodal AI Vision", "Industrial Spare Parts Catalog"]}
+        howItWorks="Utilizes multimodal visual neural networks to analyze photos of mechanical components, bearings, seals, valves, and electrical switchgear. It extracts visible geometric dimensions, etching stamps, thread patterns, and material finishes to match against OEM catalogs."
+        howToUse={[
+          "Click the upload container to upload a crisp, well-lit photo of the unknown or broken part.",
+          "Optional: Provide contextual clues in the description box (e.g. parent machine, approximate size, application).",
+          "Click Recognize Part to receive classification, specifications, and suggested replacement part numbers."
+        ]}
+        formula="Visual Feature Extractor → Neural Embedding → Industrial Parts Graph Matching"
+        tips={[
+          "Photograph manufacturer markings, stamped model codes, and seal lip profiles in sharp focus.",
+          "Place a measuring tape, coin, or scale next to the part for precise geometric recognition."
+        ]}
+      />
 
       <form onSubmit={handleSubmit}>
         <div className="grid md:grid-cols-2 gap-8">

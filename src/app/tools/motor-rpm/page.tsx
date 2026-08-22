@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Zap, ChevronsRight } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
   frequency: z.coerce.number().positive(),
@@ -45,6 +46,23 @@ export default function MotorRpmPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('motorRpm.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="Synchronous Speed &amp; Poles"
+        standards={["NEMA MG-1", "IEC 60034-12"]}
+        howItWorks="The rotational velocity of the rotating magnetic stator field in an AC electric motor is strictly governed by the supply frequency (Hz) and the number of magnetic pole windings. Synchronous speed represents theoretical 0% slip speed."
+        howToUse={[
+          "Enter the power grid/VFD line Frequency in Hertz (50 Hz or 60 Hz).",
+          "Enter the number of magnetic Poles (even number: 2, 4, 6, 8, etc.).",
+          "Click Calculate to derive synchronous RPM."
+        ]}
+        formula="N_sync (RPM) = (120 × Frequency) / Poles  |  Rotor Speed = N_sync × (1 - Slip)"
+        tips={[
+          "At 50 Hz: 2P=3000 RPM, 4P=1500 RPM, 6P=1000 RPM, 8P=750 RPM.",
+          "At 60 Hz: 2P=3600 RPM, 4P=1800 RPM, 6P=1200 RPM, 8P=900 RPM.",
+          "Real-world induction motor nameplate RPM is 2–5% lower than synchronous speed due to torque-producing rotor slip."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Cpu, ChevronsRight } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
   address: z.string().min(1, 'Address is required'),
@@ -72,6 +73,22 @@ export default function PlcIoPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('plcIo.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="PLC Memory &amp; Radix"
+        standards={["IEC 61131-3", "Modbus RTU/TCP"]}
+        howItWorks="Industrial controllers (Siemens, Rockwell, Schneider, Mitsubishi) address physical I/O and data registers in binary bits, 8-bit bytes, 16-bit words, and 32-bit double words. This tool converts memory offsets and register values between Decimal, Hexadecimal (0x), and Binary (0b)."
+        howToUse={[
+          "Input the PLC register, tag offset, or bitmask in Decimal (e.g. 255), Hex (e.g. 0xFF), or Binary (0b11111111).",
+          "Click Convert to view the synchronized representation across all bases.",
+          "Use the binary bit pattern for digital I/O card diagnosis and hex values for Modbus/SCADA register mapping."
+        ]}
+        formula="Binary (Base 2) ↔ Hexadecimal (Base 16: 4 bits/nibble) ↔ Decimal (Base 10)"
+        tips={[
+          "Prefix hexadecimal values with '0x' and binary values with '0b'.",
+          "A single 16-bit PLC word (INT/WORD) spans 0 to 65,535 in unsigned decimal (0x0000 to 0xFFFF)."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

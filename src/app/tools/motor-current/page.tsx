@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Gauge, ChevronsRight, AlertTriangle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
   power: z.coerce.number().positive(),
@@ -63,6 +64,24 @@ export default function MotorCurrentPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('motorCurrent.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="Full-Load Amperage (FLA)"
+        standards={["NEMA MG-1", "IEC 60034-1"]}
+        howItWorks="AC electric motors convert electrical energy into mechanical shaft power with intrinsic copper, iron, and windage losses. Full-Load Amperage (FLA) is the current drawn at 100% rated shaft load, incorporating motor efficiency (η) and power factor (cos φ)."
+        howToUse={[
+          "Enter rated mechanical output Power and choose units (HP or kW, where 1 HP = 746 W).",
+          "Select phase type (1Φ or 3Φ) and line Voltage (V).",
+          "Input nameplate Efficiency % (e.g. 88–95% for IE2/IE3/IE4 induction motors).",
+          "Input nameplate Power Factor (cos φ, typically 0.80–0.88).",
+          "Click Calculate to derive the full-load operating current (A)."
+        ]}
+        formula="1Φ: I = P_watts / (V × η × cos φ)  |  3Φ: I = P_watts / (√3 × V × η × cos φ)"
+        tips={[
+          "Motor locked rotor inrush current (LRA) is typically 6× to 8× the steady-state FLA.",
+          "Size thermal overload protection (OLR) and branch circuit conductors according to calculated FLA."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

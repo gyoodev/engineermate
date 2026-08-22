@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Repeat, ChevronsRight, ArrowRightLeft } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Label } from '@/components/ui/label';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 // Base units: length(m), pressure(Pa), area(m^2), volume(m^3), speed(m/s), mass(kg), power(W), flow(m^3/s)
 const factors = {
@@ -130,6 +131,23 @@ export default function UnitConverterPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('unitConverter.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="SI &amp; Imperial Scaling"
+        standards={["NIST SP 811", "ISO 80000"]}
+        howItWorks="Engineering analysis requires exact scaling between Metric SI and US Customary units. This tool computes conversions for Length, Pressure, Area, Volume, Velocity, Mass, Power, Volumetric Flow, and Thermodynamic Temperature."
+        howToUse={[
+          "Select the physical Dimension Category (e.g. Pressure, Flow, Power).",
+          "Type the numerical value in the Input field.",
+          "Select the source ('From') and target ('To') units.",
+          "Use the Swap button (⇄) to invert conversion direction at any time."
+        ]}
+        formula="V_target = (V_source / Factor_source) × Factor_target  |  °F = (°C × 9/5) + 32  |  K = °C + 273.15"
+        tips={[
+          "1 bar = 100 kPa = 14.504 psi | 1 kW = 1.341 hp | 1 m³/h = 4.403 GPM.",
+          "Verify whether gauge pressure (psig) or absolute pressure (psia) is needed in thermodynamic calculations."
+        ]}
+      />
 
       <Card>
         <Form {...form}>

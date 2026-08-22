@@ -15,6 +15,7 @@ import { Cable, ChevronsRight, AlertTriangle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
+import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 
 // Simplified AWG data (Ohms per 1000 ft at 75°C)
@@ -83,6 +84,24 @@ export default function CableSizingPage() {
         </PageHeaderTitle>
         <PageHeaderDescription>{t('cableSizing.description')}</PageHeaderDescription>
       </PageHeader>
+
+      <ToolHelpBanner
+        badge="NEC &amp; IEC Sizing"
+        standards={["NEC Table 8", "IEC 60364-5-52"]}
+        howItWorks="Conductor resistance causes voltage drop along circuit length, generating heat and lowering operating voltage at the equipment terminals. This calculator solves for the minimum conductor gauge (AWG) that restricts voltage loss within code-compliant percentages."
+        howToUse={[
+          "Select phase configuration (Single-Phase 1Φ or Three-Phase 3Φ).",
+          "Enter nominal Voltage (V) and full-load Current (A).",
+          "Enter one-way run Distance (feet) from the panel to the equipment.",
+          "Specify the maximum permissible Voltage Drop percentage (e.g. 3%).",
+          "Click Calculate to get the minimum required AWG wire gauge."
+        ]}
+        formula="1Φ: V_drop = 2 × I × R × L  |  3Φ: V_drop = √3 × I × R × L  |  % Drop = (V_drop / V_nominal) × 100"
+        tips={[
+          "NEC recommends a maximum 3% voltage drop on branch circuits and 5% total (feeder + branch).",
+          "Long runs (>100 ft) often require conductor upsizing beyond thermal ampacity to avoid motor under-voltage trips."
+        ]}
+      />
 
       <PremiumFeatureGuard>
         <Card>
