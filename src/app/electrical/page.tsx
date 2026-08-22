@@ -15,7 +15,10 @@ import {
   Search,
   ArrowRight,
   Sparkles,
-  Layers
+  Layers,
+  Radio,
+  SlidersHorizontal,
+  Hash
 } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -40,8 +43,12 @@ const CALCULATORS: CalculatorItem[] = [
   { id: 'cableSizing', name: 'Cable Sizing & Voltage Drop', category: 'power', description: 'Determine conductor cross-section based on ampacity, derating factors, and IEC/NEC limits.', href: '/tools/cable-sizing', icon: Cable, tag: 'Wiring' },
   { id: 'threePhasePower', name: '3-Phase AC Power (kW/kVA)', category: 'power', description: 'Solve true, reactive, and apparent power, power factor, and line-to-line current.', href: '/tools/three-phase-power', icon: Zap, tag: 'AC Power' },
   { id: 'motorCurrent', name: 'Motor Full Load Amps (FLA)', category: 'motors', description: 'Estimate nominal and startup inrush currents for single and 3-phase induction motors.', href: '/tools/motor-current', icon: Cpu, tag: 'Motors' },
+  { id: 'modbusCalculator', name: 'Modbus RTU/TCP & CRC-16 Inspector', category: 'plc', description: 'Compute CRC-16 checksums, build frames, map PLC registers, and decode 32-bit float words.', href: '/tools/modbus-calculator', icon: Radio, tag: 'Fieldbus' },
+  { id: 'analogSignalScaling', name: 'PLC Analog Signal & Sensor Scaling', category: 'plc', description: 'Scale 4-20mA, 0-10V, and ADC counts to engineering units, test NAMUR NE43, and generate SCL code.', href: '/tools/analog-signal-scaling', icon: SlidersHorizontal, tag: 'Scaling' },
   { id: 'plcIoAddressing', name: 'PLC I/O Addressing Converter', category: 'plc', description: 'Convert Siemens, Rockwell, and Modbus rack/slot/bit registers and memory words.', href: '/tools/plc-io', icon: Cpu, tag: 'PLC' },
   { id: 'plcTimerConverter', name: 'PLC Timer & Timebase Converter', category: 'plc', description: 'Convert timer presets (ms, s, time base words) into readable runtime durations.', href: '/tools/plc-timer-converter', icon: Timer, tag: 'Automation' },
+  { id: 'pcbTraceWidth', name: 'PCB Trace Width & Current (IPC-2152)', category: 'components', description: 'Calculate required track width, copper cross-section, resistance, voltage drop, and high-voltage clearance.', href: '/tools/pcb-trace-width', icon: CircuitBoard, tag: 'PCB' },
+  { id: 'smdDecoder', name: 'SMD Component Code & EIA-96 Decoder', category: 'components', description: 'Decode 3/4-digit SMD resistors, EIA-96 precision markings, and 3-digit capacitor values.', href: '/tools/smd-code-calculator', icon: Hash, tag: 'SMD / SMT' },
   { id: 'resistorColorCode', name: 'Resistor 4/5/6 Band Color Code', category: 'components', description: 'Decode through-hole resistor color bands, multiplier values, and tolerance ratings.', href: '/tools/resistor-color-code', icon: Palette, tag: 'Passive' },
   { id: 'seriesParallelCalculator', name: 'Series & Parallel Combinations', category: 'components', description: 'Calculate equivalent impedance for resistor, capacitor, and inductor networks.', href: '/tools/series-parallel-calculator', icon: Combine, tag: 'Circuits' },
   { id: 'unitConverter', name: 'Engineering Unit Converter', category: 'general', description: 'Convert pressure, torque, length, power, energy, and temperature with high precision.', href: '/tools/unit-converter', icon: Repeat, tag: 'Units' },

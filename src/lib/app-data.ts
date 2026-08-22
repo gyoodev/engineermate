@@ -21,6 +21,10 @@ import {
   RotateCw,
   Thermometer,
   Ruler,
+  Radio,
+  CircuitBoard,
+  Hash,
+  SlidersHorizontal,
 } from 'lucide-react';
 
 
@@ -29,8 +33,12 @@ export const electricalCalculators = [
   { name: 'cableSizing', icon: Cable, description: 'calculateRequiredCableGauge', href: '/tools/cable-sizing' },
   { name: 'threePhasePower', icon: Zap, description: 'kwKvaAndPowerCalculations', href: '/tools/three-phase-power' },
   { name: 'motorCurrent', icon: Cpu, description: 'fullLoadCurrentEstimations', href: '/tools/motor-current' },
+  { name: 'modbusCalculator', icon: Radio, description: 'modbusRtuTcpCrcAddressing', href: '/tools/modbus-calculator' },
+  { name: 'analogSignalScaling', icon: SlidersHorizontal, description: 'analog420mAScalingUnits', href: '/tools/analog-signal-scaling' },
   { name: 'plcIoAddressing', icon: Cpu, description: 'convertAddressesFormats', href: '/tools/plc-io' },
   { name: 'plcTimerConverter', icon: Timer, description: 'convertPresetToDuration', href: '/tools/plc-timer-converter' },
+  { name: 'pcbTraceWidth', icon: CircuitBoard, description: 'pcbTraceWidthIpc2152', href: '/tools/pcb-trace-width' },
+  { name: 'smdDecoder', icon: Hash, description: 'smdResistorCapacitorEia96', href: '/tools/smd-code-calculator' },
   { name: 'resistorColorCode', icon: Palette, description: 'readResistorValues', href: '/tools/resistor-color-code' },
   { name: 'seriesParallelCalculator', icon: Combine, description: 'calculateCombinedResistance', href: '/tools/series-parallel-calculator' },
   { name: 'unitConverter', icon: Repeat, description: 'pressureLengthTempMore', href: '/tools/unit-converter' },
