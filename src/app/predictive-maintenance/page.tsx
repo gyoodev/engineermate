@@ -108,6 +108,7 @@ export default function PredictiveMaintenancePage() {
       </PageHeader>
       
       <ToolHelpBanner
+        toolKey="predictiveMaintenance"
         badge="Predictive Maintenance (PdM)"
         standards={["ISO 13374 (Condition Monitoring)", "PdM 4.0"]}
         howItWorks="Predictive Maintenance uses machine learning classifiers and thermal/vibrational aging models to analyze runtime sensor telemetry. It detects subtle multi-sensor degradation signatures before catastrophic functional breakdown occurs."

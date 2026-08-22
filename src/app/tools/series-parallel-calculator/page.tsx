@@ -80,6 +80,7 @@ export default function SeriesParallelCalculatorPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="seriesParallel"
         badge="Circuit Network Analysis"
         standards={["Kirchhoff's Laws"]}
         howItWorks="Equivalent impedance depends on component physics: Resistors in series add directly (R_eq = ΣR_i) while in parallel their conductances add (1/R_eq = Σ(1/R_i)). Capacitors behave conversely: parallel capacitors add surface area directly (C_eq = ΣC_i), while series capacitors add reciprocally (1/C_eq = Σ(1/C_i))."

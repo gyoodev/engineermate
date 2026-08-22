@@ -48,6 +48,7 @@ export default function MotorRpmPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="motorRpm"
         badge="Synchronous Speed &amp; Poles"
         standards={["NEMA MG-1", "IEC 60034-12"]}
         howItWorks="The rotational velocity of the rotating magnetic stator field in an AC electric motor is strictly governed by the supply frequency (Hz) and the number of magnetic pole windings. Synchronous speed represents theoretical 0% slip speed."

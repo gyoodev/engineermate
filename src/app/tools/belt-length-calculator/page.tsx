@@ -50,6 +50,7 @@ export default function BeltLengthCalculatorPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="beltLength"
         badge="V-Belt &amp; Timing Belt Sizing"
         standards={["ISO 4184", "RMA / MPTA Standards"]}
         howItWorks="A continuous power transmission belt spans two rotating sheaves. Total pitch length (L) comprises both straight tangent spans plus the arc-of-contact wrap angles around the driver (D₁) and driven (D₂) pitch diameters."

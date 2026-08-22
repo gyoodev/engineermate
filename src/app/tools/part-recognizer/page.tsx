@@ -112,6 +112,7 @@ export default function PartRecognizerPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="partRecognizer"
         badge="Vision AI Component Identification"
         standards={["Multimodal AI Vision", "Industrial Spare Parts Catalog"]}
         howItWorks="Utilizes multimodal visual neural networks to analyze photos of mechanical components, bearings, seals, valves, and electrical switchgear. It extracts visible geometric dimensions, etching stamps, thread patterns, and material finishes to match against OEM catalogs."

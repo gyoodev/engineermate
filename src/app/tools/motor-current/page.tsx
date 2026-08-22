@@ -66,6 +66,7 @@ export default function MotorCurrentPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="motorCurrent"
         badge="Full-Load Amperage (FLA)"
         standards={["NEMA MG-1", "IEC 60034-1"]}
         howItWorks="AC electric motors convert electrical energy into mechanical shaft power with intrinsic copper, iron, and windage losses. Full-Load Amperage (FLA) is the current drawn at 100% rated shaft load, incorporating motor efficiency (η) and power factor (cos φ)."

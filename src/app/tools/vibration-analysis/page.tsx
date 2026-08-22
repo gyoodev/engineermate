@@ -117,6 +117,7 @@ export default function VibrationAnalysisPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="vibrationAnalysis"
         badge="ISO 10816-3 Severity"
         standards={["ISO 10816-3", "ISO 20816-1"]}
         howItWorks="Overall mechanical vibration velocity (RMS mm/s over 10 Hz – 1,000 Hz) directly reflects destructive dynamic forces on bearings and foundations. ISO 10816-3 categorizes severity into 4 operational health zones: Good (Zone A), Satisfactory (Zone B), Unsatisfactory / Warning (Zone C), and Unacceptable / Critical (Zone D)."

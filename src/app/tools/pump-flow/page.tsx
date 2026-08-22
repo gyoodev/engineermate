@@ -56,6 +56,7 @@ export default function PumpFlowPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="pumpFlow"
         badge="Centrifugal Pump Power &amp; TDH"
         standards={["Hydraulic Institute (HI)", "ISO 9906"]}
         howItWorks="Pumps convert mechanical shaft energy into fluid pressure and flow. Hydraulic Water Power (kW) is the net energy transferred directly to the fluid. Shaft Brake Power (kW / BHP) is the mechanical driving power required from the electric motor, accounting for internal hydraulic and volumetric losses."

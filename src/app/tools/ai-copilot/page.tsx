@@ -286,6 +286,7 @@ export default function AiCopilotPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="aiCopilot"
         badge="AI Multi-Parameter Diagnostics"
         standards={["ISO 13374 (Condition Monitoring)", "ISO 14224 FMEA"]}
         howItWorks="The AI Diagnostic Engine cross-correlates multi-sensor telemetry—including accumulated runtime hours, thermal temperature gradients, vibration severity spectra, acoustic timbre, and lubricant degradation—against failure mode probability models (FMEA / FMECA) and Arrhenius thermal aging physics to predict root causes."

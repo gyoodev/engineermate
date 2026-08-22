@@ -10,27 +10,26 @@ import {
   ListOrdered,
   ChevronDown,
   ChevronUp,
-  Sparkles,
-  Info,
-  CheckCircle2,
-  BookOpen,
-  Cpu
+  Sparkles
 } from 'lucide-react';
+import { useTranslation } from '@/hooks/use-translation';
 
 export interface ToolHelpBannerProps {
+  toolKey?: string;
   title?: string;
   badge?: string;
   standards?: string[];
-  howItWorks: string | React.ReactNode;
-  howToUse: (string | React.ReactNode)[];
+  howItWorks?: string | React.ReactNode;
+  howToUse?: (string | React.ReactNode)[];
   formula?: string | React.ReactNode;
   tips?: string[];
   defaultOpen?: boolean;
 }
 
 export function ToolHelpBanner({
-  title = 'How It Works & How to Use',
-  badge = 'Engineering Guide',
+  toolKey,
+  title,
+  badge,
   standards,
   howItWorks,
   howToUse,
@@ -39,6 +38,27 @@ export function ToolHelpBanner({
   defaultOpen = true,
 }: ToolHelpBannerProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
+  const { t } = useTranslation('tools');
+
+  // Localized UI Chrome Labels
+  const headerTitle = title || (toolKey && t(`toolHelp.tools.${toolKey}.title`)) || t('toolHelp.headerTitle') || 'How It Works & How to Use';
+  const defaultBadgeText = badge || (toolKey && t(`toolHelp.tools.${toolKey}.badge`)) || t('toolHelp.defaultBadge') || 'Engineering Guide';
+  const howItWorksTitle = t('toolHelp.howItWorksTitle') || 'How It Works (Principles & Physics)';
+  const howToUseTitle = t('toolHelp.howToUseTitle') || 'How to Use (Step-by-Step)';
+  const formulaTitle = t('toolHelp.formulaTitle') || 'Governing Formula / Rule:';
+  const tipsTitle = t('toolHelp.tipsTitle') || 'Field & Engineering Tips:';
+
+  // Resolved Content (Translation > Direct Props > Defaults)
+  const resolvedStandards: string[] | undefined = (toolKey && Array.isArray(t(`toolHelp.tools.${toolKey}.standards`)) ? t(`toolHelp.tools.${toolKey}.standards`) : undefined) || standards;
+  const resolvedHowItWorks: string | React.ReactNode = (toolKey && t(`toolHelp.tools.${toolKey}.howItWorks`)) || howItWorks || '';
+  
+  const rawHowToUse = toolKey ? t(`toolHelp.tools.${toolKey}.howToUse`) : undefined;
+  const resolvedHowToUse: (string | React.ReactNode)[] = Array.isArray(rawHowToUse) ? rawHowToUse : (howToUse || []);
+
+  const resolvedFormula: string | React.ReactNode = (toolKey && t(`toolHelp.tools.${toolKey}.formula`)) || formula;
+
+  const rawTips = toolKey ? t(`toolHelp.tools.${toolKey}.tips`) : undefined;
+  const resolvedTips: string[] = Array.isArray(rawTips) ? rawTips : (tips || []);
 
   return (
     <Card className="glass-card border border-primary/20 bg-primary/5 overflow-hidden shadow-sm transition-all mb-6">
@@ -51,13 +71,13 @@ export function ToolHelpBanner({
             <HelpCircle className="w-4 h-4" />
           </div>
           <CardTitle className="text-xs sm:text-sm font-bold tracking-tight text-foreground flex items-center gap-2">
-            <span>{title}</span>
+            <span>{headerTitle}</span>
           </CardTitle>
           <Badge variant="outline" className="text-[10px] bg-primary/10 text-primary border-primary/30 py-0 h-5">
             <Sparkles className="w-2.5 h-2.5 mr-1 inline" />
-            {badge}
+            {defaultBadgeText}
           </Badge>
-          {standards && standards.map((std, i) => (
+          {resolvedStandards && resolvedStandards.map((std, i) => (
             <Badge key={i} variant="secondary" className="text-[9px] font-mono py-0 h-5">
               {std}
             </Badge>
@@ -85,19 +105,19 @@ export function ToolHelpBanner({
             <div className="space-y-2.5 p-3 sm:p-3.5 rounded-xl bg-card/60 border">
               <div className="flex items-center gap-1.5 font-bold text-foreground text-xs text-primary">
                 <Lightbulb className="w-4 h-4 text-primary flex-shrink-0" />
-                <span>How It Works (Principles &amp; Physics)</span>
+                <span>{howItWorksTitle}</span>
               </div>
               <div className="text-muted-foreground leading-relaxed text-[11px] sm:text-xs">
-                {typeof howItWorks === 'string' ? <p>{howItWorks}</p> : howItWorks}
+                {typeof resolvedHowItWorks === 'string' ? <p>{resolvedHowItWorks}</p> : resolvedHowItWorks}
               </div>
 
-              {formula && (
+              {resolvedFormula && (
                 <div className="pt-2 border-t border-muted">
                   <span className="text-[10px] font-semibold text-foreground uppercase tracking-wider block mb-1">
-                    Governing Formula / Rule:
+                    {formulaTitle}
                   </span>
                   <div className="font-mono text-[11px] bg-muted/60 p-2 rounded-lg text-primary border border-primary/15 overflow-x-auto">
-                    {formula}
+                    {resolvedFormula}
                   </div>
                 </div>
               )}
@@ -107,10 +127,10 @@ export function ToolHelpBanner({
             <div className="space-y-2.5 p-3 sm:p-3.5 rounded-xl bg-card/60 border">
               <div className="flex items-center gap-1.5 font-bold text-foreground text-xs text-emerald-600 dark:text-emerald-400">
                 <ListOrdered className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                <span>How to Use (Step-by-Step)</span>
+                <span>{howToUseTitle}</span>
               </div>
               <ol className="space-y-1.5 text-muted-foreground text-[11px] sm:text-xs list-none pl-0">
-                {howToUse.map((step, idx) => (
+                {resolvedHowToUse.map((step, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     <span className="flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold flex-shrink-0 mt-0.5">
                       {idx + 1}
@@ -120,13 +140,13 @@ export function ToolHelpBanner({
                 ))}
               </ol>
 
-              {tips && tips.length > 0 && (
+              {resolvedTips && resolvedTips.length > 0 && (
                 <div className="pt-2 border-t border-muted space-y-1">
                   <span className="text-[10px] font-semibold text-foreground uppercase tracking-wider block">
-                    💡 Field &amp; Engineering Tips:
+                    💡 {tipsTitle}
                   </span>
                   <ul className="space-y-1 text-[11px] text-muted-foreground">
-                    {tips.map((tip, i) => (
+                    {resolvedTips.map((tip, i) => (
                       <li key={i} className="flex items-start gap-1.5">
                         <span className="text-primary">•</span>
                         <span>{tip}</span>

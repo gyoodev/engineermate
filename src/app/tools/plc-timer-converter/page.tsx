@@ -49,6 +49,7 @@ export default function PlcTimerConverterPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="plcTimerConverter"
         badge="PLC Timer Preset &amp; Base"
         standards={["IEC 61131-3 (TON/TOF)", "Allen-Bradley & Siemens S7"]}
         howItWorks="PLCs calculate elapsed delay in timer instructions (TON, TOF, RTO) by counting accumulator ticks where each tick equals the configured Timebase. Total delay is the integer Preset multiplied by the Timebase resolution."

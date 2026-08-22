@@ -109,6 +109,7 @@ export default function OhmsLawPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="ohmsLaw"
         badge="DC Circuits & Power"
         standards={["Ohm's Law", "Joule's Law"]}
         howItWorks="Ohm's Law defines the fundamental linear relationship between Voltage (V), Current (I), and Resistance (R): V = I × R. Combined with Joule's Law of electrical power (P = V × I), providing any two known parameters completely resolves all circuit characteristics."

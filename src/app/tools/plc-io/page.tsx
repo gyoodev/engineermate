@@ -75,6 +75,7 @@ export default function PlcIoPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="plcIo"
         badge="PLC Memory &amp; Radix"
         standards={["IEC 61131-3", "Modbus RTU/TCP"]}
         howItWorks="Industrial controllers (Siemens, Rockwell, Schneider, Mitsubishi) address physical I/O and data registers in binary bits, 8-bit bytes, 16-bit words, and 32-bit double words. This tool converts memory offsets and register values between Decimal, Hexadecimal (0x), and Binary (0b)."

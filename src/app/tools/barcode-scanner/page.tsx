@@ -154,6 +154,7 @@ export default function BarcodeScannerPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="barcodeScanner"
         badge="1D / 2D Industrial Code Scanner"
         standards={["ISO/IEC 15417 (Code 128)", "ISO/IEC 18004 (QR)", "DataMatrix"]}
         howItWorks="Optical scanning decodes 1D linear barcodes (Code 128, EAN, UPC) and 2D matrix symbologies (QR Code, DataMatrix) on equipment nameplates, spare parts packaging, and warehouse inventory bins, linking directly to technical datasheets and OEM parts."

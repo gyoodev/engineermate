@@ -99,6 +99,7 @@ export default function ShaftAlignmentPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="shaftAlignment"
         badge="Rim &amp; Face Method"
         standards={["ISO 10816", "ANSI/ASA S2.75"]}
         howItWorks="Coupling misalignment causes high 1× and 2× vibration frequencies and extreme bearing radial loading. The Rim-and-Face dial indicator method uses geometric trigonometry to solve the exact shim thickness needed under the front and rear feet of the moveable machine."

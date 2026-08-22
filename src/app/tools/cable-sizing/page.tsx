@@ -86,6 +86,7 @@ export default function CableSizingPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="cableSizing"
         badge="NEC &amp; IEC Sizing"
         standards={["NEC Table 8", "IEC 60364-5-52"]}
         howItWorks="Conductor resistance causes voltage drop along circuit length, generating heat and lowering operating voltage at the equipment terminals. This calculator solves for the minimum conductor gauge (AWG) that restricts voltage loss within code-compliant percentages."

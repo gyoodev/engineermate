@@ -133,6 +133,7 @@ export default function UnitConverterPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="unitConverter"
         badge="SI &amp; Imperial Scaling"
         standards={["NIST SP 811", "ISO 80000"]}
         howItWorks="Engineering analysis requires exact scaling between Metric SI and US Customary units. This tool computes conversions for Length, Pressure, Area, Volume, Velocity, Mass, Power, Volumetric Flow, and Thermodynamic Temperature."

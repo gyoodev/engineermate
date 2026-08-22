@@ -198,6 +198,7 @@ export default function HydraulicSimulatorPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="hydraulicSimulator"
         badge="Darcy-Weisbach &amp; Reynolds"
         standards={["ISO 4413", "Moody Chart", "Colebrook-White"]}
         howItWorks="Fluids flowing through pressurized conduits experience viscous shear friction and wall turbulence. The dimensionless Reynolds Number (Re = v·D / ν) determines the flow regime (Laminar: Re < 2,300, Transition: 2,300–4,000, Turbulent: Re > 4,000). Total pressure drop is computed from Darcy-Weisbach friction plus minor fitting head losses."

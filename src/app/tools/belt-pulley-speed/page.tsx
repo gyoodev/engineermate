@@ -52,6 +52,7 @@ export default function BeltPulleySpeedPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="beltPulleySpeed"
         badge="Transmission Speed Ratio"
         standards={["ISO 10816", "Machinery's Handbook"]}
         howItWorks="In mechanical belt transmissions, pitch line linear surface velocity is conserved across both sheaves (v = π·D₁·N₁ = π·D₂·N₂). Rotational output velocity is strictly inversely proportional to pulley pitch diameters."

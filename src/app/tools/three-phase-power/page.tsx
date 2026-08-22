@@ -61,6 +61,7 @@ export default function ThreePhasePowerPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="threePhasePower"
         badge="3-Phase AC Power Triangle"
         standards={["IEC 60038", "IEEE 1459"]}
         howItWorks="In a balanced 3-phase AC system, power is transferred through three AC waveforms displaced by 120°. The Power Triangle links Real Active Power (kW, usable mechanical work), Reactive Power (kVAR, magnetizing flux for inductive loads), and Total Apparent Power (kVA, required generation/cable capacity)."

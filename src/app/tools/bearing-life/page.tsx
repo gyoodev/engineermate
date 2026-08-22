@@ -56,6 +56,7 @@ export default function BearingLifePage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="bearingLife"
         badge="ISO 281 L10h Life"
         standards={["ISO 281", "ANSI/ABMA Std 9 & 11"]}
         howItWorks="Rolling bearings experience sub-surface cyclic shear stress fatigue. The ISO 281 L10h rating life is the duration in running hours that 90% of identical bearings will achieve without flaking or spalling under dynamic load rating (C), applied load (P), and speed (RPM), with life exponent p = 3 (ball) or p = 10/3 (roller)."

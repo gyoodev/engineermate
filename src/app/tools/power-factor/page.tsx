@@ -93,6 +93,7 @@ export default function PowerFactorPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="powerFactor"
         badge="PFC Capacitor Sizing"
         standards={["IEEE 1459", "IEC 61921"]}
         howItWorks="Inductive loads (motors and transformers) demand reactive magnetizing power (kVAR) that lags voltage. Power Factor Correction (PFC) calculates the exact capacitance rating (kVAR) needed to supply this reactive flux locally, eliminating utility penalty surcharges and reducing distribution conductor I²R heating."

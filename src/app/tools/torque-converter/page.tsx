@@ -74,6 +74,7 @@ export default function TorqueConverterPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="torqueConverter"
         badge="Rotational Moment &amp; Torque"
         standards={["ISO 80000-4", "ASME B107"]}
         howItWorks="Torque (moment of force, τ = F × r) measures rotational force acting at a radial distance from a shaft axis. This converter scales between SI Newton-meters (Nm), US Pound-force feet (lbf·ft), and Kilogram-force meters (kgf·m)."

@@ -454,6 +454,7 @@ Timestamp: ${new Date().toISOString()}
       </div>
 
       <ToolHelpBanner
+        toolKey="reliabilityMtbfMttr"
         badge="ISO 14224 &amp; IEEE 493 RAMS"
         standards={["ISO 14224 (Equipment Reliability)", "IEEE 493 (Gold Book)", "MIL-HDBK-217"]}
         howItWorks="RAMS frameworks mathematically evaluate machinery health: MTBF measures average operational uptime between breakdowns (T_op / N), MTTR measures mean corrective downtime to restore operation (T_down / N), and Failure Intensity λ (1 / MTBF) models the exponential mission survival probability R(t) = exp(-λt)."

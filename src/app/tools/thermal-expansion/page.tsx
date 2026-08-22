@@ -69,6 +69,7 @@ export default function ThermalExpansionPage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="thermalExpansion"
         badge="Linear Thermal Strain"
         standards={["ASTM E228", "ISO 11359"]}
         howItWorks="Solids expand as temperature rises due to atomic lattice vibrations. Dimensional growth (ΔL) is directly proportional to initial length (L₀), thermal differential (ΔT), and the material's specific Coefficient of Linear Thermal Expansion (α)."

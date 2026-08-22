@@ -125,6 +125,7 @@ export default function ResistorColorCodePage() {
       </PageHeader>
 
       <ToolHelpBanner
+        toolKey="resistorColorCode"
         badge="IEC 60062 Color Bands"
         standards={["IEC 60062", "EIA-RS-279"]}
         howItWorks="Axial leaded resistors use standardized colored rings to encode resistance and manufacturing tolerance. On a 4-band resistor: Band 1 is 1st significant digit, Band 2 is 2nd digit, Band 3 is the decimal power multiplier (10ⁿ), and Band 4 is tolerance percentage (Gold = ±5%, Silver = ±10%, Brown = ±1%)."
