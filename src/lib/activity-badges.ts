@@ -262,7 +262,10 @@ export interface EvaluatedBadge {
   progressPercent: number;
 }
 
-export function evaluateActivityBadges(stats: UserActivityStats): {
+export function evaluateActivityBadges(
+  stats: UserActivityStats,
+  manualBadges: string[] = []
+): {
   earnedBadges: EvaluatedBadge[];
   inProgressBadges: EvaluatedBadge[];
   allEvaluated: EvaluatedBadge[];
@@ -270,9 +273,11 @@ export function evaluateActivityBadges(stats: UserActivityStats): {
   earnedCount: number;
 } {
   const allEvaluated: EvaluatedBadge[] = ACTIVITY_BADGES.map((badge) => {
-    const current = Math.min(badge.target, badge.getCurrent(stats));
-    const isEarned = badge.checkEarned(stats);
-    const progressPercent = badge.target > 0 ? Math.min(100, Math.round((current / badge.target) * 100)) : 0;
+    const isManuallyGranted = manualBadges.includes(badge.id);
+    const calculatedCurrent = badge.getCurrent(stats);
+    const isEarned = isManuallyGranted || badge.checkEarned(stats);
+    const current = isEarned ? Math.max(calculatedCurrent, badge.target) : Math.min(badge.target, calculatedCurrent);
+    const progressPercent = isEarned ? 100 : (badge.target > 0 ? Math.min(100, Math.round((current / badge.target) * 100)) : 0);
 
     return {
       badge,

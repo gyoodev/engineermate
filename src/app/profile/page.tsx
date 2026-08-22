@@ -121,8 +121,8 @@ function ProfilePageContent() {
   }, [userThreads, solvedThreadsCount, userProfile?.upvotesReceived, isPremium]);
 
   const { earnedBadges, inProgressBadges, allEvaluated, totalCount, earnedCount } = useMemo(() => {
-    return evaluateActivityBadges(activityStats);
-  }, [activityStats]);
+    return evaluateActivityBadges(activityStats, userProfile?.activityBadges || []);
+  }, [activityStats, userProfile?.activityBadges]);
 
   // Fetch payments without composite index requirement
   const userPaymentsQuery = useMemoFirebase(

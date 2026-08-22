@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { useCollection, useFirestore, useMemoFirebase, useUser } from '@/firebase';
-import { collection, doc, addDoc, serverTimestamp, updateDoc, query, where, getDocs, Timestamp } from 'firebase/firestore';
+import { collection, doc, addDoc, serverTimestamp, updateDoc, setDoc, query, where, getDocs, Timestamp } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -62,6 +62,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { getAllIndustryBadges } from '@/lib/industry-badges';
+import { ACTIVITY_BADGES } from '@/lib/activity-badges';
 import { cn } from '@/lib/utils';
 
 const warningSchema = z.object({
@@ -140,23 +141,19 @@ function ManageUserBadgesModal({
   const { toast } = useToast();
   const firestore = useFirestore();
   const [isSaving, setIsSaving] = useState(false);
-  const [selectedIndustryBadges, setSelectedIndustryBadges] = useState<string[]>(
-    user?.industryBadges || user?.specializations || []
-  );
-  const [selectedCustomBadges, setSelectedCustomBadges] = useState<string[]>(
-    user?.customBadges || []
-  );
-  const [reputationScore, setReputationScore] = useState<number>(
-    user?.reputationScore || 0
-  );
+  const [selectedIndustryBadges, setSelectedIndustryBadges] = useState<string[]>([]);
+  const [selectedCustomBadges, setSelectedCustomBadges] = useState<string[]>([]);
+  const [selectedActivityBadges, setSelectedActivityBadges] = useState<string[]>([]);
+  const [reputationScore, setReputationScore] = useState<number>(0);
 
   useEffect(() => {
     if (user) {
       setSelectedIndustryBadges(user.industryBadges || user.specializations || []);
       setSelectedCustomBadges(user.customBadges || []);
+      setSelectedActivityBadges(user.activityBadges || []);
       setReputationScore(user.reputationScore || 0);
     }
-  }, [user]);
+  }, [user, isOpen]);
 
   const toggleIndustryBadge = (badgeId: string) => {
     setSelectedIndustryBadges((prev) =>
@@ -170,25 +167,55 @@ function ManageUserBadgesModal({
     );
   };
 
+  const toggleActivityBadge = (badgeId: string) => {
+    setSelectedActivityBadges((prev) =>
+      prev.includes(badgeId) ? prev.filter((id) => id !== badgeId) : [...prev, badgeId]
+    );
+  };
+
   const handleAddReputation = (points: number) => {
     setReputationScore((prev) => Math.max(0, prev + points));
   };
 
   const handleSave = async () => {
-    if (!firestore || !user) return;
+    const targetUserId = user?.id || user?.uid;
+    if (!firestore || !targetUserId) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Target user ID not found.',
+      });
+      return;
+    }
+
     setIsSaving(true);
     try {
-      const userRef = doc(firestore, 'users', user.id);
-      await updateDoc(userRef, {
-        industryBadges: selectedIndustryBadges,
-        specializations: selectedIndustryBadges,
-        customBadges: selectedCustomBadges,
-        reputationScore: Number(reputationScore),
-        updatedAt: serverTimestamp(),
-      });
+      const userRef = doc(firestore, 'users', targetUserId);
+      await setDoc(
+        userRef,
+        {
+          industryBadges: selectedIndustryBadges,
+          specializations: selectedIndustryBadges,
+          customBadges: selectedCustomBadges,
+          activityBadges: selectedActivityBadges,
+          reputationScore: Number(reputationScore),
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
+
+      // Mutate local target user object so badges counter updates immediately in admin UI
+      if (user) {
+        user.industryBadges = selectedIndustryBadges;
+        user.specializations = selectedIndustryBadges;
+        user.customBadges = selectedCustomBadges;
+        user.activityBadges = selectedActivityBadges;
+        user.reputationScore = Number(reputationScore);
+      }
+
       toast({
-        title: 'Community Badges Updated',
-        description: `Badges and reputation for ${user.name || 'user'} were updated successfully.`,
+        title: 'Community Badges Saved',
+        description: `Badges and reputation for ${user?.name || user?.email || 'user'} saved successfully.`,
       });
       onClose();
     } catch (err: any) {
@@ -206,7 +233,7 @@ function ManageUserBadgesModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl w-[95vw] max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-3xl w-[95vw] max-h-[90vh] overflow-y-auto">
         <DialogHeader className="space-y-1 pb-2 border-b">
           <div className="flex items-center gap-2">
             <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
@@ -224,7 +251,7 @@ function ManageUserBadgesModal({
           </div>
         </DialogHeader>
 
-        <div className="space-y-5 pt-3 text-xs">
+        <div className="space-y-6 pt-3 text-xs">
           {/* Section 1: Verified Industry Specializations */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
@@ -253,8 +280,7 @@ function ManageUserBadgesModal({
                   >
                     <Checkbox
                       checked={isSelected}
-                      onCheckedChange={() => toggleIndustryBadge(badge.id)}
-                      className="mt-0.5"
+                      className="mt-0.5 pointer-events-none"
                     />
                     <div className="space-y-0.5 min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
@@ -302,8 +328,7 @@ function ManageUserBadgesModal({
                   >
                     <Checkbox
                       checked={isSelected}
-                      onCheckedChange={() => toggleCustomBadge(dist.id)}
-                      className="mt-0.5"
+                      className="mt-0.5 pointer-events-none"
                     />
                     <div className="space-y-0.5 min-w-0 flex-1">
                       <span className="font-bold text-xs text-foreground block">{dist.name}</span>
@@ -317,7 +342,58 @@ function ManageUserBadgesModal({
             </div>
           </div>
 
-          {/* Section 3: Reputation Score & Bonus Grant */}
+          {/* Section 3: Community Activity Badges (Manual Overrides) */}
+          <div className="space-y-2.5 pt-3 border-t">
+            <div className="flex items-center justify-between">
+              <div className="font-bold text-foreground flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-emerald-500" />
+                <span>Community Activity Badges (Manual Override / Grant)</span>
+              </div>
+              <Badge variant="outline" className="text-[10px]">
+                {selectedActivityBadges.length} Manually Granted
+              </Badge>
+            </div>
+            <p className="text-[11px] text-muted-foreground">
+              Optionally grant activity-based achievements directly to this user regardless of automatic metric thresholds.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+              {ACTIVITY_BADGES.map((act) => {
+                const isSelected = selectedActivityBadges.includes(act.id);
+                const Icon = act.icon;
+                return (
+                  <div
+                    key={act.id}
+                    onClick={() => toggleActivityBadge(act.id)}
+                    className={cn(
+                      'p-2 rounded-xl border cursor-pointer select-none transition-all flex items-start gap-2',
+                      isSelected
+                        ? 'bg-emerald-500/10 border-emerald-500/40 shadow-2xs'
+                        : 'bg-card hover:bg-muted/40 border-border/70 text-muted-foreground'
+                    )}
+                  >
+                    <Checkbox
+                      checked={isSelected}
+                      className="mt-0.5 pointer-events-none"
+                    />
+                    <div className="space-y-0.5 min-w-0 flex-1">
+                      <div className="flex items-center gap-1">
+                        <Icon className={cn('w-3.5 h-3.5', act.colorClass)} />
+                        <span className="font-semibold text-xs text-foreground truncate">
+                          {act.name}
+                        </span>
+                      </div>
+                      <p className="text-[10px] text-muted-foreground line-clamp-1">
+                        {act.criteria}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Section 4: Reputation Score & Bonus Grant */}
           <div className="space-y-2.5 pt-3 border-t">
             <div className="flex items-center justify-between">
               <div className="font-bold text-foreground flex items-center gap-1.5">
@@ -484,20 +560,24 @@ function EditUserModal({
         });
       }
 
-      await updateDoc(userRef, {
-        name: values.name.trim(),
-        email: values.email.trim().toLowerCase(),
-        roleId: values.roleId,
-        isMatePlus: newIsMatePlus,
-        subscriptionStatus: newIsMatePlus ? 'active' : 'deactivated',
-        subscriptionEndDate: newExpiry,
-        company: values.company?.trim() || '',
-        jobTitle: values.jobTitle?.trim() || '',
-        phone: values.phone?.trim() || '',
-        isSuspended: values.isSuspended,
-        adminNotes: values.adminNotes?.trim() || '',
-        updatedAt: serverTimestamp(),
-      });
+      await setDoc(
+        userRef,
+        {
+          name: values.name.trim(),
+          email: values.email.trim().toLowerCase(),
+          roleId: values.roleId,
+          isMatePlus: newIsMatePlus,
+          subscriptionStatus: newIsMatePlus ? 'active' : 'deactivated',
+          subscriptionEndDate: newExpiry,
+          company: values.company?.trim() || '',
+          jobTitle: values.jobTitle?.trim() || '',
+          phone: values.phone?.trim() || '',
+          isSuspended: values.isSuspended,
+          adminNotes: values.adminNotes?.trim() || '',
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
 
       toast({
         title: t('userEdit.savedTitle') || 'User Profile Updated',

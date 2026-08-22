@@ -58,6 +58,34 @@ import { evaluateActivityBadges, EvaluatedBadge } from '@/lib/activity-badges';
 import { ActivityBadgeChip } from '@/components/community/activity-badge-chip';
 import { cn } from '@/lib/utils';
 
+const ADMIN_CUSTOM_DISTINCTIONS_MAP: Record<string, { name: string; description: string; badgeClass: string }> = {
+  community_mvp: {
+    name: '🌟 Community MVP',
+    description: 'Awarded for extraordinary technical contributions and diagnostic leadership.',
+    badgeClass: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
+  },
+  safety_champion: {
+    name: '🛡️ Safety & Compliance Champion',
+    description: 'Recognized excellence in LOTO protocols, arc flash, and workplace electrical safety.',
+    badgeClass: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+  },
+  founding_engineer: {
+    name: '🚀 Founding Engineering Contributor',
+    description: 'Pioneer community engineer shaping early knowledge sharing and plant standards.',
+    badgeClass: 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30',
+  },
+  master_innovator: {
+    name: '💡 Logic & Automation Innovator',
+    description: 'Recognized for advanced PLC algorithms, custom math solvers, and simulation models.',
+    badgeClass: 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30',
+  },
+  top_instructor: {
+    name: '🏆 Top Diagnostic Instructor',
+    description: 'Master mentor providing step-by-step guidance to junior and field technicians.',
+    badgeClass: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30',
+  },
+};
+
 const getInitials = (name?: string) => {
   if (!name) return 'U';
   const parts = name.trim().split(' ');
@@ -107,30 +135,6 @@ export default function UserPublicProfilePage() {
     return threads.reduce((sum: number, th: any) => sum + (th.replyCount || 0), 0);
   }, [threads]);
 
-  const reputationPoints = useMemo(() => {
-    return calculateReputationPoints({
-      ...userProfile,
-      discussionCount: threads.length,
-      solvedQuestionsCount: solvedThreads.length,
-    });
-  }, [userProfile, threads.length, solvedThreads.length]);
-
-  const currentTier = useMemo(() => getReputationTier(reputationPoints), [reputationPoints]);
-
-  // Find next tier for milestone progress
-  const nextTierIndex = REPUTATION_TIERS.findIndex((tier) => tier.level === currentTier.level) + 1;
-  const nextTier = nextTierIndex < REPUTATION_TIERS.length ? REPUTATION_TIERS[nextTierIndex] : null;
-  const progressToNext = nextTier
-    ? Math.min(
-        100,
-        Math.max(
-          0,
-          ((reputationPoints - currentTier.minPoints) / (nextTier.minPoints - currentTier.minPoints)) *
-            100
-        )
-      )
-    : 100;
-
   const joinDateStr = useMemo(() => {
     if (!userProfile?.createdAt) return '2025';
     if (userProfile.createdAt.toDate) {
@@ -142,12 +146,10 @@ export default function UserPublicProfilePage() {
     return String(userProfile.createdAt);
   }, [userProfile?.createdAt]);
 
-  const userRole = userProfile?.role || 'user';
-  const badgesList: string[] = userProfile?.industryBadges || userProfile?.specializations || [
-    'cmrp',
-    'plc_pro',
-    'master_elec',
-  ];
+  const userRole = userProfile?.roleId || userProfile?.role || 'user';
+  const badgesList: string[] = userProfile?.industryBadges || userProfile?.specializations || [];
+  const customBadgesList: string[] = userProfile?.customBadges || [];
+  const manualActivityBadges: string[] = userProfile?.activityBadges || [];
 
   const activityStats = useMemo(() => {
     return {
@@ -165,8 +167,33 @@ export default function UserPublicProfilePage() {
   }, [threads, solvedThreads.length, userProfile?.upvotesReceived, totalViews, userRole]);
 
   const { earnedBadges, inProgressBadges, allEvaluated, totalCount, earnedCount } = useMemo(() => {
-    return evaluateActivityBadges(activityStats);
-  }, [activityStats]);
+    return evaluateActivityBadges(activityStats, manualActivityBadges);
+  }, [activityStats, manualActivityBadges]);
+
+  const reputationPoints = useMemo(() => {
+    const base = calculateReputationPoints({
+      ...userProfile,
+      discussionCount: threads.length,
+      solvedQuestionsCount: solvedThreads.length,
+    });
+    return base + (userProfile?.reputationScore || 0);
+  }, [userProfile, threads.length, solvedThreads.length]);
+
+  const currentTier = useMemo(() => getReputationTier(reputationPoints), [reputationPoints]);
+
+  // Find next tier for milestone progress
+  const nextTierIndex = REPUTATION_TIERS.findIndex((tier) => tier.level === currentTier.level) + 1;
+  const nextTier = nextTierIndex < REPUTATION_TIERS.length ? REPUTATION_TIERS[nextTierIndex] : null;
+  const progressToNext = nextTier
+    ? Math.min(
+        100,
+        Math.max(
+          0,
+          ((reputationPoints - currentTier.minPoints) / (nextTier.minPoints - currentTier.minPoints)) *
+            100
+        )
+      )
+    : 100;
 
   if (isUserLoading) {
     return (
@@ -294,15 +321,29 @@ export default function UserPublicProfilePage() {
             </p>
           )}
 
-          {/* Verified Industry Specialization Badges Bar */}
-          <div className="pt-3 border-t flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mr-1 flex items-center gap-1">
-              <Award className="w-3.5 h-3.5 text-primary" /> Verified Credentials:
-            </span>
-            {badgesList.map((bId) => (
-              <IndustryBadgeChip key={bId} badgeId={bId} size="sm" />
-            ))}
-          </div>
+          {/* Verified Credentials & Honors Bar */}
+          {(badgesList.length > 0 || customBadgesList.length > 0) && (
+            <div className="pt-3 border-t flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mr-1 flex items-center gap-1">
+                <Award className="w-3.5 h-3.5 text-primary" /> Verified Credentials &amp; Honors:
+              </span>
+              {badgesList.map((bId) => (
+                <IndustryBadgeChip key={bId} badgeId={bId} size="sm" />
+              ))}
+              {customBadgesList.map((cId) => {
+                const dist = ADMIN_CUSTOM_DISTINCTIONS_MAP[cId];
+                if (!dist) return null;
+                return (
+                  <Badge
+                    key={cId}
+                    className={cn('text-xs font-semibold px-2 py-0.5 border shadow-2xs', dist.badgeClass)}
+                  >
+                    {dist.name}
+                  </Badge>
+                );
+              })}
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -677,7 +718,54 @@ export default function UserPublicProfilePage() {
             )}
           </div>
 
-          {/* Subsection 2: Verified Industry Specializations */}
+          {/* Subsection 2: Custom Administrator Honors & Distinctions */}
+          {customBadgesList.length > 0 && (
+            <div className="space-y-3 pt-4 border-t">
+              <div>
+                <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
+                  <Trophy className="w-4 h-4 text-amber-500" />
+                  <span>Custom Administrator Honors &amp; Distinctions</span>
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  Special recognition honors awarded by the administration for outstanding leadership and plant safety.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {customBadgesList.map((cId) => {
+                  const dist = ADMIN_CUSTOM_DISTINCTIONS_MAP[cId];
+                  if (!dist) return null;
+                  return (
+                    <Card
+                      key={cId}
+                      className="glass-card p-4 space-y-2 border-amber-500/40 bg-amber-500/5 shadow-xs"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <div className={cn('p-2 rounded-xl border', dist.badgeClass)}>
+                            <Trophy className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <h4 className="font-bold text-xs text-foreground">
+                              {dist.name}
+                            </h4>
+                            <Badge className="bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[9px] font-bold mt-0.5">
+                              Admin Awarded
+                            </Badge>
+                          </div>
+                        </div>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground leading-relaxed">
+                        {dist.description}
+                      </p>
+                    </Card>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Subsection 3: Verified Industry Specializations */}
           <div className="space-y-4 pt-4 border-t">
             <div>
               <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
