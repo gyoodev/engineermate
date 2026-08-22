@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { PageHeader, PageHeaderTitle, PageHeaderDescription } from "@/components/page-header";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,12 +12,10 @@ import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import {
   Gauge,
   Activity,
   Clock,
-  AlertTriangle,
   CheckCircle2,
   ShieldCheck,
   Download,
@@ -26,21 +25,17 @@ import {
   Trash2,
   TrendingUp,
   DollarSign,
-  Calendar,
   Layers,
   Sparkles,
   Info,
   Check,
-  FileSpreadsheet,
   ArrowRight,
   TrendingDown,
-  Percent,
   Timer,
-  Cpu,
   Wrench,
   BarChart3,
-  Flame,
-  Crown
+  Crown,
+  Loader2
 } from 'lucide-react';
 import { useUserRole } from '@/hooks/useUserRole';
 import { useTranslation } from '@/hooks/use-translation';
@@ -145,9 +140,14 @@ const INITIAL_INCIDENTS: FailureIncident[] = [
   { id: 'INC-05', date: '2026-07-28', subsystem: 'Discharge Valve', failureMode: 'Actuator diaphragm tear', downtimeHours: 5.0, directCost: 950, notes: 'Rebuilt actuator kit' },
 ];
 
-export default function ReliabilityCalculatorPage() {
+function ReliabilityCalculatorContent() {
+  const searchParams = useSearchParams();
   const { isPremium, isLoading } = useUserRole();
   const { t } = useTranslation('tools');
+
+  // URL search parameter synchronization
+  const paramTab = searchParams.get('tab');
+  const paramFocus = searchParams.get('focus');
 
   // Input states
   const [activeTab, setActiveTab] = useState<'aggregate' | 'incidents' | 'mission' | 'availability'>('aggregate');
@@ -169,6 +169,12 @@ export default function ReliabilityCalculatorPage() {
 
   // Copy feedback state
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (paramTab && ['aggregate', 'incidents', 'mission', 'availability'].includes(paramTab)) {
+      setActiveTab(paramTab as any);
+    }
+  }, [paramTab]);
 
   // Load Preset
   const handleLoadPreset = (key: string) => {
@@ -213,12 +219,10 @@ export default function ReliabilityCalculatorPage() {
     const afrPct = (1 - Math.exp(-lambda * 8760)) * 100; // Annualized Failure Rate %
 
     // 5. Inherent & Operational Availability (Ao)
-    // Ao = MTBF / (MTBF + MTTR) = T_op / T_total
     const availabilityPct = mtbf + mttr > 0 ? (mtbf / (mtbf + mttr)) * 100 : 100;
     const unavailabilityPct = 100 - availabilityPct;
 
     // 6. Annualized Downtime & Lost Production Cost Impact
-    // Scale to a standard 8,760 hours/yr calendar year
     const annualizedDowntimeHours = (T_down / T_total) * 8760;
     const annualLostProductionCost = annualizedDowntimeHours * hourlyDowntimeCost;
     const annualDirectRepairCost = (N * (8760 / T_total)) * repairCostPerIncident;
@@ -228,36 +232,26 @@ export default function ReliabilityCalculatorPage() {
     const missionR = Math.exp(-lambda * targetMissionHours);
     const missionUnreliabilityF = 1 - missionR;
 
-    // 8. B10 & B50 Life Thresholds (Time to 10% and 50% cumulative failure)
-    // R(t) = 0.90 => t_10 = -ln(0.9) * MTBF ≈ 0.10536 * MTBF
-    // R(t) = 0.50 => t_50 = ln(2) * MTBF ≈ 0.69315 * MTBF
+    // 8. B10 & B50 Life Thresholds
     const b10LifeHours = -Math.log(0.9) * mtbf;
     const b50LifeHours = Math.LN2 * mtbf;
 
     // 9. Six Sigma Availability Nines Category
     let ninesLabel = '1 Nine (90%)';
-    let ninesColor = 'text-amber-500';
     if (availabilityPct >= 99.999) {
       ninesLabel = '5 Nines (99.999% - Carrier Grade)';
-      ninesColor = 'text-emerald-400';
     } else if (availabilityPct >= 99.99) {
       ninesLabel = '4 Nines (99.99% - Mission Critical)';
-      ninesColor = 'text-emerald-500';
     } else if (availabilityPct >= 99.9) {
       ninesLabel = '3 Nines (99.9% - High Reliability)';
-      ninesColor = 'text-teal-500';
     } else if (availabilityPct >= 99.5) {
       ninesLabel = 'World-Class TPM (>99.5%)';
-      ninesColor = 'text-blue-500';
     } else if (availabilityPct >= 99.0) {
       ninesLabel = '2 Nines (99.0% - Industrial Standard)';
-      ninesColor = 'text-sky-500';
     } else if (availabilityPct >= 95.0) {
       ninesLabel = 'Acceptable (95.0% - 98.9%)';
-      ninesColor = 'text-amber-500';
     } else {
       ninesLabel = 'Critical Risk (<95.0% - High Maintenance Burden)';
-      ninesColor = 'text-rose-500';
     }
 
     return {
@@ -283,7 +277,6 @@ export default function ReliabilityCalculatorPage() {
       b10LifeHours,
       b50LifeHours,
       ninesLabel,
-      ninesColor,
     };
   }, [totalPeriodHours, downtimeHours, failureCount, hourlyDowntimeCost, repairCostPerIncident, targetMissionHours]);
 
@@ -299,14 +292,12 @@ export default function ReliabilityCalculatorPage() {
     const minDT = Math.min(...incidents.map((i) => i.downtimeHours));
     const maxDT = Math.max(...incidents.map((i) => i.downtimeHours));
 
-    // Standard deviation of repair durations
     const variance = incidents.reduce((sum, item) => sum + Math.pow(item.downtimeHours - meanMTTR, 2), 0) / count;
     const stdDev = Math.sqrt(variance);
 
     return { count, totalDowntime, meanMTTR, totalCost, stdDev, minDT, maxDT };
   }, [incidents]);
 
-  // Add Incident handler
   const handleAddIncident = () => {
     if (!newIncidentSubsystem.trim()) return;
     const newInc: FailureIncident = {
@@ -335,7 +326,6 @@ export default function ReliabilityCalculatorPage() {
     setActiveTab('aggregate');
   };
 
-  // Copy RAMS Scorecard
   const handleCopyReport = () => {
     const reportText = `
 === INDUSTRIAL RAMS & RELIABILITY SCORECARD (ISO 14224) ===
@@ -378,7 +368,6 @@ Timestamp: ${new Date().toISOString()}
     setTimeout(() => setCopied(false), 2500);
   };
 
-  // Export CSV
   const handleExportCSV = () => {
     const rows = [
       ['Metric', 'Value', 'Unit', 'Standard / Formula'],
@@ -412,7 +401,6 @@ Timestamp: ${new Date().toISOString()}
     document.body.removeChild(link);
   };
 
-  // Generate SVG points for dynamic Mission Reliability curve
   const curveSvgPoints = useMemo(() => {
     const maxT = Math.max(ramsResults.mtbf * 2.5, targetMissionHours * 1.5, 100);
     const steps = 60;
@@ -421,20 +409,17 @@ Timestamp: ${new Date().toISOString()}
     for (let i = 0; i <= steps; i++) {
       const tVal = (i / steps) * maxT;
       const rVal = Math.exp(-ramsResults.lambda * tVal);
-      // Map to 400px width x 160px height
       const x = (tVal / maxT) * 400;
-      const y = 160 - rVal * 150 - 5; // 5px padding
+      const y = 160 - rVal * 150 - 5;
       points.push({ x, y, tVal, rVal });
     }
 
     const pathData = points.map((p, idx) => (idx === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(' ');
     const fillArea = `${pathData} L 400 160 L 0 160 Z`;
 
-    // Target mission point
     const targetX = Math.min((targetMissionHours / maxT) * 400, 400);
     const targetY = 160 - ramsResults.missionR * 150 - 5;
 
-    // B10 point
     const b10X = Math.min((ramsResults.b10LifeHours / maxT) * 400, 400);
     const b10Y = 160 - 0.9 * 150 - 5;
 
@@ -504,7 +489,9 @@ Timestamp: ${new Date().toISOString()}
         {/* Primary KPI Overview Scorecard */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4">
           {/* MTBF */}
-          <Card className="glass-card border border-primary/20 bg-primary/5 p-3 sm:p-4 flex flex-col justify-between">
+          <Card className={`glass-card border p-3 sm:p-4 flex flex-col justify-between transition-all ${
+            paramFocus === 'mtbf' ? 'border-primary ring-2 ring-primary/40 bg-primary/10' : 'border-primary/20 bg-primary/5'
+          }`}>
             <div className="flex items-center justify-between text-muted-foreground">
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider">MTBF</span>
               <Timer className="w-4 h-4 text-primary" />
@@ -521,7 +508,9 @@ Timestamp: ${new Date().toISOString()}
           </Card>
 
           {/* MTTR */}
-          <Card className="glass-card border border-amber-500/20 bg-amber-500/5 p-3 sm:p-4 flex flex-col justify-between">
+          <Card className={`glass-card border p-3 sm:p-4 flex flex-col justify-between transition-all ${
+            paramFocus === 'mttr' ? 'border-amber-500 ring-2 ring-amber-500/40 bg-amber-500/10' : 'border-amber-500/20 bg-amber-500/5'
+          }`}>
             <div className="flex items-center justify-between text-muted-foreground">
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider">MTTR</span>
               <Wrench className="w-4 h-4 text-amber-500" />
@@ -555,7 +544,9 @@ Timestamp: ${new Date().toISOString()}
           </Card>
 
           {/* Malfunction Rate (λ) */}
-          <Card className="glass-card border border-rose-500/20 bg-rose-500/5 p-3 sm:p-4 flex flex-col justify-between">
+          <Card className={`glass-card border p-3 sm:p-4 flex flex-col justify-between transition-all ${
+            paramFocus === 'lambda' ? 'border-rose-500 ring-2 ring-rose-500/40 bg-rose-500/10' : 'border-rose-500/20 bg-rose-500/5'
+          }`}>
             <div className="flex items-center justify-between text-muted-foreground">
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider">Rate (λ)</span>
               <Activity className="w-4 h-4 text-rose-500" />
@@ -1267,5 +1258,19 @@ Timestamp: ${new Date().toISOString()}
         </Tabs>
       </PremiumFeatureGuard>
     </div>
+  );
+}
+
+export default function ReliabilityCalculatorPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="w-full max-w-7xl mx-auto px-4 py-16 flex justify-center items-center">
+          <Loader2 className="animate-spin h-8 w-8 text-primary" />
+        </div>
+      }
+    >
+      <ReliabilityCalculatorContent />
+    </Suspense>
   );
 }

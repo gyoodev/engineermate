@@ -34,7 +34,11 @@ import {
   Calendar,
   FileCheck,
   Star,
-  Flame
+  Flame,
+  Clock,
+  Timer,
+  BarChart3,
+  TrendingUp
 } from 'lucide-react';
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -47,7 +51,7 @@ import { useTranslation } from "@/hooks/use-translation";
 interface ToolItem {
   id: string;
   name: string;
-  category: 'ai' | 'mechanical' | 'electrical' | 'fluid';
+  category: 'kpi' | 'ai' | 'mechanical' | 'electrical' | 'fluid';
   title: string;
   description: string;
   href: string;
@@ -59,15 +63,51 @@ interface ToolItem {
 
 const PREMIUM_TOOLS: ToolItem[] = [
   {
+    id: 'mttr-calculator',
+    name: 'mttr-calculator',
+    category: 'kpi',
+    title: 'MTTR (Mean Time To Repair) Calculator',
+    description: 'Calculate average corrective maintenance and recovery duration per incident to evaluate maintainability and technician efficiency.',
+    href: '/tools/reliability-mtbf-mttr?tab=aggregate&focus=mttr',
+    icon: Clock,
+    isNew: true,
+    tag: 'Maintenance KPI',
+    statsHighlight: 'ISO 14224',
+  },
+  {
+    id: 'mtbf-calculator',
+    name: 'mtbf-calculator',
+    category: 'kpi',
+    title: 'MTBF (Mean Time Between Failures) Calculator',
+    description: 'Evaluate mean operating uptime hours between breakdowns to benchmark machine reliability and availability.',
+    href: '/tools/reliability-mtbf-mttr?tab=aggregate&focus=mtbf',
+    icon: Timer,
+    isNew: true,
+    tag: 'Reliability KPI',
+    statsHighlight: 'IEEE 493',
+  },
+  {
+    id: 'malfunction-rate-calculator',
+    name: 'malfunction-rate-calculator',
+    category: 'kpi',
+    title: 'Malfunction & Failure Rate (λ) Calculator',
+    description: 'Determine failure frequency (λ), FIT rates per billion hours, and annualized failure percentage (AFR %).',
+    href: '/tools/reliability-mtbf-mttr?tab=mission&focus=lambda',
+    icon: Activity,
+    isNew: true,
+    tag: 'Failure Rate KPI',
+    statsHighlight: 'MIL-HDBK-217',
+  },
+  {
     id: 'reliability-mtbf-mttr',
     name: 'reliability-mtbf-mttr',
-    category: 'mechanical',
+    category: 'kpi',
     title: 'Industrial RAMS & MTBF/MTTR Solver',
-    description: 'Model MTBF, MTTR, MTTF, failure rate λ, inherent availability Ao, and exponential mission reliability curves R(t).',
+    description: 'Unified reliability suite for MTBF, MTTR, MTTF, failure rate λ, inherent availability Ao, and exponential mission reliability curves R(t).',
     href: '/tools/reliability-mtbf-mttr',
     icon: Gauge,
     isNew: true,
-    tag: 'Reliability & RAMS',
+    tag: 'RAMS Suite',
     statsHighlight: 'ISO 14224 & IEEE',
   },
   {
@@ -328,7 +368,8 @@ export default function MatePlusPage() {
         <div className="w-full sm:w-auto overflow-x-auto pb-1 -mx-1 px-1">
           <div className="flex items-center gap-1.5 min-w-max">
             {[
-              { id: 'all', labelKey: 'categories.all', defaultLabel: 'All Tools (12)' },
+              { id: 'all', labelKey: 'categories.all', defaultLabel: 'All Tools (15)' },
+              { id: 'kpi', labelKey: 'categories.kpi', defaultLabel: '📊 KPI Metrics' },
               { id: 'ai', labelKey: 'categories.ai', defaultLabel: 'AI Diagnostics' },
               { id: 'mechanical', labelKey: 'categories.mechanical', defaultLabel: 'Mechanical' },
               { id: 'electrical', labelKey: 'categories.electrical', defaultLabel: 'Electrical' },
@@ -359,50 +400,136 @@ export default function MatePlusPage() {
         </div>
       </div>
 
-      {/* Tools Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
-        {filteredTools.map((tool) => {
-          const Icon = tool.icon;
-          return (
-            <Link href={tool.href} key={tool.id} className="flex group">
-              <Card className="glass-card card-top-accent w-full flex flex-col justify-between cursor-pointer border hover:border-role-mateplus/60 transition-all duration-300">
-                <CardHeader className="p-3.5 sm:p-5 pb-2">
-                  <div className="flex items-start justify-between mb-2">
-                    <div className="p-2 sm:p-2.5 rounded-2xl bg-role-mateplus/10 text-role-mateplus group-hover:bg-role-mateplus group-hover:text-white transition-all duration-300 shadow-sm">
-                      <Icon className="w-5 h-5" />
+      {/* Dedicated KPI Section (Shown when viewing All or KPI Category) */}
+      {(selectedCategory === 'all' || selectedCategory === 'kpi') && searchQuery === '' && (
+        <div className="space-y-4 pt-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3">
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-2">
+                <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-xs px-2.5 py-0.5 font-semibold">
+                  <BarChart3 className="w-3.5 h-3.5 mr-1 inline" /> Key Performance Indicators (KPI)
+                </Badge>
+                <Badge variant="outline" className="text-[10px] border-role-mateplus/30 text-role-mateplus">
+                  ISO 14224 &amp; IEEE 493
+                </Badge>
+              </div>
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground font-headline">
+                Reliability &amp; Maintainability KPI Calculators
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                Core industrial maintenance metrics for measuring recovery speed, mean uptime between failures, and failure intensity.
+              </p>
+            </div>
+            <Button asChild variant="outline" size="sm" className="self-start sm:self-auto text-xs h-8 rounded-full gap-1.5 border-role-mateplus/40 text-role-mateplus hover:bg-role-mateplus/10">
+              <Link href="/tools/reliability-mtbf-mttr">
+                <Gauge className="w-3.5 h-3.5" /> Full RAMS Suite <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-6">
+            {PREMIUM_TOOLS.filter((t) => t.category === 'kpi' && t.id !== 'reliability-mtbf-mttr').map((tool) => {
+              const Icon = tool.icon;
+              return (
+                <Link href={tool.href} key={tool.id} className="flex group">
+                  <Card className="glass-card card-top-accent w-full flex flex-col justify-between cursor-pointer border hover:border-role-mateplus/60 transition-all duration-300 shadow-sm bg-gradient-to-b from-card/80 to-card">
+                    <CardHeader className="p-4 sm:p-5 pb-2">
+                      <div className="flex items-start justify-between mb-2">
+                        <div className="p-2.5 rounded-2xl bg-role-mateplus/15 text-role-mateplus group-hover:bg-role-mateplus group-hover:text-white transition-all duration-300 shadow-sm">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <Badge className="bg-primary text-primary-foreground text-[9px] font-bold px-1.5 py-0.5 uppercase tracking-wider">
+                            KPI
+                          </Badge>
+                          {tool.statsHighlight && (
+                            <Badge variant="secondary" className="text-[9px] font-mono font-medium">
+                              {tool.statsHighlight}
+                            </Badge>
+                          )}
+                        </div>
+                      </div>
+                      <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-role-mateplus transition-colors line-clamp-1">
+                        {t('tools.' + tool.name + '.title') || tool.title}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow p-4 sm:p-5 pt-0 pb-3">
+                      <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-3">
+                        {t('tools.' + tool.name + '.description') || tool.description}
+                      </p>
+                    </CardContent>
+                    <div className="px-4 sm:p-5 pb-3 sm:pb-4 pt-0 flex items-center justify-between text-xs font-semibold text-role-mateplus group-hover:translate-x-0.5 transition-transform">
+                      <span className="flex items-center text-xs">
+                        {isPremium ? (t('launchTool') || 'Launch Calculator') : (t('upgradeToUnlock') || 'Upgrade to Unlock')} <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                      </span>
+                      {!isPremium && <Lock className="w-3.5 h-3.5 text-muted-foreground/60" />}
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      {tool.isNew && (
-                        <Badge className="bg-primary text-primary-foreground text-[9px] font-bold px-1.5 py-0.5 uppercase tracking-wider animate-pulse">
-                          New
-                        </Badge>
-                      )}
-                      {tool.statsHighlight && (
-                        <Badge variant="secondary" className="text-[9px] font-mono font-medium">
-                          {tool.statsHighlight}
-                        </Badge>
-                      )}
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Engineering Solvers & Simulators Section */}
+      <div className="space-y-4 pt-2">
+        {selectedCategory === 'all' && searchQuery === '' && (
+          <div className="border-b pb-2">
+            <h2 className="text-base sm:text-lg font-bold tracking-tight text-foreground flex items-center gap-2">
+              <Layers className="w-4 h-4 text-primary" /> Physical Simulators &amp; Diagnostic Solvers
+            </h2>
+          </div>
+        )}
+
+        {/* Tools Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+          {(selectedCategory === 'all' && searchQuery === ''
+            ? filteredTools.filter((t) => t.category !== 'kpi' || t.id === 'reliability-mtbf-mttr')
+            : filteredTools
+          ).map((tool) => {
+            const Icon = tool.icon;
+            return (
+              <Link href={tool.href} key={tool.id} className="flex group">
+                <Card className="glass-card card-top-accent w-full flex flex-col justify-between cursor-pointer border hover:border-role-mateplus/60 transition-all duration-300">
+                  <CardHeader className="p-3.5 sm:p-5 pb-2">
+                    <div className="flex items-start justify-between mb-2">
+                      <div className="p-2 sm:p-2.5 rounded-2xl bg-role-mateplus/10 text-role-mateplus group-hover:bg-role-mateplus group-hover:text-white transition-all duration-300 shadow-sm">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        {tool.isNew && (
+                          <Badge className="bg-primary text-primary-foreground text-[9px] font-bold px-1.5 py-0.5 uppercase tracking-wider animate-pulse">
+                            New
+                          </Badge>
+                        )}
+                        {tool.statsHighlight && (
+                          <Badge variant="secondary" className="text-[9px] font-mono font-medium">
+                            {tool.statsHighlight}
+                          </Badge>
+                        )}
+                      </div>
                     </div>
+                    <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-role-mateplus transition-colors line-clamp-1">
+                      {t('tools.' + tool.name + '.title') || tool.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-grow p-3.5 sm:p-5 pt-0 pb-3">
+                    <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-3">
+                      {t('tools.' + tool.name + '.description') || tool.description}
+                    </p>
+                  </CardContent>
+                  <div className="px-3.5 sm:p-5 pb-3 sm:pb-4 pt-0 flex items-center justify-between text-xs font-semibold text-role-mateplus group-hover:translate-x-0.5 transition-transform">
+                    <span className="flex items-center text-xs">
+                      {isPremium ? (t('launchTool') || 'Launch Solver') : (t('upgradeToUnlock') || 'Upgrade to Unlock')} <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                    </span>
+                    {!isPremium && <Lock className="w-3.5 h-3.5 text-muted-foreground/60" />}
                   </div>
-                  <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-role-mateplus transition-colors line-clamp-1">
-                    {t('tools.' + tool.name + '.title') || tool.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow p-3.5 sm:p-5 pt-0 pb-3">
-                  <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-3">
-                    {t('tools.' + tool.name + '.description') || tool.description}
-                  </p>
-                </CardContent>
-                <div className="px-3.5 sm:p-5 pb-3 sm:pb-4 pt-0 flex items-center justify-between text-xs font-semibold text-role-mateplus group-hover:translate-x-0.5 transition-transform">
-                  <span className="flex items-center text-xs">
-                    {isPremium ? (t('launchTool') || 'Launch Solver') : (t('upgradeToUnlock') || 'Upgrade to Unlock')} <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                  </span>
-                  {!isPremium && <Lock className="w-3.5 h-3.5 text-muted-foreground/60" />}
-                </div>
-              </Card>
-            </Link>
-          );
-        })}
+                </Card>
+              </Link>
+            );
+          })}
+        </div>
       </div>
 
       {filteredTools.length === 0 && (

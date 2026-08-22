@@ -10,13 +10,26 @@
     "launchTool": "Launch Solver",
     "upgradeToUnlock": "Upgrade to Unlock",
     "categories": {
-        "all": "All Tools (13)",
+        "all": "All Tools (15)",
+        "kpi": "📊 KPI & Reliability",
         "ai": "AI Diagnostics",
         "electrical": "Electrical",
         "mechanical": "Mechanical",
         "fluid": "Fluid & Hydraulics"
     },
     "tools": {
+        "mttr-calculator": {
+            "title": "MTTR (Mean Time To Repair) Calculator",
+            "description": "Calculate average corrective maintenance and recovery duration per incident to evaluate maintainability and technician efficiency."
+        },
+        "mtbf-calculator": {
+            "title": "MTBF (Mean Time Between Failures) Calculator",
+            "description": "Evaluate mean operating uptime hours between breakdowns to benchmark machine reliability and availability."
+        },
+        "malfunction-rate-calculator": {
+            "title": "Malfunction & Failure Rate (λ) Calculator",
+            "description": "Determine failure frequency (λ), FIT rates per billion hours, and annualized failure percentage (AFR %)."
+        },
         "reliability-mtbf-mttr": {
             "title": "Industrial Reliability & RAMS Solver (MTBF / MTTR)",
             "description": "Calculate MTBF, MTTR, MTTF, failure rate λ, inherent availability Ao, and exponential mission reliability curves R(t) per ISO 14224."
