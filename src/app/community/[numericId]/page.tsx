@@ -78,7 +78,10 @@ import { useTranslation } from '@/hooks/use-translation';
 import { Separator } from '@/components/ui/separator';
 import { RichContentRenderer } from '@/components/community/rich-content-renderer';
 import { ReputationBadge } from '@/components/community/reputation-badge';
-import { Code2, Calculator } from 'lucide-react';
+import { RcaViewCard } from '@/components/community/rca-view-card';
+import { WorkInstructionExportDialog } from '@/components/community/work-instruction-export-dialog';
+import { IndustryBadgeList } from '@/components/community/industry-badge-chip';
+import { Code2, Calculator, FileText, GitBranch, Printer } from 'lucide-react';
 
 const ReportFormSchema = z.object({
   reason: z.string().min(1, 'Please select a reason.'),
@@ -276,17 +279,22 @@ function CommentItem({
       )}
       <CardHeader className="flex flex-wrap sm:flex-nowrap gap-3 items-start justify-between pb-3">
         <div className="flex items-center gap-3">
-          <Avatar className="h-8 w-8">
-            {author?.photoURL && <AvatarImage src={author.photoURL} />}
-            <AvatarFallback className="text-xs">
-              {author?.name ? getInitials(author.name) : 'EM'}
-            </AvatarFallback>
-          </Avatar>
+          <Link href={`/community/user/${comment.authorId}`} className="hover:opacity-80 transition-opacity">
+            <Avatar className="h-8 w-8 border">
+              {author?.photoURL && <AvatarImage src={author.photoURL} />}
+              <AvatarFallback className="text-xs">
+                {author?.name ? getInitials(author.name) : 'EM'}
+              </AvatarFallback>
+            </Avatar>
+          </Link>
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className={cn('font-semibold text-sm', roleColorClass)}>{authorName}</span>
+              <Link href={`/community/user/${comment.authorId}`} className="hover:underline">
+                <span className={cn('font-semibold text-sm hover:text-primary', roleColorClass)}>{authorName}</span>
+              </Link>
               {RoleIcon && <RoleIcon className={cn('w-3.5 h-3.5', roleColorClass)} />}
               <ReputationBadge userProfile={author} size="xs" />
+              <IndustryBadgeList badges={author?.industryBadges || author?.specializations} max={2} size="xs" />
               <span className={cn('text-[11px] font-medium px-1.5 py-0.2 rounded bg-muted/60', roleColorClass)}>
                 {roleName}
               </span>
@@ -349,6 +357,7 @@ export default function ThreadDetailPage() {
   const { toast } = useToast();
   const [openReport, setOpenReport] = useState(false);
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+  const [openExportDialog, setOpenExportDialog] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const { t } = useTranslation('community');
 
@@ -691,6 +700,11 @@ export default function ThreadDetailPage() {
                 #{liveThread.tag}
               </Badge>
             )}
+            {liveThread.rcaData && (
+              <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-semibold flex items-center gap-1">
+                <GitBranch className="w-3.5 h-3.5" /> Root Cause Analysis (5-Why)
+              </Badge>
+            )}
           </div>
 
           <div className="flex justify-between items-start gap-4">
@@ -699,16 +713,24 @@ export default function ThreadDetailPage() {
                 {liveThread.title}
               </CardTitle>
               <CardDescription className="flex flex-wrap items-center gap-2 text-xs">
-                <Avatar className="h-6 w-6">
-                  {author?.photoURL && <AvatarImage src={author.photoURL} />}
-                  <AvatarFallback className="text-xs">{author?.name ? getInitials(author.name) : 'EM'}</AvatarFallback>
-                </Avatar>
-                <span className="flex items-center gap-1.5 flex-wrap">
-                  {t('thread.startedBy')}{' '}
-                  <span className={cn('font-semibold', roleColorClass)}>{authorName}</span>
-                  {RoleIcon && <RoleIcon className={cn('w-3.5 h-3.5 inline', roleColorClass)} />}
-                  <ReputationBadge userProfile={author} size="xs" />
-                </span>
+                <Link
+                  href={`/community/user/${liveThread.authorId}`}
+                  className="inline-flex items-center gap-2 hover:opacity-80 transition-opacity"
+                >
+                  <Avatar className="h-6 w-6 border">
+                    {author?.photoURL && <AvatarImage src={author.photoURL} />}
+                    <AvatarFallback className="text-xs">{author?.name ? getInitials(author.name) : 'EM'}</AvatarFallback>
+                  </Avatar>
+                  <span className="flex items-center gap-1.5 flex-wrap">
+                    {t('thread.startedBy')}{' '}
+                    <span className={cn('font-semibold hover:underline hover:text-primary', roleColorClass)}>{authorName}</span>
+                    {RoleIcon && <RoleIcon className={cn('w-3.5 h-3.5 inline', roleColorClass)} />}
+                  </span>
+                </Link>
+
+                <ReputationBadge userProfile={author} size="xs" />
+                <IndustryBadgeList badges={author?.industryBadges || author?.specializations} max={3} size="xs" />
+
                 <span className="text-muted-foreground">·</span>
                 <span>
                   {liveThread.createdDate
@@ -719,6 +741,17 @@ export default function ThreadDetailPage() {
             </div>
 
             <div className="flex items-center gap-1">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setOpenExportDialog(true)}
+                className="h-8 gap-1.5 text-xs text-primary border-primary/30 hover:bg-primary/10"
+                title="Export as SOP / Work Instruction PDF"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Export SOP (PDF)</span>
+              </Button>
+
               {canModerate && (
                 <Button
                   variant="ghost"
@@ -848,6 +881,10 @@ export default function ThreadDetailPage() {
             poll={liveThread.poll}
             markupImage={liveThread.markupImage}
           />
+
+          {liveThread.rcaData && (
+            <RcaViewCard rcaData={liveThread.rcaData} />
+          )}
         </CardContent>
 
         <CardFooter className="flex items-center justify-between border-t border-border/50 pt-3 pb-3 bg-muted/20 text-xs text-muted-foreground">
@@ -994,6 +1031,24 @@ export default function ThreadDetailPage() {
           <p className="text-sm font-medium">{t('thread.noComments') || 'Be the first to reply to this discussion.'}</p>
         </Card>
       )}
+
+      {/* 1-Click SOP / Work Instruction PDF Export Dialog */}
+      <WorkInstructionExportDialog
+        open={openExportDialog}
+        onOpenChange={setOpenExportDialog}
+        data={{
+          title: liveThread.title,
+          category: category?.name || liveThread.tag || 'Plant Maintenance',
+          authorName: authorName,
+          createdDate: liveThread.createdDate
+            ? new Date(liveThread.createdDate.seconds * 1000).toLocaleDateString()
+            : undefined,
+          content: liveThread.content,
+          isSolved: liveThread.isSolved,
+          solutionText: comments?.find((c) => c.id === liveThread.solvedCommentId)?.content,
+          rcaData: liveThread.rcaData,
+        }}
+      />
     </div>
   );
 }

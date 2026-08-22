@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -14,13 +13,15 @@ import { Button } from '@/components/ui/button';
 import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
-import { Loader2, ChevronsUpDown, Check } from 'lucide-react';
+import { Loader2, ChevronsUpDown, Check, Award } from 'lucide-react';
+import { getAllIndustryBadges } from '@/lib/industry-badges';
+import { Badge } from '@/components/ui/badge';
+import { Checkbox } from '@/components/ui/checkbox';
 
-
-// Copied from register page - should be in a shared file
 const jobTypes = [
   'Electrical Engineer', 'Maintenance Engineer', 'Automation Engineer', 'Control Systems Engineer', 'Project Engineer', 'Field Service Engineer', 'Maintenance Technician', 'Other'
 ];
@@ -96,16 +97,16 @@ const countries = [
     { label: "Zambia", value: "Zambia" }, { label: "Zimbabwe", value: "Zimbabwe" }, { label: "Other", value: "Other" }
 ];
 
-
 const profileSchema = z.object({
   name: z.string().min(1, { message: "Name is required." }),
+  bio: z.string().max(500).optional(),
   workplace: z.string().optional(),
   jobType: z.string({ required_error: "Job type is required." }),
   area: z.string({ required_error: "Area of expertise is required." }),
   country: z.string({ required_error: "Country is required." }),
   yearsOfExperience: z.coerce.number().min(0, { message: "Experience must be a positive number." }).optional(),
+  industryBadges: z.array(z.string()).optional(),
 });
-
 
 export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: any, onOpenChange: (open: boolean) => void }) {
   const { user } = useUser();
@@ -115,17 +116,32 @@ export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: 
   const { t } = useTranslation('register');
   const { t: tProfile } = useTranslation('profile');
 
+  const allBadges = getAllIndustryBadges();
+
   const form = useForm<z.infer<typeof profileSchema>>({
     resolver: zodResolver(profileSchema),
     defaultValues: {
-      name: userProfile.name || "",
-      workplace: userProfile.workplace || "",
-      jobType: userProfile.jobType || undefined,
+      name: userProfile.name || userProfile.displayName || "",
+      bio: userProfile.bio || "",
+      workplace: userProfile.workplace || userProfile.company || "",
+      jobType: userProfile.jobType || userProfile.title || undefined,
       area: userProfile.area || undefined,
-      country: userProfile.country || undefined,
+      country: userProfile.country || userProfile.location || undefined,
       yearsOfExperience: userProfile.yearsOfExperience ?? '',
+      industryBadges: userProfile.industryBadges || userProfile.specializations || [],
     },
   });
+
+  const selectedBadges = form.watch('industryBadges') || [];
+
+  const toggleBadge = (badgeId: string) => {
+    const current = form.getValues('industryBadges') || [];
+    if (current.includes(badgeId)) {
+      form.setValue('industryBadges', current.filter(id => id !== badgeId));
+    } else {
+      form.setValue('industryBadges', [...current, badgeId]);
+    }
+  };
 
   async function onSubmit(values: z.infer<typeof profileSchema>) {
     if (!user || !firestore) return;
@@ -133,16 +149,22 @@ export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: 
 
     try {
       const userDocRef = doc(firestore, "users", user.uid);
-      await updateDoc(userDocRef, values);
+      await updateDoc(userDocRef, {
+        ...values,
+        displayName: values.name,
+        company: values.workplace,
+        location: values.country,
+        title: values.jobType,
+      });
       toast({
-        title: tProfile('editDialog.toast.successTitle'),
-        description: tProfile('editDialog.toast.successDescription'),
+        title: tProfile('editDialog.toast.successTitle') || "Profile Updated",
+        description: tProfile('editDialog.toast.successDescription') || "Your changes have been saved successfully.",
       });
       onOpenChange(false);
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: tProfile('editDialog.toast.errorTitle'),
+        title: tProfile('editDialog.toast.errorTitle') || "Update Failed",
         description: error.message || tProfile('editDialog.toast.errorDescription'),
       });
     } finally {
@@ -151,99 +173,127 @@ export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: 
   }
 
   return (
-    <DialogContent>
+    <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
       <DialogHeader>
-        <DialogTitle>{tProfile('editDialog.title') || "Edit Profile"}</DialogTitle>
+        <DialogTitle>{tProfile('editDialog.title') || "Edit Engineer Profile"}</DialogTitle>
         <DialogDescription>
-          {tProfile('editDialog.description') || "Update your profile information below. Click save when you're done."}
+          {tProfile('editDialog.description') || "Update your public profile, industry credentials, and professional bio."}
         </DialogDescription>
       </DialogHeader>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 text-xs">
           <FormField
             control={form.control}
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('fullName')}</FormLabel>
-                <FormControl><Input {...field} /></FormControl>
+                <FormLabel>{t('fullName') || "Full Name"}</FormLabel>
+                <FormControl><Input className="h-8 text-xs" {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
+
           <FormField
             control={form.control}
-            name="workplace"
+            name="bio"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('workplace')}</FormLabel>
-                <FormControl><Input placeholder={t('workplacePlaceholder')} {...field} /></FormControl>
+                <FormLabel>Professional Bio / Summary</FormLabel>
+                <FormControl>
+                  <Textarea
+                    placeholder="Briefly describe your plant, engineering focus, and background..."
+                    rows={2}
+                    className="text-xs resize-none"
+                    {...field}
+                  />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
-          <FormField
-            control={form.control}
-            name="jobType"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>{t('jobType')}</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                  <FormControl>
-                    <SelectTrigger><SelectValue placeholder={t('jobTypePlaceholder')} /></SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {jobTypes.map(job => <SelectItem key={job} value={job}>{t(`jobTypes.${job.replace(/ /g, '').replace('&','And')}`)}</SelectItem>)}
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="area"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>{t('areaOfExpertise')}</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                  <FormControl>
-                    <SelectTrigger><SelectValue placeholder={t('areaOfExpertisePlaceholder')} /></SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {areasOfExpertise.map(area => <SelectItem key={area} value={area}>{t(`areas.${area.replace(/ /g, '').replace('&','And')}`)}</SelectItem>)}
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="yearsOfExperience"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>{t('yearsOfExperience')}</FormLabel>
-                <FormControl><Input type="number" placeholder="e.g., 5" {...field} /></FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <FormField
+              control={form.control}
+              name="workplace"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('workplace') || "Workplace / Plant / Company"}</FormLabel>
+                  <FormControl><Input className="h-8 text-xs" placeholder={t('workplacePlaceholder')} {...field} /></FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="jobType"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('jobType') || "Job Role / Title"}</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="h-8 text-xs"><SelectValue placeholder={t('jobTypePlaceholder')} /></SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {jobTypes.map(job => <SelectItem key={job} value={job}>{job}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <FormField
+              control={form.control}
+              name="area"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('areaOfExpertise') || "Area of Expertise"}</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="h-8 text-xs"><SelectValue placeholder={t('areaOfExpertisePlaceholder')} /></SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {areasOfExpertise.map(area => <SelectItem key={area} value={area}>{area}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="yearsOfExperience"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('yearsOfExperience') || "Years of Experience"}</FormLabel>
+                  <FormControl><Input type="number" className="h-8 text-xs" placeholder="e.g., 5" {...field} /></FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+
           <FormField
             control={form.control}
             name="country"
             render={({ field }) => (
               <FormItem className="flex flex-col">
-                <FormLabel>{t('country')}</FormLabel>
+                <FormLabel>{t('country') || "Country / Location"}</FormLabel>
                 <Popover>
                   <PopoverTrigger asChild>
                     <FormControl>
                       <Button
                         variant="outline"
                         role="combobox"
-                        className={cn("w-full justify-between", !field.value && "text-muted-foreground")}
+                        className={cn("w-full justify-between h-8 text-xs", !field.value && "text-muted-foreground")}
                       >
-                        {field.value ? countries.find(c => c.value === field.value)?.label : t('countryPlaceholder')}
+                        {field.value ? countries.find(c => c.value === field.value)?.label : (t('countryPlaceholder') || "Select country")}
                         <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                       </Button>
                     </FormControl>
@@ -273,8 +323,54 @@ export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: 
               </FormItem>
             )}
           />
-          <Button type="submit" disabled={loading} className="w-full">
-            {loading ? <Loader2 className="animate-spin" /> : tProfile('editDialog.saveButton')}
+
+          {/* Industry Specialization Badges Selection */}
+          <div className="space-y-2 pt-2 border-t">
+            <div className="flex items-center gap-1.5 font-semibold text-xs text-foreground">
+              <Award className="w-4 h-4 text-primary" />
+              <span>Industry Specializations &amp; Credentials</span>
+            </div>
+            <p className="text-[11px] text-muted-foreground">
+              Select verified certifications to display on your public forum author chip and profile.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              {allBadges.map((badge) => {
+                const isSelected = selectedBadges.includes(badge.id);
+
+                return (
+                  <div
+                    key={badge.id}
+                    onClick={() => toggleBadge(badge.id)}
+                    className={cn(
+                      "p-2 rounded-lg border cursor-pointer select-none transition-all flex items-start gap-2 text-xs",
+                      isSelected
+                        ? "bg-primary/10 border-primary/40 text-foreground"
+                        : "bg-card hover:bg-muted/40 border-border text-muted-foreground"
+                    )}
+                  >
+                    <Checkbox
+                      checked={isSelected}
+                      onCheckedChange={() => toggleBadge(badge.id)}
+                      className="mt-0.5"
+                    />
+                    <div className="space-y-0.5 flex-1">
+                      <div className="font-bold flex items-center justify-between">
+                        <span>{badge.code}</span>
+                        <Badge variant="outline" className="text-[9px] py-0 h-4">
+                          {badge.category}
+                        </Badge>
+                      </div>
+                      <div className="text-[10px] line-clamp-1">{badge.name}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <Button type="submit" disabled={loading} className="w-full mt-4">
+            {loading ? <Loader2 className="animate-spin" /> : (tProfile('editDialog.saveButton') || "Save Profile Changes")}
           </Button>
         </form>
       </Form>

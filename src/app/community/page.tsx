@@ -77,6 +77,9 @@ import { useUserRole } from '@/hooks/useUserRole';
 import { ReputationBadge } from '@/components/community/reputation-badge';
 import { SchematicMarkupDialog } from '@/components/community/schematic-markup-dialog';
 import { SolvedSolutionsWiki } from '@/components/community/solutions-wiki';
+import { RcaBuilderDialog, RcaData } from '@/components/community/rca-builder-dialog';
+import { IndustryBadgeList } from '@/components/community/industry-badge-chip';
+import { GitBranch } from 'lucide-react';
 
 const newThreadSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters long.'),
@@ -89,6 +92,8 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
   const [loading, setLoading] = useState(false);
   const [markupImage, setMarkupImage] = useState<string | null>(null);
   const [openMarkupDialog, setOpenMarkupDialog] = useState(false);
+  const [rcaData, setRcaData] = useState<RcaData | null>(null);
+  const [openRcaDialog, setOpenRcaDialog] = useState(false);
   const [hasPoll, setHasPoll] = useState(false);
   const [pollQuestion, setPollQuestion] = useState('');
   const [pollOptions, setPollOptions] = useState<string[]>(['', '']);
@@ -172,6 +177,10 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
         newThread.markupImage = markupImage;
       }
 
+      if (rcaData) {
+        newThread.rcaData = rcaData;
+      }
+
       if (hasPoll && pollQuestion.trim() && filteredPollOptions.length >= 2) {
         newThread.poll = {
           question: pollQuestion.trim(),
@@ -187,6 +196,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
       onFormSubmit();
       form.reset();
       setMarkupImage(null);
+      setRcaData(null);
       setHasPoll(false);
       setPollQuestion('');
       setPollOptions(['', '']);
@@ -323,6 +333,15 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                 >
                   <BarChart3 className="w-3 h-3 text-purple-500" /> {t('form.addPoll') || '+Poll'}
                 </Button>
+                <Button
+                  type="button"
+                  variant={rcaData ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setOpenRcaDialog(true)}
+                  className="h-6 px-2 text-[10px] gap-1"
+                >
+                  <GitBranch className="w-3 h-3 text-amber-500" /> {rcaData ? 'RCA Attached' : '+RCA / 5-Why'}
+                </Button>
               </div>
             </div>
 
@@ -360,6 +379,38 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
               >
                 {t('form.remove') || 'Remove'}
               </Button>
+            </div>
+          )}
+
+          {/* Attached RCA Banner */}
+          {rcaData && (
+            <div className="flex items-center justify-between p-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs">
+              <div className="flex items-center gap-2">
+                <GitBranch className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                <span className="font-semibold text-foreground">
+                  RCA 5-Why Attached: <strong className="text-primary">{rcaData.assetTag}</strong> ({rcaData.whySteps?.length || 0} Steps)
+                </span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setOpenRcaDialog(true)}
+                  className="h-6 px-2 text-[10px]"
+                >
+                  Edit
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setRcaData(null)}
+                  className="h-6 w-6 p-0 text-muted-foreground hover:text-destructive"
+                >
+                  <Trash2 className="w-3 h-3" />
+                </Button>
+              </div>
             </div>
           )}
 
@@ -429,6 +480,14 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
         open={openMarkupDialog}
         onOpenChange={setOpenMarkupDialog}
         onSaveMarkup={(dataUrl) => setMarkupImage(dataUrl)}
+      />
+
+      {/* RCA 5-Why Builder Dialog */}
+      <RcaBuilderDialog
+        open={openRcaDialog}
+        onOpenChange={setOpenRcaDialog}
+        initialData={rcaData}
+        onSave={(data) => setRcaData(data)}
       />
     </>
   );
@@ -503,6 +562,11 @@ function ThreadListItem({
                     #{thread.tag}
                   </Badge>
                 )}
+                {thread.rcaData && (
+                  <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[10px] font-semibold flex items-center gap-1">
+                    <GitBranch className="w-3 h-3" /> RCA 5-Why
+                  </Badge>
+                )}
                 {thread.likeCount >= 5 && (
                   <Badge variant="outline" className="text-primary border-primary/30 text-[10px] flex items-center gap-1">
                     <TrendingUp className="w-3 h-3" /> Trending
@@ -574,20 +638,29 @@ function ThreadListItem({
               )}
             </div>
           </div>
-          <CardDescription className="flex items-center gap-2 pt-1">
-            <Avatar className="h-5 w-5">
-              {author?.photoURL && <AvatarImage src={author.photoURL} />}
-              <AvatarFallback className="text-[10px]">{author?.name ? getInitials(author.name) : 'EM'}</AvatarFallback>
-            </Avatar>
-            <div className="flex items-center gap-1.5 text-xs flex-wrap">
-              {RoleIcon && <RoleIcon className={cn("w-3 h-3", roleColorClass)} />}
-              <span className={cn(roleColorClass, 'font-medium')}>{authorName}</span>
-              <ReputationBadge userProfile={author} size="xs" />
-              <span className="text-muted-foreground">·</span>
-              <span className="text-muted-foreground">
-                {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}
-              </span>
-            </div>
+          <CardDescription className="flex items-center gap-2 pt-1 flex-wrap">
+            <Link
+              href={`/community/user/${author?.id || thread.authorId}`}
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-2 hover:underline z-10"
+            >
+              <Avatar className="h-5 w-5 border">
+                {author?.photoURL && <AvatarImage src={author.photoURL} />}
+                <AvatarFallback className="text-[10px]">{author?.name ? getInitials(author.name) : 'EM'}</AvatarFallback>
+              </Avatar>
+              <div className="flex items-center gap-1.5 text-xs flex-wrap">
+                {RoleIcon && <RoleIcon className={cn("w-3 h-3", roleColorClass)} />}
+                <span className={cn(roleColorClass, 'font-medium hover:text-primary')}>{authorName}</span>
+              </div>
+            </Link>
+
+            <ReputationBadge userProfile={author} size="xs" />
+            <IndustryBadgeList badges={author?.industryBadges || author?.specializations} max={2} size="xs" />
+
+            <span className="text-muted-foreground">·</span>
+            <span className="text-muted-foreground text-[11px]">
+              {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}
+            </span>
           </CardDescription>
         </CardHeader>
         <CardFooter className="text-xs text-muted-foreground flex justify-between pt-0 pb-3 border-t border-border/40 mt-1 pt-2.5">

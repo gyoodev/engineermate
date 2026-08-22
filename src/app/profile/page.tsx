@@ -30,7 +30,12 @@ import {
   Globe,
   Award,
   Layers,
-  Lock
+  Lock,
+  Trophy,
+  Target,
+  ExternalLink,
+  Eye,
+  Check
 } from 'lucide-react';
 import { useUser, useFirestore, useAuth, useMemoFirebase, useCollection, useDoc } from '@/firebase';
 import { collection, query, where, doc, Timestamp } from 'firebase/firestore';
@@ -38,11 +43,13 @@ import { sendPasswordResetEmail, signOut } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
 import { useTranslation, useLanguage, SUPPORTED_LANGUAGES } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { useUserRole } from '@/hooks/useUserRole';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { evaluateActivityBadges } from '@/lib/activity-badges';
 
 const EditProfileDialog = dynamic(
   () => import('@/components/profile/edit-profile-dialog').then((mod) => mod.EditProfileDialog),
@@ -97,6 +104,25 @@ function ProfilePageContent() {
   const solvedThreadsCount = useMemo(() => {
     return userThreads.filter((th: any) => th.isSolved).length;
   }, [userThreads]);
+
+  const activityStats = useMemo(() => {
+    return {
+      threadsCount: userThreads.length,
+      solvedCount: solvedThreadsCount,
+      upvotesCount: userProfile?.upvotesReceived || 0,
+      rcaCount: userThreads.filter((th: any) => th.rcaData).length,
+      schematicCount: userThreads.filter((th: any) => th.markupImage).length,
+      codeSnippetCount: userThreads.filter((th: any) => th.content?.includes('```')).length,
+      pollCount: userThreads.filter((th: any) => th.poll).length,
+      totalViews: userThreads.reduce((sum: number, th: any) => sum + (th.viewCount || th.views || 0), 0),
+      maxRepliesInThread: userThreads.length > 0 ? Math.max(...userThreads.map((th: any) => th.commentCount || th.replyCount || 0)) : 0,
+      isMatePlus: isPremium,
+    };
+  }, [userThreads, solvedThreadsCount, userProfile?.upvotesReceived, isPremium]);
+
+  const { earnedBadges, inProgressBadges, allEvaluated, totalCount, earnedCount } = useMemo(() => {
+    return evaluateActivityBadges(activityStats);
+  }, [activityStats]);
 
   // Fetch payments without composite index requirement
   const userPaymentsQuery = useMemoFirebase(
@@ -266,6 +292,13 @@ function ProfilePageContent() {
                   ))}
                 </SelectContent>
               </Select>
+
+              {/* Public Profile View Button */}
+              <Button asChild variant="outline" size="sm" className="rounded-full text-xs h-9 px-4 gap-1.5 shadow-xs font-semibold">
+                <Link href={`/community/user/${user.uid}`}>
+                  <User className="w-3.5 h-3.5 text-primary" /> View Public Profile
+                </Link>
+              </Button>
 
               <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
                 <DialogTrigger asChild>
@@ -496,7 +529,115 @@ function ProfilePageContent() {
         </TabsContent>
 
         {/* Tab 2: Activity & Posts */}
-        <TabsContent value="activity">
+        <TabsContent value="activity" className="space-y-6">
+          {/* Automated Activity Badges Card */}
+          <Card className="glass-card">
+            <CardHeader className="pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <CardTitle className="text-base flex items-center gap-2">
+                    <Trophy className="w-4 h-4 text-amber-500" />
+                    <span>{t('achievementsTitle') || 'Community Badges & Achievements'}</span>
+                    <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] font-mono">
+                      {earnedCount} / {totalCount} Unlocked
+                    </Badge>
+                  </CardTitle>
+                  <CardDescription className="text-xs">
+                    {t('achievementsDesc') || 'Automatically awarded as you troubleshoot, author technical discussions, and assist peers.'}
+                  </CardDescription>
+                </div>
+                <Button asChild variant="outline" size="sm" className="text-xs h-7 self-start sm:self-auto gap-1">
+                  <Link href={`/community/user/${user.uid}`}>
+                    <span>Public View</span> <ExternalLink className="w-3 h-3" />
+                  </Link>
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4 pt-0">
+              {/* Unlocked Badges */}
+              {earnedBadges.length > 0 && (
+                <div className="space-y-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5" /> Unlocked Badges ({earnedBadges.length})
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                    {earnedBadges.map(({ badge, current, target }) => {
+                      const Icon = badge.icon;
+                      return (
+                        <div
+                          key={badge.id}
+                          className="p-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 space-y-1.5"
+                        >
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <div className={cn('p-1.5 rounded-lg border shadow-2xs', badge.badgeClass)}>
+                                <Icon className={cn('w-3.5 h-3.5', badge.colorClass)} />
+                              </div>
+                              <span className="font-bold text-xs text-foreground">{badge.name}</span>
+                            </div>
+                            <Badge className="bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[9px] px-1 py-0 font-bold">
+                              ✓ Earned
+                            </Badge>
+                          </div>
+                          <p className="text-[10px] text-muted-foreground line-clamp-2 leading-relaxed">
+                            {badge.description}
+                          </p>
+                          <div className="text-[9px] font-mono text-muted-foreground pt-1 border-t border-border/40 flex justify-between">
+                            <span>Requirement: {badge.criteria}</span>
+                            <span className="font-bold text-emerald-600 dark:text-emerald-400">({current}/{target})</span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* In-Progress Badges */}
+              {inProgressBadges.length > 0 && (
+                <div className="space-y-2 pt-2 border-t">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+                    <Target className="w-3.5 h-3.5 text-primary" /> Next Badges in Progress ({inProgressBadges.length})
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                    {inProgressBadges.map(({ badge, current, target, progressPercent }) => {
+                      const Icon = badge.icon;
+                      return (
+                        <div
+                          key={badge.id}
+                          className="p-3 rounded-xl border bg-muted/20 space-y-2 opacity-85 hover:opacity-100 transition-opacity"
+                        >
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <div className="p-1.5 rounded-lg bg-muted text-muted-foreground border">
+                                <Icon className="w-3.5 h-3.5" />
+                              </div>
+                              <span className="font-bold text-xs text-foreground">{badge.name}</span>
+                            </div>
+                            <span className="text-[10px] font-mono font-semibold text-muted-foreground">
+                              {current}/{target} ({progressPercent}%)
+                            </span>
+                          </div>
+                          <p className="text-[10px] text-muted-foreground line-clamp-2 leading-relaxed">
+                            {badge.description}
+                          </p>
+                          <div className="space-y-1">
+                            <Progress value={progressPercent} className="h-1.5" />
+                            <div className="text-[9px] font-mono text-muted-foreground flex justify-between">
+                              <span>Goal: {badge.criteria}</span>
+                              <span>{target - current} left</span>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Discussion Threads List */}
           <Card className="glass-card">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
