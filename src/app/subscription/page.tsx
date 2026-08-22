@@ -63,8 +63,18 @@ function SubscriptionPageContent() {
     loadPayPalConfig();
   }, []);
 
-  const isDiscounted = (settings?.matePlusDiscountPrice && settings.matePlusDiscountPrice > 0);
-  const price = isDiscounted ? settings.matePlusDiscountPrice : (settings?.matePlusPrice || 9.99);
+  const regularPrice = typeof settings?.matePlusPrice === 'number' && settings.matePlusPrice > 0
+    ? settings.matePlusPrice
+    : 9.99;
+
+  const isDiscountActive = Boolean(
+    settings?.matePlusDiscountEnabled &&
+    typeof settings?.matePlusDiscountPrice === 'number' &&
+    settings.matePlusDiscountPrice > 0 &&
+    settings.matePlusDiscountPrice < regularPrice
+  );
+
+  const price = isDiscountActive ? settings.matePlusDiscountPrice! : regularPrice;
 
   const createOrder = async () => {
     try {
@@ -81,14 +91,15 @@ function SubscriptionPageContent() {
       const res = await fetch('/api/paypal/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.uid }),
+        body: JSON.stringify({ userId: user.uid, price }),
       });
 
       const data = await res.json();
-      if (!res.ok || !data.orderId) {
+      const orderId = data.orderId || data.id;
+      if (!res.ok || !orderId) {
         throw new Error(data.error || 'Failed to initialize PayPal order.');
       }
-      return data.orderId;
+      return orderId;
     } catch (err: any) {
       toast({
         title: "PayPal Gateway Notice",
@@ -294,7 +305,7 @@ function SubscriptionPageContent() {
         {/* Mate+ Pro Card */}
         <Card className="glass-card card-top-accent border-role-mateplus shadow-xl relative overflow-hidden flex flex-col justify-between">
           <div className="absolute top-0 right-0 bg-role-mateplus text-white px-3 py-1 rounded-bl-xl text-[11px] font-bold uppercase tracking-wider shadow-sm">
-            {isDiscounted ? (t('specialPromotion') || 'Special Promotion') : (t('professionalChoice') || 'Professional Choice')}
+            {isDiscountActive ? (t('specialPromotion') || 'Special Promotion') : (t('professionalChoice') || 'Professional Choice')}
           </div>
 
           <CardHeader className="pb-4">
@@ -314,12 +325,17 @@ function SubscriptionPageContent() {
           <CardContent className="space-y-6 flex-grow">
             <div className="flex items-baseline gap-2">
               <span className="text-4xl font-bold font-headline text-role-mateplus">€{price}</span>
-              {isDiscounted && (
+              {isDiscountActive && (
                 <span className="text-lg text-muted-foreground line-through decoration-destructive/50">
-                  €{settings?.matePlusPrice}
+                  €{regularPrice}
                 </span>
               )}
               <span className="text-xs text-muted-foreground font-medium">{t('perMonth') || '/ month'}</span>
+              {isDiscountActive && (
+                <Badge className="bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[10px] font-bold ml-1">
+                  PROMO
+                </Badge>
+              )}
             </div>
 
             <ul className="space-y-3 text-xs">

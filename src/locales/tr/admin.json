@@ -219,9 +219,11 @@
             "adminEmail": "Yönetici E-posta"
         },
         "payments": {
-            "title": "Plan Fiyatlandırması",
-            "matePlusPrice": "Mate+ Aylık Fiyatı (EUR)",
-            "matePlusDiscountPrice": "Mate+ İndirimli Promosyon Fiyatı (EUR, isteğe bağlı)"
+            "title": "Fiyatlandırma ve Planlar",
+            "matePlusPrice": "Mate+ Normal Aylık Fiyatı (EUR)",
+            "enableDiscount": "Promosyon İndirimini Etkinleştir",
+            "enableDiscountDesc": "Abonelik sayfasında indirimli promosyon fiyatını gösterir.",
+            "matePlusDiscountPrice": "İndirimli Promosyon Fiyatı (EUR)"
         },
         "paypal": {
             "title": "PayPal Ödeme Ağ Geçidi Yapılandırması",

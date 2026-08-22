@@ -219,9 +219,11 @@
             "adminEmail": "Имейл на администратора"
         },
         "payments": {
-            "title": "Настройки за цени на абонаменти",
-            "matePlusPrice": "Цена на Mate+ (EUR)",
-            "matePlusDiscountPrice": "Намалена промо цена на Mate+ (EUR, по избор)"
+            "title": "Цени и плащания",
+            "matePlusPrice": "Редовна цена на Mate+ (EUR)",
+            "enableDiscount": "Активиране на промоционална цена",
+            "enableDiscountDesc": "Показване на намалена промо цена на страницата за абонамент.",
+            "matePlusDiscountPrice": "Намалена промоционална цена на Mate+ (EUR)"
         },
         "paypal": {
             "title": "PayPal Платежен Шлюз",

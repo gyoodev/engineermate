@@ -219,9 +219,11 @@
             "adminEmail": "系统管理员邮箱"
         },
         "payments": {
-            "title": "会员定价与折扣设置",
-            "matePlusPrice": "Mate+ 月费标准价格 (EUR)",
-            "matePlusDiscountPrice": "Mate+ 限时促销特惠价 (EUR，选填)"
+            "title": "价格与订阅设置",
+            "matePlusPrice": "Mate+ 标准常规月费 (EUR)",
+            "enableDiscount": "开启限时促销特惠折扣",
+            "enableDiscountDesc": "在订阅页面展示划线原价并以特惠价收费。",
+            "matePlusDiscountPrice": "Mate+ 限时特惠价 (EUR)"
         },
         "paypal": {
             "title": "PayPal 支付网关配置",

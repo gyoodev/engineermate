@@ -219,9 +219,11 @@
             "adminEmail": "E-mail de l'Administrateur"
         },
         "payments": {
-            "title": "Tarification des Formules",
-            "matePlusPrice": "Prix Mensuel Mate+ (EUR)",
-            "matePlusDiscountPrice": "Prix Promo Mate+ (EUR, optionnel)"
+            "title": "Tarification & Paiements",
+            "matePlusPrice": "Prix Mensuel Régulier Mate+ (EUR)",
+            "enableDiscount": "Activer la Réduction Promotionnelle",
+            "enableDiscountDesc": "Affiche un tarif promotionnel réduit sur la page d'abonnement.",
+            "matePlusDiscountPrice": "Prix Promotionnel Réduit (EUR)"
         },
         "paypal": {
             "title": "Configuration Passerelle PayPal",

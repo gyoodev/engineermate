@@ -219,9 +219,11 @@
             "adminEmail": "E-mail do Administrador"
         },
         "payments": {
-            "title": "Preçário dos Planos",
-            "matePlusPrice": "Preço Mensal Mate+ (EUR)",
-            "matePlusDiscountPrice": "Preço Promocional Mate+ (EUR, opcional)"
+            "title": "Preços e Planos",
+            "matePlusPrice": "Preço Mensal Regular Mate+ (EUR)",
+            "enableDiscount": "Ativar Desconto Promocional",
+            "enableDiscountDesc": "Ativa um preço promocional com desconto na página de assinatura.",
+            "matePlusDiscountPrice": "Preço Promocional com Desconto (EUR)"
         },
         "paypal": {
             "title": "Configuração do Gateway PayPal",

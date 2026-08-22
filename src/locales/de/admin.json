@@ -220,8 +220,10 @@
         },
         "payments": {
             "title": "Preise & Tarife",
-            "matePlusPrice": "Mate+ Monatspreis (EUR)",
-            "matePlusDiscountPrice": "Mate+ Rabattpreis (EUR, optional)"
+            "matePlusPrice": "Mate+ Regulärer Monatspreis (EUR)",
+            "enableDiscount": "Aktionsrabatt aktivieren",
+            "enableDiscountDesc": "Aktiviert einen reduzierten Aktionspreis auf der Abonnementseite.",
+            "matePlusDiscountPrice": "Mate+ Aktions-Rabattpreis (EUR)"
         },
         "paypal": {
             "title": "PayPal Gateway Konfiguration",

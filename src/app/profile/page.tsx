@@ -86,9 +86,18 @@ function ProfilePageContent() {
   const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'app_settings', 'general') : null), [firestore]);
   const { data: settings } = useDoc(settingsRef);
 
-  const price = (settings?.matePlusDiscountPrice && settings.matePlusDiscountPrice > 0)
-    ? settings.matePlusDiscountPrice
-    : (settings?.matePlusPrice || 9.99);
+  const regularPrice = typeof settings?.matePlusPrice === 'number' && settings.matePlusPrice > 0
+    ? settings.matePlusPrice
+    : 9.99;
+
+  const isDiscountActive = Boolean(
+    settings?.matePlusDiscountEnabled &&
+    typeof settings?.matePlusDiscountPrice === 'number' &&
+    settings.matePlusDiscountPrice > 0 &&
+    settings.matePlusDiscountPrice < regularPrice
+  );
+
+  const price = isDiscountActive ? settings.matePlusDiscountPrice! : regularPrice;
 
   // Fetch threads without composite index requirement, sorted client side
   const userThreadsQuery = useMemoFirebase(

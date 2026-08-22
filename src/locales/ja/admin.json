@@ -219,9 +219,11 @@
             "adminEmail": "管理者メールアドレス"
         },
         "payments": {
-            "title": "料金プラン設定",
-            "matePlusPrice": "Mate+ 月額料金 (EUR)",
-            "matePlusDiscountPrice": "Mate+ プロモーション割引料金 (EUR, 任意)"
+            "title": "料金とプラン設定",
+            "matePlusPrice": "Mate+ 通常月額料金 (EUR)",
+            "enableDiscount": "プロモーション割引を有効化",
+            "enableDiscountDesc": "サブスクリプションページに通常価格の取消線と割引価格を表示します。",
+            "matePlusDiscountPrice": "プロモーション割引料金 (EUR)"
         },
         "paypal": {
             "title": "PayPal 決済ゲートウェイ設定",

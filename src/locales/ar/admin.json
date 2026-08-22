@@ -219,9 +219,11 @@
             "adminEmail": "بريد المشرف المسؤول"
         },
         "payments": {
-            "title": "أسعار الاشتراكات",
-            "matePlusPrice": "السعر الشهري لباقة Mate+ (EUR)",
-            "matePlusDiscountPrice": "السعر المخفض الترويجي (EUR، اختياري)"
+            "title": "الأسعار والخطط",
+            "matePlusPrice": "السعر الشهري الأساسي لباقة Mate+ (EUR)",
+            "enableDiscount": "تفعيل الخصم الترويجي",
+            "enableDiscountDesc": "عرض السعر المخفض في صفحة الاشتراك مع شطب السعر الأصلي.",
+            "matePlusDiscountPrice": "السعر الترويجي المخفض (EUR)"
         },
         "paypal": {
             "title": "تكوين بوابة PayPal",

@@ -220,8 +220,10 @@
         },
         "payments": {
             "title": "Payment & Plan Pricing",
-            "matePlusPrice": "Mate+ Monthly Price (EUR)",
-            "matePlusDiscountPrice": "Mate+ Discounted Promo Price (EUR, optional)"
+            "matePlusPrice": "Mate+ Monthly Regular Price (EUR)",
+            "enableDiscount": "Enable Promotional Discount",
+            "enableDiscountDesc": "Activate a promotional sale price to show on the subscription page.",
+            "matePlusDiscountPrice": "Mate+ Promotional Discounted Price (EUR)"
         },
         "paypal": {
             "title": "PayPal Gateway Configuration",

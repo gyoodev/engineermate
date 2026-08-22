@@ -9,19 +9,34 @@ export async function POST(req: NextRequest) {
   try {
     const { price, email, userId, currency = 'EUR' } = await req.json();
 
-    if (!price || !userId) {
+    if (!userId) {
       return NextResponse.json(
-        { error: 'Missing required fields: price or userId.' },
+        { error: 'Missing required field: userId.' },
         { status: 400 }
       );
     }
 
-    const numPrice = Number(price);
+    let numPrice = Number(price);
     if (isNaN(numPrice) || numPrice <= 0) {
-      return NextResponse.json(
-        { error: 'Invalid subscription price specified.' },
-        { status: 400 }
-      );
+      if (adminDb) {
+        try {
+          const settingsDoc = await adminDb.collection('app_settings').doc('general').get();
+          if (settingsDoc.exists) {
+            const s = settingsDoc.data();
+            if (s?.matePlusDiscountEnabled && typeof s?.matePlusDiscountPrice === 'number' && s.matePlusDiscountPrice > 0) {
+              numPrice = s.matePlusDiscountPrice;
+            } else if (typeof s?.matePlusPrice === 'number' && s.matePlusPrice > 0) {
+              numPrice = s.matePlusPrice;
+            }
+          }
+        } catch (e) {
+          console.error('[PayPal Create Order]: Failed to load price from settings:', e);
+        }
+      }
+    }
+
+    if (isNaN(numPrice) || numPrice <= 0) {
+      numPrice = 9.99;
     }
 
     let userEmail = email || 'customer@engineermate.com';

@@ -30,7 +30,8 @@ import {
   Send,
   Check,
   Server,
-  Lock
+  Lock,
+  Tag,
 } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
@@ -39,6 +40,7 @@ import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/hooks/use-translation';
 
 const settingsSchema = z.object({
+  // General platform settings
   siteName: z.string().min(1, 'Site name is required'),
   description: z.string(),
   metaTags: z.string(),
@@ -47,7 +49,8 @@ const settingsSchema = z.object({
   maintenanceMode: z.boolean(),
   showNotification: z.boolean(),
   notificationMessage: z.string(),
-  matePlusPrice: z.coerce.number().min(0).optional(),
+  matePlusPrice: z.coerce.number().min(0).default(9.99),
+  matePlusDiscountEnabled: z.boolean().default(false),
   matePlusDiscountPrice: z.coerce.number().min(0).optional(),
   // PayPal Gateway Details
   paypalEmail: z.string().email('Invalid email address').or(z.literal('')).optional(),
@@ -74,23 +77,13 @@ export default function AdminSettingsPage() {
   const { user, isUserLoading } = useUser();
   const { toast } = useToast();
   const { t } = useTranslation('admin');
+
   const [loading, setLoading] = useState(false);
   const [showSecret, setShowSecret] = useState(false);
   const [showSmtpPass, setShowSmtpPass] = useState(false);
-
-  // Test SMTP state
-  const [testEmailAddress, setTestEmailAddress] = useState('');
   const [isTestingSmtp, setIsTestingSmtp] = useState(false);
   const [smtpTestResult, setSmtpTestResult] = useState<{ success: boolean; message: string } | null>(null);
-
-  const userProfileRef = useMemoFirebase(
-    () => (user && firestore ? doc(firestore, 'users', user.uid) : null),
-    [user, firestore]
-  );
-  const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
-
-  const isAdmin = userProfile?.roleId === 'admin';
-  const isLoadingPermissions = isUserLoading || isProfileLoading;
+  const [testEmailAddress, setTestEmailAddress] = useState('');
 
   const settingsRef = useMemoFirebase(
     () => (firestore ? doc(firestore, 'app_settings', 'general') : null),
@@ -98,8 +91,16 @@ export default function AdminSettingsPage() {
   );
   const { data: settings, isLoading: isLoadingSettings } = useDoc(settingsRef);
 
+  const currentUserRef = useMemoFirebase(
+    () => (user && firestore ? doc(firestore, 'users', user.uid) : null),
+    [user, firestore]
+  );
+  const { data: currentUserProfile, isLoading: isProfileLoading } = useDoc(currentUserRef);
+  const isLoadingPermissions = isUserLoading || isProfileLoading;
+  const isAdmin = currentUserProfile?.roleId === 'admin' || currentUserProfile?.role === 'admin';
+
   const form = useForm<SettingsFormValues>({
-    resolver: zodResolver(settingsSchema),
+    resolver: zodResolver(settingsSchema) as any,
     defaultValues: {
       siteName: 'EngineerMate',
       description: '',
@@ -110,6 +111,7 @@ export default function AdminSettingsPage() {
       showNotification: false,
       notificationMessage: '',
       matePlusPrice: 9.99,
+      matePlusDiscountEnabled: false,
       matePlusDiscountPrice: 0,
       paypalEmail: '',
       paypalClientId: '',
@@ -143,6 +145,7 @@ export default function AdminSettingsPage() {
         showNotification: !!settings.showNotification,
         notificationMessage: settings.notificationMessage || '',
         matePlusPrice: typeof settings.matePlusPrice === 'number' ? settings.matePlusPrice : 9.99,
+        matePlusDiscountEnabled: Boolean(settings.matePlusDiscountEnabled),
         matePlusDiscountPrice: typeof settings.matePlusDiscountPrice === 'number' ? settings.matePlusDiscountPrice : 0,
         paypalEmail: settings.paypalEmail || '',
         paypalClientId: settings.paypalClientId || '',
@@ -171,7 +174,15 @@ export default function AdminSettingsPage() {
     setLoading(true);
 
     try {
-      await setDoc(settingsRef, values, { merge: true });
+      const sanitizedValues = {
+        ...values,
+        matePlusPrice: typeof values.matePlusPrice === 'number' && values.matePlusPrice >= 0 ? values.matePlusPrice : 9.99,
+        matePlusDiscountEnabled: Boolean(values.matePlusDiscountEnabled),
+        matePlusDiscountPrice: values.matePlusDiscountEnabled && typeof values.matePlusDiscountPrice === 'number' && values.matePlusDiscountPrice > 0
+          ? values.matePlusDiscountPrice
+          : 0,
+      };
+      await setDoc(settingsRef, sanitizedValues, { merge: true });
       toast({
         title: t('settings.toast.successTitle') || 'Settings Saved',
         description: t('settings.toast.successDescription') || 'Platform, PayPal, and Mailer configuration updated successfully.',
@@ -802,34 +813,78 @@ export default function AdminSettingsPage() {
             <Separator />
 
             {/* 4. Pricing & Monetization */}
-            <div className="space-y-3">
+            <div className="space-y-4">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono">
-                {t('settings.payments.title') || 'Plan Pricing'}
+                {t('settings.payments.title') || 'Payment & Plan Pricing'}
               </h3>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <FormField
                   control={form.control}
                   name="matePlusPrice"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-xs">{t('settings.payments.matePlusPrice') || 'Mate+ Monthly Price'}</FormLabel>
-                      <FormControl><Input type="number" step="0.01" {...field} className="h-9 text-xs" /></FormControl>
+                      <FormLabel className="text-xs font-semibold">{t('settings.payments.matePlusPrice') || 'Mate+ Monthly Regular Price (€)'}</FormLabel>
+                      <FormControl><Input type="number" step="0.01" min="0" placeholder="e.g. 15.00" {...field} className="h-9 text-xs font-mono" /></FormControl>
+                      <FormDescription className="text-[11px]">Standard full subscription price charged monthly.</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
+
                 <FormField
                   control={form.control}
-                  name="matePlusDiscountPrice"
+                  name="matePlusDiscountEnabled"
                   render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-xs">{t('settings.payments.matePlusDiscountPrice') || 'Discounted Promo Price (0 to disable)'}</FormLabel>
-                      <FormControl><Input type="number" step="0.01" {...field} className="h-9 text-xs" /></FormControl>
-                      <FormMessage />
+                    <FormItem className="flex flex-row items-center justify-between rounded-xl border p-3.5 glass-panel self-start">
+                      <div className="space-y-0.5 pr-2">
+                        <FormLabel className="text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                          {t('settings.payments.enableDiscount') || 'Enable Promotional Discount'}
+                        </FormLabel>
+                        <FormDescription className="text-[11px]">
+                          {t('settings.payments.enableDiscountDesc') || 'Activate a promotional sale price to show on the subscription page.'}
+                        </FormDescription>
+                      </div>
+                      <FormControl>
+                        <Switch checked={field.value} onCheckedChange={field.onChange} />
+                      </FormControl>
                     </FormItem>
                   )}
                 />
               </div>
+
+              {/* Conditional Promotional Sale Price Input */}
+              {form.watch('matePlusDiscountEnabled') && (
+                <div className="p-3.5 rounded-xl border border-amber-500/30 bg-amber-500/5 space-y-2">
+                  <FormField
+                    control={form.control}
+                    name="matePlusDiscountPrice"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs font-semibold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
+                          <Tag className="w-3.5 h-3.5 text-amber-500" />
+                          {t('settings.payments.matePlusDiscountPrice') || 'Promotional Discounted Price (€)'}
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            placeholder="e.g. 9.99"
+                            {...field}
+                            className="h-9 text-xs font-mono max-w-sm bg-card"
+                          />
+                        </FormControl>
+                        <FormDescription className="text-[11px] text-muted-foreground">
+                          Subscribers will pay this discounted amount while seeing the regular price crossed out.
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              )}
             </div>
 
             <Separator />
