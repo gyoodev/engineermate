@@ -492,7 +492,16 @@ export default function ThreadDetailPage() {
   );
   const { data: category } = useDoc(categoryRef);
 
-  const isCategoryLocked = Boolean(category?.isLocked);
+  const parentCategoryRef = useMemoFirebase(
+    () =>
+      firestore && category?.parentId && category.parentId !== 'none'
+        ? doc(firestore, 'thread_categories', category.parentId)
+        : null,
+    [firestore, category?.parentId]
+  );
+  const { data: parentCategory } = useDoc(parentCategoryRef);
+
+  const isCategoryLocked = Boolean(category?.isLocked || parentCategory?.isLocked);
   const isThreadLocked = Boolean(liveThread?.isLocked);
   const isLocked = isThreadLocked || isCategoryLocked;
 

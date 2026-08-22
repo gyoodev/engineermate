@@ -129,7 +129,10 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
 
   const selectedCategoryId = form.watch('categoryId');
   const selectedCategory = categories?.find((c) => c.id === selectedCategoryId);
-  const isSelectedCategoryLocked = Boolean(selectedCategory?.isLocked);
+  const parentCategoryOfSelected = selectedCategory?.parentId
+    ? categories?.find((c) => c.id === selectedCategory.parentId)
+    : null;
+  const isSelectedCategoryLocked = Boolean(selectedCategory?.isLocked || parentCategoryOfSelected?.isLocked);
 
   const { mainCategories, subCategoriesByParent } = useMemo(() => {
     if (!categories) return { mainCategories: [], subCategoriesByParent: new Map() };
@@ -280,12 +283,15 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                                 <span>{mainCat.name}</span>
                                 {mainCat.isLocked && <span className="text-[10px] text-amber-500 font-mono">🔒</span>}
                               </div>
-                              {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => (
-                                <SelectItem key={subCat.id} value={subCat.id} className="pl-6 flex items-center justify-between">
-                                  <span>{subCat.name}</span>
-                                  {subCat.isLocked && <span className="text-[10px] text-amber-500 font-mono ml-2">🔒 [Staff Only]</span>}
-                                </SelectItem>
-                              ))}
+                              {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => {
+                                const isSubLocked = Boolean(subCat.isLocked || mainCat.isLocked);
+                                return (
+                                  <SelectItem key={subCat.id} value={subCat.id} className="pl-6 flex items-center justify-between">
+                                    <span>{subCat.name}</span>
+                                    {isSubLocked && <span className="text-[10px] text-amber-500 font-mono ml-2">🔒 [Staff Only]</span>}
+                                  </SelectItem>
+                                );
+                              })}
                             </div>
                           )}
                         </React.Fragment>
@@ -970,7 +976,7 @@ function CommunityPageContent() {
             </Breadcrumb>
           )}
 
-          {categoryParam && selectedCategory?.isLocked && (
+          {categoryParam && (selectedCategory?.isLocked || parentCategory?.isLocked) && (
             <div className="p-3.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-xs flex items-start gap-2.5 shadow-2xs">
               <Lock className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
               <div>
@@ -1077,24 +1083,27 @@ function CommunityPageContent() {
                         {mainCat.isLocked && <Lock className="w-3 h-3 text-amber-500" />}
                       </span>
                     </div>
-                    {subCats.map((sub: any) => (
-                      <Link
-                        key={sub.id}
-                        href={`/community?category=${sub.id}`}
-                        className={cn(
-                          "flex items-center justify-between px-3 py-1.5 rounded-md hover:bg-muted/70 transition-colors",
-                          categoryParam === sub.id && "bg-primary/10 text-primary font-medium"
-                        )}
-                      >
-                        <span className="truncate flex items-center gap-1.5">
-                          {sub.name}
-                          {sub.isLocked && <Lock className="w-3 h-3 text-amber-500 flex-shrink-0" />}
-                        </span>
-                        <Badge variant="secondary" className="text-[10px] h-5 px-1.5">
-                          {threadCounts.get(sub.id) || 0}
-                        </Badge>
-                      </Link>
-                    ))}
+                    {subCats.map((sub: any) => {
+                      const isSubLocked = Boolean(sub.isLocked || mainCat.isLocked);
+                      return (
+                        <Link
+                          key={sub.id}
+                          href={`/community?category=${sub.id}`}
+                          className={cn(
+                            "flex items-center justify-between px-3 py-1.5 rounded-md hover:bg-muted/70 transition-colors",
+                            categoryParam === sub.id && "bg-primary/10 text-primary font-medium"
+                          )}
+                        >
+                          <span className="truncate flex items-center gap-1.5">
+                            {sub.name}
+                            {isSubLocked && <Lock className="w-3 h-3 text-amber-500 flex-shrink-0" />}
+                          </span>
+                          <Badge variant="secondary" className="text-[10px] h-5 px-1.5">
+                            {threadCounts.get(sub.id) || 0}
+                          </Badge>
+                        </Link>
+                      );
+                    })}
                   </div>
                 );
               })}

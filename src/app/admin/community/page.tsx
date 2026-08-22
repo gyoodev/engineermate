@@ -535,73 +535,84 @@ function CategoryManager() {
                     <div className="overflow-x-auto w-full">
                       <Table>
                         <TableBody className="text-xs">
-                          {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => (
-                            <TableRow key={subCat.id} className="hover:bg-muted/40">
-                              <TableCell>
-                                <div className="flex items-center gap-2">
-                                  <p className="font-medium">{subCat.name}</p>
-                                  {subCat.isLocked && (
-                                    <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[9px] gap-1 px-1 py-0 h-4">
-                                      <Lock className="w-2.5 h-2.5" /> Locked
-                                    </Badge>
-                                  )}
-                                </div>
-                                <p className="text-[11px] text-muted-foreground">{subCat.description}</p>
-                              </TableCell>
-                              <TableCell className="text-right">
-                                <div className="flex items-center justify-end gap-1">
-                                  <Button
-                                    variant={subCat.isLocked ? "default" : "outline"}
-                                    size="sm"
-                                    onClick={() => handleToggleCategoryLock(subCat.id, subCat.isLocked, subCat.name)}
-                                    className={cn(
-                                      "h-7 text-[11px] gap-1 px-2",
-                                      subCat.isLocked ? "bg-amber-600 hover:bg-amber-700 text-white" : "text-muted-foreground hover:text-foreground"
+                          {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => {
+                            const isDirectlyLocked = Boolean(subCat.isLocked);
+                            const isParentLocked = Boolean(mainCat.isLocked);
+                            const isSubLocked = isDirectlyLocked || isParentLocked;
+
+                            return (
+                              <TableRow key={subCat.id} className="hover:bg-muted/40">
+                                <TableCell>
+                                  <div className="flex items-center gap-2 flex-wrap">
+                                    <p className="font-medium">{subCat.name}</p>
+                                    {isDirectlyLocked && (
+                                      <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[9px] gap-1 px-1 py-0 h-4">
+                                        <Lock className="w-2.5 h-2.5" /> Locked
+                                      </Badge>
                                     )}
-                                    title={subCat.isLocked ? "Unlock Subcategory" : "Lock Subcategory"}
-                                  >
-                                    {subCat.isLocked ? <Lock className="w-3 h-3" /> : <LockOpen className="w-3 h-3" />}
-                                    <span>{subCat.isLocked ? 'Locked' : 'Lock'}</span>
-                                  </Button>
+                                    {!isDirectlyLocked && isParentLocked && (
+                                      <Badge variant="outline" className="bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30 text-[9px] gap-1 px-1.5 py-0 h-4">
+                                        <Lock className="w-2 h-2 text-amber-500" /> Inherited (Parent Locked)
+                                      </Badge>
+                                    )}
+                                  </div>
+                                  <p className="text-[11px] text-muted-foreground">{subCat.description}</p>
+                                </TableCell>
+                                <TableCell className="text-right">
+                                  <div className="flex items-center justify-end gap-1">
+                                    <Button
+                                      variant={isSubLocked ? "default" : "outline"}
+                                      size="sm"
+                                      onClick={() => handleToggleCategoryLock(subCat.id, isDirectlyLocked, subCat.name)}
+                                      className={cn(
+                                        "h-7 text-[11px] gap-1 px-2",
+                                        isSubLocked ? "bg-amber-600 hover:bg-amber-700 text-white" : "text-muted-foreground hover:text-foreground"
+                                      )}
+                                      title={isDirectlyLocked ? "Unlock Subcategory" : isParentLocked ? "Parent category is locked (subcategories are locked by default)" : "Lock Subcategory"}
+                                    >
+                                      {isSubLocked ? <Lock className="w-3 h-3" /> : <LockOpen className="w-3 h-3" />}
+                                      <span>{isDirectlyLocked ? 'Locked' : isParentLocked ? 'Parent Locked' : 'Lock'}</span>
+                                    </Button>
 
-                                  <Button
-                                    variant="outline"
-                                    size="sm"
-                                    onClick={() => setEditingCategory(subCat)}
-                                    className="h-7 text-[11px] gap-1 px-2 text-muted-foreground hover:text-foreground"
-                                  >
-                                    <Edit className="w-3 h-3" />
-                                    <span>Edit</span>
-                                  </Button>
+                                    <Button
+                                      variant="outline"
+                                      size="sm"
+                                      onClick={() => setEditingCategory(subCat)}
+                                      className="h-7 text-[11px] gap-1 px-2 text-muted-foreground hover:text-foreground"
+                                    >
+                                      <Edit className="w-3 h-3" />
+                                      <span>Edit</span>
+                                    </Button>
 
-                                  <AlertDialog>
-                                    <AlertDialogTrigger asChild>
-                                      <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-destructive">
-                                        <Trash2 className="w-3 h-3" />
-                                      </Button>
-                                    </AlertDialogTrigger>
-                                    <AlertDialogContent>
-                                      <AlertDialogHeader>
-                                        <AlertDialogTitle>Delete Subcategory</AlertDialogTitle>
-                                        <AlertDialogDescription>
-                                          Are you sure you want to delete subcategory &quot;{subCat.name}&quot;?
-                                        </AlertDialogDescription>
-                                      </AlertDialogHeader>
-                                      <AlertDialogFooter>
-                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                        <AlertDialogAction
-                                          onClick={() => handleDeleteCategory(subCat.id)}
-                                          className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                                        >
-                                          Delete
-                                        </AlertDialogAction>
-                                      </AlertDialogFooter>
-                                    </AlertDialogContent>
-                                  </AlertDialog>
-                                </div>
-                              </TableCell>
-                            </TableRow>
-                          ))}
+                                    <AlertDialog>
+                                      <AlertDialogTrigger asChild>
+                                        <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-destructive">
+                                          <Trash2 className="w-3 h-3" />
+                                        </Button>
+                                      </AlertDialogTrigger>
+                                      <AlertDialogContent>
+                                        <AlertDialogHeader>
+                                          <AlertDialogTitle>Delete Subcategory</AlertDialogTitle>
+                                          <AlertDialogDescription>
+                                            Are you sure you want to delete subcategory &quot;{subCat.name}&quot;?
+                                          </AlertDialogDescription>
+                                        </AlertDialogHeader>
+                                        <AlertDialogFooter>
+                                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                          <AlertDialogAction
+                                            onClick={() => handleDeleteCategory(subCat.id)}
+                                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                          >
+                                            Delete
+                                          </AlertDialogAction>
+                                        </AlertDialogFooter>
+                                      </AlertDialogContent>
+                                    </AlertDialog>
+                                  </div>
+                                </TableCell>
+                              </TableRow>
+                            );
+                          })}
                         </TableBody>
                       </Table>
                     </div>
