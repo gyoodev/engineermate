@@ -35,7 +35,11 @@ import {
   Ban,
   FileText,
   Save,
-  Check
+  Check,
+  Award,
+  Trophy,
+  ShieldCheck,
+  Tag,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -56,6 +60,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
+import { getAllIndustryBadges } from '@/lib/industry-badges';
+import { cn } from '@/lib/utils';
 
 const warningSchema = z.object({
   reason: z.string().min(10, 'Reason must be at least 10 characters long.'),
@@ -78,10 +85,313 @@ type EditUserFormValues = z.infer<typeof editUserSchema>;
 
 const getInitials = (name: string) => {
   if (!name) return 'U';
-  const names = name.split(' ');
+  const names = name.trim().split(' ');
   const initials = names.map((n) => n[0]).join('');
-  return initials.toUpperCase();
+  return initials.toUpperCase().slice(0, 2);
 };
+
+const ADMIN_CUSTOM_DISTINCTIONS = [
+  {
+    id: 'community_mvp',
+    name: '🌟 Community MVP',
+    description: 'Awarded for extraordinary technical contributions and diagnostic leadership.',
+    colorClass: 'text-amber-500',
+    badgeClass: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
+  },
+  {
+    id: 'safety_champion',
+    name: '🛡️ Safety & Compliance Champion',
+    description: 'Recognized excellence in LOTO protocols, arc flash, and workplace electrical safety.',
+    colorClass: 'text-emerald-500',
+    badgeClass: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+  },
+  {
+    id: 'founding_engineer',
+    name: '🚀 Founding Engineering Contributor',
+    description: 'Pioneer community engineer shaping early knowledge sharing and plant standards.',
+    colorClass: 'text-purple-500',
+    badgeClass: 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30',
+  },
+  {
+    id: 'master_innovator',
+    name: '💡 Logic & Automation Innovator',
+    description: 'Recognized for advanced PLC algorithms, custom math solvers, and simulation models.',
+    colorClass: 'text-blue-500',
+    badgeClass: 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30',
+  },
+  {
+    id: 'top_instructor',
+    name: '🏆 Top Diagnostic Instructor',
+    description: 'Master mentor providing step-by-step guidance to junior and field technicians.',
+    colorClass: 'text-rose-500',
+    badgeClass: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30',
+  },
+];
+
+function ManageUserBadgesModal({
+  user,
+  isOpen,
+  onClose,
+}: {
+  user: any;
+  isOpen: boolean;
+  onClose: () => void;
+}) {
+  const { toast } = useToast();
+  const firestore = useFirestore();
+  const [isSaving, setIsSaving] = useState(false);
+  const [selectedIndustryBadges, setSelectedIndustryBadges] = useState<string[]>(
+    user?.industryBadges || user?.specializations || []
+  );
+  const [selectedCustomBadges, setSelectedCustomBadges] = useState<string[]>(
+    user?.customBadges || []
+  );
+  const [reputationScore, setReputationScore] = useState<number>(
+    user?.reputationScore || 0
+  );
+
+  useEffect(() => {
+    if (user) {
+      setSelectedIndustryBadges(user.industryBadges || user.specializations || []);
+      setSelectedCustomBadges(user.customBadges || []);
+      setReputationScore(user.reputationScore || 0);
+    }
+  }, [user]);
+
+  const toggleIndustryBadge = (badgeId: string) => {
+    setSelectedIndustryBadges((prev) =>
+      prev.includes(badgeId) ? prev.filter((id) => id !== badgeId) : [...prev, badgeId]
+    );
+  };
+
+  const toggleCustomBadge = (badgeId: string) => {
+    setSelectedCustomBadges((prev) =>
+      prev.includes(badgeId) ? prev.filter((id) => id !== badgeId) : [...prev, badgeId]
+    );
+  };
+
+  const handleAddReputation = (points: number) => {
+    setReputationScore((prev) => Math.max(0, prev + points));
+  };
+
+  const handleSave = async () => {
+    if (!firestore || !user) return;
+    setIsSaving(true);
+    try {
+      const userRef = doc(firestore, 'users', user.id);
+      await updateDoc(userRef, {
+        industryBadges: selectedIndustryBadges,
+        specializations: selectedIndustryBadges,
+        customBadges: selectedCustomBadges,
+        reputationScore: Number(reputationScore),
+        updatedAt: serverTimestamp(),
+      });
+      toast({
+        title: 'Community Badges Updated',
+        description: `Badges and reputation for ${user.name || 'user'} were updated successfully.`,
+      });
+      onClose();
+    } catch (err: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Update Failed',
+        description: err.message || 'Could not save badge changes.',
+      });
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const allIndustryBadges = getAllIndustryBadges();
+
+  return (
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-w-2xl w-[95vw] max-h-[90vh] overflow-y-auto">
+        <DialogHeader className="space-y-1 pb-2 border-b">
+          <div className="flex items-center gap-2">
+            <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+              <Award className="w-5 h-5" />
+            </div>
+            <div>
+              <DialogTitle className="text-base sm:text-lg font-bold">
+                Manage Community Badges &amp; Accreditations
+              </DialogTitle>
+              <DialogDescription className="text-xs">
+                Configure verified industry credentials, grant special honors, and adjust reputation points for{' '}
+                <strong className="text-foreground">{user?.name || user?.email || 'User'}</strong>.
+              </DialogDescription>
+            </div>
+          </div>
+        </DialogHeader>
+
+        <div className="space-y-5 pt-3 text-xs">
+          {/* Section 1: Verified Industry Specializations */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <div className="font-bold text-foreground flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-primary" />
+                <span>Verified Industry Specializations</span>
+              </div>
+              <Badge variant="outline" className="text-[10px]">
+                {selectedIndustryBadges.length} Active
+              </Badge>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {allIndustryBadges.map((badge) => {
+                const isSelected = selectedIndustryBadges.includes(badge.id);
+                return (
+                  <div
+                    key={badge.id}
+                    onClick={() => toggleIndustryBadge(badge.id)}
+                    className={cn(
+                      'p-2.5 rounded-xl border cursor-pointer select-none transition-all flex items-start gap-2.5',
+                      isSelected
+                        ? 'bg-primary/10 border-primary/40 shadow-2xs'
+                        : 'bg-card hover:bg-muted/40 border-border/70 text-muted-foreground'
+                    )}
+                  >
+                    <Checkbox
+                      checked={isSelected}
+                      onCheckedChange={() => toggleIndustryBadge(badge.id)}
+                      className="mt-0.5"
+                    />
+                    <div className="space-y-0.5 min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-bold text-xs text-foreground">{badge.code}</span>
+                        <Badge variant="outline" className="text-[9px] uppercase py-0 h-4">
+                          {badge.category}
+                        </Badge>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground truncate">{badge.name}</p>
+                      <span className="text-[9px] font-mono text-primary block truncate">
+                        {badge.authority}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Section 2: Custom Admin Distinctions */}
+          <div className="space-y-2.5 pt-3 border-t">
+            <div className="flex items-center justify-between">
+              <div className="font-bold text-foreground flex items-center gap-1.5">
+                <Trophy className="w-4 h-4 text-amber-500" />
+                <span>Custom Administrator Honors &amp; Distinctions</span>
+              </div>
+              <Badge variant="outline" className="text-[10px]">
+                {selectedCustomBadges.length} Awarded
+              </Badge>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {ADMIN_CUSTOM_DISTINCTIONS.map((dist) => {
+                const isSelected = selectedCustomBadges.includes(dist.id);
+                return (
+                  <div
+                    key={dist.id}
+                    onClick={() => toggleCustomBadge(dist.id)}
+                    className={cn(
+                      'p-2.5 rounded-xl border cursor-pointer select-none transition-all flex items-start gap-2.5',
+                      isSelected
+                        ? 'bg-amber-500/10 border-amber-500/40 shadow-2xs'
+                        : 'bg-card hover:bg-muted/40 border-border/70 text-muted-foreground'
+                    )}
+                  >
+                    <Checkbox
+                      checked={isSelected}
+                      onCheckedChange={() => toggleCustomBadge(dist.id)}
+                      className="mt-0.5"
+                    />
+                    <div className="space-y-0.5 min-w-0 flex-1">
+                      <span className="font-bold text-xs text-foreground block">{dist.name}</span>
+                      <p className="text-[11px] text-muted-foreground line-clamp-2 leading-tight">
+                        {dist.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Section 3: Reputation Score & Bonus Grant */}
+          <div className="space-y-2.5 pt-3 border-t">
+            <div className="flex items-center justify-between">
+              <div className="font-bold text-foreground flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-purple-500" />
+                <span>Reputation Score Adjustment</span>
+              </div>
+              <span className="font-mono font-bold text-primary text-xs">
+                Current: {reputationScore} Points
+              </span>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center gap-3">
+              <div className="flex-1 w-full">
+                <Input
+                  type="number"
+                  value={reputationScore}
+                  onChange={(e) => setReputationScore(Number(e.target.value) || 0)}
+                  className="h-8 text-xs font-mono"
+                  placeholder="Enter custom reputation score..."
+                />
+              </div>
+
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleAddReputation(25)}
+                  className="h-8 text-xs gap-1"
+                >
+                  <PlusCircle className="w-3.5 h-3.5 text-emerald-500" /> +25 Pts
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleAddReputation(50)}
+                  className="h-8 text-xs gap-1"
+                >
+                  <PlusCircle className="w-3.5 h-3.5 text-emerald-500" /> +50 Pts
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleAddReputation(100)}
+                  className="h-8 text-xs gap-1"
+                >
+                  <PlusCircle className="w-3.5 h-3.5 text-amber-500" /> +100 Pts
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <DialogFooter className="pt-4 border-t flex flex-row items-center justify-between">
+          <Button type="button" variant="ghost" size="sm" onClick={onClose} className="text-xs">
+            Cancel
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            onClick={handleSave}
+            disabled={isSaving}
+            className="text-xs font-semibold gap-1.5 shadow-md bg-primary text-primary-foreground"
+          >
+            {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+            Save Badges &amp; Reputation
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 function EditUserModal({
   user,
@@ -417,10 +727,12 @@ function UserActions({
   targetUser,
   onActivateModalOpen,
   onEditModalOpen,
+  onManageBadgesModalOpen,
 }: {
   targetUser: any;
   onActivateModalOpen: (user: any) => void;
   onEditModalOpen: (user: any) => void;
+  onManageBadgesModalOpen: (user: any) => void;
 }) {
   const { toast } = useToast();
   const { user: currentUser } = useUser();
@@ -506,16 +818,22 @@ function UserActions({
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="h-8 w-8">
+          <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-foreground">
             <MoreHorizontal className="w-4 h-4" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-52 text-xs">
+        <DropdownMenuContent align="end" className="w-56 text-xs">
           <DropdownMenuItem
             onClick={() => onEditModalOpen(targetUser)}
             className="font-semibold text-primary cursor-pointer"
           >
             <UserCog className="w-3.5 h-3.5 mr-2 text-primary" /> Edit User Details
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() => onManageBadgesModalOpen(targetUser)}
+            className="font-medium text-amber-600 dark:text-amber-400 cursor-pointer"
+          >
+            <Award className="w-3.5 h-3.5 mr-2 text-amber-500" /> Manage Community Badges
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuLabel className="text-xs">Subscription Controls</DropdownMenuLabel>
@@ -598,6 +916,7 @@ export default function AdminUsersPage() {
   const [selectedRole, setSelectedRole] = useState('all');
   const [activateTargetUser, setActivateTargetUser] = useState<any | null>(null);
   const [editTargetUser, setEditTargetUser] = useState<any | null>(null);
+  const [badgeTargetUser, setBadgeTargetUser] = useState<any | null>(null);
   const [selectedDuration, setSelectedDuration] = useState('1');
   const [isActivating, setIsActivating] = useState(false);
 
@@ -793,7 +1112,7 @@ export default function AdminUsersPage() {
                       )}
                     </div>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       <Button
                         size="sm"
                         variant="outline"
@@ -801,6 +1120,15 @@ export default function AdminUsersPage() {
                         className="h-7 text-[11px] px-2 font-medium gap-1"
                       >
                         <Edit className="w-3 h-3" /> Edit
+                      </Button>
+
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setBadgeTargetUser(targetUser)}
+                        className="h-7 text-[11px] px-2 font-medium gap-1 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/10"
+                      >
+                        <Award className="w-3 h-3 text-amber-500" /> Badges ({targetUser.industryBadges?.length || targetUser.specializations?.length || 0})
                       </Button>
 
                       {!isMatePlus ? (
@@ -825,6 +1153,7 @@ export default function AdminUsersPage() {
                         targetUser={targetUser}
                         onActivateModalOpen={setActivateTargetUser}
                         onEditModalOpen={setEditTargetUser}
+                        onManageBadgesModalOpen={setBadgeTargetUser}
                       />
                     </div>
                   </div>
@@ -933,6 +1262,15 @@ export default function AdminUsersPage() {
                             <Edit className="w-3 h-3" /> Edit
                           </Button>
 
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setBadgeTargetUser(targetUser)}
+                            className="h-7 text-xs font-semibold gap-1 px-2 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/10 transition-all"
+                          >
+                            <Award className="w-3.5 h-3.5 text-amber-500" /> Badges ({targetUser.industryBadges?.length || targetUser.specializations?.length || 0})
+                          </Button>
+
                           {!isMatePlus ? (
                             <Button
                               size="sm"
@@ -956,6 +1294,7 @@ export default function AdminUsersPage() {
                             targetUser={targetUser}
                             onActivateModalOpen={setActivateTargetUser}
                             onEditModalOpen={setEditTargetUser}
+                            onManageBadgesModalOpen={setBadgeTargetUser}
                           />
                         </div>
                       </TableCell>
@@ -979,6 +1318,15 @@ export default function AdminUsersPage() {
             user={editTargetUser}
             isOpen={!!editTargetUser}
             onClose={() => setEditTargetUser(null)}
+          />
+        )}
+
+        {/* Manage User Badges Modal */}
+        {badgeTargetUser && (
+          <ManageUserBadgesModal
+            user={badgeTargetUser}
+            isOpen={!!badgeTargetUser}
+            onClose={() => setBadgeTargetUser(null)}
           />
         )}
 

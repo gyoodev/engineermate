@@ -79,6 +79,7 @@ import { SchematicMarkupDialog } from '@/components/community/schematic-markup-d
 import { SolvedSolutionsWiki } from '@/components/community/solutions-wiki';
 import { RcaBuilderDialog, RcaData } from '@/components/community/rca-builder-dialog';
 import { IndustryBadgeList } from '@/components/community/industry-badge-chip';
+import { CommunityActivityBanner } from '@/components/community/community-activity-banner';
 import { GitBranch } from 'lucide-react';
 
 const newThreadSchema = z.object({
@@ -1073,6 +1074,12 @@ function CommunityPageContent() {
           </Card>
         </div>
       </div>
+
+      {/* Real-Time Community Live Presence & Activity Banner */}
+      <CommunityActivityBanner
+        threadsCount={threads?.length || 0}
+        solvedCount={threads?.filter((th: any) => th.isSolved).length || 0}
+      />
     </div>
   );
 }
