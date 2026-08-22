@@ -9,12 +9,13 @@ import { collection, query, orderBy, where, doc, setDoc, deleteDoc, writeBatch, 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Loader2, PlusCircle, Trash2, ChevronDown, MessageSquare, MoreHorizontal, Flag, Eye, CheckCircle, AlertCircle, FolderTree, Lock, LockOpen } from 'lucide-react';
+import { Loader2, PlusCircle, Trash2, ChevronDown, MessageSquare, MoreHorizontal, Flag, Eye, CheckCircle, AlertCircle, FolderTree, Lock, LockOpen, Edit, ShieldCheck } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -25,6 +26,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { cn } from '@/lib/utils';
 
 function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any[]; onFormSubmit: () => void }) {
   const [loading, setLoading] = useState(false);
@@ -36,6 +38,7 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
     name: z.string().min(2, t('community.formErrors.nameLength') || 'Name must be at least 2 characters.'),
     description: z.string().min(10, t('community.formErrors.descriptionLength') || 'Description must be at least 10 characters.'),
     parentId: z.string().optional(),
+    isLocked: z.boolean().default(false),
   });
 
   const form = useForm<z.infer<typeof newCategorySchema>>({
@@ -44,6 +47,7 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
       name: '',
       description: '',
       parentId: undefined,
+      isLocked: false,
     },
   });
 
@@ -63,6 +67,7 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
         id,
         name: values.name,
         description: values.description,
+        isLocked: Boolean(values.isLocked),
       };
 
       if (values.parentId && values.parentId !== 'none') {
@@ -138,8 +143,178 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
             </FormItem>
           )}
         />
+        <FormField
+          control={form.control}
+          name="isLocked"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-center justify-between rounded-xl border p-3 glass-panel">
+              <div className="space-y-0.5 pr-2">
+                <FormLabel className="text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                  <Lock className="w-3.5 h-3.5 text-amber-500" />
+                  Lock Category (Staff-Only Discussions)
+                </FormLabel>
+                <FormDescription className="text-[11px]">
+                  When locked, only administrators and moderators can publish new topics or post comments in this category.
+                </FormDescription>
+              </div>
+              <FormControl>
+                <Switch checked={field.value} onCheckedChange={field.onChange} />
+              </FormControl>
+            </FormItem>
+          )}
+        />
         <Button type="submit" disabled={loading} className="w-full">
           {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : t('community.createCategory') || 'Create Category'}
+        </Button>
+      </form>
+    </Form>
+  );
+}
+
+function EditCategoryForm({
+  category,
+  mainCategories,
+  onFormSubmit,
+}: {
+  category: any;
+  mainCategories: any[];
+  onFormSubmit: () => void;
+}) {
+  const [loading, setLoading] = useState(false);
+  const firestore = useFirestore();
+  const { toast } = useToast();
+
+  const editCategorySchema = z.object({
+    name: z.string().min(2, 'Name must be at least 2 characters.'),
+    description: z.string().min(5, 'Description must be at least 5 characters.'),
+    parentId: z.string().optional(),
+    isLocked: z.boolean().default(false),
+  });
+
+  const form = useForm<z.infer<typeof editCategorySchema>>({
+    resolver: zodResolver(editCategorySchema),
+    defaultValues: {
+      name: category?.name || '',
+      description: category?.description || '',
+      parentId: category?.parentId || 'none',
+      isLocked: Boolean(category?.isLocked),
+    },
+  });
+
+  async function onSubmit(values: z.infer<typeof editCategorySchema>) {
+    setLoading(true);
+    if (!firestore || !category) {
+      toast({ variant: 'destructive', title: 'Error', description: 'Firestore is not available.' });
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const categoryRef = doc(firestore, 'thread_categories', category.id);
+      const updatePayload: any = {
+        name: values.name.trim(),
+        description: values.description.trim(),
+        isLocked: Boolean(values.isLocked),
+      };
+
+      if (values.parentId && values.parentId !== 'none' && values.parentId !== category.id) {
+        updatePayload.parentId = values.parentId;
+      } else {
+        updatePayload.parentId = null;
+      }
+
+      await setDoc(categoryRef, updatePayload, { merge: true });
+
+      toast({
+        title: 'Category Updated',
+        description: `Category "${values.name}" was successfully updated.`,
+      });
+      onFormSubmit();
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: 'Error', description: error.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField
+          control={form.control}
+          name="name"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Category Name</FormLabel>
+              <FormControl>
+                <Input {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="description"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Description</FormLabel>
+              <FormControl>
+                <Textarea {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="parentId"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Parent Category</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select parent category" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="none">None (Top Level Category)</SelectItem>
+                  {mainCategories
+                    .filter((c) => c.id !== category.id)
+                    .map((cat) => (
+                      <SelectItem key={cat.id} value={cat.id}>
+                        {cat.name}
+                      </SelectItem>
+                    ))}
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="isLocked"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-center justify-between rounded-xl border p-3 glass-panel">
+              <div className="space-y-0.5 pr-2">
+                <FormLabel className="text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                  <Lock className="w-3.5 h-3.5 text-amber-500" />
+                  Lock Category (Staff-Only Discussions)
+                </FormLabel>
+                <FormDescription className="text-[11px]">
+                  When locked, only administrators and moderators can publish new topics or post comments in this category.
+                </FormDescription>
+              </div>
+              <FormControl>
+                <Switch checked={field.value} onCheckedChange={field.onChange} />
+              </FormControl>
+            </FormItem>
+          )}
+        />
+        <Button type="submit" disabled={loading} className="w-full">
+          {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : 'Save Changes'}
         </Button>
       </form>
     </Form>
@@ -183,7 +358,9 @@ AuthorCell.displayName = 'AuthorCell';
 function CategoryManager() {
   const firestore = useFirestore();
   const { t } = useTranslation('admin');
+  const { toast } = useToast();
   const [openNewCategory, setOpenNewCategory] = useState(false);
+  const [editingCategory, setEditingCategory] = useState<any | null>(null);
 
   const categoriesQuery = useMemoFirebase(
     () => (firestore ? query(collection(firestore, 'thread_categories'), orderBy('name')) : null),
@@ -209,6 +386,43 @@ function CategoryManager() {
     return { mainCategories: main, subCategoriesByParent: subByParent };
   }, [categories]);
 
+  const handleToggleCategoryLock = async (categoryId: string, currentLockedState: boolean, categoryName: string) => {
+    if (!firestore) return;
+    const nextLocked = !currentLockedState;
+    try {
+      await setDoc(doc(firestore, 'thread_categories', categoryId), { isLocked: nextLocked }, { merge: true });
+      toast({
+        title: nextLocked ? 'Category Locked' : 'Category Unlocked',
+        description: nextLocked
+          ? `Category "${categoryName}" is now locked. Only administrators and moderators can post discussions or replies here.`
+          : `Category "${categoryName}" is now open for all community members to participate.`,
+      });
+    } catch (err: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: err.message || 'Failed to update category lock status.',
+      });
+    }
+  };
+
+  const handleDeleteCategory = async (categoryId: string) => {
+    if (!firestore) return;
+    try {
+      await deleteDoc(doc(firestore, 'thread_categories', categoryId));
+      toast({
+        title: 'Category Deleted',
+        description: 'Category removed from community taxonomy.',
+      });
+    } catch (err: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: err.message || 'Failed to delete category.',
+      });
+    }
+  };
+
   return (
     <Card className="glass-card card-top-accent">
       <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4">
@@ -217,7 +431,7 @@ function CategoryManager() {
             <FolderTree className="w-5 h-5 text-primary" /> {t('community.manageCategories') || 'Forum Taxonomy & Categories'}
           </CardTitle>
           <CardDescription className="text-xs">
-            {t('community.manageCategoriesDesc') || 'Configure top-level engineering disciplines and subcategories.'}
+            {t('community.manageCategoriesDesc') || 'Configure top-level engineering disciplines, subcategories, and staff moderation locks.'}
           </CardDescription>
         </div>
         <Dialog open={openNewCategory} onOpenChange={setOpenNewCategory}>
@@ -246,14 +460,76 @@ function CategoryManager() {
           <Accordion type="multiple" className="w-full space-y-2">
             {mainCategories.map((mainCat) => (
               <AccordionItem value={mainCat.id} key={mainCat.id} className="glass-card px-4 rounded-xl border">
-                <AccordionTrigger className="hover:no-underline py-3">
-                  <div className="flex justify-between items-center w-full pr-2 text-left">
-                    <div>
-                      <p className="font-semibold text-sm sm:text-base">{mainCat.name}</p>
-                      <p className="text-xs text-muted-foreground line-clamp-1">{mainCat.description}</p>
+                <div className="flex items-center justify-between py-3 gap-3">
+                  <AccordionTrigger className="hover:no-underline py-0 flex-1">
+                    <div className="flex items-center gap-2 text-left">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <p className="font-semibold text-sm sm:text-base">{mainCat.name}</p>
+                          {mainCat.isLocked && (
+                            <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px] gap-1 px-1.5 py-0 h-4">
+                              <Lock className="w-2.5 h-2.5" /> Locked
+                            </Badge>
+                          )}
+                        </div>
+                        <p className="text-xs text-muted-foreground line-clamp-1">{mainCat.description}</p>
+                      </div>
                     </div>
+                  </AccordionTrigger>
+
+                  <div className="flex items-center gap-1 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
+                    <Button
+                      variant={mainCat.isLocked ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => handleToggleCategoryLock(mainCat.id, mainCat.isLocked, mainCat.name)}
+                      className={cn(
+                        "h-8 text-xs gap-1",
+                        mainCat.isLocked ? "bg-amber-600 hover:bg-amber-700 text-white" : "text-muted-foreground hover:text-foreground"
+                      )}
+                      title={mainCat.isLocked ? "Unlock Category" : "Lock Category (Staff Only)"}
+                    >
+                      {mainCat.isLocked ? <Lock className="w-3.5 h-3.5" /> : <LockOpen className="w-3.5 h-3.5" />}
+                      <span className="hidden md:inline">{mainCat.isLocked ? 'Locked' : 'Lock'}</span>
+                    </Button>
+
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setEditingCategory(mainCat)}
+                      className="h-8 text-xs gap-1 text-muted-foreground hover:text-foreground"
+                      title="Edit Category"
+                    >
+                      <Edit className="w-3.5 h-3.5" />
+                      <span className="hidden md:inline">Edit</span>
+                    </Button>
+
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive">
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Delete Category</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            Are you sure you want to delete &quot;{mainCat.name}&quot;? This action cannot be undone.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction
+                            onClick={() => handleDeleteCategory(mainCat.id)}
+                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                          >
+                            Delete
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
                   </div>
-                </AccordionTrigger>
+                </div>
+
                 <AccordionContent className="pt-2 pb-4 space-y-3">
                   {subCategoriesByParent.has(mainCat.id) ? (
                     <div className="overflow-x-auto w-full">
@@ -262,8 +538,67 @@ function CategoryManager() {
                           {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => (
                             <TableRow key={subCat.id} className="hover:bg-muted/40">
                               <TableCell>
-                                <p className="font-medium">{subCat.name}</p>
+                                <div className="flex items-center gap-2">
+                                  <p className="font-medium">{subCat.name}</p>
+                                  {subCat.isLocked && (
+                                    <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[9px] gap-1 px-1 py-0 h-4">
+                                      <Lock className="w-2.5 h-2.5" /> Locked
+                                    </Badge>
+                                  )}
+                                </div>
                                 <p className="text-[11px] text-muted-foreground">{subCat.description}</p>
+                              </TableCell>
+                              <TableCell className="text-right">
+                                <div className="flex items-center justify-end gap-1">
+                                  <Button
+                                    variant={subCat.isLocked ? "default" : "outline"}
+                                    size="sm"
+                                    onClick={() => handleToggleCategoryLock(subCat.id, subCat.isLocked, subCat.name)}
+                                    className={cn(
+                                      "h-7 text-[11px] gap-1 px-2",
+                                      subCat.isLocked ? "bg-amber-600 hover:bg-amber-700 text-white" : "text-muted-foreground hover:text-foreground"
+                                    )}
+                                    title={subCat.isLocked ? "Unlock Subcategory" : "Lock Subcategory"}
+                                  >
+                                    {subCat.isLocked ? <Lock className="w-3 h-3" /> : <LockOpen className="w-3 h-3" />}
+                                    <span>{subCat.isLocked ? 'Locked' : 'Lock'}</span>
+                                  </Button>
+
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => setEditingCategory(subCat)}
+                                    className="h-7 text-[11px] gap-1 px-2 text-muted-foreground hover:text-foreground"
+                                  >
+                                    <Edit className="w-3 h-3" />
+                                    <span>Edit</span>
+                                  </Button>
+
+                                  <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                      <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-destructive">
+                                        <Trash2 className="w-3 h-3" />
+                                      </Button>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                      <AlertDialogHeader>
+                                        <AlertDialogTitle>Delete Subcategory</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                          Are you sure you want to delete subcategory &quot;{subCat.name}&quot;?
+                                        </AlertDialogDescription>
+                                      </AlertDialogHeader>
+                                      <AlertDialogFooter>
+                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                        <AlertDialogAction
+                                          onClick={() => handleDeleteCategory(subCat.id)}
+                                          className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                        >
+                                          Delete
+                                        </AlertDialogAction>
+                                      </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                  </AlertDialog>
+                                </div>
                               </TableCell>
                             </TableRow>
                           ))}
@@ -278,6 +613,24 @@ function CategoryManager() {
             ))}
           </Accordion>
         )}
+
+        <Dialog open={!!editingCategory} onOpenChange={(open) => !open && setEditingCategory(null)}>
+          <DialogContent className="max-w-lg w-[95vw]">
+            <DialogHeader>
+              <DialogTitle>Edit Category</DialogTitle>
+              <DialogDescription>
+                Update category details, taxonomy nesting, or staff moderation lock.
+              </DialogDescription>
+            </DialogHeader>
+            {editingCategory && (
+              <EditCategoryForm
+                category={editingCategory}
+                mainCategories={mainCategories}
+                onFormSubmit={() => setEditingCategory(null)}
+              />
+            )}
+          </DialogContent>
+        </Dialog>
       </CardContent>
     </Card>
   );

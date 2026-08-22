@@ -203,10 +203,13 @@
             "submit": "Submit Report"
         },
         "lockedBadge": "Locked",
+        "lockedCategoryBadge": "Category Locked",
         "lockThread": "Lock Discussion",
         "unlockThread": "Unlock Discussion",
         "lockedThreadTitle": "This discussion is locked",
         "lockedThreadDescription": "Posting replies and comments has been disabled by a moderator.",
+        "lockedCategoryTitle": "This category is locked",
+        "lockedCategoryDescription": "This category has been locked by staff. Only administrators and moderators are authorized to publish new topics or post replies here.",
         "lockedModeratorNote": "This thread is locked for regular members. As an admin or moderator, you can still post replies or unlock it.",
         "lockSuccessTitle": "Discussion Locked",
         "lockSuccessDescription": "This thread is now locked. Regular users cannot reply.",

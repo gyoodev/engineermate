@@ -470,7 +470,14 @@ export default function ThreadDetailPage() {
   );
   const { data: currentUserProfile } = useDoc(currentUserProfileRef);
 
-  const canModerate = isAdmin || isModerator || currentUserProfile?.roleId === 'admin' || currentUserProfile?.roleId === 'moderator';
+  const canModerate = Boolean(
+    isAdmin ||
+    isModerator ||
+    currentUserProfile?.roleId === 'admin' ||
+    currentUserProfile?.roleId === 'moderator' ||
+    currentUserProfile?.role === 'admin' ||
+    currentUserProfile?.role === 'moderator'
+  );
 
   const isAuthorOrAdmin = useMemo(() => {
     if (!user || !liveThread) return false;
@@ -484,6 +491,10 @@ export default function ThreadDetailPage() {
     [firestore, liveThread?.categoryId]
   );
   const { data: category } = useDoc(categoryRef);
+
+  const isCategoryLocked = Boolean(category?.isLocked);
+  const isThreadLocked = Boolean(liveThread?.isLocked);
+  const isLocked = isThreadLocked || isCategoryLocked;
 
   const commentsQuery = useMemoFirebase(
     () =>
@@ -533,11 +544,15 @@ export default function ThreadDetailPage() {
     }
     if (!firestore || !liveThread) return;
 
-    if (liveThread.isLocked && !canModerate) {
+    if (isLocked && !canModerate) {
       toast({
         variant: 'destructive',
-        title: t('thread.lockedThreadTitle') || 'Discussion is locked',
-        description: t('thread.lockedThreadDescription') || 'Posting replies has been disabled by a moderator.',
+        title: isCategoryLocked
+          ? (t('thread.lockedCategoryTitle') || 'Category is Locked')
+          : (t('thread.lockedThreadTitle') || 'Discussion is Locked'),
+        description: isCategoryLocked
+          ? (t('thread.lockedCategoryDescription') || 'This category is locked. Only moderators and administrators can post replies.')
+          : (t('thread.lockedThreadDescription') || 'Posting replies has been disabled by a moderator.'),
       });
       return;
     }
@@ -685,9 +700,14 @@ export default function ThreadDetailPage() {
       <Card className="glass-card card-top-accent">
         <CardHeader className="pb-4">
           <div className="flex flex-wrap items-center gap-2 mb-2">
-            {liveThread.isLocked && (
+            {isCategoryLocked && (
               <Badge variant="outline" className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-semibold flex items-center gap-1">
-                <Lock className="w-3.5 h-3.5" /> {t('thread.lockedBadge') || 'Locked'}
+                <Lock className="w-3.5 h-3.5" /> Category Locked (Staff Only)
+              </Badge>
+            )}
+            {isThreadLocked && (
+              <Badge variant="outline" className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-semibold flex items-center gap-1">
+                <Lock className="w-3.5 h-3.5" /> {t('thread.lockedBadge') || 'Thread Locked'}
               </Badge>
             )}
             {liveThread.isSolved && (
@@ -915,32 +935,40 @@ export default function ThreadDetailPage() {
       </div>
 
       {/* Reply Input Box or Locked Notice */}
-      {liveThread.isLocked && !canModerate ? (
+      {isLocked && !canModerate ? (
         <Alert className="mb-8 glass-panel border-amber-500/40 bg-amber-500/10 text-foreground">
           <Lock className="h-4 w-4 text-amber-500" />
           <AlertTitle className="font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
-            {t('thread.lockedThreadTitle') || 'This discussion is locked'}
+            {isCategoryLocked
+              ? (t('thread.lockedCategoryTitle') || 'Category is locked')
+              : (t('thread.lockedThreadTitle') || 'This discussion is locked')}
           </AlertTitle>
           <AlertDescription className="text-xs text-muted-foreground mt-1">
-            {t('thread.lockedThreadDescription') || 'Posting replies and comments has been disabled by a moderator.'}
+            {isCategoryLocked
+              ? (t('thread.lockedCategoryDescription') || 'This entire category is locked by staff. Only administrators and moderators are authorized to post replies.')
+              : (t('thread.lockedThreadDescription') || 'Posting replies and comments has been disabled by a moderator.')}
           </AlertDescription>
         </Alert>
       ) : user ? (
         <div className="mb-8 space-y-3">
-          {liveThread.isLocked && canModerate && (
+          {isLocked && canModerate && (
             <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-600 dark:text-amber-400">
               <span className="flex items-center gap-1.5 font-medium">
                 <Lock className="w-3.5 h-3.5 flex-shrink-0" />
-                {t('thread.lockedModeratorNote') || 'This thread is locked for regular members. You can reply as a moderator or unlock it.'}
+                {isCategoryLocked
+                  ? 'Staff Override: This category is locked for regular members, but you can post comments as a Moderator/Admin.'
+                  : (t('thread.lockedModeratorNote') || 'This thread is locked for regular members. You can reply as a moderator or unlock it.')}
               </span>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleToggleLock}
-                className="h-7 text-xs px-2.5 border-amber-500/40 hover:bg-amber-500/20 font-semibold text-amber-600 dark:text-amber-400"
-              >
-                <LockOpen className="w-3 h-3 mr-1" /> {t('thread.unlockThread') || 'Unlock'}
-              </Button>
+              {isThreadLocked && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleToggleLock}
+                  className="h-7 text-xs px-2.5 border-amber-500/40 hover:bg-amber-500/20 font-semibold text-amber-600 dark:text-amber-400"
+                >
+                  <LockOpen className="w-3 h-3 mr-1" /> {t('thread.unlockThread') || 'Unlock'}
+                </Button>
+              )}
             </div>
           )}
           <Card className="glass-card">

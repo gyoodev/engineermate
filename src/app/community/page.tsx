@@ -99,9 +99,24 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
   const [pollQuestion, setPollQuestion] = useState('');
   const [pollOptions, setPollOptions] = useState<string[]>(['', '']);
   const { user } = useUser();
+  const { isAdmin, isModerator } = useUserRole();
   const firestore = useFirestore();
   const { toast } = useToast();
   const { t } = useTranslation('community');
+
+  const currentUserProfileRef = useMemoFirebase(
+    () => (user && firestore ? doc(firestore, 'users', user.uid) : null),
+    [user, firestore]
+  );
+  const { data: currentUserProfile } = useDoc(currentUserProfileRef);
+  const canModerate = Boolean(
+    isAdmin ||
+    isModerator ||
+    currentUserProfile?.roleId === 'admin' ||
+    currentUserProfile?.roleId === 'moderator' ||
+    currentUserProfile?.role === 'admin' ||
+    currentUserProfile?.role === 'moderator'
+  );
 
   const form = useForm<z.infer<typeof newThreadSchema>>({
     resolver: zodResolver(newThreadSchema),
@@ -111,6 +126,10 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
       tag: 'General',
     },
   });
+
+  const selectedCategoryId = form.watch('categoryId');
+  const selectedCategory = categories?.find((c) => c.id === selectedCategoryId);
+  const isSelectedCategoryLocked = Boolean(selectedCategory?.isLocked);
 
   const { mainCategories, subCategoriesByParent } = useMemo(() => {
     if (!categories) return { mainCategories: [], subCategoriesByParent: new Map() };
@@ -155,6 +174,16 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
       });
       return;
     }
+
+    if (isSelectedCategoryLocked && !canModerate) {
+      toast({
+        variant: 'destructive',
+        title: 'Category is Locked',
+        description: 'This category is locked. Only administrators and moderators can publish discussions here.',
+      });
+      return;
+    }
+
     setLoading(true);
     try {
       const threadsCollection = collection(firestore, 'community_threads');
@@ -247,12 +276,14 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                         <React.Fragment key={mainCat.id}>
                           {subCategoriesByParent.has(mainCat.id) && (
                             <div key={mainCat.id}>
-                              <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                                {mainCat.name}
+                              <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center justify-between">
+                                <span>{mainCat.name}</span>
+                                {mainCat.isLocked && <span className="text-[10px] text-amber-500 font-mono">🔒</span>}
                               </div>
                               {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => (
-                                <SelectItem key={subCat.id} value={subCat.id} className="pl-6">
-                                  {subCat.name}
+                                <SelectItem key={subCat.id} value={subCat.id} className="pl-6 flex items-center justify-between">
+                                  <span>{subCat.name}</span>
+                                  {subCat.isLocked && <span className="text-[10px] text-amber-500 font-mono ml-2">🔒 [Staff Only]</span>}
                                 </SelectItem>
                               ))}
                             </div>
@@ -292,6 +323,31 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
               )}
             />
           </div>
+
+          {isSelectedCategoryLocked && (
+            <div
+              className={cn(
+                'p-3 rounded-xl border text-xs flex items-start gap-2.5',
+                canModerate
+                  ? 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-300'
+                  : 'bg-destructive/10 border-destructive/30 text-destructive dark:text-red-400'
+              )}
+            >
+              <Lock className="w-4 h-4 mt-0.5 flex-shrink-0" />
+              <div>
+                <p className="font-semibold">
+                  {canModerate
+                    ? 'Staff Override: Category is Locked'
+                    : 'Category is Locked by Moderators'}
+                </p>
+                <p className="text-[11px] opacity-90 mt-0.5">
+                  {canModerate
+                    ? 'This category is locked for regular community members, but you are authorized to publish as Staff.'
+                    : 'Creating new discussions in this category is currently restricted to Administrators and Moderators.'}
+                </p>
+              </div>
+            </div>
+          )}
 
           {/* Quick Engineering Tools Ribbon */}
           <div className="space-y-1.5">
@@ -914,6 +970,20 @@ function CommunityPageContent() {
             </Breadcrumb>
           )}
 
+          {categoryParam && selectedCategory?.isLocked && (
+            <div className="p-3.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-xs flex items-start gap-2.5 shadow-2xs">
+              <Lock className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
+              <div>
+                <p className="font-bold text-amber-900 dark:text-amber-300">
+                  Locked Category (Staff Moderation)
+                </p>
+                <p className="text-[11px] text-amber-800/90 dark:text-amber-300/90 mt-0.5">
+                  This category is locked. Only administrators and moderators are authorized to publish new discussions or replies here.
+                </p>
+              </div>
+            </div>
+          )}
+
           {/* Search and Discovery Filters */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             <div className="relative flex-1">
@@ -1002,7 +1072,10 @@ function CommunityPageContent() {
                 return (
                   <div key={mainCat.id} className="space-y-1">
                     <div className="font-semibold text-foreground/80 px-2 py-1 flex items-center justify-between">
-                      <span>{mainCat.name}</span>
+                      <span className="flex items-center gap-1.5">
+                        {mainCat.name}
+                        {mainCat.isLocked && <Lock className="w-3 h-3 text-amber-500" />}
+                      </span>
                     </div>
                     {subCats.map((sub: any) => (
                       <Link
@@ -1013,7 +1086,10 @@ function CommunityPageContent() {
                           categoryParam === sub.id && "bg-primary/10 text-primary font-medium"
                         )}
                       >
-                        <span className="truncate">{sub.name}</span>
+                        <span className="truncate flex items-center gap-1.5">
+                          {sub.name}
+                          {sub.isLocked && <Lock className="w-3 h-3 text-amber-500 flex-shrink-0" />}
+                        </span>
                         <Badge variant="secondary" className="text-[10px] h-5 px-1.5">
                           {threadCounts.get(sub.id) || 0}
                         </Badge>
