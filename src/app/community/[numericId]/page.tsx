@@ -534,14 +534,18 @@ export default function ThreadDetailPage() {
   const [isPosting, setIsPosting] = useState(false);
   const [commentFile, setCommentFile] = useState<{ name: string; url: string; fileId?: string; size?: number } | null>(null);
   const [isUploadingCommentFile, setIsUploadingCommentFile] = useState(false);
+  const [commentUploadProgress, setCommentUploadProgress] = useState(0);
   const commentFileInputRef = React.useRef<HTMLInputElement>(null);
 
   const handleCommentFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       setIsUploadingCommentFile(true);
+      setCommentUploadProgress(1);
       try {
-        const res = await uploadFileViaApi(file);
+        const res = await uploadFileViaApi(file, (pct) => {
+          setCommentUploadProgress(pct);
+        });
         setCommentFile({
           name: res.file?.fileName || file.name,
           url: res.file?.downloadPage || '',
@@ -560,6 +564,7 @@ export default function ThreadDetailPage() {
         });
       } finally {
         setIsUploadingCommentFile(false);
+        setCommentUploadProgress(0);
         if (commentFileInputRef.current) commentFileInputRef.current.value = '';
       }
     }
@@ -1072,8 +1077,17 @@ export default function ThreadDetailPage() {
                     disabled={isUploadingCommentFile}
                     className="h-6 px-2 text-[10px] gap-1"
                   >
-                    {isUploadingCommentFile ? <Loader2 className="w-3 h-3 animate-spin" /> : <Paperclip className="w-3 h-3 text-blue-500" />}
-                    {isUploadingCommentFile ? 'Uploading...' : commentFile ? 'File Attached' : '+Attach File'}
+                    {isUploadingCommentFile ? (
+                      <>
+                        <Loader2 className="w-3 h-3 animate-spin text-blue-500" />
+                        Uploading {commentUploadProgress}%
+                      </>
+                    ) : (
+                      <>
+                        <Paperclip className="w-3 h-3 text-blue-500" />
+                        {commentFile ? 'File Attached' : '+Attach File'}
+                      </>
+                    )}
                   </Button>
                   <Button
                     type="button"
@@ -1105,6 +1119,24 @@ export default function ThreadDetailPage() {
                 rows={4}
                 className="text-sm bg-card/60"
               />
+
+              {/* Comment Upload Progress Bar */}
+              {isUploadingCommentFile && (
+                <div className="space-y-1.5 p-2.5 rounded-lg border border-blue-500/30 bg-blue-500/5">
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-medium">
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" /> Uploading
+                    </span>
+                    <span className="font-mono font-bold text-blue-600 dark:text-blue-400">{commentUploadProgress}%</span>
+                  </div>
+                  <div className="w-full bg-muted/60 rounded-full h-1.5 overflow-hidden">
+                    <div
+                      className="bg-blue-500 h-1.5 rounded-full transition-all duration-150 ease-out"
+                      style={{ width: `${Math.max(5, commentUploadProgress)}%` }}
+                    />
+                  </div>
+                </div>
+              )}
 
               {commentFile && (
                 <div className="flex items-center justify-between p-2 rounded-lg border border-blue-500/30 bg-blue-500/5 text-xs">

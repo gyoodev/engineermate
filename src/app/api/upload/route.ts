@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
   try {
     const config = await getGofileConfig();
 
-    if (!config?.gofileEnabled) {
+    if (config && config.gofileEnabled === false) {
       return NextResponse.json(
         {
           success: false,
@@ -31,11 +31,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const fileName = (file as any).name || 'upload_' + Date.now();
-    const folderId = (formData.get('folderId') as string) || config.gofileFolderId;
+    const rawFileName = (file as any).name || 'upload_' + Date.now();
+    const folderId = (formData.get('folderId') as string) || config?.gofileFolderId;
 
-    const uploadResult = await uploadFileToGofile(file, fileName, {
-      ...config,
+    // Convert blob to Buffer to ensure reliable streaming across Node/undici runtimes
+    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+
+    const uploadResult = await uploadFileToGofile(buffer, rawFileName, {
+      ...(config || {}),
       gofileFolderId: folderId,
     });
 

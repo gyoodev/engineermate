@@ -28,21 +28,41 @@ export interface GofileUploadResult {
  */
 export async function getGofileConfig(): Promise<GofileConfig | null> {
   try {
-    if (!adminDb) return null;
+    if (!adminDb) {
+      return {
+        gofileEnabled: true,
+        gofileApiToken: process.env.GOFILE_API_TOKEN || '',
+        gofileFolderId: process.env.GOFILE_FOLDER_ID || '',
+        gofileServer: process.env.GOFILE_SERVER || 'auto',
+      };
+    }
+
     const settingsDoc = await adminDb.collection('app_settings').doc('general').get();
-    if (!settingsDoc.exists) return null;
-    const data = settingsDoc.data();
-    if (!data) return null;
+    if (!settingsDoc.exists) {
+      return {
+        gofileEnabled: true,
+        gofileApiToken: process.env.GOFILE_API_TOKEN || '',
+        gofileFolderId: process.env.GOFILE_FOLDER_ID || '',
+        gofileServer: process.env.GOFILE_SERVER || 'auto',
+      };
+    }
+
+    const data = settingsDoc.data() || {};
 
     return {
-      gofileEnabled: data.gofileEnabled !== undefined ? Boolean(data.gofileEnabled) : false,
-      gofileApiToken: data.gofileApiToken || process.env.GOFILE_API_TOKEN || '',
-      gofileFolderId: data.gofileFolderId || process.env.GOFILE_FOLDER_ID || '',
-      gofileServer: data.gofileServer || process.env.GOFILE_SERVER || 'auto',
+      gofileEnabled: data.gofileEnabled !== undefined ? Boolean(data.gofileEnabled) : true,
+      gofileApiToken: (data.gofileApiToken || process.env.GOFILE_API_TOKEN || '').trim(),
+      gofileFolderId: (data.gofileFolderId || process.env.GOFILE_FOLDER_ID || '').trim(),
+      gofileServer: (data.gofileServer || process.env.GOFILE_SERVER || 'auto').trim(),
     };
   } catch (error) {
     console.error('[Gofile] Failed to load config from Firestore:', error);
-    return null;
+    return {
+      gofileEnabled: true,
+      gofileApiToken: process.env.GOFILE_API_TOKEN || '',
+      gofileFolderId: process.env.GOFILE_FOLDER_ID || '',
+      gofileServer: process.env.GOFILE_SERVER || 'auto',
+    };
   }
 }
 
@@ -54,7 +74,7 @@ export async function getBestGofileServer(serverPreference: string = 'auto'): Pr
     return serverPreference.trim();
   }
 
-  // 1. Try modern /servers endpoint
+  // 1. Modern /servers endpoint
   try {
     const res = await fetch('https://api.gofile.io/servers', {
       method: 'GET',
@@ -72,10 +92,10 @@ export async function getBestGofileServer(serverPreference: string = 'auto'): Pr
       }
     }
   } catch (err) {
-    console.warn('[Gofile] /servers endpoint lookup failed, falling back to /getServer:', err);
+    console.warn('[Gofile] /servers lookup failed, trying /getServer:', err);
   }
 
-  // 2. Try legacy /getServer endpoint
+  // 2. Legacy /getServer endpoint
   try {
     const res = await fetch('https://api.gofile.io/getServer', {
       method: 'GET',
@@ -92,10 +112,10 @@ export async function getBestGofileServer(serverPreference: string = 'auto'): Pr
       }
     }
   } catch (err) {
-    console.warn('[Gofile] /getServer endpoint lookup failed:', err);
+    console.warn('[Gofile] /getServer lookup failed:', err);
   }
 
-  // Fallback to default load balancer
+  // Default global load balancer
   return 'upload';
 }
 
@@ -111,12 +131,15 @@ export async function uploadFileToGofile(
     const activeConfig = config || (await getGofileConfig()) || {};
     const server = await getBestGofileServer(activeConfig.gofileServer);
 
+    // Sanitize filename to avoid undici / HTTP header character errors
+    const safeFileName = fileName ? fileName.replace(/[\r\n\t"]/g, '_').trim() : 'upload.bin';
+
     const formData = new FormData();
 
     if (Buffer.isBuffer(file)) {
-      formData.append('file', new Blob([file]), fileName);
+      formData.append('file', new Blob([file]), safeFileName);
     } else {
-      formData.append('file', file, fileName);
+      formData.append('file', file, safeFileName);
     }
 
     if (activeConfig.gofileApiToken && activeConfig.gofileApiToken.trim() !== '') {
@@ -127,11 +150,17 @@ export async function uploadFileToGofile(
       formData.append('folderId', activeConfig.gofileFolderId.trim());
     }
 
-    let uploadUrl = `https://${server}.gofile.io/uploadFile`;
-    if (server === 'upload') {
-      uploadUrl = 'https://upload.gofile.io/uploadfile';
-    } else if (server.includes('://')) {
-      uploadUrl = server.endsWith('/uploadFile') ? server : `${server}/uploadFile`;
+    // Build correct upload URL
+    let uploadUrl = 'https://upload.gofile.io/uploadfile';
+    if (server && server !== 'auto' && server !== 'upload') {
+      if (server.startsWith('http://') || server.startsWith('https://')) {
+        uploadUrl = server.endsWith('/uploadfile') || server.endsWith('/uploadFile')
+          ? server
+          : `${server.replace(/\/+$/, '')}/uploadfile`;
+      } else {
+        const cleanServer = server.replace(/\.gofile\.io$/, '').replace(/^https?:\/\//, '');
+        uploadUrl = `https://${cleanServer}.gofile.io/uploadfile`;
+      }
     }
 
     const headers: Record<string, string> = {

@@ -159,6 +159,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
   const firestore = useFirestore();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
 
@@ -188,8 +189,11 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
     }
 
     setLoading(true);
+    setUploadProgress(1);
     try {
-      const uploadRes = await uploadFileViaApi(selectedFile);
+      const uploadRes = await uploadFileViaApi(selectedFile, (percent) => {
+        setUploadProgress(percent);
+      });
 
       if (firestore) {
         await addDoc(collection(firestore, 'reference_contributions'), {
@@ -214,6 +218,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
       onOpenChange(false);
       form.reset();
       setSelectedFile(null);
+      setUploadProgress(0);
     } catch (error: any) {
       toast({
         variant: "destructive",
@@ -222,6 +227,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
       });
     } finally {
       setLoading(false);
+      setUploadProgress(0);
     }
   }
 
@@ -260,6 +266,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
                   type="button"
                   variant="ghost"
                   size="sm"
+                  disabled={loading}
                   onClick={() => setSelectedFile(null)}
                   className="h-6 w-6 p-0 text-muted-foreground hover:text-destructive flex-shrink-0"
                 >
@@ -324,9 +331,34 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
               </FormItem>
             )}
           />
+
+          {loading && (
+            <div className="space-y-1.5 p-3 rounded-lg border border-primary/30 bg-primary/5">
+              <div className="flex items-center justify-between text-xs font-semibold">
+                <span className="flex items-center gap-1.5 text-primary font-medium">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" /> Uploading
+                </span>
+                <span className="font-mono font-bold text-primary">{uploadProgress}%</span>
+              </div>
+              <div className="w-full bg-muted/60 rounded-full h-2 overflow-hidden">
+                <div
+                  className="bg-primary h-2 rounded-full transition-all duration-150 ease-out"
+                  style={{ width: `${Math.max(5, uploadProgress)}%` }}
+                />
+              </div>
+            </div>
+          )}
+
           <Button type="submit" disabled={loading} className="w-full font-semibold text-xs h-9 gap-1.5">
-            {loading ? <Loader2 className="animate-spin w-3.5 h-3.5" /> : <UploadCloud className="w-3.5 h-3.5" />}
-            {loading ? "Uploading to Gofile..." : (t('uploadDialog.form.submit') || "Upload Document via Gofile")}
+            {loading ? (
+              <>
+                <Loader2 className="animate-spin w-3.5 h-3.5" /> Uploading {uploadProgress}%
+              </>
+            ) : (
+              <>
+                <UploadCloud className="w-3.5 h-3.5" /> {t('uploadDialog.form.submit') || "Upload Document"}
+              </>
+            )}
           </Button>
         </form>
       </Form>

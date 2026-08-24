@@ -108,6 +108,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
   const [pollOptions, setPollOptions] = useState<string[]>(['', '']);
   const [attachedFile, setAttachedFile] = useState<{ name: string; url: string; fileId?: string; size?: number } | null>(null);
   const [isUploadingFile, setIsUploadingFile] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const communityFileInputRef = React.useRef<HTMLInputElement>(null);
   const { user } = useUser();
   const { isAdmin, isModerator } = useUserRole();
@@ -142,8 +143,11 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       setIsUploadingFile(true);
+      setUploadProgress(1);
       try {
-        const res = await uploadFileViaApi(file);
+        const res = await uploadFileViaApi(file, (pct) => {
+          setUploadProgress(pct);
+        });
         setAttachedFile({
           name: res.file?.fileName || file.name,
           url: res.file?.downloadPage || '',
@@ -162,6 +166,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
         });
       } finally {
         setIsUploadingFile(false);
+        setUploadProgress(0);
         if (communityFileInputRef.current) communityFileInputRef.current.value = '';
       }
     }
@@ -391,8 +396,17 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                   disabled={isUploadingFile}
                   className="h-6 px-2 text-[10px] gap-1"
                 >
-                  {isUploadingFile ? <Loader2 className="w-3 h-3 animate-spin" /> : <Paperclip className="w-3 h-3 text-blue-500" />}
-                  {isUploadingFile ? 'Uploading...' : attachedFile ? 'File Attached' : '+Attach File'}
+                  {isUploadingFile ? (
+                    <>
+                      <Loader2 className="w-3 h-3 animate-spin text-blue-500" />
+                      Uploading {uploadProgress}%
+                    </>
+                  ) : (
+                    <>
+                      <Paperclip className="w-3 h-3 text-blue-500" />
+                      {attachedFile ? 'File Attached' : '+Attach File'}
+                    </>
+                  )}
                 </Button>
                 <Button
                   type="button"
@@ -459,6 +473,24 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
               )}
             />
           </div>
+
+          {/* Upload Progress Bar */}
+          {isUploadingFile && (
+            <div className="space-y-1.5 p-2.5 rounded-lg border border-blue-500/30 bg-blue-500/5">
+              <div className="flex items-center justify-between text-xs font-semibold">
+                <span className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-medium">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" /> Uploading
+                </span>
+                <span className="font-mono font-bold text-blue-600 dark:text-blue-400">{uploadProgress}%</span>
+              </div>
+              <div className="w-full bg-muted/60 rounded-full h-1.5 overflow-hidden">
+                <div
+                  className="bg-blue-500 h-1.5 rounded-full transition-all duration-150 ease-out"
+                  style={{ width: `${Math.max(5, uploadProgress)}%` }}
+                />
+              </div>
+            </div>
+          )}
 
           {attachedFile && (
             <div className="flex items-center justify-between p-2.5 rounded-lg border border-blue-500/30 bg-blue-500/5 text-xs">
