@@ -125,7 +125,8 @@ export async function getBestGofileServer(serverPreference: string = 'auto'): Pr
 export async function uploadFileToGofile(
   file: Blob | Buffer,
   fileName: string,
-  config?: GofileConfig
+  config?: GofileConfig,
+  mimeType?: string
 ): Promise<GofileUploadResult> {
   try {
     const activeConfig = config || (await getGofileConfig()) || {};
@@ -137,7 +138,11 @@ export async function uploadFileToGofile(
     const formData = new FormData();
 
     if (Buffer.isBuffer(file)) {
-      formData.append('file', new Blob([file]), safeFileName);
+      formData.append(
+        'file',
+        new Blob([file], { type: mimeType || 'application/octet-stream' }),
+        safeFileName
+      );
     } else {
       formData.append('file', file, safeFileName);
     }
@@ -177,21 +182,22 @@ export async function uploadFileToGofile(
       headers,
     });
 
-    if (!response.ok) {
-      const errBody = await response.text().catch(() => '');
+    const responseText = await response.text();
+    let result: any = null;
+    try {
+      result = JSON.parse(responseText);
+    } catch {
       return {
         success: false,
-        error: `Gofile returned HTTP ${response.status}: ${errBody || response.statusText}`,
+        error: `Gofile returned non-JSON response (${response.status}): ${responseText.slice(0, 150)}`,
         server,
       };
     }
 
-    const result = await response.json();
-
-    if (result.status !== 'ok' || !result.data) {
+    if (!response.ok || result.status !== 'ok' || !result.data) {
       return {
         success: false,
-        error: result.status || 'Gofile API error response',
+        error: result?.status || result?.error || `Gofile returned error (${response.status})`,
         server,
       };
     }

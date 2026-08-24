@@ -43,24 +43,37 @@ export function uploadFileViaApi(
     }
 
     xhr.onload = () => {
-      if (onProgress) {
-        onProgress(100);
+      let data: any = null;
+      try {
+        data = JSON.parse(xhr.responseText || '{}');
+      } catch {
+        // Extract clean text if HTML/text error was returned
+        const rawText = xhr.responseText || '';
+        const cleanText = rawText.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim().slice(0, 150);
+        reject(
+          new Error(
+            cleanText || `Upload server returned HTTP ${xhr.status}: ${xhr.statusText || 'Unexpected response'}`
+          )
+        );
+        return;
       }
 
-      try {
-        const data: UploadResponse = JSON.parse(xhr.responseText || '{}');
-        if (xhr.status >= 200 && xhr.status < 300 && data.success) {
-          resolve(data);
-        } else {
-          reject(new Error(data.error || `Upload failed with HTTP ${xhr.status}: ${xhr.statusText || 'Server Error'}`));
+      if (xhr.status >= 200 && xhr.status < 300 && data && data.success) {
+        if (onProgress) {
+          onProgress(100);
         }
-      } catch (err: any) {
-        reject(new Error(`Invalid response from upload server (${xhr.statusText || xhr.status})`));
+        resolve(data);
+      } else {
+        reject(
+          new Error(
+            data?.error || `Upload failed with HTTP ${xhr.status}: ${xhr.statusText || 'Server Error'}`
+          )
+        );
       }
     };
 
     xhr.onerror = () => {
-      reject(new Error('Network error during file upload. Please verify your connection.'));
+      reject(new Error('Network error connecting to upload endpoint. Please check your internet connection.'));
     };
 
     xhr.ontimeout = () => {

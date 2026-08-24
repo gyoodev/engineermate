@@ -59,9 +59,9 @@ const getI18nText = (val: any, lang: string): string => {
 };
 
 const uploadSchema = z.object({
-  title: z.string().min(5, 'Title must be at least 5 characters long.'),
+  title: z.string().min(2, 'Title must be at least 2 characters long.'),
   categoryId: z.string().min(1, 'Please select a category.'),
-  description: z.string().min(10, 'Description must be at least 10 characters long.'),
+  description: z.string().optional(),
 });
 
 const requestSchema = z.object({

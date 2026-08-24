@@ -32,16 +32,22 @@ export async function POST(req: NextRequest) {
     }
 
     const rawFileName = (file as any).name || 'upload_' + Date.now();
+    const mimeType = (file as any).type || 'application/octet-stream';
     const folderId = (formData.get('folderId') as string) || config?.gofileFolderId;
 
     // Convert blob to Buffer to ensure reliable streaming across Node/undici runtimes
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
-    const uploadResult = await uploadFileToGofile(buffer, rawFileName, {
-      ...(config || {}),
-      gofileFolderId: folderId,
-    });
+    const uploadResult = await uploadFileToGofile(
+      buffer,
+      rawFileName,
+      {
+        ...(config || {}),
+        gofileFolderId: folderId,
+      },
+      mimeType
+    );
 
     if (!uploadResult.success) {
       return NextResponse.json(
