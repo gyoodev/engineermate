@@ -16,22 +16,47 @@ export interface UploadResponse {
 export type UploadProgressCallback = (percent: number) => void;
 
 /**
- * Uploads a file from client to /api/upload with real-time percentage progress callback.
+ * Uploads a file directly to Gofile's upload fleet (bypassing Vercel 4.5MB serverless limits)
+ * with real-time percentage progress callback and proxy fallback.
  */
-export function uploadFileViaApi(
+export async function uploadFileViaApi(
   file: File,
   onProgress?: UploadProgressCallback,
-  folderId?: string
+  customFolderId?: string
 ): Promise<UploadResponse> {
+  // 1. Fetch active upload configuration & server endpoint from /api/upload
+  let params: { uploadUrl: string; token?: string; folderId?: string; server?: string } | null = null;
+  try {
+    const paramsRes = await fetch('/api/upload', { cache: 'no-store' });
+    if (paramsRes.ok) {
+      params = await paramsRes.json();
+    }
+  } catch (err) {
+    console.warn('[Upload] Could not fetch upload params, using default Gofile endpoint:', err);
+  }
+
+  const uploadUrl = params?.uploadUrl || 'https://upload.gofile.io/uploadfile';
+  const token = params?.token ? params.token.trim() : '';
+  const folderId = customFolderId?.trim() || (params?.folderId ? params.folderId.trim() : '');
+
+  // 2. Perform direct upload to Gofile using XMLHttpRequest with progress tracking
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     const formData = new FormData();
     formData.append('file', file, file.name);
+
+    if (token) {
+      formData.append('token', token);
+    }
     if (folderId) {
       formData.append('folderId', folderId);
     }
 
-    xhr.open('POST', '/api/upload', true);
+    xhr.open('POST', uploadUrl, true);
+
+    if (token) {
+      xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+    }
 
     if (xhr.upload && onProgress) {
       xhr.upload.onprogress = (event) => {
@@ -47,33 +72,77 @@ export function uploadFileViaApi(
       try {
         data = JSON.parse(xhr.responseText || '{}');
       } catch {
-        // Extract clean text if HTML/text error was returned
         const rawText = xhr.responseText || '';
         const cleanText = rawText.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim().slice(0, 150);
         reject(
           new Error(
-            cleanText || `Upload server returned HTTP ${xhr.status}: ${xhr.statusText || 'Unexpected response'}`
+            cleanText || `Gofile returned HTTP ${xhr.status}: ${xhr.statusText || 'Unexpected response'}`
           )
         );
         return;
       }
 
-      if (xhr.status >= 200 && xhr.status < 300 && data && data.success) {
+      if (xhr.status >= 200 && xhr.status < 300 && (data.status === 'ok' || data.success) && data.data) {
         if (onProgress) {
           onProgress(100);
         }
-        resolve(data);
+        const fileData = data.data;
+        resolve({
+          success: true,
+          file: {
+            downloadPage: fileData.downloadPage || `https://gofile.io/d/${fileData.code || fileData.fileId}`,
+            code: fileData.code || fileData.fileId || '',
+            fileId: fileData.fileId || fileData.id || fileData.code || '',
+            fileName: fileData.fileName || file.name,
+            parentFolder: fileData.parentFolder,
+            directLink: fileData.directLink,
+            md5: fileData.md5,
+          },
+          server: params?.server || 'upload',
+        });
       } else {
-        reject(
-          new Error(
-            data?.error || `Upload failed with HTTP ${xhr.status}: ${xhr.statusText || 'Server Error'}`
-          )
-        );
+        const err = data.status || data.error || `Upload failed with HTTP ${xhr.status}`;
+        reject(new Error(err));
       }
     };
 
     xhr.onerror = () => {
-      reject(new Error('Network error connecting to upload endpoint. Please check your internet connection.'));
+      // If direct client upload fails (e.g. adblocker), fallback to proxy /api/upload
+      console.warn('[Upload] Direct upload failed, attempting fallback to /api/upload proxy...');
+      const fallbackXhr = new XMLHttpRequest();
+      const fallbackFormData = new FormData();
+      fallbackFormData.append('file', file, file.name);
+      if (customFolderId) fallbackFormData.append('folderId', customFolderId);
+
+      fallbackXhr.open('POST', '/api/upload', true);
+      if (fallbackXhr.upload && onProgress) {
+        fallbackXhr.upload.onprogress = (event) => {
+          if (event.lengthComputable && event.total > 0) {
+            const percent = Math.min(99, Math.max(1, Math.round((event.loaded / event.total) * 100)));
+            onProgress(percent);
+          }
+        };
+      }
+
+      fallbackXhr.onload = () => {
+        try {
+          const fallbackData = JSON.parse(fallbackXhr.responseText || '{}');
+          if (fallbackXhr.status >= 200 && fallbackXhr.status < 300 && fallbackData.success) {
+            if (onProgress) onProgress(100);
+            resolve(fallbackData);
+          } else {
+            reject(new Error(fallbackData.error || `Upload failed (HTTP ${fallbackXhr.status})`));
+          }
+        } catch {
+          reject(new Error(`Upload failed: ${fallbackXhr.statusText || 'Server Error'}`));
+        }
+      };
+
+      fallbackXhr.onerror = () => {
+        reject(new Error('Network error during file upload. Please check your internet connection.'));
+      };
+
+      fallbackXhr.send(fallbackFormData);
     };
 
     xhr.ontimeout = () => {
