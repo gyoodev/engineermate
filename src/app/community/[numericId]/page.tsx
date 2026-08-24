@@ -44,8 +44,15 @@ import {
   ArrowLeft,
   Trash2,
   Lock,
-  LockOpen
+  LockOpen,
+  Paperclip,
+  UploadCloud,
+  FileText,
+  Download,
+  ExternalLink,
+  X,
 } from 'lucide-react';
+import { uploadFileViaApi } from '@/lib/upload-file';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -81,7 +88,7 @@ import { ReputationBadge } from '@/components/community/reputation-badge';
 import { RcaViewCard } from '@/components/community/rca-view-card';
 import { WorkInstructionExportDialog } from '@/components/community/work-instruction-export-dialog';
 import { IndustryBadgeList } from '@/components/community/industry-badge-chip';
-import { Code2, Calculator, FileText, GitBranch, Printer } from 'lucide-react';
+import { Code2, Calculator, GitBranch, Printer } from 'lucide-react';
 
 const ReportFormSchema = z.object({
   reason: z.string().min(1, 'Please select a reason.'),
@@ -341,8 +348,17 @@ function CommentItem({
           )}
         </div>
       </CardHeader>
-      <CardContent className="pt-0 text-sm leading-relaxed">
+      <CardContent className="pt-0 text-sm leading-relaxed space-y-2.5">
         <RichContentRenderer content={comment.content} />
+        {comment.attachedFile && (
+          <div className="pt-1">
+            <Button asChild size="sm" variant="outline" className="h-7 text-xs gap-1.5 border-blue-500/40 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 font-medium">
+              <a href={comment.attachedFile.url} target="_blank" rel="noopener noreferrer">
+                <Paperclip className="w-3.5 h-3.5" /> {comment.attachedFile.name} <ExternalLink className="w-2.5 h-2.5 ml-0.5" />
+              </a>
+            </Button>
+          </div>
+        )}
       </CardContent>
     </Card>
   );
@@ -516,6 +532,38 @@ export default function ThreadDetailPage() {
 
   const [newComment, setNewComment] = useState('');
   const [isPosting, setIsPosting] = useState(false);
+  const [commentFile, setCommentFile] = useState<{ name: string; url: string; fileId?: string; size?: number } | null>(null);
+  const [isUploadingCommentFile, setIsUploadingCommentFile] = useState(false);
+  const commentFileInputRef = React.useRef<HTMLInputElement>(null);
+
+  const handleCommentFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      setIsUploadingCommentFile(true);
+      try {
+        const res = await uploadFileViaApi(file);
+        setCommentFile({
+          name: res.file?.fileName || file.name,
+          url: res.file?.downloadPage || '',
+          fileId: res.file?.fileId || '',
+          size: file.size,
+        });
+        toast({
+          title: 'File Uploaded',
+          description: `Attached "${file.name}" via Gofile.io`,
+        });
+      } catch (err: any) {
+        toast({
+          variant: 'destructive',
+          title: 'File Upload Failed',
+          description: err.message || 'Could not upload file to Gofile.io',
+        });
+      } finally {
+        setIsUploadingCommentFile(false);
+        if (commentFileInputRef.current) commentFileInputRef.current.value = '';
+      }
+    }
+  };
 
   const handleToggleLock = async () => {
     if (!firestore || !liveThread || !canModerate) return;
@@ -566,7 +614,7 @@ export default function ThreadDetailPage() {
       return;
     }
 
-    if (!newComment.trim()) {
+    if (!newComment.trim() && !commentFile) {
       toast({ variant: 'destructive', title: 'Empty comment', description: 'Cannot post an empty comment.' });
       return;
     }
@@ -578,17 +626,23 @@ export default function ThreadDetailPage() {
 
       await runTransaction(firestore, async (transaction) => {
         const newCommentRef = doc(commentsCollection);
-        transaction.set(newCommentRef, {
-          content: newComment,
+        const commentData: any = {
+          content: newComment || (commentFile ? `[Attachment: ${commentFile.name}]` : ''),
           authorId: user.uid,
           threadId: liveThread.id,
           createdDate: serverTimestamp(),
-        });
+        };
 
+        if (commentFile) {
+          commentData.attachedFile = commentFile;
+        }
+
+        transaction.set(newCommentRef, commentData);
         transaction.update(threadRef, { commentCount: increment(1) });
       });
 
       setNewComment('');
+      setCommentFile(null);
       toast({ title: t('toast.successTitle'), description: t('toast.successDescription') });
     } catch (error: any) {
       toast({
@@ -911,6 +965,23 @@ export default function ThreadDetailPage() {
             markupImage={liveThread.markupImage}
           />
 
+          {liveThread.attachedFile && (
+            <div className="mt-4 p-3 rounded-xl border border-blue-500/30 bg-blue-500/5 flex items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2.5 overflow-hidden">
+                <FileText className="w-5 h-5 text-blue-500 flex-shrink-0" />
+                <div className="truncate">
+                  <p className="font-semibold text-foreground truncate">{liveThread.attachedFile.name}</p>
+                  <p className="text-[10px] text-muted-foreground">Technical Attachment via Gofile.io</p>
+                </div>
+              </div>
+              <Button asChild size="sm" variant="outline" className="h-8 text-xs gap-1.5 border-blue-500/40 hover:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex-shrink-0">
+                <a href={liveThread.attachedFile.url} target="_blank" rel="noopener noreferrer">
+                  <Download className="w-3.5 h-3.5" /> Download Document
+                </a>
+              </Button>
+            </div>
+          )}
+
           {liveThread.rcaData && (
             <RcaViewCard rcaData={liveThread.rcaData} />
           )}
@@ -987,6 +1058,23 @@ export default function ThreadDetailPage() {
                   <Sparkles className="w-4 h-4 text-primary" /> {t('thread.replyInsightTitle') || 'Share Engineering Insight / Reply'}
                 </CardTitle>
                 <div className="flex items-center gap-1.5">
+                  <input
+                    type="file"
+                    ref={commentFileInputRef}
+                    onChange={handleCommentFileUpload}
+                    className="hidden"
+                  />
+                  <Button
+                    type="button"
+                    variant={commentFile ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => commentFileInputRef.current?.click()}
+                    disabled={isUploadingCommentFile}
+                    className="h-6 px-2 text-[10px] gap-1"
+                  >
+                    {isUploadingCommentFile ? <Loader2 className="w-3 h-3 animate-spin" /> : <Paperclip className="w-3 h-3 text-blue-500" />}
+                    {isUploadingCommentFile ? 'Uploading...' : commentFile ? 'File Attached' : '+Attach File'}
+                  </Button>
                   <Button
                     type="button"
                     variant="outline"
@@ -1017,8 +1105,30 @@ export default function ThreadDetailPage() {
                 rows={4}
                 className="text-sm bg-card/60"
               />
+
+              {commentFile && (
+                <div className="flex items-center justify-between p-2 rounded-lg border border-blue-500/30 bg-blue-500/5 text-xs">
+                  <div className="flex items-center gap-2 overflow-hidden">
+                    <FileText className="w-4 h-4 text-blue-500 flex-shrink-0" />
+                    <div className="truncate">
+                      <span className="font-semibold text-foreground truncate block">{commentFile.name}</span>
+                      <span className="text-[10px] text-muted-foreground">Attached via Gofile.io</span>
+                    </div>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setCommentFile(null)}
+                    className="h-6 w-6 p-0 text-muted-foreground hover:text-destructive flex-shrink-0"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </Button>
+                </div>
+              )}
+
               <div className="flex justify-end">
-                <Button onClick={handlePostComment} disabled={isPosting} className="font-semibold gap-1.5">
+                <Button onClick={handlePostComment} disabled={isPosting || isUploadingCommentFile} className="font-semibold gap-1.5">
                   {isPosting ? <Loader2 className="animate-spin w-4 h-4" /> : <Send className="w-4 h-4" />}
                   {t('thread.postReply')}
                 </Button>

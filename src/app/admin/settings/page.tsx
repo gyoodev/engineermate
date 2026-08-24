@@ -32,6 +32,10 @@ import {
   Server,
   Lock,
   Tag,
+  UploadCloud,
+  HardDrive,
+  ExternalLink,
+  FolderUp,
 } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
@@ -68,6 +72,11 @@ const settingsSchema = z.object({
   smtpPass: z.string().optional(),
   smtpSenderName: z.string().default('EngineerMate Support'),
   smtpSenderEmail: z.string().email('Invalid email address').or(z.literal('')).optional(),
+  // Gofile.io File Upload Service
+  gofileEnabled: z.boolean().default(false),
+  gofileApiToken: z.string().optional(),
+  gofileFolderId: z.string().optional(),
+  gofileServer: z.string().default('auto'),
 });
 
 type SettingsFormValues = z.infer<typeof settingsSchema>;
@@ -81,9 +90,12 @@ export default function AdminSettingsPage() {
   const [loading, setLoading] = useState(false);
   const [showSecret, setShowSecret] = useState(false);
   const [showSmtpPass, setShowSmtpPass] = useState(false);
+  const [showGofileToken, setShowGofileToken] = useState(false);
   const [isTestingSmtp, setIsTestingSmtp] = useState(false);
   const [smtpTestResult, setSmtpTestResult] = useState<{ success: boolean; message: string } | null>(null);
   const [testEmailAddress, setTestEmailAddress] = useState('');
+  const [isTestingGofile, setIsTestingGofile] = useState(false);
+  const [gofileTestResult, setGofileTestResult] = useState<{ success: boolean; message: string; data?: any; latency?: string } | null>(null);
 
   const settingsRef = useMemoFirebase(
     () => (firestore ? doc(firestore, 'app_settings', 'general') : null),
@@ -127,6 +139,10 @@ export default function AdminSettingsPage() {
       smtpPass: '',
       smtpSenderName: 'EngineerMate Support',
       smtpSenderEmail: '',
+      gofileEnabled: false,
+      gofileApiToken: '',
+      gofileFolderId: '',
+      gofileServer: 'auto',
     },
   });
 
@@ -161,6 +177,10 @@ export default function AdminSettingsPage() {
         smtpPass: settings.smtpPass || '',
         smtpSenderName: settings.smtpSenderName || 'EngineerMate Support',
         smtpSenderEmail: settings.smtpSenderEmail || '',
+        gofileEnabled: !!settings.gofileEnabled,
+        gofileApiToken: settings.gofileApiToken || '',
+        gofileFolderId: settings.gofileFolderId || '',
+        gofileServer: settings.gofileServer || 'auto',
       });
 
       if (settings.adminEmail && !testEmailAddress) {
@@ -185,12 +205,55 @@ export default function AdminSettingsPage() {
       await setDoc(settingsRef, sanitizedValues, { merge: true });
       toast({
         title: t('settings.toast.successTitle') || 'Settings Saved',
-        description: t('settings.toast.successDescription') || 'Platform, PayPal, and Mailer configuration updated successfully.',
+        description: t('settings.toast.successDescription') || 'Platform, PayPal, Mailer, and File Upload configuration updated successfully.',
       });
     } catch (error: any) {
       toast({ variant: 'destructive', title: 'Error', description: error.message });
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleTestGofile = async () => {
+    const currentValues = form.getValues();
+    setIsTestingGofile(true);
+    setGofileTestResult(null);
+
+    try {
+      const res = await fetch('/api/admin/test-gofile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          configOverride: {
+            gofileEnabled: Boolean(currentValues.gofileEnabled),
+            gofileApiToken: (currentValues.gofileApiToken || '').trim(),
+            gofileFolderId: (currentValues.gofileFolderId || '').trim(),
+            gofileServer: (currentValues.gofileServer || 'auto').trim(),
+          },
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setGofileTestResult({
+          success: false,
+          message: data.error || 'Failed to connect or upload test file to Gofile.io',
+        });
+      } else {
+        setGofileTestResult({
+          success: true,
+          message: data.message || `Connected to server ${data.server} (${data.latency})`,
+          data: data.data,
+          latency: data.latency,
+        });
+      }
+    } catch (err: any) {
+      setGofileTestResult({
+        success: false,
+        message: err.message || 'Network error communicating with Gofile test endpoint.',
+      });
+    } finally {
+      setIsTestingGofile(false);
     }
   };
 
@@ -644,7 +707,209 @@ export default function AdminSettingsPage() {
 
             <Separator />
 
-            {/* 3. PayPal Gateway Configuration */}
+            {/* 3. File Upload Service (Gofile.io API) */}
+            <div className="space-y-3.5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono flex items-center gap-1.5">
+                    <UploadCloud className="w-4 h-4 text-primary" /> {t('settings.gofile.title') || 'File Upload Service (Gofile.io API)'}
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    {t('settings.gofile.description') || 'Configure Gofile.io cloud storage API to handle attachments, PDF schematics, and file uploads across the platform.'}
+                  </p>
+                </div>
+                <Badge variant="outline" className="text-[11px] font-mono gap-1 border-primary/30 text-primary">
+                  <Globe className="w-3 h-3" /> Gofile.io API
+                </Badge>
+              </div>
+
+              <div className="p-4 rounded-xl border glass-panel space-y-4">
+                {/* Enable Service Toggle */}
+                <FormField
+                  control={form.control}
+                  name="gofileEnabled"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 bg-card/60">
+                      <div className="space-y-0.5 pr-2">
+                        <FormLabel className="text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer">
+                          <HardDrive className="h-4 w-4 text-primary" />
+                          {t('settings.gofile.enableService') || 'Enable Gofile.io Uploads'}
+                        </FormLabel>
+                        <FormDescription className="text-[11px]">
+                          {t('settings.gofile.enableServiceDesc') || 'Allow users and administrators to upload technical files and attachments via Gofile API.'}
+                        </FormDescription>
+                      </div>
+                      <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} /></FormControl>
+                    </FormItem>
+                  )}
+                />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {/* Gofile API Token */}
+                  <FormField
+                    control={form.control}
+                    name="gofileApiToken"
+                    render={({ field }) => (
+                      <FormItem>
+                        <div className="flex items-center justify-between">
+                          <FormLabel className="text-xs flex items-center gap-1">
+                            <Lock className="w-3 h-3 text-muted-foreground" />
+                            {t('settings.gofile.apiToken') || 'Gofile Account API Token'}
+                          </FormLabel>
+                          <div className="flex items-center gap-2">
+                            <a
+                              href="https://gofile.io/myProfile"
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-[10px] text-primary hover:underline flex items-center gap-0.5"
+                            >
+                              Get Token <ExternalLink className="w-2.5 h-2.5" />
+                            </a>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              className="h-5 px-1 text-[10px] text-muted-foreground"
+                              onClick={() => setShowGofileToken(!showGofileToken)}
+                            >
+                              {showGofileToken ? <EyeOff className="w-3 h-3 mr-1" /> : <Eye className="w-3 h-3 mr-1" />}
+                              {showGofileToken ? 'Hide' : 'Show'}
+                            </Button>
+                          </div>
+                        </div>
+                        <FormControl>
+                          <Input
+                            type={showGofileToken ? 'text' : 'password'}
+                            placeholder="Paste your Gofile account API token"
+                            className="h-9 text-xs font-mono"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormDescription className="text-[10px]">
+                          {t('settings.gofile.apiTokenHelp') || 'Optional for guest uploads. Adding your token keeps files in your account.'}
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* Destination Folder ID */}
+                  <FormField
+                    control={form.control}
+                    name="gofileFolderId"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs flex items-center gap-1">
+                          <FolderUp className="w-3 h-3 text-muted-foreground" />
+                          {t('settings.gofile.folderId') || 'Root / Destination Folder ID'}
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="e.g. 5b8d91c2-3e4a-..."
+                            className="h-9 text-xs font-mono"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormDescription className="text-[10px]">
+                          {t('settings.gofile.folderIdHelp') || 'Optional folder UUID where uploaded files will be stored.'}
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Upload Server Preference */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <FormField
+                    control={form.control}
+                    name="gofileServer"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs">{t('settings.gofile.server') || 'Preferred Upload Server / Region'}</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value || 'auto'}>
+                          <FormControl>
+                            <SelectTrigger className="h-9 text-xs font-mono">
+                              <SelectValue placeholder="Select region" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent className="text-xs font-mono">
+                            <SelectItem value="auto">{t('settings.gofile.serverAuto') || 'Auto (Fastest available upload fleet)'}</SelectItem>
+                            <SelectItem value="upload-eu-par.gofile.io">{t('settings.gofile.serverEu') || 'Europe (Paris - upload-eu-par.gofile.io)'}</SelectItem>
+                            <SelectItem value="upload-na-nyc.gofile.io">{t('settings.gofile.serverNa') || 'North America (NYC - upload-na-nyc.gofile.io)'}</SelectItem>
+                            <SelectItem value="upload-ap-sgp.gofile.io">{t('settings.gofile.serverAp') || 'Asia Pacific (Singapore - upload-ap-sgp.gofile.io)'}</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Test Connection Card */}
+                <div className="pt-3 border-t border-border/50">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="space-y-0.5">
+                      <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                        <Server className="w-3.5 h-3.5 text-primary" /> {t('settings.gofile.testTitle') || 'Test Gofile API Connectivity'}
+                      </span>
+                      <p className="text-[11px] text-muted-foreground">
+                        {t('settings.gofile.testDesc') || 'Upload a diagnostic sample to verify server endpoint handshake and token authentication.'}
+                      </p>
+                    </div>
+
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={handleTestGofile}
+                      disabled={isTestingGofile}
+                      className="h-8 text-xs font-semibold gap-1.5 flex-shrink-0"
+                    >
+                      {isTestingGofile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <UploadCloud className="w-3.5 h-3.5 text-primary" />}
+                      {isTestingGofile ? (t('settings.gofile.testing') || 'Testing...') : (t('settings.gofile.testButton') || 'Test Gofile Upload')}
+                    </Button>
+                  </div>
+
+                  {gofileTestResult && (
+                    <div
+                      className={`mt-2.5 p-3 rounded-lg text-xs flex items-start gap-2.5 border ${
+                        gofileTestResult.success
+                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
+                          : 'bg-destructive/10 border-destructive/30 text-destructive'
+                      }`}
+                    >
+                      {gofileTestResult.success ? (
+                        <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 text-emerald-500" />
+                      ) : (
+                        <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                      )}
+                      <div className="space-y-1 w-full">
+                        <p className="font-semibold">{gofileTestResult.success ? 'Gofile API Test Passed' : 'Gofile Test Failed'}</p>
+                        <p className="text-[11px] leading-tight font-mono">{gofileTestResult.message}</p>
+                        {gofileTestResult.data?.downloadPage && (
+                          <div className="pt-1 flex items-center gap-2">
+                            <span className="text-[10px] text-muted-foreground">Test File Link:</span>
+                            <a
+                              href={gofileTestResult.data.downloadPage}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-[11px] text-primary hover:underline font-mono inline-flex items-center gap-1"
+                            >
+                              {gofileTestResult.data.downloadPage} <ExternalLink className="w-3 h-3" />
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* 4. PayPal Gateway Configuration */}
             <div className="space-y-3.5">
               <div className="flex items-center justify-between">
                 <div>

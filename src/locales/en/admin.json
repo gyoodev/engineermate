@@ -282,6 +282,27 @@
             "testFailedTitle": "SMTP Test Failed",
             "missingCredsTitle": "Missing SMTP Credentials",
             "missingCredsDesc": "Please fill in Host, Username, and Password before testing."
+        },
+        "gofile": {
+            "title": "File Upload Service (Gofile.io API)",
+            "description": "Configure Gofile.io cloud storage API to handle attachments, PDF schematics, and file uploads across the platform.",
+            "enableService": "Enable Gofile.io Uploads",
+            "enableServiceDesc": "Allow users and administrators to upload technical files and attachments via Gofile API.",
+            "apiToken": "Gofile Account API Token",
+            "apiTokenPlaceholder": "Paste your Gofile account API token (optional for guest mode)",
+            "apiTokenHelp": "Get your API token from your Gofile account profile at gofile.io/myProfile.",
+            "folderId": "Root / Destination Folder ID",
+            "folderIdPlaceholder": "e.g., 5b8d91c2-3e4a-...",
+            "folderIdHelp": "Optional folder UUID where uploaded files will be stored in your account.",
+            "server": "Preferred Upload Server / Region",
+            "serverAuto": "Auto (Fastest available upload fleet)",
+            "serverEu": "Europe (Paris - upload-eu-par.gofile.io)",
+            "serverNa": "North America (NYC - upload-na-nyc.gofile.io)",
+            "serverAp": "Asia Pacific (Singapore - upload-ap-sgp.gofile.io)",
+            "testTitle": "Test Gofile API Connectivity",
+            "testDesc": "Upload a diagnostic sample to verify server endpoint handshake and token authentication.",
+            "testButton": "Test Gofile Upload",
+            "testing": "Testing Connection..."
         }
     },
     "tools": {

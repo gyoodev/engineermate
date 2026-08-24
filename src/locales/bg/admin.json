@@ -282,6 +282,27 @@
             "testFailedTitle": "Грешка при SMTP тест",
             "missingCredsTitle": "Липсват SMTP данни",
             "missingCredsDesc": "Моля, попълнете хост, потребителско име и парола преди тест."
+        },
+        "gofile": {
+            "title": "Услуга за качване на файлове (Gofile.io API)",
+            "description": "Конфигурирайте Gofile.io облачно хранилище за качване на прикачени файлове, PDF схеми и техническа документация.",
+            "enableService": "Активиране на Gofile.io качвания",
+            "enableServiceDesc": "Разрешава на потребители и администратори да качват файлове чрез Gofile API.",
+            "apiToken": "Gofile Account API Token",
+            "apiTokenPlaceholder": "Поставете вашия API токен от Gofile (по избор за гост режим)",
+            "apiTokenHelp": "Вземете вашия API токен от профила си в gofile.io/myProfile.",
+            "folderId": "ID на целева папка (Folder ID)",
+            "folderIdPlaceholder": "напр. 5b8d91c2-3e4a-...",
+            "folderIdHelp": "UUID на папката в акаунта ви, където да се записват файловете.",
+            "server": "Предпочитан сървър / регион",
+            "serverAuto": "Автоматично (Най-бърз наличен сървър)",
+            "serverEu": "Европа (Париж - upload-eu-par.gofile.io)",
+            "serverNa": "Северна Америка (Ню Йорк - upload-na-nyc.gofile.io)",
+            "serverAp": "Азия (Сингапур - upload-ap-sgp.gofile.io)",
+            "testTitle": "Тестване на връзката с Gofile API",
+            "testDesc": "Качете тестов файл за проверка на сървъра и токена за автентикация.",
+            "testButton": "Тествай Gofile качване",
+            "testing": "Тестване..."
         }
     },
     "tools": {

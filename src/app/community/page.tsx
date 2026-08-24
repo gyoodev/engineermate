@@ -41,8 +41,16 @@ import {
   Image as ImageIcon,
   Check,
   Lock,
-  LockOpen
+  LockOpen,
+  Paperclip,
+  UploadCloud,
+  FileText,
+  X,
+  ExternalLink,
 } from 'lucide-react';
+import { uploadFileViaApi } from '@/lib/upload-file';
+
+// (rest of file imports follow...)
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -98,6 +106,9 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
   const [hasPoll, setHasPoll] = useState(false);
   const [pollQuestion, setPollQuestion] = useState('');
   const [pollOptions, setPollOptions] = useState<string[]>(['', '']);
+  const [attachedFile, setAttachedFile] = useState<{ name: string; url: string; fileId?: string; size?: number } | null>(null);
+  const [isUploadingFile, setIsUploadingFile] = useState(false);
+  const communityFileInputRef = React.useRef<HTMLInputElement>(null);
   const { user } = useUser();
   const { isAdmin, isModerator } = useUserRole();
   const firestore = useFirestore();
@@ -127,6 +138,35 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
     },
   });
 
+  const handleCommunityFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      setIsUploadingFile(true);
+      try {
+        const res = await uploadFileViaApi(file);
+        setAttachedFile({
+          name: res.file?.fileName || file.name,
+          url: res.file?.downloadPage || '',
+          fileId: res.file?.fileId || '',
+          size: file.size,
+        });
+        toast({
+          title: 'File Uploaded to Gofile',
+          description: `Attached "${file.name}" to discussion.`,
+        });
+      } catch (err: any) {
+        toast({
+          variant: 'destructive',
+          title: 'File Upload Failed',
+          description: err.message || 'Could not upload file via Gofile.io',
+        });
+      } finally {
+        setIsUploadingFile(false);
+        if (communityFileInputRef.current) communityFileInputRef.current.value = '';
+      }
+    }
+  };
+
   const selectedCategoryId = form.watch('categoryId');
   const selectedCategory = categories?.find((c) => c.id === selectedCategoryId);
   const parentCategoryOfSelected = selectedCategory?.parentId
@@ -139,33 +179,26 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
     const main: any[] = [];
     const subByParent = new Map<string, any[]>();
     categories.forEach((cat) => {
-      if (cat.parentId) {
-        const parentSubs = subByParent.get(cat.parentId) || [];
-        parentSubs.push(cat);
-        subByParent.set(cat.parentId, parentSubs);
-      } else {
+      if (!cat.parentId || cat.parentId === 'none' || cat.parentId === null) {
         main.push(cat);
+      } else {
+        const existing = subByParent.get(cat.parentId) || [];
+        existing.push(cat);
+        subByParent.set(cat.parentId, existing);
       }
     });
     return { mainCategories: main, subCategoriesByParent: subByParent };
   }, [categories]);
 
-  const insertCodeSnippet = (lang: string) => {
+  const insertCodeSnippet = (language: 'scl' | 'ladder' | 'structuredText') => {
     const current = form.getValues('content') || '';
-    let template = '';
-    if (lang === 'scl') {
-      template = `\n\`\`\`scl\n// Siemens SCL Routine\nIF #StartCondition AND NOT #FaultTrip THEN\n    #MotorRun := TRUE;\n    #TimerPreset := T#5S;\nEND_IF;\n\`\`\`\n`;
-    } else if (lang === 'st') {
-      template = `\n\`\`\`st\n// Rockwell Structured Text Routine\nCASE Step OF\n    1: (* Initial Homed State *)\n       Axis.MoveAbsolute(Position := 0.0);\n    2: (* Process Feed Execution *)\n       Axis.MoveVelocity(Speed := 150.0);\nEND_CASE;\n\`\`\`\n`;
-    } else if (lang === 'python') {
-      template = `\n\`\`\`python\n# Modbus-TCP Polling Script\nfrom pyModbusTCP.client import ModbusClient\nclient = ModbusClient(host="192.168.1.10", port=502)\nregs = client.read_holding_registers(40001, 10)\nprint("Drive Telemetry:", regs)\n\`\`\`\n`;
-    }
-    form.setValue('content', current + template);
+    const snippet = `\n\`\`\`scl\n// Siemens SCL Diagnostic Block\nFUNCTION_BLOCK "DiagnosticControl"\nVAR_INPUT\n    #EnableMotor : Bool;\nEND_VAR\n\`\`\`\n`;
+    form.setValue('content', current + snippet);
   };
 
-  const insertCalculatorTag = (calcType: string) => {
+  const insertCalculatorTag = (calcId: string) => {
     const current = form.getValues('content') || '';
-    form.setValue('content', current + `\n[calc:${calcType}]\n`);
+    form.setValue('content', current + `\n[calc:${calcId}]\n`);
   };
 
   async function onSubmit(values: z.infer<typeof newThreadSchema>) {
@@ -177,23 +210,25 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
       });
       return;
     }
+    if (!firestore) return;
 
     if (isSelectedCategoryLocked && !canModerate) {
       toast({
         variant: 'destructive',
-        title: 'Category is Locked',
-        description: 'This category is locked. Only administrators and moderators can publish discussions here.',
+        title: t('form.categoryLockedTitle') || 'Category is Locked',
+        description: t('form.categoryLockedDescription') || 'This category is locked. Only moderators and administrators can publish new discussions here.',
       });
       return;
     }
 
     setLoading(true);
     try {
+      const numericId = Date.now();
       const threadsCollection = collection(firestore, 'community_threads');
-      const filteredPollOptions = pollOptions.filter((opt) => opt.trim().length > 0);
+      const filteredPollOptions = pollOptions.map((opt) => opt.trim()).filter((opt) => opt.length > 0);
 
       const newThread: any = {
-        numericId: Date.now(),
+        numericId,
         title: values.title,
         content: values.content,
         categoryId: values.categoryId,
@@ -206,13 +241,9 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
         isSolved: false,
       };
 
-      if (markupImage) {
-        newThread.markupImage = markupImage;
-      }
-
-      if (rcaData) {
-        newThread.rcaData = rcaData;
-      }
+      if (markupImage) newThread.markupImage = markupImage;
+      if (rcaData) newThread.rcaData = rcaData;
+      if (attachedFile) newThread.attachedFile = attachedFile;
 
       if (hasPoll && pollQuestion.trim() && filteredPollOptions.length >= 2) {
         newThread.poll = {
@@ -230,6 +261,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
       form.reset();
       setMarkupImage(null);
       setRcaData(null);
+      setAttachedFile(null);
       setHasPoll(false);
       setPollQuestion('');
       setPollOptions(['', '']);
@@ -271,31 +303,29 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder={t('form.categoryPlaceholder')} />
+                        <SelectValue placeholder={t('form.selectCategory')} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {mainCategories.map((mainCat) => (
-                        <React.Fragment key={mainCat.id}>
-                          {subCategoriesByParent.has(mainCat.id) && (
-                            <div key={mainCat.id}>
-                              <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center justify-between">
-                                <span>{mainCat.name}</span>
-                                {mainCat.isLocked && <span className="text-[10px] text-amber-500 font-mono">🔒</span>}
-                              </div>
-                              {subCategoriesByParent.get(mainCat.id)?.map((subCat: any) => {
-                                const isSubLocked = Boolean(subCat.isLocked || mainCat.isLocked);
-                                return (
-                                  <SelectItem key={subCat.id} value={subCat.id} className="pl-6 flex items-center justify-between">
-                                    <span>{subCat.name}</span>
-                                    {isSubLocked && <span className="text-[10px] text-amber-500 font-mono ml-2">🔒 [Staff Only]</span>}
-                                  </SelectItem>
-                                );
-                              })}
-                            </div>
-                          )}
-                        </React.Fragment>
-                      ))}
+                      {mainCategories.map((mainCat) => {
+                        const subCats = subCategoriesByParent.get(mainCat.id) || [];
+                        const isMainLocked = Boolean(mainCat.isLocked);
+                        return (
+                          <React.Fragment key={mainCat.id}>
+                            <SelectItem value={mainCat.id} className="font-semibold text-primary">
+                              {mainCat.name} {isMainLocked ? '🔒 [Staff Only]' : ''}
+                            </SelectItem>
+                            {subCats.map((subCat: any) => {
+                              const isSubLocked = Boolean(subCat.isLocked || isMainLocked);
+                              return (
+                                <SelectItem key={subCat.id} value={subCat.id} className="pl-6 text-xs text-muted-foreground">
+                                  ↳ {subCat.name} {isSubLocked ? '🔒 [Staff Only]' : ''}
+                                </SelectItem>
+                              );
+                            })}
+                          </React.Fragment>
+                        );
+                      })}
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -308,20 +338,21 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
               name="tag"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('form.tag') || 'Topic Tag'}</FormLabel>
+                  <FormLabel>{t('form.tag')}</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value || 'General'}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder={t('form.tagPlaceholder') || 'Select topic tag'} />
+                        <SelectValue placeholder="Tag" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="General">General Discussion</SelectItem>
-                      <SelectItem value="Troubleshooting">Troubleshooting</SelectItem>
-                      <SelectItem value="Electrical">Electrical & Power</SelectItem>
-                      <SelectItem value="PLC-Automation">PLC & Automation</SelectItem>
-                      <SelectItem value="Mechanical">Mechanical & Pumps</SelectItem>
-                      <SelectItem value="Maintenance">Predictive Maintenance</SelectItem>
+                      <SelectItem value="PLC">#PLC</SelectItem>
+                      <SelectItem value="SCADA">#SCADA</SelectItem>
+                      <SelectItem value="VFD">#VFD</SelectItem>
+                      <SelectItem value="Motors">#Motors</SelectItem>
+                      <SelectItem value="Hydraulics">#Hydraulics</SelectItem>
+                      <SelectItem value="Sensors">#Sensors</SelectItem>
+                      <SelectItem value="General">#General</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -330,36 +361,39 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
             />
           </div>
 
-          {isSelectedCategoryLocked && (
-            <div
-              className={cn(
-                'p-3 rounded-xl border text-xs flex items-start gap-2.5',
-                canModerate
-                  ? 'bg-amber-500/10 border-amber-500/30 text-amber-900 dark:text-amber-300'
-                  : 'bg-destructive/10 border-destructive/30 text-destructive dark:text-red-400'
-              )}
-            >
-              <Lock className="w-4 h-4 mt-0.5 flex-shrink-0" />
+          {isSelectedCategoryLocked && !canModerate && (
+            <div className="p-3 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs flex items-start gap-2.5 text-amber-700 dark:text-amber-300">
+              <Lock className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
               <div>
-                <p className="font-semibold">
-                  {canModerate
-                    ? 'Staff Override: Category is Locked'
-                    : 'Category is Locked by Moderators'}
-                </p>
+                <p className="font-semibold">Selected Category is Locked</p>
                 <p className="text-[11px] opacity-90 mt-0.5">
-                  {canModerate
-                    ? 'This category is locked for regular community members, but you are authorized to publish as Staff.'
-                    : 'Creating new discussions in this category is currently restricted to Administrators and Moderators.'}
+                  Creating new discussions in this category is currently restricted to Administrators and Moderators.
                 </p>
               </div>
             </div>
           )}
 
-          {/* Quick Engineering Tools Ribbon */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <FormLabel>{t('form.content')}</FormLabel>
               <div className="flex items-center gap-1 flex-wrap">
+                <input
+                  type="file"
+                  ref={communityFileInputRef}
+                  onChange={handleCommunityFileUpload}
+                  className="hidden"
+                />
+                <Button
+                  type="button"
+                  variant={attachedFile ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => communityFileInputRef.current?.click()}
+                  disabled={isUploadingFile}
+                  className="h-6 px-2 text-[10px] gap-1"
+                >
+                  {isUploadingFile ? <Loader2 className="w-3 h-3 animate-spin" /> : <Paperclip className="w-3 h-3 text-blue-500" />}
+                  {isUploadingFile ? 'Uploading...' : attachedFile ? 'File Attached' : '+Attach File'}
+                </Button>
                 <Button
                   type="button"
                   variant="outline"
@@ -367,7 +401,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                   onClick={() => insertCodeSnippet('scl')}
                   className="h-6 px-2 text-[10px] font-mono gap-1"
                 >
-                  <Code2 className="w-3 h-3 text-teal-500" /> {t('form.addCodeSnippet') || '+PLC SCL'}
+                  <Code2 className="w-3 h-3 text-teal-500" /> +PLC SCL
                 </Button>
                 <Button
                   type="button"
@@ -376,7 +410,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                   onClick={() => setOpenMarkupDialog(true)}
                   className="h-6 px-2 text-[10px] gap-1"
                 >
-                  <PenTool className="w-3 h-3 text-red-500" /> {t('form.addSchematic') || '+Schematic'}
+                  <PenTool className="w-3 h-3 text-red-500" /> +Schematic
                 </Button>
                 <Button
                   type="button"
@@ -385,7 +419,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                   onClick={() => insertCalculatorTag('ohms-law')}
                   className="h-6 px-2 text-[10px] gap-1"
                 >
-                  <Calculator className="w-3 h-3 text-primary" /> {t('form.addCalculator') || '+Solver'}
+                  <Calculator className="w-3 h-3 text-primary" /> +Solver
                 </Button>
                 <Button
                   type="button"
@@ -394,7 +428,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                   onClick={() => setHasPoll(!hasPoll)}
                   className="h-6 px-2 text-[10px] gap-1"
                 >
-                  <BarChart3 className="w-3 h-3 text-purple-500" /> {t('form.addPoll') || '+Poll'}
+                  <BarChart3 className="w-3 h-3 text-purple-500" /> +Poll
                 </Button>
                 <Button
                   type="button"
@@ -415,7 +449,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                 <FormItem>
                   <FormControl>
                     <Textarea
-                      placeholder={t('form.contentPlaceholder') || 'Describe your technical question, telemetry values, or maintenance scenario...'}
+                      placeholder={t('form.contentPlaceholder') || 'Describe your technical question...'}
                       rows={6}
                       {...field}
                     />
@@ -426,7 +460,27 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
             />
           </div>
 
-          {/* Attached Markup Thumbnail */}
+          {attachedFile && (
+            <div className="flex items-center justify-between p-2.5 rounded-lg border border-blue-500/30 bg-blue-500/5 text-xs">
+              <div className="flex items-center gap-2 overflow-hidden">
+                <FileText className="w-4 h-4 text-blue-500 flex-shrink-0" />
+                <div className="truncate">
+                  <span className="font-semibold text-foreground truncate block">{attachedFile.name}</span>
+                  <span className="text-[10px] text-muted-foreground">Hosted via Gofile.io</span>
+                </div>
+              </div>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setAttachedFile(null)}
+                className="h-6 px-2 text-xs text-destructive hover:bg-destructive/10 flex-shrink-0"
+              >
+                Remove
+              </Button>
+            </div>
+          )}
+
           {markupImage && (
             <div className="flex items-center justify-between p-2.5 rounded-lg border border-primary/30 bg-primary/5 text-xs">
               <div className="flex items-center gap-2">
@@ -445,7 +499,6 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
             </div>
           )}
 
-          {/* Attached RCA Banner */}
           {rcaData && (
             <div className="flex items-center justify-between p-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs">
               <div className="flex items-center gap-2">
@@ -628,6 +681,11 @@ function ThreadListItem({
                 {thread.rcaData && (
                   <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[10px] font-semibold flex items-center gap-1">
                     <GitBranch className="w-3 h-3" /> RCA 5-Why
+                  </Badge>
+                )}
+                {thread.attachedFile && (
+                  <Badge variant="outline" className="bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/30 text-[10px] font-semibold flex items-center gap-1">
+                    <Paperclip className="w-3 h-3" /> Attachment
                   </Badge>
                 )}
                 {thread.likeCount >= 5 && (
