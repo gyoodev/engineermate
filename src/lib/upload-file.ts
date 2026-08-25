@@ -1,5 +1,3 @@
-import { sanitizeGofileFolderId } from './gofile';
-
 export interface UploadResponse {
   success: boolean;
   file?: {
@@ -16,6 +14,18 @@ export interface UploadResponse {
 }
 
 export type UploadProgressCallback = (percent: number) => void;
+
+/**
+ * Client-safe helper to sanitize Gofile folder ID input
+ */
+function sanitizeFolderId(folderId?: string): string {
+  if (!folderId) return '';
+  let clean = folderId.trim();
+  clean = clean.replace(/^https?:\/\/(www\.)?gofile\.io\/(d|contents|f)\//i, '');
+  clean = clean.replace(/^(\/d\/|\/contents\/|\/f\/)/i, '');
+  clean = clean.replace(/\/+$/, '');
+  return clean.trim();
+}
 
 /**
  * Uploads a file directly to Gofile's upload fleet (bypassing Vercel 4.5MB serverless limits)
@@ -40,7 +50,7 @@ export async function uploadFileViaApi(
   const uploadUrl = params?.uploadUrl || 'https://upload.gofile.io/uploadfile';
   const token = params?.token ? params.token.trim() : '';
   const rawFolderId = customFolderId?.trim() || (params?.folderId ? params.folderId.trim() : '');
-  const folderId = sanitizeGofileFolderId(rawFolderId);
+  const folderId = sanitizeFolderId(rawFolderId);
 
   // 2. Perform direct upload to Gofile using XMLHttpRequest with progress tracking
   return new Promise((resolve, reject) => {
