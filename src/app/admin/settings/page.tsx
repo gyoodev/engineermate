@@ -801,17 +801,29 @@ export default function AdminSettingsPage() {
                       <FormItem>
                         <FormLabel className="text-xs flex items-center gap-1">
                           <FolderUp className="w-3 h-3 text-muted-foreground" />
-                          {t('settings.gofile.folderId') || 'Root / Destination Folder ID'}
+                          {t('settings.gofile.folderId') || 'Destination Folder ID / Link'}
                         </FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="e.g. 5b8d91c2-3e4a-..."
+                            placeholder="e.g. 5b8d91c2-3e4a-... or folder URL"
                             className="h-9 text-xs font-mono"
                             {...field}
+                            onBlur={(e) => {
+                              const val = e.target.value.trim();
+                              const cleaned = val
+                                .replace(/^https?:\/\/(www\.)?gofile\.io\/(d|contents|f)\//i, '')
+                                .replace(/^(\/d\/|\/contents\/|\/f\/)/i, '')
+                                .replace(/\/+$/, '')
+                                .trim();
+                              if (cleaned !== val) {
+                                form.setValue('gofileFolderId', cleaned);
+                              }
+                              field.onBlur();
+                            }}
                           />
                         </FormControl>
                         <FormDescription className="text-[10px]">
-                          {t('settings.gofile.folderIdHelp') || 'Optional folder UUID where uploaded files will be stored.'}
+                          {t('settings.gofile.folderIdHelp') || 'Folder UUID or link. Note: Gofile requires your Account API Token to target specific folders.'}
                         </FormDescription>
                         <FormMessage />
                       </FormItem>

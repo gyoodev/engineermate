@@ -24,6 +24,19 @@ export interface GofileUploadResult {
 }
 
 /**
+ * Sanitizes Gofile folder ID input by extracting the raw folder ID / UUID
+ * even if the user pasted a full URL (e.g. https://gofile.io/d/abc-123 or https://gofile.io/contents/abc-123)
+ */
+export function sanitizeGofileFolderId(folderId?: string): string {
+  if (!folderId) return '';
+  let clean = folderId.trim();
+  clean = clean.replace(/^https?:\/\/(www\.)?gofile\.io\/(d|contents|f)\//i, '');
+  clean = clean.replace(/^(\/d\/|\/contents\/|\/f\/)/i, '');
+  clean = clean.replace(/\/+$/, '');
+  return clean.trim();
+}
+
+/**
  * Loads Gofile configuration from Firestore (app_settings/general) with fallback to env
  */
 export async function getGofileConfig(): Promise<GofileConfig | null> {
@@ -31,9 +44,9 @@ export async function getGofileConfig(): Promise<GofileConfig | null> {
     if (!adminDb) {
       return {
         gofileEnabled: true,
-        gofileApiToken: process.env.GOFILE_API_TOKEN || '',
-        gofileFolderId: process.env.GOFILE_FOLDER_ID || '',
-        gofileServer: process.env.GOFILE_SERVER || 'auto',
+        gofileApiToken: (process.env.GOFILE_API_TOKEN || '').trim(),
+        gofileFolderId: sanitizeGofileFolderId(process.env.GOFILE_FOLDER_ID || ''),
+        gofileServer: (process.env.GOFILE_SERVER || 'auto').trim(),
       };
     }
 
@@ -41,9 +54,9 @@ export async function getGofileConfig(): Promise<GofileConfig | null> {
     if (!settingsDoc.exists) {
       return {
         gofileEnabled: true,
-        gofileApiToken: process.env.GOFILE_API_TOKEN || '',
-        gofileFolderId: process.env.GOFILE_FOLDER_ID || '',
-        gofileServer: process.env.GOFILE_SERVER || 'auto',
+        gofileApiToken: (process.env.GOFILE_API_TOKEN || '').trim(),
+        gofileFolderId: sanitizeGofileFolderId(process.env.GOFILE_FOLDER_ID || ''),
+        gofileServer: (process.env.GOFILE_SERVER || 'auto').trim(),
       };
     }
 
@@ -52,16 +65,16 @@ export async function getGofileConfig(): Promise<GofileConfig | null> {
     return {
       gofileEnabled: data.gofileEnabled !== undefined ? Boolean(data.gofileEnabled) : true,
       gofileApiToken: (data.gofileApiToken || process.env.GOFILE_API_TOKEN || '').trim(),
-      gofileFolderId: (data.gofileFolderId || process.env.GOFILE_FOLDER_ID || '').trim(),
+      gofileFolderId: sanitizeGofileFolderId(data.gofileFolderId || process.env.GOFILE_FOLDER_ID || ''),
       gofileServer: (data.gofileServer || process.env.GOFILE_SERVER || 'auto').trim(),
     };
   } catch (error) {
     console.error('[Gofile] Failed to load config from Firestore:', error);
     return {
       gofileEnabled: true,
-      gofileApiToken: process.env.GOFILE_API_TOKEN || '',
-      gofileFolderId: process.env.GOFILE_FOLDER_ID || '',
-      gofileServer: process.env.GOFILE_SERVER || 'auto',
+      gofileApiToken: (process.env.GOFILE_API_TOKEN || '').trim(),
+      gofileFolderId: sanitizeGofileFolderId(process.env.GOFILE_FOLDER_ID || ''),
+      gofileServer: (process.env.GOFILE_SERVER || 'auto').trim(),
     };
   }
 }
@@ -151,8 +164,9 @@ export async function uploadFileToGofile(
       formData.append('token', activeConfig.gofileApiToken.trim());
     }
 
-    if (activeConfig.gofileFolderId && activeConfig.gofileFolderId.trim() !== '') {
-      formData.append('folderId', activeConfig.gofileFolderId.trim());
+    const cleanFolderId = sanitizeGofileFolderId(activeConfig.gofileFolderId);
+    if (cleanFolderId) {
+      formData.append('folderId', cleanFolderId);
     }
 
     // Build correct upload URL

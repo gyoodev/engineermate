@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getGofileConfig, getBestGofileServer, uploadFileToGofile } from '@/lib/gofile';
+import { getGofileConfig, getBestGofileServer, uploadFileToGofile, sanitizeGofileFolderId } from '@/lib/gofile';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -37,11 +37,13 @@ export async function GET() {
       }
     }
 
+    const cleanFolderId = sanitizeGofileFolderId(config?.gofileFolderId);
+
     return NextResponse.json({
       success: true,
       uploadUrl,
-      token: config?.gofileApiToken || '',
-      folderId: config?.gofileFolderId || '',
+      token: (config?.gofileApiToken || '').trim(),
+      folderId: cleanFolderId,
       server,
     });
   } catch (error: any) {
@@ -88,7 +90,8 @@ export async function POST(req: NextRequest) {
 
     const rawFileName = (file as any).name || 'upload_' + Date.now();
     const mimeType = (file as any).type || 'application/octet-stream';
-    const folderId = (formData.get('folderId') as string) || config?.gofileFolderId;
+    const rawFolderId = (formData.get('folderId') as string) || config?.gofileFolderId;
+    const cleanFolderId = sanitizeGofileFolderId(rawFolderId);
 
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
@@ -98,7 +101,7 @@ export async function POST(req: NextRequest) {
       rawFileName,
       {
         ...(config || {}),
-        gofileFolderId: folderId,
+        gofileFolderId: cleanFolderId,
       },
       mimeType
     );

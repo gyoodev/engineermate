@@ -1,3 +1,5 @@
+import { sanitizeGofileFolderId } from './gofile';
+
 export interface UploadResponse {
   success: boolean;
   file?: {
@@ -37,7 +39,8 @@ export async function uploadFileViaApi(
 
   const uploadUrl = params?.uploadUrl || 'https://upload.gofile.io/uploadfile';
   const token = params?.token ? params.token.trim() : '';
-  const folderId = customFolderId?.trim() || (params?.folderId ? params.folderId.trim() : '');
+  const rawFolderId = customFolderId?.trim() || (params?.folderId ? params.folderId.trim() : '');
+  const folderId = sanitizeGofileFolderId(rawFolderId);
 
   // 2. Perform direct upload to Gofile using XMLHttpRequest with progress tracking
   return new Promise((resolve, reject) => {
@@ -109,7 +112,7 @@ export async function uploadFileViaApi(
       const fallbackXhr = new XMLHttpRequest();
       const fallbackFormData = new FormData();
       fallbackFormData.append('file', file, file.name);
-      if (customFolderId) fallbackFormData.append('folderId', customFolderId);
+      if (folderId) fallbackFormData.append('folderId', folderId);
 
       fallbackXhr.open('POST', '/api/upload', true);
       if (fallbackXhr.upload && onProgress) {

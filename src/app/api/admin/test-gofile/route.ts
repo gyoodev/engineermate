@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getGofileConfig, getBestGofileServer, uploadFileToGofile, GofileConfig } from '@/lib/gofile';
+import { getGofileConfig, getBestGofileServer, uploadFileToGofile, GofileConfig, sanitizeGofileFolderId } from '@/lib/gofile';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -10,9 +10,15 @@ export async function POST(req: NextRequest) {
     const { configOverride } = body;
 
     const dbConfig = await getGofileConfig();
-    const config: GofileConfig = {
+    const rawConfig: GofileConfig = {
       ...(dbConfig || {}),
       ...(configOverride || {}),
+    };
+
+    const cleanFolderId = sanitizeGofileFolderId(rawConfig.gofileFolderId);
+    const config: GofileConfig = {
+      ...rawConfig,
+      gofileFolderId: cleanFolderId,
     };
 
     // 1. Test Server Discovery
@@ -21,11 +27,11 @@ export async function POST(req: NextRequest) {
     const latency = Date.now() - startTime;
 
     // 2. Perform a test upload with a small text file
-    const testContent = `EngineerMate Gofile.io Integration Test\nTimestamp: ${new Date().toISOString()}\nServer: ${server}\nAPI Token Configured: ${Boolean(config.gofileApiToken)}`;
+    const testContent = `EngineerMate Gofile.io Integration Test\nTimestamp: ${new Date().toISOString()}\nServer: ${server}\nAPI Token Configured: ${Boolean(config.gofileApiToken)}\nFolder ID Configured: ${cleanFolderId || 'none'}`;
     const testBlob = new Blob([testContent], { type: 'text/plain' });
     const testFileName = `engineermate_test_${Date.now()}.txt`;
 
-    const uploadRes = await uploadFileToGofile(testBlob, testFileName, config);
+    const uploadRes = await uploadFileToGofile(testBlob, testFileName, config, 'text/plain');
 
     if (!uploadRes.success) {
       return NextResponse.json(
@@ -39,12 +45,25 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    let folderStatusMsg = '';
+    if (cleanFolderId) {
+      if (!config.gofileApiToken) {
+        folderStatusMsg = ' (Note: Gofile requires an Account API Token to target specific folders; file was uploaded in guest root)';
+      } else if (uploadRes.data?.parentFolder === cleanFolderId) {
+        folderStatusMsg = ` (Target Folder: ${cleanFolderId} verified)`;
+      } else {
+        folderStatusMsg = ` (Uploaded parent folder: ${uploadRes.data?.parentFolder || 'account root'})`;
+      }
+    }
+
     return NextResponse.json({
       success: true,
-      message: `Gofile API test successful! File uploaded to storage server ${server}.`,
+      message: `Gofile API test successful! Uploaded to ${server}${folderStatusMsg}.`,
       server,
       latency: `${latency}ms`,
       data: uploadRes.data,
+      folderId: cleanFolderId,
+      parentFolder: uploadRes.data?.parentFolder,
     });
   } catch (error: any) {
     console.error('[Gofile Admin Test Error]:', error);
