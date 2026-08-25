@@ -45,6 +45,7 @@ export async function uploadFileViaApi(
     const formData = new FormData();
     formData.append('file', file, file.name);
 
+    // Pass token and folderId in form body (avoids CORS preflight Authorization header rejection)
     if (token) {
       formData.append('token', token);
     }
@@ -53,10 +54,6 @@ export async function uploadFileViaApi(
     }
 
     xhr.open('POST', uploadUrl, true);
-
-    if (token) {
-      xhr.setRequestHeader('Authorization', `Bearer ${token}`);
-    }
 
     if (xhr.upload && onProgress) {
       xhr.upload.onprogress = (event) => {

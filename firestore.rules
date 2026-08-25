@@ -138,6 +138,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    match /reference_contributions/{contributionId} {
+      allow read: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin() || isModerator();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin() || isModerator();
+    }
+
     // =========================================================================
     // SYSTEM, SESSIONS & SETTINGS
     // =========================================================================

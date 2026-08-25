@@ -1,13 +1,15 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, doc, setDoc, deleteDoc, writeBatch, orderBy, query } from 'firebase/firestore';
+import { collection, doc, setDoc, updateDoc, deleteDoc, orderBy, query, serverTimestamp } from 'firebase/firestore';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import {
   Loader2,
   PlusCircle,
@@ -16,20 +18,22 @@ import {
   FileText,
   ChevronsUpDown,
   Check,
-  DatabaseZap,
-  Book,
   Library,
-  CircuitBoard,
-  Cpu,
-  Shield,
-  Wrench,
-  HelpCircle
+  ExternalLink,
+  CheckCircle2,
+  XCircle,
+  Clock,
+  DownloadCloud,
+  FileCheck,
+  Search,
+  Filter,
 } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -105,7 +109,6 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
   const [isIconPickerOpen, setIsIconPickerOpen] = useState(false);
   const firestore = useFirestore();
   const { toast } = useToast();
-  const { t } = useTranslation('admin');
   const isEditMode = !!section;
 
   const sectionSchema = z.object({
@@ -158,14 +161,14 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-2">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <FormField
             control={form.control}
             name="name.en"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-xs">Title (English)</FormLabel>
+                <FormLabel className="text-xs">Section Name (EN)</FormLabel>
                 <FormControl><Input placeholder="e.g. Electrical Reference" {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
@@ -176,7 +179,7 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
             name="name.bg"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-xs">Title (Bulgarian)</FormLabel>
+                <FormLabel className="text-xs">Section Name (BG)</FormLabel>
                 <FormControl><Input placeholder="e.g. Електротехника" {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
@@ -184,7 +187,7 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <FormField
             control={form.control}
             name="description.en"
@@ -246,7 +249,7 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
 
 function SectionItem({ section }: { section: any }) {
   const firestore = useFirestore();
-  const { t, lang } = useTranslation('admin');
+  const { lang } = useTranslation('admin');
   const { toast } = useToast();
 
   const articlesQuery = useMemoFirebase(
@@ -258,7 +261,7 @@ function SectionItem({ section }: { section: any }) {
   const [isSectionFormOpen, setSectionFormOpen] = useState(false);
 
   const deleteItem = async (path: string) => {
-    if (!firestore || !window.confirm('Delete this section?')) return;
+    if (!firestore || !window.confirm('Delete this section and all its articles?')) return;
     try {
       await deleteDoc(doc(firestore, path));
       toast({ title: 'Section Deleted' });
@@ -309,11 +312,28 @@ function SectionItem({ section }: { section: any }) {
             <Loader2 className="animate-spin w-4 h-4 text-primary" />
           </div>
         ) : articles && articles.length > 0 ? (
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             {articles.map((article: any) => (
               <div key={article.id} className="flex items-center justify-between p-2.5 rounded-lg bg-muted/40 text-xs">
-                <span className="font-medium truncate max-w-[240px]">{getI18nText(article.title, lang)}</span>
-                <span className="text-muted-foreground font-mono text-[10px]">Order: {article.order ?? 0}</span>
+                <div className="truncate max-w-[280px]">
+                  <span className="font-medium">{getI18nText(article.title, lang)}</span>
+                  {article.fileName && (
+                    <span className="block text-[10px] text-muted-foreground truncate">📎 {article.fileName}</span>
+                  )}
+                </div>
+                <div className="flex items-center gap-2">
+                  {(article.fileUrl || article.directLink) && (
+                    <a
+                      href={article.directLink || article.fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary hover:underline text-[11px] flex items-center gap-1"
+                    >
+                      <DownloadCloud className="w-3 h-3" /> File
+                    </a>
+                  )}
+                  <span className="text-muted-foreground font-mono text-[10px]">Order: {article.order ?? 0}</span>
+                </div>
               </div>
             ))}
           </div>
@@ -322,6 +342,296 @@ function SectionItem({ section }: { section: any }) {
         )}
       </AccordionContent>
     </AccordionItem>
+  );
+}
+
+function ContributionsApprovalManager({ sections }: { sections: any[] }) {
+  const firestore = useFirestore();
+  const { lang } = useTranslation('admin');
+  const { toast } = useToast();
+  const [filterStatus, setFilterStatus] = useState<'all' | 'pending' | 'approved' | 'rejected'>('pending');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedTargetSection, setSelectedTargetSection] = useState<string>('');
+  const [approvingId, setApprovingId] = useState<string | null>(null);
+
+  const contributionsQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'reference_contributions') : null),
+    [firestore]
+  );
+  const { data: rawContributions, isLoading } = useCollection(contributionsQuery);
+
+  const contributions = React.useMemo(() => {
+    if (!rawContributions) return [];
+    return [...rawContributions].sort((a: any, b: any) => {
+      const timeA = a.createdDate?.toMillis ? a.createdDate.toMillis() : (a.createdDate?.seconds ? a.createdDate.seconds * 1000 : 0);
+      const timeB = b.createdDate?.toMillis ? b.createdDate.toMillis() : (b.createdDate?.seconds ? b.createdDate.seconds * 1000 : 0);
+      return timeB - timeA;
+    });
+  }, [rawContributions]);
+
+  const filteredContributions = React.useMemo(() => {
+    return contributions.filter((c: any) => {
+      if (filterStatus !== 'all' && (c.status || 'pending') !== filterStatus) return false;
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        const matchesTitle = c.title?.toLowerCase().includes(q);
+        const matchesDesc = c.description?.toLowerCase().includes(q);
+        const matchesEmail = c.userEmail?.toLowerCase().includes(q);
+        const matchesFile = c.fileName?.toLowerCase().includes(q);
+        if (!matchesTitle && !matchesDesc && !matchesEmail && !matchesFile) return false;
+      }
+      return true;
+    });
+  }, [contributions, filterStatus, searchQuery]);
+
+  const pendingCount = React.useMemo(() => {
+    return contributions.filter((c: any) => (c.status || 'pending') === 'pending').length;
+  }, [contributions]);
+
+  const handleApprove = async (item: any, overrideSectionId?: string) => {
+    if (!firestore) return;
+    setApprovingId(item.id);
+    try {
+      const targetSectionId = overrideSectionId || item.categoryId || sections[0]?.id || 'general';
+      const articleId = item.id || `contrib_${Date.now()}`;
+
+      // 1. Create Article in the Target Reference Section
+      await setDoc(doc(firestore, `reference_sections/${targetSectionId}/articles`, articleId), {
+        id: articleId,
+        title: { en: item.title, bg: item.title },
+        content: { en: item.description || item.title, bg: item.description || item.title },
+        fileUrl: item.fileUrl || null,
+        fileName: item.fileName || null,
+        fileId: item.fileId || null,
+        directLink: item.directLink || null,
+        order: 99,
+        createdAt: serverTimestamp(),
+      });
+
+      // 2. Mark contribution as approved
+      await updateDoc(doc(firestore, 'reference_contributions', item.id), {
+        status: 'approved',
+        approvedAt: serverTimestamp(),
+        publishedSectionId: targetSectionId,
+      });
+
+      toast({
+        title: 'Document Approved & Published',
+        description: `"${item.title}" is now live in the Reference Library.`,
+      });
+    } catch (err: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Approval Failed',
+        description: err.message || 'Could not approve contribution.',
+      });
+    } finally {
+      setApprovingId(null);
+    }
+  };
+
+  const handleReject = async (item: any) => {
+    if (!firestore) return;
+    try {
+      await updateDoc(doc(firestore, 'reference_contributions', item.id), {
+        status: 'rejected',
+        rejectedAt: serverTimestamp(),
+      });
+      toast({
+        title: 'Contribution Rejected',
+        description: `Marked "${item.title}" as rejected.`,
+      });
+    } catch (err: any) {
+      toast({ variant: 'destructive', title: 'Error', description: err.message });
+    }
+  };
+
+  const handleDelete = async (item: any) => {
+    if (!firestore || !window.confirm(`Delete submission "${item.title}"?`)) return;
+    try {
+      await deleteDoc(doc(firestore, 'reference_contributions', item.id));
+      toast({ title: 'Contribution Deleted' });
+    } catch (err: any) {
+      toast({ variant: 'destructive', title: 'Error', description: err.message });
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      {/* Search & Filters */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <Button
+            variant={filterStatus === 'pending' ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => setFilterStatus('pending')}
+            className="h-8 text-xs gap-1.5"
+          >
+            <Clock className="w-3.5 h-3.5" /> Pending Approval
+            {pendingCount > 0 && (
+              <Badge className="ml-1 h-4 px-1.5 text-[10px] bg-amber-500 text-white hover:bg-amber-600">
+                {pendingCount}
+              </Badge>
+            )}
+          </Button>
+          <Button
+            variant={filterStatus === 'approved' ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => setFilterStatus('approved')}
+            className="h-8 text-xs gap-1.5"
+          >
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Approved
+          </Button>
+          <Button
+            variant={filterStatus === 'rejected' ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => setFilterStatus('rejected')}
+            className="h-8 text-xs gap-1.5"
+          >
+            <XCircle className="w-3.5 h-3.5 text-rose-500" /> Rejected
+          </Button>
+          <Button
+            variant={filterStatus === 'all' ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => setFilterStatus('all')}
+            className="h-8 text-xs"
+          >
+            All Submissions ({contributions.length})
+          </Button>
+        </div>
+
+        <div className="relative w-full sm:w-64">
+          <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            placeholder="Search documents..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-8 text-xs h-8"
+          />
+        </div>
+      </div>
+
+      {/* Contributions List */}
+      {isLoading ? (
+        <div className="flex items-center justify-center p-12">
+          <Loader2 className="animate-spin w-6 h-6 text-primary" />
+        </div>
+      ) : filteredContributions.length === 0 ? (
+        <div className="text-center py-12 border rounded-xl bg-muted/20">
+          <FileCheck className="w-10 h-10 text-muted-foreground/60 mx-auto mb-2" />
+          <p className="text-sm font-semibold text-foreground">No Submissions Found</p>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            {filterStatus === 'pending'
+              ? 'There are currently no document submissions awaiting approval.'
+              : 'No documents match your current filter query.'}
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {filteredContributions.map((item: any) => {
+            const section = sections.find((s) => s.id === item.categoryId);
+            const sectionTitle = section ? getI18nText(section.name, lang) : item.categoryId || 'General';
+            const status = item.status || 'pending';
+
+            return (
+              <Card key={item.id} className="glass-card p-4 rounded-xl border space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="space-y-0.5">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h4 className="font-semibold text-sm text-foreground">{item.title}</h4>
+                      <Badge
+                        variant="outline"
+                        className={cn(
+                          'text-[10px] uppercase font-bold tracking-wider px-2 py-0.5',
+                          status === 'pending' && 'bg-amber-500/10 text-amber-600 border-amber-500/30',
+                          status === 'approved' && 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30',
+                          status === 'rejected' && 'bg-rose-500/10 text-rose-600 border-rose-500/30'
+                        )}
+                      >
+                        {status}
+                      </Badge>
+                      <Badge variant="secondary" className="text-[10px] font-medium">
+                        📂 {sectionTitle}
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Submitted by: <span className="font-medium text-foreground">{item.userEmail || item.userId || 'Anonymous'}</span>
+                    </p>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    {status !== 'approved' && (
+                      <Button
+                        size="sm"
+                        disabled={approvingId === item.id}
+                        onClick={() => handleApprove(item)}
+                        className="h-8 text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-medium gap-1"
+                      >
+                        {approvingId === item.id ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                        )}
+                        Approve & Publish
+                      </Button>
+                    )}
+
+                    {status === 'pending' && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => handleReject(item)}
+                        className="h-8 text-xs border-rose-500/30 text-rose-600 hover:bg-rose-500/10"
+                      >
+                        <XCircle className="w-3.5 h-3.5 mr-1" /> Reject
+                      </Button>
+                    )}
+
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => handleDelete(item)}
+                      className="h-8 w-8 p-0 text-muted-foreground hover:text-destructive"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                </div>
+
+                {item.description && (
+                  <p className="text-xs text-foreground/90 bg-muted/30 p-2.5 rounded-lg whitespace-pre-wrap leading-relaxed">
+                    {item.description}
+                  </p>
+                )}
+
+                {/* Attached File Banner */}
+                <div className="flex items-center justify-between p-2.5 rounded-lg border border-primary/20 bg-primary/5 text-xs">
+                  <div className="flex items-center gap-2 overflow-hidden">
+                    <FileText className="w-4 h-4 text-primary flex-shrink-0" />
+                    <div className="truncate">
+                      <span className="font-semibold text-foreground truncate block">{item.fileName || 'Technical Document'}</span>
+                      {item.fileId && <span className="text-[10px] text-muted-foreground">ID: {item.fileId}</span>}
+                    </div>
+                  </div>
+
+                  {(item.fileUrl || item.directLink) && (
+                    <a
+                      href={item.directLink || item.fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-primary hover:underline text-xs font-semibold px-2.5 py-1 rounded-md bg-primary/10 hover:bg-primary/20 transition-colors flex-shrink-0"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" /> Inspect File
+                    </a>
+                  )}
+                </div>
+              </Card>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -336,6 +646,17 @@ export default function AdminContentPage() {
   );
   const { data: sections, isLoading } = useCollection(sectionsQuery);
 
+  const contributionsQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'reference_contributions') : null),
+    [firestore]
+  );
+  const { data: rawContributions } = useCollection(contributionsQuery);
+
+  const pendingCount = React.useMemo(() => {
+    if (!rawContributions) return 0;
+    return rawContributions.filter((c: any) => (c.status || 'pending') === 'pending').length;
+  }, [rawContributions]);
+
   return (
     <Card className="glass-card card-top-accent">
       <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4">
@@ -344,9 +665,10 @@ export default function AdminContentPage() {
             <Library className="w-5 h-5 text-primary" /> {t('content.title') || 'Reference Library & Technical Content'}
           </CardTitle>
           <CardDescription className="text-xs">
-            {t('content.description') || 'Manage reference sections, manuals, and multilingual engineering documents.'}
+            {t('content.description') || 'Manage reference sections, manuals, and review community document contributions.'}
           </CardDescription>
         </div>
+
         <Dialog open={isSectionFormOpen} onOpenChange={setSectionFormOpen}>
           <DialogTrigger asChild>
             <Button size="sm" className="text-xs h-9 font-medium gap-1.5 shadow-sm w-full sm:w-auto">
@@ -362,17 +684,39 @@ export default function AdminContentPage() {
         </Dialog>
       </CardHeader>
       <CardContent className="pt-0">
-        {isLoading ? (
-          <div className="flex justify-center items-center h-40">
-            <Loader2 className="animate-spin h-8 w-8 text-primary" />
-          </div>
-        ) : (
-          <Accordion type="multiple" className="w-full space-y-2">
-            {sections?.map((section: any) => (
-              <SectionItem key={section.id} section={section} />
-            ))}
-          </Accordion>
-        )}
+        <Tabs defaultValue="approvals" className="w-full">
+          <TabsList className="mb-4">
+            <TabsTrigger value="approvals" className="text-xs gap-1.5">
+              <FileCheck className="w-3.5 h-3.5" /> Document Approvals
+              {pendingCount > 0 && (
+                <Badge className="ml-1 h-4 px-1.5 text-[10px] bg-amber-500 text-white hover:bg-amber-600">
+                  {pendingCount}
+                </Badge>
+              )}
+            </TabsTrigger>
+            <TabsTrigger value="sections" className="text-xs gap-1.5">
+              <Library className="w-3.5 h-3.5" /> Reference Sections & Articles ({sections?.length || 0})
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="approvals">
+            <ContributionsApprovalManager sections={sections || []} />
+          </TabsContent>
+
+          <TabsContent value="sections">
+            {isLoading ? (
+              <div className="flex justify-center items-center h-40">
+                <Loader2 className="animate-spin h-8 w-8 text-primary" />
+              </div>
+            ) : (
+              <Accordion type="multiple" className="w-full space-y-2">
+                {sections?.map((section: any) => (
+                  <SectionItem key={section.id} section={section} />
+                ))}
+              </Accordion>
+            )}
+          </TabsContent>
+        </Tabs>
       </CardContent>
     </Card>
   );
