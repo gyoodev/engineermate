@@ -292,7 +292,7 @@
             "apiTokenPlaceholder": "Поставете вашия API токен от Gofile (по избор за гост режим)",
             "apiTokenHelp": "Вземете вашия API токен от профила си в gofile.io/myProfile.",
             "folderId": "ID на целева папка (Folder ID)",
-            "folderIdPlaceholder": "напр. 5b8d91c2-3e4a-...",
+            "folderIdPlaceholder": "807ac514-9af1-4118-8909-19af5759115c",
             "folderIdHelp": "UUID на папката в акаунта ви, където да се записват файловете.",
             "server": "Предпочитан сървър / регион",
             "serverAuto": "Автоматично (Най-бърз наличен сървър)",

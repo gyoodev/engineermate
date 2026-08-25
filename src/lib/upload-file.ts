@@ -15,6 +15,8 @@ export interface UploadResponse {
 
 export type UploadProgressCallback = (percent: number) => void;
 
+export const DEFAULT_GOFILE_FOLDER_ID = '807ac514-9af1-4118-8909-19af5759115c';
+
 /**
  * Client-safe helper to sanitize Gofile folder ID input
  */
@@ -49,8 +51,8 @@ export async function uploadFileViaApi(
 
   const uploadUrl = params?.uploadUrl || 'https://upload.gofile.io/uploadfile';
   const token = params?.token ? params.token.trim() : '';
-  const rawFolderId = customFolderId?.trim() || (params?.folderId ? params.folderId.trim() : '');
-  const folderId = sanitizeFolderId(rawFolderId);
+  const rawFolderId = customFolderId?.trim() || (params?.folderId ? params.folderId.trim() : '') || DEFAULT_GOFILE_FOLDER_ID;
+  const folderId = sanitizeFolderId(rawFolderId) || DEFAULT_GOFILE_FOLDER_ID;
 
   // 2. Perform direct upload to Gofile using XMLHttpRequest with progress tracking
   return new Promise((resolve, reject) => {

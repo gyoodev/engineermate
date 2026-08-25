@@ -141,7 +141,7 @@ export default function AdminSettingsPage() {
       smtpSenderEmail: '',
       gofileEnabled: false,
       gofileApiToken: '',
-      gofileFolderId: '',
+      gofileFolderId: '807ac514-9af1-4118-8909-19af5759115c',
       gofileServer: 'auto',
     },
   });
@@ -179,7 +179,7 @@ export default function AdminSettingsPage() {
         smtpSenderEmail: settings.smtpSenderEmail || '',
         gofileEnabled: !!settings.gofileEnabled,
         gofileApiToken: settings.gofileApiToken || '',
-        gofileFolderId: settings.gofileFolderId || '',
+        gofileFolderId: settings.gofileFolderId || '807ac514-9af1-4118-8909-19af5759115c',
         gofileServer: settings.gofileServer || 'auto',
       });
 
@@ -805,7 +805,7 @@ export default function AdminSettingsPage() {
                         </FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="e.g. 5b8d91c2-3e4a-... or folder URL"
+                            placeholder="807ac514-9af1-4118-8909-19af5759115c"
                             className="h-9 text-xs font-mono"
                             {...field}
                             onBlur={(e) => {

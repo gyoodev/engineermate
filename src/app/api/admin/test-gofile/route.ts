@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getGofileConfig, getBestGofileServer, uploadFileToGofile, GofileConfig, sanitizeGofileFolderId } from '@/lib/gofile';
+import { getGofileConfig, getBestGofileServer, uploadFileToGofile, GofileConfig, sanitizeGofileFolderId, DEFAULT_GOFILE_FOLDER_ID } from '@/lib/gofile';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
       ...(configOverride || {}),
     };
 
-    const cleanFolderId = sanitizeGofileFolderId(rawConfig.gofileFolderId);
+    const cleanFolderId = sanitizeGofileFolderId(rawConfig.gofileFolderId) || DEFAULT_GOFILE_FOLDER_ID;
     const config: GofileConfig = {
       ...rawConfig,
       gofileFolderId: cleanFolderId,

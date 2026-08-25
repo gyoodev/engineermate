@@ -292,7 +292,7 @@
             "apiTokenPlaceholder": "Paste your Gofile account API token (optional for guest mode)",
             "apiTokenHelp": "Get your API token from your Gofile account profile at gofile.io/myProfile.",
             "folderId": "Root / Destination Folder ID",
-            "folderIdPlaceholder": "e.g., 5b8d91c2-3e4a-...",
+            "folderIdPlaceholder": "807ac514-9af1-4118-8909-19af5759115c",
             "folderIdHelp": "Optional folder UUID where uploaded files will be stored in your account.",
             "server": "Preferred Upload Server / Region",
             "serverAuto": "Auto (Fastest available upload fleet)",
