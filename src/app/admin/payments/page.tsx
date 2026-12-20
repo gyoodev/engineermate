@@ -36,6 +36,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { formatPaymentAmount, paymentAmountCents } from '@/lib/payment-format';
 
 const paymentSchema = z.object({
   userId: z.string().min(1, 'User ID is required.'),
@@ -73,7 +74,9 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
       const amountInCents = Math.round(values.amount * 100);
       await addDoc(collection(firestore, 'payments'), {
         ...values,
-        amount: amountInCents,
+        amount: Number(values.amount.toFixed(2)),
+        amountCents: amountInCents,
+        amountValue: values.amount.toFixed(2),
         createdDate: serverTimestamp(),
       });
       toast({
@@ -290,9 +293,7 @@ export default function AdminPaymentsPage() {
     payments.forEach((p: any) => {
       if (p.status === 'succeeded') {
         succeeded += 1;
-        const amt = typeof p.amount === 'number' ? p.amount : parseFloat(p.amount || 0);
-        // Check if stored in cents or raw decimal
-        totalCents += amt > 100 ? amt : amt * 100;
+        totalCents += paymentAmountCents(p);
       }
       if (p.gateway === 'paypal') paypal += 1;
     });
@@ -303,13 +304,6 @@ export default function AdminPaymentsPage() {
       paypalCount: paypal,
     };
   }, [payments]);
-
-  const formatAmount = (amt: any, currency: string = 'EUR') => {
-    if (amt === undefined || amt === null) return '€0.00';
-    const num = typeof amt === 'number' ? amt : parseFloat(amt);
-    const val = num > 100 ? num / 100 : num;
-    return `${currency.toUpperCase()} ${val.toFixed(2)}`;
-  };
 
   if (isUserLoading || isProfileLoading) {
     return (
@@ -474,7 +468,7 @@ export default function AdminPaymentsPage() {
                   <div className="flex items-start justify-between gap-2">
                     <UserCell userId={p.userId} fallbackEmail={p.email} />
                     <span className="font-bold text-sm text-foreground font-headline">
-                      {formatAmount(p.amount, p.currency)}
+                       {formatPaymentAmount(p)}
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-xs pt-1 border-t border-border/50">
@@ -532,7 +526,7 @@ export default function AdminPaymentsPage() {
                         <UserCell userId={p.userId} fallbackEmail={p.email} />
                       </TableCell>
                       <TableCell className="font-bold text-foreground font-headline">
-                        {formatAmount(p.amount, p.currency)}
+                         {formatPaymentAmount(p)}
                       </TableCell>
                       <TableCell>
                         <Badge

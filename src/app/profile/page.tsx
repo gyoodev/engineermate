@@ -51,6 +51,7 @@ import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { useUserRole } from '@/hooks/useUserRole';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { evaluateActivityBadges } from '@/lib/activity-badges';
+import { formatPaymentAmount } from '@/lib/payment-format';
 
 const EditProfileDialog = dynamic(
   () => import('@/components/profile/edit-profile-dialog').then((mod) => mod.EditProfileDialog),
@@ -803,7 +804,7 @@ function ProfilePageContent() {
                       <div>
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-foreground">
-                            €{(typeof p.amount === 'number' && p.amount > 100 ? p.amount / 100 : Number(p.amount || 0)).toFixed(2)} {p.currency?.toUpperCase() || 'EUR'}
+                             {formatPaymentAmount(p)}
                           </span>
                           <Badge variant="outline" className="bg-emerald-500/15 text-emerald-600 text-[10px] uppercase">
                             {p.status || 'succeeded'}

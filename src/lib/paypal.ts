@@ -379,6 +379,9 @@ export async function activateUserMatePlus({
     // 4. Record payment
     const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount;
     const amountInCents = Math.round(numAmount * 100);
+    if (!Number.isFinite(numAmount) || amountInCents < 0) {
+      throw new Error('The captured PayPal amount is invalid.');
+    }
 
     transaction.set(
       paymentRef,
@@ -387,7 +390,11 @@ export async function activateUserMatePlus({
         orderId: orderId || '',
         userId: userId,
         email: userEmail,
-        amount: amountInCents,
+        // Keep the primary field human-readable in Firestore (15.00), while
+        // retaining cents for exact reporting and backwards-compatible math.
+        amount: Number(numAmount.toFixed(2)),
+        amountCents: amountInCents,
+        amountValue: numAmount.toFixed(2),
         currency: (currency || 'eur').toLowerCase(),
         status: 'succeeded',
         gateway: gateway,
