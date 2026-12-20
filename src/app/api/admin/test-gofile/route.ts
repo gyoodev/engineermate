@@ -1,4 +1,7 @@
-import { requestAdmin } from '@/lib/request-user';
+import {
+  getFirebaseRequestErrorCode,
+  requestAdmin,
+} from '@/lib/request-user';
 import { NextRequest, NextResponse } from 'next/server';
 import { getGofileConfig, getBestGofileServer, uploadFileToGofile, GofileConfig, sanitizeGofileFolderId, DEFAULT_GOFILE_FOLDER_ID } from '@/lib/gofile';
 
@@ -10,14 +13,9 @@ export async function POST(req: NextRequest) {
     const user = await requestAdmin(req, true);
     if (!user) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   } catch (error) {
-    const projectMismatch =
-      error instanceof Error &&
-      /incorrect "(aud|iss)" claim/i.test(error.message);
     return NextResponse.json(
       {
-        error: projectMismatch
-          ? 'Firebase project mismatch. The browser and server Firebase projects must be identical.'
-          : 'Firebase session verification failed. Check project and Admin permissions.',
+        code: getFirebaseRequestErrorCode(error),
       },
       { status: 503 },
     );

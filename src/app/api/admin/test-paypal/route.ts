@@ -1,4 +1,7 @@
-import { requestAdmin } from "@/lib/request-user";
+import {
+  getFirebaseRequestErrorCode,
+  requestAdmin,
+} from "@/lib/request-user";
 import { authenticatePayPal, getPayPalConfig } from "@/lib/paypal";
 
 // Only test persisted credentials. Never return the secret or OAuth token.
@@ -35,9 +38,6 @@ export async function POST(req: Request) {
       return fail(502, "gateway");
     }
   } catch (error) {
-    const projectMismatch =
-      error instanceof Error &&
-      /incorrect "(aud|iss)" claim/i.test(error.message);
-    return fail(503, projectMismatch ? "project" : "firebase");
+    return fail(503, getFirebaseRequestErrorCode(error));
   }
 }

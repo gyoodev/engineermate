@@ -202,8 +202,10 @@ export default function AdminSettingsPage() {
       const messages:Record<string,string>={
         firebase:bg?'Firebase не успя да провери сесията. Проверете проекта и правата на Firebase Admin.':'Firebase session verification failed. Check project and Admin permissions.',
         project:bg?'Browser и server използват различни Firebase проекти.':'The browser and server use different Firebase projects.',
+        auth:bg?'Firebase Auth не може да валидира server token-а.':'Firebase Auth cannot validate the server token.',
+        session:bg?'Сесията е изтекла. Излезте и влезте отново.':'The Firebase session is expired. Sign in again.',
+        firestore:bg?'Firebase Admin няма достъп до Firestore или admin профила.':'Firebase Admin cannot access Firestore or the admin profile.',
       admin:bg?'Влезте отново с администраторски права.':'Sign in again as an administrator.',
-      firestore:bg?'Сървърът няма достъп до настройките във Firestore.':'The server cannot access Firestore settings.',
       missing:bg?'Запазете Client ID, Secret и среда.':'Save Client ID, secret and environment first.',
       gateway:bg?'Неуспешна връзка с PayPal. Проверете ключовете и избраната среда.':'PayPal authentication failed. Check the credentials and environment.',
       limit:bg?'Опитайте отново след минута.':'Try again in a minute.',

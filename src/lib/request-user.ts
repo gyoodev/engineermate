@@ -1,5 +1,31 @@
 import { adminAuth, adminDb } from "@/firebase/admin";
 
+export function getFirebaseRequestErrorCode(error: unknown) {
+  const message = error instanceof Error ? error.message : String(error || "");
+  const code = (error as { code?: string })?.code || "";
+
+  if (/incorrect "(aud|iss)" claim|project mismatch/i.test(message))
+    return "project";
+  if (
+    [
+      "auth/id-token-expired",
+      "auth/id-token-revoked",
+      "auth/invalid-id-token",
+      "auth/user-disabled",
+      "auth/user-not-found",
+    ].includes(code)
+  )
+    return "session";
+  if (code.startsWith("auth/")) return "auth";
+  if (
+    code.startsWith("7") ||
+    code.startsWith("5") ||
+    /firestore|permission denied|service account|credentials/i.test(message)
+  )
+    return "firestore";
+  return "firebase";
+}
+
 // A Firestore service account may lack firebaseauth.users.get. When the
 // privileged revocation lookup is unavailable, verify the signature locally
 // and check the same user's status and revocation boundary via Firebase Auth.
