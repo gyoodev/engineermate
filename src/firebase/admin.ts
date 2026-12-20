@@ -1,6 +1,6 @@
 import admin from 'firebase-admin';
 import { getAuth } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
+import { getFirestore, initializeFirestore } from 'firebase-admin/firestore';
 
 const projectId =
   process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
@@ -20,9 +20,10 @@ function initializeFirebaseAdmin(): admin.app.App {
   }
 
   // 1. Check for explicit JSON service account string or base64
-  if (process.env.FIREBASE_SERVICE_ACCOUNT) {
+  const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT || process.env.FIREBASE_SERVICE_ACCOUNT_JSON || process.env.FIREBASE_ADMIN_SERVICE_ACCOUNT;
+  if (serviceAccount) {
     try {
-      const raw = process.env.FIREBASE_SERVICE_ACCOUNT.trim();
+      const raw = serviceAccount.trim().replace(/^'|'$/g, '');
       const parsed = raw.startsWith('{')
         ? JSON.parse(raw)
         : JSON.parse(Buffer.from(raw, 'base64').toString('utf8'));
@@ -35,18 +36,20 @@ function initializeFirebaseAdmin(): admin.app.App {
         projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || parsed.project_id || projectId,
       });
     } catch (e: any) {
-      console.warn('[Firebase Admin]: Failed to parse FIREBASE_SERVICE_ACCOUNT from env:', e.message);
+      console.warn('[Firebase Admin]: Invalid service account JSON or private key.');
     }
   }
 
   // 2. Check for individual private key & client email env vars
-  if (process.env.FIREBASE_CLIENT_EMAIL && process.env.FIREBASE_PRIVATE_KEY) {
+  const email=process.env.FIREBASE_CLIENT_EMAIL || process.env.FIREBASE_ADMIN_CLIENT_EMAIL;
+  const privateKey=process.env.FIREBASE_PRIVATE_KEY || process.env.FIREBASE_ADMIN_PRIVATE_KEY;
+  if (email && privateKey) {
     try {
       return admin.initializeApp({
         credential: admin.credential.cert({
           projectId,
-          clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-          privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
+          clientEmail: email.trim(),
+          privateKey: privateKey.trim().replace(/^["']|["']$/g,'').replace(/\\n/g, '\n'),
         }),
         projectId,
       });
@@ -71,6 +74,18 @@ function initializeFirebaseAdmin(): admin.app.App {
 
 const adminApp = initializeFirebaseAdmin();
 
-export const adminDb = getFirestore(adminApp);
+// Serverless hosts benefit from the REST transport, but an already initialized
+// Firestore instance must not be reconfigured with different options.
+function createAdminDb() {
+  if (process.env.VERCEL === '1' || process.env.VERCEL_ENV) {
+    try {
+      return initializeFirestore(adminApp, { preferRest: true });
+    } catch (error) {
+      console.warn('[Firebase Admin]: Firestore REST transport unavailable, using default transport.');
+    }
+  }
+  return getFirestore(adminApp);
+}
+export const adminDb = createAdminDb();
 export const adminAuth = getAuth(adminApp);
 export default admin;

@@ -4,7 +4,10 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
-vi.mock("@/firebase/admin", () => ({ adminDb: {} }));
+const mocks=vi.hoisted(()=>({batch:vi.fn(),collection:vi.fn(),quota:vi.fn()}));
+vi.mock("@/firebase/admin", () => ({ adminDb: {batch:mocks.batch,collection:mocks.collection} }));
+vi.mock("@/lib/request-user",()=>({requestUser:async()=>({uid:"member"}),consumeQuota:mocks.quota}));
+vi.mock("firebase-admin/firestore",()=>({FieldValue:{serverTimestamp:()=>new Date()}}));
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
@@ -49,4 +52,36 @@ it("rejects forged formats, oversized documents and unsafe paths", async () => {
   expect(referenceName(file, Buffer.alloc(4194305))).toBeNull();
   expect(validFile(`../${randomUUID()}.pdf`)).toBe(false);
   expect(validFile(`${randomUUID()}.html`)).toBe(false);
+});
+
+it("accepts a streamed PDF on Vercel and commits all chunks and submission together",{timeout:30000},async()=>{
+  vi.stubEnv("VERCEL","1");
+  const {POST}=await import("../src/app/api/reference/route");
+  const batch={create:vi.fn(),commit:vi.fn()};
+  mocks.batch.mockReturnValue(batch);
+  mocks.quota.mockResolvedValue(true);
+  mocks.collection.mockImplementation((path:string)=>({doc:(id:string)=>({
+    path:`${path}/${id}`,get:async()=>({exists:true}),collection:(name:string)=>({doc:(index:string)=>({path:`${path}/${id}/${name}/${index}`})})
+  })}));
+  const form=new FormData();
+  form.append("file",new File(["%PDF-1.6",new Uint8Array(4194296)],"guide.pdf",{type:"application/octet-stream"}));
+  form.append("title","Guide");
+  form.append("categoryId","manuals");
+  const req=new Request("https://example.org/api/reference",{method:"POST",body:form});
+  expect(req.headers.has("content-length")).toBe(false);
+  expect((await POST(req)).status).toBe(200);
+  expect(batch.commit).toHaveBeenCalledTimes(1);
+  expect(batch.create).toHaveBeenCalledTimes(8);
+  expect(batch.create).toHaveBeenLastCalledWith(expect.objectContaining({path:expect.stringMatching(/^reference_contributions\//)}),expect.objectContaining({status:"pending",userId:"member"}));
+});
+
+it("reports a server credential failure without exposing details",async()=>{
+  const {POST}=await import("../src/app/api/reference/route");
+  mocks.quota.mockRejectedValueOnce({code:7,message:'private details'});
+  vi.spyOn(console,'error').mockImplementation(()=>{});
+  const res=await POST(new Request("https://example.org/api/reference",{method:"POST"}));
+  expect(res.status).toBe(503);
+  const body=await res.text();
+  expect(body).toContain("quota");
+  expect(body).not.toContain("private details");
 });

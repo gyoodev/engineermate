@@ -2,6 +2,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { adminDb } from "@/firebase/admin";
 import { randomUUID } from "node:crypto";
+import type { WriteBatch } from "firebase-admin/firestore";
 
 const types = {
   pdf: ["application/pdf", "255044462d"],
@@ -14,7 +15,7 @@ export function referenceName(file: File, bytes: Buffer) {
   if (!bytes.length || bytes.length > 4194304) return null;
   for (const [ext, [mime, magic]] of Object.entries(types)) {
     if (
-      file.type === mime &&
+      (!file.type || file.type === "application/octet-stream" || file.type === mime) &&
       file.name
         .toLowerCase()
         .replace(/\.jpeg$/, ".jpg")
@@ -28,7 +29,8 @@ export function referenceName(file: File, bytes: Buffer) {
 
 // Vercel functions have no persistent writable filesystem. Keep their files in
 // the app's own database, below Firestore's 1 MiB per-document limit.
-const database = process.env.VERCEL === "1";
+export const referenceDatabase = process.env.VERCEL === "1" ||
+  (process.env.VERCEL !== "0" && !!(process.env.VERCEL_ENV || process.env.VERCEL_URL));
 function directory(published: boolean) {
   return join(
     process.cwd(),
@@ -44,26 +46,27 @@ export async function saveReference(
   name: string,
   bytes: Buffer,
   published = false,
+  transaction?: WriteBatch,
 ) {
   if (!validFile(name)) throw new Error("Invalid filename");
-  if (!database) {
+  if (!referenceDatabase) {
     const dir = directory(published);
     await mkdir(dir, { recursive: true });
     await writeFile(join(dir, name), bytes, { flag: "wx" });
     return;
   }
   const ref = record(name, published);
-  const batch = adminDb.batch();
+  const batch = transaction ?? adminDb.batch();
   batch.create(ref, { size: bytes.length });
   for (let i = 0; i < bytes.length; i += 786432)
     batch.create(ref.collection("parts").doc(String(i / 786432)), {
       bytes: bytes.subarray(i, i + 786432),
     });
-  await batch.commit();
+  if (!transaction) await batch.commit();
 }
 export async function loadReference(name: string, published: boolean) {
   if (!validFile(name)) return null;
-  if (!database)
+  if (!referenceDatabase)
     return readFile(join(directory(published), name)).catch((err) => {
       if (err.code === "ENOENT") return null;
       throw err;
@@ -78,7 +81,7 @@ export async function loadReference(name: string, published: boolean) {
 }
 export async function removeReference(name: string, published: boolean) {
   if (!validFile(name)) throw new Error("Invalid filename");
-  if (!database) return rm(join(directory(published), name), { force: true });
+  if (!referenceDatabase) return rm(join(directory(published), name), { force: true });
   await adminDb.recursiveDelete(record(name, published));
 }
 export async function downloadReference(name: string, published: boolean) {

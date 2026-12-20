@@ -16,7 +16,9 @@ export async function uploadFileViaApi(
   progress?: (n: number) => void,
   reference?: { title: string; categoryId: string; description?: string },
 ): Promise<UploadResponse> {
-  const token = await getAuth().currentUser?.getIdToken();
+  const auth=getAuth();
+  await auth.authStateReady();
+  const token = await auth.currentUser?.getIdToken();
   if (!token) throw new Error("Sign in before uploading.");
   if (
     !file.size ||
@@ -29,7 +31,7 @@ export async function uploadFileViaApi(
     xhr.open("POST", reference ? "/api/reference" : "/api/upload");
     xhr.setRequestHeader("Authorization", `Bearer ${token}`);
     xhr.responseType = "json";
-    xhr.timeout = 60000;
+    xhr.timeout = 75000;
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable)
         progress?.(Math.round((100 * e.loaded) / e.total));
@@ -37,7 +39,7 @@ export async function uploadFileViaApi(
     xhr.onload = () =>
       xhr.status === 200 && xhr.response?.success
         ? resolve(xhr.response)
-        : reject(new Error(xhr.response?.error || "Upload rejected."));
+        : reject(new Error(xhr.response?.error || (xhr.status===413?"Maximum file size: 4 MiB.":`Upload rejected (HTTP ${xhr.status}).`)));
     xhr.onerror = xhr.ontimeout = () =>
       reject(new Error("Upload interrupted."));
     const form = new FormData();

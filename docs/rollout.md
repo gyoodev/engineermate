@@ -9,6 +9,10 @@ Use Node 22.13+ and a test Firebase project first. Set the client environment fi
 5. Run `npm ci`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`. Run `npm run test:rules` inside the Firestore emulator and `npm run test:ui` with Chromium and the site running on port 9002. See `.github/workflows/checks.yml`.
 6. Publish rules and application together in the maintenance window. Sign in again to refresh claims. Check staff access, anonymous profiles, user isolation, uploads, PayPal sandbox purchases, duplicate events and revocation. Role edits require successful claim synchronization; existing Firestore tokens can remain valid until refresh. If a step fails, keep writes paused and reconcile claims and records before reopening.
 
+## Recover a missing administrator claim
+
+The admin page refreshes its sign-in token on entry. If the private profile already has `roleId: "admin"` but the token has no `admin` claim, verify the account's UID independently in Firebase Authentication. Set `TRUSTED_ADMINS` in Vercel **Production** to that UID (comma-separated for multiple trusted accounts). Never trust an email, display name or a profile role alone. Set `FIREBASE_SERVICE_ACCOUNT` to the matching service account JSON or its base64 encoding, with Firestore read/write and `firebaseauth.users.get` and `firebaseauth.users.update` permissions. Redeploy and visit `/admin` as the verified user. The server only restores the signed-in UID, preserves other claims, and refuses accounts without the existing admin role. Remove the bootstrap UID and redeploy after recovery; the claim persists. Never expose the service account in a `NEXT_PUBLIC_` variable.
+
 ## Reference Library
 
 Deploy `firestore.rules` with the app. Library uploads use `/api/reference`, independent of Gofile. Community attachments still use Gofile. Signed-in users can submit PDF, JPEG and PNG files up to 4 MiB. Check files before publishing from Admin → Content. Approved documents are publicly downloadable at `/library/reference/<id>.<extension>`. Existing external links remain unchanged.

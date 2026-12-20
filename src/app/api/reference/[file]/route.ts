@@ -4,6 +4,7 @@ import { requestUser } from "@/lib/request-user";
 import {
   downloadReference,
   loadReference,
+  referenceDatabase,
   removeReference,
   saveReference,
   validFile,
@@ -33,8 +34,8 @@ async function review(req: Request, { params: { file } }: Context) {
   const section = adminDb.collection("reference_sections").doc(item.categoryId);
   if (!(await section.get()).exists) return new Response(null, { status: 409 });
   const url = `/library/reference/${file}`;
-  await saveReference(file, bytes, true);
   const batch = adminDb.batch();
+  await saveReference(file, bytes, true,batch);
   batch.create(section.collection("articles").doc(file), {
     id: file,
     title: { en: item.title, bg: item.title },
@@ -63,10 +64,16 @@ async function review(req: Request, { params: { file } }: Context) {
   try {
     await batch.commit();
   } catch (error) {
-    await removeReference(file, true);
+    if(!referenceDatabase)await removeReference(file, true);
     throw error;
   }
-  await removeReference(file, false);
+  // Publication is already committed. A failed cleanup must not report the
+  // whole operation as failed, but it should still be visible in the logs.
+  try {
+    await removeReference(file, false);
+  } catch (error) {
+    console.error("Reference staging cleanup failed", (error as { code?: string }).code);
+  }
   return new Response(null, { status: 204 });
 }
 export { review as GET, review as POST, review as DELETE };

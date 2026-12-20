@@ -159,6 +159,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadError,setUploadError]=useState('');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
 
@@ -170,6 +171,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
+      setUploadError('');
       setSelectedFile(file);
       if (!form.getValues('title')) {
         form.setValue('title', file.name.replace(/\.[^/.]+$/, ''));
@@ -189,6 +191,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
 
     setLoading(true);
     setUploadProgress(1);
+    setUploadError('');
     try {
       await uploadFileViaApi(selectedFile, setUploadProgress, values);
 
@@ -201,11 +204,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
       setSelectedFile(null);
       setUploadProgress(0);
     } catch (error: any) {
-      toast({
-        variant: "destructive",
-        title: "Upload Failed",
-        description: error.message || "Failed to upload document.",
-      });
+      setUploadError(error.message || "Failed to upload document.");
     } finally {
       setLoading(false);
       setUploadProgress(0);
@@ -213,7 +212,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
   }
 
   return (
-    <DialogContent className="max-w-md">
+    <DialogContent className="max-w-md max-h-[90dvh] overflow-y-auto">
       <DialogHeader>
         <DialogTitle className="flex items-center gap-2">
           <UploadCloud className="w-5 h-5 text-primary" />
@@ -330,6 +329,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
             </div>
           )}
 
+          {uploadError && <p role="alert" className="rounded-lg border border-red-400/40 p-3 text-sm text-red-300">{uploadError}</p>}
           <Button type="submit" disabled={loading} className="w-full font-semibold text-xs h-9 gap-1.5">
             {loading ? (
               <>

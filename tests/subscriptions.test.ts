@@ -6,9 +6,12 @@ import { shouldDowngrade } from "../src/lib/subscription-expiry";
 import { GET, POST } from "../src/app/api/cron/check-subscriptions/route";
 import { POST as createOrder } from "../src/app/api/paypal/create-order/route";
 import { POST as testPayPal } from "../src/app/api/admin/test-paypal/route";
+import { POST as restore } from "../src/app/api/admin/restore-access/route";
 
 const mock = vi.hoisted(() => ({
   verify: vi.fn(),
+  getUser:vi.fn(),
+  setClaims:vi.fn(),
   transaction: vi.fn(),
   collection: vi.fn(),
   create: vi.fn(),
@@ -17,7 +20,7 @@ const mock = vi.hoisted(() => ({
   settings: vi.fn(),
 }));
 vi.mock("@/firebase/admin", () => ({
-  adminAuth: { verifyIdToken: mock.verify },
+  adminAuth: { verifyIdToken: mock.verify,getUser:mock.getUser,setCustomUserClaims:mock.setClaims },
   adminDb: {
     runTransaction: mock.transaction,
     collection: mock.collection,
@@ -39,6 +42,20 @@ const request = () =>
     body: JSON.stringify({ price: 9.99 }),
   });
 const endpoint = "/api/paypal/create-order";
+it("only restores a trusted caller with an existing admin profile",async()=>{
+  mock.verify.mockResolvedValue({uid:"owner"});
+  vi.stubEnv("TRUSTED_ADMINS","other");
+  expect((await restore(request())).status).toBe(403);
+  expect(mock.collection).not.toHaveBeenCalled();
+  vi.stubEnv("TRUSTED_ADMINS","other, owner ");
+  const role=vi.fn().mockReturnValueOnce("user").mockReturnValue("admin");
+  mock.collection.mockReturnValue({doc:()=>({get:async()=>({get:role})})});
+  expect((await restore(request())).status).toBe(403);
+  expect(mock.setClaims).not.toHaveBeenCalled();
+  mock.getUser.mockResolvedValue({customClaims:{other:true}});
+  expect((await restore(request())).status).toBe(204);
+  expect(mock.setClaims).toHaveBeenCalledWith("owner",{admin:true,other:true});
+});
 it("tests saved PayPal settings for administrators without leaking secrets or creating orders", async () => {
   mock.verify
     .mockResolvedValueOnce({ uid: "guest" })
