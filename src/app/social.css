@@ -1,0 +1,110 @@
+.social {padding-block:32px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.social-hero,.profile-cover{border:1px solid #2a394b;border-radius:22px;overflow:hidden;background-color:#111a26}
+.social-hero{display:flex;align-items:center;padding:clamp(26px,3vw,48px)}
+.social-copy{width:60%;position:relative}
+.social-copy h1{font-size:clamp(36px,4.2vw,60px);font-weight:700;letter-spacing:-.055em;line-height:1.07;margin:14px 0 12px}
+.social-copy h1 span,.social svg:not(.social-drawing).lucide-tag{color:#ff933f}
+.social-copy p{color:#b4c3d4;line-height:1.6;max-width:51ch;font-size:15px}
+.social-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.social-actions :is(a,button){border-radius:11px;gap:9px;font-size:14px;height:44px;padding-inline:18px;font-weight:600}
+.social-actions svg{width:17px;margin:0}
+.social-drawing{position:absolute;width:40%;height:100%;right:3%;top:0;pointer-events:none}
+.signal-float{animation:float-signal 5s ease-in-out infinite alternate}
+@keyframes float-signal{to{transform:translateY(-9px)}}
+.forum-tools,.forum-empty,.forum-side>div,.profile-stats button,.profile-shortcuts a,.profile .glass-card{
+ border:1px solid #273444;background:#131c28;border-radius:18px;box-shadow:0 6px 22px #00000012
+}
+.forum-tools{padding:14px}
+.forum-tools input:focus-visible{box-shadow:0 0 0 2px #ff903d}
+.forum-tabs{display:flex;gap:5px;flex-wrap:wrap}
+.forum-tools input{margin-bottom:12px}
+.forum-tabs button{flex:auto;gap:6px;border-radius:9px;border:none;height:38px;padding-inline:9px;box-shadow:none}
+.forum-tabs button[aria-pressed=false]{background:transparent;color:#b8c5d5}
+.forum-tabs button[aria-pressed=false]:hover,.forum-tabs button[aria-pressed=true]{background:#ff903d1c;color:#ffa35c}
+.forum-empty{padding:44px 18px;background:radial-gradient(ellipse at 50% 0%,#1b2b3c,transparent 70%),#101823}
+.forum-empty>div:first-child,.profile-shortcuts svg:first-child{width:48px;height:48px;border-radius:15px;background:#ff89341a;color:#ff994e;display:grid;place-items:center;margin:auto auto 16px}
+.forum-empty p,.forum-side p{font-size:14px;line-height:1.6}
+.forum-empty a{margin-top:20px;gap:10px;font-size:13px}
+.forum-side>div:has(.lucide-crown){background:linear-gradient(125deg,#251f30,#141c29);border-color:#443349}
+.forum-side>div:has(.lucide-crown)>div{padding:22px;display:grid;gap:6px}
+.forum-side button{font-size:12px;padding:7px 10px}
+.forum-counts{display:grid;grid-template-columns:1fr 1fr;padding:16px}
+.forum-counts a{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;font-size:24px;font-weight:bold;padding-inline:10px}
+.forum-counts a+a{border-left:1px solid #304155}
+.forum-counts small{grid-column:2;font-size:12px;font-weight:500;color:#afbed1}
+.forum-counts svg{color:#ff984b;width:20px}
+.forum-counts a+a svg{color:#50d9ac}
+.forum-counts a:hover{color:#ff984b}
+.profile-cover{height:162px;border-radius:0;border:0;padding:24px}
+.profile-cover .social-drawing{right:12%;height:146%;top:-19%}
+.profile-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.profile-shortcuts a,.profile-stats button{position:relative;padding:22px;text-align:left;min-width:0}
+.profile-shortcuts a{color:#afbed1;font-size:14px;padding-right:44px}
+.profile-shortcuts strong{display:block;color:white;font-size:19px;margin-bottom:4px;letter-spacing:-.025em}
+.profile-shortcuts svg:first-child{padding:12px;margin-left:0}
+.profile-shortcuts a:nth-child(2) svg:first-child{background:#bd90ff18;color:#c5a5ff}
+.profile-shortcuts a:last-child svg:first-child{background:#59d5c415;color:#64ddcf}
+.profile-shortcuts svg:last-child{position:absolute;right:20px;top:28px;width:19px}
+.profile-stats button>div:nth-child(2){margin-block:10px 4px}
+.profile-stats p{font-size:12px;line-height:1.5}
+.profile [role=tablist]{display:flex;width:100%;height:auto;background:#101824;border:1px solid #253342;padding:6px;gap:4px}
+.profile [role=tab]{flex:1;padding:12px 5px;white-space:normal;height:100%;font-size:13px;border-radius:9px;gap:5px}
+.profile [role=tab][data-state=active]{background:#ff8c341a;color:#ffa15b}
+.profile [role=tabpanel] .glass-card{overflow-wrap:anywhere;min-width:0}
+.profile [role=tabpanel] .glass-card .justify-between{gap:10px}
+.site-end{background:#0b111a;border-top:1px solid #273546;color:#acbacd;font-size:14px}
+.end-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr) auto;gap:24px;padding-block:42px;position:relative}
+.end-grid a{display:flex;gap:10px;align-items:center;width:fit-content;min-height:36px}
+.end-grid h2{color:#edf4fc;font-size:14px;font-weight:600;margin-bottom:10px}
+.end-logo{font-size:22px;font-weight:700;letter-spacing:-.04em;color:white}
+.end-credit{font-size:12px;margin-top:8px}
+.end-grid button{border:1px solid #334051;border-radius:12px;height:42px;width:42px;display:grid;place-items:center;background:#151e2b}
+.end-legal{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;border-top:1px solid #253141;padding-block:24px;font-size:12px}
+.end-legal p{margin-right:auto}
+.site-end :is(a,button):hover,.profile-shortcuts a:hover svg:last-child{color:#ff9e59}
+.social :is(button,a,svg),.site-end :is(a,button,svg){transition:transform .22s,border-color .22s,color .22s,background-color .22s}
+.social :focus-visible,.site-end :focus-visible{outline:2px solid #ffab66;outline-offset:3px}
+@media(hover:hover){
+ .profile-stats button:hover,.profile-shortcuts a:hover,.forum a.group:hover>.glass-card{transform:translateY(-3px);border-color:#ff994d99;background-color:#182536}
+ .profile-shortcuts a:hover svg:last-child,.end-grid a:hover svg{transform:translateX(4px)}
+ .site-end button:hover svg,.social-actions :hover svg,.forum-tabs button:hover svg{transform:translateY(-3px)}
+}
+@media(max-width:900px){
+ .end-grid{grid-template-columns:repeat(3,1fr)}
+ .end-grid>div{grid-column:1/-1}
+ .end-grid button{position:absolute;right:0;top:40px}
+ .profile-stats button{padding:15px}
+}
+@media(max-width:720px){
+ .social{gap:16px;padding:16px 14px 34px}
+ .social-hero{padding:24px 18px}
+ .social-copy{width:100%}
+ .social-copy .draft-label{margin-bottom:34px}
+ .social-copy h1{font-size:clamp(30px,8.5vw,41px)}
+ .social-copy p{font-size:14px}
+ .social-actions{gap:8px;margin-top:18px}
+ .social-actions :is(a,button){flex:auto;padding-inline:10px;font-size:13px}
+ .social-hero .social-drawing{height:84px;width:140px;right:0;top:-2px}
+ .forum-tools{padding:10px}
+ .forum-tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+ .forum-tabs button{white-space:normal;height:auto;min-height:40px;padding:4px;flex-direction:column;gap:3px}
+ .profile-shortcuts{grid-template-columns:1fr;gap:10px}
+ .profile-shortcuts a{padding:16px 40px 16px 76px;font-size:12px}
+ .profile-shortcuts strong{font-size:16px}
+ .profile-shortcuts svg:first-child{position:absolute;left:14px;top:14px}
+ .profile-cover{height:134px;padding:18px 10px}
+ .profile-cover .social-drawing{height:85%;top:28%;right:0}
+ .profile [role=tab]{font-size:12px}
+ .end-grid{grid-template-columns:1fr 1fr;gap:20px 10px;padding-block:28px}
+ .end-grid button{top:26px}
+ .end-grid nav:last-of-type{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+ .end-grid h2{grid-column:1/-1;margin-bottom:4px}
+ .end-grid nav a{font-size:13px;gap:6px}
+ .end-grid nav svg{flex-shrink:0}
+ .end-legal{gap:10px 15px}
+ .end-legal p{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .signal-float{animation:none}
+ .social :is(button,a,svg),.site-end :is(a,button,svg){transition:none;transform:none!important}
+}

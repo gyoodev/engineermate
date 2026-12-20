@@ -14,3 +14,9 @@ Use Node 22.13+ and a test Firebase project first. Set the client environment fi
 Workbench favorites, saved comparisons and control size are shared by users of the same browser profile. Shared links include input numbers. The production service worker caches public workbench HTML and static resources only. Open the workbench online after worker activation before testing offline. Private registers, AI and payments require connectivity.
 
 Engineering calculations are preliminary. Test representative cases against trusted references and obtain professional review before using the results for design, protection, control or maintenance decisions.
+
+## Daily Mate+ expiry
+
+`vercel.json` schedules `GET /api/cron/check-subscriptions` daily at 00:00 UTC in production. Set `CRON_SECRET` to a random secret in Vercel's production environment and redeploy. Vercel attaches it as a bearer token. Other hosts need an equivalent scheduled HTTPS request. The admin subscriptions page can trigger a separate authenticated POST. No sign-in by the subscriber is necessary.
+
+The private user's `subscriptionEndDate` controls access; subscription rows have individual `endDate` values. If an account has no expiry, the worker preserves it for manual review (including lifetime grants). Check logs for `Mate+ expiry` and the counts of accounts and records updated. Firebase Admin needs Firestore read/write access and permission to read Auth users for revocation checks. The browser and service account must belong to the same Firebase project.

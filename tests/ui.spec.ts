@@ -1,4 +1,16 @@
 import { test, expect } from "@playwright/test";
+
+test("checkout and scheduled work require authorization before any writes", async ({request})=>{
+  const api="http://127.0.0.1:9002/api";
+  for (const action of ["create-order","capture-order"]) {
+    const response=await request.post(`${api}/paypal/${action}`,{data:{}});
+    expect(response.status()).toBe(401);
+  }
+  const cron=`${api}/cron/check-subscriptions`;
+  expect((await request.get(cron)).status()).toBe(401);
+  expect((await request.post(cron)).status()).toBe(403);
+});
+
 test("mobile search, calculator, saved results", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 820 });
   await page.goto("http://127.0.0.1:9002");

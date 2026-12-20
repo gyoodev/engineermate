@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, Suspense } from 'react';
 import dynamic from 'next/dynamic';
+import { SocialDrawing } from '@/components/social-drawing';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -81,6 +82,12 @@ function ProfilePageContent() {
   const { lang, setLanguage } = useLanguage();
   const { t } = useTranslation('profile');
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [languageOpen,setLanguageOpen] = useState(false);
+  const [section,setSection] = useState('overview');
+  const jumpTo = (value:string) => {
+    setSection(value);
+    document.getElementById('profile-sections')?.scrollIntoView();
+  };
   const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
 
   const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'public_settings', 'general') : null), [firestore]);
@@ -185,17 +192,24 @@ function ProfilePageContent() {
 
   if (!user) {
     return (
-      <div className="w-full max-w-6xl mx-auto px-4 py-16 text-center flex flex-col items-center justify-center min-h-[50vh]">
-        <div className="bg-muted/40 p-6 rounded-full mb-4">
-          <User className="h-12 w-12 text-muted-foreground opacity-50" />
+      <div className="social landing-width">
+        <section className="social-hero blueprint">
+          <SocialDrawing profile/>
+          <div className="social-copy">
+            <div className="draft-label"><Lock size={15}/> EngineerMate</div>
+            <h1>{t('title') || 'My Profile'}<span>.</span></h1>
+            <p>{t('description')}</p>
+            <div className="social-actions">
+              <Button asChild><Link href="/login">{t('login') || 'Sign in'} <ArrowRight/></Link></Button>
+              <Button asChild variant="outline"><Link href="/register">{t('createAccount') || 'Create account'}</Link></Button>
+            </div>
+          </div>
+        </section>
+        <div className="profile-shortcuts">
+          <Link href="/community"><MessageSquare/><strong>{t('discussions')}</strong>{t('discussionsDesc')}<ArrowRight/></Link>
+          <Link href="/subscription"><Crown/><strong>{t('planAndBilling')}</strong>Mate+ Pro<ArrowRight/></Link>
+          <Link href="/workbench"><Layers/><strong>Workbench</strong>{t('standardCalculators')}<ArrowRight/></Link>
         </div>
-        <h1 className="text-2xl font-bold mb-2">{t('notLoggedIn') || 'Access Restricted'}</h1>
-        <p className="text-sm text-muted-foreground mb-6 max-w-sm">
-          {t('description') || 'Please sign in to access your EngineerMate profile, account settings, and subscriptions.'}
-        </p>
-        <Button asChild size="lg" className="rounded-full px-8 shadow-lg font-semibold">
-          <Link href="/login">{t('login') || 'Sign In'}</Link>
-        </Button>
       </div>
     );
   }
@@ -237,22 +251,23 @@ function ProfilePageContent() {
   const remainingDays = getRemainingDays();
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-6">
+    <div className="social profile landing-width">
       {/* Profile Header Hero Card */}
       <Card className="glass-card overflow-hidden border-border/80 relative shadow-lg">
         {/* Cover Glow Background */}
-        <div className="h-32 sm:h-48 w-full bg-gradient-to-r from-primary/20 via-role-mateplus/20 to-card relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/30 via-transparent to-transparent pointer-events-none" />
+        <div className="profile-cover blueprint">
+          <div className="draft-label"><i/>{t('title')}</div>
+          <SocialDrawing profile/>
           <div className="absolute top-3 right-3 flex items-center gap-2 bg-card/60 backdrop-blur-md px-3 py-1.5 rounded-full border text-xs text-muted-foreground font-mono">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>{t('activeSession') || 'Active Session'}</span>
           </div>
         </div>
 
-        <div className="p-4 sm:p-6 -mt-16 sm:-mt-24 relative z-10">
-          <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 text-center sm:text-left">
+        <div className="p-4 sm:p-6 -mt-16 relative z-10">
+          <div className="flex flex-wrap items-end justify-center sm:justify-between gap-5 text-center sm:text-left">
             {/* Avatar & Main Info */}
-            <div className="flex flex-col sm:flex-row items-center sm:items-end gap-4">
+            <div className="flex flex-col sm:flex-row items-center sm:items-end gap-4 max-w-full [overflow-wrap:anywhere]">
               <div className="relative">
                 <Avatar className="h-28 w-28 sm:h-32 sm:w-32 border-4 border-background shadow-2xl rounded-full bg-card">
                   {profileData.photoURL && <AvatarImage src={profileData.photoURL} alt={profileData.name} />}
@@ -288,7 +303,7 @@ function ProfilePageContent() {
             {/* Header Action Buttons with Language Selector */}
             <div className="flex flex-wrap items-center justify-center gap-2.5 w-full sm:w-auto pt-2 sm:pt-0">
               {/* Quick Language Selector */}
-              <Select value={lang} onValueChange={(val: any) => setLanguage(val)}>
+              <Select open={languageOpen} onOpenChange={setLanguageOpen} value={lang} onValueChange={setLanguage}>
                 <SelectTrigger className="h-9 text-xs rounded-full px-3.5 bg-card border shadow-sm gap-1.5 w-fit">
                   <Globe className="w-3.5 h-3.5 text-primary flex-shrink-0" />
                   <SelectValue />
@@ -332,9 +347,9 @@ function ProfilePageContent() {
       </Card>
 
       {/* Real-Time User Metrics Ribbon */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+      <div className="profile-stats grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         {/* Metric 1: Forum Discussions */}
-        <Card className="glass-card card-top-accent p-3.5 sm:p-4 space-y-1">
+        <button onClick={()=>jumpTo('activity')}>
           <div className="flex items-center justify-between text-muted-foreground">
             <span className="text-[11px] font-semibold uppercase tracking-wider">{t('discussions') || 'Discussions'}</span>
             <MessageSquare className="w-4 h-4 text-primary" />
@@ -343,10 +358,10 @@ function ProfilePageContent() {
             {threadsLoading ? <Loader2 className="animate-spin w-4 h-4" /> : userThreads.length}
           </div>
           <p className="text-[10px] text-muted-foreground">{t('discussionsDesc') || 'Topics initiated in Community'}</p>
-        </Card>
+        </button>
 
         {/* Metric 2: Solutions Verified */}
-        <Card className="glass-card card-top-accent p-3.5 sm:p-4 space-y-1">
+        <button onClick={()=>jumpTo('activity')}>
           <div className="flex items-center justify-between text-muted-foreground">
             <span className="text-[11px] font-semibold uppercase tracking-wider">{t('solvedQA') || 'Solved Q&A'}</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-500" />
@@ -355,10 +370,10 @@ function ProfilePageContent() {
             {threadsLoading ? <Loader2 className="animate-spin w-4 h-4" /> : solvedThreadsCount}
           </div>
           <p className="text-[10px] text-muted-foreground">{t('solvedQADesc') || 'Peer-verified technical answers'}</p>
-        </Card>
+        </button>
 
         {/* Metric 3: Plan Status */}
-        <Card className="glass-card card-top-accent p-3.5 sm:p-4 space-y-1">
+        <button onClick={()=>jumpTo('subscription')}>
           <div className="flex items-center justify-between text-muted-foreground">
             <span className="text-[11px] font-semibold uppercase tracking-wider">{t('planStatus') || 'Plan Status'}</span>
             <Crown className="w-4 h-4 text-role-mateplus" />
@@ -367,23 +382,23 @@ function ProfilePageContent() {
             {isPremium ? (t('matePlusActive') || 'Mate+ Pro') : (t('freeTier') || 'Free Tier')}
           </div>
           <p className="text-[10px] text-muted-foreground">{isPremium ? (t('solversUnlocked') || '12 AI Solvers Unlocked') : (t('standardCalculators') || 'Standard Calculators')}</p>
-        </Card>
+        </button>
 
         {/* Metric 4: Language Active */}
-        <Card className="glass-card card-top-accent p-3.5 sm:p-4 space-y-1">
+        <button onClick={()=>setLanguageOpen(true)}>
           <div className="flex items-center justify-between text-muted-foreground">
             <span className="text-[11px] font-semibold uppercase tracking-wider">{t('language') || 'Language'}</span>
             <Globe className="w-4 h-4 text-blue-500" />
           </div>
           <div className="text-xl sm:text-2xl font-bold font-headline truncate">
-            {lang === 'en' ? '🇬🇧 English' : '🇧🇬 Български'}
+            {SUPPORTED_LANGUAGES.find(l=>l.code===lang)?.nativeName || lang}
           </div>
           <p className="text-[10px] text-muted-foreground">{t('activeSiteLocale') || 'Active site localization'}</p>
-        </Card>
+        </button>
       </div>
 
       {/* Main Responsive Tabs */}
-      <Tabs defaultValue="overview" className="w-full space-y-6">
+      <Tabs id="profile-sections" value={section} onValueChange={setSection} className="w-full space-y-6 scroll-mt-24">
         <div className="overflow-x-auto pb-1">
           <TabsList className="grid grid-cols-3 w-full sm:w-auto sm:inline-flex h-11 p-1 bg-muted/60 rounded-xl">
             <TabsTrigger value="overview" className="text-xs font-semibold px-5">{t('overviewAndSettings') || 'Overview & Settings'}</TabsTrigger>

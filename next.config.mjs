@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Keep static generation within the memory budget of small build runners.
+  experimental: { cpus: 2 },
   poweredByHeader: false,
   async headers() {
     return [{source:'/:path*',headers:[

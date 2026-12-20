@@ -53,7 +53,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useTranslation, useLanguage, SUPPORTED_LANGUAGES } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 
-function AppLogo() {
+export function AppLogo() {
   return (
     <svg aria-hidden className="brand-mark" width="36" height="38" viewBox="0 0 36 38" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round">
       <path d="M32 11 18 3 4 11v16l14 8 14-8M4 11l14 8 14-8M4 19l14 8 14-8"/>
@@ -122,7 +122,7 @@ export function Navbar({ settings }: { settings?: any }) {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-2">
         {/* 1. Left: Brand Logo & Title */}
         <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
+          <Link prefetch={false} href="/" className="flex items-center gap-2.5 group flex-shrink-0">
             <AppLogo />
             <div className="flex flex-col">
               <span className="text-xl font-bold font-headline tracking-tight text-foreground">
@@ -135,6 +135,7 @@ export function Navbar({ settings }: { settings?: any }) {
           <nav className="hidden xl:flex items-center gap-1 text-[13px] font-medium">
             {/* Home */}
             <Link
+              prefetch={false}
               href="/"
               className={cn(
                 "px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5",
@@ -149,6 +150,7 @@ export function Navbar({ settings }: { settings?: any }) {
 
             {/* Electrical Calculators */}
             <Link
+              prefetch={false}
               href="/electrical"
               className={cn(
                 "px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5",
@@ -248,6 +250,7 @@ export function Navbar({ settings }: { settings?: any }) {
 
             {/* Reference Library */}
             <Link
+              prefetch={false}
               href="/reference"
               className={cn(
                 "px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5",
@@ -262,6 +265,7 @@ export function Navbar({ settings }: { settings?: any }) {
 
             {/* Community Forum */}
             <Link
+              prefetch={false}
               href="/community"
               className={cn(
                 "px-3 py-2 rounded-lg transition-colors flex items-center gap-1.5",
@@ -404,10 +408,10 @@ export function Navbar({ settings }: { settings?: any }) {
           ) : (
             <div className="hidden sm:flex items-center gap-2">
               <Button variant="ghost" size="sm" asChild className="text-xs h-8 px-3">
-                <Link href="/login">{t('nav.signIn') || 'Sign In'}</Link>
+                <Link prefetch={false} href="/login">{t('nav.signIn') || 'Sign In'}</Link>
               </Button>
               <Button size="sm" asChild className="text-xs h-8 px-3 font-semibold shadow-md">
-                <Link href="/register">{t('nav.getStarted') || 'Register'}</Link>
+                <Link prefetch={false} href="/register">{t('nav.getStarted') || 'Register'}</Link>
               </Button>
             </div>
           )}

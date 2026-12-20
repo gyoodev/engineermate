@@ -1,0 +1,185 @@
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import type { Auth } from "firebase/auth";
+import { checkoutPost } from "../src/lib/auth-fetch";
+import { checkoutUser } from "../src/lib/checkout-user";
+import { shouldDowngrade } from "../src/lib/subscription-expiry";
+import { GET, POST } from "../src/app/api/cron/check-subscriptions/route";
+import { POST as createOrder } from "../src/app/api/paypal/create-order/route";
+
+const mock = vi.hoisted(() => ({
+  verify: vi.fn(),
+  transaction: vi.fn(),
+  collection: vi.fn(),
+  create: vi.fn(),
+  order: vi.fn(),
+}));
+vi.mock("@/firebase/admin", () => ({
+  adminAuth: { verifyIdToken: mock.verify },
+  adminDb: {
+    runTransaction: mock.transaction,
+    collection: mock.collection,
+    doc: () => ({
+      get: async () => ({ data: () => ({ matePlusPrice: 9.99 }) }),
+    }),
+  },
+}));
+vi.mock("@/lib/paypal", () => ({ createPayPalOrderOnServer: mock.order }));
+const request = () =>
+  new Request("https://example.org/api/paypal/create-order", {
+    method: "POST",
+    headers: { authorization: "Bearer session" },
+    body: JSON.stringify({ price: 9.99 }),
+  });
+const endpoint = "/api/paypal/create-order";
+function authFixture() {
+  const active = {
+    uid: "customer",
+    getIdToken: vi.fn(async (refresh: boolean) =>
+      refresh ? "fresh" : "initial",
+    ),
+  };
+  const auth = {
+    currentUser: null as typeof active | null,
+    authStateReady: async () => {
+      auth.currentUser = active;
+    },
+  };
+  return { auth: auth as unknown as Auth, active };
+}
+beforeEach(() => {
+  vi.resetAllMocks();
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
+
+it("waits for Firebase restoration and retries a rejected session once with a fresh token", async () => {
+  const { auth, active } = authFixture();
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(new Response(null, { status: 401 }))
+    .mockResolvedValueOnce(new Response());
+  vi.stubGlobal("fetch", send);
+  expect(
+    (await checkoutPost(auth, "customer", endpoint, { price: 9.99 })).status,
+  ).toBe(200);
+  expect(active.getIdToken.mock.calls).toEqual([[false], [true]]);
+  expect(send.mock.calls[1][1].headers.Authorization).toBe("Bearer fresh");
+});
+it("does not replay a failed capture or submit under a different account", async () => {
+  const { auth } = authFixture();
+  const send = vi.fn().mockResolvedValue(new Response(null, { status: 503 }));
+  vi.stubGlobal("fetch", send);
+  await checkoutPost(auth, "customer", "/api/paypal/capture-order", {
+    orderId: "order",
+  });
+  await expect(
+    checkoutPost(auth, "another", endpoint, { price: 9.99 }),
+  ).rejects.toThrow("account changed");
+  expect(send).toHaveBeenCalledTimes(1);
+});
+it("creates an order for a verified customer without an email claim", async () => {
+  mock.verify.mockResolvedValue({
+    uid: "customer",
+    firebase: { sign_in_provider: "phone" },
+  });
+  mock.transaction.mockResolvedValue(true);
+  mock.collection.mockReturnValue({ doc: () => ({ create: mock.create }) });
+  mock.order.mockResolvedValue({ orderId: "ORDER12345" });
+  expect((await createOrder(request())).status).toBe(200);
+  expect(mock.verify).toHaveBeenCalledWith("session", true);
+  expect(mock.create).toHaveBeenCalledWith({ uid: "customer", cents: 999 });
+});
+it("distinguishes revoked sessions from unavailable Firebase credentials", async () => {
+  mock.verify
+    .mockRejectedValueOnce({ code: "auth/id-token-revoked" })
+    .mockRejectedValueOnce({ code: "auth/insufficient-permission" });
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  try {
+    expect(await checkoutUser(request())).toMatchObject({ status: 401 });
+    expect(await checkoutUser(request())).toMatchObject({ status: 503 });
+  } finally {
+    log.mockRestore();
+  }
+});
+
+it("protects the daily endpoint and the manual button", async () => {
+  vi.stubEnv("CRON_SECRET", "");
+  expect((await GET(request())).status).toBe(401);
+  vi.stubEnv("CRON_SECRET", "other");
+  expect((await GET(request())).status).toBe(401);
+  mock.verify.mockResolvedValue({ uid: "customer" });
+  expect((await POST(request())).status).toBe(403);
+  expect(mock.transaction).not.toHaveBeenCalled();
+});
+it("skips staff, renewed plans, lifetime grants and invalid expiry dates", () => {
+  const plan = {
+    roleId: "mate+",
+    isMatePlus: true,
+    subscriptionEndDate: { seconds: 10 },
+  };
+  expect(shouldDowngrade(plan, 10000)).toBe(true);
+  expect(shouldDowngrade(plan, 9999)).toBe(false);
+  for (const roleId of ["admin", "moderator"])
+    expect(shouldDowngrade({ ...plan, roleId }, 11000)).toBe(false);
+  for (const subscriptionEndDate of [
+    null,
+    undefined,
+    "invalid",
+    new Date(20000),
+  ])
+    expect(shouldDowngrade({ ...plan, subscriptionEndDate }, 11000)).toBe(
+      false,
+    );
+  expect(
+    shouldDowngrade({ ...plan, subscriptionStatus: "lifetime" }, 11000),
+  ).toBe(false);
+});
+it("expires multiple pages of accounts and updates public badges and subscription records", async () => {
+  vi.stubEnv("CRON_SECRET", "session");
+  const tx = { get: vi.fn(), update: vi.fn(), set: vi.fn() };
+  const row = (id: number) => ({
+    id: String(id),
+    ref: `users/${id}`,
+    data: () => ({ roleId: "mate+", subscriptionEndDate: new Date(1) }),
+  });
+  const query = {
+    where: vi.fn().mockReturnThis(),
+    orderBy: vi.fn().mockReturnThis(),
+    limit: vi.fn().mockReturnThis(),
+    startAfter: vi.fn().mockReturnThis(),
+    doc: (id: string) => `public_profiles/${id}`,
+  };
+  mock.collection.mockReturnValue(query);
+  mock.transaction.mockImplementation((fn) => fn(tx));
+  tx.get
+    .mockResolvedValueOnce({
+      size: 100,
+      docs: Array.from({ length: 100 }, (_, i) => row(i)),
+    })
+    .mockResolvedValueOnce({ size: 1, docs: [row(100)] })
+    .mockResolvedValueOnce({
+      size: 1,
+      docs: [{ ref: "subscriptions/a", get: () => new Date(1) }],
+    });
+  const res = await GET(request());
+  expect(await res.json()).toMatchObject({
+    revertedUsersCount: 101,
+    expiredSubscriptionsUpdated: 1,
+  });
+  expect(query.startAfter).toHaveBeenCalledWith("99");
+  expect(tx.update).toHaveBeenCalledWith(
+    "users/100",
+    expect.objectContaining({
+      roleId: "user",
+      isMatePlus: false,
+      subscriptionStatus: "expired",
+    }),
+  );
+  expect(tx.set).toHaveBeenCalledWith(
+    "public_profiles/100",
+    { roleId: "user" },
+    { merge: true },
+  );
+});

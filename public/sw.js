@@ -1,8 +1,8 @@
 // Only public, statically rendered calculator documents and immutable Next assets.
-const version = "em-workbench-1";
+const version = "em-workbench-2";
 self.addEventListener("install", (event) =>
   event.waitUntil(
-    caches.open(version).then((cache) => cache.add("/workbench")),
+    caches.open(version).then((cache) => cache.addAll(["/workbench","/mark.svg","/manifest.webmanifest"])),
   ),
 );
 self.addEventListener("activate", (event) =>
@@ -24,7 +24,8 @@ self.addEventListener("fetch", (event) => {
     request.headers.has("authorization")
   )
     return;
-  const asset = url.pathname.startsWith("/_next/static/");
+  const asset = url.pathname.startsWith("/_next/static/") ||
+    ["/mark.svg","/manifest.webmanifest"].includes(url.pathname);
   const page =
     request.mode === "navigate" && url.pathname === "/workbench" && !url.search;
   if (!asset && !page) return;

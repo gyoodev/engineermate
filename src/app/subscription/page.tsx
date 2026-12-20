@@ -1,11 +1,11 @@
 'use client';
-import { authFetch } from '@/lib/auth-fetch';
+import { checkoutPost } from '@/lib/auth-fetch';
 
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Check, Loader2, Sparkles, ShieldCheck, Zap, ArrowRight, CheckCircle2, Crown, X } from "lucide-react";
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
@@ -28,6 +28,7 @@ interface PayPalConfig {
 
 function SubscriptionPageContent() {
   const { user } = useUser();
+  const auth = useAuth();
   const { toast } = useToast();
   const firestore = useFirestore();
   const router = useRouter();
@@ -77,25 +78,10 @@ function SubscriptionPageContent() {
 
   const price = isDiscountActive ? settings.matePlusDiscountPrice! : regularPrice;
 
-  const createOrder = async () => {
+  const createOrder = async (uid: string) => {
     try {
-      if (!user) {
-        toast({
-          title: t('notLoggedIn.title') || "Please Sign In",
-          description: t('notLoggedIn.description') || "You must be signed in to purchase a subscription.",
-          variant: "destructive",
-        });
-        router.push('/login');
-        throw new Error("User not logged in");
-      }
-
-      const res = await authFetch('/api/paypal/create-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.uid, price }),
-      });
-
-      const data = await res.json();
+      const res = await checkoutPost(auth, uid, '/api/paypal/create-order', { price });
+      const data = await res.json().catch(()=>({}));
       const orderId = data.orderId || data.id;
       if (!res.ok || !orderId) {
         throw new Error(data.error || 'Failed to initialize PayPal order.');
@@ -111,20 +97,12 @@ function SubscriptionPageContent() {
     }
   };
 
-  const onApprove = async (data: any) => {
+  const onApprove = async (uid: string, orderId: string) => {
     setIsCapturing(true);
     try {
-      const res = await authFetch('/api/paypal/capture-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          orderId: data.orderID,
-          userId: user?.uid,
-        }),
-      });
-
-      const result = await res.json();
-      if (!res.ok) {
+      const res = await checkoutPost(auth, uid, '/api/paypal/capture-order', {orderId});
+      const result = await res.json().catch(()=>({}));
+      if (!res.ok || !result.success) {
         throw new Error(result.error || 'Failed to capture payment with PayPal.');
       }
 
@@ -333,8 +311,9 @@ function SubscriptionPageContent() {
               ) : (
                 <PayPalScriptProvider options={{ clientId: paypalConfig.clientId, currency: paypalConfig.currency || "EUR", intent: "capture" }}>
                   <PayPalButtons
-                    createOrder={createOrder}
-                    onApprove={onApprove}
+                    key={`${user.uid}:${price}`}
+                    createOrder={()=>createOrder(user.uid)}
+                    onApprove={data=>onApprove(user.uid,data.orderID)}
                     onError={(err: any) => {
                       console.error("PayPal checkout error:", err);
                       const rawMsg = err?.message || String(err || '');

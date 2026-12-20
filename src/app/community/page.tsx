@@ -87,7 +87,7 @@ import { SchematicMarkupDialog } from '@/components/community/schematic-markup-d
 import { SolvedSolutionsWiki } from '@/components/community/solutions-wiki';
 import { RcaBuilderDialog, RcaData } from '@/components/community/rca-builder-dialog';
 import { IndustryBadgeList } from '@/components/community/industry-badge-chip';
-import { CommunityActivityBanner } from '@/components/community/community-activity-banner';
+import { SocialDrawing } from '@/components/social-drawing';
 import { GitBranch } from 'lucide-react';
 
 const newThreadSchema = z.object({
@@ -963,7 +963,7 @@ function CommunityPageContent() {
 
         // Search match
         if (searchQuery.trim()) {
-          const q = searchQuery.toLowerCase();
+          const q = searchQuery.trim().toLowerCase();
           const matchesTitle = thread.title?.toLowerCase().includes(q);
           const matchesContent = thread.content?.toLowerCase().includes(q);
           const matchesTag = thread.tag?.toLowerCase().includes(q);
@@ -994,22 +994,15 @@ function CommunityPageContent() {
   const parentCategory = selectedCategory?.parentId ? allCategoriesById.get(selectedCategory.parentId) : null;
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-6 sm:space-y-8">
+    <div className="social forum landing-width">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 sm:pb-6 border-b">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <Badge className="bg-primary/15 text-primary border-primary/30 font-semibold text-xs px-2.5 py-0.5">
-              <Users className="w-3.5 h-3.5 mr-1 inline" /> Engineering Forum
-            </Badge>
-          </div>
-          <PageHeaderTitle className="text-xl sm:text-3xl font-bold tracking-tight">
-            {t('title') || 'EngineerMate Community'}
-          </PageHeaderTitle>
-          <PageHeaderDescription className="text-xs sm:text-sm text-muted-foreground">
-            {t('description') || 'Collaborate with fellow engineers, troubleshoot hardware & software issues, and share solutions.'}
-          </PageHeaderDescription>
-        </div>
+      <section className="social-hero blueprint">
+        <SocialDrawing/>
+        <div className="social-copy">
+          <div className="draft-label"><Users size={16}/> EngineerMate</div>
+          <h1>{t('title') || 'Community Forum'}<span>.</span></h1>
+          <p>{t('description')}</p>
+          <div className="social-actions">
 
         {user ? (
           <Dialog open={openNewThread} onOpenChange={setOpenNewThread}>
@@ -1033,12 +1026,16 @@ function CommunityPageContent() {
             </Link>
           </Button>
         )}
-      </div>
+          <Button variant="outline" onClick={()=>{setActiveTab('wiki');document.getElementById('discussion-feed')?.scrollIntoView()}}>
+            <BookOpen size={16}/> {(t('tabs.wiki') || 'Solutions Wiki').replace(/^[^\p{L}]+/u,'')}
+          </Button>
+          </div>
+        </div>
+      </section>
 
-      {/* Main Layout Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left / Main Discussion Feed */}
-        <div className="lg:col-span-8 space-y-6">
+        <div id="discussion-feed" className="lg:col-span-8 min-w-0 space-y-4 scroll-mt-24">
           {/* Breadcrumbs if filtered by category */}
           {categoryParam && (
             <Breadcrumb>
@@ -1081,17 +1078,18 @@ function CommunityPageContent() {
           )}
 
           {/* Search and Discovery Filters */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-            <div className="relative flex-1">
+          <div className="forum-tools">
+            {activeTab !== 'wiki' && <div className="relative">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
+                type="search" aria-label="Search discussions"
                 placeholder="Search topics, questions, or keywords..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 h-10 text-xs rounded-full bg-card/60"
+                className="pl-10 h-12 text-sm rounded-xl bg-background/70"
               />
-            </div>
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+            </div>}
+            <div className="forum-tabs">
               {[
                 { id: 'all', label: t('tabs.all') || 'All' },
                 { id: 'trending', label: t('tabs.trending') || '🔥 Trending' },
@@ -1099,15 +1097,17 @@ function CommunityPageContent() {
                 { id: 'wiki', label: t('tabs.wiki') || '📚 Solutions Wiki' },
                 { id: 'unanswered', label: t('tabs.unanswered') || 'Unanswered' },
                 { id: 'saved', label: t('tabs.saved') || '🔖 Saved' },
-              ].map((tab) => (
+              ].map((tab,index) => (
                 <Button
+                  aria-pressed={activeTab===tab.id}
                   key={tab.id}
                   variant={activeTab === tab.id ? "default" : "outline"}
                   size="sm"
                   onClick={() => setActiveTab(tab.id as any)}
                   className="rounded-full text-xs font-medium px-3 h-8 whitespace-nowrap"
                 >
-                  {tab.label}
+                  {React.createElement([MessageSquare,TrendingUp,CheckCircle2,BookOpen,HelpCircle,Bookmark][index],{size:15})}
+                  {tab.label.replace(/^[^\p{L}]+/u,'')}
                 </Button>
               ))}
             </div>
@@ -1115,7 +1115,7 @@ function CommunityPageContent() {
 
           {/* Thread List Feed or Solutions Wiki */}
           {activeTab === 'wiki' ? (
-            <SolvedSolutionsWiki threads={threads || []} />
+            <SolvedSolutionsWiki threads={categoryParam ? threads?.filter(th=>th.categoryId===categoryParam) || [] : threads || []} />
           ) : categoriesLoading || threadsLoading ? (
             <div className="flex justify-center py-16">
               <Loader2 className="animate-spin h-8 w-8 text-primary" />
@@ -1134,22 +1134,29 @@ function CommunityPageContent() {
               ))}
             </div>
           ) : (
-            <Card className="glass-panel text-center py-16 text-muted-foreground">
-              <MessageSquare className="w-12 h-12 mx-auto mb-3 opacity-30 text-primary" />
-              <CardTitle className="text-base text-foreground">No discussions found</CardTitle>
+            <Card className="forum-empty text-center text-muted-foreground">
+              <div>{activeTab==='saved'?<Bookmark/>:<MessageSquare/>}</div>
+              <CardTitle className="text-lg text-foreground">{searchQuery?'No matching discussions':activeTab==='saved'?'No saved discussions':activeTab==='all'&&!categoryParam?'Start a conversation':'No discussions found'}</CardTitle>
               <CardDescription className="text-xs mt-1 max-w-sm mx-auto">
                 {searchQuery
                   ? 'No results matched your search criteria. Try a different query.'
-                  : 'There are currently no discussions in this filter category.'}
+                  : activeTab==='saved'?'Use the bookmark icon on a discussion to keep it here.':activeTab==='all'&&!categoryParam?'Share a fault code, a design question or a repair that worked.':'Try a different filter or browse all discussions.'}
               </CardDescription>
+              {searchQuery || activeTab!=='all' || categoryParam ?
+                <Button asChild variant="outline"><Link href="/community" onClick={()=>{setSearchQuery('');setActiveTab('all')}}>Clear filters</Link></Button> :
+                <Button asChild variant="outline"><Link href="/reference">Knowledge Base <ArrowRight/></Link></Button>}
             </Card>
           )}
         </div>
 
         {/* Right Sidebar: Categories & Community Guidelines */}
-        <div className="lg:col-span-4 space-y-6">
+        <div className="forum-side lg:col-span-4 min-w-0 space-y-4">
+          {threads && <div className="forum-counts">
+            <Link href="/community" onClick={()=>{setSearchQuery('');setActiveTab('all')}}><MessageSquare/>{threads.length}<small>Discussions</small></Link>
+            <Link href="/community" onClick={()=>{setSearchQuery('');setActiveTab('solved')}}><CheckCircle2/>{threads.filter(th=>th.isSolved).length}<small>Solved</small></Link>
+          </div>}
           {/* Categories Widget */}
-          <Card className="glass-card">
+          {mainCategories.length>0 && <Card className="glass-card">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center justify-between">
                 <span className="flex items-center gap-2">
@@ -1169,7 +1176,7 @@ function CommunityPageContent() {
                   <div key={mainCat.id} className="space-y-1">
                     <div className="font-semibold text-foreground/80 px-2 py-1 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
-                        {mainCat.name}
+                        <Link className="hover:text-primary" href={`/community?category=${mainCat.id}`}>{mainCat.name}</Link>
                         {mainCat.isLocked && <Lock className="w-3 h-3 text-amber-500" />}
                       </span>
                     </div>
@@ -1198,7 +1205,7 @@ function CommunityPageContent() {
                 );
               })}
             </CardContent>
-          </Card>
+          </Card>}
 
           {/* Mate+ Community Priority Banner */}
           <Card className="border-role-mateplus/30 bg-role-mateplus/5">
@@ -1239,7 +1246,7 @@ function CommunityPageContent() {
               ].map((tag) => (
                 <button
                   key={tag}
-                  onClick={() => setSearchQuery(tag.replace('#', ''))}
+                  onClick={() => {setActiveTab('all');setSearchQuery(tag.slice(1));document.getElementById('discussion-feed')?.scrollIntoView()}}
                   className="px-2.5 py-1 rounded-full text-[11px] bg-card border hover:border-primary/50 hover:text-primary transition-all"
                 >
                   {tag}
@@ -1250,11 +1257,6 @@ function CommunityPageContent() {
         </div>
       </div>
 
-      {/* Real-Time Community Live Presence & Activity Banner */}
-      <CommunityActivityBanner
-        threadsCount={threads?.length || 0}
-        solvedCount={threads?.filter((th: any) => th.isSolved).length || 0}
-      />
     </div>
   );
 }

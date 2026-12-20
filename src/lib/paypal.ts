@@ -96,14 +96,13 @@ export async function getPayPalAccessToken(): Promise<{ token: string; base: str
 
 export interface CreateOrderParams {
   price: number;
-  email: string;
+  email?: string;
   userId: string;
   currency?: string;
 }
 
 export async function createPayPalOrderOnServer({
   price,
-  email,
   userId,
   currency,
 }: CreateOrderParams): Promise<{ orderId: string }> {

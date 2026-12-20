@@ -1,168 +1,121 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { adminDb } from '@/firebase/admin';
-import { requestUser } from '@/lib/request-user';
-import { FieldValue, Timestamp } from 'firebase-admin/firestore';
+import {
+  FieldPath,
+  FieldValue,
+  Filter,
+  Timestamp,
+  type Query,
+  type Transaction,
+  type QueryDocumentSnapshot,
+} from "firebase-admin/firestore";
+import { adminDb } from "@/firebase/admin";
+import { requestUser } from "@/lib/request-user";
+import { isDue, shouldDowngrade } from "@/lib/subscription-expiry";
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
-/**
- * Daily cron worker to synchronize and verify subscription statuses and isMatePlus flags.
- * - If expired: atomically sets status: 'expired', roleId: 'user', isMatePlus: false.
- * - If active: ensures roleId: 'mate+', isMatePlus: true, status: 'active'.
- *
- * Triggered automatically by daily cron schedule or manually from the Admin Panel.
- */
-export async function GET(req: NextRequest) {
-  return handleSubscriptionExpiryCheck(req);
+// Read and write each page in one transaction. Concurrent renewals must be
+// observed before a downgrade can commit. Keep writes below 200 per page.
+async function processPages(
+  query: Query,
+  apply: (tx: Transaction, row: QueryDocumentSnapshot) => boolean,
+) {
+  const size = 100;
+  const ordered = query.orderBy(FieldPath.documentId()).limit(size);
+  let cursor: string | undefined;
+  let scanned = 0,
+    changed = 0;
+  for (;;) {
+    const page: Query = cursor ? ordered.startAfter(cursor) : ordered;
+    const result = await adminDb.runTransaction(async (tx) => {
+      const snap = await tx.get(page);
+      const updates = snap.docs.filter((row) => apply(tx, row)).length;
+      return { count: snap.size, updates, last: snap.docs.at(-1)?.id };
+    });
+    scanned += result.count;
+    changed += result.updates;
+    if (result.count < size) return { scanned, changed };
+    cursor = result.last;
+  }
 }
 
-export async function POST(req: NextRequest) {
-  return handleSubscriptionExpiryCheck(req);
-}
-
-async function handleSubscriptionExpiryCheck(req: NextRequest) {
+async function run() {
   try {
-    const authHeader = req.headers.get('authorization');
-    const cronSecret = process.env.CRON_SECRET;
-
-    if ((!cronSecret || authHeader !== `Bearer ${cronSecret}`) && (await requestUser(req))?.admin !== true) {
-      return NextResponse.json({ error: 'Unauthorized cron trigger' }, { status: 401 });
-    }
-
-    const now = new Date();
-    const currentTimestamp = Timestamp.fromDate(now);
-
-    let expiredSubscriptionsCount = 0;
-    let revertedUsersCount = 0;
-    let synchronizedUsersCount = 0;
-
-    // 1. Process Subscriptions collection
-    const activeSubsSnapshot = await adminDb
-      .collection('subscriptions')
-      .where('status', '==', 'active')
-      .get();
-
-    const batch = adminDb.batch();
-    let batchOperationsCount = 0;
-
-    for (const subDoc of activeSubsSnapshot.docs) {
-      const data = subDoc.data();
-      const endDate = data.endDate ? (data.endDate.toDate ? data.endDate.toDate() : new Date(data.endDate.seconds * 1000)) : null;
-
-      if (endDate && endDate < now) {
-        batch.update(subDoc.ref, {
-          status: 'expired',
-          expiredAt: currentTimestamp,
-          updatedDate: FieldValue.serverTimestamp(),
-        });
-        expiredSubscriptionsCount++;
-        batchOperationsCount++;
-      }
-    }
-
-    // 2. Process Users collection for Mate+ role holders and isMatePlus flags
-    const usersSnapshot = await adminDb.collection('users').get();
-
-    for (const userDoc of usersSnapshot.docs) {
-      const userData = userDoc.data();
-      const isStaff = userData.roleId === 'admin' || userData.roleId === 'moderator';
-
-      if (isStaff) {
-        // Staff always have premium access
-        if (userData.isMatePlus !== true) {
-          batch.update(userDoc.ref, {
-            isMatePlus: true,
-            updatedDate: FieldValue.serverTimestamp(),
-          });
-          batchOperationsCount++;
-          synchronizedUsersCount++;
-        }
-        continue;
-      }
-
-      if (userData.subscriptionEndDate) {
-        const subEndDate = userData.subscriptionEndDate.toDate
-          ? userData.subscriptionEndDate.toDate()
-          : new Date(userData.subscriptionEndDate.seconds * 1000);
-
-        if (subEndDate < now) {
-          // EXPIRED: downgrade to user, isMatePlus = false
-          if (userData.roleId === 'mate+' || userData.isMatePlus === true || userData.subscriptionStatus === 'active') {
-            batch.update(userDoc.ref, {
-              roleId: 'user',
-              isMatePlus: false,
-              subscriptionStatus: 'expired',
-              updatedDate: FieldValue.serverTimestamp(),
-            });
-            batch.set(adminDb.collection('public_profiles').doc(userDoc.id),{roleId:'user'},{merge:true});
-            revertedUsersCount++;
-            batchOperationsCount++;
-          }
-        } else {
-          // ACTIVE: ensure isMatePlus = true, roleId = 'mate+'
-          if (userData.roleId !== 'mate+' || userData.isMatePlus !== true || userData.subscriptionStatus !== 'active') {
-            batch.update(userDoc.ref, {
-              roleId: 'mate+',
-              isMatePlus: true,
-              subscriptionStatus: 'active',
-              updatedDate: FieldValue.serverTimestamp(),
-            });
-            batch.set(adminDb.collection('public_profiles').doc(userDoc.id),{roleId:'mate+'},{merge:true});
-            synchronizedUsersCount++;
-            batchOperationsCount++;
-          }
-        }
-      } else if (userData.roleId === 'mate+') {
-        // Lifetime or administrative grant without end date
-        if (userData.isMatePlus !== true || userData.subscriptionStatus !== 'active') {
-          batch.update(userDoc.ref, {
-            isMatePlus: true,
-            subscriptionStatus: 'active',
-            updatedDate: FieldValue.serverTimestamp(),
-          });
-          synchronizedUsersCount++;
-          batchOperationsCount++;
-        }
-      } else if (userData.roleId === 'user' && userData.isMatePlus === true) {
-        // Inconsistent user state with no end date
-        batch.update(userDoc.ref, {
+    const now = Date.now();
+    const users = await processPages(
+      adminDb
+        .collection("users")
+        .where(
+          Filter.or(
+            Filter.where("roleId", "==", "mate+"),
+            Filter.where("isMatePlus", "==", true),
+          ),
+        ),
+      (tx, row) => {
+        // The account expiry includes extensions. An old subscription record
+        // expiring by itself must never remove a renewed or lifetime plan.
+        if (!shouldDowngrade(row.data(), now)) return false;
+        tx.update(row.ref, {
+          roleId: "user",
           isMatePlus: false,
-          subscriptionStatus: 'inactive',
+          subscriptionStatus: "expired",
+          updatedAt: FieldValue.serverTimestamp(),
+        });
+        tx.set(
+          adminDb.collection("public_profiles").doc(row.id),
+          { roleId: "user" },
+          { merge: true },
+        );
+        return true;
+      },
+    );
+    const subscriptions = await processPages(
+      adminDb.collection("subscriptions").where("status", "==", "active"),
+      (tx, row) => {
+        if (!isDue(row.get("endDate"), now)) return false;
+        tx.update(row.ref, {
+          status: "expired",
+          expiredAt: Timestamp.fromMillis(now),
           updatedDate: FieldValue.serverTimestamp(),
         });
-        revertedUsersCount++;
-        batchOperationsCount++;
-      }
-    }
-
-    // Commit batch if changes were made
-    if (batchOperationsCount > 0) {
-      await batch.commit();
-    }
-
-    const result = {
-      success: true,
-      message: 'Subscription expiry and isMatePlus synchronization worker completed successfully.',
-      timestamp: now.toISOString(),
-      checkedActiveSubscriptions: activeSubsSnapshot.size,
-      expiredSubscriptionsUpdated: expiredSubscriptionsCount,
-      totalUsersScanned: usersSnapshot.size,
-      revertedUsersCount: revertedUsersCount,
-      synchronizedUsersCount: synchronizedUsersCount,
-    };
-
-    console.log('[Subscription Expiry Worker]:', result);
-
-    return NextResponse.json(result, { status: 200 });
-  } catch (error: any) {
-    console.error('[Subscription Expiry Worker Error]:', error);
-    return NextResponse.json(
-      {
-        success: false,
-        error: error.message || 'Failed to execute subscription expiry check worker.',
+        return true;
       },
-      { status: 500 }
+    );
+    const summary = {
+      success: true,
+      timestamp: new Date(now).toISOString(),
+      checkedActiveSubscriptions: subscriptions.scanned,
+      expiredSubscriptionsUpdated: subscriptions.changed,
+      totalUsersScanned: users.scanned,
+      revertedUsersCount: users.changed,
+    };
+    console.info("Mate+ expiry", summary);
+    return Response.json(summary);
+  } catch (error) {
+    console.error("Mate+ expiry failed", error);
+    return Response.json(
+      { success: false, error: "Expiry check failed. Check server logs." },
+      { status: 500 },
     );
   }
+}
+
+// Vercel Cron sends the configured CRON_SECRET as a bearer token.
+export async function GET(req: Request) {
+  const secret = process.env.CRON_SECRET;
+  if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`)
+    return Response.json(
+      { error: "Unauthorized cron trigger" },
+      { status: 401 },
+    );
+  return run();
+}
+
+export async function POST(req: Request) {
+  if ((await requestUser(req))?.admin !== true)
+    return Response.json(
+      { error: "Administrator access required" },
+      { status: 403 },
+    );
+  return run();
 }

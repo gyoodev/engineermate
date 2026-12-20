@@ -58,6 +58,8 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
 
       await updateDoc(userRef, {
         roleId: 'mate+',
+        isMatePlus: true,
+        subscriptionStatus: 'active',
         subscriptionEndDate: endDate,
       });
 

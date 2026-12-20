@@ -2,15 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Navbar } from './navbar';
-import { Button } from './ui/button';
-import { AlertTriangle, Info } from 'lucide-react';
+import { Navbar, AppLogo } from './navbar';
+import { AlertTriangle, Info, ArrowUp, ArrowUpRight, Calculator, MessagesSquare, BookOpen, UserRound, Mail, CircleHelp } from 'lucide-react';
 import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { CookieConsent } from './cookie-consent';
 import { useTranslation, LanguageProvider } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
-import { AnimatedCodeIcon } from './animated-code-icon';
 import { useSession } from '@/hooks/use-session';
 
 function SessionManager() {
@@ -64,27 +62,34 @@ function MainAppContent({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Global Footer */}
-      <footer className="p-4 sm:p-6 border-t border-border/80 bg-card/40 w-full min-w-0 mt-auto">
-        <div className="w-full max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-center text-xs sm:text-sm text-muted-foreground gap-4">
-          <p>&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved') || 'All rights reserved.'}</p>
-          
-          <div className="animated-pill">
-            <div className="animated-pill-content">
-              <Button variant="outline" size="sm" asChild className="rounded-full h-8 text-xs">
-                <a href="https://gkdev.org" target="_blank" rel="noopener noreferrer">
-                  <AnimatedCodeIcon />
-                  {t('developedBy') || 'Engineered with Precision'}
-                </a>
-              </Button>
+      <footer className="site-end">
+        <div className="landing-width">
+          <div className="end-grid">
+            <div>
+              <Link prefetch={false} href="/" className="end-logo"><AppLogo/>{appSettings?.siteName || 'EngineerMate'}</Link>
+              <a className="end-credit" href="https://gkdev.org" target="_blank" rel="noopener noreferrer">{t('developedBy')} <ArrowUpRight size={15}/></a>
             </div>
+            {[
+              [t('nav.utilities') || 'Utilities & Tools', ['/workbench','Workbench',Calculator], ['/reference',t('nav.reference') || 'Knowledge Base',BookOpen]],
+              [t('nav.community') || 'Community', ['/community',t('nav.communityForum') || 'Community Forum',MessagesSquare], ['/profile',t('nav.myProfile') || 'My Profile',UserRound]],
+              [t('footerSupport') || 'Support', ['/faq',t('faq') || 'FAQ',CircleHelp], ['/contact',t('contactUs') || 'Contact Us',Mail]],
+            ].map(([label,...items]) => (
+              <nav key={String(label)} aria-label={String(label)}>
+                <h2>{String(label)}</h2>
+                {(items as [string,string,typeof Mail][]).map(([href,text,Icon])=>
+                  <Link prefetch={false} key={href} href={href}><Icon size={16}/>{text}</Link>)}
+              </nav>
+            ))}
+            <button type="button" aria-label={t('backToTop')} title={t('backToTop')} onClick={()=>{
+              document.querySelector<HTMLElement>('header a')?.focus({preventScroll:true});
+              window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+            }}><ArrowUp size={19}/></button>
           </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs">
-            <Link href="/faq" className="hover:text-primary transition-colors">{t('faq') || 'FAQ'}</Link>
-            <Link href="/terms" className="hover:text-primary transition-colors">{t('termsOfService') || 'Terms'}</Link>
-            <Link href="/privacy" className="hover:text-primary transition-colors">{t('privacyPolicy') || 'Privacy'}</Link>
-            <Link href="/cookie-policy" className="hover:text-primary transition-colors">{t('cookiePolicy') || 'Cookies'}</Link>
-            <Link href="/contact" className="hover:text-primary transition-colors">{t('contactUs') || 'Contact'}</Link>
+          <div className="end-legal">
+            <p>&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>
+            <Link prefetch={false} href="/terms" className="hover:text-primary transition-colors">{t('termsOfService') || 'Terms'}</Link>
+            <Link prefetch={false} href="/privacy" className="hover:text-primary transition-colors">{t('privacyPolicy') || 'Privacy'}</Link>
+            <Link prefetch={false} href="/cookie-policy" className="hover:text-primary transition-colors">{t('cookiePolicy') || 'Cookies'}</Link>
           </div>
         </div>
       </footer>

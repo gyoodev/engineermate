@@ -1,10 +1,9 @@
-import { requestUser } from "@/lib/request-user";
+import { checkoutUser } from "@/lib/checkout-user";
 import { settle } from "@/lib/checkout";
 
 export async function POST(req: Request) {
-  const user = await requestUser(req);
-  if (!user)
-    return Response.json({ error: "Sign in required" }, { status: 401 });
+  const user = await checkoutUser(req);
+  if (user instanceof Response) return user;
   try {
     if (await settle((await req.json()).orderId, user.uid))
       return Response.json({ success: true });

@@ -1,9 +1,38 @@
 import { adminAuth, adminDb } from "@/firebase/admin";
 
-export async function requestUser(req: Request) {
+export async function requestUser(req: Request, reportServiceErrors = false) {
   const token = req.headers.get("authorization")?.match(/^Bearer (\S+)$/i)?.[1];
   if (!token) return null;
-  return adminAuth.verifyIdToken(token, true).catch(() => null);
+  try {
+    return await adminAuth.verifyIdToken(token, true);
+  } catch (error) {
+    const code = (error as { code?: string }).code;
+    if (
+      reportServiceErrors &&
+      code === "auth/argument-error" &&
+      error instanceof Error &&
+      /incorrect "(aud|iss)" claim/.test(error.message)
+    ) {
+      console.error(
+        "Firebase token project mismatch. Check Firebase Admin and client project IDs.",
+      );
+      throw error;
+    }
+    if (
+      [
+        "auth/id-token-expired",
+        "auth/id-token-revoked",
+        "auth/invalid-id-token",
+        "auth/user-disabled",
+        "auth/user-not-found",
+        "auth/argument-error",
+      ].includes(code || "")
+    )
+      return null;
+    console.error("Firebase verification unavailable", code || "unknown");
+    if (reportServiceErrors) throw error;
+    return null;
+  }
 }
 
 export async function consumeQuota(
