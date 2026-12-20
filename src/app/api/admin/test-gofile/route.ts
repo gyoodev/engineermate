@@ -6,7 +6,13 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function POST(req: NextRequest) {
-  if (!(await requestAdmin(req))) return NextResponse.json({error:'Forbidden'}, {status:403});
+  const user = await requestAdmin(req, true).catch(() => undefined);
+  if (user === undefined)
+    return NextResponse.json(
+      { error: 'Firebase session verification failed. Check project and Admin permissions.' },
+      { status: 503 },
+    );
+  if (!user) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   try {
     const body = await req.json().catch(() => ({}));
     const { configOverride } = body;

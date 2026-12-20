@@ -37,7 +37,11 @@ async function lookupSession(token: string, key: string) {
   return claims.auth_time >= validSince ? claims : null;
 }
 
-export async function requestUser(req: Request, reportServiceErrors = false) {
+export async function requestUser(
+  req: Request,
+  reportServiceErrors = false,
+  allowSignatureFallback = false,
+) {
   const token = req.headers.get("authorization")?.match(/^Bearer (\S+)$/i)?.[1];
   if (!token) return null;
   try {
@@ -69,13 +73,34 @@ export async function requestUser(req: Request, reportServiceErrors = false) {
     const key =
       process.env.FIREBASE_AUTH_API_KEY ||
       process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
-    if (reportServiceErrors && key) {
+    if (key) {
       try {
         return await lookupSession(token, key);
       } catch {
         console.error(
           "Firebase account lookup failed. Check Auth API key and service account permissions.",
         );
+      }
+    }
+
+    // A service account may be allowed to verify token signatures but not to
+    // call Firebase Auth's revocation endpoint. Do not lock staff out of the
+    // settings tests in that case: the token is still cryptographically
+    // verified, and requestAdmin performs a second private Firestore role
+    // check. If an Auth API key is configured, the stricter lookup above is
+    // used first.
+    if (
+      allowSignatureFallback &&
+      [
+        "auth/insufficient-permission",
+        "auth/internal-error",
+        "auth/invalid-credential",
+      ].includes(code || "")
+    ) {
+      try {
+        return await adminAuth.verifyIdToken(token, false);
+      } catch {
+        // Continue to the normal service-error response below.
       }
     }
     console.error("Firebase verification unavailable", code || "unknown");
@@ -88,7 +113,7 @@ export async function requestUser(req: Request, reportServiceErrors = false) {
 // claim stays supported for existing sessions and synchronized tokens, but a
 // missing or stale claim must not lock out a verified profile administrator.
 export async function requestAdmin(req: Request, reportServiceErrors = false) {
-  const user = await requestUser(req, reportServiceErrors);
+  const user = await requestUser(req, reportServiceErrors, true);
   if (!user) return null;
   if (user.admin === true) return user;
   if (!user.uid || user.uid.includes("/")) return null;
