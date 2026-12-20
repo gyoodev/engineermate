@@ -6,12 +6,22 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function POST(req: NextRequest) {
-  const user = await requestAdmin(req, true).catch(() => undefined);
-  if (user === undefined)
+  let user;
+  try {
+    user = await requestAdmin(req, true);
+  } catch (error) {
+    const projectMismatch =
+      error instanceof Error &&
+      /incorrect "(aud|iss)" claim/i.test(error.message);
     return NextResponse.json(
-      { error: 'Firebase session verification failed. Check project and Admin permissions.' },
+      {
+        error: projectMismatch
+          ? 'Firebase project mismatch. The browser and server Firebase projects must be identical.'
+          : 'Firebase session verification failed. Check project and Admin permissions.',
+      },
       { status: 503 },
     );
+  }
   if (!user) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   try {
     const body = await req.json().catch(() => ({}));

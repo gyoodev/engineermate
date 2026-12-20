@@ -199,8 +199,9 @@ export default function AdminSettingsPage() {
   }, [settings, form, testEmailAddress]);
 
   async function checkPayPal(){
-    const messages:Record<string,string>={
-      firebase:bg?'Firebase не успя да провери сесията. Проверете проекта и правата на Firebase Admin.':'Firebase session verification failed. Check project and Admin permissions.',
+      const messages:Record<string,string>={
+        firebase:bg?'Firebase не успя да провери сесията. Проверете проекта и правата на Firebase Admin.':'Firebase session verification failed. Check project and Admin permissions.',
+        project:bg?'Browser и server използват различни Firebase проекти.':'The browser and server use different Firebase projects.',
       admin:bg?'Влезте отново с администраторски права.':'Sign in again as an administrator.',
       firestore:bg?'Сървърът няма достъп до настройките във Firestore.':'The server cannot access Firestore settings.',
       missing:bg?'Запазете Client ID, Secret и среда.':'Save Client ID, secret and environment first.',

@@ -6,8 +6,15 @@ import { authenticatePayPal } from "@/lib/paypal";
 export async function POST(req: Request) {
   const fail = (status: number, code: string) =>
     Response.json({ code }, { status });
-  const user = await requestAdmin(req, true).catch(() => undefined);
-  if (user === undefined) return fail(503, "firebase");
+  let user;
+  try {
+    user = await requestAdmin(req, true);
+  } catch (error) {
+    const projectMismatch =
+      error instanceof Error &&
+      /incorrect "(aud|iss)" claim/i.test(error.message);
+    return fail(503, projectMismatch ? "project" : "firebase");
+  }
   if (!user) return fail(403, "admin");
   try {
     if (!(await consumeQuota(user.uid, "paypal-test", 4)))

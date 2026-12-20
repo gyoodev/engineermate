@@ -3,8 +3,8 @@ import { getAuth } from 'firebase-admin/auth';
 import { getFirestore, initializeFirestore } from 'firebase-admin/firestore';
 
 const projectId =
-  process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
   process.env.FIREBASE_PROJECT_ID ||
+  process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
   process.env.GCLOUD_PROJECT ||
   process.env.GOOGLE_CLOUD_PROJECT ||
   'engineermate-app';
@@ -31,9 +31,16 @@ function initializeFirebaseAdmin(): admin.app.App {
       if (typeof parsed.private_key === 'string') {
         parsed.private_key = parsed.private_key.replace(/\\n/g, '\n');
       }
+      const serviceProjectId =
+        typeof parsed.project_id === 'string' && parsed.project_id.trim()
+          ? parsed.project_id.trim()
+          : projectId;
       return admin.initializeApp({
         credential: admin.credential.cert(parsed),
-        projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || parsed.project_id || projectId,
+        // The service account is authoritative for server-side Firebase. A
+        // stale NEXT_PUBLIC project ID must not make every browser token look
+        // like it belongs to a different project.
+        projectId: serviceProjectId,
       });
     } catch (e: any) {
       console.warn('[Firebase Admin]: Invalid service account JSON or private key.');
