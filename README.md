@@ -30,6 +30,10 @@ Upgrade to Mate+ to unlock advanced diagnostics and AI-powered tools:
 
 ## Getting Started
 
+Use Node 22.13 or newer. See [deployment and migration notes](docs/rollout.md) before publishing Firestore rules or accepting payments.
+
+The [workbench](http://localhost:9002/workbench) runs locally and includes saved comparisons. Use Ctrl+K or Cmd+K to search calculators. [Operations](http://localhost:9002/operations) requires Firebase authentication and stores work orders, parts and measurements per user.
+
 To get started, run the development server:
 
 ```bash
