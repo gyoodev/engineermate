@@ -41,7 +41,10 @@
         "pollOptionPlaceholder": "Option",
         "addOption": "+ Add Another Option",
         "attachedSchematicTitle": "Annotated Schematic Attached",
-        "remove": "Remove"
+        "remove": "Remove",
+        "categoryLockedTitle": "Category locked",
+        "categoryLockedDescription": "This category is locked. Only moderators and administrators can post.",
+        "selectCategory": "Select a category"
     },
     "tabs": {
         "all": "All",

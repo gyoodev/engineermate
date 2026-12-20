@@ -40,9 +40,19 @@ export async function getPayPalConfig(): Promise<PayPalSystemConfig> {
   const rawEnv = (dbSettings?.paypalEnvironment || process.env.PAYPAL_ENVIRONMENT || 'live').toLowerCase();
   const environment: 'sandbox' | 'live' = rawEnv === 'sandbox' ? 'sandbox' : 'live';
 
-  const currency = (dbSettings?.paypalCurrency || 'EUR').toUpperCase();
-  const email = dbSettings?.paypalEmail?.trim() || '';
-  const webhookId = dbSettings?.paypalWebhookId?.trim() || process.env.PAYPAL_WEBHOOK_ID?.trim() || '';
+  const currency = (
+    dbSettings?.paypalCurrency ||
+    process.env.PAYPAL_CURRENCY ||
+    'EUR'
+  ).trim().toUpperCase();
+  const email =
+    dbSettings?.paypalEmail?.trim() ||
+    process.env.PAYPAL_EMAIL?.trim() ||
+    '';
+  const webhookId =
+    dbSettings?.paypalWebhookId?.trim() ||
+    process.env.PAYPAL_WEBHOOK_ID?.trim() ||
+    '';
 
   return {
     clientId,
@@ -115,7 +125,9 @@ export async function createPayPalOrderOnServer({
   const { token: accessToken, base, config } = await getPayPalAccessToken();
 
   const formattedPrice = Number(price).toFixed(2);
-  const targetCurrency = (currency || config.currency || 'EUR').toUpperCase();
+  const targetCurrency = (currency || config.currency || 'EUR')
+    .trim()
+    .toUpperCase();
 
   const payload: any = {
     intent: 'CAPTURE',

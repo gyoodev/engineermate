@@ -14,7 +14,8 @@
         "ai": "Diagnóstico IA",
         "electrical": "Eléctrica",
         "mechanical": "Mecánica",
-        "fluid": "Fluidos e Hidráulica"
+        "fluid": "Fluidos e Hidráulica",
+        "kpi": "📊 KPI & Reliability"
     },
     "tools": {
         "hydraulics-flow": {
@@ -27,7 +28,43 @@
         },
         "part-recognizer": {
             "title": "Reconocedor de Piezas por IA",
-            "description": "Clasificación automática de componentes industriales mediante visión artificial."
+            "description": "Clasificación automática de componentes industriales mediante visión artificial.",
+            "toast": {
+                "noImage": {
+                    "title": "Image required",
+                    "description": "Upload an image first."
+                },
+                "error": {
+                    "title": "Recognition failed",
+                    "description": "Could not recognize this part."
+                }
+            },
+            "premiumFeature": {
+                "title": "Mate+ feature",
+                "description": "Upgrade to use part recognition.",
+                "upgradeButton": "Upgrade to Mate+"
+            },
+            "input": {
+                "imageLabel": "Part image",
+                "uploadInstruction": "Upload a clear image",
+                "descriptionLabel": "Additional description",
+                "descriptionPlaceholder": "Describe the part or symptoms",
+                "recognizingButton": "Recognizing...",
+                "recognizeButton": "Recognize part"
+            },
+            "results": {
+                "title": "Recognition results",
+                "loading": "Analyzing image...",
+                "errorTitle": "No result",
+                "partName": "Part name",
+                "materials": "Materials",
+                "description": "Description",
+                "manufacturerUrl": "Manufacturer website",
+                "visitManufacturer": "Visit manufacturer",
+                "productUrl": "Product page",
+                "viewProductPage": "View product page",
+                "noResults": "No results found"
+            }
         },
         "vibration-analysis": {
             "title": "Analizador de Vibraciones ISO 10816",
@@ -64,6 +101,30 @@
         "oee-calculator": {
             "title": "Analizador de OEE y Eficiencia Global",
             "description": "Evaluación de disponibilidad, rendimiento y calidad de línea."
+        },
+        "mttr-calculator": {
+            "title": "MTTR (Mean Time To Repair) Calculator",
+            "description": "Calculate average corrective maintenance and recovery duration per incident to evaluate maintainability and technician efficiency."
+        },
+        "mtbf-calculator": {
+            "title": "MTBF (Mean Time Between Failures) Calculator",
+            "description": "Evaluate mean operating uptime hours between breakdowns to benchmark machine reliability and availability."
+        },
+        "malfunction-rate-calculator": {
+            "title": "Malfunction & Failure Rate (λ) Calculator",
+            "description": "Determine failure frequency (λ), FIT rates per billion hours, and annualized failure percentage (AFR %)."
+        },
+        "reliability-mtbf-mttr": {
+            "title": "Industrial Reliability & RAMS Solver (MTBF / MTTR)",
+            "description": "Calculate MTBF, MTTR, MTTF, failure rate λ, inherent availability Ao, and exponential mission reliability curves R(t) per ISO 14224."
+        },
+        "ai-copilot": {
+            "title": "AI engineering copilot",
+            "description": "Get engineering assistance and diagnostic guidance."
+        },
+        "hydraulic-simulator": {
+            "title": "Hydraulic simulator",
+            "description": "Model hydraulic system performance."
         }
     },
     "premiumFeature": {

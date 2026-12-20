@@ -108,5 +108,21 @@
         "amount": "Importo",
         "status": "Stato",
         "date": "Data"
+    },
+    "createAccount": "Create account",
+    "achievementsTitle": "Community badges and achievements",
+    "achievementsDesc": "Automatically awarded for technical contributions.",
+    "fullName": "Full name",
+    "workplacePlaceholder": "Enter your workplace",
+    "jobTypePlaceholder": "Enter your job title",
+    "areaOfExpertisePlaceholder": "Enter your expertise",
+    "countryPlaceholder": "Select your country",
+    "countrySearchPlaceholder": "Search countries",
+    "countryNoResult": "No country found",
+    "uploads": {
+        "title": "Uploaded files",
+        "description": "Files uploaded by this account. Downloads are hosted by storage.to.",
+        "open": "Preview / Download",
+        "empty": "No files uploaded yet."
     }
 }

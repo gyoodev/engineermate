@@ -1,7 +1,10 @@
 import { consumeQuota } from "@/lib/request-user";
 import { checkoutUser } from "@/lib/checkout-user";
 import { adminDb } from "@/firebase/admin";
-import { createPayPalOrderOnServer } from "@/lib/paypal";
+import {
+  createPayPalOrderOnServer,
+  getPayPalConfig,
+} from "@/lib/paypal";
 
 export async function POST(req: Request) {
   const user = await checkoutUser(req);
@@ -24,11 +27,20 @@ export async function POST(req: Request) {
 }
 
 async function startOrder(req: Request, uid: string) {
-  if (!(await consumeQuota(uid, "checkout", 5)))
-    return Response.json(
-      { error: "Too many checkout attempts. Retry in a minute." },
-      { status: 429 },
+  try {
+    if (!(await consumeQuota(uid, "checkout", 5)))
+      return Response.json(
+        { error: "Too many checkout attempts. Retry in a minute." },
+        { status: 429 },
+      );
+  } catch (error) {
+    // Rate limiting must not prevent a legitimate payment when the optional
+    // quota document is temporarily unavailable.
+    console.error(
+      "Checkout quota unavailable",
+      (error as { code?: string }).code || "unknown",
     );
+  }
   const settings = (await adminDb.doc("app_settings/general").get()).data();
   const regular = settings?.matePlusPrice > 0 ? settings?.matePlusPrice : 9.99;
   const discount = settings?.matePlusDiscountPrice;
@@ -41,14 +53,16 @@ async function startOrder(req: Request, uid: string) {
       { error: "Price changed. Refresh checkout." },
       { status: 409 },
     );
+  const config = await getPayPalConfig();
+  const currency = config.currency || "EUR";
   const { orderId } = await createPayPalOrderOnServer({
     price,
     userId: uid,
-    currency: "EUR",
+    currency,
   });
   await adminDb
     .collection("checkout")
     .doc(orderId)
-    .create({ uid, cents: Math.round(price * 100) });
+    .create({ uid, cents: Math.round(price * 100), currency });
   return Response.json({ id: orderId });
 }

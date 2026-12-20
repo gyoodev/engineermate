@@ -25,5 +25,7 @@
     },
     "searchPlaceholder": "Buscar utilidades de mantenimiento, bombas, rodamientos...",
     "launchTool": "Abrir Utilidad",
-    "noToolsFound": "No se encontraron utilidades de mantenimiento"
+    "noToolsFound": "No se encontraron utilidades de mantenimiento",
+    "reliabilityCalculator": "RAMS Reliability, MTBF & MTTR Solver",
+    "reliabilityCalculatorDesc": "Calculate MTBF, MTTR, failure rate λ, availability, and mission survival probability per ISO 14224."
 }

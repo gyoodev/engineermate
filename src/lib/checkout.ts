@@ -16,7 +16,7 @@ export async function settle(orderId: string, uid?: string) {
   const matches = () =>
     payment.orderId === orderId &&
     payment.userId === order.uid &&
-    payment.currency === "EUR" &&
+    payment.currency === (order.currency || "EUR") &&
     Math.round(Number(payment.amount) * 100) === order.cents;
   if (!matches()) return false;
   if (uid && payment.status === "APPROVED")

@@ -25,5 +25,7 @@
     },
     "searchPlaceholder": "搜索维护工具、离心泵、轴承计算...",
     "launchTool": "启动工具",
-    "noToolsFound": "未找到相关维护工具"
+    "noToolsFound": "未找到相关维护工具",
+    "reliabilityCalculator": "RAMS Reliability, MTBF & MTTR Solver",
+    "reliabilityCalculatorDesc": "Calculate MTBF, MTTR, failure rate λ, availability, and mission survival probability per ISO 14224."
 }

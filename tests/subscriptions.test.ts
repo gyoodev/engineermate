@@ -16,6 +16,7 @@ const mock = vi.hoisted(() => ({
   collection: vi.fn(),
   create: vi.fn(),
   order: vi.fn(),
+  config: vi.fn(),
   connect: vi.fn(),
   settings: vi.fn(),
 }));
@@ -33,6 +34,7 @@ vi.mock("@/firebase/admin", () => ({
 }));
 vi.mock("@/lib/paypal", () => ({
   createPayPalOrderOnServer: mock.order,
+  getPayPalConfig: mock.config,
   authenticatePayPal: mock.connect,
 }));
 const request = () =>
@@ -134,6 +136,7 @@ function authFixture() {
 }
 beforeEach(() => {
   vi.resetAllMocks();
+  mock.config.mockResolvedValue({ currency: "EUR" });
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -175,7 +178,11 @@ it("creates an order for a verified customer without an email claim", async () =
   mock.order.mockResolvedValue({ orderId: "ORDER12345" });
   expect((await createOrder(request())).status).toBe(200);
   expect(mock.verify).toHaveBeenCalledWith("session", true);
-  expect(mock.create).toHaveBeenCalledWith({ uid: "customer", cents: 999 });
+  expect(mock.create).toHaveBeenCalledWith({
+    uid: "customer",
+    cents: 999,
+    currency: "EUR",
+  });
 });
 it("distinguishes revoked sessions from unavailable Firebase credentials", async () => {
   vi.stubEnv("NEXT_PUBLIC_FIREBASE_API_KEY", "");

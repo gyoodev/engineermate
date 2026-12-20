@@ -151,6 +151,21 @@ function ProfilePageContent() {
     return [...rawPayments].sort((a, b) => (b.createdDate?.seconds || 0) - (a.createdDate?.seconds || 0));
   }, [rawPayments]);
 
+  const userUploadsQuery = useMemoFirebase(
+    () => (user && firestore
+      ? query(collection(firestore, "user_uploads"), where("userId", "==", user.uid))
+      : null),
+    [user?.uid, firestore],
+  );
+  const { data: userUploads, isLoading: uploadsLoading } =
+    useCollection(userUploadsQuery);
+  const uploadedFiles = useMemo(() => {
+    if (!userUploads) return [];
+    return [...userUploads].sort(
+      (a, b) => (b.createdDate?.seconds || 0) - (a.createdDate?.seconds || 0),
+    );
+  }, [userUploads]);
+
   const handleCopyUid = () => {
     if (user?.uid) {
       navigator.clipboard.writeText(user.uid);
@@ -657,6 +672,57 @@ function ProfilePageContent() {
                     })}
                   </div>
                 </div>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card className="glass-card">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base flex items-center gap-2">
+                <ExternalLink className="w-4 h-4 text-primary" />
+                {t("uploads.title") || "Uploaded files"}
+              </CardTitle>
+              <CardDescription className="text-xs">
+                {t("uploads.description") ||
+                  "Files uploaded by this account. Downloads are hosted by storage.to."}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="pt-0">
+              {uploadsLoading ? (
+                <div className="py-6 flex justify-center">
+                  <Loader2 className="animate-spin h-5 w-5 text-primary" />
+                </div>
+              ) : uploadedFiles.length > 0 ? (
+                <div className="space-y-2">
+                  {uploadedFiles.map((upload: any) => (
+                    <div
+                      key={upload.id}
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border bg-card/60 p-3"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold">
+                          {upload.fileName || "Uploaded file"}
+                        </p>
+                        <p className="text-[10px] text-muted-foreground font-mono">
+                          {upload.contentType || "file"} ·{" "}
+                          {upload.size ? `${Math.ceil(upload.size / 1024)} KB` : ""}
+                        </p>
+                      </div>
+                      {upload.fileUrl && (
+                        <Button asChild size="sm" variant="outline" className="gap-1.5 self-start">
+                          <a href={upload.fileUrl} target="_blank" rel="noopener noreferrer">
+                            {t("uploads.open") || "Preview / Download"}
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        </Button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="py-6 text-center text-xs text-muted-foreground">
+                  {t("uploads.empty") || "No files uploaded yet."}
+                </p>
               )}
             </CardContent>
           </Card>

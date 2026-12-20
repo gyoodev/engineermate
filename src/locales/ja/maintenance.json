@@ -25,5 +25,7 @@
     },
     "searchPlaceholder": "保全ツール、ポンプ、ベアリングを検索...",
     "launchTool": "ツールを起動",
-    "noToolsFound": "保全ツールが見つかりませんでした"
+    "noToolsFound": "保全ツールが見つかりませんでした",
+    "reliabilityCalculator": "RAMS Reliability, MTBF & MTTR Solver",
+    "reliabilityCalculatorDesc": "Calculate MTBF, MTTR, failure rate λ, availability, and mission survival probability per ISO 14224."
 }

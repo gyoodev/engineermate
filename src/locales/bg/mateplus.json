@@ -44,7 +44,43 @@
         },
         "part-recognizer": {
             "title": "AI Разпознаване на компоненти",
-            "description": "Качване на снимки на детайли за автоматична класификация на спецификации и материали."
+            "description": "Качване на снимки на детайли за автоматична класификация на спецификации и материали.",
+            "toast": {
+                "noImage": {
+                    "title": "Image required",
+                    "description": "Upload an image first."
+                },
+                "error": {
+                    "title": "Recognition failed",
+                    "description": "Could not recognize this part."
+                }
+            },
+            "premiumFeature": {
+                "title": "Mate+ feature",
+                "description": "Upgrade to use part recognition.",
+                "upgradeButton": "Upgrade to Mate+"
+            },
+            "input": {
+                "imageLabel": "Part image",
+                "uploadInstruction": "Upload a clear image",
+                "descriptionLabel": "Additional description",
+                "descriptionPlaceholder": "Describe the part or symptoms",
+                "recognizingButton": "Recognizing...",
+                "recognizeButton": "Recognize part"
+            },
+            "results": {
+                "title": "Recognition results",
+                "loading": "Analyzing image...",
+                "errorTitle": "No result",
+                "partName": "Part name",
+                "materials": "Materials",
+                "description": "Description",
+                "manufacturerUrl": "Manufacturer website",
+                "visitManufacturer": "Visit manufacturer",
+                "productUrl": "Product page",
+                "viewProductPage": "View product page",
+                "noResults": "No results found"
+            }
         },
         "vibration-analysis": {
             "title": "ISO 10816 Анализ на вибрации",
@@ -81,6 +117,14 @@
         "oee-calculator": {
             "title": "OEE Анализатор за ефективност на оборудването",
             "description": "Оценка на цялостната ефективност на машините чрез наличност, производителност и качество."
+        },
+        "ai-copilot": {
+            "title": "AI engineering copilot",
+            "description": "Get engineering assistance and diagnostic guidance."
+        },
+        "hydraulic-simulator": {
+            "title": "Hydraulic simulator",
+            "description": "Model hydraulic system performance."
         }
     },
     "premiumFeature": {

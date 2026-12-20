@@ -25,5 +25,7 @@
     },
     "searchPlaceholder": "ابحث في أدوات الصيانة، المضخات، المحامل...",
     "launchTool": "تشغيل الأداة",
-    "noToolsFound": "لم يتم العثور على أدوات صيانة"
+    "noToolsFound": "لم يتم العثور على أدوات صيانة",
+    "reliabilityCalculator": "RAMS Reliability, MTBF & MTTR Solver",
+    "reliabilityCalculatorDesc": "Calculate MTBF, MTTR, failure rate λ, availability, and mission survival probability per ISO 14224."
 }

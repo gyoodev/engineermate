@@ -44,7 +44,8 @@
         "getStarted": "Commencer",
         "mobileNav": "Navigation Mobile",
         "platformSubtitle": "Plateforme d'Ingénierie Industrielle",
-        "selectLanguage": "Choisir la langue"
+        "selectLanguage": "Choisir la langue",
+        "reliabilitySolver": "Reliability & MTBF/MTTR"
     },
     "logoutToast": {
         "title": "Déconnecté",
@@ -106,5 +107,7 @@
         "successTitle": "Message envoyé avec succès",
         "successDesc": "Notre équipe vous répondra dans les plus brefs délais.",
         "errorTitle": "Échec de l'envoi"
-    }
+    },
+    "footerSupport": "Support",
+    "backToTop": "Back to top"
 }

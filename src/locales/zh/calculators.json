@@ -29,5 +29,13 @@
     },
     "searchPlaceholder": "搜索电气计算器、欧姆定律、电机选型...",
     "launchCalculator": "启动计算器",
-    "noCalculatorsFound": "未找到相关计算器"
+    "noCalculatorsFound": "未找到相关计算器",
+    "modbusCalculator": "Modbus RTU/TCP & CRC-16 Inspector",
+    "modbusCalculatorDesc": "Compute CRC-16 checksums, build frames, map PLC registers, and decode 32-bit float words.",
+    "analogSignalScaling": "PLC Analog Signal & Sensor Scaling",
+    "analogSignalScalingDesc": "Scale 4-20mA, 0-10V, and ADC counts to engineering units, test NAMUR NE43, and generate SCL code.",
+    "pcbTraceWidth": "PCB Trace Width & Current (IPC-2152)",
+    "pcbTraceWidthDesc": "Calculate required track width, copper cross-section, resistance, voltage drop, and high-voltage clearance.",
+    "smdDecoder": "SMD Component Code & EIA-96 Decoder",
+    "smdDecoderDesc": "Decode 3/4-digit SMD resistors, EIA-96 precision markings, and 3-digit capacitor values."
 }

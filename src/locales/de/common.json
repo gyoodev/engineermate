@@ -44,7 +44,8 @@
         "getStarted": "Jetzt starten",
         "mobileNav": "Mobile Navigation",
         "platformSubtitle": "Plattform für Industrie-Ingenieure",
-        "selectLanguage": "Sprache auswählen"
+        "selectLanguage": "Sprache auswählen",
+        "reliabilitySolver": "Reliability & MTBF/MTTR"
     },
     "logoutToast": {
         "title": "Abgemeldet",
@@ -106,5 +107,7 @@
         "successTitle": "Nachricht erfolgreich gesendet",
         "successDesc": "Unser Team wird sich in Kürze bei Ihnen melden.",
         "errorTitle": "Senden fehlgeschlagen"
-    }
+    },
+    "footerSupport": "Support",
+    "backToTop": "Back to top"
 }

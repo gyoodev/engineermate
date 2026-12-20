@@ -28,12 +28,12 @@
     "unitConverter": "Engineering Unit Converter",
     "unitConverterDesc": "Convert pressure, torque, length, power, energy, and temperature with high precision.",
     "categories": {
-      "all": "All Calculators",
-      "power": "Power & Current",
-      "motors": "Motors",
-      "plc": "PLC & Automation",
-      "components": "Components",
-      "general": "General Units"
+        "all": "All Calculators",
+        "power": "Power & Current",
+        "motors": "Motors",
+        "plc": "PLC & Automation",
+        "components": "Components",
+        "general": "General Units"
     },
     "searchPlaceholder": "Search electrical calculators, Ohm's law, motors...",
     "launchCalculator": "Launch Calculator",

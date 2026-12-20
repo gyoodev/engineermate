@@ -164,6 +164,22 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    // File bytes and share links live on storage.to. Firestore contains only
+    // ownership and metadata, written by the authenticated server route.
+    match /user_uploads/{uploadId} {
+      allow get, list: if isSignedIn() &&
+        (resource.data.userId == request.auth.uid || isAdmin() || isModerator());
+      allow create: if isSignedIn() &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.storage == 'storage.to' &&
+        request.resource.data.keys().hasOnly([
+          'id','userId','userEmail','fileId','fileName','fileUrl',
+          'downloadUrl','previewUrl','storage','size','contentType',
+          'expiresAt','createdDate'
+        ]);
+      allow update, delete: if false;
+    }
+
     // =========================================================================
     // SYSTEM, SESSIONS & SETTINGS
     // =========================================================================

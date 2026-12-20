@@ -1,8 +1,8 @@
-import { getPayPalAccessToken } from "@/lib/paypal";
+import { getPayPalAccessToken, getPayPalConfig } from "@/lib/paypal";
 import { settle } from "@/lib/checkout";
 
 export async function POST(req: Request) {
-  const webhook_id = process.env.PAYPAL_WEBHOOK_ID;
+  const webhook_id = (await getPayPalConfig()).webhookId;
   if (!webhook_id) return new Response(null, { status: 503 });
   const headers = Object.fromEntries(
     [

@@ -41,7 +41,10 @@
         "pollOptionPlaceholder": "Опция",
         "addOption": "+ Добави нова опция",
         "attachedSchematicTitle": "Прикачена анотирана схема",
-        "remove": "Премахни"
+        "remove": "Премахни",
+        "categoryLockedTitle": "Category locked",
+        "categoryLockedDescription": "This category is locked. Only moderators and administrators can post.",
+        "selectCategory": "Select a category"
     },
     "tabs": {
         "all": "Всички",

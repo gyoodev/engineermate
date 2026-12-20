@@ -7,17 +7,22 @@ export const revalidate = 0;
 export async function GET() {
   try {
     const config = await getPayPalConfig();
+    if (!config.clientId) {
+      return NextResponse.json(
+        { error: 'PayPal Client ID is not configured.' },
+        { status: 503 },
+      );
+    }
     return NextResponse.json({
-      clientId: config.clientId || 'sb',
+      clientId: config.clientId,
       environment: config.environment,
       currency: config.currency || 'EUR',
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error('[PayPal Config Error]:', error);
-    return NextResponse.json({
-      clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || process.env.PAYPAL_CLIENT_ID || 'sb',
-      environment: process.env.PAYPAL_ENVIRONMENT || 'live',
-      currency: 'EUR',
-    });
+    return NextResponse.json(
+      { error: 'PayPal configuration is unavailable.' },
+      { status: 503 },
+    );
   }
 }

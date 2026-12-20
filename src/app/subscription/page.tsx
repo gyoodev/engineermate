@@ -24,6 +24,7 @@ import {
 interface PayPalConfig {
   clientId: string;
   currency: string;
+  environment: 'sandbox' | 'live';
 }
 
 function SubscriptionPageContent() {
@@ -53,10 +54,11 @@ function SubscriptionPageContent() {
         const res = await fetch('/api/paypal/config');
         if (res.ok) {
           const data = await res.json();
-          if (data.clientId && data.clientId !== 'sb') {
+          if (data.clientId) {
             setPaypalConfig({
               clientId: data.clientId,
-              currency: 'EUR',
+              currency: data.currency || 'EUR',
+              environment: data.environment === 'sandbox' ? 'sandbox' : 'live',
             });
             return;
           }
@@ -81,6 +83,10 @@ function SubscriptionPageContent() {
   );
 
   const price = isDiscountActive ? settings.matePlusDiscountPrice! : regularPrice;
+  const currencySymbol =
+    { EUR: "€", USD: "$", BGN: "лв", GBP: "£", CAD: "CA$", AUD: "A$" }[
+      paypalConfig?.currency || "EUR"
+    ] || paypalConfig?.currency || "€";
 
   const createOrder = async (uid: string) => {
     setPaymentError('');
@@ -201,7 +207,7 @@ function SubscriptionPageContent() {
           </CardHeader>
           <CardContent className="space-y-6 flex-grow">
             <div className="flex items-baseline gap-1">
-              <span className="text-4xl font-bold font-headline">€0</span>
+              <span className="text-4xl font-bold font-headline">{currencySymbol}0</span>
               <span className="text-xs text-muted-foreground font-medium">{t('freeForever') || '/ forever'}</span>
             </div>
 
@@ -258,10 +264,10 @@ function SubscriptionPageContent() {
 
           <CardContent className="space-y-6 flex-grow">
             <div className="flex items-baseline gap-2">
-              <span className="text-4xl font-bold font-headline text-role-mateplus">€{price}</span>
+              <span className="text-4xl font-bold font-headline text-role-mateplus">{currencySymbol}{price}</span>
               {isDiscountActive && (
                 <span className="text-lg text-muted-foreground line-through decoration-destructive/50">
-                  €{regularPrice}
+                  {currencySymbol}{regularPrice}
                 </span>
               )}
               <span className="text-xs text-muted-foreground font-medium">{t('perMonth') || '/ month'}</span>
@@ -295,7 +301,7 @@ function SubscriptionPageContent() {
             <div className="w-full min-w-0">
               {user && <div className="flex items-center justify-between border-t pt-4 mb-3 text-sm font-semibold">
                 <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-emerald-400"/>Secure checkout</span>
-                <span>€{price.toFixed(2)}</span>
+                <span>{currencySymbol}{price.toFixed(2)}</span>
               </div>}
               {isCapturing ? (
                 <div className="flex flex-col items-center justify-center py-4 gap-2 text-muted-foreground">
@@ -314,7 +320,10 @@ function SubscriptionPageContent() {
                 </div>
               ) : (
                 <div className="rounded-2xl bg-white p-3 sm:p-4 shadow-lg [color-scheme:light]">
-                <PayPalScriptProvider options={{ clientId: paypalConfig.clientId, currency: paypalConfig.currency, intent: "capture" }}>
+                <PayPalScriptProvider
+                  key={`${paypalConfig.environment}:${paypalConfig.clientId}:${paypalConfig.currency}`}
+                  options={{ clientId: paypalConfig.clientId, currency: paypalConfig.currency, intent: "capture" }}
+                >
                   <PayPalButtons
                     key={`${user.uid}:${price}`}
                     createOrder={()=>createOrder(user.uid)}

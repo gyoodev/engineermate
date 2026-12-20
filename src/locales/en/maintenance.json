@@ -20,10 +20,10 @@
     "reliabilityCalculator": "RAMS Reliability, MTBF & MTTR Solver",
     "reliabilityCalculatorDesc": "Calculate MTBF, MTTR, failure rate λ, availability, and mission survival probability per ISO 14224.",
     "categories": {
-      "all": "All Utilities",
-      "mechanical": "Mechanical",
-      "fluids": "Fluids & Pumps",
-      "assets": "Assets & DB"
+        "all": "All Utilities",
+        "mechanical": "Mechanical",
+        "fluids": "Fluids & Pumps",
+        "assets": "Assets & DB"
     },
     "searchPlaceholder": "Search maintenance utilities, pumps, bearings...",
     "launchTool": "Launch Utility",

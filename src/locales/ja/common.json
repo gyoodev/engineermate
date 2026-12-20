@@ -44,7 +44,8 @@
         "getStarted": "今すぐ始める",
         "mobileNav": "モバイルメニュー",
         "platformSubtitle": "産業エンジニアリング統合プラットフォーム",
-        "selectLanguage": "言語を選択"
+        "selectLanguage": "言語を選択",
+        "reliabilitySolver": "Reliability & MTBF/MTTR"
     },
     "logoutToast": {
         "title": "ログアウトしました",
@@ -106,5 +107,7 @@
         "successTitle": "メッセージを送信しました",
         "successDesc": "エンジニアチームより追ってご連絡いたします。",
         "errorTitle": "送信に失敗しました"
-    }
+    },
+    "footerSupport": "Support",
+    "backToTop": "Back to top"
 }

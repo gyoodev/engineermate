@@ -44,7 +44,8 @@
         "getStarted": "ابدأ الآن",
         "mobileNav": "القائمة السريعة",
         "platformSubtitle": "منصة الهندسة الصناعية المتكاملة",
-        "selectLanguage": "اختر اللغة"
+        "selectLanguage": "اختر اللغة",
+        "reliabilitySolver": "Reliability & MTBF/MTTR"
     },
     "logoutToast": {
         "title": "تم تسجيل الخروج",
@@ -106,5 +107,7 @@
         "successTitle": "تم إرسال الرسالة بنجاح",
         "successDesc": "سيتواصل معك فريقنا الهندسي قريباً.",
         "errorTitle": "فشل الإرسال"
-    }
+    },
+    "footerSupport": "Support",
+    "backToTop": "Back to top"
 }

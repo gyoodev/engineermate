@@ -25,5 +25,7 @@
     },
     "searchPlaceholder": "Pesquisar utilitários de manutenção, bombas, rolamentos...",
     "launchTool": "Abrir Utilitário",
-    "noToolsFound": "Nenhum utilitário de manutenção encontrado"
+    "noToolsFound": "Nenhum utilitário de manutenção encontrado",
+    "reliabilityCalculator": "RAMS Reliability, MTBF & MTTR Solver",
+    "reliabilityCalculatorDesc": "Calculate MTBF, MTTR, failure rate λ, availability, and mission survival probability per ISO 14224."
 }

@@ -44,7 +44,8 @@
         "getStarted": "立即体验",
         "mobileNav": "移动端导航",
         "platformSubtitle": "工业工程与自动化综合工作台",
-        "selectLanguage": "选择界面语言"
+        "selectLanguage": "选择界面语言",
+        "reliabilitySolver": "Reliability & MTBF/MTTR"
     },
     "logoutToast": {
         "title": "已退出登录",
@@ -106,5 +107,7 @@
         "successTitle": "消息发送成功",
         "successDesc": "我们的工程团队将尽快与您联系。",
         "errorTitle": "发送失败"
-    }
+    },
+    "footerSupport": "Support",
+    "backToTop": "Back to top"
 }
