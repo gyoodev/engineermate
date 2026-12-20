@@ -1,4 +1,5 @@
 'use client';
+import { authFetch } from '@/lib/auth-fetch';
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { useCollection, useFirestore, useMemoFirebase, useUser } from '@/firebase';
@@ -579,6 +580,7 @@ function EditUserModal({
         { merge: true }
       );
 
+      if (!(await authFetch('/api/admin/sync-role',{method:'POST',body:JSON.stringify({uid:user.id})})).ok) throw Error('Role sync failed');
       toast({
         title: t('userEdit.savedTitle') || 'User Profile Updated',
         description: t('userEdit.savedDesc') || `Details for ${values.name} were updated successfully.`,
@@ -832,6 +834,7 @@ function UserActions({
     if (!firestore) return;
     try {
       await updateDoc(doc(firestore, 'users', targetUser.id), { roleId: newRole });
+      if (!(await authFetch('/api/admin/sync-role',{method:'POST',body:JSON.stringify({uid:targetUser.id})})).ok) throw Error('Role sync failed');
       toast({
         title: 'Role Updated',
         description: `Updated role for ${targetUser.name || 'user'} to ${newRole}.`,
@@ -848,6 +851,7 @@ function UserActions({
         roleId: 'user',
         isMatePlus: false,
         subscriptionStatus: 'deactivated',
+        subscriptionEndDate: null,
       });
 
       // Also update any active subscriptions for this user
@@ -1068,6 +1072,7 @@ export default function AdminUsersPage() {
         roleId: 'user',
         isMatePlus: false,
         subscriptionStatus: 'deactivated',
+        subscriptionEndDate: null,
       });
 
       const subsRef = collection(firestore, 'subscriptions');

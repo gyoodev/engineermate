@@ -192,7 +192,11 @@ export async function uploadFileToGofile(
       headers['Authorization'] = `Bearer ${activeConfig.gofileApiToken.trim()}`;
     }
 
+    const destination = new URL(uploadUrl);
+    if (destination.protocol !== 'https:' || !destination.hostname.endsWith('.gofile.io'))
+      throw new Error('Invalid storage destination');
     const response = await fetch(uploadUrl, {
+      redirect: 'error',
       method: 'POST',
       body: formData,
       headers,

@@ -1,135 +1,53 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getGofileConfig, getBestGofileServer, uploadFileToGofile, sanitizeGofileFolderId, DEFAULT_GOFILE_FOLDER_ID } from '@/lib/gofile';
+import { consumeQuota, requestUser } from "@/lib/request-user";
+import { getGofileConfig, uploadFileToGofile } from "@/lib/gofile";
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
 export const maxDuration = 60;
+const fail = (status: number, error: string) =>
+  Response.json({ success: false, error }, { status });
 
-/**
- * GET: Returns client upload parameters and active storage server
- * allowing browsers to upload directly to Gofile without Vercel 4.5MB payload limits.
- */
-export async function GET() {
+export async function POST(req: Request) {
+  const user = await requestUser(req);
+  if (!user) return fail(401, "Sign in required.");
+  const size = Number(req.headers.get("content-length"));
+  if (!(size > 0 && size <= 4259840))
+    return fail(413, "Maximum file size: 4 MiB.");
   try {
+    if (!(await consumeQuota(user.uid, "upload", 6)))
+      return fail(429, "Retry in a minute.");
+    const file = (await req.formData()).get("file");
+    if (!file || typeof file === "string" || file.size > 4194304)
+      return fail(400, "Invalid file.");
+    const bytes = Buffer.from(await file.arrayBuffer());
+    const valid = [
+      [/\.pdf$/i, "application/pdf", "255044462d"],
+      [/\.png$/i, "image/png", "89504e470d0a1a0a"],
+      [/\.jpe?g$/i, "image/jpeg", "ffd8ff"],
+    ] as const;
+    if (
+      !valid.some(
+        ([ext, mime, signature]) =>
+          ext.test(file.name) &&
+          file.type === mime &&
+          bytes.subarray(0, signature.length / 2).toString("hex") === signature,
+      )
+    )
+      return fail(415, "Expected PDF, PNG or JPEG.");
     const config = await getGofileConfig();
-
-    if (config && config.gofileEnabled === false) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'Gofile file uploading service is currently disabled in system settings.',
-        },
-        { status: 503 }
-      );
-    }
-
-    const server = await getBestGofileServer(config?.gofileServer);
-
-    let uploadUrl = 'https://upload.gofile.io/uploadfile';
-    if (server && server !== 'auto' && server !== 'upload') {
-      if (server.startsWith('http://') || server.startsWith('https://')) {
-        uploadUrl = server.endsWith('/uploadfile') || server.endsWith('/uploadFile')
-          ? server
-          : `${server.replace(/\/+$/, '')}/uploadfile`;
-      } else {
-        const cleanServer = server.replace(/\.gofile\.io$/, '').replace(/^https?:\/\//, '');
-        uploadUrl = `https://${cleanServer}.gofile.io/uploadfile`;
-      }
-    }
-
-    const cleanFolderId = sanitizeGofileFolderId(config?.gofileFolderId) || DEFAULT_GOFILE_FOLDER_ID;
-
-    return NextResponse.json({
+    if (config?.gofileEnabled === false || !config?.gofileApiToken)
+      return fail(503, "Storage unavailable.");
+    const result = await uploadFileToGofile(
+      bytes,
+      file.name,
+      config,
+      file.type,
+    );
+    if (!result.success || !result.data) return fail(502, "Upload failed.");
+    const { downloadPage, fileId, fileName, directLink } = result.data;
+    return Response.json({
       success: true,
-      uploadUrl,
-      token: (config?.gofileApiToken || '').trim(),
-      folderId: cleanFolderId,
-      server,
+      file: { downloadPage, fileId, fileName, directLink },
     });
-  } catch (error: any) {
-    console.error('[API /api/upload GET Error]:', error);
-    return NextResponse.json(
-      {
-        success: false,
-        error: error.message || 'Failed to retrieve upload parameters.',
-      },
-      { status: 500 }
-    );
-  }
-}
-
-/**
- * POST: Server-side proxy upload (fallback)
- */
-export async function POST(req: NextRequest) {
-  try {
-    const config = await getGofileConfig();
-
-    if (config && config.gofileEnabled === false) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'Gofile file uploading service is currently disabled in system settings.',
-        },
-        { status: 503 }
-      );
-    }
-
-    const formData = await req.formData();
-    const file = formData.get('file');
-
-    if (!file || !(file instanceof Blob)) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'No valid file provided in upload request.',
-        },
-        { status: 400 }
-      );
-    }
-
-    const rawFileName = (file as any).name || 'upload_' + Date.now();
-    const mimeType = (file as any).type || 'application/octet-stream';
-    const rawFolderId = (formData.get('folderId') as string) || config?.gofileFolderId || DEFAULT_GOFILE_FOLDER_ID;
-    const cleanFolderId = sanitizeGofileFolderId(rawFolderId) || DEFAULT_GOFILE_FOLDER_ID;
-
-    const arrayBuffer = await file.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-
-    const uploadResult = await uploadFileToGofile(
-      buffer,
-      rawFileName,
-      {
-        ...(config || {}),
-        gofileFolderId: cleanFolderId,
-      },
-      mimeType
-    );
-
-    if (!uploadResult.success) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: uploadResult.error || 'Failed to upload file to Gofile.',
-          server: uploadResult.server,
-        },
-        { status: 502 }
-      );
-    }
-
-    return NextResponse.json({
-      success: true,
-      file: uploadResult.data,
-      server: uploadResult.server,
-    });
-  } catch (error: any) {
-    console.error('[API /api/upload Error]:', error);
-    return NextResponse.json(
-      {
-        success: false,
-        error: error.message || 'Internal server error processing file upload.',
-      },
-      { status: 500 }
-    );
+  } catch {
+    return fail(500, "Upload failed.");
   }
 }

@@ -22,6 +22,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { WithId } from "@/firebase/firestore/use-collection";
+import { authFetch } from '@/lib/auth-fetch';
 
 const equipmentSchema = z.object({
   name: z.string().min(1, 'Name is required'),
@@ -34,6 +35,7 @@ const equipmentSchema = z.object({
   lubricants: z.string().optional(),
   maintenanceParts: z.string().optional(),
   criticalParts: z.string().optional(),
+  ratings: z.string().optional(),
 });
 
 type Equipment = WithId<z.infer<typeof equipmentSchema>>;
@@ -45,7 +47,7 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
   const { toast } = useToast();
   const { t } = useTranslation('equipment');
   const [loading, setLoading] = useState(false);
-  const isEditMode = !!equipment;
+  const isEditMode = !!equipment?.id;
 
   const form = useForm<z.infer<typeof equipmentSchema>>({
     resolver: zodResolver(equipmentSchema),
@@ -60,6 +62,7 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
       lubricants: equipment?.lubricants || '',
       maintenanceParts: equipment?.maintenanceParts || '',
       criticalParts: equipment?.criticalParts || '',
+      ratings: equipment?.ratings || '',
     },
   });
 
@@ -91,6 +94,23 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 max-h-[70vh] overflow-y-auto p-1 pr-4">
+        <label className="block text-sm">AI · Send nameplate photo to Gemini (JPEG/PNG/WebP under 2.8 MB). Verify all values before saving.
+          <Input type="file" accept="image/jpeg,image/png,image/webp" disabled={loading} onChange={async e=>{
+            const file=e.target.files?.[0];if(!file)return;
+            if(file.size>2800000){toast({title:'Photo too large'});return;}
+            setLoading(true);
+            try{
+              const image=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file)});
+              const res=await authFetch('/api/engineering',{method:'POST',body:JSON.stringify({image})});
+              if(!res.ok)throw Error();
+              const data=await res.json();
+              for(const key of ['name','model','manufacturer','type','serialNumber','ratings'] as const)
+                if(data[key])form.setValue(key,data[key],{shouldDirty:true});
+            }catch{toast({title:'Unable to read nameplate. Enter values manually.',variant:'destructive'});}
+            finally{setLoading(false);}
+          }}/>
+        </label>
+        <label className="block text-sm">Nameplate ratings<Textarea {...form.register('ratings')}/></label>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <FormField control={form.control} name="name" render={({ field }) => (
             <FormItem><FormLabel>{t('form.name')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
@@ -131,59 +151,8 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
   )
 }
 
-function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
-  const { t } = useTranslation('equipment');
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isScanning, setIsScanning] = useState(false);
-  
-  useEffect(() => {
-    async function setupCamera() {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-        }
-      } catch (err) {
-        console.error(t('barcodeScanner.videoError'), err);
-      }
-    }
-    setupCamera();
-    return () => {
-      if (videoRef.current && videoRef.current.srcObject) {
-        const stream = videoRef.current.srcObject as MediaStream;
-        stream.getTracks().forEach(track => track.stop());
-      }
-    };
-  }, [t]);
-
-  const handleScan = () => {
-    setIsScanning(true);
-    setTimeout(() => {
-      const mockId = `MOCK-${Date.now()}`;
-      onScan(mockId);
-      setIsScanning(false);
-    }, 1500);
-  }
-
-  return (
-    <div className="space-y-4">
-      <div className="relative aspect-video bg-black rounded-md overflow-hidden">
-        <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
-        {isScanning && (
-            <div className="absolute inset-0 flex items-center justify-center bg-black/50">
-                <div className="w-full h-0.5 bg-primary animate-pulse" />
-            </div>
-        )}
-      </div>
-      <Button onClick={handleScan} disabled={isScanning} className="w-full">
-        {isScanning ? <Loader2 className="animate-spin" /> : <QrCode className="mr-2"/>}
-        {isScanning ? t('barcodeScanner.scanning') : t('barcodeScanner.simulateScan')}
-      </Button>
-    </div>
-  )
-}
-
-
+import { BarcodeScanner } from '@/components/barcode-scanner';
+import {QRCodeSVG} from 'qrcode.react';
 export default function EquipmentPage() {
   const { t } = useTranslation('equipment');
   const { user, isUserLoading } = useUser();
@@ -210,6 +179,8 @@ export default function EquipmentPage() {
   };
   
   const handleScanAdd = (scannedId: string) => {
+    const existing = equipmentData?.find(item=>item.serialNumber === scannedId || 'EM:'+item.id === scannedId);
+    if(existing){setOpenScan(false);setSelectedEquipment(existing);return;}
     const newEquip = { name: `Scanned Item ${scannedId}`, serialNumber: scannedId } as Equipment;
     setSelectedEquipment(newEquip);
     setOpenScan(false);
@@ -258,12 +229,19 @@ export default function EquipmentPage() {
     linkElement.click();
   }
 
-  const exportExcel = () => {
-    toast({ title: t('reports.comingSoon'), description: t('reports.comingSoonDescription') });
+  const exportExcel = async () => {
+    const x=await import('xlsx');
+    const book=x.utils.book_new();
+    x.utils.book_append_sheet(book,x.utils.json_to_sheet(equipmentData||[]),'Equipment');
+    x.writeFile(book,'equipment.xlsx');
   }
 
-  const exportPDF = () => {
-    toast({ title: t('reports.comingSoon'), description: t('reports.comingSoonPdf') });
+  const exportPDF = async () => {
+    const {jsPDF}=await import('jspdf');
+    const {default:table}=await import('jspdf-autotable');
+    const pdf=new jsPDF({orientation:'landscape'});
+    table(pdf,{head:[['Name','Model','Manufacturer','Serial','Location','Ratings']],body:(equipmentData||[]).map(a=>[a.name,a.model||'',a.manufacturer||'',a.serialNumber||'',a.location||'',a.ratings||''])});
+    pdf.save('equipment.pdf');
   }
 
   return (
@@ -304,10 +282,8 @@ export default function EquipmentPage() {
                   <p className="text-xs text-foreground mt-0.5">{value.toString()}</p>
                 </div>
               ))}
-              <div className="flex items-center space-x-2 pt-2">
-                  <Switch id="maintenance-alerts" />
-                  <Label htmlFor="maintenance-alerts" className="text-xs">{t('detailsDialog.maintenanceAlerts')}</Label>
-              </div>
+              <QRCodeSVG value={'EM:'+selectedEquipment?.id} marginSize={4}/>
+              <Button asChild><Link href={'/operations#'+selectedEquipment?.id}>Maintenance & readings →</Link></Button>
             </div>
             <div className="flex justify-end gap-2 mt-4 pt-2 border-t">
                 <Button variant="destructive" size="sm" onClick={() => handleDelete(selectedEquipment!.id)} disabled={isDeleting} className="text-xs">
@@ -327,6 +303,7 @@ export default function EquipmentPage() {
               <CardDescription className="text-xs">{t('allEquipmentDescription') || 'Logged industrial assets and maintenance registers.'}</CardDescription>
             </div>
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <Button asChild size="sm" variant="outline"><Link href="/operations">Work orders</Link></Button>
               <Dialog open={openScan} onOpenChange={setOpenScan}>
                 <DialogTrigger asChild>
                    <Button variant="outline" size="sm" className="text-xs h-8 gap-1.5 flex-1 sm:flex-none"><QrCode className="w-3.5 h-3.5" /> {t('scanQr')}</Button>

@@ -251,7 +251,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
               ref={fileInputRef}
               onChange={handleFileChange}
               className="hidden"
-              accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.txt,.zip,.dwg,.dxf"
+              accept=".pdf,.png,.jpg,.jpeg"
             />
             {selectedFile ? (
               <div className="flex items-center justify-between p-2.5 rounded-lg border border-primary/40 bg-primary/5 text-xs">
@@ -280,7 +280,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
               >
                 <UploadCloud className="w-6 h-6 text-muted-foreground mx-auto mb-1.5" />
                 <p className="text-xs font-medium text-foreground">Click to select PDF, datasheet, or schematic</p>
-                <p className="text-[10px] text-muted-foreground mt-0.5">Supports PDF, DOCX, ZIP, PNG, DWG up to 100MB</p>
+                <p className="text-xs text-muted-foreground mt-0.5">PDF, JPEG or PNG · up to 4 MiB</p>
               </div>
             )}
           </div>

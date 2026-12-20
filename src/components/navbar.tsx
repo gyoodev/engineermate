@@ -55,7 +55,9 @@ import { cn } from '@/lib/utils';
 
 function AppLogo() {
   return (
-    <Image src="/images/logo.png" alt="EngineerMate Logo" width={38} height={38} priority className="object-contain" />
+    <svg aria-hidden className="brand-mark" width="36" height="38" viewBox="0 0 36 38" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round">
+      <path d="M32 11 18 3 4 11v16l14 8 14-8M4 11l14 8 14-8M4 19l14 8 14-8"/>
+    </svg>
   );
 }
 
@@ -117,23 +119,20 @@ export function Navbar({ settings }: { settings?: any }) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/85 backdrop-blur-md transition-all shadow-sm">
-      <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-2">
         {/* 1. Left: Brand Logo & Title */}
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
             <AppLogo />
             <div className="flex flex-col">
-              <span className="text-lg font-bold font-headline tracking-tight text-foreground group-hover:text-primary transition-colors">
-                {siteName}
-              </span>
-              <span className="text-[10px] text-muted-foreground -mt-1 font-mono hidden sm:inline-block">
-                {t('nav.platformSubtitle') || 'Industrial Engineering Platform'}
+              <span className="text-xl font-bold font-headline tracking-tight text-foreground">
+                {siteName==='EngineerMate'?<>Engineer<span className="text-primary">Mate</span></>:siteName}
               </span>
             </div>
           </Link>
 
           {/* 2. Center: Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 text-xs font-semibold">
+          <nav className="hidden xl:flex items-center gap-1 text-[13px] font-medium">
             {/* Home */}
             <Link
               href="/"
@@ -191,6 +190,8 @@ export function Navbar({ settings }: { settings?: any }) {
                     <span>{t('nav.equipmentDb') || 'Equipment Database'}</span>
                   </Link>
                 </DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/operations">Work orders & inventory</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/workbench">Workbench · Ctrl K</Link></DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -207,9 +208,6 @@ export function Navbar({ settings }: { settings?: any }) {
                 >
                   <Crown className="w-4 h-4 fill-current text-role-mateplus" />
                   <span>{t('nav.mateplus') || 'Mate+ Pro'}</span>
-                  <Badge className="bg-role-mateplus text-white text-[9px] px-1 py-0 h-4 font-bold ml-0.5">
-                    PRO
-                  </Badge>
                   <ChevronDown className="w-3 h-3 ml-0.5 opacity-70" />
                 </button>
               </DropdownMenuTrigger>
@@ -286,11 +284,11 @@ export function Navbar({ settings }: { settings?: any }) {
               <Button
                 variant="outline"
                 size="sm"
-                className="h-8 px-2.5 text-xs rounded-full gap-1.5 bg-card/80 border-border/80 hover:bg-muted font-semibold shadow-sm"
+                className="h-9 px-2 text-xs gap-1.5 bg-transparent border-transparent hover:bg-muted font-semibold"
                 title="Change language / Смяна на език"
               >
-                <Globe className="w-3.5 h-3.5 text-primary flex-shrink-0" />
-                <span>{currentLang.flag} {currentLang.code.toUpperCase()}</span>
+                <Globe className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                <span>{currentLang.code.toUpperCase()}</span>
                 <ChevronDown className="w-3 h-3 opacity-60 ml-0.5" />
               </Button>
             </DropdownMenuTrigger>
@@ -417,7 +415,7 @@ export function Navbar({ settings }: { settings?: any }) {
           {/* 4. Mobile Hamburger Menu Trigger */}
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden h-9 w-9 text-muted-foreground hover:text-foreground">
+              <Button variant="ghost" size="icon" aria-label="Menu" className="xl:hidden h-10 w-10 text-muted-foreground hover:text-foreground">
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Toggle navigation menu</span>
               </Button>
@@ -518,6 +516,8 @@ export function Navbar({ settings }: { settings?: any }) {
                   </SheetClose>
 
                   {/* Mate+ Highlighted Mobile Card */}
+                  <SheetClose asChild><Link className="block p-3" href="/operations">Work orders & inventory</Link></SheetClose>
+                  <SheetClose asChild><Link className="block p-3" href="/workbench">Engineering workbench</Link></SheetClose>
                   <SheetClose asChild>
                     <Link
                       href="/mateplus"

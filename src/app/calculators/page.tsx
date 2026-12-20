@@ -1,6 +1,5 @@
 
-// This page has been moved to /electrical.
-// This file can be deleted.
+import { redirect } from 'next/navigation';
 export default function CalculatorsPage() {
-  return null;
+  redirect('/workbench');
 }

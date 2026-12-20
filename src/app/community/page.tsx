@@ -679,7 +679,7 @@ function ThreadListItem({
   const { t } = useTranslation('community');
 
   const authorRef = useMemoFirebase(
-    () => (firestore && user ? doc(firestore, 'users', thread.authorId) : null),
+    () => (firestore && user ? doc(firestore, 'public_profiles', thread.authorId) : null),
     [firestore, thread.authorId, user]
   );
   const { data: author } = useDoc(authorRef);

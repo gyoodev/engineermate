@@ -20,8 +20,8 @@ const formSchema = z.object({
   powerUnit: z.enum(['hp', 'kw']),
   voltage: z.coerce.number().positive(),
   phase: z.enum(['single', 'three']),
-  efficiency: z.coerce.number().min(0).max(100),
-  powerFactor: z.coerce.number().min(0).max(1),
+  efficiency: z.coerce.number().positive().max(100),
+  powerFactor: z.coerce.number().positive().max(1),
 });
 
 export default function MotorCurrentPage() {

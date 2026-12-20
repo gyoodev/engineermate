@@ -349,8 +349,10 @@ export async function activateUserMatePlus({
     subscriptionEndDate.setMonth(subscriptionEndDate.getMonth() + durationMonths);
 
     // 3. Update user document
+    const roleId = ['admin','moderator'].includes(userData?.roleId) ? userData?.roleId : 'mate+';
+    transaction.set(adminDb.collection('public_profiles').doc(userId),{roleId},{merge:true});
     transaction.update(userRef, {
-      roleId: 'mate+',
+      roleId,
       isMatePlus: true,
       subscriptionStatus: 'active',
       subscriptionEndDate: subscriptionEndDate,

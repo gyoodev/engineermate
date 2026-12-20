@@ -11,7 +11,6 @@ export async function GET() {
       clientId: config.clientId || 'sb',
       environment: config.environment,
       currency: config.currency || 'EUR',
-      email: config.email || '',
     });
   } catch (error: any) {
     console.error('[PayPal Config Error]:', error);

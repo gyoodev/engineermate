@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { adminDb } from '@/firebase/admin';
+import { requestUser } from '@/lib/request-user';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 
 export const dynamic = 'force-dynamic';
@@ -25,8 +26,7 @@ async function handleSubscriptionExpiryCheck(req: NextRequest) {
     const authHeader = req.headers.get('authorization');
     const cronSecret = process.env.CRON_SECRET;
 
-    // If CRON_SECRET is configured, verify header if provided
-    if (cronSecret && authHeader && authHeader !== `Bearer ${cronSecret}`) {
+    if ((!cronSecret || authHeader !== `Bearer ${cronSecret}`) && (await requestUser(req))?.admin !== true) {
       return NextResponse.json({ error: 'Unauthorized cron trigger' }, { status: 401 });
     }
 
@@ -95,6 +95,7 @@ async function handleSubscriptionExpiryCheck(req: NextRequest) {
               subscriptionStatus: 'expired',
               updatedDate: FieldValue.serverTimestamp(),
             });
+            batch.set(adminDb.collection('public_profiles').doc(userDoc.id),{roleId:'user'},{merge:true});
             revertedUsersCount++;
             batchOperationsCount++;
           }
@@ -107,6 +108,7 @@ async function handleSubscriptionExpiryCheck(req: NextRequest) {
               subscriptionStatus: 'active',
               updatedDate: FieldValue.serverTimestamp(),
             });
+            batch.set(adminDb.collection('public_profiles').doc(userDoc.id),{roleId:'mate+'},{merge:true});
             synchronizedUsersCount++;
             batchOperationsCount++;
           }

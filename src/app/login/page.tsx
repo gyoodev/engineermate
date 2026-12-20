@@ -52,6 +52,7 @@ export default function LoginPage() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    if(!auth){toast({title:'Sign-in unavailable. Firebase is not configured.',variant:'destructive'});return;}
     setLoading(true);
     try {
       await signInWithEmailAndPassword(auth, values.email, values.password);

@@ -232,7 +232,7 @@ function CommentItem({
   const { t } = useTranslation('community');
 
   const authorRef = useMemoFirebase(
-    () => (firestore ? doc(firestore, 'users', comment.authorId) : null),
+    () => (firestore ? doc(firestore, 'public_profiles', comment.authorId) : null),
     [firestore, comment.authorId]
   );
   const { data: author, isLoading } = useDoc(authorRef);
@@ -475,7 +475,7 @@ export default function ThreadDetailPage() {
   };
 
   const authorRef = useMemoFirebase(
-    () => (firestore && liveThread?.authorId ? doc(firestore, 'users', liveThread.authorId) : null),
+    () => (firestore && liveThread?.authorId ? doc(firestore, 'public_profiles', liveThread.authorId) : null),
     [firestore, liveThread?.authorId]
   );
   const { data: author } = useDoc(authorRef);

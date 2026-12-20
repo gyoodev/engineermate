@@ -48,7 +48,7 @@ export function CommunityActivityBanner({
 
   // Fetch recent active community members
   const usersQuery = useMemoFirebase(
-    () => (firestore ? query(collection(firestore, 'users'), limit(15)) : null),
+    () => (firestore ? query(collection(firestore, 'public_profiles'), limit(15)) : null),
     [firestore]
   );
   const { data: rawUsers, isLoading: isUsersLoading } = useCollection(usersQuery);

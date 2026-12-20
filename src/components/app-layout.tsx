@@ -45,7 +45,7 @@ function MainAppContent({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation('common');
 
   const appSettingsRef = useMemoFirebase(
-    () => (firestore ? doc(firestore, 'app_settings', 'general') : null),
+    () => (firestore ? doc(firestore, 'public_settings', 'general') : null),
     [firestore]
   );
   const { data: appSettings } = useDoc(appSettingsRef);

@@ -3,7 +3,6 @@
 
 import React, { useMemo, type ReactNode } from 'react';
 import { FirebaseProvider, initializeFirebase } from '@/firebase';
-import { LanguageProvider } from '@/hooks/use-translation';
 
 export function FirebaseClientProvider({ children }: { children: ReactNode }) {
   const firebaseServices = useMemo(() => {
@@ -19,9 +18,7 @@ export function FirebaseClientProvider({ children }: { children: ReactNode }) {
       auth={firebaseServices.auth}
       firestore={firebaseServices.firestore}
     >
-      <LanguageProvider>
-        {children}
-      </LanguageProvider>
+      {children}
     </FirebaseProvider>
   );
 }

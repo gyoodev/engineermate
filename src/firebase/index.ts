@@ -33,7 +33,6 @@ export function initializeFirebase(): { firebaseApp: FirebaseApp, auth: Auth, fi
         // This is a critical configuration error. Log it for debugging.
         // During a Vercel build, this might be expected if env vars aren't available.
         // We return null services to allow the build to pass. The client will try to init again.
-        console.error("Firebase config is missing. Ensure NEXT_PUBLIC_FIREBASE_* environment variables are set in your hosting provider.");
         return { firebaseApp: null, auth: null, firestore: null };
       }
       // If we have a config, initialize the app with it.

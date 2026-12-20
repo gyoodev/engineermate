@@ -171,7 +171,8 @@ export default function AdminSubscriptionsPage() {
   const handleRunExpiryCheck = async () => {
     setIsRunningWorker(true);
     try {
-      const res = await fetch('/api/cron/check-subscriptions', { method: 'POST' });
+      const {authFetch}=await import('@/lib/auth-fetch');
+      const res = await authFetch('/api/cron/check-subscriptions', { method: 'POST' });
       const data = await res.json();
       if (res.ok) {
         toast({

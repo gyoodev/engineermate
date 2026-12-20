@@ -4,7 +4,6 @@
 import * as React from 'react';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, updateDoc } from 'firebase/firestore';
-import { Loader2 } from 'lucide-react';
 
 export const SUPPORTED_LANGUAGES = [
   { code: 'en', name: 'English', nativeName: 'English', flag: '🇬🇧', dir: 'ltr' },
@@ -75,14 +74,10 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   const { data: userProfile, isLoading: isProfileLoading } = useDoc(userProfileRef);
 
   React.useEffect(() => {
-    if (isUserLoading || (user && isProfileLoading)) {
-      return; 
-    }
-
     const storedLang = localStorage.getItem('language');
     let initialLang = storedLang || 'en';
 
-    if (userProfile?.language) {
+    if (user && userProfile?.id===user.uid && userProfile?.language) {
       initialLang = userProfile.language;
     }
     
@@ -123,7 +118,7 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
 
   return (
     <LanguageContext.Provider value={{ lang, setLanguage, isInitialLoading }}>
-      {isInitialLoading ? <div className="h-screen w-full flex justify-center items-center"><Loader2 className="animate-spin h-8 w-8" /></div> : children}
+      {children}
     </LanguageContext.Provider>
   );
 }

@@ -101,7 +101,7 @@ export default function UserPublicProfilePage() {
 
   // Fetch target user's public profile
   const userDocRef = useMemoFirebase(
-    () => (firestore && userId ? doc(firestore, 'users', userId) : null),
+    () => (firestore && userId ? doc(firestore, 'public_profiles', userId) : null),
     [firestore, userId]
   );
   const { data: userProfile, isLoading: isUserLoading } = useDoc(userDocRef);

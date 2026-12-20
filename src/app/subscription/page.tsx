@@ -1,4 +1,5 @@
 'use client';
+import { authFetch } from '@/lib/auth-fetch';
 
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { Button } from "@/components/ui/button";
@@ -40,7 +41,7 @@ function SubscriptionPageContent() {
     setIsClient(true);
   }, []);
 
-  const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'app_settings', 'general') : null), [firestore]);
+  const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'public_settings', 'general') : null), [firestore]);
   const { data: settings, isLoading: isLoadingSettings } = useDoc(settingsRef);
 
   useEffect(() => {
@@ -88,7 +89,7 @@ function SubscriptionPageContent() {
         throw new Error("User not logged in");
       }
 
-      const res = await fetch('/api/paypal/create-order', {
+      const res = await authFetch('/api/paypal/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId: user.uid, price }),
@@ -113,7 +114,7 @@ function SubscriptionPageContent() {
   const onApprove = async (data: any) => {
     setIsCapturing(true);
     try {
-      const res = await fetch('/api/paypal/capture-order', {
+      const res = await authFetch('/api/paypal/capture-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -125,49 +126,6 @@ function SubscriptionPageContent() {
       const result = await res.json();
       if (!res.ok) {
         throw new Error(result.error || 'Failed to capture payment with PayPal.');
-      }
-
-      // Execute immediate client-side Firestore synchronization
-      if (user && firestore) {
-        try {
-          const { setDoc, updateDoc, serverTimestamp, Timestamp } = await import('firebase/firestore');
-          const userDocRef = doc(firestore, 'users', user.uid);
-          const paymentId = data.orderID || `paypal_${Date.now()}`;
-          const paymentDocRef = doc(firestore, 'payments', paymentId);
-          const now = new Date();
-          const thirtyDaysLater = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
-
-          await updateDoc(userDocRef, {
-            roleId: 'mate+',
-            isMatePlus: true,
-            subscriptionStatus: 'active',
-            subscriptionStartDate: Timestamp.fromDate(now),
-            subscriptionEndDate: Timestamp.fromDate(thirtyDaysLater),
-            updatedAt: serverTimestamp(),
-          }).catch(async () => {
-            await setDoc(userDocRef, {
-              roleId: 'mate+',
-              isMatePlus: true,
-              subscriptionStatus: 'active',
-              subscriptionStartDate: Timestamp.fromDate(now),
-              subscriptionEndDate: Timestamp.fromDate(thirtyDaysLater),
-              updatedAt: serverTimestamp(),
-            }, { merge: true });
-          });
-
-          await setDoc(paymentDocRef, {
-            userId: user.uid,
-            amount: Number(price) * 100,
-            currency: 'EUR',
-            status: 'succeeded',
-            plan: 'mate+',
-            createdDate: Timestamp.fromDate(now),
-            paymentMethod: 'paypal',
-            orderId: data.orderID,
-          }, { merge: true });
-        } catch (dbSyncErr) {
-          console.warn("Client Firestore direct sync notice:", dbSyncErr);
-        }
       }
 
       toast({

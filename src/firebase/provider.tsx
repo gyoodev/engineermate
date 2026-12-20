@@ -139,14 +139,12 @@ export const useFirebase = (): FirebaseServicesAndUser => {
 
 /** Hook to access Firebase Auth instance. */
 export const useAuth = (): Auth => {
-  const { auth } = useFirebase();
-  return auth;
+  return React.useContext(FirebaseContext)?.auth!;
 };
 
 /** Hook to access Firestore instance. */
 export const useFirestore = (): Firestore => {
-  const { firestore } = useFirebase();
-  return firestore;
+  return React.useContext(FirebaseContext)?.firestore!;
 };
 
 /** Hook to access Firebase App instance. */

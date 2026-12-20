@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef, useState, useMemo } from 'react';
-import { gsap } from 'gsap';
+import React, { useState, useMemo } from 'react';
+
 import {
   Wrench,
   Cog,
@@ -51,9 +51,9 @@ const UTILITIES: MaintenanceItem[] = [
 
 export default function MaintenancePage() {
   const { t } = useTranslation('maintenance');
-  const mainContainerRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
+
+
+
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -73,26 +73,11 @@ export default function MaintenancePage() {
     });
   }, [selectedCategory, searchQuery, t]);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (mainContainerRef.current) {
-        gsap.to(mainContainerRef.current, { autoAlpha: 1, duration: 0.4 });
-      }
-      if (headerRef.current) {
-        gsap.from(headerRef.current, {
-          duration: 0.6,
-          y: 20,
-          autoAlpha: 0,
-          ease: 'power3.out',
-        });
-      }
-    }, mainContainerRef);
-    return () => ctx.revert();
-  }, []);
+
 
   return (
-    <div ref={mainContainerRef} className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 opacity-0 space-y-6 sm:space-y-8">
-      <div ref={headerRef} className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b">
+    <div className="catalog w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-6 sm:space-y-8">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <Badge className="bg-primary/15 text-primary border-primary/30 text-xs font-semibold px-2.5 py-0.5">
@@ -128,7 +113,7 @@ export default function MaintenancePage() {
             { id: 'assets', labelKey: 'categories.assets', defaultLabel: '📦 Asset Database' },
           ].map((cat) => (
             <Button
-              key={cat.id}
+              key={cat.id} aria-pressed={selectedCategory===cat.id}
               variant={selectedCategory === cat.id ? "default" : "outline"}
               size="sm"
               onClick={() => setSelectedCategory(cat.id)}
@@ -141,11 +126,11 @@ export default function MaintenancePage() {
       </div>
 
       {/* Grid */}
-      <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
         {filteredUtilities.map((util) => {
           const Icon = util.icon;
           return (
-            <Link href={util.href} key={util.id} className="flex group">
+            <Link prefetch={false} href={util.href} key={util.id} className="flex group">
               <Card className="glass-card card-top-accent w-full flex flex-col justify-between cursor-pointer border hover:border-primary/60 transition-all duration-300">
                 <CardHeader className="p-4 sm:p-6 pb-2 sm:pb-3">
                   <div className="flex items-start justify-between mb-2 sm:mb-3">
@@ -156,7 +141,7 @@ export default function MaintenancePage() {
                       {util.tag}
                     </Badge>
                   </div>
-                  <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-primary transition-colors line-clamp-1">
+                  <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-primary transition-colors line-clamp-2">
                     {t(util.id) || util.name}
                   </CardTitle>
                 </CardHeader>

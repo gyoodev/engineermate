@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef, useState, useMemo } from 'react';
-import { gsap } from 'gsap';
+import React, { useState, useMemo } from 'react';
+
 import {
   CircuitBoard,
   Bolt,
@@ -40,7 +40,7 @@ interface CalculatorItem {
 
 const CALCULATORS: CalculatorItem[] = [
   { id: 'ohmsLaw', name: 'Ohm\'s Law & DC Power', category: 'power', description: 'Compute voltage, current, resistance, and electrical wattage with graphical formula wheel.', href: '/tools/ohms-law', icon: Bolt, tag: 'DC Circuits' },
-  { id: 'cableSizing', name: 'Cable Sizing & Voltage Drop', category: 'power', description: 'Determine conductor cross-section based on ampacity, derating factors, and IEC/NEC limits.', href: '/tools/cable-sizing', icon: Cable, tag: 'Wiring' },
+  { id: 'cableSizing', name: 'Cable Sizing & Voltage Drop', category: 'power', description: 'Estimate resistive voltage drop for copper AWG sizes.', href: '/tools/cable-sizing', icon: Cable, tag: 'Wiring' },
   { id: 'threePhasePower', name: '3-Phase AC Power (kW/kVA)', category: 'power', description: 'Solve true, reactive, and apparent power, power factor, and line-to-line current.', href: '/tools/three-phase-power', icon: Zap, tag: 'AC Power' },
   { id: 'motorCurrent', name: 'Motor Full Load Amps (FLA)', category: 'motors', description: 'Estimate nominal and startup inrush currents for single and 3-phase induction motors.', href: '/tools/motor-current', icon: Cpu, tag: 'Motors' },
   { id: 'modbusCalculator', name: 'Modbus RTU/TCP & CRC-16 Inspector', category: 'plc', description: 'Compute CRC-16 checksums, build frames, map PLC registers, and decode 32-bit float words.', href: '/tools/modbus-calculator', icon: Radio, tag: 'Fieldbus' },
@@ -56,9 +56,9 @@ const CALCULATORS: CalculatorItem[] = [
 
 export default function ElectricalPage() {
   const { t } = useTranslation('calculators');
-  const mainContainerRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
+
+
+
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -78,26 +78,11 @@ export default function ElectricalPage() {
     });
   }, [selectedCategory, searchQuery, t]);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (mainContainerRef.current) {
-        gsap.to(mainContainerRef.current, { autoAlpha: 1, duration: 0.4 });
-      }
-      if (headerRef.current) {
-        gsap.from(headerRef.current, {
-          duration: 0.6,
-          y: 20,
-          autoAlpha: 0,
-          ease: 'power3.out',
-        });
-      }
-    }, mainContainerRef);
-    return () => ctx.revert();
-  }, []);
+
 
   return (
-    <div ref={mainContainerRef} className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 opacity-0 space-y-6 sm:space-y-8">
-      <div ref={headerRef} className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b">
+    <div className="catalog w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-6 sm:space-y-8">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <Badge className="bg-primary/15 text-primary border-primary/30 text-xs font-semibold px-2.5 py-0.5">
@@ -135,7 +120,7 @@ export default function ElectricalPage() {
             { id: 'general', labelKey: 'categories.general', defaultLabel: '📐 Unit Conversion' },
           ].map((cat) => (
             <Button
-              key={cat.id}
+              key={cat.id} aria-pressed={selectedCategory===cat.id}
               variant={selectedCategory === cat.id ? "default" : "outline"}
               size="sm"
               onClick={() => setSelectedCategory(cat.id)}
@@ -148,11 +133,11 @@ export default function ElectricalPage() {
       </div>
 
       {/* Grid */}
-      <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
         {filteredCalculators.map((calc) => {
           const Icon = calc.icon;
           return (
-            <Link href={calc.href} key={calc.id} className="flex group">
+            <Link prefetch={false} href={calc.href} key={calc.id} className="flex group">
               <Card className="glass-card card-top-accent w-full flex flex-col justify-between cursor-pointer border hover:border-primary/60 transition-all duration-300">
                 <CardHeader className="p-4 sm:p-6 pb-2 sm:pb-3">
                   <div className="flex items-start justify-between mb-2 sm:mb-3">
@@ -163,7 +148,7 @@ export default function ElectricalPage() {
                       {calc.tag}
                     </Badge>
                   </div>
-                  <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-primary transition-colors line-clamp-1">
+                  <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-primary transition-colors line-clamp-2">
                     {t(calc.id) || calc.name}
                   </CardTitle>
                 </CardHeader>

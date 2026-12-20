@@ -214,6 +214,7 @@ export default function RegisterPage() {
   }, [passwordValue]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    if(!auth || !firestore){toast({title:'Registration unavailable. Firebase is not configured.',variant:'destructive'});return;}
     setLoading(true);
     try {
       const userCredential = await createUserWithEmailAndPassword(
@@ -223,7 +224,10 @@ export default function RegisterPage() {
       );
       const user = userCredential.user;
 
-      await setDoc(doc(firestore, 'users', user.uid), {
+      const { writeBatch } = await import('firebase/firestore');
+      const batch = writeBatch(firestore);
+      batch.set(doc(firestore,'public_profiles',user.uid),{name:values.name,roleId:'user'});
+      batch.set(doc(firestore, 'users', user.uid), {
         userId: user.uid,
         name: values.name,
         email: values.email,
@@ -234,6 +238,7 @@ export default function RegisterPage() {
         yearsOfExperience: values.yearsOfExperience,
         roleId: 'user', // Default role
       });
+      await batch.commit();
 
       toast({
         title: t('toast.successTitle'),

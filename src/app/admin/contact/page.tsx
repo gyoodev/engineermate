@@ -1,4 +1,5 @@
 'use client';
+import { authFetch } from '@/lib/auth-fetch';
 
 import React, { useState, useMemo } from 'react';
 import { useUser, useFirestore, useMemoFirebase, useCollection, useDoc } from '@/firebase';
@@ -112,22 +113,6 @@ export default function AdminContactPage() {
   );
   const { data: submissions, isLoading } = useCollection(submissionsQuery);
 
-  if (!isProfileLoading && userProfile && !isAdmin) {
-    return (
-      <Card className="glass-card text-center p-8">
-        <CardHeader>
-          <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
-            <Shield className="h-10 w-10 text-destructive" />
-          </div>
-          <CardTitle className="pt-2 text-lg">Administrator Access Only</CardTitle>
-          <CardDescription className="text-xs">
-            Contact inquiries and direct responses are restricted strictly to Root Administrators.
-          </CardDescription>
-        </CardHeader>
-      </Card>
-    );
-  }
-
   // Compute Metrics
   const metrics = useMemo(() => {
     if (!submissions) return { total: 0, newCount: 0, inProgress: 0, answered: 0 };
@@ -166,6 +151,13 @@ export default function AdminContactPage() {
       return true;
     });
   }, [submissions, activeTab, searchQuery]);
+
+  if (!isProfileLoading && !isAdmin) {
+    return <Card className="text-center p-8">
+      <Shield className="mx-auto h-10 w-10 text-destructive" />
+      <CardTitle className="pt-2 text-lg">Administrator Access Only</CardTitle>
+    </Card>;
+  }
 
   // Status Updater
   const handleUpdateStatus = async (id: string, newStatus: string) => {
@@ -218,7 +210,7 @@ export default function AdminContactPage() {
 
       // Automated SMTP Dispatch via Backend Mailer
       try {
-        const emailRes = await fetch('/api/admin/send-email', {
+        const emailRes = await authFetch('/api/admin/send-email', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

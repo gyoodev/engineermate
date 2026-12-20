@@ -1,4 +1,5 @@
 'use client';
+import { authFetch } from '@/lib/auth-fetch';
 
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
@@ -202,7 +203,13 @@ export default function AdminSettingsPage() {
           ? values.matePlusDiscountPrice
           : 0,
       };
-      await setDoc(settingsRef, sanitizedValues, { merge: true });
+      const { writeBatch } = await import('firebase/firestore');
+      const batch = writeBatch(firestore);
+      batch.set(settingsRef, sanitizedValues, { merge: true });
+      const fields = ['siteName','maintenanceMode','showNotification','notificationMessage','matePlusPrice','matePlusDiscountEnabled','matePlusDiscountPrice'];
+      batch.set(doc(firestore,'public_settings','general'),Object.fromEntries(
+        Object.entries(sanitizedValues).filter(([key,value]) => fields.includes(key) && value !== undefined)));
+      await batch.commit();
       toast({
         title: t('settings.toast.successTitle') || 'Settings Saved',
         description: t('settings.toast.successDescription') || 'Platform, PayPal, Mailer, and File Upload configuration updated successfully.',
@@ -220,7 +227,7 @@ export default function AdminSettingsPage() {
     setGofileTestResult(null);
 
     try {
-      const res = await fetch('/api/admin/test-gofile', {
+      const res = await authFetch('/api/admin/test-gofile', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -272,7 +279,7 @@ export default function AdminSettingsPage() {
     setSmtpTestResult(null);
 
     try {
-      const res = await fetch('/api/admin/test-smtp', {
+      const res = await authFetch('/api/admin/test-smtp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

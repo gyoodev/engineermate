@@ -1,3 +1,4 @@
+import { requestUser } from '@/lib/request-user';
 import { NextRequest, NextResponse } from 'next/server';
 import { createTransporter, getSmtpConfig, generateContactReplyHtml, parseSmtpError } from '@/lib/mailer';
 import { adminDb } from '@/firebase/admin';
@@ -6,6 +7,7 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function POST(req: NextRequest) {
+  if ((await requestUser(req))?.admin !== true) return NextResponse.json({error:'Forbidden'}, {status:403});
   try {
     const {
       to,

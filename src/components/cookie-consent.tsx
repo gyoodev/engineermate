@@ -5,27 +5,33 @@ import { Button } from './ui/button';
 import { useTranslation } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 import { Card } from './ui/card';
+import dynamic from 'next/dynamic';
+const Analytics=dynamic(()=>import('@vercel/analytics/react').then(m=>m.Analytics),{ssr:false});
 
 export function CookieConsent() {
   const [showConsent, setShowConsent] = useState(false);
+  const [accepted,setAccepted]=useState(false);
   const { t } = useTranslation('cookies');
 
   useEffect(() => {
     const consent = localStorage.getItem('cookie_consent');
-    if (consent !== 'true') {
+    setAccepted(consent==='true');
+    if (consent === null) {
       setShowConsent(true);
     }
   }, []);
 
-  const acceptCookies = () => {
+  const acceptCookies = (accept:boolean) => {
     setShowConsent(false);
-    localStorage.setItem('cookie_consent', 'true');
+    setAccepted(accept);
+    localStorage.setItem('cookie_consent', String(accept));
   };
+  if(!showConsent)return accepted?<Analytics/>:null;
 
   return (
-    <div
+    <div data-consent
       className={cn(
-        'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-lg transform transition-transform duration-300 ease-in-out',
+        'mx-auto p-3 w-full max-w-4xl',
         showConsent ? 'translate-y-0' : 'translate-y-[calc(100%+2rem)]'
       )}
     >
@@ -33,9 +39,10 @@ export function CookieConsent() {
         <div className="p-4">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-sm text-muted-foreground text-center sm:text-left">{t('consent')}</p>
-            <Button size="sm" onClick={acceptCookies} className="shrink-0">
-                {t('accept')}
-            </Button>
+            <div className="flex gap-2"><Button variant="outline" size="sm" onClick={()=>acceptCookies(false)}>Decline</Button>
+            <Button size="sm" onClick={()=>acceptCookies(true)} className="shrink-0">
+                {t('accept')||'Accept'}
+            </Button></div>
             </div>
         </div>
       </Card>

@@ -1,28 +1,15 @@
 
 import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
 import './globals.css';
+import './design.css';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
-import { Analytics } from '@vercel/analytics/react';
 import React from 'react';
-import { Inter, Space_Grotesk, Source_Code_Pro } from 'next/font/google';
-import { cn } from '@/lib/utils';
 import { AppLayout } from '@/components/app-layout';
+import {QuickSearch} from '@/components/quick-search';
 
-const fontBody = Inter({
-  subsets: ['latin'],
-  variable: '--font-body',
-});
-
-const fontHeadline = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-headline',
-});
-
-const fontCode = Source_Code_Pro({
-    subsets: ['latin'],
-    variable: '--font-code',
-});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -32,6 +19,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: 'EngineerMate',
+  manifest:'/manifest.webmanifest',
+  icons:{icon:'/mark.svg'},
   description: 'Your all-in-one partner for engineering challenges.',
 };
 
@@ -42,14 +31,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={cn("font-body", fontBody.variable, fontHeadline.variable, fontCode.variable)}>
+      <body className="font-body">
+          <QuickSearch/>
           <FirebaseClientProvider>
             <AppLayout>
                 {children}
             </AppLayout>
           </FirebaseClientProvider>
         <Toaster />
-        <Analytics />
       </body>
     </html>
   );

@@ -18,23 +18,19 @@ import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 
-// Simplified AWG data (Ohms per 1000 ft at 75°C)
-const awgData: { [key: string]: number } = {
-  '14': 3.14, '12': 1.98, '10': 1.24, '8': 0.778, '6': 0.491, '4': 0.308, '2': 0.194, '1/0': 0.122, '2/0': 0.0967, '3/0': 0.0766, '4/0': 0.0608
-};
-const awgSizes = Object.keys(awgData);
+import {selectAWG} from '@/engineering/cable';
 
 const formSchema = z.object({
   voltage: z.coerce.number().positive(),
   current: z.coerce.number().positive(),
   distance: z.coerce.number().positive(),
-  voltageDropPercentage: z.coerce.number().min(0).max(100),
+  voltageDropPercentage: z.coerce.number().positive().lt(100),
   phase: z.enum(['single', 'three']),
 });
 
 export default function CableSizingPage() {
   const { t } = useTranslation('tools');
-  const [result, setResult] = useState<{ awg: string; actualVoltageDrop: number } | null>(null);
+  const [result, setResult] = useState<ReturnType<typeof selectAWG>>();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -48,31 +44,7 @@ export default function CableSizingPage() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    const { voltage, current, distance, voltageDropPercentage, phase } = values;
-    const maxVoltageDrop = voltage * (voltageDropPercentage / 100);
-    const phaseMultiplier = phase === 'three' ? Math.sqrt(3) : 2;
-
-    let suitableAWG: string | null = null;
-    let actualVoltageDrop = 0;
-
-    // Iterate from smallest to largest wire (largest AWG number to smallest)
-    for (const awg of awgSizes) {
-        const resistancePer1000ft = awgData[awg];
-        const totalResistance = (resistancePer1000ft / 1000) * distance;
-        const vd = phaseMultiplier * current * totalResistance;
-
-        if (vd <= maxVoltageDrop) {
-            suitableAWG = awg;
-            actualVoltageDrop = vd;
-            break;
-        }
-    }
-    
-    if (suitableAWG) {
-        setResult({ awg: suitableAWG, actualVoltageDrop });
-    } else {
-        setResult(null); // Or handle case where no suitable wire is found
-    }
+    setResult(selectAWG(values));
   }
 
   return (
@@ -87,9 +59,9 @@ export default function CableSizingPage() {
 
       <ToolHelpBanner
         toolKey="cableSizing"
-        badge="NEC &amp; IEC Sizing"
-        standards={["NEC Table 8", "IEC 60364-5-52"]}
-        howItWorks="Conductor resistance causes voltage drop along circuit length, generating heat and lowering operating voltage at the equipment terminals. This calculator solves for the minimum conductor gauge (AWG) that restricts voltage loss within code-compliant percentages."
+        badge="Voltage drop only"
+        standards={["Cu · 75°C · resistive model"]}
+        howItWorks="Estimates resistive drop. Verify ampacity, installation conditions, fault protection and applicable code independently."
         howToUse={[
           "Select phase configuration (Single-Phase 1Φ or Three-Phase 3Φ).",
           "Enter nominal Voltage (V) and full-load Current (A).",
@@ -107,7 +79,7 @@ export default function CableSizingPage() {
       <PremiumFeatureGuard>
         <Card>
             <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)}>
+            <form onChange={()=>setResult(undefined)} onSubmit={form.handleSubmit(onSubmit)}>
                 <CardHeader>
                 <CardTitle>{t('inputParameters')}</CardTitle>
                 </CardHeader>
@@ -170,7 +142,7 @@ export default function CableSizingPage() {
                     render={({ field }) => (
                     <FormItem>
                         <FormLabel>{t('cableSizing.phase')}</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={v=>{field.onChange(v);setResult(undefined)}} defaultValue={field.value}>
                         <FormControl>
                             <SelectTrigger>
                             <SelectValue placeholder="Select phase" />
@@ -187,6 +159,8 @@ export default function CableSizingPage() {
                 </CardContent>
                 <CardFooter className="flex-col items-start gap-4">
                 <Button type="submit">{t('calculate')}</Button>
+                <a className="underline" href="/workbench#metric">Metric Cu/Al • mm²</a>
+                {result===null && <p role="alert">No listed size meets the drop limit.</p>}
                 {result && (
                     <Card className="w-full bg-muted/50">
                     <CardHeader>
@@ -199,7 +173,7 @@ export default function CableSizingPage() {
                         <span className="text-primary">{result.awg} AWG</span>
                         </p>
                         <p className="text-sm text-muted-foreground">
-                            {t('cableSizing.actualVoltageDrop')}: {result.actualVoltageDrop.toFixed(2)}V ({((result.actualVoltageDrop / form.getValues('voltage')) * 100).toFixed(2)}%)
+                            {t('cableSizing.actualVoltageDrop')}: {result.actualVoltageDrop.toFixed(2)}V ({((result.actualVoltageDrop / result.voltage) * 100).toFixed(2)}%)
                         </p>
                     </CardContent>
                     </Card>

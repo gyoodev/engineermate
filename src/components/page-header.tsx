@@ -17,7 +17,7 @@ function PageHeaderTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElem
   return (
     <h1
       className={cn(
-        'text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight font-headline flex flex-wrap items-center gap-2 break-words text-foreground',
+        'page-title text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-bold tracking-tight font-headline flex flex-wrap items-center gap-2 break-words text-foreground',
         className
       )}
       {...props}
@@ -28,7 +28,7 @@ function PageHeaderTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElem
 function PageHeaderDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
   return (
     <div
-      className={cn('max-w-[750px] text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed break-words', className)}
+      className={cn('max-w-[750px] text-sm md:text-base text-muted-foreground leading-relaxed break-words', className)}
       {...props}
     />
   );

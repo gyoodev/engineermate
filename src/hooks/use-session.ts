@@ -17,14 +17,8 @@ export function useSession() {
   const [sessionId, setSessionId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!firestore) return;
-
-    let currentSessionId = localStorage.getItem(SESSION_ID_KEY);
-
-    if (!currentSessionId) {
-      currentSessionId = doc(collection(firestore, 'sessions')).id;
-      localStorage.setItem(SESSION_ID_KEY, currentSessionId);
-    }
+    if (!firestore || !user) return;
+    const currentSessionId = user.uid;
     setSessionId(currentSessionId);
 
     const sessionRef = doc(firestore, 'sessions', currentSessionId);

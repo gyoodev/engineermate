@@ -83,7 +83,7 @@ function ProfilePageContent() {
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
 
-  const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'app_settings', 'general') : null), [firestore]);
+  const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'public_settings', 'general') : null), [firestore]);
   const { data: settings } = useDoc(settingsRef);
 
   const regularPrice = typeof settings?.matePlusPrice === 'number' && settings.matePlusPrice > 0
