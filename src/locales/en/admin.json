@@ -8,6 +8,7 @@
         "accessDeniedDescription": "You do not have permission to view this page. Please contact an administrator if you believe this is an error.",
         "goToDashboard": "Go to Dashboard",
         "nav": {
+            "contact": "Inbox",
             "overview": "Overview",
             "users": "Users",
             "community": "Community",

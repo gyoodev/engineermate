@@ -62,7 +62,10 @@ export function getPayPalApiBase(environment: 'sandbox' | 'live' = 'live'): stri
 
 export async function getPayPalAccessToken(): Promise<{ token: string; base: string; config: PayPalSystemConfig }> {
   const config = await getPayPalConfig();
+  return authenticatePayPal(config);
+}
 
+export async function authenticatePayPal(config: PayPalSystemConfig) {
   if (!config.clientId || !config.clientSecret) {
     throw new Error('PayPal Client ID or Secret Key is not configured. Please configure them in Admin Panel Settings -> PayPal Gateway.');
   }
@@ -71,6 +74,8 @@ export async function getPayPalAccessToken(): Promise<{ token: string; base: str
   const base = getPayPalApiBase(config.environment);
 
   const response = await fetch(`${base}/v1/oauth2/token`, {
+    signal: AbortSignal.timeout(12000),
+    redirect: 'error',
     method: 'POST',
     body: 'grant_type=client_credentials',
     headers: {
@@ -91,6 +96,7 @@ export async function getPayPalAccessToken(): Promise<{ token: string; base: str
   }
 
   const data = await response.json();
+  if (!data.access_token) throw new Error('PayPal did not issue an access token.');
   return { token: data.access_token, base, config };
 }
 

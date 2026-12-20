@@ -86,7 +86,10 @@ export default function AdminSettingsPage() {
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
   const { toast } = useToast();
-  const { t } = useTranslation('admin');
+  const { t, lang } = useTranslation('admin');
+  const bg=lang==='bg';
+  const [testingPayPal,setTestingPayPal]=useState(false);
+  const [paypalResult,setPaypalResult]=useState<{ok:boolean;message:string}>();
 
   const [loading, setLoading] = useState(false);
   const [showSecret, setShowSecret] = useState(false);
@@ -111,6 +114,11 @@ export default function AdminSettingsPage() {
   const { data: currentUserProfile, isLoading: isProfileLoading } = useDoc(currentUserRef);
   const isLoadingPermissions = isUserLoading || isProfileLoading;
   const isAdmin = currentUserProfile?.roleId === 'admin' || currentUserProfile?.role === 'admin';
+  useEffect(()=>{
+    if(isAdmin && !isLoadingSettings && location.hash){
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+  },[isAdmin,isLoadingSettings]);
 
   const form = useForm<SettingsFormValues>({
     resolver: zodResolver(settingsSchema) as any,
@@ -190,6 +198,27 @@ export default function AdminSettingsPage() {
     }
   }, [settings, form, testEmailAddress]);
 
+  async function checkPayPal(){
+    const messages:Record<string,string>={
+      firebase:bg?'Firebase не успя да провери сесията. Проверете проекта и правата на Firebase Admin.':'Firebase session verification failed. Check project and Admin permissions.',
+      admin:bg?'Влезте отново с администраторски права.':'Sign in again as an administrator.',
+      firestore:bg?'Сървърът няма достъп до настройките във Firestore.':'The server cannot access Firestore settings.',
+      missing:bg?'Запазете Client ID, Secret и среда.':'Save Client ID, secret and environment first.',
+      gateway:bg?'Неуспешна връзка с PayPal. Проверете ключовете и избраната среда.':'PayPal authentication failed. Check the credentials and environment.',
+      limit:bg?'Опитайте отново след минута.':'Try again in a minute.',
+    };
+    setTestingPayPal(true);
+    setPaypalResult(undefined);
+    try{
+      const response=await authFetch('/api/admin/test-paypal',{method:'POST'});
+      const result=await response.json();
+      if(response.ok && result.success)setPaypalResult({ok:true,message:`PayPal · ${result.environment} — ${bg?'успешна връзка':'connected'}`});
+      else setPaypalResult({ok:false,message:messages[result.code] || messages.gateway});
+    }catch{
+      setPaypalResult({ok:false,message:bg?'Проверката е недостъпна.':'Connection test unavailable.'});
+    }finally{setTestingPayPal(false)}
+  }
+
   const onSubmit = async (values: SettingsFormValues) => {
     if (!firestore || !isAdmin || !settingsRef) return;
     setLoading(true);
@@ -210,6 +239,8 @@ export default function AdminSettingsPage() {
       batch.set(doc(firestore,'public_settings','general'),Object.fromEntries(
         Object.entries(sanitizedValues).filter(([key,value]) => fields.includes(key) && value !== undefined)));
       await batch.commit();
+      form.reset(sanitizedValues);
+      setPaypalResult(undefined);
       toast({
         title: t('settings.toast.successTitle') || 'Settings Saved',
         description: t('settings.toast.successDescription') || 'Platform, PayPal, Mailer, and File Upload configuration updated successfully.',
@@ -346,7 +377,7 @@ export default function AdminSettingsPage() {
   }
 
   return (
-    <Card className="glass-card card-top-accent w-full min-w-0 max-w-full">
+    <Card className="adm-settings glass-card w-full min-w-0 max-w-full">
       <CardHeader className="pb-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -358,16 +389,24 @@ export default function AdminSettingsPage() {
             </CardDescription>
           </div>
           <Badge variant="outline" className="w-fit text-xs gap-1 py-1">
-            <Sparkles className="w-3.5 h-3.5 text-primary" /> Auto-Synchronized
+            <Sparkles className="w-3.5 h-3.5 text-primary" /> {form.formState.isDirty ? (bg?'Незапазени промени':'Unsaved changes') : (bg?'Настройки':'Configuration')}
           </Badge>
         </div>
       </CardHeader>
 
       <CardContent className="pt-0">
+        <nav className="adm-jump" aria-label={bg?'Настройки':'Settings'}>
+          <a href="#general"><Globe/>{bg?'Общи':'General'}</a>
+          <a href="#smtp"><Mail/>SMTP</a>
+          <a href="#uploads"><UploadCloud/>{bg?'Файлове':'Uploads'}</a>
+          <a href="#paypal"><CreditCard/>PayPal</a>
+          <a href="#pricing"><Tag/>{bg?'Цени':'Pricing'}</a>
+          <a href="#banners"><Bell/>{bg?'Известия':'Banners'}</a>
+        </nav>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             {/* 1. General Metadata */}
-            <div className="space-y-3">
+            <div id="general" className="space-y-3">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono">
                 {t('settings.general.title') || 'General Metadata'}
               </h3>
@@ -411,7 +450,7 @@ export default function AdminSettingsPage() {
             <Separator />
 
             {/* 2. Mailer & Outgoing SMTP Configuration (NEW) */}
-            <div className="space-y-3.5">
+            <div id="smtp" className="space-y-3.5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono flex items-center gap-1.5">
@@ -715,14 +754,14 @@ export default function AdminSettingsPage() {
             <Separator />
 
             {/* 3. File Upload Service (Gofile.io API) */}
-            <div className="space-y-3.5">
+            <div id="uploads" className="space-y-3.5">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono flex items-center gap-1.5">
                     <UploadCloud className="w-4 h-4 text-primary" /> {t('settings.gofile.title') || 'File Upload Service (Gofile.io API)'}
                   </h3>
                   <p className="text-xs text-muted-foreground">
-                    {t('settings.gofile.description') || 'Configure Gofile.io cloud storage API to handle attachments, PDF schematics, and file uploads across the platform.'}
+                    {bg?'Само за прикачени файлове в общността. Библиотеката използва хостинга на приложението.':'Community attachments only. Reference documents use application storage.'}
                   </p>
                 </div>
                 <Badge variant="outline" className="text-[11px] font-mono gap-1 border-primary/30 text-primary">
@@ -929,16 +968,23 @@ export default function AdminSettingsPage() {
             <Separator />
 
             {/* 4. PayPal Gateway Configuration */}
-            <div className="space-y-3.5">
+            <div id="paypal" className="space-y-3.5">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono flex items-center gap-1.5">
                     <CreditCard className="w-4 h-4 text-primary" /> {t('settings.paypal.title') || 'PayPal Payment Gateway'}
                   </h3>
                   <p className="text-xs text-muted-foreground">
-                    {t('settings.paypal.description') || 'Configure PayPal business account credentials and live gateway settings.'}
+                    {bg?'Проверката използва запазените настройки и не създава плащане. Mate+ се таксува в EUR.':'Test the saved credentials without creating a payment. Mate+ checkout uses EUR.'}
                   </p>
                 </div>
+              </div>
+              <div className="flex flex-wrap gap-3 items-center">
+                <Button type="button" onClick={checkPayPal} disabled={loading || testingPayPal || form.formState.isDirty} className="gap-2">
+                  {testingPayPal?<Loader2 className="animate-spin"/>:<Server/>}{bg?'Провери връзката':'Test connection'}
+                </Button>
+                {form.formState.isDirty ? <span className="text-xs text-amber-300">{bg?'Първо запазете настройките.':'Save changes first.'}</span>
+                  : paypalResult && <span role="status" className={paypalResult.ok?'text-sm text-emerald-300':'text-sm text-red-300'}>{paypalResult.message}</span>}
               </div>
 
               <div className="p-4 rounded-xl border glass-panel space-y-4">
@@ -1097,7 +1143,7 @@ export default function AdminSettingsPage() {
             <Separator />
 
             {/* 4. Pricing & Monetization */}
-            <div className="space-y-4">
+            <div id="pricing" className="space-y-4">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono">
                 {t('settings.payments.title') || 'Payment & Plan Pricing'}
               </h3>
@@ -1174,7 +1220,7 @@ export default function AdminSettingsPage() {
             <Separator />
 
             {/* 5. Maintenance & Banners */}
-            <div className="space-y-3">
+            <div id="banners" className="space-y-3">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground font-mono">
                 {t('settings.banners.title') || 'System Banners & Notifications'}
               </h3>

@@ -166,6 +166,9 @@ export default function AdminSubscriptionsPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const [openNewSub, setOpenNewSub] = useState(false);
+  React.useEffect(()=>{
+    if(new URLSearchParams(location.search).get('grant')==='1') setOpenNewSub(true);
+  },[]);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [isRunningWorker, setIsRunningWorker] = useState(false);

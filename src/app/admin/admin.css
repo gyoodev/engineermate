@@ -1,0 +1,514 @@
+.adm {
+  --edge: #293547;
+  --panel: #121b28;
+  --soft: #a5b4c9;
+  --accent: #ff954b;
+  max-width: 1512px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 26px clamp(14px, 2.4vw, 36px) 60px;
+}
+.adm :is(a, button, input, svg) {
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s,
+    border-color 0.2s;
+}
+.adm :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.adm-menu,
+.adm-heading,
+.adm-stats a,
+.adm-dashboard section,
+.adm-page .glass-card {
+  background-color: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px #04091223;
+  min-width: 0;
+}
+.adm-menu {
+  padding: 12px;
+}
+.adm-brand,
+.adm-menu nav :is(a, label),
+.adm-row,
+.adm-dashboard h2,
+.adm-row :is(button, a),
+.adm-actions a,
+.adm-jump a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.adm-brand {
+  padding: 5px 4px 15px;
+  border-bottom: 1px solid var(--edge);
+  font-size: 15px;
+}
+.adm-brand > svg,
+.adm-dashboard h2 svg,
+.adm-actions a > svg:first-child,
+.adm-jump svg {
+  color: var(--accent);
+}
+.adm-brand button {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  border-radius: 9px;
+  color: var(--soft);
+  width: 32px;
+  height: 32px;
+}
+.adm-brand button svg,
+.adm-jump svg {
+  width: 17px;
+  height: 17px;
+}
+.adm-brand .adm-mobile {
+  display: none;
+}
+.adm-menu nav label {
+  margin: 14px 0;
+  padding: 10px;
+  border-radius: 10px;
+  background: #0a121e;
+  color: var(--soft);
+  border: 1px solid var(--edge);
+}
+.adm-menu input {
+  font-size: 13px;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+}
+.adm-menu nav label:focus-within {
+  border-color: var(--accent);
+}
+.adm-menu input:focus {
+  outline: none;
+}
+.adm-menu nav a,
+.adm-actions a,
+.adm-jump a {
+  border-radius: 10px;
+  min-height: 43px;
+  padding: 8px 11px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #bfccdc;
+}
+.adm-menu nav a {
+  margin-top: 4px;
+}
+.adm-menu nav svg,
+.adm-actions svg {
+  flex-shrink: 0;
+}
+.adm-menu nav a svg + span + svg,
+.adm-actions a svg:last-child {
+  margin-left: auto;
+}
+.adm-menu nav a[aria-current],
+.adm-row button[aria-pressed="true"],
+.adm-jump a:hover {
+  color: #ffac72;
+  background: #ff90341c;
+}
+.adm-menu nav a[aria-current] {
+  box-shadow: inset 3px 0 var(--accent);
+}
+.adm-menu nav p,
+.adm-dashboard p {
+  color: var(--soft);
+  font-size: 12px;
+}
+.adm
+  :is(.adm-brand button, .adm-menu a, .adm-actions a, .adm-row button):hover {
+  background-color: #223044;
+  color: white;
+}
+.adm-menu a:hover svg:first-child,
+.adm-jump a:hover svg {
+  transform: rotate(-8deg) scale(1.12);
+}
+.adm-heading {
+  padding: 24px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+.adm-heading > svg {
+  color: var(--accent);
+  margin-right: 16px;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 0 16px #ff8e3640);
+}
+.adm-heading h1 {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  margin-top: 8px;
+  text-transform: capitalize;
+}
+.adm-heading h1 span,
+.adm-row a {
+  color: var(--accent);
+}
+.adm-dashboard {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.adm-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.adm-dashboard h2 {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+.adm-dashboard h2 svg {
+  width: 19px;
+}
+.adm-row :is(button, a) {
+  gap: 6px;
+  min-height: 34px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.adm-row button {
+  color: var(--soft);
+  padding: 4px 10px;
+  background: #101926;
+  border-radius: 8px;
+}
+.adm-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.adm-stats a {
+  --tone: #ff984d;
+  position: relative;
+  padding: 18px;
+  background-image: radial-gradient(
+    ellipse at 10% 0%,
+    color-mix(in srgb, var(--tone) 10%, transparent),
+    transparent 80%
+  );
+}
+.adm-stats a:nth-child(2) {
+  --tone: #c6a2ff;
+}
+.adm-stats a:nth-child(3) {
+  --tone: #51d8b8;
+}
+.adm-stats a:nth-child(4) {
+  --tone: #78b8ff;
+}
+.adm-stats svg:first-child {
+  width: 38px;
+  height: 38px;
+  color: var(--tone);
+  padding: 9px;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  border-radius: 12px;
+}
+.adm-stats svg:nth-child(2) {
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  color: #8599b0;
+}
+.adm-stats strong,
+.adm-total {
+  display: block;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  margin: 16px 0 4px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.adm-stats span {
+  font-size: 13px;
+  color: #b9c9de;
+}
+.adm-stats a:hover {
+  transform: translateY(-3px);
+  border-color: var(--tone);
+}
+.adm-stats a:hover svg:nth-child(2) {
+  transform: translate(2px, -2px);
+  color: var(--tone);
+}
+.adm-analysis {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(245px, 1fr);
+  gap: 18px;
+}
+.adm-dashboard section {
+  padding: 21px;
+}
+.adm-actions h2 {
+  margin-bottom: 14px;
+}
+.adm-actions a {
+  justify-content: flex-start;
+  background: #192434;
+  margin-top: 7px;
+  gap: 12px;
+}
+.adm-actions a:hover svg:last-child {
+  transform: translateX(3px);
+  color: var(--accent);
+}
+.adm-range {
+  display: flex;
+  gap: 2px;
+}
+.adm-bars {
+  display: flex;
+  gap: 1%;
+  height: 122px;
+  margin: 21px 0 24px;
+  background: repeating-linear-gradient(
+    0deg,
+    #738fa523 0 1px,
+    transparent 1px 25%
+  );
+}
+.adm-bars button {
+  display: flex;
+  position: relative;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+}
+.adm-bars i {
+  display: block;
+  width: 85%;
+  max-width: 48px;
+  min-height: 2px;
+  background: linear-gradient(#ffaf73, #fa7026);
+  border-radius: 6px 6px 1px 1px;
+  transition: height 0.3s;
+}
+.adm-bars i[data-empty="true"] {
+  background: var(--edge);
+}
+.adm-bars button:is(:hover, [aria-pressed="true"]) i {
+  background: #ffcf92;
+  box-shadow: 0 0 20px #ff964c3d;
+}
+.adm-bars span {
+  position: absolute;
+  top: calc(100% + 6px);
+  color: var(--soft);
+  font-size: 11px;
+}
+.adm-payment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 110px minmax(105px, auto);
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--edge);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.adm-recent .adm-row {
+  margin-bottom: 10px;
+}
+.adm-payment > span {
+  color: var(--soft);
+}
+.adm-payment small {
+  color: #ffd291;
+  background: #e898311a;
+  border-radius: 16px;
+  padding: 5px 10px;
+  justify-self: start;
+}
+.adm-payment small[data-paid="true"] {
+  color: #68e0be;
+  background: #49e0ab15;
+}
+.adm-payment b {
+  text-align: right;
+}
+.adm-page
+  :is(.glass-panel, input:not([type="checkbox"]), textarea, [role="combobox"]) {
+  border-radius: 10px;
+  border-color: #344155;
+}
+.adm-page table th {
+  background: #101724;
+  color: #afc0d8;
+  font-size: 12px;
+}
+.adm-page table tr:hover td {
+  background: #88b9ff08;
+}
+.adm-page [role="tablist"] {
+  height: auto;
+  max-width: 100%;
+  overflow: auto;
+  justify-content: flex-start;
+}
+.adm-page [role="tab"][data-state="active"] {
+  color: #ffa365;
+  background: #ff964619;
+}
+.adm-jump {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+}
+.adm-jump a {
+  border: 1px solid var(--edge);
+  min-height: 38px;
+  background: #0e1621;
+}
+.adm-settings form > div[id] {
+  scroll-margin-top: 94px;
+  padding: 18px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: #101824;
+}
+.adm-settings form > div[id]:target {
+  border-color: #f58d4880;
+}
+.adm-settings form > div[role="separator"] {
+  display: none;
+}
+.adm-settings form h3 {
+  color: #eef5ff;
+  font-family: inherit;
+  text-transform: none;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.adm-settings form > button[type="submit"] {
+  position: sticky;
+  bottom: 14px;
+  z-index: 5;
+  box-shadow: 0 4px 22px #0008;
+}
+@media (min-width: 1000px) {
+  .adm[data-compact="true"] {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  .adm[data-compact="true"]
+    .adm-menu
+    :is(.adm-brand > svg, strong, label, span, span + svg) {
+    display: none;
+  }
+  .adm[data-compact="true"] .adm-menu a {
+    justify-content: center;
+  }
+  .adm[data-compact="true"] .adm-brand button {
+    margin: auto;
+  }
+}
+@media (max-width: 999px) {
+  .adm {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-top: 16px;
+  }
+  .adm-brand {
+    padding: 0 4px;
+    border: none;
+  }
+  .adm-brand .adm-toggle,
+  .adm[data-open="false"] nav#admin-links {
+    display: none;
+  }
+  .adm-brand .adm-mobile {
+    display: grid;
+  }
+  .adm-menu nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .adm-menu nav label {
+    grid-column: span 2;
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 740px) {
+  .adm-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .adm-analysis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adm-stats a,
+  .adm-dashboard section,
+  .adm-heading {
+    padding: 15px;
+  }
+  .adm-heading > svg {
+    width: 34px;
+    margin: 0;
+  }
+  .adm-heading .draft-label {
+    font-size: 9px;
+    gap: 6px;
+  }
+  .adm-dashboard h2 {
+    font-size: 15px;
+  }
+  .adm-payment {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .adm-payment > span {
+    text-align: right;
+  }
+  .adm-settings > div {
+    padding-inline: 12px;
+  }
+  .adm-settings form > div[id] {
+    padding: 12px;
+  }
+  .adm-settings .glass-panel {
+    padding: 10px;
+  }
+  .adm-menu nav a {
+    font-size: 12px;
+    padding: 6px;
+    gap: 6px;
+  }
+  .adm-menu nav a span {
+    overflow-wrap: anywhere;
+  }
+  .adm-menu nav a span + svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adm :is(a, button, svg, i) {
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -5,6 +5,7 @@ import { checkoutUser } from "../src/lib/checkout-user";
 import { shouldDowngrade } from "../src/lib/subscription-expiry";
 import { GET, POST } from "../src/app/api/cron/check-subscriptions/route";
 import { POST as createOrder } from "../src/app/api/paypal/create-order/route";
+import { POST as testPayPal } from "../src/app/api/admin/test-paypal/route";
 
 const mock = vi.hoisted(() => ({
   verify: vi.fn(),
@@ -12,6 +13,8 @@ const mock = vi.hoisted(() => ({
   collection: vi.fn(),
   create: vi.fn(),
   order: vi.fn(),
+  connect: vi.fn(),
+  settings: vi.fn(),
 }));
 vi.mock("@/firebase/admin", () => ({
   adminAuth: { verifyIdToken: mock.verify },
@@ -19,11 +22,16 @@ vi.mock("@/firebase/admin", () => ({
     runTransaction: mock.transaction,
     collection: mock.collection,
     doc: () => ({
-      get: async () => ({ data: () => ({ matePlusPrice: 9.99 }) }),
+      get: async () => ({
+        data: () => mock.settings() || { matePlusPrice: 9.99 },
+      }),
     }),
   },
 }));
-vi.mock("@/lib/paypal", () => ({ createPayPalOrderOnServer: mock.order }));
+vi.mock("@/lib/paypal", () => ({
+  createPayPalOrderOnServer: mock.order,
+  authenticatePayPal: mock.connect,
+}));
 const request = () =>
   new Request("https://example.org/api/paypal/create-order", {
     method: "POST",
@@ -31,6 +39,36 @@ const request = () =>
     body: JSON.stringify({ price: 9.99 }),
   });
 const endpoint = "/api/paypal/create-order";
+it("tests saved PayPal settings for administrators without leaking secrets or creating orders", async () => {
+  mock.verify
+    .mockResolvedValueOnce({ uid: "guest" })
+    .mockResolvedValue({ uid: "staff", admin: true });
+  expect((await testPayPal(request())).status).toBe(403);
+  expect(mock.settings).not.toHaveBeenCalled();
+  mock.transaction.mockResolvedValue(true);
+  mock.collection.mockReturnValue({ doc: () => ({}) });
+  mock.settings.mockReturnValue({
+    paypalClientId: "saved-id",
+    paypalClientSecret: "private",
+    paypalEnvironment: "sandbox",
+  });
+  mock.connect.mockResolvedValue({ token: "secret" });
+  expect(await (await testPayPal(request())).json()).toEqual({
+    success: true,
+    environment: "sandbox",
+  });
+  expect(mock.connect).toHaveBeenCalledWith({
+    clientId: "saved-id",
+    clientSecret: "private",
+    environment: "sandbox",
+    currency: "EUR",
+  });
+  mock.connect.mockRejectedValue(new Error("sensitive provider details"));
+  expect(await (await testPayPal(request())).json()).toEqual({
+    code: "gateway",
+  });
+  expect(mock.order).not.toHaveBeenCalled();
+});
 function authFixture() {
   const active = {
     uid: "customer",
