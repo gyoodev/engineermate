@@ -14,6 +14,17 @@ if (!process.env.GCLOUD_PROJECT) process.env.GCLOUD_PROJECT = projectId;
 if (!process.env.GOOGLE_CLOUD_PROJECT) process.env.GOOGLE_CLOUD_PROJECT = projectId;
 if (!process.env.FIREBASE_PROJECT_ID) process.env.FIREBASE_PROJECT_ID = projectId;
 
+function normalizePrivateKey(value: string) {
+  let key = value.trim().replace(/^["']|["']$/g, "");
+  // Vercel may receive either the JSON escaped form (\\n) or a value with
+  // literal newlines. Accept both, including a doubly escaped copied value.
+  key = key.replace(/\\\\n/g, "\n").replace(/\\n/g, "\n").replace(/\\r/g, "\r");
+  if (!key.includes("-----BEGIN PRIVATE KEY-----") || !key.includes("-----END PRIVATE KEY-----")) {
+    throw new Error("FIREBASE_PRIVATE_KEY is not a valid PEM private key");
+  }
+  return key;
+}
+
 function initializeFirebaseAdmin(): admin.app.App {
   if (admin.apps.length > 0 && admin.apps[0]) {
     return admin.apps[0];
@@ -56,12 +67,12 @@ function initializeFirebaseAdmin(): admin.app.App {
         credential: admin.credential.cert({
           projectId,
           clientEmail: email.trim(),
-          privateKey: privateKey.trim().replace(/^["']|["']$/g,'').replace(/\\n/g, '\n'),
+          privateKey: normalizePrivateKey(privateKey),
         }),
         projectId,
       });
     } catch (e: any) {
-      console.warn('[Firebase Admin]: Failed to initialize with private key & client email:', e.message);
+      throw new Error(`[Firebase Admin]: Failed to initialize with private key & client email: ${e.message}`);
     }
   }
 
