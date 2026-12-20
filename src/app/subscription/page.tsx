@@ -37,6 +37,8 @@ function SubscriptionPageContent() {
   const [isClient, setIsClient] = useState(false);
   const [isCapturing, setIsCapturing] = useState(false);
   const [paypalConfig, setPaypalConfig] = useState<PayPalConfig | null>(null);
+  const [paymentError,setPaymentError] = useState('');
+  const [configFailed,setConfigFailed] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
@@ -51,16 +53,18 @@ function SubscriptionPageContent() {
         const res = await fetch('/api/paypal/config');
         if (res.ok) {
           const data = await res.json();
-          if (data.clientId) {
+          if (data.clientId && data.clientId !== 'sb') {
             setPaypalConfig({
               clientId: data.clientId,
-              currency: data.currency || 'EUR',
+              currency: 'EUR',
             });
+            return;
           }
         }
       } catch (err) {
         console.error("Error loading paypal client id:", err);
       }
+      setConfigFailed(true);
     }
     loadPayPalConfig();
   }, []);
@@ -79,6 +83,7 @@ function SubscriptionPageContent() {
   const price = isDiscountActive ? settings.matePlusDiscountPrice! : regularPrice;
 
   const createOrder = async (uid: string) => {
+    setPaymentError('');
     try {
       const res = await checkoutPost(auth, uid, '/api/paypal/create-order', { price });
       const data = await res.json().catch(()=>({}));
@@ -88,16 +93,13 @@ function SubscriptionPageContent() {
       }
       return orderId;
     } catch (err: any) {
-      toast({
-        title: "PayPal Gateway Notice",
-        description: err.message || "Failed to start checkout. Please verify gateway settings in Admin Panel.",
-        variant: "destructive",
-      });
+      setPaymentError(err.message || "Unable to start checkout. Please try again.");
       throw err;
     }
   };
 
   const onApprove = async (uid: string, orderId: string) => {
+    setPaymentError('');
     setIsCapturing(true);
     try {
       const res = await checkoutPost(auth, uid, '/api/paypal/capture-order', {orderId});
@@ -117,11 +119,7 @@ function SubscriptionPageContent() {
       }, 800);
     } catch (error: any) {
       console.error("PayPal capture error:", error);
-      toast({
-        title: "Activation Notice",
-        description: error.message || "Payment completed. Please refresh the page to view your active Mate+ status.",
-        variant: "destructive",
-      });
+      setPaymentError(error.message || "Check your payment status before retrying.");
     } finally {
       setIsCapturing(false);
     }
@@ -294,7 +292,11 @@ function SubscriptionPageContent() {
           </CardContent>
 
           <CardFooter className="pt-0">
-            <div className="w-full">
+            <div className="w-full min-w-0">
+              {user && <div className="flex items-center justify-between border-t pt-4 mb-3 text-sm font-semibold">
+                <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-emerald-400"/>Secure checkout</span>
+                <span>€{price.toFixed(2)}</span>
+              </div>}
               {isCapturing ? (
                 <div className="flex flex-col items-center justify-center py-4 gap-2 text-muted-foreground">
                   <Loader2 className="h-7 w-7 animate-spin text-role-mateplus" />
@@ -304,26 +306,22 @@ function SubscriptionPageContent() {
                 <Button asChild size="lg" className="w-full bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-lg">
                   <Link href="/login">{t('loginToSubscribe') || 'Log In to Subscribe'}</Link>
                 </Button>
+              ) : configFailed ? (
+                <p role="alert" className="text-sm text-amber-200">PayPal is currently unavailable. Please try again later.</p>
               ) : !paypalConfig ? (
                 <div className="flex justify-center py-4">
                   <Loader2 className="animate-spin h-6 w-6 text-role-mateplus" />
                 </div>
               ) : (
-                <PayPalScriptProvider options={{ clientId: paypalConfig.clientId, currency: paypalConfig.currency || "EUR", intent: "capture" }}>
+                <div className="rounded-2xl bg-white p-3 sm:p-4 shadow-lg [color-scheme:light]">
+                <PayPalScriptProvider options={{ clientId: paypalConfig.clientId, currency: paypalConfig.currency, intent: "capture" }}>
                   <PayPalButtons
                     key={`${user.uid}:${price}`}
                     createOrder={()=>createOrder(user.uid)}
                     onApprove={data=>onApprove(user.uid,data.orderID)}
                     onError={(err: any) => {
                       console.error("PayPal checkout error:", err);
-                      const rawMsg = err?.message || String(err || '');
-                      if (!rawMsg.includes('PayPal Gateway Notice') && !rawMsg.includes('User not logged in')) {
-                        toast({
-                          title: "Payment Error",
-                          description: rawMsg || "PayPal could not process this payment. Please ensure your Client ID and Secret in Admin Settings are valid.",
-                          variant: "destructive",
-                        });
-                      }
+                      setPaymentError(previous=>previous || 'PayPal could not complete checkout. Check payment status before retrying.');
                     }}
                     onCancel={() => {
                       toast({
@@ -331,10 +329,12 @@ function SubscriptionPageContent() {
                         description: t('canceled.description') || "You cancelled the PayPal checkout.",
                       });
                     }}
-                    style={{ layout: "vertical", shape: "rect", color: "gold", height: 44 }}
+                    style={{ layout: "vertical", borderRadius: 12, color: "gold", label: "pay", height: 48 }}
                   />
                 </PayPalScriptProvider>
+                </div>
               )}
+              {paymentError && <p role="alert" className="mt-3 rounded-xl border border-red-400/30 bg-red-400/10 px-3 py-2 text-sm text-red-200">{paymentError}</p>}
             </div>
           </CardFooter>
         </Card>

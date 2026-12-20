@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": "true",
   "scripts": {
-    "test": "vitest run tests/tools.test.ts tests/checkout.test.ts tests/subscriptions.test.ts",
+    "test": "vitest run tests/tools.test.ts tests/checkout.test.ts tests/subscriptions.test.ts tests/reference.test.ts",
     "test:rules": "vitest run tests/security.test.ts",
     "test:ui": "playwright test tests/ui.spec.ts",
     "dev": "next dev -p 9002",

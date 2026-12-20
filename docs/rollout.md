@@ -9,6 +9,16 @@ Use Node 22.13+ and a test Firebase project first. Set the client environment fi
 5. Run `npm ci`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`. Run `npm run test:rules` inside the Firestore emulator and `npm run test:ui` with Chromium and the site running on port 9002. See `.github/workflows/checks.yml`.
 6. Publish rules and application together in the maintenance window. Sign in again to refresh claims. Check staff access, anonymous profiles, user isolation, uploads, PayPal sandbox purchases, duplicate events and revocation. Role edits require successful claim synchronization; existing Firestore tokens can remain valid until refresh. If a step fails, keep writes paused and reconcile claims and records before reopening.
 
+## Reference Library
+
+Deploy `firestore.rules` with the app. Library uploads use `/api/reference`, independent of Gofile. Community attachments still use Gofile. Signed-in users can submit PDF, JPEG and PNG files up to 4 MiB. Check files before publishing from Admin → Content. Approved documents are publicly downloadable at `/library/reference/<id>.<extension>`. Existing external links remain unchanged.
+
+On a Node host, mount persistent writable storage at `.reference-review/` (private) and `public/library/reference/` (approved), shared by all instances. Back up both directories. Never expose the review directory via the web server. On Vercel (`VERCEL=1`), the same routes use private Firestore collections `library_review` and `library_public` with `parts` subcollections because deployed files are read-only. This incurs Firestore storage and read costs. Keep the storage mode stable across deployments. Rejected files stay private until deleted. Deleting a submission after publication preserves its public copy.
+
+## Checkout authentication
+
+Set `NEXT_PUBLIC_FIREBASE_PROJECT_ID` at build time and use the same Firebase project on the server. Provide `FIREBASE_SERVICE_ACCOUNT` as JSON or base64, or use Application Default Credentials. Grant Firestore read/write access and `firebaseauth.users.get`. If privileged account lookup fails, checkout can verify the signed ID token and check the matching account's revocation time through Firebase Auth. Set `FIREBASE_AUTH_API_KEY` for server use if the browser key has HTTP referrer restrictions. Restrict that key to the Identity Toolkit API. A project mismatch or unavailable revocation check blocks payments. Look for Firebase verification errors in the server logs.
+
 ## Local data
 
 Workbench favorites, saved comparisons and control size are shared by users of the same browser profile. Shared links include input numbers. The production service worker caches public workbench HTML and static resources only. Open the workbench online after worker activation before testing offline. Private registers, AI and payments require connectivity.

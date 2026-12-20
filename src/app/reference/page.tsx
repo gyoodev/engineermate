@@ -156,7 +156,6 @@ function RequestDialog({ onOpenChange }: { onOpenChange: (open: boolean) => void
 function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChange: (open: boolean) => void }) {
   const { t, lang } = useTranslation('reference');
   const { user } = useUser();
-  const firestore = useFirestore();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
@@ -191,29 +190,11 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
     setLoading(true);
     setUploadProgress(1);
     try {
-      const uploadRes = await uploadFileViaApi(selectedFile, (percent) => {
-        setUploadProgress(percent);
-      });
-
-      if (firestore) {
-        await addDoc(collection(firestore, 'reference_contributions'), {
-          userId: user.uid,
-          userEmail: user.email || null,
-          title: values.title,
-          categoryId: values.categoryId || sections[0]?.id || 'general',
-          description: values.description,
-          fileUrl: uploadRes.file?.downloadPage || null,
-          fileName: uploadRes.file?.fileName || selectedFile.name,
-          fileId: uploadRes.file?.fileId || null,
-          directLink: uploadRes.file?.directLink || null,
-          status: 'pending',
-          createdDate: serverTimestamp(),
-        });
-      }
+      await uploadFileViaApi(selectedFile, setUploadProgress, values);
 
       toast({
         title: t('uploadDialog.toast.successTitle') || "Document Uploaded Successfully",
-        description: t('uploadDialog.toast.successDescription') || `"${selectedFile.name}" has been uploaded via Gofile.io for engineering review.`,
+        description: t('uploadDialog.toast.successDescription') || 'Document submitted for review.',
       });
       onOpenChange(false);
       form.reset();
@@ -223,7 +204,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
       toast({
         variant: "destructive",
         title: "Upload Failed",
-        description: error.message || "Failed to upload document to Gofile.io",
+        description: error.message || "Failed to upload document.",
       });
     } finally {
       setLoading(false);
@@ -239,7 +220,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
           {t('uploadDialog.title') || "Contribute Engineering Document"}
         </DialogTitle>
         <DialogDescription>
-          {t('uploadDialog.description') || "Submit peer-reviewed manuals, tables, or datasheets to the community library via Gofile."}
+          {t('uploadDialog.description') || "Approved documents are published in the library."}
         </DialogDescription>
       </DialogHeader>
       <Form {...form}>
@@ -380,7 +361,7 @@ function ArticleItem({ article }: { article: any }) {
       <AccordionContent className="space-y-4 pb-4 pt-1 text-xs sm:text-sm text-muted-foreground leading-relaxed">
         <p className="whitespace-pre-wrap font-body text-foreground/90">{content}</p>
         {(article.fileUrl || article.fileId) && (
-          user ? (
+          user || article.fileUrl?.startsWith('/library/reference/') ? (
             <Button asChild size="sm" variant="outline" className="text-xs h-8 gap-1.5 font-medium border-primary/40 hover:bg-primary/10">
               <a href={article.fileUrl || `/api/download/${article.fileId}`} target="_blank" rel="noopener noreferrer">
                 <Download className="w-3.5 h-3.5 text-primary" /> {article.fileName ? `Download ${article.fileName}` : 'Download Document'}

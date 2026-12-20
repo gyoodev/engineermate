@@ -1,5 +1,42 @@
 import { adminAuth, adminDb } from "@/firebase/admin";
 
+// A Firestore service account may lack firebaseauth.users.get. When the
+// privileged revocation lookup is unavailable, verify the signature locally
+// and check the same user's status and revocation boundary via Firebase Auth.
+async function lookupSession(token: string, key: string) {
+  const claims = await adminAuth.verifyIdToken(token);
+  const res = await fetch(
+    "https://identitytoolkit.googleapis.com/v1/accounts:lookup",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key },
+      body: JSON.stringify({ idToken: token }),
+      redirect: "error",
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    },
+  );
+  const data = await res.json();
+  if (!res.ok) {
+    if (
+      [
+        "USER_DISABLED",
+        "USER_NOT_FOUND",
+        "TOKEN_EXPIRED",
+        "INVALID_ID_TOKEN",
+      ].includes(data.error?.message)
+    )
+      return null;
+    throw new Error("Firebase Auth lookup unavailable");
+  }
+  const record = data.users?.[0];
+  if (!record || record.disabled || record.localId !== claims.uid) return null;
+  const validSince = Number(record.validSince);
+  if (!Number.isFinite(validSince) || validSince <= 0)
+    throw new Error("Missing Firebase revocation boundary");
+  return claims.auth_time >= validSince ? claims : null;
+}
+
 export async function requestUser(req: Request, reportServiceErrors = false) {
   const token = req.headers.get("authorization")?.match(/^Bearer (\S+)$/i)?.[1];
   if (!token) return null;
@@ -29,6 +66,18 @@ export async function requestUser(req: Request, reportServiceErrors = false) {
       ].includes(code || "")
     )
       return null;
+    const key =
+      process.env.FIREBASE_AUTH_API_KEY ||
+      process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
+    if (reportServiceErrors && key) {
+      try {
+        return await lookupSession(token, key);
+      } catch {
+        console.error(
+          "Firebase account lookup failed. Check Auth API key and service account permissions.",
+        );
+      }
+    }
     console.error("Firebase verification unavailable", code || "unknown");
     if (reportServiceErrors) throw error;
     return null;

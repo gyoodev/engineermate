@@ -157,8 +157,9 @@ service cloud.firestore {
 
     match /reference_contributions/{contributionId} {
       allow read: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin() || isModerator();
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      allow update, delete: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin() || isModerator();
+      // Only the upload handler can bind a file to a submission.
+      allow create: if false;
+      allow update, delete: if isAdmin();
     }
 
     // =========================================================================

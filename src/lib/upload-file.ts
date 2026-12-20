@@ -14,6 +14,7 @@ type UploadResponse = {
 export async function uploadFileViaApi(
   file: File,
   progress?: (n: number) => void,
+  reference?: { title: string; categoryId: string; description?: string },
 ): Promise<UploadResponse> {
   const token = await getAuth().currentUser?.getIdToken();
   if (!token) throw new Error("Sign in before uploading.");
@@ -25,7 +26,7 @@ export async function uploadFileViaApi(
     throw new Error("Select a PDF, PNG or JPEG up to 4 MiB.");
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/api/upload");
+    xhr.open("POST", reference ? "/api/reference" : "/api/upload");
     xhr.setRequestHeader("Authorization", `Bearer ${token}`);
     xhr.responseType = "json";
     xhr.timeout = 60000;
@@ -40,6 +41,11 @@ export async function uploadFileViaApi(
     xhr.onerror = xhr.ontimeout = () =>
       reject(new Error("Upload interrupted."));
     const form = new FormData();
+    if (reference) {
+      form.append("title", reference.title);
+      form.append("categoryId", reference.categoryId);
+      form.append("description", reference.description || "");
+    }
     form.append("file", file);
     xhr.send(form);
   });

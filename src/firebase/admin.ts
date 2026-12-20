@@ -3,8 +3,8 @@ import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 
 const projectId =
-  process.env.FIREBASE_PROJECT_ID ||
   process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
+  process.env.FIREBASE_PROJECT_ID ||
   process.env.GCLOUD_PROJECT ||
   process.env.GOOGLE_CLOUD_PROJECT ||
   'engineermate-app';
@@ -27,9 +27,12 @@ function initializeFirebaseAdmin(): admin.app.App {
         ? JSON.parse(raw)
         : JSON.parse(Buffer.from(raw, 'base64').toString('utf8'));
 
+      if (typeof parsed.private_key === 'string') {
+        parsed.private_key = parsed.private_key.replace(/\\n/g, '\n');
+      }
       return admin.initializeApp({
         credential: admin.credential.cert(parsed),
-        projectId: parsed.project_id || projectId,
+        projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || parsed.project_id || projectId,
       });
     } catch (e: any) {
       console.warn('[Firebase Admin]: Failed to parse FIREBASE_SERVICE_ACCOUNT from env:', e.message);

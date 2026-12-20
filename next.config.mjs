@@ -9,6 +9,9 @@ const nextConfig = {
       {key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},
       {key:'Content-Security-Policy',value:"frame-ancestors 'none'; base-uri 'self'; object-src 'none'"},
       {key:'Permissions-Policy',value:'camera=(self), geolocation=(), microphone=()'},
+    ]},{source:'/library/reference/:file',headers:[
+      {key:'Content-Disposition',value:'attachment'},
+      {key:'Content-Security-Policy',value:"sandbox; default-src 'none'; frame-ancestors 'none'"},
     ]}];
   },
   images: {

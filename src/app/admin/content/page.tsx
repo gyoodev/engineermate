@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, doc, setDoc, updateDoc, deleteDoc, orderBy, query, serverTimestamp } from 'firebase/firestore';
+import { authFetch } from '@/lib/auth-fetch';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -395,7 +396,11 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
       const targetSectionId = overrideSectionId || item.categoryId || sections[0]?.id || 'general';
       const articleId = item.id || `contrib_${Date.now()}`;
 
-      // 1. Create Article in the Target Reference Section
+      if(item.storage==='host'){
+        const res=await authFetch(`/api/reference/${encodeURIComponent(item.id)}`,{method:'POST'});
+        if(!res.ok) throw new Error('Unable to publish. Check the file and section.');
+      } else {
+      // Existing external contributions retain their original links.
       await setDoc(doc(firestore, `reference_sections/${targetSectionId}/articles`, articleId), {
         id: articleId,
         title: { en: item.title, bg: item.title },
@@ -414,6 +419,7 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
         approvedAt: serverTimestamp(),
         publishedSectionId: targetSectionId,
       });
+      }
 
       toast({
         title: 'Document Approved & Published',
@@ -449,7 +455,10 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
   const handleDelete = async (item: any) => {
     if (!firestore || !window.confirm(`Delete submission "${item.title}"?`)) return;
     try {
-      await deleteDoc(doc(firestore, 'reference_contributions', item.id));
+      if(item.storage==='host'){
+        const res=await authFetch(`/api/reference/${encodeURIComponent(item.id)}`,{method:'DELETE'});
+        if(!res.ok)throw new Error('Failed to remove submission.');
+      } else await deleteDoc(doc(firestore, 'reference_contributions', item.id));
       toast({ title: 'Contribution Deleted' });
     } catch (err: any) {
       toast({ variant: 'destructive', title: 'Error', description: err.message });
@@ -615,7 +624,19 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
                     </div>
                   </div>
 
-                  {(item.fileUrl || item.directLink) && (
+                  {item.storage==='host' ? (
+                    <Button size="sm" variant="outline" onClick={async()=>{
+                      try {
+                        const res=await authFetch(`/api/reference/${encodeURIComponent(item.id)}`);
+                        if(!res.ok)throw new Error();
+                        const link=document.createElement('a');
+                        link.href=URL.createObjectURL(await res.blob());
+                        link.download=item.fileName;
+                        link.click();
+                        setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+                      }catch{toast({variant:'destructive',title:'Unable to download document'});}
+                    }}>Inspect File</Button>
+                  ) : (item.fileUrl || item.directLink) && (
                     <a
                       href={item.directLink || item.fileUrl}
                       target="_blank"

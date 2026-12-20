@@ -92,6 +92,8 @@ it("creates an order for a verified customer without an email claim", async () =
   expect(mock.create).toHaveBeenCalledWith({ uid: "customer", cents: 999 });
 });
 it("distinguishes revoked sessions from unavailable Firebase credentials", async () => {
+  vi.stubEnv("NEXT_PUBLIC_FIREBASE_API_KEY", "");
+  vi.stubEnv("FIREBASE_AUTH_API_KEY", "");
   mock.verify
     .mockRejectedValueOnce({ code: "auth/id-token-revoked" })
     .mockRejectedValueOnce({ code: "auth/insufficient-permission" });
@@ -103,6 +105,33 @@ it("distinguishes revoked sessions from unavailable Firebase credentials", async
     log.mockRestore();
   }
 });
+
+it.each([
+  [{ localId: "customer", validSince: "100" }, true],
+  [{ localId: "customer", validSince: "101" }, false],
+  [{ localId: "customer", validSince: "100", disabled: true }, false],
+  [{ localId: "other", validSince: "100" }, false],
+])(
+  "checks account state when the admin revocation API is unavailable: %j",
+  async (record, valid) => {
+    vi.stubEnv("FIREBASE_AUTH_API_KEY", "test-only");
+    mock.verify
+      .mockRejectedValueOnce({ code: "auth/insufficient-permission" })
+      .mockResolvedValueOnce({ uid: "customer", auth_time: 100 });
+    const lookup = vi
+      .fn()
+      .mockResolvedValue(Response.json({ users: [record] }));
+    vi.stubGlobal("fetch", lookup);
+    expect(await checkoutUser(request())).toMatchObject(
+      valid ? { uid: "customer" } : { status: 401 },
+    );
+    expect(mock.verify).toHaveBeenLastCalledWith("session");
+    expect(lookup).toHaveBeenCalledWith(
+      "https://identitytoolkit.googleapis.com/v1/accounts:lookup",
+      expect.objectContaining({ body: JSON.stringify({ idToken: "session" }) }),
+    );
+  },
+);
 
 it("protects the daily endpoint and the manual button", async () => {
   vi.stubEnv("CRON_SECRET", "");

@@ -6,7 +6,25 @@ import { createPayPalOrderOnServer } from "@/lib/paypal";
 export async function POST(req: Request) {
   const user = await checkoutUser(req);
   if (user instanceof Response) return user;
-  if (!(await consumeQuota(user.uid, "checkout", 5)))
+  try {
+    return await startOrder(req, user.uid);
+  } catch (error) {
+    console.error(
+      "Checkout initialization failed",
+      (error as { code?: string }).code || "gateway or database error",
+    );
+    return Response.json(
+      {
+        error:
+          "Checkout could not start. No payment was taken. Please try again later.",
+      },
+      { status: 503 },
+    );
+  }
+}
+
+async function startOrder(req: Request, uid: string) {
+  if (!(await consumeQuota(uid, "checkout", 5)))
     return Response.json(
       { error: "Too many checkout attempts. Retry in a minute." },
       { status: 429 },
@@ -25,12 +43,12 @@ export async function POST(req: Request) {
     );
   const { orderId } = await createPayPalOrderOnServer({
     price,
-    userId: user.uid,
+    userId: uid,
     currency: "EUR",
   });
   await adminDb
     .collection("checkout")
     .doc(orderId)
-    .create({ uid: user.uid, cents: Math.round(price * 100) });
+    .create({ uid, cents: Math.round(price * 100) });
   return Response.json({ id: orderId });
 }
