@@ -20,7 +20,9 @@ service cloud.firestore {
 
     function isAdmin() {
       return isSignedIn() && (
-        request.auth.token.get('admin', false) == true
+        request.auth.token.get('admin', false) == true ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          getUserData().get('roleId', '') == 'admin')
       );
     }
 

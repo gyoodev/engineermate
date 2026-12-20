@@ -60,6 +60,11 @@ it("tests saved PayPal settings for administrators without leaking secrets or cr
   mock.verify
     .mockResolvedValueOnce({ uid: "guest" })
     .mockResolvedValue({ uid: "staff", admin: true });
+  mock.collection.mockReturnValue({
+    doc: () => ({
+      get: async () => ({ exists: true, get: () => "user" }),
+    }),
+  });
   expect((await testPayPal(request())).status).toBe(403);
   expect(mock.settings).not.toHaveBeenCalled();
   mock.transaction.mockResolvedValue(true);
@@ -85,6 +90,32 @@ it("tests saved PayPal settings for administrators without leaking secrets or cr
     code: "gateway",
   });
   expect(mock.order).not.toHaveBeenCalled();
+});
+it("authorizes administrators from the Firestore profile role without a custom claim", async () => {
+  mock.verify.mockResolvedValue({ uid: "owner" });
+  mock.transaction.mockResolvedValue(true);
+  const profile = (roleId: string) =>
+    mock.collection.mockReturnValue({
+      doc: () => ({
+        get: async () => ({
+          exists: true,
+          get: (key: string) => (key === "roleId" ? roleId : undefined),
+        }),
+      }),
+    });
+  profile("admin");
+  mock.settings.mockReturnValue({
+    paypalClientId: "saved-id",
+    paypalClientSecret: "private",
+    paypalEnvironment: "sandbox",
+  });
+  mock.connect.mockResolvedValue({ token: "secret" });
+  const allowed = await testPayPal(request());
+  expect(allowed.status).toBe(200);
+  expect(await allowed.json()).toEqual({ success: true, environment: "sandbox" });
+  profile("user");
+  mock.verify.mockResolvedValue({ uid: "member", admin: false });
+  expect((await testPayPal(request())).status).toBe(403);
 });
 function authFixture() {
   const active = {
@@ -194,6 +225,11 @@ it("protects the daily endpoint and the manual button", async () => {
   vi.stubEnv("CRON_SECRET", "other");
   expect((await GET(request())).status).toBe(401);
   mock.verify.mockResolvedValue({ uid: "customer" });
+  mock.collection.mockReturnValue({
+    doc: () => ({
+      get: async () => ({ exists: true, get: () => "user" }),
+    }),
+  });
   expect((await POST(request())).status).toBe(403);
   expect(mock.transaction).not.toHaveBeenCalled();
 });

@@ -1,4 +1,4 @@
-import { requestUser } from '@/lib/request-user';
+import { requestAdmin } from '@/lib/request-user';
 import { NextRequest, NextResponse } from 'next/server';
 import { getGofileConfig, getBestGofileServer, uploadFileToGofile, GofileConfig, sanitizeGofileFolderId, DEFAULT_GOFILE_FOLDER_ID } from '@/lib/gofile';
 
@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function POST(req: NextRequest) {
-  if ((await requestUser(req))?.admin !== true) return NextResponse.json({error:'Forbidden'}, {status:403});
+  if (!(await requestAdmin(req))) return NextResponse.json({error:'Forbidden'}, {status:403});
   try {
     const body = await req.json().catch(() => ({}));
     const { configOverride } = body;

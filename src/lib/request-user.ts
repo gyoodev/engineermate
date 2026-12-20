@@ -84,6 +84,27 @@ export async function requestUser(req: Request, reportServiceErrors = false) {
   }
 }
 
+// Administrator access follows the private Firestore profile role. The custom
+// claim stays supported for existing sessions and synchronized tokens, but a
+// missing or stale claim must not lock out a verified profile administrator.
+export async function requestAdmin(req: Request, reportServiceErrors = false) {
+  const user = await requestUser(req, reportServiceErrors);
+  if (!user) return null;
+  if (user.admin === true) return user;
+  if (!user.uid || user.uid.includes("/")) return null;
+  try {
+    const profile = await adminDb.collection("users").doc(user.uid).get();
+    return profile.exists && profile.get("roleId") === "admin" ? user : null;
+  } catch (error) {
+    console.error(
+      "Firebase admin role lookup failed",
+      (error as { code?: string }).code || "unknown",
+    );
+    if (reportServiceErrors) throw error;
+    return null;
+  }
+}
+
 export async function consumeQuota(
   uid: string,
   operation: string,

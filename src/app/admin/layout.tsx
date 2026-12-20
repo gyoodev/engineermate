@@ -3,58 +3,70 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Loader2, ShieldAlert } from "lucide-react";
-import { useUser } from "@/firebase";
-import { useUserRole } from "@/hooks/useUserRole";
+import { useUser, useFirestore } from "@/firebase";
+import { doc, onSnapshot, type Firestore } from "firebase/firestore";
 import { useTranslation } from "@/hooks/use-translation";
 import { AdminShell } from "@/components/admin/shell";
 import "./admin.css";
 
+type Access = {
+  uid: string;
+  roleId: string;
+  allowed: boolean;
+  error?: "unavailable";
+};
+
+// The private Firestore profile is the source of truth for the administrator
+// role. It is readable only by its owner (and staff) and users cannot change
+// their own roleId according to firestore.rules.
 export default function AdminLayout({ children }: { children: ReactNode }) {
   const { user, isUserLoading } = useUser();
-  const { userProfile, isLoading } = useUserRole();
+  const firestore = useFirestore() as Firestore | null;
   const { t, lang } = useTranslation("admin");
-  const [verified, setVerified] = useState<{ uid: string; admin: boolean; code?:string }>();
-  const [attempt,setAttempt]=useState(0);
-  const adminProfile = !!user && userProfile?.id === user.uid && userProfile?.roleId === "admin";
+  const [access, setAccess] = useState<Access | null>(null);
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
     let active = true;
-    setVerified(undefined);
-    if (!user || !adminProfile) return;
-    const account = user;
-    async function check() {
-      let token = await account.getIdTokenResult(true);
-      if (!active) return;
-      if (token.claims.admin !== true) {
-        const res = await fetch("/api/admin/restore-access",{
-          method:"POST",headers:{Authorization:`Bearer ${token.token}`},redirect:"error",
+    setAccess(null);
+    if (!user || !firestore) return;
+    const unsubscribe = onSnapshot(
+      doc(firestore, "users", user.uid),
+      (snapshot) => {
+        if (!active) return;
+        const data = snapshot.data();
+        setAccess({
+          uid: user.uid,
+          roleId: data ? String(data.roleId || "user") : "",
+          allowed: data?.roleId === "admin",
         });
-        if (!res.ok) {
-          const {code} = await res.json().catch(()=>({code:"server"}));
-          if(active)setVerified({uid:account.uid,admin:false,code});
-          return;
-        }
-        token = await account.getIdTokenResult(true);
-      }
-      if(active)setVerified({uid:account.uid,admin:token.claims.admin===true});
-    }
-    check().catch(()=>{if(active)setVerified({uid:account.uid,admin:false,code:"session"})});
+      },
+      () => {
+        if (!active) return;
+        setAccess({
+          uid: user.uid,
+          roleId: "",
+          allowed: false,
+          error: "unavailable",
+        });
+      },
+    );
     return () => {
       active = false;
+      unsubscribe();
     };
-  }, [user,adminProfile,attempt]);
-  if (isUserLoading || isLoading || (user && adminProfile && verified?.uid !== user.uid))
+  }, [user, firestore, attempt]);
+
+  const pending = !!user && !!firestore && access?.uid !== user.uid;
+  if (isUserLoading || pending)
     return (
       <div className="grid place-items-center min-h-[50vh]">
         <Loader2 className="animate-spin text-primary" />
       </div>
     );
-  if (
-    !user ||
-    !verified?.admin ||
-    userProfile?.roleId !== "admin" ||
-    userProfile.id !== user.uid
-  ) {
-    const moderator = userProfile?.roleId === "moderator";
+
+  if (!user || !access?.allowed) {
+    const moderator = access?.roleId === "moderator";
     return (
       <section className="mx-auto my-16 max-w-md text-center rounded-2xl bg-card border p-8 space-y-4">
         <ShieldAlert className="mx-auto text-primary" size={38} />
@@ -62,20 +74,21 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           {t("layout.accessDenied") || "Access denied"}
         </h1>
         <p className="text-muted-foreground text-sm">
-          {adminProfile && !verified?.admin
-            ? verified?.code==="unlisted"
-              ? lang==="bg"?"Липсва право admin. Собственикът на проекта трябва да потвърди този UID в TRUSTED_ADMINS във Vercel.":"Missing admin claim. The project owner must verify this UID in TRUSTED_ADMINS on Vercel."
-              : verified?.code==="session"
-                ? lang==="bg"?"Сесията не може да бъде обновена. Влезте отново.":"Could not refresh the session. Sign in again."
-                : lang==="bg"?"Проверете конфигурацията и правата на Firebase Admin на сървъра.":"Check the server's Firebase Admin configuration and permissions."
+          {access?.error === "unavailable"
+            ? lang === "bg"
+              ? "Профилът не можа да бъде зареден от базата данни. Проверете връзката и опитайте отново."
+              : "Your profile could not be loaded from the database. Check your connection and try again."
             : t("layout.accessDeniedDescription")}
         </p>
-        {adminProfile && <div className="space-y-3">
-          <code className="block text-xs break-all select-all">UID: {user?.uid}</code>
-          <button type="button" className="rounded-lg bg-primary px-4 py-2 text-primary-foreground" onClick={()=>setAttempt(n=>n+1)}>
-            {lang==="bg"?"Провери отново":"Retry verification"}
+        {access?.error && user && (
+          <button
+            type="button"
+            className="rounded-lg bg-primary px-4 py-2 text-primary-foreground"
+            onClick={() => setAttempt((n) => n + 1)}
+          >
+            {lang === "bg" ? "Опитай отново" : "Retry"}
           </button>
-        </div>}
+        )}
         <Link
           className="inline-block text-primary hover:underline"
           href={moderator ? "/moderator" : user ? "/" : "/login"}

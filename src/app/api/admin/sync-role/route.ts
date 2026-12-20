@@ -1,9 +1,9 @@
 import { adminAuth, adminDb } from "@/firebase/admin";
-import { requestUser } from "@/lib/request-user";
+import { requestAdmin } from "@/lib/request-user";
 
 export async function POST(req: Request) {
-  const caller = await requestUser(req);
-  if (caller?.admin !== true) return new Response(null, { status: 403 });
+  const caller = await requestAdmin(req);
+  if (!caller) return new Response(null, { status: 403 });
   const { uid } = await req.json();
   if (typeof uid !== "string" || !uid || uid.includes("/"))
     return new Response(null, { status: 400 });

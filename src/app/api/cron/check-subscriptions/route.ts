@@ -8,7 +8,7 @@ import {
   type QueryDocumentSnapshot,
 } from "firebase-admin/firestore";
 import { adminDb } from "@/firebase/admin";
-import { requestUser } from "@/lib/request-user";
+import { requestAdmin } from "@/lib/request-user";
 import { isDue, shouldDowngrade } from "@/lib/subscription-expiry";
 
 export const dynamic = "force-dynamic";
@@ -112,7 +112,7 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  if ((await requestUser(req))?.admin !== true)
+  if (!(await requestAdmin(req)))
     return Response.json(
       { error: "Administrator access required" },
       { status: 403 },

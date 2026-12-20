@@ -7,6 +7,40 @@ import {
 import { doc, setDoc, getDoc, updateDoc } from "firebase/firestore";
 import { readFileSync } from "node:fs";
 
+it("authorizes administrators from the Firestore profile role", async () => {
+  expect(process.env.FIRESTORE_EMULATOR_HOST).toBeTruthy();
+  const env = await initializeTestEnvironment({
+    projectId: "demo-engineermate",
+    firestore: { rules: readFileSync("firestore.rules", "utf8") },
+  });
+  try {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      await setDoc(doc(db, "users/admin-user"), {
+        userId: "admin-user",
+        name: "Admin",
+        roleId: "admin",
+      });
+      await setDoc(doc(db, "users/member"), {
+        userId: "member",
+        name: "Member",
+        roleId: "user",
+      });
+      await setDoc(doc(db, "app_settings/general"), { token: "private" });
+    });
+    const admin = env.authenticatedContext("admin-user").firestore();
+    const member = env.authenticatedContext("member").firestore();
+    await assertSucceeds(getDoc(doc(admin, "app_settings/general")));
+    await assertFails(getDoc(doc(member, "app_settings/general")));
+    await assertSucceeds(
+      updateDoc(doc(admin, "users/member"), { roleId: "moderator" }),
+    );
+    await assertFails(updateDoc(doc(member, "users/member"), { roleId: "admin" }));
+  } finally {
+    await env.cleanup();
+  }
+}, 30000);
+
 it("isolates private records, entitlements and infrastructure settings", async () => {
   expect(process.env.FIRESTORE_EMULATOR_HOST).toBeTruthy();
   const env = await initializeTestEnvironment({

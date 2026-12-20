@@ -1,4 +1,4 @@
-import { requestUser } from '@/lib/request-user';
+import { requestAdmin } from '@/lib/request-user';
 import { NextRequest, NextResponse } from 'next/server';
 import { createTransporter, getSmtpConfig, SmtpConfig, parseSmtpError } from '@/lib/mailer';
 
@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function POST(req: NextRequest) {
-  if ((await requestUser(req))?.admin !== true) return NextResponse.json({error:'Forbidden'}, {status:403});
+  if (!(await requestAdmin(req))) return NextResponse.json({error:'Forbidden'}, {status:403});
   try {
     const body = await req.json().catch(() => ({}));
     const { testEmail, configOverride } = body;

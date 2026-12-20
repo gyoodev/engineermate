@@ -1,6 +1,6 @@
 import { adminDb } from "@/firebase/admin";
 import { FieldValue } from "firebase-admin/firestore";
-import { requestUser } from "@/lib/request-user";
+import { requestAdmin } from "@/lib/request-user";
 import {
   downloadReference,
   loadReference,
@@ -12,7 +12,7 @@ import {
 
 type Context = { params: { file: string } };
 async function review(req: Request, { params: { file } }: Context) {
-  if ((await requestUser(req, true))?.admin !== true)
+  if (!(await requestAdmin(req, true).catch(() => null)))
     return new Response(null, { status: 403 });
   if (!validFile(file)) return new Response(null, { status: 404 });
   const ref = adminDb.collection("reference_contributions").doc(file);

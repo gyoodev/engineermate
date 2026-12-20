@@ -1,14 +1,14 @@
 import { adminDb } from "@/firebase/admin";
-import { requestUser, consumeQuota } from "@/lib/request-user";
+import { requestAdmin, consumeQuota } from "@/lib/request-user";
 import { authenticatePayPal } from "@/lib/paypal";
 
 // Only test persisted credentials. Never return the secret or OAuth token.
 export async function POST(req: Request) {
   const fail = (status: number, code: string) =>
     Response.json({ code }, { status });
-  const user = await requestUser(req, true).catch(() => undefined);
+  const user = await requestAdmin(req, true).catch(() => undefined);
   if (user === undefined) return fail(503, "firebase");
-  if (user?.admin !== true) return fail(403, "admin");
+  if (!user) return fail(403, "admin");
   try {
     if (!(await consumeQuota(user.uid, "paypal-test", 4)))
       return fail(429, "limit");
