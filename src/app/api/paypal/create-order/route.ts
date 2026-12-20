@@ -12,9 +12,11 @@ export async function POST(req: Request) {
   try {
     return await startOrder(req, user.uid);
   } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
     console.error(
       "Checkout initialization failed",
       (error as { code?: string }).code || "gateway or database error",
+      message,
     );
     return Response.json(
       {
