@@ -71,6 +71,12 @@ it("tests saved PayPal settings for administrators without leaking secrets or cr
   expect(mock.settings).not.toHaveBeenCalled();
   mock.transaction.mockResolvedValue(true);
   mock.collection.mockReturnValue({ doc: () => ({}) });
+  mock.config.mockResolvedValue({
+    clientId: "saved-id",
+    clientSecret: "private",
+    environment: "sandbox",
+    currency: "EUR",
+  });
   mock.settings.mockReturnValue({
     paypalClientId: "saved-id",
     paypalClientSecret: "private",
@@ -106,6 +112,12 @@ it("authorizes administrators from the Firestore profile role without a custom c
       }),
     });
   profile("admin");
+  mock.config.mockResolvedValue({
+    clientId: "saved-id",
+    clientSecret: "private",
+    environment: "sandbox",
+    currency: "EUR",
+  });
   mock.settings.mockReturnValue({
     paypalClientId: "saved-id",
     paypalClientSecret: "private",

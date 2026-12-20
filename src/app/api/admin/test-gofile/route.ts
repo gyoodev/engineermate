@@ -6,9 +6,9 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function POST(req: NextRequest) {
-  let user;
   try {
-    user = await requestAdmin(req, true);
+    const user = await requestAdmin(req, true);
+    if (!user) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   } catch (error) {
     const projectMismatch =
       error instanceof Error &&
@@ -22,7 +22,6 @@ export async function POST(req: NextRequest) {
       { status: 503 },
     );
   }
-  if (!user) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   try {
     const body = await req.json().catch(() => ({}));
     const { configOverride } = body;

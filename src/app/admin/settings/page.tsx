@@ -211,7 +211,17 @@ export default function AdminSettingsPage() {
     setTestingPayPal(true);
     setPaypalResult(undefined);
     try{
-      const response=await authFetch('/api/admin/test-paypal',{method:'POST'});
+      const currentValues = form.getValues();
+      const response=await authFetch('/api/admin/test-paypal',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({configOverride:{
+          clientId: currentValues.paypalClientId?.trim(),
+          clientSecret: currentValues.paypalClientSecret?.trim(),
+          environment: currentValues.paypalEnvironment,
+          currency: currentValues.paypalCurrency,
+        }}),
+      });
       const result=await response.json();
       if(response.ok && result.success)setPaypalResult({ok:true,message:`PayPal · ${result.environment} — ${bg?'успешна връзка':'connected'}`});
       else setPaypalResult({ok:false,message:messages[result.code] || messages.gateway});
