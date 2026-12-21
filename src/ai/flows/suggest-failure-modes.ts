@@ -9,6 +9,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { requireEnabledTool } from '@/lib/tool-availability-server';
 import {z} from 'genkit';
 
 const SuggestFailureModesInputSchema = z.object({
@@ -24,7 +25,8 @@ const SuggestFailureModesOutputSchema = z.object({
 
 export type SuggestFailureModesOutput = z.infer<typeof SuggestFailureModesOutputSchema>;
 
-export async function suggestFailureModes(input: SuggestFailureModesInput): Promise<SuggestFailureModesOutput> {
+export async function suggestFailureModes(input: SuggestFailureModesInput, token?: string): Promise<SuggestFailureModesOutput> {
+  await requireEnabledTool('predictive-maintenance', token);
   return suggestFailureModesFlow(input);
 }
 

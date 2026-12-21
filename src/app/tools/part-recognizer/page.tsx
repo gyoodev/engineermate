@@ -7,8 +7,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/componen
 import { Button } from '@/components/ui/button';
 import { Eye, Crown, Loader2, Upload, AlertTriangle, Image as ImageIcon, ExternalLink } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
-import { useUserRole } from '@/hooks/useUserRole';
-import Link from 'next/link';
+import { useUser } from '@/firebase';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
@@ -26,7 +25,7 @@ export default function PartRecognizerPage() {
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const { isPremium, isLoading } = useUserRole();
+  const { user } = useUser();
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -58,7 +57,7 @@ export default function PartRecognizerPage() {
     const description = formData.get('description') as string;
 
     try {
-      const response = await recognizePart({ photoDataUri: uploadedImage, description });
+      const response = await recognizePart({ photoDataUri: uploadedImage, description }, await user?.getIdToken());
       setResult(response);
     } catch (e: any) {
       setError(e.message || 'An unknown error occurred during recognition.');
@@ -71,35 +70,6 @@ export default function PartRecognizerPage() {
       setRecognizing(false);
     }
   };
-
-  if (isLoading) {
-    return (
-      <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
-        <Loader2 className="animate-spin h-10 w-10" />
-      </div>
-    );
-  }
-
-  if (!isPremium) {
-    return (
-      <div className="container mx-auto px-4 py-8">
-        <PageHeader>
-          <PageHeaderTitle><Eye className="w-8 h-8 mr-2 inline-block" /> {t('tools.part-recognizer.title')}</PageHeaderTitle>
-          <PageHeaderDescription>{t('tools.part-recognizer.description')}</PageHeaderDescription>
-        </PageHeader>
-        <Alert variant="destructive">
-          <Crown className="h-4 w-4" />
-          <AlertTitle>{t('tools.part-recognizer.premiumFeature.title')}</AlertTitle>
-          <AlertDescription>
-            {t('tools.part-recognizer.premiumFeature.description')}
-            <Button asChild className="mt-4">
-              <Link href="/subscription">{t('tools.part-recognizer.premiumFeature.upgradeButton')}</Link>
-            </Button>
-          </AlertDescription>
-        </Alert>
-      </div>
-    );
-  }
 
   return (
     <div className="container mx-auto px-4 py-8">

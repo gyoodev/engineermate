@@ -9,6 +9,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { requireEnabledTool } from '@/lib/tool-availability-server';
 import {z} from 'genkit';
 
 const PredictFailuresFromDataInputSchema = z.object({
@@ -30,8 +31,9 @@ const PredictFailuresFromDataOutputSchema = z.object({
 export type PredictFailuresFromDataOutput = z.infer<typeof PredictFailuresFromDataOutputSchema>;
 
 export async function predictFailuresFromData(
-  input: PredictFailuresFromDataInput
+  input: PredictFailuresFromDataInput, token?: string
 ): Promise<PredictFailuresFromDataOutput> {
+  await requireEnabledTool('predictive-maintenance', token);
   return predictFailuresFromDataFlow(input);
 }
 

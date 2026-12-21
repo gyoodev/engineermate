@@ -18,7 +18,8 @@ import {
   Droplets,
   Sparkles,
   Layers,
-  Gauge
+  Gauge,
+  FileCheck
 } from 'lucide-react';
 import {
   SidebarMenu,
@@ -32,6 +33,7 @@ import {
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
+import { useToolAvailability } from './tool-availability';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 
@@ -46,6 +48,14 @@ const matePlusLinks = [
   { href: '/tools/ai-copilot', label: 'AI Diagnostics Co-Pilot', icon: BrainCircuit },
   { href: '/tools/hydraulic-simulator', label: 'Hydraulic Simulator', icon: Droplets },
   { href: '/predictive-maintenance', label: 'Predictive Failure', icon: Sparkles },
+  { href: '/tools/ai-maintenance-report', label: 'AI Maintenance Report', icon: FileCheck },
+  { href: '/tools/machine-health-score', label: 'Machine Health Score', icon: Activity },
+  { href: '/tools/sensor-anomaly-detector', label: 'Sensor Anomaly Detector', icon: Activity },
+  { href: '/tools/spare-parts-optimizer', label: 'Spare Parts Optimizer', icon: Layers },
+  { href: '/tools/plc-modbus-diagnostics', label: 'PLC / Modbus Diagnostics', icon: CircuitBoard },
+  { href: '/tools/electrical-fault-analyzer', label: 'Electrical Fault Analyzer', icon: CircuitBoard },
+  { href: '/tools/pump-system-optimizer', label: 'Pump System Optimizer', icon: Droplets },
+  { href: '/tools/maintenance-sop-builder', label: 'Maintenance SOP Builder', icon: FileCheck },
 ];
 
 export function SidebarNav() {
@@ -66,7 +76,8 @@ export function SidebarNav() {
   const isMaintenanceActive = maintenanceLinks.some((link) => pathname.startsWith(link.href));
   const [isMaintenanceOpen, setMaintenanceOpen] = useState(isMaintenanceActive);
 
-  const isMatePlusActive = pathname.startsWith('/mateplus') || pathname.startsWith('/tools/reliability-mtbf-mttr') || pathname.startsWith('/tools/ai-copilot') || pathname.startsWith('/tools/hydraulic-simulator') || pathname.startsWith('/predictive-maintenance');
+  const isMatePlusActive = matePlusLinks.some((link) => pathname.startsWith(link.href));
+  const { enabled } = useToolAvailability();
   const [isMatePlusOpen, setMatePlusOpen] = useState(isMatePlusActive);
 
   const handleLinkClick = () => {
@@ -150,7 +161,7 @@ export function SidebarNav() {
         </SidebarMenuItem>
         <CollapsibleContent>
           <SidebarMenuSub>
-            {matePlusLinks.map((link) => (
+            {matePlusLinks.filter(link => enabled(link.href)).map((link) => (
               <SidebarMenuSubItem key={link.href}>
                 <SidebarMenuSubButton asChild isActive={pathname === link.href} onClick={handleLinkClick}>
                   <Link href={link.href}>

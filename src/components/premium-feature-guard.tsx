@@ -9,9 +9,10 @@ import { useTranslation } from "@/hooks/use-translation";
 
 interface PremiumFeatureGuardProps {
   children: React.ReactNode;
+  title?: string;
 }
 
-export function PremiumFeatureGuard({ children }: PremiumFeatureGuardProps) {
+export function PremiumFeatureGuard({ children, title }: PremiumFeatureGuardProps) {
   const { isPremium, isLoading } = useUserRole();
   const { t } = useTranslation('mateplus');
 
@@ -25,22 +26,22 @@ export function PremiumFeatureGuard({ children }: PremiumFeatureGuardProps) {
 
   if (!isPremium) {
     return (
-      <Card className="border-role-mateplus/20 bg-role-mateplus/5">
+      <Card className="mx-auto my-10 max-w-xl border-role-mateplus/20 bg-role-mateplus/5">
         <CardContent className="pt-6">
           <div className="flex flex-col items-center text-center space-y-4">
             <div className="p-3 bg-role-mateplus/10 rounded-full">
               <Crown className="w-12 h-12 text-role-mateplus" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-xl font-bold font-headline">{t('premiumFeature.title')}</h3>
+              <h1 className="text-xl font-bold font-headline">{title || t('notSubscribedTitle') || 'Mate+'}</h1>
               <p className="text-muted-foreground max-w-md mx-auto">
-                {t('premiumFeature.description')}
+                {t('notSubscribedDescription') || 'This tool requires Mate+.'}
               </p>
             </div>
             <Button asChild className="bg-role-mateplus hover:bg-role-mateplus/90 text-white">
               <Link href="/subscription">
                 <Crown className="w-4 h-4 mr-2" />
-                {t('premiumFeature.upgradeButton')}
+                {t('upgradeButton') || 'Upgrade to Mate+'}
               </Link>
             </Button>
           </div>

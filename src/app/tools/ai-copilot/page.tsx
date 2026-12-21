@@ -29,10 +29,9 @@ import {
   Printer,
   FileText
 } from 'lucide-react';
-import { useUserRole } from '@/hooks/useUserRole';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from '@/hooks/use-translation';
-import Link from 'next/link';
+import { useToolAvailability } from '@/components/tool-availability';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 interface DiagnosisResult {
@@ -45,7 +44,7 @@ interface DiagnosisResult {
 }
 
 export default function AiCopilotPage() {
-  const { isPremium, isLoading } = useUserRole();
+  const { planFor } = useToolAvailability();
   const { toast } = useToast();
   const { t } = useTranslation('mateplus');
 
@@ -216,40 +215,6 @@ export default function AiCopilotPage() {
     window.print();
   };
 
-  if (!isPremium && !isLoading) {
-    return (
-      <div className="container mx-auto px-4 py-8 max-w-3xl">
-        <PageHeader>
-          <PageHeaderTitle>
-            <BrainCircuit className="w-8 h-8 mr-2 inline-block text-role-mateplus" />
-            {t('tools.ai-copilot.title') || 'AI Engineering Diagnostics Co-Pilot'}
-          </PageHeaderTitle>
-          <PageHeaderDescription>
-            {t('tools.ai-copilot.description') || 'Multi-parameter machinery diagnostic analysis, root-cause probability modeling, and automated remediation SOP generator.'}
-          </PageHeaderDescription>
-        </PageHeader>
-        <Card className="border-role-mateplus/50 shadow-xl mt-8 glass-card">
-          <CardHeader className="text-center pb-2">
-            <div className="mx-auto bg-role-mateplus/10 p-4 rounded-full w-fit mb-4">
-              <Sparkles className="w-10 h-10 text-role-mateplus" />
-            </div>
-            <CardTitle className="text-2xl">{t('notSubscribedTitle') || 'Mate+ Exclusive Feature'}</CardTitle>
-            <CardDescription className="text-base max-w-md mx-auto">
-              {t('notSubscribedDescription') || 'The AI Diagnostics Co-Pilot is exclusive to Mate+ subscribers. Upgrade now to unlock instant predictive failure diagnosis, SOP generation, and professional engineering audit reports.'}
-            </CardDescription>
-          </CardHeader>
-          <CardFooter className="flex justify-center pt-4 pb-8">
-            <Button asChild size="lg" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold">
-              <Link href="/subscription">
-                {t('upgradeButton') || 'Upgrade to Mate+ Plan'} <ArrowRight className="w-4 h-4 ml-2" />
-              </Link>
-            </Button>
-          </CardFooter>
-        </Card>
-      </div>
-    );
-  }
-
   const getRiskBadgeVariant = (level: string) => {
     switch (level) {
       case 'CRITICAL': return 'destructive';
@@ -269,9 +234,9 @@ export default function AiCopilotPage() {
                 <BrainCircuit className="w-8 h-8" />
               </div>
               <span>AI Engineering Diagnostics Co-Pilot</span>
-              <Badge className="bg-role-mateplus text-white text-xs font-semibold px-2 py-0.5 ml-2">
+              {planFor('/tools/ai-copilot') === 'mate+' && <Badge className="bg-role-mateplus text-white text-xs font-semibold px-2 py-0.5 ml-2">
                 Mate+ Pro
-              </Badge>
+              </Badge>}
             </PageHeaderTitle>
             <PageHeaderDescription>
               Predictive machinery health diagnosis, root-cause probability rankings, and standard engineering remediation SOPs.

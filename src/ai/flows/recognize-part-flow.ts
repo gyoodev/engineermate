@@ -9,6 +9,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { requireEnabledTool } from '@/lib/tool-availability-server';
 import {z} from 'genkit';
 
 const RecognizePartInputSchema = z.object({
@@ -30,7 +31,8 @@ const RecognizePartOutputSchema = z.object({
 });
 export type RecognizePartOutput = z.infer<typeof RecognizePartOutputSchema>;
 
-export async function recognizePart(input: RecognizePartInput): Promise<RecognizePartOutput> {
+export async function recognizePart(input: RecognizePartInput, token?: string): Promise<RecognizePartOutput> {
+  await requireEnabledTool('part-recognizer', token);
   return recognizePartFlow(input);
 }
 

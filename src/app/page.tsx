@@ -18,9 +18,11 @@ import {
 } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import MotorDrawing from "@/components/motor-drawing";
+import { useToolAvailability } from "@/components/tool-availability";
 
 export default function Home() {
   const { lang, t } = useTranslation("home");
+  const { enabled } = useToolAvailability();
   const bg = lang === "bg";
   const modules = [
     {
@@ -95,7 +97,7 @@ export default function Home() {
       title: bg ? "Баркод" : "Scan a code",
       icon: ScanLine,
     },
-  ];
+  ].filter(({ path }) => enabled("/tools/" + path));
   return (
     <div className="landing">
       <section className="blueprint">
@@ -139,7 +141,7 @@ export default function Home() {
         </div>
       </section>
       <div className="landing-width">
-        <section className="fast-links">
+        {links.length > 0 && <section className="fast-links">
           <strong>{bg ? "Бърз достъп" : "Quick access"}</strong>
           {links.map(({ path, title, icon: Icon }) => (
             <Link key={path} href={"/tools/" + path} prefetch={false}>
@@ -148,7 +150,7 @@ export default function Home() {
               <ChevronRight size={14} />
             </Link>
           ))}
-        </section>
+        </section>}
         <section className="modules">
           <div className="flex items-center justify-between gap-3 mb-5">
             <h2>{bg ? "Работни области" : "Explore workspace"}</h2>

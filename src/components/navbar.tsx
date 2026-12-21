@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
+import { useToolAvailability } from './tool-availability';
 import {
   Home,
   CircuitBoard,
@@ -70,6 +71,7 @@ const getInitials = (name: string) => {
 
 export function Navbar({ settings }: { settings?: any }) {
   const pathname = usePathname();
+  const { enabled } = useToolAvailability();
   const router = useRouter();
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
@@ -221,30 +223,30 @@ export function Navbar({ settings }: { settings?: any }) {
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem asChild className="cursor-pointer text-xs">
+                {enabled('/tools/reliability-mtbf-mttr') && <DropdownMenuItem asChild className="cursor-pointer text-xs">
                   <Link href="/tools/reliability-mtbf-mttr" className="flex items-center gap-2">
                     <Gauge className="w-3.5 h-3.5 text-emerald-500" />
                     <span>{t('nav.reliabilitySolver') || 'Reliability & MTBF/MTTR'}</span>
                   </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild className="cursor-pointer text-xs">
+                </DropdownMenuItem>}
+                {enabled('/tools/ai-copilot') && <DropdownMenuItem asChild className="cursor-pointer text-xs">
                   <Link href="/tools/ai-copilot" className="flex items-center gap-2">
                     <BrainCircuit className="w-3.5 h-3.5 text-primary" />
                     <span>{t('nav.aiCopilot') || 'AI Diagnostics Co-Pilot'}</span>
                   </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild className="cursor-pointer text-xs">
+                </DropdownMenuItem>}
+                {enabled('/tools/hydraulic-simulator') && <DropdownMenuItem asChild className="cursor-pointer text-xs">
                   <Link href="/tools/hydraulic-simulator" className="flex items-center gap-2">
                     <Droplets className="w-3.5 h-3.5 text-blue-500" />
                     <span>{t('nav.hydraulicSimulator') || 'Hydraulic Simulator'}</span>
                   </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild className="cursor-pointer text-xs">
+                </DropdownMenuItem>}
+                {enabled('/predictive-maintenance') && <DropdownMenuItem asChild className="cursor-pointer text-xs">
                   <Link href="/predictive-maintenance" className="flex items-center gap-2">
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                     <span>{t('nav.predictiveFailure') || 'Predictive Failure AI'}</span>
                   </Link>
-                </DropdownMenuItem>
+                </DropdownMenuItem>}
               </DropdownMenuContent>
             </DropdownMenu>
 

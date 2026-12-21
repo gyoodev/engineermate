@@ -10,6 +10,8 @@ import { CookieConsent } from './cookie-consent';
 import { useTranslation, LanguageProvider } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 import { useSession } from '@/hooks/use-session';
+import { QuickSearch } from './quick-search';
+import { ToolAvailabilityProvider, ToolGate } from './tool-availability';
 
 function SessionManager() {
   useSession(); // Initialize and manage the user session
@@ -58,7 +60,7 @@ function MainAppContent({ children }: { children: React.ReactNode }) {
 
       {/* Main Page Body */}
       <main className="flex-1 w-full min-w-0 max-w-full overflow-x-hidden">
-        {children}
+        <ToolGate>{children}</ToolGate>
       </main>
 
       {/* Global Footer */}
@@ -100,7 +102,10 @@ function MainAppContent({ children }: { children: React.ReactNode }) {
 export function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <LanguageProvider>
-      <MainAppContent>{children}</MainAppContent>
+      <ToolAvailabilityProvider>
+        <QuickSearch />
+        <MainAppContent>{children}</MainAppContent>
+      </ToolAvailabilityProvider>
       <CookieConsent />
     </LanguageProvider>
   );

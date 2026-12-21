@@ -22,9 +22,8 @@ import {
   Layers,
   HelpCircle
 } from 'lucide-react';
-import { useUserRole } from '@/hooks/useUserRole';
 import { useTranslation } from '@/hooks/use-translation';
-import Link from 'next/link';
+import { useToolAvailability } from '@/components/tool-availability';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 interface FluidPreset {
@@ -50,7 +49,7 @@ const PIPE_MATERIALS: Record<string, { name: string; roughnessMm: number }> = {
 };
 
 export default function HydraulicSimulatorPage() {
-  const { isPremium, isLoading } = useUserRole();
+  const { planFor } = useToolAvailability();
   const { t } = useTranslation('mateplus');
 
   // Inputs
@@ -134,40 +133,6 @@ export default function HydraulicSimulatorPage() {
     };
   }, [fluid, material, innerDiameterMm, pipeLengthM, flowRateLpm, elbowCount, valveCount, pumpEfficiencyPct]);
 
-  if (!isPremium && !isLoading) {
-    return (
-      <div className="container mx-auto px-4 py-8 max-w-3xl">
-        <PageHeader>
-          <PageHeaderTitle>
-            <Droplets className="w-8 h-8 mr-2 inline-block text-role-mateplus" />
-            {t('tools.hydraulic-simulator.title') || 'Hydraulic & Pipe Flow Dynamics Simulator'}
-          </PageHeaderTitle>
-          <PageHeaderDescription>
-            {t('tools.hydraulic-simulator.description') || 'Compute Reynolds numbers, Darcy friction factors, head losses, and hydraulic pumping requirements with real-time fluid regime visualization.'}
-          </PageHeaderDescription>
-        </PageHeader>
-        <Card className="border-role-mateplus/50 shadow-xl mt-8 glass-card">
-          <CardHeader className="text-center pb-2">
-            <div className="mx-auto bg-role-mateplus/10 p-4 rounded-full w-fit mb-4">
-              <Sparkles className="w-10 h-10 text-role-mateplus" />
-            </div>
-            <CardTitle className="text-2xl">{t('notSubscribedTitle') || 'Mate+ Exclusive Tool'}</CardTitle>
-            <CardDescription className="text-base max-w-md mx-auto">
-              {t('notSubscribedDescription') || 'The Hydraulic Simulator is exclusive to Mate+ subscribers. Upgrade now to access real-time pipe network modeling, pressure drop solvers, and pump sizing calculations.'}
-            </CardDescription>
-          </CardHeader>
-          <CardFooter className="flex justify-center pt-4 pb-8">
-            <Button asChild size="lg" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold">
-              <Link href="/subscription">
-                {t('upgradeButton') || 'Upgrade to Mate+ Plan'} <ArrowRight className="w-4 h-4 ml-2" />
-              </Link>
-            </Button>
-          </CardFooter>
-        </Card>
-      </div>
-    );
-  }
-
   const getRegimeColor = (regime: string) => {
     switch (regime) {
       case 'LAMINAR': return 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30';
@@ -186,9 +151,9 @@ export default function HydraulicSimulatorPage() {
                 <Droplets className="w-6 h-6 sm:w-8 sm:h-8" />
               </div>
               <span className="text-xl sm:text-2xl md:text-3xl">Hydraulic Simulator</span>
-              <Badge className="bg-role-mateplus text-white text-xs font-semibold px-2 py-0.5">
+              {planFor('/tools/hydraulic-simulator') === 'mate+' && <Badge className="bg-role-mateplus text-white text-xs font-semibold px-2 py-0.5">
                 Mate+ Pro
-              </Badge>
+              </Badge>}
             </PageHeaderTitle>
             <PageHeaderDescription className="text-xs sm:text-sm mt-1">
               Real-time Darcy-Weisbach flow solver, Reynolds regime dynamics, pipeline head loss, and hydraulic pump power sizing.

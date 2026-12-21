@@ -9,12 +9,10 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/componen
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { GitCommitHorizontal, Loader2, Crown, AlertTriangle } from 'lucide-react';
+import { GitCommitHorizontal, AlertTriangle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Separator } from '@/components/ui/separator';
-import { useUserRole } from '@/hooks/useUserRole';
-import Link from 'next/link';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
@@ -33,7 +31,6 @@ type Result = {
 export default function ShaftAlignmentPage() {
   const { t } = useTranslation('tools');
   const [result, setResult] = useState<Result | null>(null);
-  const { isPremium, isLoading } = useUserRole();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -59,35 +56,6 @@ export default function ShaftAlignmentPage() {
     setResult({ frontFoot, backFoot });
   }
   
-  if (isLoading) {
-    return (
-      <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
-        <Loader2 className="animate-spin h-10 w-10" />
-      </div>
-    );
-  }
-
-  if (!isPremium) {
-    return (
-       <div className="container mx-auto px-4 py-8">
-        <PageHeader>
-          <PageHeaderTitle><GitCommitHorizontal className="w-8 h-8 mr-2 inline-block" /> {t('shaftAlignment.title')}</PageHeaderTitle>
-          <PageHeaderDescription>{t('shaftAlignment.description')}</PageHeaderDescription>
-        </PageHeader>
-        <Alert variant="destructive">
-          <Crown className="h-4 w-4" />
-          <AlertTitle>This is a Mate+ Premium Feature</AlertTitle>
-          <AlertDescription>
-            This tool is exclusive to Mate+ subscribers. Your current plan does not include access.
-            <Button asChild className="mt-4">
-              <Link href="/subscription">Upgrade to Mate+</Link>
-            </Button>
-          </AlertDescription>
-        </Alert>
-      </div>
-    );
-  }
-
   return (
     <div className="container mx-auto px-4 py-8">
       <PageHeader>

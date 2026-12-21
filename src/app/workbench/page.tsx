@@ -1,6 +1,9 @@
 "use client";
-import { useState, useEffect } from "react";
-import { solvers, solve, Solver } from "@/engineering/tools";
+import { useState, useEffect, useMemo } from "react";
+import { solvers as allSolvers, solve, Solver } from "@/engineering/tools";
+import { ToolStatus, useToolAvailability } from "@/components/tool-availability";
+import { PremiumFeatureGuard } from "@/components/premium-feature-guard";
+import { useUserRole } from "@/hooks/useUserRole";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
@@ -31,7 +34,18 @@ function read<T>(key: string, fallback: T): T {
   }
 }
 export default function Workbench() {
-  const [tool, choose] = useState(solvers[0]),
+  const { enabled } = useToolAvailability();
+  const solvers = useMemo(() => allSolvers.filter(s => enabled(`/workbench#${s.id}`)), [enabled]);
+  return solvers.length ? <ActiveWorkbench solvers={solvers} /> : <ToolStatus />;
+}
+
+function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
+  const { planFor } = useToolAvailability();
+  const { isPremium, isLoading } = useUserRole();
+  const locked = (solver: Solver) => !isPremium && planFor(`/workbench#${solver.id}`) === 'mate+';
+  const firstFree = solvers.find(s => !locked(s));
+  const first = firstFree ?? solvers[0];
+  const [tool, choose] = useState(first),
     [inputs, edit] = useState(tool.defaults.map(String));
   const [query, filter] = useState(""),
     [group, select] = useState("All"),
@@ -54,11 +68,11 @@ export default function Workbench() {
     resize(read("large", false));
     function load() {
       const [id, params] = location.hash.slice(1).split("?");
-      const item = solvers.find((s) => s.id === id) || solvers[0];
+      const item = allSolvers.find((s) => s.id === id) || first;
       const values = params?.split(",").map(Number);
       choose(item);
       edit(
-        values?.length === item.labels.length && values.every(Number.isFinite)
+        item.id === id && values?.length === item.labels.length && values.every(Number.isFinite)
           ? values.map(String)
           : item.defaults.map(String),
       );
@@ -68,7 +82,13 @@ export default function Workbench() {
     load();
     window.addEventListener("hashchange", load);
     return () => window.removeEventListener("hashchange", load);
-  }, []);
+  }, [first]);
+  if (!solvers.includes(tool) || locked(tool)) return (
+    <div className="p-6 text-center">
+      {!solvers.includes(tool) ? <ToolStatus /> : <PremiumFeatureGuard title={tool.title}>{null}</PremiumFeatureGuard>}
+      {firstFree && !isLoading && <a className="underline" href={`#${firstFree.id}`}>Open workbench</a>}
+    </div>
+  );
   const values = inputs.map((s) => (s === "" ? NaN : Number(s)));
   let result = "",
     error = "";
@@ -174,6 +194,7 @@ export default function Workbench() {
               >
                 {stars.includes(s.id) ? "★ " : ""}
                 {s.title}
+                {locked(s) && <span className="ml-2 text-xs text-primary">Mate+</span>}
               </button>
             ))}
             {!listed.length && <p>No tools match.</p>}
@@ -293,7 +314,7 @@ export default function Workbench() {
             )}
             {history.map((h) => {
               const s = solvers.find((t) => t.id === h.id);
-              if (!s) return null;
+              if (!s || locked(s)) return null;
               let summary;
               try {
                 summary = describe(s, h.values);

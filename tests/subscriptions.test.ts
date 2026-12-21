@@ -3,6 +3,7 @@ import type { Auth } from "firebase/auth";
 import { checkoutPost } from "../src/lib/auth-fetch";
 import { checkoutUser } from "../src/lib/checkout-user";
 import { shouldDowngrade } from "../src/lib/subscription-expiry";
+import { requireEnabledTool } from "../src/lib/tool-availability-server";
 import { GET, POST } from "../src/app/api/cron/check-subscriptions/route";
 import { POST as createOrder } from "../src/app/api/paypal/create-order/route";
 import { POST as testPayPal } from "../src/app/api/admin/test-paypal/route";
@@ -44,6 +45,27 @@ const request = () =>
     body: JSON.stringify({ price: 9.99 }),
   });
 const endpoint = "/api/paypal/create-order";
+it("checks plan, disabled state and verified account on AI actions", async () => {
+  const settings: Record<string, unknown> = {};
+  const profile = { roleId: "user", subscriptionEndDate: new Date(0) };
+  mock.collection.mockImplementation((name: string) => ({
+    doc: () => ({ get: async () => name === "calculator_settings"
+      ? { get: (field: string) => settings[field] }
+      : { data: () => profile } }),
+  }));
+  mock.verify.mockResolvedValue({ uid: "caller" });
+  await expect(requireEnabledTool("part-recognizer")).rejects.toThrow();
+  await expect(requireEnabledTool("predictive-maintenance", "token")).rejects.toThrow();
+  expect(mock.verify).toHaveBeenCalledWith("token", true);
+  profile.roleId = "mate+";
+  await expect(requireEnabledTool("part-recognizer", "token")).rejects.toThrow();
+  profile.subscriptionEndDate = new Date(Date.now() + 60000);
+  await expect(requireEnabledTool("part-recognizer", "token")).resolves.toBeUndefined();
+  settings.requiredPlan = "free";
+  await expect(requireEnabledTool("predictive-maintenance")).resolves.toBeUndefined();
+  settings.enabled = false;
+  await expect(requireEnabledTool("predictive-maintenance", "token")).rejects.toThrow();
+});
 it("only restores a trusted caller with an existing admin profile",async()=>{
   mock.verify.mockResolvedValue({uid:"owner"});
   vi.stubEnv("TRUSTED_ADMINS","other");

@@ -14,7 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Cable, ChevronsRight, AlertTriangle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
+import { useToolAvailability } from '@/components/tool-availability';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 
@@ -29,6 +29,7 @@ const formSchema = z.object({
 });
 
 export default function CableSizingPage() {
+  const { enabled } = useToolAvailability();
   const { t } = useTranslation('tools');
   const [result, setResult] = useState<ReturnType<typeof selectAWG>>();
 
@@ -76,7 +77,6 @@ export default function CableSizingPage() {
         ]}
       />
 
-      <PremiumFeatureGuard>
         <Card>
             <Form {...form}>
             <form onChange={()=>setResult(undefined)} onSubmit={form.handleSubmit(onSubmit)}>
@@ -159,7 +159,7 @@ export default function CableSizingPage() {
                 </CardContent>
                 <CardFooter className="flex-col items-start gap-4">
                 <Button type="submit">{t('calculate')}</Button>
-                <a className="underline" href="/workbench#metric">Metric Cu/Al • mm²</a>
+                {enabled('/workbench#metric') && <a className="underline" href="/workbench#metric">Metric Cu/Al • mm²</a>}
                 {result===null && <p role="alert">No listed size meets the drop limit.</p>}
                 {result && (
                     <Card className="w-full bg-muted/50">
@@ -187,7 +187,6 @@ export default function CableSizingPage() {
             </form>
             </Form>
         </Card>
-      </PremiumFeatureGuard>
     </div>
   );
 }

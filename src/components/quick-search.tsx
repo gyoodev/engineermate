@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "./ui/dialog";
 import { Input } from "./ui/input";
 import { useRouter } from "next/navigation";
+import { pageTools } from "@/lib/tool-catalog";
+import { useToolAvailability } from "./tool-availability";
 
 const pages = [
   "equipment",
@@ -11,20 +13,17 @@ const pages = [
   "community",
   "electrical",
   "maintenance",
-  "predictive-maintenance",
+  "mateplus",
   "workbench",
   "profile",
   "subscription",
 ];
-const legacy =
-  "ai-copilot analog-signal-scaling barcode-scanner bearing-life belt-length-calculator belt-pulley-speed cable-sizing hydraulic-simulator modbus-calculator motor-current motor-rpm ohms-law part-recognizer pcb-trace-width plc-io plc-timer-converter power-factor pump-flow reliability-mtbf-mttr resistor-color-code series-parallel-calculator shaft-alignment smd-code-calculator thermal-expansion three-phase-power torque-converter unit-converter vibration-analysis".split(
-    " ",
-  );
 const initial = [
   ...pages.map((s) => [s, "/" + s]),
-  ...legacy.map((s) => [s, "/tools/" + s]),
+  ...pageTools.map(({ title, href }) => [title, href]),
 ];
 export function QuickSearch() {
+  const { enabled, planFor } = useToolAvailability();
   const [links, setLinks] = useState(initial);
   const [open, toggle] = useState(false),
     [filter, set] = useState("");
@@ -75,8 +74,8 @@ export function QuickSearch() {
         />
         <div className="max-h-[55vh] overflow-auto empty:before:content-['No_matches']">
           {links
-            .filter(([s]) =>
-              s
+            .filter(([s, url]) => enabled(url) &&
+              `${s} ${url}`
                 .replaceAll("-", " ")
                 .toLowerCase()
                 .includes(filter.toLowerCase().trim()),
@@ -92,6 +91,7 @@ export function QuickSearch() {
                 }}
               >
                 {s.replaceAll("-", " ")}
+                {planFor(url) === 'mate+' && <span className="ml-2 text-xs text-primary">Mate+</span>}
               </button>
             ))}
         </div>

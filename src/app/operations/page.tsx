@@ -1,4 +1,5 @@
 "use client";
+import { useToolAvailability } from "@/components/tool-availability";
 import { useState, useEffect, FormEvent } from "react";
 import Link from "next/link";
 import {
@@ -110,6 +111,7 @@ function Field({
   );
 }
 export default function Operations() {
+  const { enabled } = useToolAvailability();
   const { user, isUserLoading } = useUser();
   const db = useFirestore();
   if (isUserLoading) return <p className="p-8">Loading…</p>;
@@ -131,9 +133,9 @@ export default function Operations() {
           <p>Equipment sync requires a configured Firebase project.</p>
         )}
         <div>
-          <Link className="text-primary" href="/workbench#oee">
+          {enabled('/workbench#oee') && <Link className="text-primary" href="/workbench#oee">
             Open production calculators →
-          </Link>
+          </Link>}
         </div>
       </section>
     );

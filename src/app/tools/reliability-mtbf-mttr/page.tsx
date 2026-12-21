@@ -37,9 +37,8 @@ import {
   Crown,
   Loader2
 } from 'lucide-react';
-import { useUserRole } from '@/hooks/useUserRole';
+import { useToolAvailability } from '@/components/tool-availability';
 import { useTranslation } from '@/hooks/use-translation';
-import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 interface PresetItem {
@@ -143,7 +142,7 @@ const INITIAL_INCIDENTS: FailureIncident[] = [
 
 function ReliabilityCalculatorContent() {
   const searchParams = useSearchParams();
-  const { isPremium, isLoading } = useUserRole();
+  const { planFor } = useToolAvailability();
   const { t } = useTranslation('tools');
 
   // URL search parameter synchronization
@@ -436,7 +435,7 @@ Timestamp: ${new Date().toISOString()}
         <div className="relative z-10 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="bg-role-mateplus text-white font-semibold text-xs px-2.5 py-0.5 shadow-sm gap-1.5">
-              <Crown className="w-3.5 h-3.5 fill-current" /> Mate+ Professional Solver
+              {planFor('/tools/reliability-mtbf-mttr') === 'mate+' && <><Crown className="w-3.5 h-3.5 fill-current" /> Mate+ </>}RAMS Solver
             </Badge>
             <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 text-xs px-2.5 py-0.5 font-medium">
               ISO 14224 &amp; IEEE 493 RAMS Standard
@@ -472,7 +471,6 @@ Timestamp: ${new Date().toISOString()}
         ]}
       />
 
-      <PremiumFeatureGuard>
         {/* Preset Selector Bar */}
         <Card className="glass-card border shadow-sm">
           <CardContent className="p-3 sm:p-4">
@@ -1276,7 +1274,6 @@ Timestamp: ${new Date().toISOString()}
             </div>
           </TabsContent>
         </Tabs>
-      </PremiumFeatureGuard>
     </div>
   );
 }

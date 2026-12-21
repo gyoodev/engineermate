@@ -11,8 +11,7 @@ import { predictFailuresFromData, PredictFailuresFromDataOutput } from '@/ai/flo
 import { suggestFailureModes, SuggestFailureModesOutput } from '@/ai/flows/suggest-failure-modes';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useUserRole } from '@/hooks/useUserRole';
-import Link from 'next/link';
+import { useUser } from '@/firebase';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useTranslation } from '@/hooks/use-translation';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
@@ -26,7 +25,7 @@ export default function PredictiveMaintenancePage() {
   const [suggestionResult, setSuggestionResult] = useState<SuggestFailureModesOutput | null>(null);
   const [suggestionError, setSuggestionError] = useState<string | null>(null);
 
-  const { isPremium, isLoading } = useUserRole();
+  const { user } = useUser();
   const { t } = useTranslation('mateplus');
 
   const handlePredictSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -39,7 +38,7 @@ export default function PredictiveMaintenancePage() {
     const equipmentData = formData.get('equipmentData') as string;
 
     try {
-      const response = await predictFailuresFromData({ equipmentData });
+      const response = await predictFailuresFromData({ equipmentData }, await user?.getIdToken());
       setPredictionResult(response);
     } catch (e: any) {
       setPredictionError(e.message || 'An unknown error occurred.');
@@ -59,7 +58,7 @@ export default function PredictiveMaintenancePage() {
     const runtimeHours = Number(formData.get('runtimeHours'));
 
     try {
-      const response = await suggestFailureModes({ componentType, runtimeHours });
+      const response = await suggestFailureModes({ componentType, runtimeHours }, await user?.getIdToken());
       setSuggestionResult(response);
     } catch (e: any) {
       setSuggestionError(e.message || 'An unknown error occurred.');
@@ -67,35 +66,6 @@ export default function PredictiveMaintenancePage() {
       setSuggestionLoading(false);
     }
   };
-
-  if (isLoading) {
-    return (
-      <div className="container mx-auto px-4 py-8 flex justify-center items-center h-96">
-        <Loader2 className="animate-spin h-10 w-10" />
-      </div>
-    );
-  }
-
-  if (!isPremium) {
-    return (
-      <div className="container mx-auto px-4 py-8">
-        <PageHeader>
-          <PageHeaderTitle><BrainCircuit className="w-8 h-8 mr-2 inline-block" /> {t('tools.predictive-maintenance.title')}</PageHeaderTitle>
-          <PageHeaderDescription>{t('tools.predictive-maintenance.description')}</PageHeaderDescription>
-        </PageHeader>
-        <Alert variant="destructive">
-          <Crown className="h-4 w-4" />
-          <AlertTitle>{t('notSubscribedTitle')}</AlertTitle>
-          <AlertDescription>
-            {t('notSubscribedDescription')}
-            <Button asChild className="mt-4">
-              <Link href="/subscription">{t('upgradeButton')}</Link>
-            </Button>
-          </AlertDescription>
-        </Alert>
-      </div>
-    );
-  }
 
   return (
     <div className="container mx-auto px-4 py-8">

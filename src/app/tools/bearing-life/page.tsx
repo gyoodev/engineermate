@@ -13,7 +13,6 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { CircleDot, ChevronsRight, Crown, Loader2 } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
-import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
@@ -74,7 +73,6 @@ export default function BearingLifePage() {
         ]}
       />
 
-      <PremiumFeatureGuard>
         <Card>
             <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)}>
@@ -163,7 +161,6 @@ export default function BearingLifePage() {
             </form>
             </Form>
         </Card>
-      </PremiumFeatureGuard>
     </div>
   );
 }

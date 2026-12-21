@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import { useToolAvailability } from '@/components/tool-availability';
+import { managedTools } from '@/lib/calculator-settings';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { useUserRole } from '@/hooks/useUserRole';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -51,7 +53,7 @@ import { useTranslation } from "@/hooks/use-translation";
 interface ToolItem {
   id: string;
   name: string;
-  category: 'kpi' | 'ai' | 'mechanical' | 'electrical' | 'fluid';
+  category: 'kpi' | 'ai' | 'mechanical' | 'electrical' | 'fluid' | 'workbench';
   title: string;
   description: string;
   href: string;
@@ -151,7 +153,7 @@ const PREMIUM_TOOLS: ToolItem[] = [
     category: 'ai',
     title: 'AI Component & Part Recognizer',
     description: 'Upload photographs of machinery parts to automatically classify manufacturer specs and material types.',
-    href: '/part-recognizer',
+    href: '/tools/part-recognizer',
     icon: Eye,
     tag: 'Computer Vision',
     statsHighlight: 'Instant Vision ML',
@@ -244,7 +246,112 @@ const PREMIUM_TOOLS: ToolItem[] = [
     tag: 'Thermal',
     statsHighlight: 'Multi-Alloy DB',
   },
+  {
+    id: 'ai-maintenance-report',
+    name: 'ai-maintenance-report',
+    category: 'ai',
+    title: 'AI Maintenance Report Generator',
+    description: 'Create professional maintenance reports from field symptoms, measurements and equipment photos.',
+    href: '/tools/ai-maintenance-report',
+    icon: FileCheck,
+    isNew: true,
+    tag: 'Report Automation',
+    statsHighlight: 'PDF Export',
+  },
+  {
+    id: 'machine-health-score',
+    name: 'machine-health-score',
+    category: 'kpi',
+    title: 'Machine Health Score Dashboard',
+    description: 'Combine vibration, temperature, runtime and failure history into a transparent asset health score.',
+    href: '/tools/machine-health-score',
+    icon: Gauge,
+    isNew: true,
+    tag: 'Asset Health',
+    statsHighlight: 'Weighted Risk',
+  },
+  {
+    id: 'sensor-anomaly-detector',
+    name: 'sensor-anomaly-detector',
+    category: 'ai',
+    title: 'Sensor Trend & Anomaly Detector',
+    description: 'Upload CSV telemetry to surface spikes, trends and abnormal sensor readings.',
+    href: '/tools/sensor-anomaly-detector',
+    icon: TrendingUp,
+    isNew: true,
+    tag: 'Time Series',
+    statsHighlight: '2σ Detection',
+  },
+  {
+    id: 'spare-parts-optimizer',
+    name: 'spare-parts-optimizer',
+    category: 'kpi',
+    title: 'Spare Parts Optimization Tool',
+    description: 'Calculate safety stock, reorder points, criticality buffers and inventory value.',
+    href: '/tools/spare-parts-optimizer',
+    icon: Layers,
+    isNew: true,
+    tag: 'Inventory',
+    statsHighlight: 'Stock Policy',
+  },
+  {
+    id: 'plc-modbus-diagnostics',
+    name: 'plc-modbus-diagnostics',
+    category: 'electrical',
+    title: 'PLC / Modbus Diagnostic Assistant',
+    description: 'Analyze alarm codes, register snapshots and I/O states with a guided troubleshooting sequence.',
+    href: '/tools/plc-modbus-diagnostics',
+    icon: Cpu,
+    isNew: true,
+    tag: 'Controls',
+    statsHighlight: 'Protocol Guide',
+  },
+  {
+    id: 'electrical-fault-analyzer',
+    name: 'electrical-fault-analyzer',
+    category: 'electrical',
+    title: 'Electrical Fault & Short-Circuit Analyzer',
+    description: 'Estimate three-phase prospective fault current and check breaker interrupting capacity.',
+    href: '/tools/electrical-fault-analyzer',
+    icon: Zap,
+    isNew: true,
+    tag: 'Protection',
+    statsHighlight: 'IEC Study',
+  },
+  {
+    id: 'pump-system-optimizer',
+    name: 'pump-system-optimizer',
+    category: 'fluid',
+    title: 'Pump System Curve Optimizer',
+    description: 'Compare system head demand with pump head and estimate the operating point.',
+    href: '/tools/pump-system-optimizer',
+    icon: Droplets,
+    isNew: true,
+    tag: 'Pump Curves',
+    statsHighlight: 'TDH & Power',
+  },
+  {
+    id: 'maintenance-sop-builder',
+    name: 'maintenance-sop-builder',
+    category: 'kpi',
+    title: 'Digital Maintenance SOP Builder',
+    description: 'Create structured maintenance procedures with safety controls, steps and print-ready export.',
+    href: '/tools/maintenance-sop-builder',
+    icon: FileCheck,
+    isNew: true,
+    tag: 'Work Instructions',
+    statsHighlight: 'PDF Export',
+  },
 ];
+
+const additionalTools: ToolItem[] = managedTools
+  .filter(tool => !PREMIUM_TOOLS.some(item => item.href === tool.href))
+  .map(tool => ({
+    id: tool.id, name: tool.id, title: tool.title, href: tool.href,
+    category: tool.category === 'workbench' ? 'workbench' : tool.category === 'maintenance' ? 'mechanical' : 'electrical',
+    description: tool.detail || tool.title, tag: tool.detail || 'Engineering',
+    icon: tool.category === 'workbench' ? Layers : Gauge,
+  }));
 
 export default function MatePlusPage() {
   const { isPremium, isLoading: isRoleLoading } = useUserRole();
@@ -260,8 +367,12 @@ export default function MatePlusPage() {
   );
   const { data: userProfile } = useDoc(userProfileRef);
 
+  const { enabled, planFor } = useToolAvailability();
+  const activeTools = useMemo(() => [...PREMIUM_TOOLS, ...additionalTools]
+    .filter(tool => enabled(tool.href) && planFor(tool.href) === 'mate+'), [enabled, planFor]);
+  const count = activeTools.filter(tool => !tool.href.includes('?')).length;
   const filteredTools = useMemo(() => {
-    return PREMIUM_TOOLS.filter((tool) => {
+    return activeTools.filter((tool) => {
       const matchesCategory = selectedCategory === 'all' || tool.category === selectedCategory;
       const matchesSearch =
         searchQuery.trim() === '' ||
@@ -270,7 +381,8 @@ export default function MatePlusPage() {
         tool.tag.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [activeTools, selectedCategory, searchQuery]);
+  const kpiTools = filteredTools.filter(tool => tool.category === 'kpi' && tool.id !== 'reliability-mtbf-mttr');
 
   if (isRoleLoading || isTranslationsLoading) {
     return (
@@ -298,7 +410,7 @@ export default function MatePlusPage() {
               </Badge>
             ) : (
               <Badge variant="outline" className="text-xs px-2.5 py-0.5 border-role-mateplus/30 text-role-mateplus">
-                12 Pro Solvers
+                {count} Pro Tools
               </Badge>
             )}
           </div>
@@ -321,7 +433,7 @@ export default function MatePlusPage() {
             ) : (
               <div className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3.5 py-2 rounded-xl border border-emerald-500/20 w-full sm:w-auto">
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-                <span>You have full unlocked access to all 12 Mate+ diagnostic simulators and export tools.</span>
+                 <span>Available Mate+ tools: {count}</span>
               </div>
             )}
           </div>
@@ -368,12 +480,13 @@ export default function MatePlusPage() {
         <div className="w-full sm:w-auto overflow-x-auto pb-1 -mx-1 px-1">
           <div className="flex items-center gap-1.5 min-w-max">
             {[
-              { id: 'all', labelKey: 'categories.all', defaultLabel: 'All Tools (15)' },
+              { id: 'all', labelKey: 'categories.all', defaultLabel: 'All Tools' },
               { id: 'kpi', labelKey: 'categories.kpi', defaultLabel: '📊 KPI Metrics' },
               { id: 'ai', labelKey: 'categories.ai', defaultLabel: 'AI Diagnostics' },
               { id: 'mechanical', labelKey: 'categories.mechanical', defaultLabel: 'Mechanical' },
               { id: 'electrical', labelKey: 'categories.electrical', defaultLabel: 'Electrical' },
               { id: 'fluid', labelKey: 'categories.fluid', defaultLabel: 'Hydraulics & Fluid' },
+              ...(activeTools.some(tool => tool.category === 'workbench') ? [{ id: 'workbench', labelKey: 'categories.workbench', defaultLabel: 'Workbench' }] : []),
             ].map((cat) => (
               <Button
                 key={cat.id}
@@ -382,7 +495,7 @@ export default function MatePlusPage() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className="rounded-full text-xs font-medium px-3 h-7 sm:h-8 whitespace-nowrap"
               >
-                {t(cat.labelKey) || cat.defaultLabel}
+                {cat.id === 'all' ? `${(t(cat.labelKey) || cat.defaultLabel).replace(/\s*\(\d+\)$/, '')} (${count})` : t(cat.labelKey) || cat.defaultLabel}
               </Button>
             ))}
           </div>
@@ -401,7 +514,7 @@ export default function MatePlusPage() {
       </div>
 
       {/* Dedicated KPI Section (Shown when viewing All or KPI Category) */}
-      {(selectedCategory === 'all' || selectedCategory === 'kpi') && searchQuery === '' && (
+      {kpiTools.length > 0 && searchQuery === '' && (
         <div className="space-y-4 pt-2">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3">
             <div className="space-y-0.5">
@@ -420,15 +533,15 @@ export default function MatePlusPage() {
                 Core industrial maintenance metrics for measuring recovery speed, mean uptime between failures, and failure intensity.
               </p>
             </div>
-            <Button asChild variant="outline" size="sm" className="self-start sm:self-auto text-xs h-8 rounded-full gap-1.5 border-role-mateplus/40 text-role-mateplus hover:bg-role-mateplus/10">
+            {activeTools.some(tool => tool.id === 'reliability-mtbf-mttr') && <Button asChild variant="outline" size="sm" className="self-start sm:self-auto text-xs h-8 rounded-full gap-1.5 border-role-mateplus/40 text-role-mateplus hover:bg-role-mateplus/10">
               <Link href="/tools/reliability-mtbf-mttr">
                 <Gauge className="w-3.5 h-3.5" /> Full RAMS Suite <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-            </Button>
+            </Button>}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-6">
-            {PREMIUM_TOOLS.filter((t) => t.category === 'kpi' && t.id !== 'reliability-mtbf-mttr').map((tool) => {
+            {kpiTools.map((tool) => {
               const Icon = tool.icon;
               return (
                 <Link href={tool.href} key={tool.id} className="flex group">
@@ -484,7 +597,7 @@ export default function MatePlusPage() {
 
         {/* Tools Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
-          {(selectedCategory === 'all' && searchQuery === ''
+          {(searchQuery === ''
             ? filteredTools.filter((t) => t.category !== 'kpi' || t.id === 'reliability-mtbf-mttr')
             : filteredTools
           ).map((tool) => {

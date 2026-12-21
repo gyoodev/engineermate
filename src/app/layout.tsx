@@ -9,7 +9,6 @@ import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
 import React from 'react';
 import { AppLayout } from '@/components/app-layout';
-import {QuickSearch} from '@/components/quick-search';
 
 
 export const viewport: Viewport = {
@@ -33,7 +32,6 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className="font-body">
-          <QuickSearch/>
           <FirebaseClientProvider>
             <AppLayout>
                 {children}

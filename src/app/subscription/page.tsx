@@ -1,10 +1,12 @@
 'use client';
 import { checkoutPost } from '@/lib/auth-fetch';
+import { managedTools } from '@/lib/calculator-settings';
+import { ToolStatus, useToolAvailability } from '@/components/tool-availability';
 
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
-import { Check, Loader2, Sparkles, ShieldCheck, Zap, ArrowRight, CheckCircle2, Crown, X } from "lucide-react";
+import { Check, Loader2, Sparkles, ShieldCheck, Zap, ArrowRight, CheckCircle2, Crown } from "lucide-react";
 import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
@@ -28,13 +30,18 @@ interface PayPalConfig {
 }
 
 function SubscriptionPageContent() {
+  const { enabled, disabled, planFor } = useToolAvailability();
+  const activeTools = managedTools.filter(tool => enabled(tool.href));
+  const matePlusTools = activeTools.filter(tool => planFor(tool.href) === 'mate+');
+  const freeTools = activeTools.filter(tool => planFor(tool.href) === 'free');
   const { user } = useUser();
   const auth = useAuth();
   const { toast } = useToast();
   const firestore = useFirestore();
   const router = useRouter();
   const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
-  const { t, isLoading: isTranslationsLoading } = useTranslation('subscription');
+  const { t, lang, isLoading: isTranslationsLoading } = useTranslation('subscription');
+  const bg = lang === 'bg';
   const [isClient, setIsClient] = useState(false);
   const [isCapturing, setIsCapturing] = useState(false);
   const [paypalConfig, setPaypalConfig] = useState<PayPalConfig | null>(null);
@@ -116,7 +123,7 @@ function SubscriptionPageContent() {
 
       toast({
         title: t('success.title') || "Subscription Activated!",
-        description: t('success.description') || "Welcome to Mate+! You now have full access to all 12 premium solvers and tools.",
+        description: t('success.description') || "Welcome to Mate+! You can now use the available premium tools.",
       });
 
       setTimeout(() => {
@@ -158,7 +165,9 @@ function SubscriptionPageContent() {
           {t('headerTitle') || 'Elevate Your Engineering Workflow'}
         </h1>
         <p className="text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-          {t('headerDesc') || 'Gain unrestricted access to all 12 AI-powered diagnostics, physical simulation solvers, priority peer reviews, and audit-ready report generation.'}
+           {bg
+             ? 'Получете достъп до инженерните инструменти, симулации и доклади в Mate+.'
+             : 'Access the engineering calculators, simulations and reporting tools in Mate+.'}
         </p>
       </div>
 
@@ -213,27 +222,21 @@ function SubscriptionPageContent() {
 
             <ul className="space-y-3 text-xs">
               {[
-                { text: t('freeFeatures.f1') || 'Standard Ohm\'s Law & DC Power Calculators', ok: true },
-                { text: t('freeFeatures.f2') || 'Basic 3-Phase AC Power & FLA Estimator', ok: true },
-                { text: t('freeFeatures.f3') || 'Community Forum Read & Post Access', ok: true },
-                { text: t('freeFeatures.f4') || 'Reference Library Standard Charts', ok: true },
-                { text: t('freeFeatures.f5') || 'AI Engineering Diagnostics Co-Pilot', ok: false },
-                { text: t('freeFeatures.f6') || 'Hydraulic Flow & Pressure Drop Simulator', ok: false },
-                { text: t('freeFeatures.f7') || 'Predictive Machinery Failure Telemetry', ok: false },
-                { text: t('freeFeatures.f8') || 'CAD & Visual Part Recognition (AI Vision)', ok: false },
-              ].map((item, i) => (
+                t('freeFeatures.f3') || 'Community Forum Read & Post Access',
+                t('freeFeatures.f4') || 'Reference Library Standard Charts',
+              ].map((text, i) => (
                 <li key={i} className="flex items-center gap-2.5">
-                  {item.ok ? (
-                    <Check className="w-4 h-4 text-primary flex-shrink-0" />
-                  ) : (
-                    <X className="w-4 h-4 text-muted-foreground/50 flex-shrink-0" />
-                  )}
-                  <span className={item.ok ? 'text-foreground/90' : 'text-muted-foreground/60'}>
-                    {item.text}
-                  </span>
+                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                  <span>{text}</span>
                 </li>
               ))}
             </ul>
+            {disabled && <details className="rounded-xl border p-3 text-sm">
+              <summary className="cursor-pointer font-medium">{bg ? 'Безплатни инструменти' : 'Free tools'} ({freeTools.length})</summary>
+              <div className="mt-3 grid max-h-60 gap-2 overflow-auto text-xs">
+                {freeTools.map(tool => <Link key={tool.id} prefetch={false} href={tool.href} className="hover:text-primary">{tool.title}</Link>)}
+              </div>
+            </details>}
           </CardContent>
           <CardFooter className="pt-0">
             <Button variant="outline" className="w-full text-xs font-medium" disabled>
@@ -250,15 +253,17 @@ function SubscriptionPageContent() {
 
           <CardHeader className="pb-4">
             <div className="flex items-center gap-2 mb-1">
-              <Badge className="bg-role-mateplus text-white text-xs font-semibold gap-1">
-                <Crown className="w-3 h-3 fill-current" /> {t('proTierBadge') || 'Mate+ Pro'}
+                 <Badge className="bg-role-mateplus text-white text-xs font-semibold gap-1">
+                 <Crown className="w-3 h-3 fill-current" /> Mate+ {disabled && `· ${activeTools.length} ${bg ? 'инструмента' : 'tools'}`}
               </Badge>
             </div>
             <CardTitle className="text-2xl font-bold font-headline flex items-center gap-2">
               {t('fullEngineeringSuite') || 'Full Engineering Suite'}
             </CardTitle>
-            <CardDescription className="text-xs">
-              {t('fullSuiteDesc') || 'Complete access to all 12 AI tools, dynamic solvers, and priority support.'}
+             <CardDescription className="text-xs">
+               {bg
+                 ? 'Пълен достъп до AI диагностика, калкулатори, симулации и доклади.'
+                 : 'Complete access to AI diagnostics, engineering calculators, simulations and reports.'}
             </CardDescription>
           </CardHeader>
 
@@ -278,23 +283,16 @@ function SubscriptionPageContent() {
               )}
             </div>
 
-            <ul className="space-y-3 text-xs">
-              {[
-                t('proFeatures.p1') || 'AI Engineering Diagnostics Co-Pilot (Motors, Pumps, Gearboxes)',
-                t('proFeatures.p2') || 'Hydraulic & Pipe Flow Dynamics Darcy-Weisbach Simulator',
-                t('proFeatures.p3') || 'ISO 10816 Vibration Severity & FFT Alarm Analyzer',
-                t('proFeatures.p4') || 'AI Visual Component & Part Recognition',
-                t('proFeatures.p5') || 'Precision Shaft Alignment & Shimming Matrix Solver',
-                t('proFeatures.p6') || 'ISO 281 L10h Bearing Rating Lifespan Modeling',
-                t('proFeatures.p7') || 'Priority Community Q&A with Verified Engineer Badge',
-                t('proFeatures.p8') || 'Audit-Ready Printable / PDF SOP Engineering Reports',
-              ].map((feature, i) => (
-                <li key={i} className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-role-mateplus flex-shrink-0" />
-                  <span className="font-medium text-foreground">{feature}</span>
-                </li>
-              ))}
-            </ul>
+             <div className="rounded-2xl border border-role-mateplus/20 bg-role-mateplus/5 p-4">
+               <div className="flex items-center gap-2 text-sm font-semibold text-role-mateplus">
+                 <CheckCircle2 className="h-4 w-4" /> {bg ? 'Включени инженерни инструменти' : 'Included engineering tools'}
+               </div>
+               <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                  {disabled && (bg
+                    ? `${freeTools.length} безплатни инструмента и още ${matePlusTools.length} само за Mate+.`
+                    : `${freeTools.length} free tools plus ${matePlusTools.length} Mate+ exclusives.`)}
+               </p>
+             </div>
           </CardContent>
 
           <CardFooter className="pt-0">
@@ -349,6 +347,32 @@ function SubscriptionPageContent() {
         </Card>
       </div>
 
+      <section className="space-y-4">
+        <div className="text-center">
+          <Badge variant="outline" className="border-role-mateplus/30 text-role-mateplus">Mate+ Professional Toolkit</Badge>
+          <h2 className="mt-3 text-2xl font-bold font-headline">{bg ? 'Само с Mate+' : 'Mate+ exclusive tools'}</h2>
+          <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground">
+            {bg ? 'Абонаментът включва и всички безплатни инструменти.' : 'Your subscription also includes all free tools.'}
+          </p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {!disabled && <ToolStatus />}
+          {matePlusTools.map(({ id, title, detail, href }, index) => (
+            <Card key={id} className="glass-card border-border/70">
+              <CardContent className="flex gap-3 p-4">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-role-mateplus/10 text-xs font-bold text-role-mateplus">
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 className="text-sm font-semibold"><Link href={href} prefetch={false} className="hover:text-primary">{title}</Link></h3>
+                  {detail && <p className="mt-1 text-xs leading-5 text-muted-foreground">{detail}</p>}
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
       {/* Frequently Asked Questions */}
       <div className="max-w-3xl mx-auto pt-8 space-y-4">
         <div className="text-center space-y-1">
@@ -362,7 +386,7 @@ function SubscriptionPageContent() {
               {t('faq.q1') || 'How does the automatic Mate+ plan activation work?'}
             </AccordionTrigger>
             <AccordionContent className="text-xs text-muted-foreground leading-relaxed">
-              {t('faq.a1') || 'Upon successful payment through PayPal, our server captures the transaction atomically and upgrades your account with the Mate+ role immediately. You can access all 12 premium solvers without delay.'}
+              {t('faq.a1') || 'After PayPal confirms payment, you can access the available Mate+ tools immediately.'}
             </AccordionContent>
           </AccordionItem>
 

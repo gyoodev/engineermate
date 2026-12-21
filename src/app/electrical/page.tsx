@@ -24,6 +24,7 @@ import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
 import { useTranslation } from '@/hooks/use-translation';
+import { useToolAvailability } from '@/components/tool-availability';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -56,6 +57,7 @@ const CALCULATORS: CalculatorItem[] = [
 
 export default function ElectricalPage() {
   const { t } = useTranslation('calculators');
+  const { enabled, planFor } = useToolAvailability();
 
 
 
@@ -65,6 +67,7 @@ export default function ElectricalPage() {
 
   const filteredCalculators = useMemo(() => {
     return CALCULATORS.filter((item) => {
+      if (!enabled(item.href)) return false;
       const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
       const q = searchQuery.toLowerCase().trim();
       const localizedName = (t(item.id) || item.name).toLowerCase();
@@ -76,7 +79,7 @@ export default function ElectricalPage() {
         item.tag.toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery, t]);
+  }, [selectedCategory, searchQuery, t, enabled]);
 
 
 
@@ -145,7 +148,7 @@ export default function ElectricalPage() {
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <Badge variant="secondary" className="text-[10px] font-medium font-mono">
-                      {calc.tag}
+                      {planFor(calc.href) === 'mate+' && 'Mate+ · '}{calc.tag}
                     </Badge>
                   </div>
                   <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-primary transition-colors line-clamp-2">

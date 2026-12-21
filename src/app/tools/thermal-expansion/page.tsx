@@ -13,7 +13,6 @@ import { Button } from '@/components/ui/button';
 import { Thermometer } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
-import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const materialCoefficients: Record<string, number> = {
@@ -86,7 +85,6 @@ export default function ThermalExpansionPage() {
         ]}
       />
 
-      <PremiumFeatureGuard>
         <Card>
             <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)}>
@@ -164,7 +162,6 @@ export default function ThermalExpansionPage() {
             </form>
             </Form>
         </Card>
-      </PremiumFeatureGuard>
     </div>
   );
 }

@@ -50,7 +50,7 @@
     },
     "faq": {
       "q1": "How does the automatic Mate+ plan activation work?",
-      "a1": "Upon successful payment through PayPal, our server captures the transaction atomically and upgrades your account with the Mate+ role immediately. You can access all 12 premium solvers without delay.",
+      "a1": "After PayPal confirms payment, your account is upgraded automatically. You can use the available Mate+ tools immediately.",
       "q2": "Can I cancel my subscription at any time?",
       "a2": "Yes, you can manage or cancel your subscription at any time directly through your PayPal dashboard or user account settings. You will retain full access until the end of your billing cycle.",
       "q3": "Are the physical simulation formulas compliant with engineering standards?",

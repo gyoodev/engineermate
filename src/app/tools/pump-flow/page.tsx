@@ -13,7 +13,6 @@ import { Button } from '@/components/ui/button';
 import { Droplets, ChevronsRight, Crown, Loader2, AlertTriangle } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { PremiumFeatureGuard } from '@/components/premium-feature-guard';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
@@ -74,7 +73,6 @@ export default function PumpFlowPage() {
         ]}
       />
 
-      <PremiumFeatureGuard>
         <Card>
             <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)}>
@@ -163,7 +161,6 @@ export default function PumpFlowPage() {
             </form>
             </Form>
         </Card>
-      </PremiumFeatureGuard>
     </div>
   );
 }
