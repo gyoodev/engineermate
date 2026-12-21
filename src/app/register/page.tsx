@@ -31,7 +31,20 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Loader2, UserPlus, Check, ChevronsUpDown, Eye, EyeOff } from 'lucide-react';
+import {
+  ArrowRight,
+  BriefcaseBusiness,
+  Check,
+  ChevronsUpDown,
+  Eye,
+  EyeOff,
+  Globe2,
+  Layers3,
+  Loader2,
+  ShieldCheck,
+  Sparkles,
+  UserPlus,
+} from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth, useFirestore } from '@/firebase';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
@@ -149,7 +162,8 @@ export default function RegisterPage() {
   const firestore = useFirestore();
   const router = useRouter();
   const { toast } = useToast();
-  const { t, isLoading: isTranslationsLoading } = useTranslation('register');
+  const { t, lang, isLoading: isTranslationsLoading } = useTranslation('register');
+  const bg = lang === 'bg';
 
   const formSchema = z
   .object({
@@ -269,23 +283,86 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">{t('title')}</CardTitle>
-          <CardDescription>
-            {t('description')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+    <main className="relative min-h-screen overflow-hidden bg-[#09111b] text-white">
+      <div className="pointer-events-none absolute -right-40 -top-32 h-[30rem] w-[30rem] rounded-full bg-orange-500/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -left-20 h-[28rem] w-[28rem] rounded-full bg-violet-500/10 blur-3xl" />
+
+      <div className="relative mx-auto grid min-h-screen w-full max-w-7xl lg:grid-cols-[0.8fr_1.2fr]">
+        <section className="hidden flex-col justify-between px-10 py-10 lg:flex xl:px-16">
+          <Link href="/" className="flex w-fit items-center gap-3">
+            <img src="/mark.svg" alt="" className="h-10 w-10 rounded-xl shadow-lg shadow-orange-500/20" />
+            <span className="text-lg font-bold tracking-tight">Engineer<span className="text-orange-400">Mate</span></span>
+          </Link>
+
+          <div className="max-w-md">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-400/25 bg-orange-400/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-orange-200">
+              <Sparkles className="h-3.5 w-3.5" />
+              {bg ? 'Създайте инженерния си профил' : 'Build your engineering profile'}
+            </div>
+            <h1 className="text-5xl font-bold leading-[1.05] tracking-tight xl:text-6xl">
+              {bg ? 'Инструментите започват с добър профил.' : 'Better tools start with a better profile.'}
+            </h1>
+            <p className="mt-6 text-base leading-7 text-slate-300">
+              {bg
+                ? 'Персонализирайте работното си пространство и получавайте по-релевантни инженерни решения.'
+                : 'Personalize your workspace and get more relevant engineering workflows from day one.'}
+            </p>
+            <div className="mt-8 space-y-3">
+              {[
+                { icon: BriefcaseBusiness, text: bg ? 'Профил за вашата специалност' : 'A profile built around your specialty' },
+                { icon: Layers3, text: bg ? 'История на инструменти и проекти' : 'A history of your tools and projects' },
+                { icon: Globe2, text: bg ? 'Общност от инженери по света' : 'A global engineering community' },
+              ].map(({ icon: Icon, text }) => (
+                <div key={text} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 backdrop-blur">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.07] text-orange-300">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <span className="text-sm text-slate-200">{text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <p className="text-xs text-slate-500">
+            {bg ? 'Безплатен старт. Надградете до Mate+, когато сте готови.' : 'Start free. Upgrade to Mate+ when you are ready.'}
+          </p>
+        </section>
+
+        <section className="flex items-center justify-center px-4 py-8 sm:px-8 lg:px-10">
+          <Card className="w-full max-w-3xl border-white/10 bg-white/[0.07] text-white shadow-2xl shadow-black/30 backdrop-blur-xl">
+            <CardHeader className="space-y-5 pb-6">
+              <div className="flex items-center justify-between lg:hidden">
+                <Link href="/" className="flex items-center gap-2">
+                  <img src="/mark.svg" alt="" className="h-9 w-9 rounded-lg" />
+                  <span className="font-bold">Engineer<span className="text-orange-400">Mate</span></span>
+                </Link>
+                <span className="rounded-full border border-orange-400/20 bg-orange-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-orange-200">
+                  Join free
+                </span>
+              </div>
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500/15 text-orange-300">
+                    <UserPlus className="h-5 w-5" />
+                  </div>
+                  <CardTitle className="text-3xl font-bold tracking-tight">{t('title')}</CardTitle>
+                  <CardDescription className="mt-2 max-w-xl text-slate-400">{t('description')}</CardDescription>
+                </div>
+                <div className="hidden items-center gap-2 pb-1 text-xs text-slate-400 sm:flex">
+                  <ShieldCheck className="h-4 w-4 text-emerald-400" />
+                  {bg ? 'Вашите данни са защитени' : 'Your data stays protected'}
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5 [&_input]:border-white/10 [&_input]:bg-black/20 [&_input]:text-white [&_input]:placeholder:text-slate-600 [&_button]:border-white/10">
               <FormField
                 control={form.control}
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('fullName')}</FormLabel>
+                    <FormLabel className="text-slate-200">{t('fullName')}</FormLabel>
                     <FormControl>
                       <Input placeholder="John Doe" {...field} />
                     </FormControl>
@@ -298,7 +375,7 @@ export default function RegisterPage() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('email')}</FormLabel>
+                    <FormLabel className="text-slate-200">{t('email')}</FormLabel>
                     <FormControl>
                       <Input
                         placeholder="your.email@example.com"
@@ -314,7 +391,7 @@ export default function RegisterPage() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('password')}</FormLabel>
+                    <FormLabel className="text-slate-200">{t('password')}</FormLabel>
                     <div className="relative">
                       <FormControl>
                         <Input type={showPassword ? 'text' : 'password'} placeholder="********" {...field} />
@@ -348,7 +425,7 @@ export default function RegisterPage() {
                 name="confirmPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('confirmPassword')}</FormLabel>
+                    <FormLabel className="text-slate-200">{t('confirmPassword')}</FormLabel>
                      <div className="relative">
                       <FormControl>
                         <Input type={showConfirmPassword ? 'text' : 'password'} placeholder="********" {...field} />
@@ -372,7 +449,7 @@ export default function RegisterPage() {
                 name="workplace"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('workplace')}</FormLabel>
+                    <FormLabel className="text-slate-200">{t('workplace')}</FormLabel>
                     <FormControl>
                       <Input placeholder={t('workplacePlaceholder')} {...field} />
                     </FormControl>
@@ -385,7 +462,7 @@ export default function RegisterPage() {
                 name="jobType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('jobType')}</FormLabel>
+                    <FormLabel className="text-slate-200">{t('jobType')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                             <SelectTrigger>
@@ -405,7 +482,7 @@ export default function RegisterPage() {
                 name="area"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('areaOfExpertise')}</FormLabel>
+                    <FormLabel className="text-slate-200">{t('areaOfExpertise')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                             <SelectTrigger>
@@ -425,7 +502,7 @@ export default function RegisterPage() {
                 name="yearsOfExperience"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('yearsOfExperience')}</FormLabel>
+                    <FormLabel className="text-slate-200">{t('yearsOfExperience')}</FormLabel>
                     <FormControl>
                       <Input type="number" placeholder="e.g., 5" {...field} />
                     </FormControl>
@@ -438,7 +515,7 @@ export default function RegisterPage() {
                 name="country"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>{t('country')}</FormLabel>
+                    <FormLabel className="text-slate-200">{t('country')}</FormLabel>
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
@@ -505,7 +582,7 @@ export default function RegisterPage() {
                       />
                     </FormControl>
                     <div className="space-y-1 leading-none">
-                      <FormLabel>
+                       <FormLabel className="text-slate-300">
                         {t('iAgreeToThe')}{' '}
                         <Dialog>
                             <DialogTrigger asChild>
@@ -528,24 +605,27 @@ export default function RegisterPage() {
                 )}
               />
 
-              <Button type="submit" className="w-full" disabled={loading}>
+              <Button type="submit" className="h-12 w-full rounded-xl bg-orange-500 font-semibold text-white shadow-lg shadow-orange-500/20 hover:bg-orange-400" disabled={loading}>
                 {loading ? (
                   <Loader2 className="animate-spin" />
                 ) : (
                   <UserPlus className="mr-2 h-4 w-4" />
                 )}
                 {t('createAccount')}
+                {!loading && <ArrowRight className="ml-auto h-4 w-4" />}
               </Button>
             </form>
           </Form>
-           <div className="mt-4 text-center text-sm">
-            {t('alreadyHaveAccount')}{' '}
-            <Link href="/login" className="underline">
-              {t('signIn')}
-            </Link>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+           <div className="mt-7 border-t border-white/10 pt-5 text-center text-sm text-slate-400">
+             {t('alreadyHaveAccount')}{' '}
+             <Link href="/login" className="font-semibold text-orange-300 transition-colors hover:text-orange-200">
+               {t('signIn')}
+             </Link>
+           </div>
+            </CardContent>
+          </Card>
+        </section>
+      </div>
+    </main>
   );
 }
