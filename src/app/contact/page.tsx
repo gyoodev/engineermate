@@ -11,17 +11,15 @@ import {
   Send,
   Loader2,
   CheckCircle2,
-  Clock,
   HelpCircle,
   MessageSquare,
-  ShieldCheck,
   Building,
   Sparkles,
-  LifeBuoy,
   FileText,
   AlertCircle
 } from 'lucide-react';
 import { PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
+import { ContactChannelsCard } from '@/components/contact-channels-card';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -56,6 +54,11 @@ export default function ContactUsPage() {
     [user, firestore]
   );
   const { data: userProfile } = useDoc(userProfileRef);
+  const settingsRef = useMemoFirebase(
+    () => (firestore ? doc(firestore, 'public_settings', 'general') : null),
+    [firestore]
+  );
+  const { data: settings } = useDoc(settingsRef);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -152,49 +155,8 @@ export default function ContactUsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Direct Support Channels & Info */}
-        <div className="lg:col-span-5 space-y-4">
-          <Card className="glass-card">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base font-bold flex items-center gap-2">
-                <LifeBuoy className="w-4 h-4 text-primary" />
-                {t('contact.directSupport') || 'Direct Channels'}
-              </CardTitle>
-              <CardDescription className="text-xs">
-                {t('contact.directSupportDesc') || 'Dedicated engineering support for professionals and enterprises.'}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4 text-xs">
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-card/60 border">
-                <Mail className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <span className="font-semibold text-foreground block">{t('contact.emailLabel') || 'Support Desk Email'}</span>
-                  <a href="mailto:support@engineermate.com" className="text-primary hover:underline font-mono">
-                    support@engineermate.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-card/60 border">
-                <Clock className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <span className="font-semibold text-foreground block">{t('contact.slaLabel') || 'Response Time'}</span>
-                  <span className="text-muted-foreground">
-                    {t('contact.slaDesc') || 'Typical response within 24 hours on business days.'}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-card/60 border">
-                <ShieldCheck className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <span className="font-semibold text-foreground block">{t('contact.privacyLabel') || 'Confidentiality'}</span>
-                  <span className="text-muted-foreground">
-                    {t('contact.privacyDesc') || 'Your diagnostic schematics, calculations, and inquiry data are strictly protected.'}
-                  </span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+        <div className="lg:col-span-5 min-w-0 space-y-4">
+          <ContactChannelsCard channels={settings?.contactChannels} />
 
           {/* Quick Links Card */}
           <Card className="glass-card">

@@ -15,6 +15,7 @@ const db = getFirestore(),
 const settings = (await db.doc("app_settings/general").get()).data() || {};
 const fields = [
   "siteName",
+  "contactChannels",
   "maintenanceMode",
   "showNotification",
   "notificationMessage",

@@ -9,6 +9,8 @@ import { useFirestore, useDoc, useMemoFirebase, useUser } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { megaFolderId } from '@/lib/mega-folder';
 import { MegaConnection } from '@/components/admin/mega-connection';
+import { ContactChannelsCard } from '@/components/contact-channels-card';
+import { contactChannelsSchema, defaultSupportEmail, readContactChannels } from '@/lib/contact-channels';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
@@ -30,6 +32,7 @@ import {
   CheckCircle2,
   DollarSign,
   Mail,
+  LifeBuoy,
   Send,
   Check,
   Server,
@@ -51,6 +54,7 @@ const settingsSchema = z.object({
   metaTags: z.string(),
   siteAuthor: z.string(),
   adminEmail: z.string().email('Invalid email address'),
+  contactChannels: contactChannelsSchema,
   maintenanceMode: z.boolean(),
   showNotification: z.boolean(),
   notificationMessage: z.string(),
@@ -78,12 +82,17 @@ const settingsSchema = z.object({
 });
 
 type SettingsFormValues = z.infer<typeof settingsSchema>;
+const channelFields = [
+  'directSupport', 'directSupportDesc', 'emailLabel', 'supportEmail',
+  'slaLabel', 'slaDesc', 'privacyLabel', 'privacyDesc',
+] as const;
 
 export default function AdminSettingsPage() {
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
   const { toast } = useToast();
   const { t, lang } = useTranslation('admin');
+  const { t: common } = useTranslation('common');
   const bg=lang==='bg';
   const [testingPayPal,setTestingPayPal]=useState(false);
   const [paypalResult,setPaypalResult]=useState<{ok:boolean;message:string}>();
@@ -122,6 +131,7 @@ export default function AdminSettingsPage() {
       metaTags: '',
       siteAuthor: '',
       adminEmail: '',
+      contactChannels: readContactChannels(),
       maintenanceMode: false,
       showNotification: false,
       notificationMessage: '',
@@ -158,6 +168,7 @@ export default function AdminSettingsPage() {
         metaTags: settings.metaTags || '',
         siteAuthor: settings.siteAuthor || '',
         adminEmail: settings.adminEmail || '',
+        contactChannels: readContactChannels(settings.contactChannels),
         maintenanceMode: !!settings.maintenanceMode,
         showNotification: !!settings.showNotification,
         notificationMessage: settings.notificationMessage || '',
@@ -239,7 +250,7 @@ export default function AdminSettingsPage() {
       const { writeBatch } = await import('firebase/firestore');
       const batch = writeBatch(firestore);
       batch.set(settingsRef, sanitizedValues, { merge: true });
-      const fields = ['siteName','maintenanceMode','showNotification','notificationMessage','matePlusPrice','matePlusDiscountEnabled','matePlusDiscountPrice'];
+      const fields = ['siteName','contactChannels','maintenanceMode','showNotification','notificationMessage','matePlusPrice','matePlusDiscountEnabled','matePlusDiscountPrice'];
       batch.set(doc(firestore,'public_settings','general'),Object.fromEntries(
         Object.entries(sanitizedValues).filter(([key,value]) => fields.includes(key) && value !== undefined)));
       await batch.commit();
@@ -358,6 +369,7 @@ export default function AdminSettingsPage() {
       <CardContent className="pt-0">
         <nav className="adm-jump" aria-label={bg?'Настройки':'Settings'}>
           <a href="#general"><Globe/>{bg?'Общи':'General'}</a>
+          <a href="#contact"><LifeBuoy/>{t('settings.contact.title') || 'Contact page'}</a>
           <a href="#smtp"><Mail/>SMTP</a>
           <a href="#uploads"><UploadCloud/>{bg?'Файлове':'Uploads'}</a>
           <a href="#paypal"><CreditCard/>PayPal</a>
@@ -388,7 +400,7 @@ export default function AdminSettingsPage() {
                   name="adminEmail"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-xs">{t('settings.general.adminEmail') || 'Admin Support Email'}</FormLabel>
+                      <FormLabel className="text-xs">{t('settings.general.adminEmail') || 'Administrator Email'}</FormLabel>
                       <FormControl><Input type="email" {...field} className="h-9 text-xs" /></FormControl>
                       <FormMessage />
                     </FormItem>
@@ -406,6 +418,47 @@ export default function AdminSettingsPage() {
                   </FormItem>
                 )}
               />
+            </div>
+
+            <Separator />
+
+            <div id="contact" className="space-y-4">
+              <div className="space-y-1">
+                <h3 className="flex items-center gap-2 font-semibold">
+                  <LifeBuoy className="size-4 text-primary" />
+                  {t('settings.contact.title')} · {common('contact.directSupport')}
+                </h3>
+                <p className="text-xs leading-5 text-muted-foreground">{t('settings.contact.help')}</p>
+              </div>
+              <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+                <div className="grid min-w-0 gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                  {channelFields.map(key => {
+                    const multiline = key.endsWith('Desc');
+                    const email = key === 'supportEmail';
+                    const placeholder = email ? defaultSupportEmail : common(`contact.${key}`);
+                    return (
+                      <FormField key={key} control={form.control} name={`contactChannels.${key}` as const}
+                        render={({ field }) => (
+                          <FormItem className="min-w-0">
+                            <FormLabel className="text-xs">{t(`settings.contact.${key}`)}</FormLabel>
+                            <FormControl>
+                              {multiline
+                                ? <Textarea {...field} rows={3} maxLength={500} placeholder={placeholder} className="text-xs leading-5" />
+                                : <Input {...field} type={email ? 'email' : 'text'} maxLength={email ? 254 : 100}
+                                    placeholder={placeholder} className="h-9 text-xs" />}
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    );
+                  })}
+                </div>
+                <div className="min-w-0 space-y-2">
+                  <p className="text-xs font-medium text-muted-foreground">{t('settings.contact.preview')}</p>
+                  <ContactChannelsCard channels={form.watch('contactChannels')} />
+                </div>
+              </div>
             </div>
 
             <Separator />

@@ -219,6 +219,19 @@
             "siteAuthor": "Site Author",
             "adminEmail": "Administrator Email"
         },
+        "contact": {
+            "title": "Contact page",
+            "help": "These details are public. Custom text appears in every language. Clear a field to restore its default. The support address only changes the email link on the contact page.",
+            "directSupport": "Card title",
+            "directSupportDesc": "Introduction",
+            "emailLabel": "Email label",
+            "supportEmail": "Public support email",
+            "slaLabel": "Response time label",
+            "slaDesc": "Response time",
+            "privacyLabel": "Confidentiality label",
+            "privacyDesc": "Confidentiality notice",
+            "preview": "Live preview"
+        },
         "payments": {
             "title": "Payment & Plan Pricing",
             "matePlusPrice": "Mate+ Monthly Regular Price (EUR)",
