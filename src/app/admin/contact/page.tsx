@@ -67,7 +67,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 
 const categoryMap: Record<string, { label: string; icon: string; badgeColor: string }> = {
@@ -87,6 +87,7 @@ const statusMap: Record<string, { label: string; color: string; badge: string }>
 };
 
 export default function AdminContactPage() {
+  const ui = useUiText();
   const firestore = useFirestore();
   const { user } = useUser();
   const { toast } = useToast();
@@ -155,7 +156,7 @@ export default function AdminContactPage() {
   if (!isProfileLoading && !isAdmin) {
     return <Card className="text-center p-8">
       <Shield className="mx-auto h-10 w-10 text-destructive" />
-      <CardTitle className="pt-2 text-lg">Administrator Access Only</CardTitle>
+      <CardTitle className="pt-2 text-lg">{ui("Administrator Access Only")}</CardTitle>
     </Card>;
   }
 
@@ -168,8 +169,8 @@ export default function AdminContactPage() {
         updatedAt: serverTimestamp(),
       });
       toast({
-        title: 'Status Updated',
-        description: `Inquiry marked as ${statusMap[newStatus]?.label || newStatus}.`,
+        title: ui("Status Updated"),
+        description: ui(statusMap[newStatus]?.label || newStatus),
       });
       if (selectedSubmission && selectedSubmission.id === id) {
         setSelectedSubmission((prev: any) => ({ ...prev, status: newStatus }));
@@ -177,8 +178,8 @@ export default function AdminContactPage() {
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: error.message || 'Failed to update status.',
+        title: ui("Error"),
+        description: error.message || ui("Failed to update status."),
       });
     }
   };
@@ -186,7 +187,7 @@ export default function AdminContactPage() {
   // Submit Direct Reply
   const handleSendReply = async () => {
     if (!firestore || !selectedSubmission || !replyText.trim()) {
-      toast({ variant: 'destructive', title: 'Empty Reply', description: 'Please enter a reply message.' });
+      toast({ variant: 'destructive', title: ui("Empty Reply"), description: ui("Please enter a reply message.") });
       return;
     }
 
@@ -228,7 +229,7 @@ export default function AdminContactPage() {
         if (emailRes.ok && emailData.success) {
           toast({
             title: t('contactAdmin.replyAndEmailed') || 'Reply Saved & Emailed',
-            description: `Response successfully dispatched via SMTP to ${selectedSubmission.email}.`,
+            description: `SMTP · ${selectedSubmission.email}`,
           });
         } else if (emailData.skipped) {
           toast({
@@ -238,8 +239,8 @@ export default function AdminContactPage() {
         } else {
           toast({
             variant: 'destructive',
-            title: 'Reply Saved (Email Delivery Issue)',
-            description: emailData.error || 'Reply logged in database, but SMTP email could not be sent.',
+            title: ui("Reply Saved (Email Delivery Issue)"),
+            description: emailData.error || ui("Reply logged in database, but SMTP email could not be sent."),
           });
         }
       } catch (emailErr: any) {
@@ -259,8 +260,8 @@ export default function AdminContactPage() {
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Error Saving Reply',
-        description: error.message || 'Failed to save reply.',
+        title: ui("Error Saving Reply"),
+        description: error.message || ui("Failed to save reply."),
       });
     } finally {
       setIsSendingReply(false);
@@ -283,8 +284,8 @@ export default function AdminContactPage() {
     try {
       await deleteDoc(doc(firestore, 'contact_submissions', deleteTargetId));
       toast({
-        title: 'Inquiry Deleted',
-        description: 'Submission has been permanently removed.',
+        title: ui("Inquiry Deleted"),
+        description: ui("Submission has been permanently removed."),
       });
       if (selectedSubmission?.id === deleteTargetId) {
         setSelectedSubmission(null);
@@ -292,8 +293,8 @@ export default function AdminContactPage() {
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Delete Failed',
-        description: error.message || 'Could not delete submission.',
+        title: ui("Delete Failed"),
+        description: error.message || ui("Could not delete submission."),
       });
     } finally {
       setIsDeleting(false);
@@ -461,14 +462,14 @@ export default function AdminContactPage() {
                           <p className="text-[11px] text-muted-foreground truncate">{sub.email}</p>
                         </div>
                         <Badge variant="outline" className={cn('text-[9px] px-1.5 py-0 font-semibold', stat.badge)}>
-                          {stat.label}
+                          {ui(stat.label)}
                         </Badge>
                       </div>
 
                       <div className="space-y-1">
                         <div className="flex items-center gap-1.5">
                           <Badge variant="outline" className={cn('text-[9px] font-mono', cat.badgeColor)}>
-                            {cat.icon} {cat.label}
+                            {cat.icon} {ui(cat.label)}
                           </Badge>
                         </div>
                         <p className="font-semibold text-xs text-foreground leading-snug">{sub.subject}</p>
@@ -530,7 +531,7 @@ export default function AdminContactPage() {
                                   {sub.name}
                                   {sub.userId && (
                                     <Badge variant="outline" className="text-[8px] px-1 py-0 bg-primary/10 text-primary border-primary/30">
-                                      Member
+                                      {ui("Member")}
                                     </Badge>
                                   )}
                                 </div>
@@ -543,7 +544,7 @@ export default function AdminContactPage() {
                           <TableCell>
                             <Badge variant="outline" className={cn('text-[10px] font-mono flex items-center gap-1 w-fit', cat.badgeColor)}>
                               <span>{cat.icon}</span>
-                              <span>{cat.label}</span>
+                              <span>{ui(cat.label)}</span>
                             </Badge>
                           </TableCell>
 
@@ -570,10 +571,10 @@ export default function AdminContactPage() {
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
-                                <SelectItem value="new" className="text-xs text-amber-600 font-semibold">New</SelectItem>
-                                <SelectItem value="in_progress" className="text-xs text-blue-600 font-semibold">In Progress</SelectItem>
-                                <SelectItem value="answered" className="text-xs text-emerald-600 font-semibold">Answered</SelectItem>
-                                <SelectItem value="archived" className="text-xs text-muted-foreground font-semibold">Archived</SelectItem>
+                                <SelectItem value="new" className="text-xs text-amber-600 font-semibold">{ui("New")}</SelectItem>
+                                <SelectItem value="in_progress" className="text-xs text-blue-600 font-semibold">{ui("In Progress")}</SelectItem>
+                                <SelectItem value="answered" className="text-xs text-emerald-600 font-semibold">{ui("Answered")}</SelectItem>
+                                <SelectItem value="archived" className="text-xs text-muted-foreground font-semibold">{ui("Archived")}</SelectItem>
                               </SelectContent>
                             </Select>
                           </TableCell>
@@ -606,14 +607,14 @@ export default function AdminContactPage() {
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end" className="text-xs">
                                   <DropdownMenuItem onClick={() => handleOpenMailClient(sub)} className="cursor-pointer">
-                                    <ExternalLink className="mr-2 h-3.5 w-3.5" /> Launch Mail Client
+                                    <ExternalLink className="mr-2 h-3.5 w-3.5" /> {ui("Launch Mail Client")}
                                   </DropdownMenuItem>
                                   <DropdownMenuSeparator />
                                   <DropdownMenuItem
                                     onClick={() => setDeleteTargetId(sub.id)}
                                     className="text-destructive focus:text-destructive focus:bg-destructive/10 cursor-pointer"
                                   >
-                                    <Trash2 className="mr-2 h-3.5 w-3.5 text-destructive" /> Delete Submission
+                                    <Trash2 className="mr-2 h-3.5 w-3.5 text-destructive" /> {ui("Delete Submission")}
                                   </DropdownMenuItem>
                                 </DropdownMenuContent>
                               </DropdownMenu>
@@ -642,14 +643,14 @@ export default function AdminContactPage() {
             <DialogHeader className="space-y-2 pb-2 border-b">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Badge variant="outline" className={cn('text-xs font-mono', categoryMap[selectedSubmission.category]?.badgeColor)}>
-                  {categoryMap[selectedSubmission.category]?.icon} {categoryMap[selectedSubmission.category]?.label || 'General'}
+                  {categoryMap[selectedSubmission.category]?.icon} {ui(categoryMap[selectedSubmission.category]?.label || 'General')}
                 </Badge>
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] text-muted-foreground font-mono">
-                    Ref #{selectedSubmission.id.slice(0, 8).toUpperCase()}
+                    {ui("Ref #")}{selectedSubmission.id.slice(0, 8).toUpperCase()}
                   </span>
                   <Badge variant="outline" className={cn('text-[10px] font-semibold', statusMap[selectedSubmission.status || 'new']?.badge)}>
-                    {statusMap[selectedSubmission.status || 'new']?.label}
+                    {ui(statusMap[selectedSubmission.status || 'new']?.label || 'New')}
                   </Badge>
                 </div>
               </div>
@@ -667,7 +668,7 @@ export default function AdminContactPage() {
                 <span>
                   {selectedSubmission.createdDate
                     ? new Date(selectedSubmission.createdDate.seconds * 1000).toLocaleString()
-                    : 'Recent'}
+                    : ui("Recent")}
                 </span>
               </DialogDescription>
             </DialogHeader>
@@ -699,7 +700,7 @@ export default function AdminContactPage() {
                           <span>
                             {rep.createdDate?.seconds
                               ? new Date(rep.createdDate.seconds * 1000).toLocaleString()
-                              : 'Logged'}
+                              : ui("Logged")}
                           </span>
                         </div>
                         <p className="text-foreground whitespace-pre-wrap text-xs">{rep.text}</p>
@@ -725,7 +726,7 @@ export default function AdminContactPage() {
                       onClick={() => insertTemplate('technical')}
                       className="h-6 text-[10px] px-2"
                     >
-                      ⚙️ Diagnostic
+                      {ui("⚙️ Diagnostic")}
                     </Button>
                     <Button
                       type="button"
@@ -734,7 +735,7 @@ export default function AdminContactPage() {
                       onClick={() => insertTemplate('billing')}
                       className="h-6 text-[10px] px-2"
                     >
-                      👑 Billing
+                      {ui("👑 Billing")}
                     </Button>
                     <Button
                       type="button"
@@ -743,7 +744,7 @@ export default function AdminContactPage() {
                       onClick={() => insertTemplate('feature')}
                       className="h-6 text-[10px] px-2"
                     >
-                      💡 Roadmap
+                      {ui("💡 Roadmap")}
                     </Button>
                     <Button
                       type="button"
@@ -752,7 +753,7 @@ export default function AdminContactPage() {
                       onClick={() => insertTemplate('general')}
                       className="h-6 text-[10px] px-2"
                     >
-                      💬 General
+                      {ui("💬 General")}
                     </Button>
                   </div>
                 </div>
@@ -775,9 +776,9 @@ export default function AdminContactPage() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="answered" className="text-xs text-emerald-600 font-semibold">Answered</SelectItem>
-                        <SelectItem value="in_progress" className="text-xs text-blue-600 font-semibold">In Progress</SelectItem>
-                        <SelectItem value="archived" className="text-xs text-muted-foreground font-semibold">Archived</SelectItem>
+                        <SelectItem value="answered" className="text-xs text-emerald-600 font-semibold">{ui("Answered")}</SelectItem>
+                        <SelectItem value="in_progress" className="text-xs text-blue-600 font-semibold">{ui("In Progress")}</SelectItem>
+                        <SelectItem value="archived" className="text-xs text-muted-foreground font-semibold">{ui("Archived")}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -840,7 +841,7 @@ export default function AdminContactPage() {
               disabled={isDeleting}
               className="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-semibold"
             >
-              {isDeleting ? 'Deleting...' : t('contactAdmin.confirmDelete') || 'Delete Submission'}
+              {isDeleting ? ui("Deleting...") : t('contactAdmin.confirmDelete') || 'Delete Submission'}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

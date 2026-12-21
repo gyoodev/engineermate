@@ -45,7 +45,7 @@ import {
   Check,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import {
   REPUTATION_TIERS,
   calculateReputationPoints,
@@ -93,6 +93,7 @@ const getInitials = (name?: string) => {
 };
 
 export default function UserPublicProfilePage() {
+  const ui = useUiText();
   const params = useParams();
   const router = useRouter();
   const userId = params?.userId as string;
@@ -199,7 +200,7 @@ export default function UserPublicProfilePage() {
     return (
       <div className="container mx-auto px-4 py-16 flex flex-col items-center justify-center min-h-[60vh]">
         <Loader2 className="w-10 h-10 animate-spin text-primary mb-3" />
-        <p className="text-sm text-muted-foreground">Loading engineer profile...</p>
+        <p className="text-sm text-muted-foreground">{ui("Loading engineer profile...")}</p>
       </div>
     );
   }
@@ -216,12 +217,12 @@ export default function UserPublicProfilePage() {
           onClick={() => router.back()}
           className="text-xs text-muted-foreground hover:text-foreground gap-1.5 -ml-2"
         >
-          <ArrowLeft className="w-4 h-4" /> Back
+          <ArrowLeft className="w-4 h-4" /> {ui("Back")}
         </Button>
 
         <Button asChild variant="outline" size="sm" className="text-xs gap-1.5">
           <Link href="/community">
-            <MessageSquare className="w-3.5 h-3.5 text-primary" /> Community Home
+            <MessageSquare className="w-3.5 h-3.5 text-primary" /> {ui("Community Home")}
           </Link>
         </Button>
       </div>
@@ -252,17 +253,17 @@ export default function UserPublicProfilePage() {
 
                   {userRole === 'mate+' && (
                     <Badge className="bg-role-mateplus text-white text-[10px] font-semibold px-2 py-0.5 shadow-sm gap-1">
-                      <Crown className="w-3 h-3 fill-current" /> Mate+ Pro
+                      <Crown className="w-3 h-3 fill-current" /> {ui("Mate+ Pro")}
                     </Badge>
                   )}
                   {userRole === 'admin' && (
                     <Badge variant="destructive" className="text-[10px] font-semibold px-2 py-0.5 gap-1">
-                      <Shield className="w-3 h-3" /> Admin
+                      <Shield className="w-3 h-3" /> {ui("Admin")}
                     </Badge>
                   )}
                   {userRole === 'moderator' && (
                     <Badge className="bg-primary text-primary-foreground text-[10px] font-semibold px-2 py-0.5 gap-1">
-                      <ShieldCheck className="w-3 h-3" /> Moderator
+                      <ShieldCheck className="w-3 h-3" /> {ui("Moderator")}
                     </Badge>
                   )}
                 </div>
@@ -288,7 +289,7 @@ export default function UserPublicProfilePage() {
                   )}
                   <span className="flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
-                    Member since {joinDateStr}
+                    {ui("Member since")} {joinDateStr}
                   </span>
                 </div>
               </div>
@@ -300,16 +301,16 @@ export default function UserPublicProfilePage() {
                 <ReputationBadge points={reputationPoints} size="md" />
                 <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs px-2.5 py-1 gap-1.5 font-bold shadow-xs">
                   <Trophy className="w-3.5 h-3.5 text-amber-500" />
-                  {earnedCount} / {totalCount} Badges
+                  {earnedCount} / {totalCount} {ui("Badges")}
                 </Badge>
               </div>
               <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                <span className="font-semibold text-foreground">{threads.length}</span> Discussions
+                <span className="font-semibold text-foreground">{threads.length}</span> {ui("Discussions")}
                 <span>•</span>
                 <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                   {solvedThreads.length}
                 </span>{' '}
-                Solved
+                {ui("Solved")}
               </div>
             </div>
           </div>
@@ -325,7 +326,7 @@ export default function UserPublicProfilePage() {
           {(badgesList.length > 0 || customBadgesList.length > 0) && (
             <div className="pt-3 border-t flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mr-1 flex items-center gap-1">
-                <Award className="w-3.5 h-3.5 text-primary" /> Verified Credentials &amp; Honors:
+                <Award className="w-3.5 h-3.5 text-primary" /> {ui("Verified Credentials & Honors:")}
               </span>
               {badgesList.map((bId) => (
                 <IndustryBadgeChip key={bId} badgeId={bId} size="sm" />
@@ -338,7 +339,7 @@ export default function UserPublicProfilePage() {
                     key={cId}
                     className={cn('text-xs font-semibold px-2 py-0.5 border shadow-2xs', dist.badgeClass)}
                   >
-                    {dist.name}
+                    {ui(dist.name)}
                   </Badge>
                 );
               })}
@@ -356,30 +357,30 @@ export default function UserPublicProfilePage() {
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm font-bold flex items-center gap-2">
                   <Star className="w-4 h-4 text-amber-500" />
-                  Engineering Reputation &amp; Rank
+                  {ui("Engineering Reputation & Rank")}
                 </CardTitle>
                 <Badge variant="outline" className="text-xs font-mono font-bold text-primary">
-                  {reputationPoints} Points
+                  {reputationPoints} {ui("Points")}
                 </Badge>
               </div>
               <CardDescription className="text-xs">
-                Earn points by providing verified solutions (+25), initiating technical threads (+10), and receiving peer upvotes (+5).
+                {ui("Earn points by providing verified solutions (+25), initiating technical threads (+10), and receiving peer upvotes (+5).")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-xs">
               <div className="flex justify-between items-center text-xs">
                 <div className="flex items-center gap-1.5 font-bold">
                   <currentTier.icon className={cn('w-4 h-4', currentTier.colorClass)} />
-                  <span>{currentTier.defaultTitle}</span>
+                  <span>{t(currentTier.titleKey) || currentTier.defaultTitle}</span>
                 </div>
                 {nextTier ? (
                   <span className="text-[11px] text-muted-foreground">
-                    Next: <strong className="text-foreground">{nextTier.defaultTitle}</strong> (
-                    {nextTier.minPoints} pts)
+                    {ui("Next:")} <strong className="text-foreground">{t(nextTier.titleKey) || nextTier.defaultTitle}</strong> (
+                    {nextTier.minPoints} {ui("pts)")}
                   </span>
                 ) : (
                   <Badge className="bg-amber-500/15 text-amber-600 text-[10px]">
-                    Top Rank Milestone
+                    {ui("Top Rank Milestone")}
                   </Badge>
                 )}
               </div>
@@ -389,14 +390,14 @@ export default function UserPublicProfilePage() {
               <div className="grid grid-cols-3 gap-2 pt-2 text-center text-[11px]">
                 <div className="p-2 rounded-lg bg-muted/40 border">
                   <div className="font-bold text-sm text-foreground">{threads.length}</div>
-                  <div className="text-[10px] text-muted-foreground">Threads (+{threads.length * 10})</div>
+                  <div className="text-[10px] text-muted-foreground">{ui("Threads (+")}{threads.length * 10})</div>
                 </div>
                 <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
                   <div className="font-bold text-sm text-emerald-600 dark:text-emerald-400">
                     {solvedThreads.length}
                   </div>
                   <div className="text-[10px] text-muted-foreground">
-                    Solutions (+{solvedThreads.length * 25})
+                    {ui("Solutions (+")}{solvedThreads.length * 25})
                   </div>
                 </div>
                 <div className="p-2 rounded-lg bg-muted/40 border">
@@ -404,7 +405,7 @@ export default function UserPublicProfilePage() {
                     {userProfile?.upvotesReceived || 0}
                   </div>
                   <div className="text-[10px] text-muted-foreground">
-                    Upvotes (+{(userProfile?.upvotesReceived || 0) * 5})
+                    {ui("Upvotes (+")}{(userProfile?.upvotesReceived || 0) * 5})
                   </div>
                 </div>
               </div>
@@ -418,38 +419,38 @@ export default function UserPublicProfilePage() {
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-bold flex items-center gap-2">
                 <Zap className="w-4 h-4 text-primary" />
-                Community Impact &amp; Reach
+                {ui("Community Impact & Reach")}
               </CardTitle>
               <CardDescription className="text-xs">
-                Aggregate contributions across plant troubleshooting and technical forums.
+                {ui("Aggregate contributions across plant troubleshooting and technical forums.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="grid grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-xl bg-card border space-y-1">
                 <span className="text-[10px] uppercase font-bold text-muted-foreground block">
-                  Total Cumulative Views
+                  {ui("Total Cumulative Views")}
                 </span>
                 <div className="text-lg font-bold text-foreground flex items-center gap-1.5">
                   <Eye className="w-4 h-4 text-primary" />
                   {totalViews.toLocaleString()}
                 </div>
-                <span className="text-[10px] text-muted-foreground">across all technical threads</span>
+                <span className="text-[10px] text-muted-foreground">{ui("across all technical threads")}</span>
               </div>
 
               <div className="p-3 rounded-xl bg-card border space-y-1">
                 <span className="text-[10px] uppercase font-bold text-muted-foreground block">
-                  Peer Responses Received
+                  {ui("Peer Responses Received")}
                 </span>
                 <div className="text-lg font-bold text-foreground flex items-center gap-1.5">
                   <MessageSquare className="w-4 h-4 text-blue-500" />
                   {totalRepliesReceived.toLocaleString()}
                 </div>
-                <span className="text-[10px] text-muted-foreground">collaborative comments</span>
+                <span className="text-[10px] text-muted-foreground">{ui("collaborative comments")}</span>
               </div>
 
               <div className="p-3 rounded-xl bg-card border space-y-1">
                 <span className="text-[10px] uppercase font-bold text-muted-foreground block">
-                  Solution Rate
+                  {ui("Solution Rate")}
                 </span>
                 <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" />
@@ -458,18 +459,18 @@ export default function UserPublicProfilePage() {
                     : 0}
                   %
                 </div>
-                <span className="text-[10px] text-muted-foreground">resolved discussion cases</span>
+                <span className="text-[10px] text-muted-foreground">{ui("resolved discussion cases")}</span>
               </div>
 
               <div className="p-3 rounded-xl bg-card border space-y-1">
                 <span className="text-[10px] uppercase font-bold text-muted-foreground block">
-                  Community Standing
+                  {ui("Community Standing")}
                 </span>
                 <div className="text-lg font-bold text-amber-500 flex items-center gap-1.5">
                   <Award className="w-4 h-4" />
-                  Tier {currentTier.level}
+                  {ui("Tier")} {currentTier.level}
                 </div>
-                <span className="text-[10px] text-muted-foreground">{currentTier.defaultTitle}</span>
+                <span className="text-[10px] text-muted-foreground">{t(currentTier.titleKey) || currentTier.defaultTitle}</span>
               </div>
             </CardContent>
           </Card>
@@ -480,13 +481,13 @@ export default function UserPublicProfilePage() {
       <Tabs defaultValue="discussions" className="w-full space-y-4">
         <TabsList className="grid w-full grid-cols-3 max-w-md">
           <TabsTrigger value="discussions" className="text-xs">
-            Discussions ({threads.length})
+            {ui("Discussions (")}{threads.length})
           </TabsTrigger>
           <TabsTrigger value="solutions" className="text-xs">
-            Solutions ({solvedThreads.length})
+            {ui("Solutions (")}{solvedThreads.length})
           </TabsTrigger>
           <TabsTrigger value="credentials" className="text-xs">
-            Credentials
+            {ui("Credentials")}
           </TabsTrigger>
         </TabsList>
 
@@ -495,12 +496,12 @@ export default function UserPublicProfilePage() {
           {isThreadsLoading ? (
             <div className="p-8 text-center text-muted-foreground text-xs">
               <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2" />
-              Loading discussions...
+              {ui("Loading discussions...")}
             </div>
           ) : threads.length === 0 ? (
             <Card className="glass-card p-8 text-center text-muted-foreground text-xs">
               <MessageSquare className="w-8 h-8 mx-auto mb-2 text-muted-foreground/50" />
-              This engineer hasn't authored any community discussions yet.
+              {ui("This engineer hasn't authored any community discussions yet.")}
             </Card>
           ) : (
             threads.map((thread: any) => (
@@ -517,12 +518,12 @@ export default function UserPublicProfilePage() {
                       </Badge>
                       {thread.isSolved && (
                         <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] border border-emerald-500/30 gap-1">
-                          <CheckCircle2 className="w-3 h-3" /> Solved
+                          <CheckCircle2 className="w-3 h-3" /> {ui("Solved")}
                         </Badge>
                       )}
                       {thread.rcaData && (
                         <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] border border-amber-500/30">
-                          RCA 5-Why
+                          {ui("RCA 5-Why")}
                         </Badge>
                       )}
                     </div>
@@ -539,11 +540,11 @@ export default function UserPublicProfilePage() {
                   <div className="flex items-center gap-4 text-muted-foreground text-[11px] sm:flex-col sm:items-end sm:gap-1 flex-shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0">
                     <div className="flex items-center gap-1">
                       <MessageSquare className="w-3.5 h-3.5" />
-                      <span>{thread.replyCount || 0} replies</span>
+                      <span>{thread.replyCount || 0} {ui("replies")}</span>
                     </div>
                     <div className="flex items-center gap-1">
                       <Eye className="w-3.5 h-3.5" />
-                      <span>{thread.views || 0} views</span>
+                      <span>{thread.views || 0} {ui("views")}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -557,7 +558,7 @@ export default function UserPublicProfilePage() {
           {solvedThreads.length === 0 ? (
             <Card className="glass-card p-8 text-center text-muted-foreground text-xs">
               <CheckCircle2 className="w-8 h-8 mx-auto mb-2 text-emerald-500/40" />
-              No verified solutions authored yet.
+              {ui("No verified solutions authored yet.")}
             </Card>
           ) : (
             solvedThreads.map((thread: any) => (
@@ -570,7 +571,7 @@ export default function UserPublicProfilePage() {
                   <div className="space-y-1.5 flex-1">
                     <div className="flex items-center gap-2">
                       <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] border border-emerald-500/30 gap-1">
-                        <CheckCircle2 className="w-3 h-3" /> Solved Problem
+                        <CheckCircle2 className="w-3 h-3" /> {ui("Solved Problem")}
                       </Badge>
                       <span className="text-muted-foreground text-[11px]">
                         {thread.category || 'General'}
@@ -587,7 +588,7 @@ export default function UserPublicProfilePage() {
                   </div>
 
                   <Button size="sm" variant="outline" className="text-xs self-start sm:self-center gap-1">
-                    View Solution <ExternalLink className="w-3 h-3" />
+                    {ui("View Solution")} <ExternalLink className="w-3 h-3" />
                   </Button>
                 </CardContent>
               </Card>
@@ -603,13 +604,13 @@ export default function UserPublicProfilePage() {
               <div>
                 <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
                   <Trophy className="w-4 h-4 text-amber-500" />
-                  <span>Community Activity Achievements</span>
+                  <span>{ui("Community Activity Achievements")}</span>
                   <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] font-mono">
-                    {earnedCount} / {totalCount} Unlocked
+                    {earnedCount} / {totalCount} {ui("Unlocked")}
                   </Badge>
                 </h3>
                 <p className="text-xs text-muted-foreground">
-                  Earned automatically based on your real engineering solutions, discussions, upvotes, and technical contributions.
+                  {ui("Earned automatically based on your real engineering solutions, discussions, upvotes, and technical contributions.")}
                 </p>
               </div>
             </div>
@@ -618,7 +619,7 @@ export default function UserPublicProfilePage() {
             {earnedBadges.length > 0 && (
               <div className="space-y-2">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                  <Check className="w-3.5 h-3.5" /> Unlocked Achievements ({earnedBadges.length})
+                  <Check className="w-3.5 h-3.5" /> {ui("Unlocked Achievements (")}{earnedBadges.length})
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {earnedBadges.map(({ badge, current, target }) => {
@@ -637,7 +638,7 @@ export default function UserPublicProfilePage() {
                             </div>
                             <div>
                               <h4 className="font-bold text-xs text-foreground flex items-center gap-1.5">
-                                <span>{badge.name}</span>
+                                <span>{ui(badge.name)}</span>
                               </h4>
                               <Badge variant="outline" className="text-[9px] uppercase font-mono mt-0.5">
                                 {badge.tier}
@@ -645,18 +646,18 @@ export default function UserPublicProfilePage() {
                             </div>
                           </div>
                           <Badge className="bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/30">
-                            ✓ Unlocked
+                            {ui("✓ Unlocked")}
                           </Badge>
                         </div>
 
                         <p className="text-[11px] text-muted-foreground leading-relaxed">
-                          {badge.description}
+                          {ui(badge.description)}
                         </p>
 
                         <div className="text-[10px] font-mono text-muted-foreground pt-1 border-t border-border/40 flex items-center justify-between">
-                          <span>Requirement: {badge.criteria}</span>
+                          <span>{ui("Requirement:")} {ui(badge.criteria)}</span>
                           <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                            Completed ({current}/{target})
+                            {ui("Completed (")}{current}/{target})
                           </span>
                         </div>
                       </Card>
@@ -670,7 +671,7 @@ export default function UserPublicProfilePage() {
             {inProgressBadges.length > 0 && (
               <div className="space-y-2 pt-2">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
-                  <Target className="w-3.5 h-3.5 text-primary" /> In-Progress Badges ({inProgressBadges.length})
+                  <Target className="w-3.5 h-3.5 text-primary" /> {ui("In-Progress Badges (")}{inProgressBadges.length})
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {inProgressBadges.map(({ badge, current, target, progressPercent }) => {
@@ -687,7 +688,7 @@ export default function UserPublicProfilePage() {
                             </div>
                             <div>
                               <h4 className="font-bold text-xs text-foreground flex items-center gap-1.5">
-                                <span>{badge.name}</span>
+                                <span>{ui(badge.name)}</span>
                               </h4>
                               <Badge variant="secondary" className="text-[9px] uppercase font-mono mt-0.5">
                                 {badge.tier}
@@ -700,14 +701,14 @@ export default function UserPublicProfilePage() {
                         </div>
 
                         <p className="text-[11px] text-muted-foreground leading-relaxed">
-                          {badge.description}
+                          {ui(badge.description)}
                         </p>
 
                         <div className="space-y-1 pt-1">
                           <Progress value={progressPercent} className="h-1.5" />
                           <div className="text-[10px] font-mono text-muted-foreground flex items-center justify-between">
-                            <span>Goal: {badge.criteria}</span>
-                            <span>{target - current} left to unlock</span>
+                            <span>{ui("Goal:")} {ui(badge.criteria)}</span>
+                            <span>{target - current} {ui("left to unlock")}</span>
                           </div>
                         </div>
                       </Card>
@@ -724,10 +725,10 @@ export default function UserPublicProfilePage() {
               <div>
                 <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
                   <Trophy className="w-4 h-4 text-amber-500" />
-                  <span>Custom Administrator Honors &amp; Distinctions</span>
+                  <span>{ui("Custom Administrator Honors & Distinctions")}</span>
                 </h3>
                 <p className="text-xs text-muted-foreground">
-                  Special recognition honors awarded by the administration for outstanding leadership and plant safety.
+                  {ui("Special recognition honors awarded by the administration for outstanding leadership and plant safety.")}
                 </p>
               </div>
 
@@ -747,16 +748,16 @@ export default function UserPublicProfilePage() {
                           </div>
                           <div>
                             <h4 className="font-bold text-xs text-foreground">
-                              {dist.name}
+                              {ui(dist.name)}
                             </h4>
                             <Badge className="bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[9px] font-bold mt-0.5">
-                              Admin Awarded
+                              {ui("Admin Awarded")}
                             </Badge>
                           </div>
                         </div>
                       </div>
                       <p className="text-[11px] text-muted-foreground leading-relaxed">
-                        {dist.description}
+                        {ui(dist.description)}
                       </p>
                     </Card>
                   );
@@ -770,10 +771,10 @@ export default function UserPublicProfilePage() {
             <div>
               <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
                 <Award className="w-4 h-4 text-primary" />
-                <span>Verified Industry Specializations &amp; Credentials</span>
+                <span>{ui("Verified Industry Specializations & Credentials")}</span>
               </h3>
               <p className="text-xs text-muted-foreground">
-                Professional engineering licenses, standards certifications, and industrial accreditations.
+                {ui("Professional engineering licenses, standards certifications, and industrial accreditations.")}
               </p>
             </div>
 
@@ -801,7 +802,7 @@ export default function UserPublicProfilePage() {
                         </div>
                         <div>
                           <h4 className="font-bold text-xs text-foreground flex items-center gap-1.5">
-                            <span>{badge.name}</span>
+                            <span>{ui(badge.name)}</span>
                           </h4>
                           <Badge variant="outline" className="text-[9px] font-mono mt-0.5">
                             {badge.code}
@@ -811,21 +812,21 @@ export default function UserPublicProfilePage() {
 
                       {hasBadge ? (
                         <Badge className="bg-emerald-500/15 text-emerald-600 text-[10px] font-bold">
-                          Verified Active
+                          {ui("Verified Active")}
                         </Badge>
                       ) : (
                         <Badge variant="secondary" className="text-[10px]">
-                          Not Claimed
+                          {ui("Not Claimed")}
                         </Badge>
                       )}
                     </div>
 
                     <p className="text-[11px] text-muted-foreground leading-relaxed">
-                      {badge.description}
+                      {ui(badge.description)}
                     </p>
 
                     <div className="text-[10px] font-mono text-primary pt-1 border-t border-border/50">
-                      Certifying Authority: {badge.authority}
+                      {ui("Certifying Authority:")} {badge.authority}
                     </div>
                   </Card>
                 );

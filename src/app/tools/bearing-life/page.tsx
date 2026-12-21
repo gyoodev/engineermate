@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { CircleDot, ChevronsRight, Crown, Loader2 } from 'lucide-react';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
@@ -23,6 +23,7 @@ const formSchema = z.object({
 });
 
 export default function BearingLifePage() {
+  const ui = useUiText();
   const { t } = useTranslation('tools');
   const [l10LifeHours, setL10LifeHours] = useState<number | null>(null);
 
@@ -128,7 +129,7 @@ export default function BearingLifePage() {
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                             <SelectTrigger>
-                            <SelectValue placeholder="Select bearing type" />
+                            <SelectValue placeholder={ui("Select bearing type")} />
                             </SelectTrigger>
                         </FormControl>
                         <SelectContent>

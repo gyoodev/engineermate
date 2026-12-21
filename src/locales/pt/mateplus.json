@@ -1,5 +1,5 @@
 {
-    "title": "Ferramentas de Engenharia Mate+ Premium",
+    "title": "Ferramentas de engenharia premium Mate+",
     "description": "Suíte abrangente com 12 simuladores em tempo real, motores de diagnóstico por IA e calculadoras físicas de precisão.",
     "notSubscribedTitle": "Esta é uma Funcionalidade Premium Mate+",
     "notSubscribedDescription": "Esta ferramenta é exclusiva para subscritores Mate+.",
@@ -15,7 +15,8 @@
         "electrical": "Elétrica",
         "mechanical": "Mecânica",
         "fluid": "Fluidos e Hidráulica",
-        "kpi": "📊 KPI & Reliability"
+        "kpi": "📊 KPI e fiabilidade",
+        "workbench": "Área de trabalho"
     },
     "tools": {
         "hydraulics-flow": {
@@ -31,39 +32,39 @@
             "description": "Classificação automática de componentes através de fotos.",
             "toast": {
                 "noImage": {
-                    "title": "Image required",
-                    "description": "Upload an image first."
+                    "title": "Imagem necessária",
+                    "description": "Carregue primeiro uma imagem."
                 },
                 "error": {
-                    "title": "Recognition failed",
-                    "description": "Could not recognize this part."
+                    "title": "Falha no reconhecimento",
+                    "description": "Não foi possível reconhecer esta parte."
                 }
             },
             "premiumFeature": {
-                "title": "Mate+ feature",
-                "description": "Upgrade to use part recognition.",
-                "upgradeButton": "Upgrade to Mate+"
+                "title": "Caractere Mate+",
+                "description": "Atualize para utilizar o reconhecimento de peças.",
+                "upgradeButton": "Atualizar para Mate+"
             },
             "input": {
-                "imageLabel": "Part image",
-                "uploadInstruction": "Upload a clear image",
-                "descriptionLabel": "Additional description",
-                "descriptionPlaceholder": "Describe the part or symptoms",
-                "recognizingButton": "Recognizing...",
-                "recognizeButton": "Recognize part"
+                "imageLabel": "Imagem da peça",
+                "uploadInstruction": "Enviar uma imagem nítida",
+                "descriptionLabel": "Descrição adicional",
+                "descriptionPlaceholder": "Descreva a parte ou os sintomas",
+                "recognizingButton": "Reconhecendo...",
+                "recognizeButton": "Reconhecer parte"
             },
             "results": {
-                "title": "Recognition results",
-                "loading": "Analyzing image...",
-                "errorTitle": "No result",
-                "partName": "Part name",
-                "materials": "Materials",
-                "description": "Description",
-                "manufacturerUrl": "Manufacturer website",
-                "visitManufacturer": "Visit manufacturer",
-                "productUrl": "Product page",
-                "viewProductPage": "View product page",
-                "noResults": "No results found"
+                "title": "Resultados de reconhecimento",
+                "loading": "Analisar imagem...",
+                "errorTitle": "Sem resultados",
+                "partName": "Nome da peça",
+                "materials": "Materiais",
+                "description": "Descrição",
+                "manufacturerUrl": "Site do fabricante",
+                "visitManufacturer": "Visite o fabricante",
+                "productUrl": "Página do produto",
+                "viewProductPage": "Ver página do produto",
+                "noResults": "Nenhum resultado encontrado"
             }
         },
         "vibration-analysis": {
@@ -103,28 +104,80 @@
             "description": "Métricas de disponibilidade, desempenho e qualidade operacional."
         },
         "mttr-calculator": {
-            "title": "MTTR (Mean Time To Repair) Calculator",
-            "description": "Calculate average corrective maintenance and recovery duration per incident to evaluate maintainability and technician efficiency."
+            "title": "Calculadora MTTR (tempo médio de reparação)",
+            "description": "Calcule a duração média da manutenção corretiva e da recuperação por incidente para avaliar a capacidade de manutenção e a eficiência do técnico."
         },
         "mtbf-calculator": {
-            "title": "MTBF (Mean Time Between Failures) Calculator",
-            "description": "Evaluate mean operating uptime hours between breakdowns to benchmark machine reliability and availability."
+            "title": "Calculadora de MTBF (tempo médio entre avarias)",
+            "description": "Avalie as horas médias de tempo de atividade operacional entre avarias para avaliar a fiabilidade e a disponibilidade da máquina."
         },
         "malfunction-rate-calculator": {
-            "title": "Malfunction & Failure Rate (λ) Calculator",
-            "description": "Determine failure frequency (λ), FIT rates per billion hours, and annualized failure percentage (AFR %)."
+            "title": "Calculadora de avarias e taxa de avarias (λ)",
+            "description": "Determine a frequência de falhas (λ), as taxas de FIT por bilião de horas e a percentagem anualizada de falhas (AFR%)."
         },
         "reliability-mtbf-mttr": {
-            "title": "Industrial Reliability & RAMS Solver (MTBF / MTTR)",
-            "description": "Calculate MTBF, MTTR, MTTF, failure rate λ, inherent availability Ao, and exponential mission reliability curves R(t) per ISO 14224."
+            "title": "Industrial Reliability Solver e RAMS (MTBF/MTTR)",
+            "description": "Calcule MTBF, MTTR, MTTF, taxa de falha λ, disponibilidade inerente Ao e curvas de fiabilidade de missão exponencial R(t) de acordo com a ISO 14224."
         },
         "ai-copilot": {
-            "title": "AI engineering copilot",
-            "description": "Get engineering assistance and diagnostic guidance."
+            "title": "Copiloto de engenharia de IA",
+            "description": "Obtenha assistência de engenharia e orientação de diagnóstico."
         },
         "hydraulic-simulator": {
-            "title": "Hydraulic simulator",
-            "description": "Model hydraulic system performance."
+            "title": "Simulador hidráulico",
+            "description": "Modelo de desempenho do sistema hidráulico."
+        },
+        "harmonic-distortion": {
+            "title": "Distorção harmônica total IEEE 519 (THD)",
+            "description": "Calcule a distorção harmónica de tensão e corrente (THD-V / THD-I) a partir de espectros harmónicos individuais."
+        },
+        "cable-thermal-derating": {
+            "title": "Matriz de derating térmico IEC 60364",
+            "description": "Simule a redução da ampacidade do cabo com base no calor ambiente, no agrupamento da pista e na resistividade térmica do solo."
+        },
+        "belt-pulley-speed": {
+            "title": "Velocidade de transmissão da polia e da correia",
+            "description": "Resolva as RPM acionadas, a distância centro a centro, a velocidade da linha de passo e a taxa de multiplicação do binário."
+        },
+        "pump-flow": {
+            "title": "Curvas de funcionamento da bomba centrífuga",
+            "description": "Analise as curvas de desempenho da bomba, a potência hidráulica (kW/HP) e a carga dinâmica total (TDH)."
+        },
+        "thermal-expansion": {
+            "title": "Alongamento Linear Térmico e Folga",
+            "description": "Calcule os requisitos de crescimento do eixo e do circuito de expansão em diferentes gradientes de temperatura industrial."
+        },
+        "ai-maintenance-report": {
+            "title": "Gerador de relatórios de manutenção de IA",
+            "description": "Crie relatórios de manutenção profissionais a partir de sintomas de campo, medições e fotos de equipamentos."
+        },
+        "machine-health-score": {
+            "title": "Painel de pontuação da integridade da máquina",
+            "description": "Combine vibração, temperatura, tempo de execução e histórico de falhas numa pontuação transparente de integridade de ativos."
+        },
+        "sensor-anomaly-detector": {
+            "title": "Detetor de tendências e anomalias do sensor",
+            "description": "Carregue a telemetria CSV para picos de superfície, tendências e leituras anormais de sensores."
+        },
+        "spare-parts-optimizer": {
+            "title": "Ferramenta de otimização de peças de substituição",
+            "description": "Calcule o stock de segurança, os pontos de reabastecimento, os buffers de criticidade e o valor do stock."
+        },
+        "plc-modbus-diagnostics": {
+            "title": "Assistente de diagnóstico de PLC/Modbus",
+            "description": "Analise os códigos de alarme, registe instantâneos e estados de E/S com uma sequência de resolução de problemas guiada."
+        },
+        "electrical-fault-analyzer": {
+            "title": "Analisador de falhas elétricas e de curto-circuito",
+            "description": "Estime a corrente de defeito prospetiva trifásica e verifique a capacidade de interrupção do disjuntor."
+        },
+        "pump-system-optimizer": {
+            "title": "Otimizador de curvas do sistema de bombas",
+            "description": "Compare a solicitação da altura manométrica do sistema com a altura manométrica da bomba e estime o ponto de funcionamento."
+        },
+        "maintenance-sop-builder": {
+            "title": "Gerador digital de SOP de manutenção",
+            "description": "Crie procedimentos de manutenção estruturados com controlos de segurança, etapas e exportação pronta para impressão."
         }
     },
     "premiumFeature": {

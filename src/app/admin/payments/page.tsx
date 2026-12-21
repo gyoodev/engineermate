@@ -31,7 +31,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -49,6 +49,7 @@ const paymentSchema = z.object({
 });
 
 function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
+  const ui = useUiText();
   const [loading, setLoading] = useState(false);
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -80,16 +81,16 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
         createdDate: serverTimestamp(),
       });
       toast({
-        title: 'Payment Recorded',
-        description: 'Successfully added new payment entry to the database.',
+        title: ui("Payment Recorded"),
+        description: ui("Successfully added new payment entry to the database."),
       });
       onFormSubmit();
       form.reset();
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: error.message || 'Failed to record manual payment.',
+        title: ui("Error"),
+        description: error.message || ui("Failed to record manual payment."),
       });
     } finally {
       setLoading(false);
@@ -104,9 +105,9 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
           name="userId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>User ID (UID)</FormLabel>
+              <FormLabel>{ui("User ID (UID)")}</FormLabel>
               <FormControl>
-                <Input placeholder="User UID in Firestore" {...field} />
+                <Input placeholder={ui("User UID in Firestore")} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -117,7 +118,7 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Customer Email (Optional)</FormLabel>
+              <FormLabel>{ui("Customer Email (Optional)")}</FormLabel>
               <FormControl>
                 <Input placeholder="customer@example.com" {...field} />
               </FormControl>
@@ -131,7 +132,7 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
             name="amount"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Amount (€/USD)</FormLabel>
+                <FormLabel>{ui("Amount (€/USD)")}</FormLabel>
                 <FormControl>
                   <Input type="number" step="0.01" placeholder="9.99" {...field} />
                 </FormControl>
@@ -144,7 +145,7 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
             name="currency"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Currency</FormLabel>
+                <FormLabel>{ui("Currency")}</FormLabel>
                 <FormControl>
                   <Input placeholder="eur" {...field} />
                 </FormControl>
@@ -160,7 +161,7 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
             name="status"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Status</FormLabel>
+                <FormLabel>{ui("Status")}</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
@@ -168,9 +169,9 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="succeeded">Succeeded</SelectItem>
-                    <SelectItem value="pending">Pending</SelectItem>
-                    <SelectItem value="failed">Failed</SelectItem>
+                    <SelectItem value="succeeded">{ui("Succeeded")}</SelectItem>
+                    <SelectItem value="pending">{ui("Pending")}</SelectItem>
+                    <SelectItem value="failed">{ui("Failed")}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -182,7 +183,7 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
             name="gateway"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Gateway</FormLabel>
+                <FormLabel>{ui("Gateway")}</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
@@ -191,8 +192,8 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
                   </FormControl>
                   <SelectContent>
                     <SelectItem value="paypal">PayPal</SelectItem>
-                    <SelectItem value="manual">Manual Admin Entry</SelectItem>
-                    <SelectItem value="bank_transfer">Bank Transfer</SelectItem>
+                    <SelectItem value="manual">{ui("Manual Admin Entry")}</SelectItem>
+                    <SelectItem value="bank_transfer">{ui("Bank Transfer")}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -202,7 +203,7 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
         </div>
 
         <Button type="submit" disabled={loading} className="w-full font-semibold">
-          {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : 'Record Payment'}
+          {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : ui("Record Payment")}
         </Button>
       </form>
     </Form>
@@ -246,6 +247,7 @@ const UserCell = memo(({ userId, fallbackEmail }: { userId: string; fallbackEmai
 UserCell.displayName = 'UserCell';
 
 export default function AdminPaymentsPage() {
+  const ui = useUiText();
   const { t } = useTranslation('admin');
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
@@ -320,8 +322,8 @@ export default function AdminPaymentsPage() {
           <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
             <Shield className="h-12 w-12 text-destructive" />
           </div>
-          <CardTitle className="pt-4 text-xl">Permission Denied</CardTitle>
-          <CardDescription>You need administrator permissions to view payment ledger.</CardDescription>
+          <CardTitle className="pt-4 text-xl">{ui("Permission Denied")}</CardTitle>
+          <CardDescription>{ui("You need administrator permissions to view payment ledger.")}</CardDescription>
         </CardHeader>
       </Card>
     );
@@ -334,7 +336,7 @@ export default function AdminPaymentsPage() {
         <Card className="glass-card card-top-accent">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              Total Volume Processed
+              {ui("Total Volume Processed")}
             </CardTitle>
             <div className="p-2 rounded-lg bg-primary/10 text-primary">
               <DollarSign className="w-4 h-4" />
@@ -345,7 +347,7 @@ export default function AdminPaymentsPage() {
               €{summaryStats.totalVolume.toFixed(2)}
             </div>
             <p className="text-[11px] text-muted-foreground mt-0.5">
-              Across all succeeded transactions
+              {ui("Across all succeeded transactions")}
             </p>
           </CardContent>
         </Card>
@@ -353,7 +355,7 @@ export default function AdminPaymentsPage() {
         <Card className="glass-card card-top-accent">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              Succeeded Transactions
+              {ui("Succeeded Transactions")}
             </CardTitle>
             <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
               <CheckCircle2 className="w-4 h-4" />
@@ -364,7 +366,7 @@ export default function AdminPaymentsPage() {
               {summaryStats.succeededCount}
             </div>
             <p className="text-[11px] text-muted-foreground mt-0.5">
-              100% atomic ledger capture
+              {ui("100% atomic ledger capture")}
             </p>
           </CardContent>
         </Card>
@@ -372,7 +374,7 @@ export default function AdminPaymentsPage() {
         <Card className="glass-card card-top-accent">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              PayPal Integrations
+              {ui("PayPal Integrations")}
             </CardTitle>
             <div className="p-2 rounded-lg bg-role-mateplus/10 text-role-mateplus">
               <CreditCard className="w-4 h-4" />
@@ -383,7 +385,7 @@ export default function AdminPaymentsPage() {
               {summaryStats.paypalCount}
             </div>
             <p className="text-[11px] text-muted-foreground mt-0.5">
-              Automated webhook &amp; capture calls
+              {ui("Automated webhook & capture calls")}
             </p>
           </CardContent>
         </Card>
@@ -395,10 +397,10 @@ export default function AdminPaymentsPage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <CardTitle className="text-xl flex items-center gap-2">
-                <CreditCard className="w-5 h-5 text-primary" /> Payments Ledger
+                <CreditCard className="w-5 h-5 text-primary" /> {ui("Payments Ledger")}
               </CardTitle>
               <CardDescription className="text-xs">
-                Real-time record of all PayPal order captures and manual Mate+ subscription activations.
+                {ui("Real-time record of all PayPal order captures and manual Mate+ subscription activations.")}
               </CardDescription>
             </div>
 
@@ -406,7 +408,7 @@ export default function AdminPaymentsPage() {
               <div className="relative flex-1 sm:w-56">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <Input
-                  placeholder="Search ID, email, UID..."
+                  placeholder={ui("Search ID, email, UID...")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pl-9 h-9 text-xs rounded-full bg-card/60 w-full"
@@ -416,27 +418,27 @@ export default function AdminPaymentsPage() {
               <div className="flex items-center gap-2">
                 <Select value={statusFilter} onValueChange={setStatusFilter}>
                   <SelectTrigger className="h-9 text-xs flex-1 sm:w-28 rounded-full">
-                    <SelectValue placeholder="Status" />
+                    <SelectValue placeholder={ui("Status")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All Status</SelectItem>
-                    <SelectItem value="succeeded">Succeeded</SelectItem>
-                    <SelectItem value="pending">Pending</SelectItem>
-                    <SelectItem value="failed">Failed</SelectItem>
+                    <SelectItem value="all">{ui("All Status")}</SelectItem>
+                    <SelectItem value="succeeded">{ui("Succeeded")}</SelectItem>
+                    <SelectItem value="pending">{ui("Pending")}</SelectItem>
+                    <SelectItem value="failed">{ui("Failed")}</SelectItem>
                   </SelectContent>
                 </Select>
 
                 <Dialog open={openNewPayment} onOpenChange={setOpenNewPayment}>
                   <DialogTrigger asChild>
                     <Button size="sm" className="h-9 text-xs font-medium gap-1.5 shadow-sm whitespace-nowrap">
-                      <PlusCircle className="w-3.5 h-3.5" /> Record Payment
+                      <PlusCircle className="w-3.5 h-3.5" /> {ui("Record Payment")}
                     </Button>
                   </DialogTrigger>
                   <DialogContent>
                     <DialogHeader>
-                      <DialogTitle>Record Manual Payment</DialogTitle>
+                      <DialogTitle>{ui("Record Manual Payment")}</DialogTitle>
                       <DialogDescription>
-                        Manually record a payment entry into the Firestore payments collection.
+                        {ui("Manually record a payment entry into the Firestore payments collection.")}
                       </DialogDescription>
                     </DialogHeader>
                     <NewPaymentForm onFormSubmit={() => setOpenNewPayment(false)} />
@@ -451,7 +453,7 @@ export default function AdminPaymentsPage() {
           {error && (
             <Alert variant="destructive" className="mb-4">
               <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Error Loading Payments</AlertTitle>
+              <AlertTitle>{ui("Error Loading Payments")}</AlertTitle>
               <AlertDescription>{error.message}</AlertDescription>
             </Alert>
           )}
@@ -488,14 +490,14 @@ export default function AdminPaymentsPage() {
                       <span className="text-[11px] text-muted-foreground capitalize">{p.gateway || 'paypal'}</span>
                     </div>
                     <span className="text-[10px] text-muted-foreground">
-                      {p.createdDate ? new Date(p.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}
+                      {p.createdDate ? new Date(p.createdDate.seconds * 1000).toLocaleDateString() : ui("Just now")}
                     </span>
                   </div>
                   <p className="text-[10px] font-mono text-muted-foreground truncate">ID: {p.id}</p>
                 </div>
               ))
             ) : (
-              <p className="text-center py-8 text-xs text-muted-foreground">No payment records found.</p>
+              <p className="text-center py-8 text-xs text-muted-foreground">{ui("No payment records found.")}</p>
             )}
           </div>
 
@@ -504,12 +506,12 @@ export default function AdminPaymentsPage() {
             <Table className="w-full min-w-[680px]">
               <TableHeader>
                 <TableRow className="text-xs">
-                  <TableHead>Customer / User</TableHead>
-                  <TableHead>Amount</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Gateway</TableHead>
-                  <TableHead>Capture ID</TableHead>
-                  <TableHead>Date</TableHead>
+                  <TableHead>{ui("Customer / User")}</TableHead>
+                  <TableHead>{ui("Amount")}</TableHead>
+                  <TableHead>{ui("Status")}</TableHead>
+                  <TableHead>{ui("Gateway")}</TableHead>
+                  <TableHead>{ui("Capture ID")}</TableHead>
+                  <TableHead>{ui("Date")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody className="text-xs">
@@ -551,14 +553,14 @@ export default function AdminPaymentsPage() {
                       <TableCell className="font-body text-muted-foreground">
                         {p.createdDate
                           ? new Date(p.createdDate.seconds * 1000).toLocaleDateString()
-                          : 'Just now'}
+                          : ui("Just now")}
                       </TableCell>
                     </TableRow>
                   ))
                 ) : (
                   <TableRow>
                     <TableCell colSpan={6} className="h-24 text-center text-muted-foreground font-body">
-                      No payment records found.
+                      {ui("No payment records found.")}
                     </TableCell>
                   </TableRow>
                 )}

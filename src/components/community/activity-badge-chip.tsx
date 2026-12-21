@@ -1,5 +1,6 @@
 'use client';
 
+import { useUiText } from '@/hooks/use-translation';
 import React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -16,6 +17,7 @@ export function ActivityBadgeChip({
   size?: 'xs' | 'sm' | 'md';
   className?: string;
 }) {
+  const ui = useUiText();
   const badge = ACTIVITY_BADGES.find((b) => b.id === badgeId);
   if (!badge) return null;
 
@@ -41,22 +43,22 @@ export function ActivityBadgeChip({
             )}
           >
             <Icon className={cn('w-2.5 h-2.5', badge.colorClass)} />
-            <span>{badge.name}</span>
+            <span>{ui(badge.name)}</span>
           </Badge>
         </TooltipTrigger>
         <TooltipContent side="top" className="max-w-xs text-xs p-3 space-y-1.5 shadow-xl border border-border">
           <div className="flex items-center gap-1.5 font-bold text-foreground">
             <Icon className={cn('w-4 h-4', badge.colorClass)} />
-            <span>{badge.name}</span>
+            <span>{ui(badge.name)}</span>
             <Badge variant="outline" className="text-[9px] uppercase ml-auto">
               {badge.tier}
             </Badge>
           </div>
           <p className="text-[11px] text-muted-foreground leading-relaxed">
-            {badge.description}
+            {ui(badge.description)}
           </p>
           <div className="text-[10px] font-mono text-primary pt-1 border-t border-border/50">
-            Criteria: {badge.criteria}
+            {ui("Criteria:")} {ui(badge.criteria)}
           </div>
         </TooltipContent>
       </Tooltip>

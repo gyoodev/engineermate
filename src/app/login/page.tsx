@@ -39,16 +39,17 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/firebase';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import Link from 'next/link';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 
 export default function LoginPage() {
+  const ui = useUiText();
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const auth = useAuth();
   const router = useRouter();
   const { toast } = useToast();
-  const { t, lang, isLoading: isTranslationsLoading } = useTranslation('login');
-  const bg = lang === 'bg';
+  const { t, isLoading: isTranslationsLoading } = useTranslation('login');
+
 
   const formSchema = z.object({
     email: z.string().email({ message: t('emailInvalid') }),
@@ -64,7 +65,7 @@ export default function LoginPage() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    if(!auth){toast({title:'Sign-in unavailable. Firebase is not configured.',variant:'destructive'});return;}
+    if(!auth){toast({title:ui("Sign-in unavailable. Firebase is not configured."),variant:'destructive'});return;}
     setLoading(true);
     try {
       await signInWithEmailAndPassword(auth, values.email, values.password);
@@ -116,21 +117,19 @@ export default function LoginPage() {
           <div className="max-w-xl">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-400/25 bg-orange-400/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-orange-200">
               <Sparkles className="h-3.5 w-3.5" />
-              {bg ? 'Вашето инженерно работно пространство' : 'Your engineering workspace'}
+              {ui("Your engineering workspace")}
             </div>
             <h1 className="text-5xl font-bold leading-[1.05] tracking-tight xl:text-6xl">
-              {bg ? 'Върнете се към по-умната поддръжка.' : 'Get back to smarter maintenance.'}
+              {ui("Get back to smarter maintenance.")}
             </h1>
             <p className="mt-6 max-w-lg text-base leading-7 text-slate-300">
-              {bg
-                ? 'Калкулатори, диагностика и практически инструменти за решения на терен — на едно място.'
-                : 'Calculators, diagnostics and practical field tools for confident engineering decisions — all in one place.'}
+              {ui("Calculators, diagnostics and practical field tools for confident engineering decisions — all in one place.")}
             </p>
             <div className="mt-8 grid gap-3 sm:grid-cols-3">
               {[
-                bg ? 'Точни калкулации' : 'Precise calculations',
-                bg ? 'AI диагностика' : 'AI diagnostics',
-                bg ? 'Общност от инженери' : 'Engineer community',
+                ui("Precise calculations"),
+                ui("AI diagnostics"),
+                ui("Engineer community"),
               ].map((item) => (
                 <div key={item} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur">
                   <CheckCircle2 className="mb-3 h-4 w-4 text-orange-400" />
@@ -141,7 +140,7 @@ export default function LoginPage() {
           </div>
 
           <p className="text-xs text-slate-500">
-            © {new Date().getFullYear()} EngineerMate · Built for engineers who keep systems moving.
+            © {new Date().getFullYear()} EngineerMate · {ui('Built for engineers who keep systems moving.')}
           </p>
         </section>
 
@@ -154,7 +153,7 @@ export default function LoginPage() {
                   <span className="font-bold">Engineer<span className="text-orange-400">Mate</span></span>
                 </Link>
                 <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
-                  Secure
+                  {ui("Secure")}
                 </span>
               </div>
               <div>
@@ -166,7 +165,7 @@ export default function LoginPage() {
               </div>
               <div className="flex items-center gap-2 text-xs text-slate-400">
                 <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                {bg ? 'Защитен вход с Firebase Authentication' : 'Protected with Firebase Authentication'}
+                {ui("Protected with Firebase Authentication")}
               </div>
             </CardHeader>
             <CardContent>
@@ -198,7 +197,7 @@ export default function LoginPage() {
                           <FormControl>
                             <Input className="h-12 border-white/10 bg-black/20 pr-12 text-white placeholder:text-slate-600" type={showPassword ? 'text' : 'password'} placeholder="••••••••" {...field} />
                           </FormControl>
-                          <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 h-9 w-9 -translate-y-1/2 text-slate-400 hover:bg-white/10 hover:text-white" onClick={() => setShowPassword(prev => !prev)} aria-label={showPassword ? 'Hide password' : 'Show password'}>
+                          <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 h-9 w-9 -translate-y-1/2 text-slate-400 hover:bg-white/10 hover:text-white" onClick={() => setShowPassword(prev => !prev)} aria-label={showPassword ? ui("Hide password") : ui("Show password")}>
                             {showPassword ? <EyeOff /> : <Eye />}
                           </Button>
                         </div>

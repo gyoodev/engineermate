@@ -2,6 +2,8 @@
 
 This is an all-in-one web application designed for electrical and maintenance engineers, built with Next.js and Firebase in Firebase Studio.
 
+See [project.scheme](./project.scheme) for the page, function, API and data flow diagrams. Open it in a Markdown preview with Mermaid enabled.
+
 ## Features
 
 ### Standard Features (Free)

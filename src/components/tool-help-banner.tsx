@@ -12,7 +12,7 @@ import {
   ChevronUp,
   Sparkles
 } from 'lucide-react';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 
 export interface ToolHelpBannerProps {
   toolKey?: string;
@@ -37,12 +37,13 @@ export function ToolHelpBanner({
   tips,
   defaultOpen = true,
 }: ToolHelpBannerProps) {
+  const ui = useUiText();
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const { t } = useTranslation('tools');
 
   // Localized UI Chrome Labels
-  const headerTitle = title || (toolKey && t(`toolHelp.tools.${toolKey}.title`)) || t('toolHelp.headerTitle') || 'How It Works & How to Use';
-  const defaultBadgeText = badge || (toolKey && t(`toolHelp.tools.${toolKey}.badge`)) || t('toolHelp.defaultBadge') || 'Engineering Guide';
+  const headerTitle = (toolKey && t(`toolHelp.tools.${toolKey}.title`)) || title || t('toolHelp.headerTitle') || 'How It Works & How to Use';
+  const defaultBadgeText = (toolKey && t(`toolHelp.tools.${toolKey}.badge`)) || badge || t('toolHelp.defaultBadge') || 'Engineering Guide';
   const howItWorksTitle = t('toolHelp.howItWorksTitle') || 'How It Works (Principles & Physics)';
   const howToUseTitle = t('toolHelp.howToUseTitle') || 'How to Use (Step-by-Step)';
   const formulaTitle = t('toolHelp.formulaTitle') || 'Governing Formula / Rule:';
@@ -92,7 +93,7 @@ export function ToolHelpBanner({
             e.stopPropagation();
             setIsOpen(!isOpen);
           }}
-          aria-label={isOpen ? "Collapse guide" : "Expand guide"}
+          aria-label={isOpen ? ui("Collapse guide") : ui("Expand guide")}
         >
           {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </Button>

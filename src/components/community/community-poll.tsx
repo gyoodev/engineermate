@@ -8,7 +8,7 @@ import { BarChart3, CheckCircle2, Loader2, Users } from 'lucide-react';
 import { useUser, useFirestore } from '@/firebase';
 import { doc, runTransaction } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 
 export interface PollData {
@@ -26,6 +26,7 @@ interface CommunityPollProps {
 }
 
 export function CommunityPoll({ threadId, poll, className }: CommunityPollProps) {
+  const ui = useUiText();
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -56,13 +57,13 @@ export function CommunityPoll({ threadId, poll, className }: CommunityPollProps)
     try {
       await runTransaction(firestore, async (transaction) => {
         const threadDoc = await transaction.get(threadRef);
-        if (!threadDoc.exists()) throw new Error('Thread not found');
+        if (!threadDoc.exists()) throw new Error(ui('Thread not found'));
 
         const currentPoll = threadDoc.data()?.poll || poll;
         const currentVoters = currentPoll.voters || {};
 
         if (currentVoters[user.uid] !== undefined) {
-          throw new Error('You have already voted on this poll.');
+          throw new Error(ui('You have already voted on this poll.'));
         }
 
         const newVoters = { ...currentVoters, [user.uid]: selectedOption };
@@ -88,8 +89,8 @@ export function CommunityPoll({ threadId, poll, className }: CommunityPollProps)
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Could Not Record Vote',
-        description: error.message || 'An error occurred while saving your vote.',
+        title: ui("Could Not Record Vote"),
+        description: error.message || ui("An error occurred while saving your vote."),
       });
     } finally {
       setIsSubmitting(false);

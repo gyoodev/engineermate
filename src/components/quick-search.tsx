@@ -1,4 +1,5 @@
 "use client";
+import { useUiText } from '@/hooks/use-translation';
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "./ui/dialog";
 import { Input } from "./ui/input";
@@ -19,10 +20,11 @@ const pages = [
   "subscription",
 ];
 const initial = [
-  ...pages.map((s) => [s, "/" + s]),
+  ...pages.map((s) => [s === "mateplus" ? "Mate+" : s[0].toUpperCase() + s.slice(1), "/" + s]),
   ...pageTools.map(({ title, href }) => [title, href]),
 ];
 export function QuickSearch() {
+  const ui = useUiText();
   const { enabled, planFor } = useToolAvailability();
   const [links, setLinks] = useState(initial);
   const [open, toggle] = useState(false),
@@ -59,28 +61,25 @@ export function QuickSearch() {
       delete document.documentElement.dataset.searchReady;
     };
   }, []);
+  const matches = links.filter(([s, url]) => enabled(url) &&
+    `${s} ${ui(s)} ${url}`.replaceAll("-", " ").toLowerCase().includes(filter.toLowerCase().trim()),
+  );
   return (
     <Dialog open={open} onOpenChange={toggle}>
       <DialogContent
         aria-describedby={undefined}
         className="w-[94vw] rounded-2xl"
       >
-        <DialogTitle>Search EngineerMate</DialogTitle>
+        <DialogTitle>{ui("Search EngineerMate")}</DialogTitle>
         <Input
           autoFocus
           value={filter}
-          placeholder="Search pages and tools"
+          placeholder={ui("Search pages and tools")}
           onChange={(e) => set(e.target.value)}
         />
-        <div className="max-h-[55vh] overflow-auto empty:before:content-['No_matches']">
-          {links
-            .filter(([s, url]) => enabled(url) &&
-              `${s} ${url}`
-                .replaceAll("-", " ")
-                .toLowerCase()
-                .includes(filter.toLowerCase().trim()),
-            )
-            .map(([s, url]) => (
+        <div className="max-h-[55vh] overflow-auto">
+          {!matches.length && <p>{ui("No matches")}</p>}
+          {matches.map(([s, url]) => (
               <button
                 className="block w-full text-left capitalize p-3 hover:bg-muted"
                 key={url}
@@ -90,7 +89,7 @@ export function QuickSearch() {
                   else router.push(url);
                 }}
               >
-                {s.replaceAll("-", " ")}
+                {ui(s)}
                 {planFor(url) === 'mate+' && <span className="ml-2 text-xs text-primary">Mate+</span>}
               </button>
             ))}

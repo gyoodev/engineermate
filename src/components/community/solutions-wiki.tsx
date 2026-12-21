@@ -18,7 +18,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import Link from 'next/link';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 
 export interface SolvedThreadItem {
@@ -36,6 +36,7 @@ export interface SolvedThreadItem {
 }
 
 export function SolvedSolutionsWiki({ threads }: { threads: any[] }) {
+  const ui = useUiText();
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const { t } = useTranslation('community');
@@ -168,7 +169,7 @@ export function SolvedSolutionsWiki({ threads }: { threads: any[] }) {
 
               <CardFooter className="pt-2 pb-3 border-t border-border/40 text-xs text-muted-foreground flex justify-between items-center">
                 <span className="text-[11px] font-mono">
-                  {solution.createdDate ? new Date(solution.createdDate.seconds * 1000).toLocaleDateString() : 'Verified'}
+                  {solution.createdDate ? new Date(solution.createdDate.seconds * 1000).toLocaleDateString() : ui("Verified")}
                 </span>
                 <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 text-xs group-hover:translate-x-0.5 transition-transform">
                   {t('wiki.viewSolution') || 'View Verified Fix'} <ArrowRight className="w-3.5 h-3.5" />
@@ -187,8 +188,8 @@ export function SolvedSolutionsWiki({ threads }: { threads: any[] }) {
           </CardTitle>
           <CardDescription className="text-xs mt-1 max-w-sm mx-auto">
             {searchQuery
-              ? 'Try searching with a generic term or checking the main forum feed.'
-              : 'Be the first to solve an open discussion in this category!'}
+              ? ui("Try searching with a generic term or checking the main forum feed.")
+              : ui("Be the first to solve an open discussion in this category!")}
           </CardDescription>
         </Card>
       )}

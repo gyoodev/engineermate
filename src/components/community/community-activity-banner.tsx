@@ -1,5 +1,6 @@
 'use client';
 
+import { useUiText } from '@/hooks/use-translation';
 import React, { useMemo, useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -44,6 +45,7 @@ export function CommunityActivityBanner({
   solvedCount?: number;
   className?: string;
 }) {
+  const ui = useUiText();
   const firestore = useFirestore();
 
   // Fetch recent active community members
@@ -92,11 +94,11 @@ export function CommunityActivityBanner({
     if (!rawUsers || rawUsers.length === 0) {
       // Fallback demo active engineers if db has few users
       return [
-        { id: 'u1', name: 'Alexandros M.', roleId: 'mate+', title: 'Lead Reliability Engineer', company: 'Slurry Plant 01' },
-        { id: 'u2', name: 'Stefan K.', roleId: 'moderator', title: 'Automation Specialist', company: 'AutoWorks' },
-        { id: 'u3', name: 'Elena R.', roleId: 'user', title: 'Vibration Analyst', company: 'Energy Dynamics' },
-        { id: 'u4', name: 'David W.', roleId: 'mate+', title: 'Master Electrician', company: 'Power Systems' },
-        { id: 'u5', name: 'Dimitar P.', roleId: 'user', title: 'Maintenance Tech', company: 'Balkan Tech' },
+        { id: 'u1', name: 'Alexandros M.', roleId: 'mate+', title: ui("Lead Reliability Engineer"), company: 'Slurry Plant 01' },
+        { id: 'u2', name: 'Stefan K.', roleId: 'moderator', title: ui("Automation Specialist"), company: 'AutoWorks' },
+        { id: 'u3', name: 'Elena R.', roleId: 'user', title: ui("Vibration Analyst"), company: 'Energy Dynamics' },
+        { id: 'u4', name: 'David W.', roleId: 'mate+', title: ui("Master Electrician"), company: 'Power Systems' },
+        { id: 'u5', name: 'Dimitar P.', roleId: 'user', title: ui("Maintenance Tech"), company: 'Balkan Tech' },
       ];
     }
 
@@ -123,7 +125,7 @@ export function CommunityActivityBanner({
           </div>
           <div>
             <h3 className="font-bold text-xs sm:text-sm text-foreground flex items-center gap-2">
-              <span>Community Live Presence &amp; Engineering Activity</span>
+              <span>{ui("Community Live Presence & Engineering Activity")}</span>
             </h3>
           </div>
         </div>
@@ -132,17 +134,17 @@ export function CommunityActivityBanner({
         <div className="flex items-center gap-2 sm:gap-3 text-xs flex-wrap">
           <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[11px] gap-1.5 font-semibold py-1">
             <Radio className="w-3 h-3 text-emerald-500 animate-pulse" />
-            <span>{onlinePresence.activeMembers} Members Online</span>
+            <span>{onlinePresence.activeMembers} {ui("Members Online")}</span>
           </Badge>
 
           <Badge variant="outline" className="bg-muted/60 text-muted-foreground text-[11px] gap-1.5 py-1">
             <Eye className="w-3 h-3 text-primary" />
-            <span>{onlinePresence.activeGuests} Guests Browsing</span>
+            <span>{onlinePresence.activeGuests} {ui("Guests Browsing")}</span>
           </Badge>
 
           <Badge variant="outline" className="bg-muted/60 text-muted-foreground text-[11px] gap-1.5 py-1 hidden md:inline-flex">
             <TrendingUp className="w-3 h-3 text-amber-500" />
-            <span>24h Peak: {onlinePresence.peakToday} Active</span>
+            <span>{ui("24h Peak:")} {onlinePresence.peakToday} {ui("Active")}</span>
           </Badge>
         </div>
       </div>
@@ -152,10 +154,10 @@ export function CommunityActivityBanner({
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <Users className="w-3.5 h-3.5 text-primary" /> Recently Active Engineers
+              <Users className="w-3.5 h-3.5 text-primary" /> {ui("Recently Active Engineers")}
             </span>
             <span className="text-[10px] text-muted-foreground font-mono">
-              Click any engineer to view portfolio
+              {ui("Click any engineer to view portfolio")}
             </span>
           </div>
 
@@ -191,7 +193,7 @@ export function CommunityActivityBanner({
                       {isMod && <ShieldCheck className="w-3 h-3 text-primary flex-shrink-0" />}
                     </div>
                     <p className="text-[10px] text-muted-foreground truncate leading-none">
-                      {member.title || 'Engineer'}
+                      {member.title || ui('Engineer')}
                     </p>
                   </div>
                 </Link>
@@ -206,24 +208,24 @@ export function CommunityActivityBanner({
           <div className="md:col-span-5 grid grid-cols-2 gap-2 text-xs">
             <div className="p-3 rounded-xl bg-card/60 border space-y-1">
               <span className="text-[10px] font-bold uppercase text-muted-foreground block">
-                Total Discussions
+                {ui("Total Discussions")}
               </span>
               <div className="text-base sm:text-lg font-bold text-foreground flex items-center gap-1.5">
                 <MessageSquare className="w-4 h-4 text-primary" />
                 <span>{threadsCount.toLocaleString()}</span>
               </div>
-              <span className="text-[10px] text-muted-foreground">engineering cases</span>
+              <span className="text-[10px] text-muted-foreground">{ui("engineering cases")}</span>
             </div>
 
             <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
               <span className="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400 block">
-                Verified Solutions
+                {ui("Verified Solutions")}
               </span>
               <div className="text-base sm:text-lg font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{solvedCount.toLocaleString()}</span>
               </div>
-              <span className="text-[10px] text-muted-foreground">resolved problems</span>
+              <span className="text-[10px] text-muted-foreground">{ui("resolved problems")}</span>
             </div>
           </div>
 
@@ -231,11 +233,11 @@ export function CommunityActivityBanner({
           <div className="md:col-span-7 flex flex-col justify-center p-3 rounded-xl bg-muted/30 border space-y-1.5 text-xs">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold uppercase tracking-wider text-primary flex items-center gap-1">
-                <Zap className="w-3.5 h-3.5" /> Latest Activity Pulse
+                <Zap className="w-3.5 h-3.5" /> {ui("Latest Activity Pulse")}
               </span>
               {latestThread && (
                 <span className="text-[10px] text-muted-foreground">
-                  {latestThread.createdDate ? new Date(latestThread.createdDate.seconds * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Live'}
+                  {latestThread.createdDate ? new Date(latestThread.createdDate.seconds * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ui("Live")}
                 </span>
               )}
             </div>
@@ -259,7 +261,7 @@ export function CommunityActivityBanner({
               </Link>
             ) : (
               <p className="text-muted-foreground text-[11px]">
-                No recent discussion activity. Be the first to start a topic today!
+                {ui("No recent discussion activity. Be the first to start a topic today!")}
               </p>
             )}
           </div>

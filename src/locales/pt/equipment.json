@@ -77,7 +77,7 @@
             }
         },
         "scanner": {
-            "title": "Scanner",
+            "title": "Leitor",
             "liveScanTab": "Câmara em Direto",
             "uploadTab": "Carregar Imagem",
             "requestingPermission": "A pedir permissão da câmara...",

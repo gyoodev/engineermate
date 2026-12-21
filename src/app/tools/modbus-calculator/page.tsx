@@ -1,5 +1,6 @@
 'use client';
 
+import { useUiText } from '@/hooks/use-translation';
 import React, { useState, useMemo } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -99,6 +100,7 @@ function decode32BitRegisters(reg1: number, reg2: number) {
 }
 
 export default function ModbusCalculatorPage() {
+  const ui = useUiText();
   const { toast } = useToast();
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -122,7 +124,7 @@ export default function ModbusCalculatorPage() {
   const copyToClipboard = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
     setCopiedKey(key);
-    toast({ title: 'Copied to Clipboard', description: text });
+    toast({ title: ui("Copied to Clipboard"), description: text });
     setTimeout(() => setCopiedKey(null), 2000);
   };
 
@@ -253,14 +255,14 @@ export default function ModbusCalculatorPage() {
       <PageHeader>
         <div className="flex items-center gap-2 mb-1">
           <Badge className="bg-teal-500/15 text-teal-600 dark:text-teal-400 border-teal-500/30 text-xs font-semibold px-2.5 py-0.5">
-            <Network className="w-3.5 h-3.5 mr-1 inline" /> Industrial Communications
+            <Network className="w-3.5 h-3.5 mr-1 inline" /> {ui("Industrial Communications")}
           </Badge>
         </div>
         <PageHeaderTitle className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
-          <Radio className="w-7 h-7 text-primary" /> Modbus RTU / TCP Frame &amp; CRC-16 Inspector
+          <Radio className="w-7 h-7 text-primary" /> {ui("Modbus RTU / TCP Frame & CRC-16 Inspector")}
         </PageHeaderTitle>
         <PageHeaderDescription className="text-xs sm:text-sm text-muted-foreground">
-          Dissect request frames, compute Modbus CRC-16 checksums, translate 0-based wire offsets to 1-based PLC registers, and decode 32-bit IEEE-754 Floats.
+          {ui("Dissect request frames, compute Modbus CRC-16 checksums, translate 0-based wire offsets to 1-based PLC registers, and decode 32-bit IEEE-754 Floats.")}
         </PageHeaderDescription>
       </PageHeader>
 
@@ -285,16 +287,16 @@ export default function ModbusCalculatorPage() {
       <Tabs defaultValue="builder" className="w-full space-y-6">
         <TabsList className="grid grid-cols-2 md:grid-cols-4 w-full h-auto p-1 glass-card gap-1">
           <TabsTrigger value="builder" className="text-xs py-2 gap-1.5">
-            <Cpu className="w-3.5 h-3.5" /> Frame Builder
+            <Cpu className="w-3.5 h-3.5" /> {ui("Frame Builder")}
           </TabsTrigger>
           <TabsTrigger value="crc" className="text-xs py-2 gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5" /> CRC-16 Checksum
+            <ShieldCheck className="w-3.5 h-3.5" /> {ui("CRC-16 Checksum")}
           </TabsTrigger>
           <TabsTrigger value="addressing" className="text-xs py-2 gap-1.5">
-            <ArrowRightLeft className="w-3.5 h-3.5" /> Register Addressing
+            <ArrowRightLeft className="w-3.5 h-3.5" /> {ui("Register Addressing")}
           </TabsTrigger>
           <TabsTrigger value="decoder" className="text-xs py-2 gap-1.5">
-            <Binary className="w-3.5 h-3.5" /> 32-Bit Float Decoder
+            <Binary className="w-3.5 h-3.5" /> {ui("32-Bit Float Decoder")}
           </TabsTrigger>
         </TabsList>
 
@@ -304,16 +306,16 @@ export default function ModbusCalculatorPage() {
             <Card className="lg:col-span-6 glass-card">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Cpu className="w-4 h-4 text-primary" /> Request Frame Parameters
+                  <Cpu className="w-4 h-4 text-primary" /> {ui("Request Frame Parameters")}
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  Configure Modbus slave node and target register parameters.
+                  {ui("Configure Modbus slave node and target register parameters.")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
-                    <Label className="text-xs">Slave / Unit ID (1 - 247)</Label>
+                    <Label className="text-xs">{ui("Slave / Unit ID (1 - 247)")}</Label>
                     <Input
                       type="number"
                       min={1}
@@ -324,7 +326,7 @@ export default function ModbusCalculatorPage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-xs">TCP Transaction ID</Label>
+                    <Label className="text-xs">{ui("TCP Transaction ID")}</Label>
                     <Input
                       type="number"
                       min={1}
@@ -337,26 +339,26 @@ export default function ModbusCalculatorPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Function Code (FC)</Label>
+                  <Label className="text-xs">{ui("Function Code (FC)")}</Label>
                   <Select value={funcCode} onValueChange={setFuncCode}>
                     <SelectTrigger className="text-xs font-mono">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent className="text-xs font-mono">
-                      <SelectItem value="01">0x01 - Read Coils (0x / Boolean)</SelectItem>
-                      <SelectItem value="02">0x02 - Read Discrete Inputs (1x / Digital In)</SelectItem>
-                      <SelectItem value="03">0x03 - Read Holding Registers (4x / Word)</SelectItem>
-                      <SelectItem value="04">0x04 - Read Input Registers (3x / Analog In)</SelectItem>
-                      <SelectItem value="05">0x05 - Write Single Coil (0x)</SelectItem>
-                      <SelectItem value="06">0x06 - Write Single Holding Register (4x)</SelectItem>
-                      <SelectItem value="10">0x10 (16) - Write Multiple Registers (4x)</SelectItem>
+                      <SelectItem value="01">{ui("0x01 - Read Coils (0x / Boolean)")}</SelectItem>
+                      <SelectItem value="02">{ui("0x02 - Read Discrete Inputs (1x / Digital In)")}</SelectItem>
+                      <SelectItem value="03">{ui("0x03 - Read Holding Registers (4x / Word)")}</SelectItem>
+                      <SelectItem value="04">{ui("0x04 - Read Input Registers (3x / Analog In)")}</SelectItem>
+                      <SelectItem value="05">{ui("0x05 - Write Single Coil (0x)")}</SelectItem>
+                      <SelectItem value="06">{ui("0x06 - Write Single Holding Register (4x)")}</SelectItem>
+                      <SelectItem value="10">{ui("0x10 (16) - Write Multiple Registers (4x)")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
-                    <Label className="text-xs">0-Based Start Address (Dec)</Label>
+                    <Label className="text-xs">{ui("0-Based Start Address (Dec)")}</Label>
                     <Input
                       type="number"
                       min={0}
@@ -366,11 +368,11 @@ export default function ModbusCalculatorPage() {
                       className="font-mono text-xs"
                     />
                     <p className="text-[10px] text-muted-foreground">
-                      Hex: 0x{((parseInt(startAddress, 10) || 0)).toString(16).padStart(4, '0').toUpperCase()}
+                      {ui("Hex: 0x")}{((parseInt(startAddress, 10) || 0)).toString(16).padStart(4, '0').toUpperCase()}
                     </p>
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-xs">Quantity / Value to Write</Label>
+                    <Label className="text-xs">{ui("Quantity / Value to Write")}</Label>
                     <Input
                       type="number"
                       min={1}
@@ -380,7 +382,7 @@ export default function ModbusCalculatorPage() {
                       className="font-mono text-xs"
                     />
                     <p className="text-[10px] text-muted-foreground">
-                      Hex: 0x{((parseInt(quantityOrValue, 10) || 0)).toString(16).padStart(4, '0').toUpperCase()}
+                      {ui("Hex: 0x")}{((parseInt(quantityOrValue, 10) || 0)).toString(16).padStart(4, '0').toUpperCase()}
                     </p>
                   </div>
                 </div>
@@ -390,10 +392,10 @@ export default function ModbusCalculatorPage() {
             <Card className="lg:col-span-6 glass-card card-top-accent">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-primary" /> Generated Packet Frames
+                  <Sparkles className="w-4 h-4 text-primary" /> {ui("Generated Packet Frames")}
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  Ready-to-transmit serial RS-485 byte stream and Ethernet TCP ADU.
+                  {ui("Ready-to-transmit serial RS-485 byte stream and Ethernet TCP ADU.")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -401,8 +403,8 @@ export default function ModbusCalculatorPage() {
                 <div className="p-3 rounded-xl border bg-muted/40 space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
-                      <Badge className="bg-primary/10 text-primary text-[10px]">Modbus RTU (Serial RS-485)</Badge>
-                      <span className="text-[10px] text-muted-foreground">with CRC-16 ({builtFrame.crc})</span>
+                      <Badge className="bg-primary/10 text-primary text-[10px]">{ui("Modbus RTU (Serial RS-485)")}</Badge>
+                      <span className="text-[10px] text-muted-foreground">{ui("with CRC-16 (")}{builtFrame.crc})</span>
                     </div>
                     <Button
                       variant="ghost"
@@ -411,7 +413,7 @@ export default function ModbusCalculatorPage() {
                       className="h-6 text-xs gap-1 px-2"
                     >
                       {copiedKey === 'rtu' ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
-                      <span className="text-[10px]">Copy</span>
+                      <span className="text-[10px]">{ui("Copy")}</span>
                     </Button>
                   </div>
                   <pre className="font-mono text-xs font-bold text-primary bg-background/80 p-2.5 rounded-lg overflow-x-auto tracking-widest">
@@ -423,7 +425,7 @@ export default function ModbusCalculatorPage() {
                 <div className="p-3 rounded-xl border bg-muted/40 space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
-                      <Badge className="bg-teal-500/10 text-teal-600 dark:text-teal-400 text-[10px]">Modbus TCP / IP (Port 502)</Badge>
+                      <Badge className="bg-teal-500/10 text-teal-600 dark:text-teal-400 text-[10px]">{ui("Modbus TCP / IP (Port 502)")}</Badge>
                       <span className="text-[10px] text-muted-foreground">MBAP Header + PDU</span>
                     </div>
                     <Button
@@ -433,7 +435,7 @@ export default function ModbusCalculatorPage() {
                       className="h-6 text-xs gap-1 px-2"
                     >
                       {copiedKey === 'tcp' ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
-                      <span className="text-[10px]">Copy</span>
+                      <span className="text-[10px]">{ui("Copy")}</span>
                     </Button>
                   </div>
                   <pre className="font-mono text-xs font-bold text-teal-600 dark:text-teal-400 bg-background/80 p-2.5 rounded-lg overflow-x-auto tracking-widest">
@@ -450,15 +452,15 @@ export default function ModbusCalculatorPage() {
           <Card className="glass-card">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-primary" /> Modbus CRC-16 Calculator
+                <ShieldCheck className="w-4 h-4 text-primary" /> {ui("Modbus CRC-16 Calculator")}
               </CardTitle>
               <CardDescription className="text-xs">
-                Enter or paste hex byte message to compute standard Modbus CRC-16 (Polynomial 0xA001).
+                {ui("Enter or paste hex byte message to compute standard Modbus CRC-16 (Polynomial 0xA001).")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-1.5">
-                <Label className="text-xs">Hex Bytes (Space or continuous format)</Label>
+                <Label className="text-xs">{ui("Hex Bytes (Space or continuous format)")}</Label>
                 <Input
                   value={hexInput}
                   onChange={(e) => setHexInput(e.target.value)}
@@ -470,15 +472,15 @@ export default function ModbusCalculatorPage() {
               {crcResult && (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                   <div className="p-3 rounded-xl border bg-muted/30 space-y-1">
-                    <span className="text-[10px] text-muted-foreground">Payload Size</span>
-                    <p className="font-mono font-bold text-sm">{crcResult.bytesCount} Bytes</p>
+                    <span className="text-[10px] text-muted-foreground">{ui("Payload Size")}</span>
+                    <p className="font-mono font-bold text-sm">{crcResult.bytesCount} {ui("Bytes")}</p>
                   </div>
                   <div className="p-3 rounded-xl border bg-primary/10 border-primary/20 space-y-1">
-                    <span className="text-[10px] text-primary">CRC-16 Bytes (LSB MSB)</span>
+                    <span className="text-[10px] text-primary">{ui("CRC-16 Bytes (LSB MSB)")}</span>
                     <p className="font-mono font-bold text-base text-primary">{crcResult.crc.hexString}</p>
                   </div>
                   <div className="p-3 rounded-xl border bg-muted/30 space-y-1">
-                    <span className="text-[10px] text-muted-foreground">CRC Integer Value</span>
+                    <span className="text-[10px] text-muted-foreground">{ui("CRC Integer Value")}</span>
                     <p className="font-mono font-bold text-sm">0x{crcResult.crc.crc.toString(16).toUpperCase()} ({crcResult.crc.crc})</p>
                   </div>
                 </div>
@@ -487,7 +489,7 @@ export default function ModbusCalculatorPage() {
               {crcResult && (
                 <div className="p-3 rounded-xl border bg-background/60 space-y-1.5">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-semibold">Complete RTU Packet (Payload + CRC):</span>
+                    <span className="text-xs font-semibold">{ui("Complete RTU Packet (Payload + CRC):")}</span>
                     <Button
                       variant="ghost"
                       size="sm"
@@ -495,7 +497,7 @@ export default function ModbusCalculatorPage() {
                       className="h-6 text-xs gap-1"
                     >
                       {copiedKey === 'fullFrame' ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
-                      <span className="text-[10px]">Copy Full Frame</span>
+                      <span className="text-[10px]">{ui("Copy Full Frame")}</span>
                     </Button>
                   </div>
                   <pre className="font-mono text-xs text-primary font-bold tracking-widest overflow-x-auto p-2 bg-muted/40 rounded">
@@ -512,15 +514,15 @@ export default function ModbusCalculatorPage() {
           <Card className="glass-card">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
-                <ArrowRightLeft className="w-4 h-4 text-primary" /> Modbus Register Map &amp; Offset Translator
+                <ArrowRightLeft className="w-4 h-4 text-primary" /> {ui("Modbus Register Map & Offset Translator")}
               </CardTitle>
               <CardDescription className="text-xs">
-                Translate PLC / SCADA tag register numbers (e.g. 40001, 30001, 00001) into raw 0-based protocol wire addresses.
+                {ui("Translate PLC / SCADA tag register numbers (e.g. 40001, 30001, 00001) into raw 0-based protocol wire addresses.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="max-w-md space-y-1.5">
-                <Label className="text-xs">Enter PLC Tag Register (e.g., 40001, 40100, 30005, 00016)</Label>
+                <Label className="text-xs">{ui("Enter PLC Tag Register (e.g., 40001, 40100, 30005, 00016)")}</Label>
                 <Input
                   value={plcRegisterInput}
                   onChange={(e) => setPlcRegisterInput(e.target.value)}
@@ -531,19 +533,19 @@ export default function ModbusCalculatorPage() {
               {regAddressMap && (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
                   <div className="p-3.5 rounded-xl border bg-muted/30 space-y-1">
-                    <span className="text-[10px] text-muted-foreground">Register Type</span>
+                    <span className="text-[10px] text-muted-foreground">{ui("Register Type")}</span>
                     <p className="font-semibold text-xs text-primary">{regAddressMap.registerType}</p>
                   </div>
                   <div className="p-3.5 rounded-xl border bg-muted/30 space-y-1">
-                    <span className="text-[10px] text-muted-foreground">Applicable Function Codes</span>
+                    <span className="text-[10px] text-muted-foreground">{ui("Applicable Function Codes")}</span>
                     <p className="font-mono text-xs font-semibold">{regAddressMap.functionCode}</p>
                   </div>
                   <div className="p-3.5 rounded-xl border bg-primary/10 border-primary/20 space-y-1">
-                    <span className="text-[10px] text-primary">0-Based Wire Offset (Dec)</span>
+                    <span className="text-[10px] text-primary">{ui("0-Based Wire Offset (Dec)")}</span>
                     <p className="font-mono font-bold text-lg text-primary">{regAddressMap.zeroBasedDecimal}</p>
                   </div>
                   <div className="p-3.5 rounded-xl border bg-primary/10 border-primary/20 space-y-1">
-                    <span className="text-[10px] text-primary">0-Based Wire Offset (Hex)</span>
+                    <span className="text-[10px] text-primary">{ui("0-Based Wire Offset (Hex)")}</span>
                     <p className="font-mono font-bold text-lg text-primary">{regAddressMap.zeroBasedHex}</p>
                   </div>
                 </div>
@@ -557,16 +559,16 @@ export default function ModbusCalculatorPage() {
           <Card className="glass-card">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
-                <Binary className="w-4 h-4 text-primary" /> 32-Bit Float &amp; Double-Word Endianness Decoder
+                <Binary className="w-4 h-4 text-primary" /> {ui("32-Bit Float & Double-Word Endianness Decoder")}
               </CardTitle>
               <CardDescription className="text-xs">
-                Combine two 16-bit Modbus holding registers into 32-bit Floating Point and Integer values.
+                {ui("Combine two 16-bit Modbus holding registers into 32-bit Floating Point and Integer values.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg">
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Register 1 / High Word (Dec: 0 - 65535)</Label>
+                  <Label className="text-xs">{ui("Register 1 / High Word (Dec: 0 - 65535)")}</Label>
                   <Input
                     type="number"
                     value={regHighInput}
@@ -574,11 +576,11 @@ export default function ModbusCalculatorPage() {
                     className="font-mono text-xs"
                   />
                   <p className="text-[10px] text-muted-foreground">
-                    Hex: 0x{((parseInt(regHighInput, 10) || 0)).toString(16).padStart(4, '0').toUpperCase()}
+                    {ui("Hex: 0x")}{((parseInt(regHighInput, 10) || 0)).toString(16).padStart(4, '0').toUpperCase()}
                   </p>
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Register 2 / Low Word (Dec: 0 - 65535)</Label>
+                  <Label className="text-xs">{ui("Register 2 / Low Word (Dec: 0 - 65535)")}</Label>
                   <Input
                     type="number"
                     value={regLowInput}
@@ -586,7 +588,7 @@ export default function ModbusCalculatorPage() {
                     className="font-mono text-xs"
                   />
                   <p className="text-[10px] text-muted-foreground">
-                    Hex: 0x{((parseInt(regLowInput, 10) || 0)).toString(16).padStart(4, '0').toUpperCase()}
+                    {ui("Hex: 0x")}{((parseInt(regLowInput, 10) || 0)).toString(16).padStart(4, '0').toUpperCase()}
                   </p>
                 </div>
               </div>
@@ -595,7 +597,7 @@ export default function ModbusCalculatorPage() {
                 {/* Big Endian (ABCD) */}
                 <div className="p-3.5 rounded-xl border bg-muted/30 space-y-2">
                   <div className="flex justify-between items-center">
-                    <Badge className="text-[10px] bg-primary/10 text-primary">Big-Endian (ABCD / Standard)</Badge>
+                    <Badge className="text-[10px] bg-primary/10 text-primary">{ui("Big-Endian (ABCD / Standard)")}</Badge>
                     <span className="font-mono text-[10px] text-muted-foreground">{decodedData.bigEndian.hex}</span>
                   </div>
                   <div className="space-y-1 text-xs">
@@ -608,7 +610,7 @@ export default function ModbusCalculatorPage() {
                 {/* Word Swapped (CDAB) */}
                 <div className="p-3.5 rounded-xl border bg-muted/30 space-y-2">
                   <div className="flex justify-between items-center">
-                    <Badge className="text-[10px] bg-teal-500/10 text-teal-600 dark:text-teal-400">Word-Swapped (CDAB / Modicon)</Badge>
+                    <Badge className="text-[10px] bg-teal-500/10 text-teal-600 dark:text-teal-400">{ui("Word-Swapped (CDAB / Modicon)")}</Badge>
                     <span className="font-mono text-[10px] text-muted-foreground">{decodedData.wordSwapped.hex}</span>
                   </div>
                   <div className="space-y-1 text-xs">
@@ -621,7 +623,7 @@ export default function ModbusCalculatorPage() {
                 {/* Byte Swapped (BADC) */}
                 <div className="p-3.5 rounded-xl border bg-muted/30 space-y-2">
                   <div className="flex justify-between items-center">
-                    <Badge className="text-[10px] bg-amber-500/10 text-amber-600 dark:text-amber-400">Byte-Swapped (BADC)</Badge>
+                    <Badge className="text-[10px] bg-amber-500/10 text-amber-600 dark:text-amber-400">{ui("Byte-Swapped (BADC)")}</Badge>
                     <span className="font-mono text-[10px] text-muted-foreground">{decodedData.byteSwapped.hex}</span>
                   </div>
                   <div className="space-y-1 text-xs">
@@ -634,7 +636,7 @@ export default function ModbusCalculatorPage() {
                 {/* Little Endian (DCBA) */}
                 <div className="p-3.5 rounded-xl border bg-muted/30 space-y-2">
                   <div className="flex justify-between items-center">
-                    <Badge className="text-[10px] bg-purple-500/10 text-purple-600 dark:text-purple-400">Little-Endian (DCBA / Intel)</Badge>
+                    <Badge className="text-[10px] bg-purple-500/10 text-purple-600 dark:text-purple-400">{ui("Little-Endian (DCBA / Intel)")}</Badge>
                     <span className="font-mono text-[10px] text-muted-foreground">{decodedData.littleEndian.hex}</span>
                   </div>
                   <div className="space-y-1 text-xs">

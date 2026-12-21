@@ -26,6 +26,6 @@
     "searchPlaceholder": "Bakım araçları, pompalar, rulmanlar ara...",
     "launchTool": "Aracı Başlat",
     "noToolsFound": "Bakım aracı bulunamadı",
-    "reliabilityCalculator": "RAMS Reliability, MTBF & MTTR Solver",
-    "reliabilityCalculatorDesc": "Calculate MTBF, MTTR, failure rate λ, availability, and mission survival probability per ISO 14224."
+    "reliabilityCalculator": "RAMS Güvenilirlik, MTBF & MTTR Solver",
+    "reliabilityCalculatorDesc": "ISO 14224'e göre MTBF, MTTR, başarısızlık oranı λ, kullanılabilirlik ve görevde hayatta kalma olasılığını hesaplayın."
 }

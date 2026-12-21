@@ -93,7 +93,7 @@
             "partId": "Référence Pièce",
             "manufacturer": "Constructeur",
             "materialInfo": "Caractéristiques",
-            "description": "Description",
+            "description": "Désignation des marchandises",
             "scanning": "Recherche des informations composant...",
             "noScan": "Aucun résultat pour le moment."
         }

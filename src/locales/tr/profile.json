@@ -109,20 +109,22 @@
         "status": "Durum",
         "date": "Tarih"
     },
-    "createAccount": "Create account",
-    "achievementsTitle": "Community badges and achievements",
-    "achievementsDesc": "Automatically awarded for technical contributions.",
-    "fullName": "Full name",
-    "workplacePlaceholder": "Enter your workplace",
-    "jobTypePlaceholder": "Enter your job title",
-    "areaOfExpertisePlaceholder": "Enter your expertise",
-    "countryPlaceholder": "Select your country",
-    "countrySearchPlaceholder": "Search countries",
-    "countryNoResult": "No country found",
+    "createAccount": "Hesap oluştur",
+    "achievementsTitle": "Toplum kötüges ve başarıları",
+    "achievementsDesc": "Otomatik olarak teknik katkılar için ödüllendirildi.",
+    "fullName": "Ad soyad",
+    "workplacePlaceholder": "İş yerinize girin",
+    "jobTypePlaceholder": "İş unvanınıza girin",
+    "areaOfExpertisePlaceholder": "Uzmanlıknızı girin",
+    "countryPlaceholder": "Ülkenizi seçin",
+    "countrySearchPlaceholder": "Arama ülkeleri",
+    "countryNoResult": "Hiçbir ülke bulunamadı",
     "uploads": {
-        "title": "Uploaded files",
-        "description": "Files uploaded by this account. New attachments are hosted on MEGA.",
-        "open": "Preview / Download",
-        "empty": "No files uploaded yet."
-    }
+        "title": "lüt dosyaları",
+        "description": "Bu hesap tarafından yüklenen dosyalar MEGA'da yeni ekler barındırılıyor.",
+        "open": "Önizleme / İndirme",
+        "empty": "Henüz yüklenen dosyaları yok."
+    },
+    "moderator": "Moderatör",
+    "admin": "Yönetici"
 }

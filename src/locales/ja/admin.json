@@ -18,7 +18,7 @@
             "subscriptions": "サブスクリプション",
             "requests": "リクエスト",
             "actions": "アクション",
-            "contact": "Inbox"
+            "contact": "受信トレイ"
         }
     },
     "overview": {
@@ -231,9 +231,9 @@
             "description": "PayPal REST API 接続情報を設定します。",
             "paypalEmail": "PayPal ビジネスメール",
             "paypalEmailPlaceholder": "例：payments@company.co.jp",
-            "paypalClientId": "PayPal Client ID",
+            "paypalClientId": "PayPal クライアント ID",
             "paypalClientIdPlaceholder": "PayPal REST アプリの Client ID を入力",
-            "paypalClientSecret": "PayPal Secret Key",
+            "paypalClientSecret": "PayPal 秘密キー",
             "paypalClientSecretPlaceholder": "PayPal REST アプリの Secret Key を入力",
             "paypalEnvironment": "ゲートウェイ環境",
             "paypalEnvironmentLive": "本番環境 (Live)",
@@ -285,23 +285,36 @@
             "missingCredsDesc": "テスト前にホスト、ユーザー名、パスワードを入力してください。"
         },
         "mega": {
-            "title": "MEGA file uploads",
-            "enable": "Enable MEGA uploads",
-            "description": "Signed-in users can attach PDFs, PNGs and JPEGs up to 4 MiB. Anyone with a file link can download it.",
-            "folder": "Destination folder ID or Cloud Drive URL",
-            "folderHelp": "Use the 8-character folder ID or the URL from your signed-in MEGA drive. Leave blank for the drive root.",
-            "testHelp": "Upload a small text file to the selected folder to check the current connection. Tests work even when community uploads are off.",
-            "test": "Test MEGA upload",
-            "success": "Upload successful",
-            "failed": "MEGA test unavailable. Try again.",
-            "open": "Open test file",
-            "account": "Connect or replace a MEGA account",
-            "accountHelp": "Use a dedicated account. A successful test immediately replaces the server session. Your password and code are not saved. Save the folder and upload switch separately in platform settings.",
-            "email": "MEGA email",
-            "password": "MEGA password",
-            "code": "Two-factor code (if enabled)",
-            "connect": "Test and connect",
-            "connected": "MEGA connected"
+            "title": "MEGA ファイルのアップロード",
+            "enable": "MEGA アップロードを有効にする",
+            "description": "ログインしたユーザーは 4 MiB 以下の PDF、PNG、JPEG を添付できます。リンクを知っている人は誰でもダウンロードできます。",
+            "folder": "保存先フォルダーIDまたはクラウドドライブURL",
+            "folderHelp": "8 文字のフォルダー ID またはサインインした MEGA ドライブの URL を使用します。ドライブルートは空白のままにします。",
+            "testHelp": "選択したフォルダーに小さなテキスト ファイルをアップロードして、現在の接続を確認します。コミュニティのアップロードがオフになっている場合でも、テストは機能します。",
+            "test": "MEGA アップロードのテスト",
+            "success": "アップロードに成功しました",
+            "failed": "MEGA テストは利用できません。もう一度やり直してください。",
+            "open": "テスト ファイルを開く",
+            "account": "MEGA アカウントを接続または交換する",
+            "accountHelp": "専用アカウントを使用してください。テスト成功時にサーバーセッションが直ちに置き換わります。パスワードとコードは保存されません。フォルダーとアップロード設定は別途保存してください。",
+            "email": "メガメール",
+            "password": "MEGAパスワード",
+            "code": "2 要素コード (有効な場合)",
+            "connect": "テストして接続する",
+            "connected": "MEGA が接続されました"
+        },
+        "contact": {
+            "title": "お問い合わせページ",
+            "help": "この情報は公開されます。入力したテキストはすべての言語で表示されます。欄を空にすると既定値に戻ります。サポート用のアドレスはお問い合わせページのメールリンクにのみ反映されます。",
+            "directSupport": "カードのタイトル",
+            "directSupportDesc": "紹介文",
+            "emailLabel": "メールのラベル",
+            "supportEmail": "公開サポートメールアドレス",
+            "slaLabel": "返信時間のラベル",
+            "slaDesc": "返信時間",
+            "privacyLabel": "機密保持のラベル",
+            "privacyDesc": "機密保持に関するお知らせ",
+            "preview": "ライブプレビュー"
         }
     },
     "tools": {

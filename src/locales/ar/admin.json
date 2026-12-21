@@ -18,7 +18,7 @@
             "subscriptions": "الاشتراكات",
             "requests": "الطلبات",
             "actions": "الإجراءات",
-            "contact": "Inbox"
+            "contact": "صندوق الوارد"
         }
     },
     "overview": {
@@ -285,23 +285,36 @@
             "missingCredsDesc": "يرجى إدخال المضيف واسم المستخدم وكلمة المرور قبل الاختبار."
         },
         "mega": {
-            "title": "MEGA file uploads",
-            "enable": "Enable MEGA uploads",
-            "description": "Signed-in users can attach PDFs, PNGs and JPEGs up to 4 MiB. Anyone with a file link can download it.",
-            "folder": "Destination folder ID or Cloud Drive URL",
-            "folderHelp": "Use the 8-character folder ID or the URL from your signed-in MEGA drive. Leave blank for the drive root.",
-            "testHelp": "Upload a small text file to the selected folder to check the current connection. Tests work even when community uploads are off.",
-            "test": "Test MEGA upload",
-            "success": "Upload successful",
-            "failed": "MEGA test unavailable. Try again.",
-            "open": "Open test file",
-            "account": "Connect or replace a MEGA account",
-            "accountHelp": "Use a dedicated account. A successful test immediately replaces the server session. Your password and code are not saved. Save the folder and upload switch separately in platform settings.",
-            "email": "MEGA email",
-            "password": "MEGA password",
-            "code": "Two-factor code (if enabled)",
-            "connect": "Test and connect",
-            "connected": "MEGA connected"
+            "title": "عدد الملفات التي تحملها شركة MEGA",
+            "enable": "تحميلات تمكينية من استخدام هذه المبادرة",
+            "description": "يمكن للمستخدمين المسجلين إرفاق ملفات PDF وPNG وJPEG حتى 4 MiB. يمكن لأي شخص لديه الرابط تنزيل الملف.",
+            "folder": "ملف تحديد الهوية أو كلود درايف",
+            "folderHelp": "استخدمي بطاقة هوية 8 سمات أو شاحنات من محركك الموقع في (مي جي) اتركي فارغة من أجل الجذر",
+            "testHelp": "رفع ملف نصي صغير إلى الملف المختار للتحقق من الصلة الحالية، وتنجح الاختبارات حتى عندما تكون تحميلات المجتمع المحلي قد انتهت.",
+            "test": "اختبار تحميل ميغا متعددة الأطراف",
+            "success": "تحميل ناجح",
+            "failed": "اختبار \"ميغا\" غير متاح حاول مرة أخرى",
+            "open": "ملف اختبار مفتوح",
+            "account": "ربط حساب ميغا أو استبداله",
+            "accountHelp": "استخدم حسابًا مخصصًا. يستبدل الاختبار الناجح جلسة الخادم فورًا. لا تُحفظ كلمة المرور أو الرمز. احفظ المجلد وخيار الرفع بشكل منفصل.",
+            "email": "بريد إلكتروني ضخم",
+            "password": "MEGA كلمة سر",
+            "code": "رمز المفاعلين (إذا مُكّن)",
+            "connect": "الاختبار والربط",
+            "connected": "MEGA"
+        },
+        "contact": {
+            "title": "صفحة الاتصال",
+            "help": "هذه التفاصيل عامة. يظهر النص المخصص بجميع اللغات. أفرغ الحقل لاستعادة قيمته الافتراضية. يغيّر عنوان الدعم رابط البريد الإلكتروني في صفحة الاتصال فقط.",
+            "directSupport": "عنوان البطاقة",
+            "directSupportDesc": "المقدمة",
+            "emailLabel": "تسمية البريد الإلكتروني",
+            "supportEmail": "بريد الدعم العام",
+            "slaLabel": "تسمية وقت الرد",
+            "slaDesc": "وقت الرد",
+            "privacyLabel": "تسمية السرية",
+            "privacyDesc": "إشعار السرية",
+            "preview": "معاينة مباشرة"
         }
     },
     "tools": {

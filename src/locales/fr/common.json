@@ -24,7 +24,7 @@
     "nav": {
         "home": "Accueil",
         "electrical": "Électricité",
-        "maintenance": "Maintenance",
+        "maintenance": "Entretien",
         "utilities": "Utilitaires & Outils",
         "equipmentDb": "Base Équipements",
         "mateplus": "Mate+ Pro",
@@ -45,7 +45,7 @@
         "mobileNav": "Navigation Mobile",
         "platformSubtitle": "Plateforme d'Ingénierie Industrielle",
         "selectLanguage": "Choisir la langue",
-        "reliabilitySolver": "Reliability & MTBF/MTTR"
+        "reliabilitySolver": "Fiabilité et MTBF/MTTR"
     },
     "logoutToast": {
         "title": "Déconnecté",
@@ -56,7 +56,7 @@
     "sidebar": {
         "home": "Accueil",
         "electrical": "Électricité",
-        "maintenance": "Maintenance",
+        "maintenance": "Entretien",
         "utilities": "Utilitaires",
         "equipmentDb": "BD Équipements",
         "mateplus": "Mate+",
@@ -108,6 +108,6 @@
         "successDesc": "Notre équipe vous répondra dans les plus brefs délais.",
         "errorTitle": "Échec de l'envoi"
     },
-    "footerSupport": "Support",
-    "backToTop": "Back to top"
+    "footerSupport": "Assistance",
+    "backToTop": "Retour en haut"
 }

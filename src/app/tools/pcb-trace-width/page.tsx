@@ -1,5 +1,6 @@
 'use client';
 
+import { useUiText } from '@/hooks/use-translation';
 import React, { useState, useMemo } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -14,6 +15,7 @@ import { ToolHelpBanner } from '@/components/tool-help-banner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 export default function PcbTraceWidthPage() {
+  const ui = useUiText();
   // Input States
   const [current, setCurrent] = useState<number>(2.5); // Amperes
   const [tempRise, setTempRise] = useState<number>(10); // °C
@@ -87,14 +89,14 @@ export default function PcbTraceWidthPage() {
       <PageHeader>
         <div className="flex items-center gap-2 mb-1">
           <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-xs font-semibold px-2.5 py-0.5">
-            <CircuitBoard className="w-3.5 h-3.5 mr-1 inline" /> Hardware &amp; PCB Design
+            <CircuitBoard className="w-3.5 h-3.5 mr-1 inline" /> {ui("Hardware & PCB Design")}
           </Badge>
         </div>
         <PageHeaderTitle className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
-          <CircuitBoard className="w-7 h-7 text-primary" /> PCB Trace Width &amp; Current Capacity (IPC-2152)
+          <CircuitBoard className="w-7 h-7 text-primary" /> {ui("PCB Trace Width & Current Capacity (IPC-2152)")}
         </PageHeaderTitle>
         <PageHeaderDescription className="text-xs sm:text-sm text-muted-foreground">
-          Compute required PCB track width, trace cross-sectional area, DC resistance, voltage drop, and high-voltage clearance per IPC-2152 &amp; IPC-2221B standards.
+          {ui("Compute required PCB track width, trace cross-sectional area, DC resistance, voltage drop, and high-voltage clearance per IPC-2152 & IPC-2221B standards.")}
         </PageHeaderDescription>
       </PageHeader>
 
@@ -121,17 +123,17 @@ export default function PcbTraceWidthPage() {
         <Card className="lg:col-span-5 glass-card">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <Scale className="w-4 h-4 text-primary" /> Electrical &amp; Layer Parameters
+              <Scale className="w-4 h-4 text-primary" /> {ui("Electrical & Layer Parameters")}
             </CardTitle>
             <CardDescription className="text-xs">
-              Configure current load, thermal limits, and copper stackup.
+              {ui("Configure current load, thermal limits, and copper stackup.")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             {/* Current Load */}
             <div className="space-y-2">
               <div className="flex justify-between items-center text-xs">
-                <Label className="font-semibold">Target Continuous Current (I)</Label>
+                <Label className="font-semibold">{ui("Target Continuous Current (I)")}</Label>
                 <strong className="font-mono text-primary text-sm">{current.toFixed(2)} A</strong>
               </div>
               <Slider
@@ -143,16 +145,16 @@ export default function PcbTraceWidthPage() {
                 className="py-1"
               />
               <div className="flex justify-between text-[10px] font-mono text-muted-foreground">
-                <span>0.1 A (Logic)</span>
-                <span>5.0 A (Power)</span>
-                <span>20.0 A (High Current)</span>
+                <span>{ui("0.1 A (Logic)")}</span>
+                <span>{ui("5.0 A (Power)")}</span>
+                <span>{ui("20.0 A (High Current)")}</span>
               </div>
             </div>
 
             {/* Temperature Rise */}
             <div className="space-y-2">
               <div className="flex justify-between items-center text-xs">
-                <Label className="font-semibold">Allowable Temp Rise (ΔT)</Label>
+                <Label className="font-semibold">{ui("Allowable Temp Rise (ΔT)")}</Label>
                 <strong className="font-mono text-amber-600 dark:text-amber-400 text-sm">+{tempRise} °C</strong>
               </div>
               <Slider
@@ -164,38 +166,38 @@ export default function PcbTraceWidthPage() {
                 className="py-1"
               />
               <div className="flex justify-between text-[10px] font-mono text-muted-foreground">
-                <span>5°C (Conservative)</span>
-                <span>10°C (Standard)</span>
-                <span>30°C (High Density)</span>
+                <span>{ui("5°C (Conservative)")}</span>
+                <span>{ui("10°C (Standard)")}</span>
+                <span>{ui("30°C (High Density)")}</span>
               </div>
             </div>
 
             {/* Copper Layer & Thickness */}
             <div className="grid grid-cols-2 gap-3 pt-2 border-t">
               <div className="space-y-1.5">
-                <Label className="text-xs">Copper Weight</Label>
+                <Label className="text-xs">{ui("Copper Weight")}</Label>
                 <Select value={copperWeight} onValueChange={setCopperWeight}>
                   <SelectTrigger className="text-xs font-mono">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="text-xs font-mono">
                     <SelectItem value="0.5">0.5 oz (17.5 µm)</SelectItem>
-                    <SelectItem value="1.0">1.0 oz (35 µm / Std)</SelectItem>
-                    <SelectItem value="2.0">2.0 oz (70 µm / Power)</SelectItem>
-                    <SelectItem value="3.0">3.0 oz (105 µm / Heavy)</SelectItem>
+                    <SelectItem value="1.0">{ui("1.0 oz (35 µm / Std)")}</SelectItem>
+                    <SelectItem value="2.0">{ui("2.0 oz (70 µm / Power)")}</SelectItem>
+                    <SelectItem value="3.0">{ui("3.0 oz (105 µm / Heavy)")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs">Layer Placement</Label>
+                <Label className="text-xs">{ui("Layer Placement")}</Label>
                 <Select value={layerType} onValueChange={(val) => setLayerType(val as any)}>
                   <SelectTrigger className="text-xs">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="text-xs">
-                    <SelectItem value="external">External (Top / Bottom)</SelectItem>
-                    <SelectItem value="internal">Internal (Inner Planes)</SelectItem>
+                    <SelectItem value="external">{ui("External (Top / Bottom)")}</SelectItem>
+                    <SelectItem value="internal">{ui("Internal (Inner Planes)")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -204,7 +206,7 @@ export default function PcbTraceWidthPage() {
             {/* Trace Length & Ambient */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label className="text-xs">Trace Length (mm)</Label>
+                <Label className="text-xs">{ui("Trace Length (mm)")}</Label>
                 <Input
                   type="number"
                   min={1}
@@ -215,7 +217,7 @@ export default function PcbTraceWidthPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs">Ambient Temp (°C)</Label>
+                <Label className="text-xs">{ui("Ambient Temp (°C)")}</Label>
                 <Input
                   type="number"
                   value={ambientTemp}
@@ -233,10 +235,10 @@ export default function PcbTraceWidthPage() {
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center justify-between">
                 <span className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-primary" /> Recommended Trace Geometry
+                  <Sparkles className="w-4 h-4 text-primary" /> {ui("Recommended Trace Geometry")}
                 </span>
                 <Badge variant="outline" className="font-mono text-xs">
-                  {layerType === 'external' ? 'External Layer (Air Dissipation)' : 'Internal Layer (FR-4 Enclosed)'}
+                  {layerType === 'external' ? ui("External Layer (Air Dissipation)") : ui("Internal Layer (FR-4 Enclosed)")}
                 </Badge>
               </CardTitle>
             </CardHeader>
@@ -244,22 +246,22 @@ export default function PcbTraceWidthPage() {
               {/* Core Output Highlight Banner */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="p-4 rounded-xl border bg-primary/10 border-primary/30 space-y-1">
-                  <span className="text-xs text-primary font-semibold">Minimum Trace Width (Metric)</span>
+                  <span className="text-xs text-primary font-semibold">{ui("Minimum Trace Width (Metric)")}</span>
                   <p className="font-mono font-bold text-2xl text-primary">
                     {calculations.widthMm} <span className="text-sm font-normal">mm</span>
                   </p>
                   <span className="text-[11px] text-muted-foreground block">
-                    Cross-Section: {calculations.areaMmSq} mm²
+                    {ui("Cross-Section:")} {calculations.areaMmSq} mm²
                   </span>
                 </div>
 
                 <div className="p-4 rounded-xl border bg-teal-500/10 border-teal-500/30 space-y-1">
-                  <span className="text-xs text-teal-600 dark:text-teal-400 font-semibold">Minimum Trace Width (Imperial)</span>
+                  <span className="text-xs text-teal-600 dark:text-teal-400 font-semibold">{ui("Minimum Trace Width (Imperial)")}</span>
                   <p className="font-mono font-bold text-2xl text-teal-600 dark:text-teal-400">
-                    {calculations.widthMils} <span className="text-sm font-normal">mils / thou</span>
+                    {calculations.widthMils} <span className="text-sm font-normal">{ui("mils / thou")}</span>
                   </p>
                   <span className="text-[11px] text-muted-foreground block">
-                    Cross-Section: {calculations.areaMilsSq} mils²
+                    {ui("Cross-Section:")} {calculations.areaMilsSq} {ui("mils²")}
                   </span>
                 </div>
               </div>
@@ -267,27 +269,27 @@ export default function PcbTraceWidthPage() {
               {/* Electrical Characteristics */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
                 <div className="p-3 rounded-xl border bg-muted/30 space-y-1">
-                  <span className="text-[10px] text-muted-foreground">DC Resistance</span>
+                  <span className="text-[10px] text-muted-foreground">{ui("DC Resistance")}</span>
                   <p className="font-mono font-bold text-sm">{calculations.resistanceMilliOhms} mΩ</p>
-                  <span className="text-[9px] text-muted-foreground">for {traceLength} mm run</span>
+                  <span className="text-[9px] text-muted-foreground">{ui("for")} {traceLength} {ui("mm run")}</span>
                 </div>
 
                 <div className="p-3 rounded-xl border bg-muted/30 space-y-1">
-                  <span className="text-[10px] text-muted-foreground">Voltage Drop</span>
+                  <span className="text-[10px] text-muted-foreground">{ui("Voltage Drop")}</span>
                   <p className="font-mono font-bold text-sm">{calculations.voltageDropMv} mV</p>
-                  <span className="text-[9px] text-muted-foreground">at {current} A load</span>
+                  <span className="text-[9px] text-muted-foreground">{ui("at")} {current} {ui("A load")}</span>
                 </div>
 
                 <div className="p-3 rounded-xl border bg-muted/30 space-y-1">
-                  <span className="text-[10px] text-muted-foreground">Power Loss</span>
+                  <span className="text-[10px] text-muted-foreground">{ui("Power Loss")}</span>
                   <p className="font-mono font-bold text-sm">{calculations.powerLossMw} mW</p>
-                  <span className="text-[9px] text-muted-foreground">Joule Heat (I²R)</span>
+                  <span className="text-[9px] text-muted-foreground">{ui("Joule Heat (I²R)")}</span>
                 </div>
 
                 <div className="p-3 rounded-xl border bg-muted/30 space-y-1">
-                  <span className="text-[10px] text-muted-foreground">Trace Op. Temp</span>
+                  <span className="text-[10px] text-muted-foreground">{ui("Trace Op. Temp")}</span>
                   <p className="font-mono font-bold text-sm text-amber-600 dark:text-amber-400">{calculations.operatingTemp} °C</p>
-                  <span className="text-[9px] text-muted-foreground">Ambient + ΔT</span>
+                  <span className="text-[9px] text-muted-foreground">{ui("Ambient + ΔT")}</span>
                 </div>
               </div>
             </CardContent>
@@ -297,10 +299,10 @@ export default function PcbTraceWidthPage() {
           <Card className="glass-card">
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                <ShieldAlert className="w-4 h-4 text-amber-500" /> IPC-2221 Minimum Electrical Clearance (Spacing)
+                <ShieldAlert className="w-4 h-4 text-amber-500" /> {ui("IPC-2221 Minimum Electrical Clearance (Spacing)")}
               </CardTitle>
               <CardDescription className="text-xs">
-                Minimum required physical spacing between copper tracks to prevent electrical arcing &amp; dielectric breakdown.
+                {ui("Minimum required physical spacing between copper tracks to prevent electrical arcing & dielectric breakdown.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-1">
@@ -308,10 +310,10 @@ export default function PcbTraceWidthPage() {
                 <Table className="text-xs">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="py-2">Peak Voltage</TableHead>
-                      <TableHead className="py-2">Bare External Trace</TableHead>
-                      <TableHead className="py-2">Conformal Coated</TableHead>
-                      <TableHead className="py-2">Internal Layers</TableHead>
+                      <TableHead className="py-2">{ui("Peak Voltage")}</TableHead>
+                      <TableHead className="py-2">{ui("Bare External Trace")}</TableHead>
+                      <TableHead className="py-2">{ui("Conformal Coated")}</TableHead>
+                      <TableHead className="py-2">{ui("Internal Layers")}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

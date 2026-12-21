@@ -48,7 +48,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import Link from 'next/link';
-import { useTranslation } from "@/hooks/use-translation";
+import { useUiText, useTranslation } from "@/hooks/use-translation";
 
 interface ToolItem {
   id: string;
@@ -354,6 +354,7 @@ const additionalTools: ToolItem[] = managedTools
   }));
 
 export default function MatePlusPage() {
+  const ui = useUiText();
   const { isPremium, isLoading: isRoleLoading } = useUserRole();
   const { user } = useUser();
   const firestore = useFirestore();
@@ -376,12 +377,12 @@ export default function MatePlusPage() {
       const matchesCategory = selectedCategory === 'all' || tool.category === selectedCategory;
       const matchesSearch =
         searchQuery.trim() === '' ||
-        tool.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        `${t('tools.' + tool.name + '.title') || ui(tool.title)} ${t('tools.' + tool.name + '.description') || ui(tool.description)} ${tool.title}`.toLowerCase().includes(searchQuery.toLowerCase()) ||
         tool.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
         tool.tag.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     });
-  }, [activeTools, selectedCategory, searchQuery]);
+  }, [activeTools, selectedCategory, searchQuery, t, ui]);
   const kpiTools = filteredTools.filter(tool => tool.category === 'kpi' && tool.id !== 'reliability-mtbf-mttr');
 
   if (isRoleLoading || isTranslationsLoading) {
@@ -402,38 +403,38 @@ export default function MatePlusPage() {
         <div className="relative z-10 max-w-3xl space-y-3 sm:space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="bg-role-mateplus text-white font-semibold text-xs px-2.5 sm:px-3 py-1 shadow-md gap-1.5">
-              <Crown className="w-3.5 h-3.5 fill-current" /> Mate+ Professional Suite
+              <Crown className="w-3.5 h-3.5 fill-current" /> {ui("Mate+ Professional Suite")}
             </Badge>
             {isPremium ? (
               <Badge variant="outline" className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-xs px-2.5 sm:px-3 py-1 font-medium gap-1">
-                <ShieldCheck className="w-3.5 h-3.5" /> Plan Active
+                <ShieldCheck className="w-3.5 h-3.5" /> {ui("Plan Active")}
               </Badge>
             ) : (
               <Badge variant="outline" className="text-xs px-2.5 py-0.5 border-role-mateplus/30 text-role-mateplus">
-                {count} Pro Tools
+                {count} {ui("Pro Tools")}
               </Badge>
             )}
           </div>
 
           <h1 className="text-xl sm:text-3xl md:text-5xl font-bold font-headline tracking-tight text-foreground leading-tight">
-            Next-Gen AI Diagnostics &amp; Physical Simulation
+            {ui("Next-Gen AI Diagnostics & Physical Simulation")}
           </h1>
 
           <p className="text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed">
-            Engineered for maintenance superintendents, electrical contractors, and plant engineers who require verified precision modeling, ISO standards compliance, and real-time failure prediction.
+            {ui("Engineered for maintenance superintendents, electrical contractors, and plant engineers who require verified precision modeling, ISO standards compliance, and real-time failure prediction.")}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             {!isPremium ? (
               <Button asChild size="lg" className="w-full sm:w-auto bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-lg shadow-role-mateplus/25 gap-2 h-10 sm:h-11 text-xs sm:text-sm">
                 <Link href="/subscription">
-                  <Crown className="w-4 h-4" /> Activate Mate+ for $9.99/mo <ArrowRight className="w-4 h-4" />
+                  <Crown className="w-4 h-4" /> {t('upgradeButton')} <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>
             ) : (
               <div className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3.5 py-2 rounded-xl border border-emerald-500/20 w-full sm:w-auto">
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-                 <span>Available Mate+ tools: {count}</span>
+                 <span>{ui("Available Mate+ tools:")} {count}</span>
               </div>
             )}
           </div>
@@ -444,18 +445,18 @@ export default function MatePlusPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
         {[
           {
-            title: 'Real-Time Physics Solvers',
-            description: 'Darcy-Weisbach flow mechanics, Reynolds transition regime, and ISO 281 L10h bearing life.',
+            title: ui("Real-Time Physics Solvers"),
+            description: ui("Darcy-Weisbach flow mechanics, Reynolds transition regime, and ISO 281 L10h bearing life."),
             icon: Gauge,
           },
           {
-            title: 'AI Failure Prediction',
-            description: 'Automated vibration spectra, thermal aging curves, and instant step-by-step SOP remediation.',
+            title: ui("AI Failure Prediction"),
+            description: ui("Automated vibration spectra, thermal aging curves, and instant step-by-step SOP remediation."),
             icon: BrainCircuit,
           },
           {
-            title: 'Audit-Ready Reports',
-            description: 'One-click formatted PDF engineering reports with formula proofs and equipment telemetry.',
+            title: ui("Audit-Ready Reports"),
+            description: ui("One-click formatted PDF engineering reports with formula proofs and equipment telemetry."),
             icon: FileCheck,
           },
         ].map((pillar, i) => {
@@ -520,22 +521,22 @@ export default function MatePlusPage() {
             <div className="space-y-0.5">
               <div className="flex items-center gap-2">
                 <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-xs px-2.5 py-0.5 font-semibold">
-                  <BarChart3 className="w-3.5 h-3.5 mr-1 inline" /> Key Performance Indicators (KPI)
+                  <BarChart3 className="w-3.5 h-3.5 mr-1 inline" /> {ui("Key Performance Indicators (KPI)")}
                 </Badge>
                 <Badge variant="outline" className="text-[10px] border-role-mateplus/30 text-role-mateplus">
-                  ISO 14224 &amp; IEEE 493
+                  {ui("ISO 14224 & IEEE 493")}
                 </Badge>
               </div>
               <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground font-headline">
-                Reliability &amp; Maintainability KPI Calculators
+                {ui("Reliability & Maintainability KPI Calculators")}
               </h2>
               <p className="text-xs text-muted-foreground">
-                Core industrial maintenance metrics for measuring recovery speed, mean uptime between failures, and failure intensity.
+                {ui("Core industrial maintenance metrics for measuring recovery speed, mean uptime between failures, and failure intensity.")}
               </p>
             </div>
             {activeTools.some(tool => tool.id === 'reliability-mtbf-mttr') && <Button asChild variant="outline" size="sm" className="self-start sm:self-auto text-xs h-8 rounded-full gap-1.5 border-role-mateplus/40 text-role-mateplus hover:bg-role-mateplus/10">
               <Link href="/tools/reliability-mtbf-mttr">
-                <Gauge className="w-3.5 h-3.5" /> Full RAMS Suite <ArrowRight className="w-3.5 h-3.5" />
+                <Gauge className="w-3.5 h-3.5" /> {ui("Full RAMS Suite")} <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </Button>}
           </div>
@@ -557,18 +558,18 @@ export default function MatePlusPage() {
                           </Badge>
                           {tool.statsHighlight && (
                             <Badge variant="secondary" className="text-[9px] font-mono font-medium">
-                              {tool.statsHighlight}
+                              {ui(tool.statsHighlight)}
                             </Badge>
                           )}
                         </div>
                       </div>
                       <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-role-mateplus transition-colors line-clamp-1">
-                        {t('tools.' + tool.name + '.title') || tool.title}
+                        {t('tools.' + tool.name + '.title') || ui(tool.title)}
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="flex-grow p-4 sm:p-5 pt-0 pb-3">
                       <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-3">
-                        {t('tools.' + tool.name + '.description') || tool.description}
+                        {t('tools.' + tool.name + '.description') || ui(tool.description)}
                       </p>
                     </CardContent>
                     <div className="px-4 sm:p-5 pb-3 sm:pb-4 pt-0 flex items-center justify-between text-xs font-semibold text-role-mateplus group-hover:translate-x-0.5 transition-transform">
@@ -590,7 +591,7 @@ export default function MatePlusPage() {
         {selectedCategory === 'all' && searchQuery === '' && (
           <div className="border-b pb-2">
             <h2 className="text-base sm:text-lg font-bold tracking-tight text-foreground flex items-center gap-2">
-              <Layers className="w-4 h-4 text-primary" /> Physical Simulators &amp; Diagnostic Solvers
+              <Layers className="w-4 h-4 text-primary" /> {ui("Physical Simulators & Diagnostic Solvers")}
             </h2>
           </div>
         )}
@@ -613,23 +614,23 @@ export default function MatePlusPage() {
                       <div className="flex items-center gap-1.5">
                         {tool.isNew && (
                           <Badge className="bg-primary text-primary-foreground text-[9px] font-bold px-1.5 py-0.5 uppercase tracking-wider animate-pulse">
-                            New
+                            {ui("New")}
                           </Badge>
                         )}
                         {tool.statsHighlight && (
                           <Badge variant="secondary" className="text-[9px] font-mono font-medium">
-                            {tool.statsHighlight}
+                            {ui(tool.statsHighlight)}
                           </Badge>
                         )}
                       </div>
                     </div>
                     <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-role-mateplus transition-colors line-clamp-1">
-                      {t('tools.' + tool.name + '.title') || tool.title}
+                      {t('tools.' + tool.name + '.title') || ui(tool.title)}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="flex-grow p-3.5 sm:p-5 pt-0 pb-3">
                     <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-3">
-                      {t('tools.' + tool.name + '.description') || tool.description}
+                      {t('tools.' + tool.name + '.description') || ui(tool.description)}
                     </p>
                   </CardContent>
                   <div className="px-3.5 sm:p-5 pb-3 sm:pb-4 pt-0 flex items-center justify-between text-xs font-semibold text-role-mateplus group-hover:translate-x-0.5 transition-transform">

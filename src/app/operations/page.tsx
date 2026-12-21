@@ -1,4 +1,5 @@
 "use client";
+import { useUiText } from '@/hooks/use-translation';
 import { useToolAvailability } from "@/components/tool-availability";
 import { useState, useEffect, FormEvent } from "react";
 import Link from "next/link";
@@ -111,30 +112,30 @@ function Field({
   );
 }
 export default function Operations() {
+  const ui = useUiText();
   const { enabled } = useToolAvailability();
   const { user, isUserLoading } = useUser();
   const db = useFirestore();
-  if (isUserLoading) return <p className="p-8">Loading…</p>;
+  if (isUserLoading) return <p className="p-8">{ui("Loading…")}</p>;
   if (!user || !db)
     return (
       <section className="max-w-3xl mx-auto p-10 space-y-5">
         <h1 className="text-4xl font-headline font-bold">
-          Maintenance operations
+          {ui("Maintenance operations")}
         </h1>
         <p className="text-muted-foreground">
-          Manage your service calendar, stock and equipment readings in one
-          place.
+          {ui("Manage your service calendar, stock and equipment readings in one place.")}
         </p>
         {db ? (
           <Button asChild>
-            <Link href="/login">Sign in to open your register</Link>
+            <Link href="/login">{ui("Sign in to open your register")}</Link>
           </Button>
         ) : (
-          <p>Equipment sync requires a configured Firebase project.</p>
+          <p>{ui("Equipment sync requires a configured Firebase project.")}</p>
         )}
         <div>
           {enabled('/workbench#oee') && <Link className="text-primary" href="/workbench#oee">
-            Open production calculators →
+            {ui("Open production calculators →")}
           </Link>}
         </div>
       </section>
@@ -142,6 +143,7 @@ export default function Operations() {
   return <Register key={user.uid} root={`users/${user.uid}`} db={db} />;
 }
 function Register({ root, db }: { root: string; db: Firestore }) {
+  const ui = useUiText();
   const assets = useRecords<Asset>(db, root, "equipment");
   const jobs = useRecords<Job>(db, root, "workOrders");
   const parts = useRecords<Part>(db, root, "parts");
@@ -168,10 +170,10 @@ function Register({ root, db }: { root: string; db: Firestore }) {
     .filter((r) => r.asset === asset?.id)
     .sort((a, b) => b.time.localeCompare(a.time));
   const stats = [
-    ["Open orders", open.length],
-    ["Overdue", open.filter((j) => j.due < today).length],
-    ["Low stock", parts.filter((p) => p.qty <= p.min).length],
-    ["Equipment", assets.length],
+    [ui("Open orders"), open.length],
+    [ui("Overdue"), open.filter((j) => j.due < today).length],
+    [ui("Low stock"), parts.filter((p) => p.qty <= p.min).length],
+    [ui("Equipment"), assets.length],
   ];
   function form(
     action: (
@@ -191,9 +193,9 @@ function Register({ root, db }: { root: string; db: Firestore }) {
       try {
         await action(s, n);
         target.reset();
-        notify("Saved.");
+        notify(ui("Saved."));
       } catch (error) {
-        notify(error instanceof Error ? error.message : "Could not save.");
+        notify(ui(error instanceof Error ? error.message : "Could not save."));
       } finally {
         wait(false);
       }
@@ -203,10 +205,10 @@ function Register({ root, db }: { root: string; db: Firestore }) {
     <div className="max-w-7xl mx-auto space-y-6 p-5 md:p-8 text-sm">
       <div className="flex flex-wrap gap-3 justify-between items-center">
         <h1 className="text-3xl font-headline font-bold">
-          Maintenance operations
+          {ui("Maintenance operations")}
         </h1>
         <Button asChild variant="outline">
-          <Link href="/equipment">Equipment register →</Link>
+          <Link href="/equipment">{ui("Equipment register →")}</Link>
         </Button>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -236,7 +238,7 @@ function Register({ root, db }: { root: string; db: Firestore }) {
         <select
           className={selectClass}
           value={asset?.id || ""}
-          aria-label="Equipment"
+          aria-label={ui("Equipment")}
           onChange={(e) => {
             select(e.target.value);
             location.hash = e.target.value;
@@ -245,7 +247,7 @@ function Register({ root, db }: { root: string; db: Firestore }) {
           }}
         >
           {!assets.length && (
-            <option>Add equipment in the register first</option>
+            <option>{ui("Add equipment in the register first")}</option>
           )}
           {assets.map((a) => (
             <option key={a.id} value={a.id}>
@@ -255,7 +257,7 @@ function Register({ root, db }: { root: string; db: Firestore }) {
         </select>
       )}
       <p role="status" className="text-primary">
-        {busy ? "Saving…" : message}
+        {busy ? ui("Saving…") : message}
       </p>
       {page === 0 && asset && (
         <div className="grid lg:grid-cols-[2fr_3fr] gap-5 items-start">
@@ -277,26 +279,26 @@ function Register({ root, db }: { root: string; db: Firestore }) {
                 setDraft("");
               })}
             >
-              <h2 className="text-lg font-semibold">New work order</h2>
-              <Field label="Task" id="title" />
-              <Field label="Technician" id="technician" />
-              <Field label="Due on" id="due" type="date" initial={today} />
+              <h2 className="text-lg font-semibold">{ui("New work order")}</h2>
+              <Field label={ui("Task")} id="title" />
+              <Field label={ui("Technician")} id="technician" />
+              <Field label={ui("Due on")} id="due" type="date" initial={today} />
               <Field
-                label="Repeat every N days · 0 for one-off"
+                label={ui("Repeat every N days · 0 for one-off")}
                 id="repeat"
                 type="number"
                 initial={0}
               />
               <label className="block">
-                Checklist · one item per line
+                {ui("Checklist · one item per line")}
                 <Textarea name="checklist" defaultValue={draft} />
               </label>
-              <Button disabled={busy}>Schedule</Button>
+              <Button disabled={busy}>{ui("Schedule")}</Button>
             </form>
           </Card>
           <div className="space-y-3">
-            <h2 className="text-lg font-semibold">Upcoming · all equipment</h2>
-            {open.length === 0 && <p>No open tasks.</p>}
+            <h2 className="text-lg font-semibold">{ui("Upcoming · all equipment")}</h2>
+            {open.length === 0 && <p>{ui("No open tasks.")}</p>}
             {open.map((job) => (
               <Card key={job.id} className="p-4">
                 <details>
@@ -304,9 +306,9 @@ function Register({ root, db }: { root: string; db: Firestore }) {
                     <strong className={job.due <= today ? "text-primary" : ""}>
                       {job.due}{" "}
                       {job.due < today
-                        ? "· Overdue"
+                        ? ui("· Overdue")
                         : job.due === today
-                          ? "· Today"
+                          ? ui("· Today")
                           : ""}
                     </strong>{" "}
                     · {job.title}
@@ -371,20 +373,20 @@ function Register({ root, db }: { root: string; db: Firestore }) {
                       id="cost"
                       type="number"
                       initial={0}
-                      label="Labour & other costs €"
+                      label={ui("Labour & other costs €")}
                     />
                     <Field
                       id="hours"
                       type="number"
                       initial={0}
-                      label="Downtime h"
+                      label={ui("Downtime h")}
                     />
                     <select
                       className={selectClass}
                       name="part"
-                      aria-label="Part used"
+                      aria-label={ui("Part used")}
                     >
-                      <option value="">No part used</option>
+                      <option value="">{ui("No part used")}</option>
                       {parts.map((p) => (
                         <option key={p.id} value={p.id}>
                           {p.sku} · {p.name} ({p.qty})
@@ -393,16 +395,16 @@ function Register({ root, db }: { root: string; db: Firestore }) {
                     </select>
                     <Field
                       id="qty"
-                      label="Parts used"
+                      label={ui("Parts used")}
                       type="number"
                       initial={1}
                     />
                     <Textarea
                       name="notes"
-                      placeholder="Findings, root cause, corrective action"
+                      placeholder={ui("Findings, root cause, corrective action")}
                       required
                     />
-                    <Button disabled={busy}>Complete order</Button>
+                    <Button disabled={busy}>{ui("Complete order")}</Button>
                   </form>
                 </details>
               </Card>
@@ -439,18 +441,18 @@ function Register({ root, db }: { root: string; db: Firestore }) {
                 });
               })}
             >
-              <Field id="sku" label="SKU / barcode" />
-              <Field id="name" label="Part" />
-              <Field id="location" label="Bin" />
-              <Field id="supplier" label="Supplier" />
-              <Field id="qty" type="number" label="Quantity to add" />
-              <Field id="min" type="number" label="Minimum" />
-              <Field id="price" type="number" label="Unit price €" />
-              <Button disabled={busy}>Add / restock by SKU</Button>
+              <Field id="sku" label={ui("SKU / barcode")} />
+              <Field id="name" label={ui("Part")} />
+              <Field id="location" label={ui("Bin")} />
+              <Field id="supplier" label={ui("Supplier")} />
+              <Field id="qty" type="number" label={ui("Quantity to add")} />
+              <Field id="min" type="number" label={ui("Minimum")} />
+              <Field id="price" type="number" label={ui("Unit price €")} />
+              <Button disabled={busy}>{ui("Add / restock by SKU")}</Button>
             </form>
           </Card>
           <Input
-            placeholder="Search parts, codes, bins"
+            placeholder={ui("Search parts, codes, bins")}
             value={query}
             onChange={(e) => filter(e.target.value)}
           />
@@ -472,8 +474,8 @@ function Register({ root, db }: { root: string; db: Firestore }) {
                       {p.location} / {p.supplier}
                     </p>
                     <strong className={p.qty <= p.min ? "text-primary" : ""}>
-                      {p.qty} in stock · €{p.price} each{" "}
-                      {p.qty <= p.min ? "· Reorder" : ""}
+                      {p.qty} {ui("in stock · €")}{p.price} {ui("each")}{" "}
+                      {p.qty <= p.min ? ui("· Reorder") : ""}
                     </strong>
                   </div>
                   <QRCodeSVG value={p.sku} size={80} marginSize={4} />
@@ -500,23 +502,23 @@ function Register({ root, db }: { root: string; db: Firestore }) {
                 });
               })}
             >
-              <Field id="temperature" label="Temperature °C" type="number" />
-              <Field id="vibration" label="Vibration mm/s RMS" type="number" />
-              <Field id="current" label="Current A" type="number" />
+              <Field id="temperature" label={ui("Temperature °C")} type="number" />
+              <Field id="vibration" label={ui("Vibration mm/s RMS")} type="number" />
+              <Field id="current" label={ui("Current A")} type="number" />
               <Field
                 key={asset.id}
                 id="limit"
-                label="Vibration warning mm/s"
+                label={ui("Vibration warning mm/s")}
                 type="number"
                 initial={log[0]?.limit}
               />
-              <Button disabled={busy}>Log reading</Button>
+              <Button disabled={busy}>{ui("Log reading")}</Button>
             </form>
           </Card>
           <Card className="p-5 space-y-4">
-            <h2>Vibration trend · latest 30 readings</h2>
+            <h2>{ui("Vibration trend · latest 30 readings")}</h2>
             {!log.length ? (
-              <p>No measurements yet.</p>
+              <p>{ui("No measurements yet.")}</p>
             ) : (
               <div className="flex items-end gap-1 h-32">
                 {log
@@ -539,7 +541,7 @@ function Register({ root, db }: { root: string; db: Firestore }) {
                 {new Date(r.time).toLocaleString()} · {r.temperature} °C ·{" "}
                 {r.current} A · {r.vibration} mm/s{" "}
                 {r.vibration >= r.limit && (
-                  <b className="text-primary">Warning ≥ {r.limit}</b>
+                  <b className="text-primary">{ui("Warning ≥")} {r.limit}</b>
                 )}
               </p>
             ))}
@@ -554,8 +556,7 @@ function Register({ root, db }: { root: string; db: Firestore }) {
           </h2>
           <p>{asset.ratings}</p>
           <p>
-            {done.length} orders · {done.reduce((sum, j) => sum + j.hours, 0)} h
-            downtime · €{done.reduce((sum, j) => sum + j.cost, 0).toFixed(2)}
+            {done.length} {ui("orders ·")} {done.reduce((sum, j) => sum + j.hours, 0)} {ui("h downtime · €")}{done.reduce((sum, j) => sum + j.cost, 0).toFixed(2)}
           </p>
           {done.map((j) => (
             <article key={j.id} className="pt-4 border-t">
@@ -569,16 +570,14 @@ function Register({ root, db }: { root: string; db: Firestore }) {
             </article>
           ))}
           <Button className="print:hidden" onClick={() => window.print()}>
-            Print passport / PDF
+            {ui("Print passport / PDF")}
           </Button>
         </Card>
       )}
       {page === 4 && asset && (
         <Card className="p-5 space-y-4">
           <p>
-            Send the model, ratings, last ten readings and five repair notes to
-            Gemini. Remove sensitive details first. Review with a qualified
-            engineer.
+            {ui("Send the model, ratings, last ten readings and five repair notes to Gemini. Remove sensitive details first. Review with a qualified engineer.")}
           </p>
           <form
             className="space-y-3"
@@ -603,10 +602,10 @@ function Register({ root, db }: { root: string; db: Firestore }) {
           >
             <Textarea
               name="question"
-              placeholder="What changed since the last inspection?"
+              placeholder={ui("What changed since the last inspection?")}
               required
             />
-            <Button disabled={busy}>Send for analysis</Button>
+            <Button disabled={busy}>{ui("Send for analysis")}</Button>
           </form>
           {report && (
             <>
@@ -618,7 +617,7 @@ function Register({ root, db }: { root: string; db: Firestore }) {
                   tab(0);
                 }}
               >
-                Review as draft checklist
+                {ui("Review as draft checklist")}
               </Button>
             </>
           )}

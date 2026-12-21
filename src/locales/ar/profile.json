@@ -109,20 +109,22 @@
         "status": "الحالة",
         "date": "التاريخ"
     },
-    "createAccount": "Create account",
-    "achievementsTitle": "Community badges and achievements",
-    "achievementsDesc": "Automatically awarded for technical contributions.",
-    "fullName": "Full name",
-    "workplacePlaceholder": "Enter your workplace",
-    "jobTypePlaceholder": "Enter your job title",
-    "areaOfExpertisePlaceholder": "Enter your expertise",
-    "countryPlaceholder": "Select your country",
-    "countrySearchPlaceholder": "Search countries",
-    "countryNoResult": "No country found",
+    "createAccount": "حساب الإنشاءات",
+    "achievementsTitle": "الشارات والإنجازات المجتمعية",
+    "achievementsDesc": "مُنحت تلقائياً من أجل المساهمات التقنية.",
+    "fullName": "الاسم الكامل",
+    "workplacePlaceholder": "أدخل مكان عملك",
+    "jobTypePlaceholder": "أدخلي عنوان عملك",
+    "areaOfExpertisePlaceholder": "أدخل خبرتك",
+    "countryPlaceholder": "اختر دولتك",
+    "countrySearchPlaceholder": "بلدان البحث",
+    "countryNoResult": "لا يوجد بلد",
     "uploads": {
-        "title": "Uploaded files",
-        "description": "Files uploaded by this account. New attachments are hosted on MEGA.",
-        "open": "Preview / Download",
-        "empty": "No files uploaded yet."
-    }
+        "title": "الملفات المحملة",
+        "description": "الملفات التي يُحملها هذا الحساب، وتُستضاف ملحقات جديدة في إطار المبادرة المتعددة الأطراف.",
+        "open": "معاينة / تنزيل",
+        "empty": "لم يتم تحميل أي ملفات بعد"
+    },
+    "moderator": "مشرف",
+    "admin": "مسؤول"
 }

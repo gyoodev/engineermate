@@ -124,5 +124,7 @@
         "description": "Files uploaded by this account. New attachments are hosted on MEGA.",
         "open": "Preview / Download",
         "empty": "No files uploaded yet."
-    }
+    },
+    "moderator": "Moderator",
+    "admin": "Administrator"
 }

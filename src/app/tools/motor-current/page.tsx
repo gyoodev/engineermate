@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Gauge, ChevronsRight, AlertTriangle } from 'lucide-react';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
@@ -25,6 +25,7 @@ const formSchema = z.object({
 });
 
 export default function MotorCurrentPage() {
+  const ui = useUiText();
   const { t } = useTranslation('tools');
   const [result, setResult] = useState<number | null>(null);
 
@@ -147,7 +148,7 @@ export default function MotorCurrentPage() {
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select phase" />
+                          <SelectValue placeholder={ui("Select phase")} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>

@@ -1,12 +1,12 @@
 {
-    "title": "Outils d'Ingénierie Mate+ Premium",
+    "title": "Outils d'ingénierie premium Mate+",
     "description": "Suite complète de 12 simulateurs en temps réel, moteurs de diagnostic par IA et solveurs de précision.",
     "notSubscribedTitle": "Fonctionnalité Premium Mate+",
     "notSubscribedDescription": "Cet outil est réservé aux abonnés Mate+.",
     "upgradeButton": "Passer à Mate+",
     "searchPlaceholder": "Rechercher outils, simulateurs, normes ISO...",
     "unlockedBadge": "Débloqué",
-    "lockedBadge": "Mate+ Premium",
+    "lockedBadge": "Prime Mate+",
     "launchTool": "Lancer le simulateur",
     "upgradeToUnlock": "Débloquer avec Mate+",
     "categories": {
@@ -15,7 +15,8 @@
         "electrical": "Électricité",
         "mechanical": "Mécanique",
         "fluid": "Fluides & Hydraulique",
-        "kpi": "📊 KPI & Reliability"
+        "kpi": "- ICR & fiabilité",
+        "workbench": "Atelier"
     },
     "tools": {
         "hydraulics-flow": {
@@ -31,39 +32,39 @@
             "description": "Identification visuelle automatique des composants industriels.",
             "toast": {
                 "noImage": {
-                    "title": "Image required",
-                    "description": "Upload an image first."
+                    "title": "Image requise",
+                    "description": "Téléchargez une image d'abord."
                 },
                 "error": {
-                    "title": "Recognition failed",
-                    "description": "Could not recognize this part."
+                    "title": "La reconnaissance a échoué",
+                    "description": "Impossible de reconnaître cette partie."
                 }
             },
             "premiumFeature": {
-                "title": "Mate+ feature",
-                "description": "Upgrade to use part recognition.",
-                "upgradeButton": "Upgrade to Mate+"
+                "title": "Fonction Mate+",
+                "description": "Mise à niveau pour utiliser la reconnaissance de partie.",
+                "upgradeButton": "Passer à Mate+"
             },
             "input": {
-                "imageLabel": "Part image",
-                "uploadInstruction": "Upload a clear image",
-                "descriptionLabel": "Additional description",
-                "descriptionPlaceholder": "Describe the part or symptoms",
-                "recognizingButton": "Recognizing...",
-                "recognizeButton": "Recognize part"
+                "imageLabel": "Image de la partie",
+                "uploadInstruction": "Télécharger une image claire",
+                "descriptionLabel": "Description supplémentaire",
+                "descriptionPlaceholder": "Décrivez la partie ou les symptômes",
+                "recognizingButton": "Reconnaissant...",
+                "recognizeButton": "Reconnaître une partie"
             },
             "results": {
-                "title": "Recognition results",
-                "loading": "Analyzing image...",
-                "errorTitle": "No result",
-                "partName": "Part name",
-                "materials": "Materials",
-                "description": "Description",
-                "manufacturerUrl": "Manufacturer website",
-                "visitManufacturer": "Visit manufacturer",
-                "productUrl": "Product page",
-                "viewProductPage": "View product page",
-                "noResults": "No results found"
+                "title": "Résultats de reconnaissance",
+                "loading": "Analyser l'image...",
+                "errorTitle": "Aucun résultat",
+                "partName": "Nom de la partie",
+                "materials": "Matériaux",
+                "description": "Désignation des marchandises",
+                "manufacturerUrl": "Site web du fabricant",
+                "visitManufacturer": "Visitez le fabricant",
+                "productUrl": "Page produit",
+                "viewProductPage": "Voir la page du produit",
+                "noResults": "Aucun résultat trouvé"
             }
         },
         "vibration-analysis": {
@@ -103,28 +104,80 @@
             "description": "Mesure de la disponibilité, de la performance et de la qualité des équipements."
         },
         "mttr-calculator": {
-            "title": "MTTR (Mean Time To Repair) Calculator",
-            "description": "Calculate average corrective maintenance and recovery duration per incident to evaluate maintainability and technician efficiency."
+            "title": "MTTR (temps moyen pour réparer) Calculatrice",
+            "description": "Calculer la durée moyenne de l'entretien et de la récupération correctif par incident pour évaluer la maintenance et l'efficacité du technicien."
         },
         "mtbf-calculator": {
-            "title": "MTBF (Mean Time Between Failures) Calculator",
-            "description": "Evaluate mean operating uptime hours between breakdowns to benchmark machine reliability and availability."
+            "title": "Calculatrice MTBF (temps moyen entre les défaillances)",
+            "description": "Évaluer la moyenne des heures de fonctionnement à la disponibilité entre les ventilations et la fiabilité de la machine de référence."
         },
         "malfunction-rate-calculator": {
-            "title": "Malfunction & Failure Rate (λ) Calculator",
-            "description": "Determine failure frequency (λ), FIT rates per billion hours, and annualized failure percentage (AFR %)."
+            "title": "Calculatrice de la défaillance et du taux de défaillance (λ)",
+            "description": "Déterminer la fréquence d'échec (λ), les taux de TFI par milliard d'heures et le pourcentage d'échec annualisé (AFR %)."
         },
         "reliability-mtbf-mttr": {
-            "title": "Industrial Reliability & RAMS Solver (MTBF / MTTR)",
-            "description": "Calculate MTBF, MTTR, MTTF, failure rate λ, inherent availability Ao, and exponential mission reliability curves R(t) per ISO 14224."
+            "title": "Fiabilité industrielle et solvant RAMS (MTBF / MTTR)",
+            "description": "Calculer les courbes de fiabilité de la mission R(t) par ISO 14224, MTBF, MTTR, MTTF, taux de défaillance λ, disponibilité inhérente Ao et exponentielle."
         },
         "ai-copilot": {
-            "title": "AI engineering copilot",
-            "description": "Get engineering assistance and diagnostic guidance."
+            "title": "Copilote technique AI",
+            "description": "Obtenez de l'aide technique et des conseils diagnostiques."
         },
         "hydraulic-simulator": {
-            "title": "Hydraulic simulator",
-            "description": "Model hydraulic system performance."
+            "title": "Simulateur hydraulique",
+            "description": "Performance du système hydraulique modèle."
+        },
+        "harmonic-distortion": {
+            "title": "IEEE 519 Distorsion harmonique totale (THD)",
+            "description": "Calculer la tension et la distorsion harmonique du courant (THD-V / THD-I) à partir de spectres harmoniques individuels."
+        },
+        "cable-thermal-derating": {
+            "title": "IEC 60364 Matrice de déclassement thermique",
+            "description": "Simuler l'ampacité du câble en déraillant à partir de la chaleur ambiante, du groupement des pistes de course et de la résistivité thermique du sol."
+        },
+        "belt-pulley-speed": {
+            "title": "Vitesse de transmission de la poulie et de la courroie",
+            "description": "Résolvez le RPM, la distance centre-centre, la vitesse de la ligne de tangage et le rapport de multiplication du couple."
+        },
+        "pump-flow": {
+            "title": "Courbes de fonctionnement de la pompe centrifuge",
+            "description": "Analyser les courbes de performance de la pompe, la puissance hydraulique (kW/HP) et la tête dynamique totale (TDH)."
+        },
+        "thermal-expansion": {
+            "title": "Élongation et dégagement linéaire thermique",
+            "description": "Calculer les exigences de croissance et d'expansion de la boucle d'arbre pour divers gradients de température industrielle."
+        },
+        "ai-maintenance-report": {
+            "title": "Générateur de rapports d'entretien AI",
+            "description": "Créez des rapports d'entretien professionnels à partir de photos de symptômes, de mesures et d'équipement."
+        },
+        "machine-health-score": {
+            "title": "Tableau de bord de la machine de score santé",
+            "description": "Combiner les vibrations, la température, l'autonomie et les antécédents de défaillance en un score transparent de santé de l'actif."
+        },
+        "sensor-anomaly-detector": {
+            "title": "Tendance du capteur et détecteur d'anomalie",
+            "description": "Chargez la télémétrie CSV sur les pics de surface, les tendances et les lectures anormales des capteurs."
+        },
+        "spare-parts-optimizer": {
+            "title": "Outil d'optimisation des pièces de rechange",
+            "description": "Calculer le stock de sécurité, les points de réordre, les tampons de criticité et la valeur d'inventaire."
+        },
+        "plc-modbus-diagnostics": {
+            "title": "Assistant diagnostique PLC / Modbus",
+            "description": "Analyser les codes d'alarme, enregistrer les instantanés et les états d'E/S avec une séquence de dépannage guidée."
+        },
+        "electrical-fault-analyzer": {
+            "title": "Analyseur électrique de défaillance et de court-circuit",
+            "description": "Estimer la capacité d'interruption du disjoncteur en trois phases."
+        },
+        "pump-system-optimizer": {
+            "title": "Optimisateur de courbe du système de pompe",
+            "description": "Comparer la demande de tête de système avec la tête de pompe et estimer le point de fonctionnement."
+        },
+        "maintenance-sop-builder": {
+            "title": "Générateur de SOP de maintenance numérique",
+            "description": "Créer des procédures de maintenance structurées avec des contrôles de sécurité, des étapes et des exportations prêtes à imprimer."
         }
     },
     "premiumFeature": {

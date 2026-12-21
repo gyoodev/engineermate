@@ -14,7 +14,7 @@ import {
   BarChart3,
   ArrowRight,
 } from "lucide-react";
-import { useTranslation } from "@/hooks/use-translation";
+import { useUiText, useTranslation } from "@/hooks/use-translation";
 
 export type Counts = (number | null)[];
 type Payment = {
@@ -44,30 +44,31 @@ export function Dashboard({
   recent,
   paymentError,
 }: Props) {
+  const ui = useUiText();
   const { lang, t } = useTranslation("admin");
-  const bg = lang === "bg";
+
   const [days, setDays] = useState(7);
   const [highlight, setHighlight] = useState<number>();
   const shortcuts = [
     [
       Crown,
-      bg ? "Активирай Mate+" : "Grant Mate+",
+      ui("Grant Mate+"),
       "/admin/subscriptions?grant=1",
     ],
     [
       CreditCard,
-      bg ? "Провери PayPal" : "Check PayPal",
+      ui("Check PayPal"),
       "/admin/settings#paypal",
     ],
-    [Library, bg ? "Библиотека" : "Review library", "/admin/content"],
-    [MessageSquare, bg ? "Модерация" : "Moderation", "/admin/community"],
-    [Settings, bg ? "Известия" : "Site banners", "/admin/settings#banners"],
+    [Library, ui("Review library"), "/admin/content"],
+    [MessageSquare, ui("Moderation"), "/admin/community"],
+    [Settings, ui("Site banners"), "/admin/settings#banners"],
   ] as const;
   const cards = [
     [Users, t("layout.nav.users") || "Users", "users"],
-    [Crown, bg ? "Роля Mate+" : "Mate+ accounts", "subscriptions"],
-    [Radio, bg ? "Активни за 5 мин." : "Active in 5 min", "users"],
-    [MessageSquare, bg ? "Дискусии" : "Discussions", "community"],
+    [Crown, ui("Mate+ accounts"), "subscriptions"],
+    [Radio, ui("Active in 5 min"), "users"],
+    [MessageSquare, ui("Discussions"), "community"],
   ] as const;
   const formatMoney = (cents: number, currency: string) =>
     new Intl.NumberFormat(lang, {
@@ -99,17 +100,17 @@ export function Dashboard({
   const focus = highlight === undefined ? undefined : series[highlight];
   const dateLabel = (date: Date) =>
     date.toLocaleDateString(lang, { day: "numeric", month: "short" });
-  const empty = bg ? "Няма плащания" : "No payments yet";
+  const empty = ui("No payments yet");
   return (
     <div className="adm-dashboard">
       <div className="adm-row">
-        <h2>{bg ? "Активност" : "Platform activity"}</h2>
+        <h2>{ui("Platform activity")}</h2>
         <button onClick={refresh} disabled={!counts.length}>
           <RefreshCw
             size={15}
             className={!counts.length ? "animate-spin" : ""}
           />
-          {bg ? "Обнови" : "Refresh counts"}
+          {ui("Refresh counts")}
         </button>
       </div>
       <div className="adm-stats">
@@ -127,16 +128,12 @@ export function Dashboard({
       </div>
       {counts.includes(null) && (
         <p role="status">
-          {bg
-            ? "Част от данните не са достъпни."
-            : "Some counts are unavailable."}
+          {ui("Some counts are unavailable.")}
         </p>
       )}
       {paymentError && (
         <p role="alert">
-          {bg
-            ? "Грешка при зареждане на плащанията."
-            : "Unable to load payment data."}
+          {ui("Unable to load payment data.")}
         </p>
       )}
       <div className="adm-analysis">
@@ -144,7 +141,7 @@ export function Dashboard({
           <div className="adm-row">
             <h2>
               <BarChart3 />
-              {bg ? "Приходи" : "Revenue"}
+              {ui("Revenue")}
             </h2>
             <div className="adm-range">
               {[7, 30].map((n) => (
@@ -156,7 +153,7 @@ export function Dashboard({
                     setHighlight(undefined);
                   }}
                 >
-                  {n} {bg ? "дни" : "days"}
+                  {n} {ui("days")}
                 </button>
               ))}
             </div>
@@ -173,7 +170,7 @@ export function Dashboard({
             {focus
               ? dateLabel(focus.date)
               : `${dateLabel(series[0].date)} – ${dateLabel(series[days - 1].date)}`}{" "}
-            · {bg ? "Успешни плащания в EUR" : "Successful EUR payments"}
+            · {ui("Successful EUR payments")}
           </p>
           <div className="adm-bars">
             {series.map(({ date, amount }, i) => (
@@ -202,7 +199,7 @@ export function Dashboard({
           </div>
         </section>
         <section className="adm-actions">
-          <h2>{bg ? "Бързи действия" : "Quick actions"}</h2>
+          <h2>{ui("Quick actions")}</h2>
           {shortcuts.map(([Icon, label, href]) => (
             <Link key={href} href={href} prefetch={false}>
               <Icon size={17} />
@@ -216,10 +213,10 @@ export function Dashboard({
         <div className="adm-row">
           <h2>
             <CreditCard />
-            {bg ? "Последни плащания" : "Recent payments"}
+            {ui("Recent payments")}
           </h2>
           <Link href="/admin/payments">
-            {bg ? "Всички" : "View all"} <ArrowRight size={15} />
+            {ui("View all")} <ArrowRight size={15} />
           </Link>
         </div>
         {!recent?.length && (

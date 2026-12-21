@@ -22,7 +22,7 @@ import {
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { useToolAvailability } from '@/components/tool-availability';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -51,6 +51,7 @@ const UTILITIES: MaintenanceItem[] = [
 ];
 
 export default function MaintenancePage() {
+  const ui = useUiText();
   const { t } = useTranslation('maintenance');
   const { enabled, planFor } = useToolAvailability();
 
@@ -71,10 +72,10 @@ export default function MaintenancePage() {
         q === '' ||
         localizedName.includes(q) ||
         localizedDesc.includes(q) ||
-        item.tag.toLowerCase().includes(q);
+        ui(item.tag).toLowerCase().includes(q) || item.tag.toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery, t, enabled]);
+  }, [selectedCategory, searchQuery, t, enabled, ui]);
 
 
 
@@ -84,7 +85,7 @@ export default function MaintenancePage() {
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <Badge className="bg-primary/15 text-primary border-primary/30 text-xs font-semibold px-2.5 py-0.5">
-              <Wrench className="w-3.5 h-3.5 mr-1 inline" /> Reliability &amp; Maintenance
+              <Wrench className="w-3.5 h-3.5 mr-1 inline" /> {ui("Reliability & Maintenance")}
             </Badge>
           </div>
           <PageHeaderTitle className="text-xl sm:text-3xl font-bold tracking-tight">
@@ -141,7 +142,7 @@ export default function MaintenancePage() {
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <Badge variant="secondary" className="text-[10px] font-medium font-mono">
-                      {planFor(util.href) === 'mate+' && 'Mate+ · '}{util.tag.replace(' / Mate+', '')}
+                      {planFor(util.href) === 'mate+' && 'Mate+ · '}{ui(util.tag.replace(' / Mate+', ''))}
                     </Badge>
                   </div>
                   <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-primary transition-colors line-clamp-2">
@@ -166,7 +167,7 @@ export default function MaintenancePage() {
         <div className="text-center py-12 text-muted-foreground glass-panel rounded-2xl">
           <Search className="w-8 h-8 mx-auto mb-2 opacity-40 text-primary" />
           <p className="font-semibold text-sm text-foreground">{t('noToolsFound') || 'No utilities found'}</p>
-          <p className="text-xs mt-1">Try adjusting your search query or selected category.</p>
+          <p className="text-xs mt-1">{ui("Try adjusting your search query or selected category.")}</p>
         </div>
       )}
     </div>

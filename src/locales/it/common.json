@@ -33,7 +33,7 @@
         "hydraulicSimulator": "Simulatore Idraulico",
         "predictiveFailure": "IA Manutenzione Predittiva",
         "reference": "Base di Conoscenza",
-        "community": "Community",
+        "community": "Comunità",
         "communityForum": "Forum Tecnico",
         "myProfile": "Il Mio Profilo",
         "myProfileAndSettings": "Profilo e Impostazioni",
@@ -45,7 +45,7 @@
         "mobileNav": "Navigazione Mobile",
         "platformSubtitle": "Piattaforma di Ingegneria Industriale",
         "selectLanguage": "Seleziona lingua",
-        "reliabilitySolver": "Reliability & MTBF/MTTR"
+        "reliabilitySolver": "Affidabilità e MTBF/MTTR"
     },
     "logoutToast": {
         "title": "Disconnesso",
@@ -61,7 +61,7 @@
         "equipmentDb": "DB Impianti",
         "mateplus": "Mate+",
         "referenceLibrary": "Libreria Tecnica",
-        "community": "Community",
+        "community": "Comunità",
         "underDevelopment": "In Sviluppo"
     },
     "welcomeBackToast": {
@@ -108,6 +108,6 @@
         "successDesc": "Il nostro team ti risponderà a breve.",
         "errorTitle": "Invio fallito"
     },
-    "footerSupport": "Support",
-    "backToTop": "Back to top"
+    "footerSupport": "Assistenza",
+    "backToTop": "Torna in alto"
 }

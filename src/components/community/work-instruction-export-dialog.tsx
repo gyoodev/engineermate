@@ -1,5 +1,6 @@
 'use client';
 
+import { useUiText } from '@/hooks/use-translation';
 import React, { useRef } from 'react';
 import {
   Dialog,
@@ -48,6 +49,7 @@ export function WorkInstructionExportDialog({
   onOpenChange: (open: boolean) => void;
   data: WorkInstructionData;
 }) {
+  const ui = useUiText();
   const printRef = useRef<HTMLDivElement>(null);
 
   const handlePrint = () => {
@@ -67,10 +69,10 @@ export function WorkInstructionExportDialog({
             </div>
             <div>
               <DialogTitle className="text-lg font-bold">
-                Standard Work Instruction &amp; SOP Export
+                {ui("Standard Work Instruction & SOP Export")}
               </DialogTitle>
               <DialogDescription className="text-xs">
-                Industrial maintenance procedure format ready for PDF export or shift handover printing.
+                {ui("Industrial maintenance procedure format ready for PDF export or shift handover printing.")}
               </DialogDescription>
             </div>
           </div>
@@ -81,7 +83,7 @@ export function WorkInstructionExportDialog({
               onClick={handlePrint}
               className="bg-primary text-primary-foreground gap-1.5 shadow-sm"
             >
-              <Printer className="w-4 h-4" /> Print / Save as PDF
+              <Printer className="w-4 h-4" /> {ui("Print / Save as PDF")}
             </Button>
           </div>
         </DialogHeader>
@@ -99,7 +101,7 @@ export function WorkInstructionExportDialog({
                   ENGINEERMATE
                 </span>
                 <span className="text-muted-foreground text-xs font-semibold">
-                  | STANDARD OPERATING PROCEDURE
+                  {ui("| STANDARD OPERATING PROCEDURE")}
                 </span>
               </div>
               <h1 className="text-base sm:text-lg font-bold text-foreground leading-tight">
@@ -108,11 +110,11 @@ export function WorkInstructionExportDialog({
             </div>
 
             <div className="text-right space-y-1 text-[11px] font-mono">
-              <div className="font-bold text-foreground">DOC ID: {docId}</div>
-              <div className="text-muted-foreground">DATE: {dateStr}</div>
+              <div className="font-bold text-foreground">{ui("DOC ID:")} {docId}</div>
+              <div className="text-muted-foreground">{ui("Date")}: {dateStr}</div>
               <div>
                 <Badge variant="outline" className="text-[10px] font-bold">
-                  {data.category || 'General Maintenance'}
+                  {data.category || ui('General Maintenance')}
                 </Badge>
               </div>
             </div>
@@ -122,13 +124,13 @@ export function WorkInstructionExportDialog({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 rounded-lg bg-muted/40 border text-[11px]">
             <div>
               <span className="text-[10px] font-bold text-muted-foreground uppercase block">
-                Originator / Tech
+                {ui("Originator / Tech")}
               </span>
               <span className="font-semibold">{data.authorName}</span>
             </div>
             <div>
               <span className="text-[10px] font-bold text-muted-foreground uppercase block">
-                Equipment Tag
+                {ui("Equipment Tag")}
               </span>
               <span className="font-semibold font-mono">
                 {data.rcaData?.assetTag || 'PLANT-EQUIP-01'}
@@ -136,18 +138,18 @@ export function WorkInstructionExportDialog({
             </div>
             <div>
               <span className="text-[10px] font-bold text-muted-foreground uppercase block">
-                Safety Severity
+                {ui("Safety Severity")}
               </span>
               <span className="font-semibold text-amber-600 dark:text-amber-400">
-                CLASS II - CAUTION
+                {ui("CLASS II - CAUTION")}
               </span>
             </div>
             <div>
               <span className="text-[10px] font-bold text-muted-foreground uppercase block">
-                Verification Status
+                {ui("Verification Status")}
               </span>
               <span className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3" /> VERIFIED SOLUTION
+                <CheckCircle2 className="w-3 h-3" /> {ui("VERIFIED SOLUTION")}
               </span>
             </div>
           </div>
@@ -156,17 +158,17 @@ export function WorkInstructionExportDialog({
           <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-[11px] space-y-1">
             <div className="flex items-center gap-1.5 font-bold text-amber-700 dark:text-amber-400">
               <AlertTriangle className="w-4 h-4" />
-              <span>MANDATORY SAFETY &amp; PPE PROTOCOL</span>
+              <span>{ui("MANDATORY SAFETY & PPE PROTOCOL")}</span>
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              Verify Zero Energy State (LOTO - Lockout/Tagout) before commencing electrical or mechanical intervention. Wear required PPE: Safety Glasses with side shields, Hard Hat, Steel-Toe EH Boots, and Class 00 / Class 0 Voltage Rated Insulating Gloves as required.
+              {ui("Verify Zero Energy State (LOTO - Lockout/Tagout) before commencing electrical or mechanical intervention. Wear required PPE: Safety Glasses with side shields, Hard Hat, Steel-Toe EH Boots, and Class 00 / Class 0 Voltage Rated Insulating Gloves as required.")}
             </p>
           </div>
 
           {/* Section 1: Problem Description */}
           <div className="space-y-1.5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5 border-b pb-1">
-              <FileText className="w-3.5 h-3.5" /> 1. Problem Statement &amp; Symptoms
+              <FileText className="w-3.5 h-3.5" /> {ui("1. Problem Statement & Symptoms")}
             </h2>
             <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
               {data.content}
@@ -177,24 +179,24 @@ export function WorkInstructionExportDialog({
           {data.rcaData && (
             <div className="space-y-2">
               <h2 className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5 border-b pb-1">
-                <ShieldCheck className="w-3.5 h-3.5" /> 2. Root Cause Analysis (RCA Breakdown)
+                <ShieldCheck className="w-3.5 h-3.5" /> {ui("2. Root Cause Analysis (RCA Breakdown)")}
               </h2>
               <div className="p-3 rounded-lg bg-card border space-y-2">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
                   <div>
-                    <span className="font-bold text-muted-foreground">Failure Mode:</span>{' '}
+                    <span className="font-bold text-muted-foreground">{ui("Failure Mode:")}</span>{' '}
                     <span>{data.rcaData.failureMode}</span>
                   </div>
                   <div>
-                    <span className="font-bold text-muted-foreground">Operating Conditions:</span>{' '}
-                    <span>{data.rcaData.operatingCondition || 'Standard Operation'}</span>
+                    <span className="font-bold text-muted-foreground">{ui("Operating Conditions:")}</span>{' '}
+                    <span>{data.rcaData.operatingCondition || ui('Standard Operation')}</span>
                   </div>
                 </div>
 
                 {data.rcaData.whySteps && data.rcaData.whySteps.length > 0 && (
                   <div className="space-y-1 pt-1">
                     <span className="font-bold text-[10px] uppercase text-muted-foreground block">
-                      5-Why Investigation Steps:
+                      {ui("5-Why Investigation Steps:")}
                     </span>
                     <ol className="list-decimal pl-4 space-y-0.5 text-[11px] text-muted-foreground">
                       {data.rcaData.whySteps.map((step, idx) => (
@@ -208,7 +210,7 @@ export function WorkInstructionExportDialog({
 
                 <div className="pt-2 border-t text-[11px]">
                   <span className="font-bold text-amber-600 dark:text-amber-400 mr-1.5">
-                    Confirmed Root Cause:
+                    {ui("Confirmed Root Cause:")}
                   </span>
                   <span className="font-semibold text-foreground">
                     {data.rcaData.rootCause}
@@ -221,12 +223,12 @@ export function WorkInstructionExportDialog({
           {/* Section 3: Verified Corrective Solution / SOP Steps */}
           <div className="space-y-2">
             <h2 className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 border-b pb-1">
-              <Wrench className="w-3.5 h-3.5" /> 3. Verified Corrective Action &amp; Remediation SOP
+              <Wrench className="w-3.5 h-3.5" /> {ui("3. Verified Corrective Action & Remediation SOP")}
             </h2>
             <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[11px] leading-relaxed space-y-2">
               {data.solutionAuthorName && (
                 <div className="text-[10px] text-muted-foreground font-semibold">
-                  Verified by: {data.solutionAuthorName} (Community Solution Provider)
+                  {ui("Verified by:")} {data.solutionAuthorName} {ui("(Community Solution Provider)")}
                 </div>
               )}
               <div className="text-foreground whitespace-pre-wrap font-medium">
@@ -236,7 +238,7 @@ export function WorkInstructionExportDialog({
               {data.rcaData?.preventiveAction && (
                 <div className="pt-2 border-t border-emerald-500/20">
                   <span className="font-bold text-emerald-700 dark:text-emerald-400 block mb-0.5">
-                    Permanent Preventive Action (CAPA):
+                    {ui("Permanent Preventive Action (CAPA):")}
                   </span>
                   <p className="text-muted-foreground">
                     {data.rcaData.preventiveAction}
@@ -249,20 +251,20 @@ export function WorkInstructionExportDialog({
           {/* Section 4: Sign-off & Handover Authorization */}
           <div className="pt-4 border-t-2 border-border space-y-3">
             <h2 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-              4. Verification &amp; Shift Handover Sign-Off
+              {ui("4. Verification & Shift Handover Sign-Off")}
             </h2>
 
             <div className="grid grid-cols-3 gap-4 text-[10px]">
               <div className="border-b pb-8 pt-1">
-                <span className="text-muted-foreground block mb-4">Executed By (Lead Technician):</span>
-                <span className="font-mono text-muted-foreground/60">[ Sign Here ]</span>
+                <span className="text-muted-foreground block mb-4">{ui("Executed By (Lead Technician):")}</span>
+                <span className="font-mono text-muted-foreground/60">{ui("[ Sign Here ]")}</span>
               </div>
               <div className="border-b pb-8 pt-1">
-                <span className="text-muted-foreground block mb-4">Verified By (Maintenance Supervisor):</span>
-                <span className="font-mono text-muted-foreground/60">[ Sign Here ]</span>
+                <span className="text-muted-foreground block mb-4">{ui("Verified By (Maintenance Supervisor):")}</span>
+                <span className="font-mono text-muted-foreground/60">{ui("[ Sign Here ]")}</span>
               </div>
               <div className="border-b pb-8 pt-1">
-                <span className="text-muted-foreground block mb-4">Operations Handover Date &amp; Time:</span>
+                <span className="text-muted-foreground block mb-4">{ui("Operations Handover Date & Time:")}</span>
                 <span className="font-mono text-muted-foreground/60">___/___/2026 __:__</span>
               </div>
             </div>
@@ -276,7 +278,7 @@ export function WorkInstructionExportDialog({
             size="sm"
             onClick={() => onOpenChange(false)}
           >
-            Close
+            {ui("Close")}
           </Button>
 
           <Button
@@ -285,7 +287,7 @@ export function WorkInstructionExportDialog({
             onClick={handlePrint}
             className="bg-primary text-primary-foreground gap-1.5 shadow-sm"
           >
-            <Printer className="w-4 h-4" /> Print / Export PDF
+            <Printer className="w-4 h-4" /> {ui("Print / Export PDF")}
           </Button>
         </DialogFooter>
       </DialogContent>

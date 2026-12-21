@@ -109,20 +109,22 @@
         "status": "支付状态",
         "date": "交易时间"
     },
-    "createAccount": "Create account",
-    "achievementsTitle": "Community badges and achievements",
-    "achievementsDesc": "Automatically awarded for technical contributions.",
-    "fullName": "Full name",
-    "workplacePlaceholder": "Enter your workplace",
-    "jobTypePlaceholder": "Enter your job title",
-    "areaOfExpertisePlaceholder": "Enter your expertise",
-    "countryPlaceholder": "Select your country",
-    "countrySearchPlaceholder": "Search countries",
-    "countryNoResult": "No country found",
+    "createAccount": "创建账户",
+    "achievementsTitle": "社区徽章和成就",
+    "achievementsDesc": "技术贡献自动授予.",
+    "fullName": "全名",
+    "workplacePlaceholder": "输入您的工作场所",
+    "jobTypePlaceholder": "输入您的职称",
+    "areaOfExpertisePlaceholder": "输入您的专业知识",
+    "countryPlaceholder": "请选择您所在的国家 / 地区",
+    "countrySearchPlaceholder": "搜索国",
+    "countryNoResult": "找不到国家",
     "uploads": {
-        "title": "Uploaded files",
-        "description": "Files uploaded by this account. New attachments are hosted on MEGA.",
-        "open": "Preview / Download",
-        "empty": "No files uploaded yet."
-    }
+        "title": "上传的文件",
+        "description": "此账户上传的文件。 MEGA 上新托管附件 。",
+        "open": "预览/ 下载",
+        "empty": "尚未上传文件 。"
+    },
+    "moderator": "版主",
+    "admin": "管理员"
 }

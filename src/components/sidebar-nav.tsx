@@ -32,7 +32,7 @@ import {
 } from '@/components/ui/sidebar';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState } from 'react';
-import { useTranslation } from '@/hooks/use-translation';
+import { useTranslation, useUiText } from '@/hooks/use-translation';
 import { useToolAvailability } from './tool-availability';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
@@ -62,6 +62,7 @@ export function SidebarNav() {
   const pathname = usePathname();
   const { setOpenMobile, isMobile } = useSidebar();
   const { t } = useTranslation('common');
+  const ui = useUiText();
   const { user } = useUser();
   const firestore = useFirestore();
 
@@ -166,7 +167,7 @@ export function SidebarNav() {
                 <SidebarMenuSubButton asChild isActive={pathname === link.href} onClick={handleLinkClick}>
                   <Link href={link.href}>
                     <link.icon className="w-3.5 h-3.5" />
-                    <span className="text-xs truncate">{link.label}</span>
+                    <span className="text-xs truncate">{ui(link.label)}</span>
                   </Link>
                 </SidebarMenuSubButton>
               </SidebarMenuSubItem>

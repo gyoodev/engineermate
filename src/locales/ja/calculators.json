@@ -30,12 +30,12 @@
     "searchPlaceholder": "電気計算ツール、オームの法則、モーターを検索...",
     "launchCalculator": "計算機を起動",
     "noCalculatorsFound": "計算機が見つかりませんでした",
-    "modbusCalculator": "Modbus RTU/TCP & CRC-16 Inspector",
-    "modbusCalculatorDesc": "Compute CRC-16 checksums, build frames, map PLC registers, and decode 32-bit float words.",
-    "analogSignalScaling": "PLC Analog Signal & Sensor Scaling",
-    "analogSignalScalingDesc": "Scale 4-20mA, 0-10V, and ADC counts to engineering units, test NAMUR NE43, and generate SCL code.",
-    "pcbTraceWidth": "PCB Trace Width & Current (IPC-2152)",
-    "pcbTraceWidthDesc": "Calculate required track width, copper cross-section, resistance, voltage drop, and high-voltage clearance.",
-    "smdDecoder": "SMD Component Code & EIA-96 Decoder",
-    "smdDecoderDesc": "Decode 3/4-digit SMD resistors, EIA-96 precision markings, and 3-digit capacitor values."
+    "modbusCalculator": "Modbus RTU/TCP および CRC-16 インスペクター",
+    "modbusCalculatorDesc": "CRC-16 チェックサムを計算し、フレームを構築し、PLC レジスタをマップし、32 ビット浮動小数点ワードをデコードします。",
+    "analogSignalScaling": "PLC アナログ信号とセンサーのスケーリング",
+    "analogSignalScalingDesc": "4 ～ 20mA、0 ～ 10V、および ADC カウントを工学単位にスケールし、NAMUR NE43 をテストし、SCL コードを生成します。",
+    "pcbTraceWidth": "PCB トレース幅と電流 (IPC-2152)",
+    "pcbTraceWidthDesc": "必要なトラック幅、銅の断面積、抵抗、電圧降下、および高電圧クリアランスを計算します。",
+    "smdDecoder": "SMD コンポーネント コードおよび EIA-96 デコーダ",
+    "smdDecoderDesc": "3/4 桁の SMD 抵抗、EIA-96 精度マーキング、および 3 桁のコンデンサ値をデコードします。"
 }

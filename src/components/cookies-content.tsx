@@ -1,13 +1,14 @@
 'use client';
 
 import React from 'react';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { ShieldCheck, Settings, Globe, Database, Lock, Info, CheckCircle2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 
 export function CookiesContent() {
+  const ui = useUiText();
   const { t } = useTranslation('cookies');
 
   return (
@@ -101,7 +102,7 @@ export function CookiesContent() {
             {t('policy.firebaseNote') || 'Provides real-time database synchronization and token-based authentication session security.'}
           </li>
           <li>
-            <strong className="text-foreground">PayPal & Stripe Payments:</strong>{' '}
+            <strong className="text-foreground">{ui("PayPal & Stripe Payments:")}</strong>{' '}
             {t('policy.paymentGatewaysNote') || 'Secure checkout gateways that use fraud prevention identifiers and encrypted tokenization during Mate+ subscription billing.'}
           </li>
         </ul>

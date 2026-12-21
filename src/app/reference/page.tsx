@@ -31,7 +31,7 @@ import {
 import * as LucideIcons from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { useTranslation } from "@/hooks/use-translation";
+import { useUiText, useTranslation } from "@/hooks/use-translation";
 import { Input } from "@/components/ui/input";
 import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -154,6 +154,7 @@ function RequestDialog({ onOpenChange }: { onOpenChange: (open: boolean) => void
 }
 
 function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChange: (open: boolean) => void }) {
+  const ui = useUiText();
   const { t, lang } = useTranslation('reference');
   const { user } = useUser();
   const { toast } = useToast();
@@ -181,11 +182,11 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
 
   async function onSubmit(values: z.infer<typeof uploadSchema>) {
     if (!user) {
-      toast({ variant: "destructive", title: "Authentication required", description: "Please log in to upload reference documents." });
+      toast({ variant: "destructive", title: ui("Authentication required"), description: ui("Please log in to upload reference documents.") });
       return;
     }
     if (!selectedFile) {
-      toast({ variant: "destructive", title: "Document required", description: "Please choose a PDF, datasheet, or schematic file to upload." });
+      toast({ variant: "destructive", title: ui("Document required"), description: ui("Please choose a PDF, datasheet, or schematic file to upload.") });
       return;
     }
 
@@ -204,7 +205,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
       setSelectedFile(null);
       setUploadProgress(0);
     } catch (error: any) {
-      setUploadError(error.message || "Failed to upload document.");
+      setUploadError(error.message || ui("Failed to upload document."));
     } finally {
       setLoading(false);
       setUploadProgress(0);
@@ -225,7 +226,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3.5">
           <div className="space-y-1.5">
-            <FormLabel className="text-xs font-semibold">Attach Technical Document / File</FormLabel>
+            <FormLabel className="text-xs font-semibold">{ui("Attach Technical Document / File")}</FormLabel>
             <input
               type="file"
               ref={fileInputRef}
@@ -259,8 +260,8 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
                 className="border-2 border-dashed border-border/80 hover:border-primary/60 rounded-xl p-4 text-center cursor-pointer transition-colors bg-muted/20 hover:bg-muted/40"
               >
                 <UploadCloud className="w-6 h-6 text-muted-foreground mx-auto mb-1.5" />
-                <p className="text-xs font-medium text-foreground">Click to select PDF, datasheet, or schematic</p>
-                <p className="text-xs text-muted-foreground mt-0.5">PDF, JPEG or PNG · up to 4 MiB</p>
+                <p className="text-xs font-medium text-foreground">{ui("Click to select PDF, datasheet, or schematic")}</p>
+                <p className="text-xs text-muted-foreground mt-0.5">{ui("PDF, JPEG or PNG · up to 4 MiB")}</p>
               </div>
             )}
           </div>
@@ -271,7 +272,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-xs">{t('uploadDialog.form.title') || "Title"}</FormLabel>
-                <FormControl><Input placeholder="e.g. S7-1200 Modbus TCP Wiring Manual" className="text-xs h-9" {...field} /></FormControl>
+                <FormControl><Input placeholder={ui("e.g. S7-1200 Modbus TCP Wiring Manual")} className="text-xs h-9" {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -306,7 +307,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-xs">{t('uploadDialog.form.description') || "Summary / Notes"}</FormLabel>
-                <FormControl><Textarea placeholder="Summary of datasheet or standard..." rows={3} className="text-xs" {...field} /></FormControl>
+                <FormControl><Textarea placeholder={ui("Summary of datasheet or standard...")} rows={3} className="text-xs" {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -316,7 +317,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
             <div className="space-y-1.5 p-3 rounded-lg border border-primary/30 bg-primary/5">
               <div className="flex items-center justify-between text-xs font-semibold">
                 <span className="flex items-center gap-1.5 text-primary font-medium">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" /> Uploading
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" /> {ui("Uploading")}
                 </span>
                 <span className="font-mono font-bold text-primary">{uploadProgress}%</span>
               </div>
@@ -333,7 +334,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
           <Button type="submit" disabled={loading} className="w-full font-semibold text-xs h-9 gap-1.5">
             {loading ? (
               <>
-                <Loader2 className="animate-spin w-3.5 h-3.5" /> Uploading {uploadProgress}%
+                <Loader2 className="animate-spin w-3.5 h-3.5" /> {ui("Uploading")} {uploadProgress}%
               </>
             ) : (
               <>
@@ -348,6 +349,7 @@ function UploadDialog({ sections, onOpenChange }: { sections: any[]; onOpenChang
 }
 
 function ArticleItem({ article }: { article: any }) {
+  const ui = useUiText();
   const { user } = useUser();
   const { lang } = useTranslation('reference');
   const title = getI18nText(article.title, lang);
@@ -364,14 +366,14 @@ function ArticleItem({ article }: { article: any }) {
           user || article.fileUrl?.startsWith('/library/reference/') ? (
             <Button asChild size="sm" variant="outline" className="text-xs h-8 gap-1.5 font-medium border-primary/40 hover:bg-primary/10">
               <a href={article.fileUrl || `/api/download/${article.fileId}`} target="_blank" rel="noopener noreferrer">
-                <Download className="w-3.5 h-3.5 text-primary" /> {article.fileName ? `Download ${article.fileName}` : 'Download Document'}
+                <Download className="w-3.5 h-3.5 text-primary" /> {article.fileName ? `Download ${article.fileName}` : ui("Download Document")}
               </a>
             </Button>
           ) : (
             <Alert variant="destructive" className="py-2 text-xs">
               <AlertTriangle className="h-3.5 w-3.5" />
               <AlertDescription className="text-xs">
-                Log in to download full PDF datasheets. <Link href="/login" className="font-bold underline">Login here</Link>.
+                {ui("Log in to download full PDF datasheets.")} <Link href="/login" className="font-bold underline">{ui("Login here")}</Link>.
               </AlertDescription>
             </Alert>
           )
@@ -382,6 +384,7 @@ function ArticleItem({ article }: { article: any }) {
 }
 
 function ReferenceSectionContent({ section }: { section: any }) {
+  const ui = useUiText();
   const firestore = useFirestore();
   const { t, lang } = useTranslation('reference');
   const [searchTerm, setSearchTerm] = useState('');
@@ -440,8 +443,8 @@ function ReferenceSectionContent({ section }: { section: any }) {
       ) : (
         <Card className="glass-panel text-center py-12 text-muted-foreground">
           <Book className="w-10 h-10 mx-auto mb-2 opacity-30 text-primary" />
-          <p className="text-sm font-semibold text-foreground">No articles found</p>
-          <p className="text-xs mt-1">Try a different search query or request this standard above.</p>
+          <p className="text-sm font-semibold text-foreground">{ui("No articles found")}</p>
+          <p className="text-xs mt-1">{ui("Try a different search query or request this standard above.")}</p>
         </Card>
       )}
     </div>
@@ -449,6 +452,7 @@ function ReferenceSectionContent({ section }: { section: any }) {
 }
 
 export default function ReferencePage() {
+  const ui = useUiText();
   const { t, lang } = useTranslation('reference');
   const firestore = useFirestore();
   const [isUploadOpen, setIsUploadOpen] = useState(false);
@@ -475,7 +479,7 @@ export default function ReferencePage() {
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <Badge className="bg-primary/15 text-primary border-primary/30 text-xs font-semibold px-2.5 py-0.5">
-              <Library className="w-3.5 h-3.5 mr-1 inline" /> Standards &amp; Datasheets
+              <Library className="w-3.5 h-3.5 mr-1 inline" /> {ui("Standards & Datasheets")}
             </Badge>
           </div>
           <PageHeaderTitle className="text-xl sm:text-3xl font-bold tracking-tight">
@@ -539,7 +543,7 @@ export default function ReferencePage() {
         <Card className="glass-panel text-center py-16 text-muted-foreground">
           <Library className="w-12 h-12 mx-auto mb-3 opacity-30 text-primary" />
           <p className="text-base font-semibold text-foreground">{t('noContent') || 'Reference Library is Initializing'}</p>
-          <p className="text-xs mt-1">Sections and engineering datasheets are being indexed.</p>
+          <p className="text-xs mt-1">{ui("Sections and engineering datasheets are being indexed.")}</p>
         </Card>
       )}
     </div>

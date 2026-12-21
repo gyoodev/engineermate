@@ -10,7 +10,7 @@
         "nav": {
             "overview": "Panoramica",
             "users": "Utenti",
-            "community": "Community",
+            "community": "Comunità",
             "content": "Contenuti",
             "settings": "Impostazioni",
             "tools": "Strumenti",
@@ -18,7 +18,7 @@
             "subscriptions": "Abbonamenti",
             "requests": "Richieste",
             "actions": "Azioni",
-            "contact": "Inbox"
+            "contact": "Posta in arrivo"
         }
     },
     "overview": {
@@ -285,23 +285,36 @@
             "missingCredsDesc": "Compila Host, Nome utente e Password prima di testare."
         },
         "mega": {
-            "title": "MEGA file uploads",
-            "enable": "Enable MEGA uploads",
-            "description": "Signed-in users can attach PDFs, PNGs and JPEGs up to 4 MiB. Anyone with a file link can download it.",
-            "folder": "Destination folder ID or Cloud Drive URL",
-            "folderHelp": "Use the 8-character folder ID or the URL from your signed-in MEGA drive. Leave blank for the drive root.",
-            "testHelp": "Upload a small text file to the selected folder to check the current connection. Tests work even when community uploads are off.",
-            "test": "Test MEGA upload",
-            "success": "Upload successful",
-            "failed": "MEGA test unavailable. Try again.",
-            "open": "Open test file",
-            "account": "Connect or replace a MEGA account",
-            "accountHelp": "Use a dedicated account. A successful test immediately replaces the server session. Your password and code are not saved. Save the folder and upload switch separately in platform settings.",
-            "email": "MEGA email",
-            "password": "MEGA password",
-            "code": "Two-factor code (if enabled)",
-            "connect": "Test and connect",
-            "connected": "MEGA connected"
+            "title": "Caricamenti di file MEGA",
+            "enable": "Abilita i caricamenti MEGA",
+            "description": "Gli utenti autenticati possono allegare PDF, PNG e JPEG fino a 4 MiB. Chiunque abbia il link può scaricare il file.",
+            "folder": "ID della cartella di destinazione o URL del Cloud Drive",
+            "folderHelp": "Utilizza l'ID della cartella di 8 caratteri o l'URL dell'unità MEGA a cui hai effettuato l'accesso. Lasciare vuoto per la radice dell'unità.",
+            "testHelp": "Carica un piccolo file di testo nella cartella selezionata per verificare la connessione corrente. I test funzionano anche quando i caricamenti della community sono disattivati.",
+            "test": "Prova il caricamento MEGA",
+            "success": "Caricamento riuscito",
+            "failed": "Test MEGA non disponibile. Riprova.",
+            "open": "Apri il file di prova",
+            "account": "Connetti o sostituisci un account MEGA",
+            "accountHelp": "Usare un account dedicato. Un test riuscito sostituisce subito la sessione del server. Password e codice non vengono conservati. Salvare separatamente la cartella e l’opzione di caricamento.",
+            "email": "MEGA e-mail",
+            "password": "Password MEGA",
+            "code": "Codice a due fattori (se abilitato)",
+            "connect": "Prova e connettiti",
+            "connected": "MEGA connesso"
+        },
+        "contact": {
+            "title": "Pagina dei contatti",
+            "help": "Queste informazioni sono pubbliche. Il testo personalizzato appare in tutte le lingue. Svuota un campo per ripristinare il valore predefinito. L’indirizzo di assistenza modifica solo il link email nella pagina dei contatti.",
+            "directSupport": "Titolo della scheda",
+            "directSupportDesc": "Introduzione",
+            "emailLabel": "Etichetta email",
+            "supportEmail": "Email pubblica di assistenza",
+            "slaLabel": "Etichetta del tempo di risposta",
+            "slaDesc": "Tempo di risposta",
+            "privacyLabel": "Etichetta di riservatezza",
+            "privacyDesc": "Avviso di riservatezza",
+            "preview": "Anteprima in tempo reale"
         }
     },
     "tools": {

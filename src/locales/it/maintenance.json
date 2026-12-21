@@ -26,6 +26,6 @@
     "searchPlaceholder": "Cerca strumenti di manutenzione, pompe, cuscinetti...",
     "launchTool": "Avvia Strumento",
     "noToolsFound": "Nessuno strumento di manutenzione trovato",
-    "reliabilityCalculator": "RAMS Reliability, MTBF & MTTR Solver",
-    "reliabilityCalculatorDesc": "Calculate MTBF, MTTR, failure rate λ, availability, and mission survival probability per ISO 14224."
+    "reliabilityCalculator": "Affidabilità RAMS, risolutore MTBF e MTTR",
+    "reliabilityCalculatorDesc": "Calcola MTBF, MTTR, tasso di fallimento λ, disponibilità e probabilità di sopravvivenza della missione secondo ISO 14224."
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { useUiText } from '@/hooks/use-translation';
 import React, { useState } from 'react';
 import {
   Dialog,
@@ -47,6 +48,7 @@ export function RcaBuilderDialog({
   initialData?: RcaData | null;
   onSave: (data: RcaData) => void;
 }) {
+  const ui = useUiText();
   const [assetTag, setAssetTag] = useState(initialData?.assetTag || '');
   const [incidentDate, setIncidentDate] = useState(
     initialData?.incidentDate || new Date().toISOString().split('T')[0]
@@ -121,10 +123,10 @@ export function RcaBuilderDialog({
             </div>
             <div>
               <DialogTitle className="text-lg font-bold">
-                Root Cause Analysis (RCA) & 5-Why Builder
+                {ui("Root Cause Analysis (RCA) & 5-Why Builder")}
               </DialogTitle>
               <DialogDescription className="text-xs">
-                Structure equipment breakdown investigations, cause-and-effect chains, and CAPA remediation.
+                {ui("Structure equipment breakdown investigations, cause-and-effect chains, and CAPA remediation.")}
               </DialogDescription>
             </div>
           </div>
@@ -135,11 +137,11 @@ export function RcaBuilderDialog({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="rca-asset" className="font-semibold text-xs flex items-center gap-1">
-                Equipment / Asset Tag <span className="text-destructive">*</span>
+                {ui("Equipment / Asset Tag")} <span className="text-destructive">*</span>
               </Label>
               <Input
                 id="rca-asset"
-                placeholder="e.g. P-101A Boiler Feedwater Pump"
+                placeholder={ui("e.g. P-101A Boiler Feedwater Pump")}
                 value={assetTag}
                 onChange={(e) => setAssetTag(e.target.value)}
                 required
@@ -149,7 +151,7 @@ export function RcaBuilderDialog({
 
             <div className="space-y-1.5">
               <Label htmlFor="rca-date" className="font-semibold text-xs">
-                Incident Date
+                {ui("Incident Date")}
               </Label>
               <Input
                 id="rca-date"
@@ -164,11 +166,11 @@ export function RcaBuilderDialog({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="rca-mode" className="font-semibold text-xs flex items-center gap-1">
-                Observed Failure Mode <span className="text-destructive">*</span>
+                {ui("Observed Failure Mode")} <span className="text-destructive">*</span>
               </Label>
               <Input
                 id="rca-mode"
-                placeholder="e.g. Inboard bearing thermal seizure at 98°C"
+                placeholder={ui("e.g. Inboard bearing thermal seizure at 98°C")}
                 value={failureMode}
                 onChange={(e) => setFailureMode(e.target.value)}
                 required
@@ -178,11 +180,11 @@ export function RcaBuilderDialog({
 
             <div className="space-y-1.5">
               <Label htmlFor="rca-condition" className="font-semibold text-xs">
-                Operating Conditions at Trip
+                {ui("Operating Conditions at Trip")}
               </Label>
               <Input
                 id="rca-condition"
-                placeholder="e.g. 100% full capacity, 45°C ambient"
+                placeholder={ui("e.g. 100% full capacity, 45°C ambient")}
                 value={operatingCondition}
                 onChange={(e) => setOperatingCondition(e.target.value)}
                 className="h-8 text-xs"
@@ -195,10 +197,10 @@ export function RcaBuilderDialog({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 font-bold text-foreground">
                 <Layers className="w-4 h-4 text-primary" />
-                <span>5-Why Sequential Cause Tree</span>
+                <span>{ui("5-Why Sequential Cause Tree")}</span>
               </div>
               <Badge variant="outline" className="text-[10px]">
-                {whySteps.length} Steps
+                {whySteps.length} {ui("Steps")}
               </Badge>
             </div>
 
@@ -209,12 +211,12 @@ export function RcaBuilderDialog({
                     W{idx + 1}
                   </div>
                   <Input
-                    placeholder={`Why ${idx + 1}: ${
+                    placeholder={`${idx + 1}: ${
                       idx === 0
-                        ? 'Why did the machine fail?'
+                        ? ui('Why did the machine fail?')
                         : idx === 1
-                        ? 'Why did that happen?'
-                        : 'Why was that condition present?'
+                        ? ui('Why did that happen?')
+                        : ui('Why was that condition present?')
                     }`}
                     value={step}
                     onChange={(e) => handleWhyChange(idx, e.target.value)}
@@ -243,7 +245,7 @@ export function RcaBuilderDialog({
                 onClick={handleAddWhy}
                 className="mt-2 text-xs h-7 gap-1"
               >
-                <Plus className="w-3 h-3" /> Add Another Why Step
+                <Plus className="w-3 h-3" /> {ui("Add Another Why Step")}
               </Button>
             )}
           </div>
@@ -253,11 +255,11 @@ export function RcaBuilderDialog({
             <div className="space-y-1.5">
               <Label htmlFor="rca-root" className="font-semibold text-xs flex items-center gap-1 text-primary">
                 <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
-                Verified Root Cause <span className="text-destructive">*</span>
+                {ui("Verified Root Cause")} <span className="text-destructive">*</span>
               </Label>
               <Textarea
                 id="rca-root"
-                placeholder="State the confirmed fundamental root cause that produced this failure chain..."
+                placeholder={ui("State the confirmed fundamental root cause that produced this failure chain...")}
                 value={rootCause}
                 onChange={(e) => setRootCause(e.target.value)}
                 required
@@ -269,11 +271,11 @@ export function RcaBuilderDialog({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <Label htmlFor="rca-corrective" className="font-semibold text-xs text-blue-600 dark:text-blue-400">
-                  Immediate Corrective Action
+                  {ui("Immediate Corrective Action")}
                 </Label>
                 <Textarea
                   id="rca-corrective"
-                  placeholder="Immediate repair or restoration step taken..."
+                  placeholder={ui("Immediate repair or restoration step taken...")}
                   value={correctiveAction}
                   onChange={(e) => setCorrectiveAction(e.target.value)}
                   rows={2}
@@ -283,11 +285,11 @@ export function RcaBuilderDialog({
 
               <div className="space-y-1.5">
                 <Label htmlFor="rca-preventive" className="font-semibold text-xs text-emerald-600 dark:text-emerald-400">
-                  Permanent Preventive Action (CAPA)
+                  {ui("Permanent Preventive Action (CAPA)")}
                 </Label>
                 <Textarea
                   id="rca-preventive"
-                  placeholder="Permanent engineering redesign, sensor addition, or SOP revision..."
+                  placeholder={ui("Permanent engineering redesign, sensor addition, or SOP revision...")}
                   value={preventiveAction}
                   onChange={(e) => setPreventiveAction(e.target.value)}
                   rows={2}
@@ -304,14 +306,14 @@ export function RcaBuilderDialog({
               size="sm"
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              {ui("Cancel")}
             </Button>
             <Button
               type="submit"
               size="sm"
               className="bg-primary text-primary-foreground gap-1.5"
             >
-              <CheckCircle2 className="w-4 h-4" /> Save RCA Report
+              <CheckCircle2 className="w-4 h-4" /> {ui("Save RCA Report")}
             </Button>
           </DialogFooter>
         </form>

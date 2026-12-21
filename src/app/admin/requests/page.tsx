@@ -12,7 +12,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 
 const getInitials = (name: string) => {
   if (!name) return "";
@@ -44,6 +44,7 @@ const UserCell = memo(({ userId }: { userId: string }) => {
 UserCell.displayName = 'UserCell';
 
 export default function AdminRequestsPage() {
+  const ui = useUiText();
   const firestore = useFirestore();
   const { t } = useTranslation('admin');
   const { toast } = useToast();
@@ -62,7 +63,7 @@ export default function AdminRequestsPage() {
       await updateDoc(doc(firestore, 'information_requests', requestId), { status });
       toast({ title: t('requests.toast.statusUpdated') || 'Request status updated.' });
     } catch (error: any) {
-      toast({ variant: 'destructive', title: "Error", description: error.message });
+      toast({ variant: 'destructive', title: ui("Error"), description: error.message });
     }
   };
 
@@ -109,7 +110,7 @@ export default function AdminRequestsPage() {
                           onClick={() => setSelectedRequest(req)}
                           className="h-7 text-xs px-2"
                         >
-                          <Eye className="w-3.5 h-3.5 mr-1" /> View
+                          <Eye className="w-3.5 h-3.5 mr-1" /> {ui("View")}
                         </Button>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
@@ -119,10 +120,10 @@ export default function AdminRequestsPage() {
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem onClick={() => handleStatusChange(req.id, 'resolved')}>
-                              <CheckCircle className="mr-2 h-3.5 w-3.5 text-emerald-500" /> Mark Resolved
+                              <CheckCircle className="mr-2 h-3.5 w-3.5 text-emerald-500" /> {ui("Mark Resolved")}
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={() => handleStatusChange(req.id, 'rejected')} className="text-destructive">
-                              <XCircle className="mr-2 h-3.5 w-3.5" /> Mark Rejected
+                              <XCircle className="mr-2 h-3.5 w-3.5" /> {ui("Mark Rejected")}
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -131,7 +132,7 @@ export default function AdminRequestsPage() {
                   </div>
                 ))
               ) : (
-                <p className="text-center py-6 text-xs text-muted-foreground">No requests found.</p>
+                <p className="text-center py-6 text-xs text-muted-foreground">{ui("No requests found.")}</p>
               )}
             </div>
 
@@ -140,11 +141,11 @@ export default function AdminRequestsPage() {
               <Table className="w-full min-w-[620px]">
                 <TableHeader>
                   <TableRow className="text-xs">
-                    <TableHead>Topic / Standard</TableHead>
-                    <TableHead>Requester</TableHead>
-                    <TableHead>Date</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead>{ui("Topic / Standard")}</TableHead>
+                    <TableHead>{ui("Requester")}</TableHead>
+                    <TableHead>{ui("Date")}</TableHead>
+                    <TableHead>{ui("Status")}</TableHead>
+                    <TableHead className="text-right">{ui("Actions")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody className="text-xs">
@@ -172,13 +173,13 @@ export default function AdminRequestsPage() {
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
                               <DropdownMenuItem onClick={() => setSelectedRequest(req)}>
-                                <Eye className="mr-2 h-3.5 w-3.5" /> View Details
+                                <Eye className="mr-2 h-3.5 w-3.5" /> {ui("View Details")}
                               </DropdownMenuItem>
                               <DropdownMenuItem onClick={() => handleStatusChange(req.id, 'resolved')}>
-                                <CheckCircle className="mr-2 h-3.5 w-3.5 text-emerald-500" /> Mark Resolved
+                                <CheckCircle className="mr-2 h-3.5 w-3.5 text-emerald-500" /> {ui("Mark Resolved")}
                               </DropdownMenuItem>
                               <DropdownMenuItem onClick={() => handleStatusChange(req.id, 'rejected')} className="text-destructive">
-                                <XCircle className="mr-2 h-3.5 w-3.5" /> Mark Rejected
+                                <XCircle className="mr-2 h-3.5 w-3.5" /> {ui("Mark Rejected")}
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -188,7 +189,7 @@ export default function AdminRequestsPage() {
                   ) : (
                     <TableRow>
                       <TableCell colSpan={5} className="h-24 text-center text-muted-foreground">
-                        No requests found.
+                        {ui("No requests found.")}
                       </TableCell>
                     </TableRow>
                   )}
@@ -202,7 +203,7 @@ export default function AdminRequestsPage() {
                   <DialogHeader>
                     <DialogTitle>{selectedRequest.topic}</DialogTitle>
                     <DialogDescription>
-                      Submitted by User ID: {selectedRequest.userId}
+                      {ui("Submitted by User ID:")} {selectedRequest.userId}
                     </DialogDescription>
                   </DialogHeader>
                   <div className="space-y-4 pt-2">
@@ -211,7 +212,7 @@ export default function AdminRequestsPage() {
                     </p>
                     <div className="flex flex-wrap items-center justify-end gap-2">
                       <Button variant="outline" size="sm" onClick={() => setSelectedRequest(null)} className="text-xs">
-                        Close
+                        {ui("Close")}
                       </Button>
                       <Button
                         size="sm"
@@ -221,7 +222,7 @@ export default function AdminRequestsPage() {
                         }}
                         className="text-xs font-semibold"
                       >
-                        Mark as Resolved
+                        {ui("Mark as Resolved")}
                       </Button>
                     </div>
                   </div>

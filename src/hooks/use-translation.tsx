@@ -28,6 +28,7 @@ const LanguageContext = React.createContext<{
 } | undefined>(undefined);
 
 const loadedTranslations: { [key: string]: any } = {};
+const UiTextContext = React.createContext((source: string) => source);
 const loadingPromises: { [key: string]: Promise<any> | undefined } = {};
 
 async function loadTranslations(lang: string, namespace: string) {
@@ -61,6 +62,17 @@ interface LanguageProviderProps {
 
 export function LanguageProvider({ children }: LanguageProviderProps) {
   const [lang, setLangState] = React.useState('en');
+  const [uiStrings, setUiStrings] = React.useState<Record<string, string>>({});
+  React.useEffect(() => {
+    let active = true;
+    if (lang === 'en') setUiStrings({});
+    else loadTranslations(lang, 'ui').then(({ strings }) => {
+      if (active) setUiStrings(strings);
+    });
+    return () => { active = false; };
+  }, [lang]);
+  const ui = React.useCallback((source: string) =>
+    Object.hasOwn(uiStrings, source) ? uiStrings[source] : source, [uiStrings]);
   const [isInitialLoading, setIsInitialLoading] = React.useState(true);
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
@@ -118,11 +130,21 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
 
   return (
     <LanguageContext.Provider value={{ lang, setLanguage, isInitialLoading }}>
-      {children}
+      <UiTextContext.Provider value={ui}>{children}</UiTextContext.Provider>
     </LanguageContext.Provider>
   );
 }
 
+// Exact source keys allow punctuation and units in shared labels. Only pass
+// interface text here; IDs, form values and user content stay unchanged.
+export function useUiText() {
+  return React.useContext(UiTextContext);
+}
+
+export function UiText({ children }: { children: string }) {
+  const ui = useUiText();
+  return <>{ui(children)}</>;
+}
 
 export function useLanguage() {
   const context = React.useContext(LanguageContext);

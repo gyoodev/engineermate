@@ -18,7 +18,7 @@
             "subscriptions": "Suscripciones",
             "requests": "Solicitudes",
             "actions": "Acciones",
-            "contact": "Inbox"
+            "contact": "Bandeja de entrada"
         }
     },
     "overview": {
@@ -285,23 +285,36 @@
             "missingCredsDesc": "Complete Host, Usuario y Contraseña antes de probar."
         },
         "mega": {
-            "title": "MEGA file uploads",
-            "enable": "Enable MEGA uploads",
-            "description": "Signed-in users can attach PDFs, PNGs and JPEGs up to 4 MiB. Anyone with a file link can download it.",
-            "folder": "Destination folder ID or Cloud Drive URL",
-            "folderHelp": "Use the 8-character folder ID or the URL from your signed-in MEGA drive. Leave blank for the drive root.",
-            "testHelp": "Upload a small text file to the selected folder to check the current connection. Tests work even when community uploads are off.",
-            "test": "Test MEGA upload",
-            "success": "Upload successful",
-            "failed": "MEGA test unavailable. Try again.",
-            "open": "Open test file",
-            "account": "Connect or replace a MEGA account",
-            "accountHelp": "Use a dedicated account. A successful test immediately replaces the server session. Your password and code are not saved. Save the folder and upload switch separately in platform settings.",
-            "email": "MEGA email",
-            "password": "MEGA password",
-            "code": "Two-factor code (if enabled)",
-            "connect": "Test and connect",
-            "connected": "MEGA connected"
+            "title": "Subidas de archivos MEGA",
+            "enable": "Permitir subidas MEGA",
+            "description": "Los usuarios con sesión iniciada pueden adjuntar PDF, PNG y JPEG de hasta 4 MiB. Cualquiera que tenga el enlace puede descargar el archivo.",
+            "folder": "ID de carpeta de destino o URL de unidad de nube",
+            "folderHelp": "Utilice el ID de carpeta de 8 caracteres o la URL de su unidad MEGA firmada. Deje en blanco para la raíz de la unidad.",
+            "testHelp": "Sube un pequeño archivo de texto a la carpeta seleccionada para comprobar la conexión actual. Los exámenes funcionan incluso cuando las cargas de la comunidad están apagadas.",
+            "test": "Prueba de la carga MEGA",
+            "success": "Subir a buen éxito",
+            "failed": "Prueba MEGA no disponible.",
+            "open": "Archivo de prueba abierto",
+            "account": "Conectar o reemplazar una cuenta MEGA",
+            "accountHelp": "Use una cuenta dedicada. Una prueba correcta sustituye de inmediato la sesión del servidor. No se guardan la contraseña ni el código. Guarde aparte la carpeta y la opción de carga.",
+            "email": "MEGA correo electrónico",
+            "password": "contraseña MEGA",
+            "code": "Código de dos factores (si está habilitado)",
+            "connect": "Prueba y conexión",
+            "connected": "MEGA conectado"
+        },
+        "contact": {
+            "title": "Página de contacto",
+            "help": "Estos datos son públicos. El texto personalizado se muestra en todos los idiomas. Borra un campo para restaurar el valor predeterminado. La dirección de soporte solo cambia el enlace de correo de la página de contacto.",
+            "directSupport": "Título de la tarjeta",
+            "directSupportDesc": "Introducción",
+            "emailLabel": "Etiqueta del correo",
+            "supportEmail": "Correo público de soporte",
+            "slaLabel": "Etiqueta del tiempo de respuesta",
+            "slaDesc": "Tiempo de respuesta",
+            "privacyLabel": "Etiqueta de confidencialidad",
+            "privacyDesc": "Aviso de confidencialidad",
+            "preview": "Vista previa en vivo"
         }
     },
     "tools": {

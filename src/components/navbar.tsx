@@ -51,7 +51,7 @@ import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/fireb
 import { signOut } from 'firebase/auth';
 import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation, useLanguage, SUPPORTED_LANGUAGES } from '@/hooks/use-translation';
+import { useUiText, useTranslation, useLanguage, SUPPORTED_LANGUAGES } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 
 export function AppLogo() {
@@ -70,6 +70,7 @@ const getInitials = (name: string) => {
 };
 
 export function Navbar({ settings }: { settings?: any }) {
+  const ui = useUiText();
   const pathname = usePathname();
   const { enabled } = useToolAvailability();
   const router = useRouter();
@@ -106,8 +107,8 @@ export function Navbar({ settings }: { settings?: any }) {
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: error.message || 'Failed to sign out.',
+        title: ui("Error"),
+        description: error.message || ui("Failed to sign out."),
       });
     }
   };
@@ -194,8 +195,8 @@ export function Navbar({ settings }: { settings?: any }) {
                     <span>{t('nav.equipmentDb') || 'Equipment Database'}</span>
                   </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild><Link href="/operations">Work orders & inventory</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link href="/workbench">Workbench · Ctrl K</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/operations">{ui("Work orders & inventory")}</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link href="/workbench">{ui("Workbench · Ctrl K")}</Link></DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -291,7 +292,7 @@ export function Navbar({ settings }: { settings?: any }) {
                 variant="outline"
                 size="sm"
                 className="h-9 px-2 text-xs gap-1.5 bg-transparent border-transparent hover:bg-muted font-semibold"
-                title="Change language / Смяна на език"
+                title={t('nav.selectLanguage')}
               >
                 <Globe className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                 <span>{currentLang.code.toUpperCase()}</span>
@@ -310,7 +311,7 @@ export function Navbar({ settings }: { settings?: any }) {
                     setLanguage(l.code);
                     toast({
                       title: `${l.flag} ${l.nativeName}`,
-                      description: `Interface switched to ${l.name}.`,
+                      description: ui("Language changed"),
                     });
                   }}
                   className={cn(
@@ -353,7 +354,7 @@ export function Navbar({ settings }: { settings?: any }) {
                   <div className="flex flex-col space-y-1">
                     <div className="flex items-center gap-1.5">
                       <span className="font-semibold text-xs text-foreground truncate">
-                        {userProfile?.name || user.displayName || 'User'}
+                        {userProfile?.name || user.displayName || ui('User')}
                       </span>
                       {userProfile?.roleId === 'mate+' && (
                         <Badge className="bg-role-mateplus text-white text-[9px] px-1.5 py-0 h-4">
@@ -362,7 +363,7 @@ export function Navbar({ settings }: { settings?: any }) {
                       )}
                       {userProfile?.roleId === 'admin' && (
                         <Badge variant="destructive" className="text-[9px] px-1.5 py-0 h-4">
-                          Admin
+                          {ui("Admin")}
                         </Badge>
                       )}
                     </div>
@@ -421,9 +422,9 @@ export function Navbar({ settings }: { settings?: any }) {
           {/* 4. Mobile Hamburger Menu Trigger */}
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label="Menu" className="xl:hidden h-10 w-10 text-muted-foreground hover:text-foreground">
+              <Button variant="ghost" size="icon" aria-label={ui("Menu")} className="xl:hidden h-10 w-10 text-muted-foreground hover:text-foreground">
                 <Menu className="h-5 w-5" />
-                <span className="sr-only">Toggle navigation menu</span>
+                <span className="sr-only">{ui("Toggle navigation menu")}</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[85vw] max-w-xs p-0 glass-card flex flex-col justify-between">
@@ -448,7 +449,7 @@ export function Navbar({ settings }: { settings?: any }) {
                       </AvatarFallback>
                     </Avatar>
                     <div className="min-w-0 flex-1">
-                      <div className="font-semibold text-xs truncate">{userProfile?.name || 'User'}</div>
+                      <div className="font-semibold text-xs truncate">{userProfile?.name || ui('User')}</div>
                       <div className="text-[10px] text-muted-foreground truncate">{user.email}</div>
                     </div>
                   </div>
@@ -522,8 +523,8 @@ export function Navbar({ settings }: { settings?: any }) {
                   </SheetClose>
 
                   {/* Mate+ Highlighted Mobile Card */}
-                  <SheetClose asChild><Link className="block p-3" href="/operations">Work orders & inventory</Link></SheetClose>
-                  <SheetClose asChild><Link className="block p-3" href="/workbench">Engineering workbench</Link></SheetClose>
+                  <SheetClose asChild><Link className="block p-3" href="/operations">{ui("Work orders & inventory")}</Link></SheetClose>
+                  <SheetClose asChild><Link className="block p-3" href="/workbench">{ui("Engineering workbench")}</Link></SheetClose>
                   <SheetClose asChild>
                     <Link
                       href="/mateplus"
@@ -639,7 +640,7 @@ export function Navbar({ settings }: { settings?: any }) {
                           setLanguage(l.code);
                           toast({
                             title: `${l.flag} ${l.nativeName}`,
-                            description: `Interface switched to ${l.name}.`,
+                            description: ui("Language changed"),
                           });
                         }}
                         className={cn(

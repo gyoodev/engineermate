@@ -6,6 +6,7 @@
     "test": "vitest run tests/tools.test.ts tests/checkout.test.ts tests/subscriptions.test.ts tests/reference.test.ts tests/mega.test.ts",
     "test:rules": "vitest run tests/security.test.ts",
     "test:ui": "playwright test tests/ui.spec.ts",
+    "test:i18n": "node scripts/check-translations.mjs",
     "dev": "next dev -p 9002",
     "genkit:dev": "genkit start -- tsx src/ai/dev.ts",
     "genkit:watch": "genkit start -- tsx --watch src/ai/dev.ts",

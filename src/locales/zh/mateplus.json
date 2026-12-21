@@ -1,5 +1,5 @@
 {
-    "title": "Mate+ 高级工程与诊断工具集",
+    "title": "Mate+ 高级工程工具",
     "description": "由 12 款实时流体仿真器、AI 故障诊断引擎及高精度工业计算器组成的专业工具套件。",
     "notSubscribedTitle": "此功能为 Mate+ 会员专属特权",
     "notSubscribedDescription": "该工程工具仅供 Mate+ 订阅会员使用，您当前的免费计划尚未解锁此特权。",
@@ -15,7 +15,8 @@
         "electrical": "电气工程",
         "mechanical": "机械工程",
         "fluid": "流体与液压",
-        "kpi": "📊 KPI & Reliability"
+        "kpi": "KPI 可靠性",
+        "workbench": "工作台"
     },
     "tools": {
         "hydraulics-flow": {
@@ -31,39 +32,39 @@
             "description": "拍照上传机械构件，自动识别厂商规格、材质参数与技术标准。",
             "toast": {
                 "noImage": {
-                    "title": "Image required",
-                    "description": "Upload an image first."
+                    "title": "需要图像",
+                    "description": "先上传一幅图像 。"
                 },
                 "error": {
-                    "title": "Recognition failed",
-                    "description": "Could not recognize this part."
+                    "title": "识别失败",
+                    "description": "无法识别此部分 。"
                 }
             },
             "premiumFeature": {
-                "title": "Mate+ feature",
-                "description": "Upgrade to use part recognition.",
-                "upgradeButton": "Upgrade to Mate+"
+                "title": "Mate+ 特性",
+                "description": "升级到使用部分识别.",
+                "upgradeButton": "升级至 Mate+"
             },
             "input": {
-                "imageLabel": "Part image",
-                "uploadInstruction": "Upload a clear image",
-                "descriptionLabel": "Additional description",
-                "descriptionPlaceholder": "Describe the part or symptoms",
-                "recognizingButton": "Recognizing...",
-                "recognizeButton": "Recognize part"
+                "imageLabel": "部件图像",
+                "uploadInstruction": "上传清晰的图像",
+                "descriptionLabel": "补充说明",
+                "descriptionPlaceholder": "描述部分或症状",
+                "recognizingButton": "承认...",
+                "recognizeButton": "识别部分"
             },
             "results": {
-                "title": "Recognition results",
-                "loading": "Analyzing image...",
-                "errorTitle": "No result",
-                "partName": "Part name",
-                "materials": "Materials",
-                "description": "Description",
-                "manufacturerUrl": "Manufacturer website",
-                "visitManufacturer": "Visit manufacturer",
-                "productUrl": "Product page",
-                "viewProductPage": "View product page",
-                "noResults": "No results found"
+                "title": "认可结果",
+                "loading": "分析图像...",
+                "errorTitle": "无结果",
+                "partName": "部分名称",
+                "materials": "材料",
+                "description": "功能说明",
+                "manufacturerUrl": "制造商网站",
+                "visitManufacturer": "访问制造商",
+                "productUrl": "产品页",
+                "viewProductPage": "查看产品页面",
+                "noResults": "找不到结果"
             }
         },
         "vibration-analysis": {
@@ -103,28 +104,80 @@
             "description": "依据时间开动率、性能开动率与合格品率三维评估精益生产指标。"
         },
         "mttr-calculator": {
-            "title": "MTTR (Mean Time To Repair) Calculator",
-            "description": "Calculate average corrective maintenance and recovery duration per incident to evaluate maintainability and technician efficiency."
+            "title": "MTTR (用于修复的元时间) 计算器",
+            "description": "计算每起事故的平均纠正保养和回收时间,以评估保养能力和技术员的效率。"
         },
         "mtbf-calculator": {
-            "title": "MTBF (Mean Time Between Failures) Calculator",
-            "description": "Evaluate mean operating uptime hours between breakdowns to benchmark machine reliability and availability."
+            "title": "MTBF( 失败之间的时间) 计算器",
+            "description": "评价是指在机床故障之间运行正常时数,以衡量机具的可靠性和可用性。"
         },
         "malfunction-rate-calculator": {
-            "title": "Malfunction & Failure Rate (λ) Calculator",
-            "description": "Determine failure frequency (λ), FIT rates per billion hours, and annualized failure percentage (AFR %)."
+            "title": "函数失败率( X) 计算器",
+            "description": "计算设备故障率和失效概率。"
         },
         "reliability-mtbf-mttr": {
-            "title": "Industrial Reliability & RAMS Solver (MTBF / MTTR)",
-            "description": "Calculate MTBF, MTTR, MTTF, failure rate λ, inherent availability Ao, and exponential mission reliability curves R(t) per ISO 14224."
+            "title": "工业可靠性和RAMS溶剂(MTBF/MTTR)",
+            "description": "计算 MTBF, MTTR, MTTF, 故障率 QQ, 内在可用 Ao, 和指数式任务可靠性曲线 R(t) / ISO 14224."
         },
         "ai-copilot": {
-            "title": "AI engineering copilot",
-            "description": "Get engineering assistance and diagnostic guidance."
+            "title": "AI 工程副驾驶",
+            "description": "获得工程援助和诊断指导."
         },
         "hydraulic-simulator": {
-            "title": "Hydraulic simulator",
-            "description": "Model hydraulic system performance."
+            "title": "水力模拟器",
+            "description": "型号液压系统性能."
+        },
+        "harmonic-distortion": {
+            "title": "IEEE 519 总谐波失真 (THD)",
+            "description": "由单个口琴光谱来计算出电压和电流口琴扭曲(THD-V / THD-I)."
+        },
+        "cable-thermal-derating": {
+            "title": "IEC 60364 热降额矩阵",
+            "description": "根据环境热能、赛道捆绑和土壤热阻性,模拟电缆安乐分解。"
+        },
+        "belt-pulley-speed": {
+            "title": "Pulley 带传输速度",
+            "description": "溶解驱动的 RPM,中相相距,投出线速度,和扭矩相乘比."
+        },
+        "pump-flow": {
+            "title": "离心式泵操作曲线",
+            "description": "分析泵性能曲线,液压功率输出(kW/HP),和总活性头(TDH)."
+        },
+        "thermal-expansion": {
+            "title": "热线性延展和清除",
+            "description": "计算不同工业温度梯度的轴向生长和扩张循环要求。"
+        },
+        "ai-maintenance-report": {
+            "title": "AI 维护报告生成器",
+            "description": "由现场症状,测量和设备相片制作专业维护报告."
+        },
+        "machine-health-score": {
+            "title": "机器健康计分板",
+            "description": "将振动,温度,运行时间和故障历史结合起来,形成透明的资产健康分数."
+        },
+        "sensor-anomaly-detector": {
+            "title": "传感器趋势和异常探测器",
+            "description": "上传CSV遥测到地表悬浮,趋势以及异常的感应读取."
+        },
+        "spare-parts-optimizer": {
+            "title": "零配件优化工具",
+            "description": "计算安全库存,再订购点,临界缓冲和库存值."
+        },
+        "plc-modbus-diagnostics": {
+            "title": "PLC/机动车诊断助理",
+            "description": "分析警报代码,记录快照和I/O状态 带有一个引导故障排除序列。"
+        },
+        "electrical-fault-analyzer": {
+            "title": "电气断层和短环分析器",
+            "description": "估计三相断层电流和断层器中断能力。"
+        },
+        "pump-system-optimizer": {
+            "title": "泵系统曲线优化器",
+            "description": "将系统头的需求与泵头进行比较,并估计操作点."
+        },
+        "maintenance-sop-builder": {
+            "title": "数字维护 SOP 构建器",
+            "description": "建立结构化维护程序,实行安全控制,步骤并做好打印出口."
         }
     },
     "premiumFeature": {

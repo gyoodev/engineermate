@@ -21,7 +21,7 @@ import {
   PanelLeftOpen,
   Search,
 } from "lucide-react";
-import { useTranslation } from "@/hooks/use-translation";
+import { useUiText, useTranslation } from "@/hooks/use-translation";
 
 const links = [
   ["/admin", "overview", LayoutDashboard],
@@ -37,9 +37,10 @@ const links = [
 ] as const;
 
 export function AdminShell({ children }: { children: ReactNode }) {
+  const ui = useUiText();
   const pathname = usePathname();
-  const { t, lang } = useTranslation("admin");
-  const bg = lang === "bg";
+  const { t } = useTranslation("admin");
+
   const [collapsed, setCollapsed] = useState(false);
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState("");
@@ -66,7 +67,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <strong>{t("layout.adminPanel") || "Admin"}</strong>
           <button
             className="adm-toggle"
-            aria-label={bg ? "Размер на менюто" : "Toggle sidebar"}
+            aria-label={ui("Toggle sidebar")}
             aria-expanded={!collapsed}
             onClick={() => {
               setFilter("");
@@ -77,7 +78,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </button>
           <button
             className="adm-mobile"
-            aria-label={bg ? "Меню" : "Menu"}
+            aria-label={ui("Menu")}
             aria-controls="admin-links"
             aria-expanded={open}
             onClick={() => setOpen(!open)}
@@ -90,8 +91,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <Search size={16} />
             <input
               type="search"
-              placeholder={bg ? "Намери раздел" : "Find a section"}
-              aria-label={bg ? "Намери раздел" : "Find a section"}
+              placeholder={ui("Find a section")}
+              aria-label={ui("Find a section")}
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
             />
@@ -114,7 +115,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               {current[0] === href && <ChevronRight size={14} />}
             </Link>
           ))}
-          {!matches.length && <p>{bg ? "Няма резултати" : "No results"}</p>}
+          {!matches.length && <p>{ui("No results")}</p>}
         </nav>
       </aside>
       <div className="adm-body">

@@ -38,7 +38,7 @@ import {
   Loader2
 } from 'lucide-react';
 import { useToolAvailability } from '@/components/tool-availability';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 interface PresetItem {
@@ -141,6 +141,7 @@ const INITIAL_INCIDENTS: FailureIncident[] = [
 ];
 
 function ReliabilityCalculatorContent() {
+  const ui = useUiText();
   const searchParams = useSearchParams();
   const { planFor } = useToolAvailability();
   const { t } = useTranslation('tools');
@@ -435,19 +436,19 @@ Timestamp: ${new Date().toISOString()}
         <div className="relative z-10 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="bg-role-mateplus text-white font-semibold text-xs px-2.5 py-0.5 shadow-sm gap-1.5">
-              {planFor('/tools/reliability-mtbf-mttr') === 'mate+' && <><Crown className="w-3.5 h-3.5 fill-current" /> Mate+ </>}RAMS Solver
+              {planFor('/tools/reliability-mtbf-mttr') === 'mate+' && <><Crown className="w-3.5 h-3.5 fill-current" /> Mate+ </>}{ui("RAMS Solver")}
             </Badge>
             <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 text-xs px-2.5 py-0.5 font-medium">
-              ISO 14224 &amp; IEEE 493 RAMS Standard
+              {ui("ISO 14224 & IEEE 493 RAMS Standard")}
             </Badge>
           </div>
 
           <PageHeaderTitle className="text-xl sm:text-3xl md:text-4xl font-bold font-headline tracking-tight text-foreground">
-            Industrial Reliability &amp; RAMS Suite: MTBF, MTTR &amp; Malfunction Rate
+            {ui("Industrial Reliability & RAMS Suite: MTBF, MTTR & Malfunction Rate")}
           </PageHeaderTitle>
 
           <PageHeaderDescription className="text-xs sm:text-sm text-muted-foreground max-w-3xl leading-relaxed">
-            Perform precision Mean Time Between Failures (MTBF), Mean Time To Repair (MTTR), Mean Time To Failure (MTTF), failure rate (λ), operational availability (Ao), and exponential mission reliability survival curves.
+            {ui("Perform precision Mean Time Between Failures (MTBF), Mean Time To Repair (MTTR), Mean Time To Failure (MTTF), failure rate (λ), operational availability (Ao), and exponential mission reliability survival curves.")}
           </PageHeaderDescription>
         </div>
       </div>
@@ -477,7 +478,7 @@ Timestamp: ${new Date().toISOString()}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-role-mateplus flex-shrink-0" />
-                <span className="text-xs sm:text-sm font-semibold">Industrial Benchmark Presets:</span>
+                <span className="text-xs sm:text-sm font-semibold">{ui("Industrial Benchmark Presets:")}</span>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
                 {Object.entries(PRESETS).map(([key, preset]) => (
@@ -518,10 +519,10 @@ Timestamp: ${new Date().toISOString()}
               <div className="text-lg sm:text-2xl font-bold tracking-tight text-foreground font-mono">
                 {ramsResults.mtbf.toLocaleString(undefined, { maximumFractionDigits: 1 })}
               </div>
-              <span className="text-[10px] text-muted-foreground">Operating Hours / Failure</span>
+              <span className="text-[10px] text-muted-foreground">{ui("Operating Hours / Failure")}</span>
             </div>
             <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
-              Uptime Frequency
+              {ui("Uptime Frequency")}
             </div>
           </Card>
 
@@ -537,10 +538,10 @@ Timestamp: ${new Date().toISOString()}
               <div className="text-lg sm:text-2xl font-bold tracking-tight text-foreground font-mono">
                 {ramsResults.mttr.toLocaleString(undefined, { maximumFractionDigits: 1 })}
               </div>
-              <span className="text-[10px] text-muted-foreground">Hours Repair / Event</span>
+              <span className="text-[10px] text-muted-foreground">{ui("Hours Repair / Event")}</span>
             </div>
             <div className="text-[10px] text-amber-600 dark:text-amber-400 font-medium">
-              Maintainability Index
+              {ui("Maintainability Index")}
             </div>
           </Card>
 
@@ -554,7 +555,7 @@ Timestamp: ${new Date().toISOString()}
               <div className="text-lg sm:text-2xl font-bold tracking-tight text-foreground font-mono">
                 {ramsResults.mttf.toLocaleString(undefined, { maximumFractionDigits: 1 })}
               </div>
-              <span className="text-[10px] text-muted-foreground">Mean Operating Lifespan</span>
+              <span className="text-[10px] text-muted-foreground">{ui("Mean Operating Lifespan")}</span>
             </div>
             <div className="text-[10px] text-sky-600 dark:text-sky-400 font-medium">
               MTBF - MTTR
@@ -566,31 +567,31 @@ Timestamp: ${new Date().toISOString()}
             paramFocus === 'lambda' ? 'border-rose-500 ring-2 ring-rose-500/40 bg-rose-500/10' : 'border-rose-500/20 bg-rose-500/5'
           }`}>
             <div className="flex items-center justify-between text-muted-foreground">
-              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider">Rate (λ)</span>
+              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider">{ui("Rate (λ)")}</span>
               <Activity className="w-4 h-4 text-rose-500" />
             </div>
             <div className="my-1.5">
               <div className="text-lg sm:text-2xl font-bold tracking-tight text-foreground font-mono">
                 {ramsResults.lambdaPer1000h.toFixed(2)}
               </div>
-              <span className="text-[10px] text-muted-foreground">Failures / 1,000 hrs</span>
+              <span className="text-[10px] text-muted-foreground">{ui("Failures / 1,000 hrs")}</span>
             </div>
             <div className="text-[10px] text-rose-600 dark:text-rose-400 font-medium">
-              AFR: {ramsResults.afrPct.toFixed(1)}% / yr
+              AFR: {ramsResults.afrPct.toFixed(1)}{ui("% / yr")}
             </div>
           </Card>
 
           {/* Availability (Ao) */}
           <Card className="glass-card border border-emerald-500/20 bg-emerald-500/5 p-3 sm:p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between text-muted-foreground">
-              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider">Availability (Ao)</span>
+              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider">{ui("Availability (Ao)")}</span>
               <Gauge className="w-4 h-4 text-emerald-500" />
             </div>
             <div className="my-1.5">
               <div className="text-lg sm:text-2xl font-bold tracking-tight text-foreground font-mono">
                 {ramsResults.availabilityPct.toFixed(2)}%
               </div>
-              <span className="text-[10px] text-muted-foreground">Operating Uptime</span>
+              <span className="text-[10px] text-muted-foreground">{ui("Operating Uptime")}</span>
             </div>
             <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium truncate">
               {ramsResults.ninesLabel.split(' ')[0]} {ramsResults.ninesLabel.split(' ')[1]}
@@ -607,10 +608,10 @@ Timestamp: ${new Date().toISOString()}
               <div className="text-lg sm:text-2xl font-bold tracking-tight text-role-mateplus font-mono">
                 {(ramsResults.missionR * 100).toFixed(1)}%
               </div>
-              <span className="text-[10px] text-muted-foreground">Survival Probability</span>
+              <span className="text-[10px] text-muted-foreground">{ui("Survival Probability")}</span>
             </div>
             <div className="text-[10px] text-role-mateplus font-medium">
-              exp(-λ·t) Decay
+              {ui("exp(-λ·t) Decay")}
             </div>
           </Card>
         </div>
@@ -620,16 +621,16 @@ Timestamp: ${new Date().toISOString()}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-2 border-b">
             <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full sm:w-auto h-auto p-1 bg-muted/60 rounded-xl">
               <TabsTrigger value="aggregate" className="text-xs py-2 gap-1.5">
-                <BarChart3 className="w-3.5 h-3.5" /> Aggregate Sizing
+                <BarChart3 className="w-3.5 h-3.5" /> {ui("Aggregate Sizing")}
               </TabsTrigger>
               <TabsTrigger value="incidents" className="text-xs py-2 gap-1.5">
-                <Layers className="w-3.5 h-3.5" /> Incident Log ({incidents.length})
+                <Layers className="w-3.5 h-3.5" /> {ui("Incident Log (")}{incidents.length})
               </TabsTrigger>
               <TabsTrigger value="mission" className="text-xs py-2 gap-1.5">
-                <Activity className="w-3.5 h-3.5" /> Mission Decay R(t)
+                <Activity className="w-3.5 h-3.5" /> {ui("Mission Decay R(t)")}
               </TabsTrigger>
               <TabsTrigger value="availability" className="text-xs py-2 gap-1.5">
-                <DollarSign className="w-3.5 h-3.5" /> Loss &amp; Nines
+                <DollarSign className="w-3.5 h-3.5" /> {ui("Loss & Nines")}
               </TabsTrigger>
             </TabsList>
 
@@ -641,7 +642,7 @@ Timestamp: ${new Date().toISOString()}
                 className="text-xs h-8 gap-1.5 rounded-lg"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Scorecard Copied' : 'Copy Scorecard'}
+                {copied ? ui("Scorecard Copied") : ui("Copy Scorecard")}
               </Button>
               <Button
                 variant="outline"
@@ -649,7 +650,7 @@ Timestamp: ${new Date().toISOString()}
                 onClick={handleExportCSV}
                 className="text-xs h-8 gap-1.5 rounded-lg text-primary border-primary/30 hover:bg-primary/10"
               >
-                <Download className="w-3.5 h-3.5" /> Export CSV
+                <Download className="w-3.5 h-3.5" /> {ui("Export CSV")}
               </Button>
             </div>
           </div>
@@ -662,12 +663,12 @@ Timestamp: ${new Date().toISOString()}
                 <CardHeader className="p-4 sm:p-6 pb-3 sm:pb-4">
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-base sm:text-lg font-bold flex items-center gap-2">
-                      <Clock className="w-5 h-5 text-primary" /> Operating &amp; Breakdown Parameters
+                      <Clock className="w-5 h-5 text-primary" /> {ui("Operating & Breakdown Parameters")}
                     </CardTitle>
-                    <Badge variant="outline" className="text-[10px]">ISO 14224 Mode</Badge>
+                    <Badge variant="outline" className="text-[10px]">{ui("ISO 14224 Mode")}</Badge>
                   </div>
                   <CardDescription className="text-xs">
-                    Define total operational period, accumulated repair hours, and verified failure counts.
+                    {ui("Define total operational period, accumulated repair hours, and verified failure counts.")}
                   </CardDescription>
                 </CardHeader>
 
@@ -675,7 +676,7 @@ Timestamp: ${new Date().toISOString()}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <Label htmlFor="operatingHours" className="text-xs font-semibold">
-                        Total Calendar / Production Time
+                        {ui("Total Calendar / Production Time")}
                       </Label>
                       <div className="flex gap-2">
                         <Input
@@ -691,20 +692,20 @@ Timestamp: ${new Date().toISOString()}
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="hours">Hours</SelectItem>
-                            <SelectItem value="days">Days</SelectItem>
-                            <SelectItem value="shifts">Shifts</SelectItem>
+                            <SelectItem value="hours">{ui("Hours")}</SelectItem>
+                            <SelectItem value="days">{ui("Days")}</SelectItem>
+                            <SelectItem value="shifts">{ui("Shifts")}</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
                       <span className="text-[10px] text-muted-foreground">
-                        {totalPeriodHours.toLocaleString()} equivalent operational hours.
+                        {totalPeriodHours.toLocaleString()} {ui("equivalent operational hours.")}
                       </span>
                     </div>
 
                     <div className="space-y-1.5">
                       <Label htmlFor="downtimeHours" className="text-xs font-semibold">
-                        Total Repair Downtime (Hours)
+                        {ui("Total Repair Downtime (Hours)")}
                       </Label>
                       <Input
                         id="downtimeHours"
@@ -716,7 +717,7 @@ Timestamp: ${new Date().toISOString()}
                         className="h-9 text-xs font-mono"
                       />
                       <span className="text-[10px] text-muted-foreground">
-                        Actual Uptime: {(ramsResults.T_op).toLocaleString()} running hours.
+                        {ui("Actual Uptime:")} {(ramsResults.T_op).toLocaleString()} {ui("running hours.")}
                       </span>
                     </div>
                   </div>
@@ -724,7 +725,7 @@ Timestamp: ${new Date().toISOString()}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <Label htmlFor="failureCount" className="text-xs font-semibold">
-                        Total Failure Incidents (N)
+                        {ui("Total Failure Incidents (N)")}
                       </Label>
                       <Input
                         id="failureCount"
@@ -735,13 +736,13 @@ Timestamp: ${new Date().toISOString()}
                         className="h-9 text-xs font-mono"
                       />
                       <span className="text-[10px] text-muted-foreground">
-                        Verified unscheduled stoppage events.
+                        {ui("Verified unscheduled stoppage events.")}
                       </span>
                     </div>
 
                     <div className="space-y-1.5">
                       <Label htmlFor="targetMission" className="text-xs font-semibold">
-                        Mission Continuous Run Goal (Hours)
+                        {ui("Mission Continuous Run Goal (Hours)")}
                       </Label>
                       <Input
                         id="targetMission"
@@ -752,7 +753,7 @@ Timestamp: ${new Date().toISOString()}
                         className="h-9 text-xs font-mono"
                       />
                       <span className="text-[10px] text-muted-foreground">
-                        Target run duration between PM windows.
+                        {ui("Target run duration between PM windows.")}
                       </span>
                     </div>
                   </div>
@@ -760,7 +761,7 @@ Timestamp: ${new Date().toISOString()}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t">
                     <div className="space-y-1.5">
                       <Label htmlFor="hourlyCost" className="text-xs font-semibold">
-                        Hourly Downtime Loss ($/hr)
+                        {ui("Hourly Downtime Loss ($/hr)")}
                       </Label>
                       <Input
                         id="hourlyCost"
@@ -774,7 +775,7 @@ Timestamp: ${new Date().toISOString()}
 
                     <div className="space-y-1.5">
                       <Label htmlFor="repairCost" className="text-xs font-semibold">
-                        Avg Direct Repair Cost ($/event)
+                        {ui("Avg Direct Repair Cost ($/event)")}
                       </Label>
                       <Input
                         id="repairCost"
@@ -793,10 +794,10 @@ Timestamp: ${new Date().toISOString()}
               <Card className="lg:col-span-6 glass-card border shadow-sm">
                 <CardHeader className="p-4 sm:p-6 pb-3 sm:pb-4">
                   <CardTitle className="text-base sm:text-lg font-bold flex items-center gap-2">
-                    <Activity className="w-5 h-5 text-emerald-500" /> Step-by-Step RAMS Mathematical Proof
+                    <Activity className="w-5 h-5 text-emerald-500" /> {ui("Step-by-Step RAMS Mathematical Proof")}
                   </CardTitle>
                   <CardDescription className="text-xs">
-                    Engineering equations and unit derivations per IEEE 493 and ISO 14224.
+                    {ui("Engineering equations and unit derivations per IEEE 493 and ISO 14224.")}
                   </CardDescription>
                 </CardHeader>
 
@@ -804,40 +805,40 @@ Timestamp: ${new Date().toISOString()}
                   {/* MTBF Equation */}
                   <div className="p-3 rounded-xl bg-card/60 border space-y-1">
                     <div className="flex items-center justify-between font-semibold text-primary">
-                      <span>1. Mean Time Between Failures (MTBF)</span>
-                      <span className="font-mono text-foreground font-bold">{ramsResults.mtbf.toFixed(2)} hrs</span>
+                      <span>{ui("1. Mean Time Between Failures (MTBF)")}</span>
+                      <span className="font-mono text-foreground font-bold">{ramsResults.mtbf.toFixed(2)} {ui("hrs")}</span>
                     </div>
                     <div className="font-mono text-[11px] text-muted-foreground bg-muted/40 p-1.5 rounded">
-                      MTBF = (T_total - T_down) / N = ({ramsResults.T_total} - {ramsResults.T_down}) / {ramsResults.N} = {ramsResults.mtbf.toFixed(2)} hrs
+                      MTBF = (T_total - T_down) / N = ({ramsResults.T_total} - {ramsResults.T_down}) / {ramsResults.N} = {ramsResults.mtbf.toFixed(2)} {ui("hrs")}
                     </div>
                   </div>
 
                   {/* MTTR Equation */}
                   <div className="p-3 rounded-xl bg-card/60 border space-y-1">
                     <div className="flex items-center justify-between font-semibold text-amber-500">
-                      <span>2. Mean Time To Repair (MTTR)</span>
-                      <span className="font-mono text-foreground font-bold">{ramsResults.mttr.toFixed(2)} hrs</span>
+                      <span>{ui("2. Mean Time To Repair (MTTR)")}</span>
+                      <span className="font-mono text-foreground font-bold">{ramsResults.mttr.toFixed(2)} {ui("hrs")}</span>
                     </div>
                     <div className="font-mono text-[11px] text-muted-foreground bg-muted/40 p-1.5 rounded">
-                      MTTR = T_repair_total / N = {ramsResults.T_down} / {ramsResults.N} = {ramsResults.mttr.toFixed(2)} hrs ({ (ramsResults.mttr * 60).toFixed(0) } mins)
+                      MTTR = T_repair_total / N = {ramsResults.T_down} / {ramsResults.N} = {ramsResults.mttr.toFixed(2)} {ui("hrs (")}{ (ramsResults.mttr * 60).toFixed(0) } {ui("mins)")}
                     </div>
                   </div>
 
                   {/* Malfunction Rate Equation */}
                   <div className="p-3 rounded-xl bg-card/60 border space-y-1">
                     <div className="flex items-center justify-between font-semibold text-rose-500">
-                      <span>3. Malfunction / Failure Rate (λ)</span>
-                      <span className="font-mono text-foreground font-bold">{ramsResults.lambda.toExponential(4)} hr⁻¹</span>
+                      <span>{ui("3. Malfunction / Failure Rate (λ)")}</span>
+                      <span className="font-mono text-foreground font-bold">{ramsResults.lambda.toExponential(4)} {ui("hr⁻¹")}</span>
                     </div>
                     <div className="font-mono text-[11px] text-muted-foreground bg-muted/40 p-1.5 rounded">
-                      λ = 1 / MTBF = 1 / {ramsResults.mtbf.toFixed(2)} = {ramsResults.lambda.toExponential(4)} fail/hr | FIT = {ramsResults.fitRate.toFixed(0)}
+                      λ = 1 / MTBF = 1 / {ramsResults.mtbf.toFixed(2)} = {ramsResults.lambda.toExponential(4)} {ui("fail/hr | FIT =")} {ramsResults.fitRate.toFixed(0)}
                     </div>
                   </div>
 
                   {/* Availability Equation */}
                   <div className="p-3 rounded-xl bg-card/60 border space-y-1">
                     <div className="flex items-center justify-between font-semibold text-emerald-500">
-                      <span>4. Operational Availability (Ao)</span>
+                      <span>{ui("4. Operational Availability (Ao)")}</span>
                       <span className="font-mono text-foreground font-bold">{ramsResults.availabilityPct.toFixed(3)}%</span>
                     </div>
                     <div className="font-mono text-[11px] text-muted-foreground bg-muted/40 p-1.5 rounded">
@@ -858,10 +859,10 @@ Timestamp: ${new Date().toISOString()}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                       <CardTitle className="text-base sm:text-lg font-bold flex items-center gap-2">
-                        <Layers className="w-5 h-5 text-primary" /> Historical Failure Incident Breakdown
+                        <Layers className="w-5 h-5 text-primary" /> {ui("Historical Failure Incident Breakdown")}
                       </CardTitle>
                       <CardDescription className="text-xs">
-                        Log unscheduled breakdown events to derive statistical maintainability variance.
+                        {ui("Log unscheduled breakdown events to derive statistical maintainability variance.")}
                       </CardDescription>
                     </div>
                     <Button
@@ -869,7 +870,7 @@ Timestamp: ${new Date().toISOString()}
                       onClick={handleSyncIncidentsToAggregate}
                       className="text-xs h-8 gap-1.5 bg-primary text-primary-foreground"
                     >
-                      <RotateCcw className="w-3.5 h-3.5" /> Sync to Aggregate
+                      <RotateCcw className="w-3.5 h-3.5" /> {ui("Sync to Aggregate")}
                     </Button>
                   </div>
                 </CardHeader>
@@ -879,12 +880,12 @@ Timestamp: ${new Date().toISOString()}
                     <Table>
                       <TableHeader>
                         <TableRow className="bg-muted/40">
-                          <TableHead className="text-[11px] font-bold">ID &amp; Date</TableHead>
-                          <TableHead className="text-[11px] font-bold">Subsystem</TableHead>
-                          <TableHead className="text-[11px] font-bold">Failure Mode</TableHead>
-                          <TableHead className="text-[11px] font-bold text-right">Downtime</TableHead>
-                          <TableHead className="text-[11px] font-bold text-right">Repair Cost</TableHead>
-                          <TableHead className="text-[11px] font-bold text-center">Action</TableHead>
+                          <TableHead className="text-[11px] font-bold">{ui("ID & Date")}</TableHead>
+                          <TableHead className="text-[11px] font-bold">{ui("Subsystem")}</TableHead>
+                          <TableHead className="text-[11px] font-bold">{ui("Failure Mode")}</TableHead>
+                          <TableHead className="text-[11px] font-bold text-right">{ui("Downtime")}</TableHead>
+                          <TableHead className="text-[11px] font-bold text-right">{ui("Repair Cost")}</TableHead>
+                          <TableHead className="text-[11px] font-bold text-center">{ui("Action")}</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -897,7 +898,7 @@ Timestamp: ${new Date().toISOString()}
                             <TableCell className="font-semibold text-primary">{inc.subsystem}</TableCell>
                             <TableCell className="text-muted-foreground">{inc.failureMode}</TableCell>
                             <TableCell className="font-mono text-right font-bold text-amber-500">
-                              {inc.downtimeHours.toFixed(1)} hrs
+                              {inc.downtimeHours.toFixed(1)} {ui("hrs")}
                             </TableCell>
                             <TableCell className="font-mono text-right">
                               ${inc.directCost.toLocaleString()}
@@ -921,24 +922,24 @@ Timestamp: ${new Date().toISOString()}
                   {/* Add New Incident Row Form */}
                   <div className="p-3 rounded-xl bg-card/60 border space-y-3">
                     <span className="text-xs font-semibold flex items-center gap-1.5">
-                      <Plus className="w-3.5 h-3.5 text-primary" /> Log New Failure Incident
+                      <Plus className="w-3.5 h-3.5 text-primary" /> {ui("Log New Failure Incident")}
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                       <Input
-                        placeholder="Subsystem / Part (e.g. Pump Seal)"
+                        placeholder={ui("Subsystem / Part (e.g. Pump Seal)")}
                         value={newIncidentSubsystem}
                         onChange={(e) => setNewIncidentSubsystem(e.target.value)}
                         className="h-8 text-xs"
                       />
                       <Input
-                        placeholder="Failure Mode (e.g. Fatigue crack)"
+                        placeholder={ui("Failure Mode (e.g. Fatigue crack)")}
                         value={newIncidentMode}
                         onChange={(e) => setNewIncidentMode(e.target.value)}
                         className="h-8 text-xs"
                       />
                       <Input
                         type="number"
-                        placeholder="Downtime (hrs)"
+                        placeholder={ui("Downtime (hrs)")}
                         value={newIncidentDowntime}
                         onChange={(e) => setNewIncidentDowntime(Number(e.target.value) || 0)}
                         className="h-8 text-xs font-mono"
@@ -946,13 +947,13 @@ Timestamp: ${new Date().toISOString()}
                       <div className="flex gap-1.5">
                         <Input
                           type="number"
-                          placeholder="Cost ($)"
+                          placeholder={ui("Cost ($)")}
                           value={newIncidentCost}
                           onChange={(e) => setNewIncidentCost(Number(e.target.value) || 0)}
                           className="h-8 text-xs font-mono"
                         />
                         <Button size="sm" onClick={handleAddIncident} className="h-8 text-xs px-3">
-                          Add
+                          {ui("Add")}
                         </Button>
                       </div>
                     </div>
@@ -964,43 +965,43 @@ Timestamp: ${new Date().toISOString()}
               <Card className="lg:col-span-4 glass-card border shadow-sm flex flex-col justify-between">
                 <CardHeader className="p-4 sm:p-6 pb-3">
                   <CardTitle className="text-base sm:text-lg font-bold flex items-center gap-2">
-                    <TrendingUp className="w-5 h-5 text-role-mateplus" /> Empirical Variance Analytics
+                    <TrendingUp className="w-5 h-5 text-role-mateplus" /> {ui("Empirical Variance Analytics")}
                   </CardTitle>
                   <CardDescription className="text-xs">
-                    Statistical spread and maintainability predictability.
+                    {ui("Statistical spread and maintainability predictability.")}
                   </CardDescription>
                 </CardHeader>
 
                 <CardContent className="p-4 sm:p-6 pt-0 space-y-3 text-xs">
                   <div className="flex justify-between items-center py-2 border-b">
-                    <span className="text-muted-foreground">Logged Incidents:</span>
-                    <span className="font-mono font-bold text-foreground">{incidentStats.count} events</span>
+                    <span className="text-muted-foreground">{ui("Logged Incidents:")}</span>
+                    <span className="font-mono font-bold text-foreground">{incidentStats.count} {ui("events")}</span>
                   </div>
                   <div className="flex justify-between items-center py-2 border-b">
-                    <span className="text-muted-foreground">Total Breakdown Downtime:</span>
-                    <span className="font-mono font-bold text-amber-500">{incidentStats.totalDowntime.toFixed(1)} hrs</span>
+                    <span className="text-muted-foreground">{ui("Total Breakdown Downtime:")}</span>
+                    <span className="font-mono font-bold text-amber-500">{incidentStats.totalDowntime.toFixed(1)} {ui("hrs")}</span>
                   </div>
                   <div className="flex justify-between items-center py-2 border-b">
-                    <span className="text-muted-foreground">Mean Time To Repair (MTTR):</span>
-                    <span className="font-mono font-bold text-primary">{incidentStats.meanMTTR.toFixed(2)} hrs</span>
+                    <span className="text-muted-foreground">{ui("Mean Time To Repair (MTTR):")}</span>
+                    <span className="font-mono font-bold text-primary">{incidentStats.meanMTTR.toFixed(2)} {ui("hrs")}</span>
                   </div>
                   <div className="flex justify-between items-center py-2 border-b">
-                    <span className="text-muted-foreground">MTTR Std Deviation (σ):</span>
-                    <span className="font-mono font-bold text-foreground">±{incidentStats.stdDev.toFixed(2)} hrs</span>
+                    <span className="text-muted-foreground">{ui("MTTR Std Deviation (σ):")}</span>
+                    <span className="font-mono font-bold text-foreground">±{incidentStats.stdDev.toFixed(2)} {ui("hrs")}</span>
                   </div>
                   <div className="flex justify-between items-center py-2 border-b">
-                    <span className="text-muted-foreground">Min / Max Outlier:</span>
+                    <span className="text-muted-foreground">{ui("Min / Max Outlier:")}</span>
                     <span className="font-mono font-bold text-foreground">{incidentStats.minDT.toFixed(1)}h / {incidentStats.maxDT.toFixed(1)}h</span>
                   </div>
                   <div className="flex justify-between items-center py-2">
-                    <span className="text-muted-foreground">Total Incident Cost:</span>
+                    <span className="text-muted-foreground">{ui("Total Incident Cost:")}</span>
                     <span className="font-mono font-bold text-rose-500">${incidentStats.totalCost.toLocaleString()}</span>
                   </div>
                 </CardContent>
 
                 <CardFooter className="p-4 sm:p-6 pt-0">
                   <div className="w-full p-2.5 rounded-xl bg-muted/40 text-[11px] text-muted-foreground">
-                    💡 <strong>Predictability:</strong> Standard deviation of repair time indicates procedure consistency and spare parts availability.
+                    💡 <strong>{ui("Predictability:")}</strong> {ui("Standard deviation of repair time indicates procedure consistency and spare parts availability.")}
                   </div>
                 </CardFooter>
               </Card>
@@ -1016,14 +1017,14 @@ Timestamp: ${new Date().toISOString()}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                       <CardTitle className="text-base sm:text-lg font-bold flex items-center gap-2">
-                        <Activity className="w-5 h-5 text-role-mateplus" /> Exponential Reliability Decay: R(t) = e^(-λt)
+                        <Activity className="w-5 h-5 text-role-mateplus" /> {ui("Exponential Reliability Decay: R(t) = e^(-λt)")}
                       </CardTitle>
                       <CardDescription className="text-xs">
-                        Probability of equipment operating without failure over continuous mission time t.
+                        {ui("Probability of equipment operating without failure over continuous mission time t.")}
                       </CardDescription>
                     </div>
                     <Badge className="bg-role-mateplus text-white text-xs px-2.5 py-0.5 self-start sm:self-auto">
-                      MTBF = {ramsResults.mtbf.toFixed(0)} hrs
+                      MTBF = {ramsResults.mtbf.toFixed(0)} {ui("hrs")}
                     </Badge>
                   </div>
                 </CardHeader>
@@ -1067,8 +1068,8 @@ Timestamp: ${new Date().toISOString()}
 
                     <div className="flex justify-between items-center text-[10px] text-muted-foreground pt-2 border-t">
                       <span>0h (100% R)</span>
-                      <span>B10 Life: {ramsResults.b10LifeHours.toFixed(0)}h</span>
-                      <span>Median (B50): {ramsResults.b50LifeHours.toFixed(0)}h</span>
+                      <span>{ui("B10 Life:")} {ramsResults.b10LifeHours.toFixed(0)}h</span>
+                      <span>{ui("Median (B50):")} {ramsResults.b50LifeHours.toFixed(0)}h</span>
                       <span>MTBF: {ramsResults.mtbf.toFixed(0)}h (36.8% R)</span>
                       <span>{curveSvgPoints.maxT.toFixed(0)}h</span>
                     </div>
@@ -1077,8 +1078,8 @@ Timestamp: ${new Date().toISOString()}
                   {/* Interactive Mission Duration Slider */}
                   <div className="space-y-2 pt-2">
                     <div className="flex justify-between text-xs">
-                      <span className="font-semibold">Adjust Target Mission Run Time (t):</span>
-                      <span className="font-mono font-bold text-role-mateplus">{targetMissionHours} continuous hours</span>
+                      <span className="font-semibold">{ui("Adjust Target Mission Run Time (t):")}</span>
+                      <span className="font-mono font-bold text-role-mateplus">{targetMissionHours} {ui("continuous hours")}</span>
                     </div>
                     <Slider
                       value={[targetMissionHours]}
@@ -1095,53 +1096,53 @@ Timestamp: ${new Date().toISOString()}
               <Card className="lg:col-span-4 glass-card border shadow-sm flex flex-col justify-between">
                 <CardHeader className="p-4 sm:p-6 pb-3">
                   <CardTitle className="text-base sm:text-lg font-bold flex items-center gap-2">
-                    <ShieldCheck className="w-5 h-5 text-emerald-500" /> Mission Reliability Matrix
+                    <ShieldCheck className="w-5 h-5 text-emerald-500" /> {ui("Mission Reliability Matrix")}
                   </CardTitle>
                   <CardDescription className="text-xs">
-                    Survival probability vs breakdown risk analysis.
+                    {ui("Survival probability vs breakdown risk analysis.")}
                   </CardDescription>
                 </CardHeader>
 
                 <CardContent className="p-4 sm:p-6 pt-0 space-y-3.5 text-xs">
                   <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
                     <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                      Survival Probability R({targetMissionHours}h)
+                      {ui("Survival Probability R(")}{targetMissionHours}h)
                     </div>
                     <div className="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400 my-1">
                       {(ramsResults.missionR * 100).toFixed(2)}%
                     </div>
                     <p className="text-[10px] text-muted-foreground">
-                      Probability asset completes {targetMissionHours} hours continuous run with zero breakdowns.
+                      {ui("Probability asset completes")} {targetMissionHours} {ui("hours continuous run with zero breakdowns.")}
                     </p>
                   </div>
 
                   <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20">
                     <div className="text-[11px] text-rose-600 dark:text-rose-400 font-semibold">
-                      Failure Probability F({targetMissionHours}h)
+                      {ui("Failure Probability F(")}{targetMissionHours}h)
                     </div>
                     <div className="text-2xl font-bold font-mono text-rose-600 dark:text-rose-400 my-1">
                       {(ramsResults.missionUnreliabilityF * 100).toFixed(2)}%
                     </div>
                     <p className="text-[10px] text-muted-foreground">
-                      Unreliability risk over the target continuous operating period.
+                      {ui("Unreliability risk over the target continuous operating period.")}
                     </p>
                   </div>
 
                   <div className="space-y-1.5 pt-1">
                     <div className="flex justify-between text-[11px]">
-                      <span className="text-muted-foreground">B10 Bearing / Asset Life:</span>
-                      <span className="font-mono font-semibold">{ramsResults.b10LifeHours.toFixed(1)} hrs</span>
+                      <span className="text-muted-foreground">{ui("B10 Bearing / Asset Life:")}</span>
+                      <span className="font-mono font-semibold">{ramsResults.b10LifeHours.toFixed(1)} {ui("hrs")}</span>
                     </div>
                     <div className="flex justify-between text-[11px]">
-                      <span className="text-muted-foreground">Median Survival (B50):</span>
-                      <span className="font-mono font-semibold">{ramsResults.b50LifeHours.toFixed(1)} hrs</span>
+                      <span className="text-muted-foreground">{ui("Median Survival (B50):")}</span>
+                      <span className="font-mono font-semibold">{ramsResults.b50LifeHours.toFixed(1)} {ui("hrs")}</span>
                     </div>
                   </div>
                 </CardContent>
 
                 <CardFooter className="p-4 sm:p-6 pt-0">
                   <div className="w-full text-[11px] p-2.5 rounded-xl bg-muted/40 text-muted-foreground">
-                    ℹ️ For mission-critical equipment, scheduled preventive overhaul is recommended before reaching the <strong>B10</strong> threshold.
+                    {ui("ℹ️ For mission-critical equipment, scheduled preventive overhaul is recommended before reaching the")} <strong>B10</strong> {ui("threshold.")}
                   </div>
                 </CardFooter>
               </Card>
@@ -1155,17 +1156,17 @@ Timestamp: ${new Date().toISOString()}
               <Card className="lg:col-span-6 glass-card border shadow-sm">
                 <CardHeader className="p-4 sm:p-6 pb-3">
                   <CardTitle className="text-base sm:text-lg font-bold flex items-center gap-2">
-                    <Gauge className="w-5 h-5 text-emerald-500" /> Six Sigma Availability Classification
+                    <Gauge className="w-5 h-5 text-emerald-500" /> {ui("Six Sigma Availability Classification")}
                   </CardTitle>
                   <CardDescription className="text-xs">
-                    Benchmarking uptime against industrial "Nines of Availability" standards.
+                    {ui("Benchmarking uptime against industrial \"Nines of Availability\" standards.")}
                   </CardDescription>
                 </CardHeader>
 
                 <CardContent className="p-4 sm:p-6 pt-0 space-y-3">
                   <div className="p-3.5 rounded-2xl bg-card/60 border flex items-center justify-between">
                     <div>
-                      <div className="text-xs text-muted-foreground">Current Operational Availability (Ao)</div>
+                      <div className="text-xs text-muted-foreground">{ui("Current Operational Availability (Ao)")}</div>
                       <div className="text-2xl font-bold font-mono text-primary">{ramsResults.availabilityPct.toFixed(3)}%</div>
                     </div>
                     <Badge className="bg-emerald-500 text-white text-xs px-2.5 py-1">
@@ -1190,7 +1191,7 @@ Timestamp: ${new Date().toISOString()}
                       >
                         <div className="flex items-center gap-2">
                           {tier.active ? <CheckCircle2 className="w-4 h-4 text-primary" /> : <div className="w-4 h-4 rounded-full border border-muted" />}
-                          <span>{tier.name}</span>
+                          <span>{ui(tier.name)}</span>
                         </div>
                         <span className="font-mono text-[11px] text-muted-foreground">{tier.maxDowntime}</span>
                       </div>
@@ -1203,62 +1204,62 @@ Timestamp: ${new Date().toISOString()}
               <Card className="lg:col-span-6 glass-card border shadow-sm flex flex-col justify-between">
                 <CardHeader className="p-4 sm:p-6 pb-3">
                   <CardTitle className="text-base sm:text-lg font-bold flex items-center gap-2">
-                    <DollarSign className="w-5 h-5 text-amber-500" /> Annual Downtime Liability &amp; TPM ROI
+                    <DollarSign className="w-5 h-5 text-amber-500" /> {ui("Annual Downtime Liability & TPM ROI")}
                   </CardTitle>
                   <CardDescription className="text-xs">
-                    Calculate financial exposure and projected ROI from MTTR reduction initiatives.
+                    {ui("Calculate financial exposure and projected ROI from MTTR reduction initiatives.")}
                   </CardDescription>
                 </CardHeader>
 
                 <CardContent className="p-4 sm:p-6 pt-0 space-y-4 text-xs">
                   <div className="grid grid-cols-2 gap-3">
                     <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20">
-                      <div className="text-[10px] text-muted-foreground uppercase font-semibold">Annual Production Loss</div>
+                      <div className="text-[10px] text-muted-foreground uppercase font-semibold">{ui("Annual Production Loss")}</div>
                       <div className="text-xl font-bold font-mono text-rose-600 dark:text-rose-400 my-1">
                         ${ramsResults.annualLostProductionCost.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                       </div>
                       <span className="text-[10px] text-muted-foreground">
-                        {ramsResults.annualizedDowntimeHours.toFixed(1)} hrs/yr @ ${hourlyDowntimeCost}/hr
+                        {ramsResults.annualizedDowntimeHours.toFixed(1)} {ui("hrs/yr @ $")}{hourlyDowntimeCost}{ui("/hr")}
                       </span>
                     </div>
 
                     <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                      <div className="text-[10px] text-muted-foreground uppercase font-semibold">Direct Repair Costs</div>
+                      <div className="text-[10px] text-muted-foreground uppercase font-semibold">{ui("Direct Repair Costs")}</div>
                       <div className="text-xl font-bold font-mono text-amber-600 dark:text-amber-400 my-1">
                         ${ramsResults.annualDirectRepairCost.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                       </div>
                       <span className="text-[10px] text-muted-foreground">
-                        Parts &amp; maintenance labor
+                        {ui("Parts & maintenance labor")}
                       </span>
                     </div>
                   </div>
 
                   <div className="p-3 rounded-xl bg-card/60 border flex justify-between items-center">
-                    <span className="font-semibold text-foreground">Total Annual Reliability Loss:</span>
+                    <span className="font-semibold text-foreground">{ui("Total Annual Reliability Loss:")}</span>
                     <span className="text-lg font-bold font-mono text-role-mateplus">
-                      ${ramsResults.totalAnnualReliabilityLiability.toLocaleString(undefined, { maximumFractionDigits: 0 })} / yr
+                      ${ramsResults.totalAnnualReliabilityLiability.toLocaleString(undefined, { maximumFractionDigits: 0 })} {ui("/ yr")}
                     </span>
                   </div>
 
                   {/* MTTR Improvement Simulation */}
                   <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
                     <div className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                      <TrendingDown className="w-4 h-4" /> 30% MTTR Reduction Simulation (Rapid SOPs &amp; Kits)
+                      <TrendingDown className="w-4 h-4" /> {ui("30% MTTR Reduction Simulation (Rapid SOPs & Kits)")}
                     </div>
                     <div className="text-[11px] text-muted-foreground">
-                      Reducing average repair duration from <strong>{ramsResults.mttr.toFixed(1)}h</strong> to <strong>{(ramsResults.mttr * 0.7).toFixed(1)}h</strong> yields:
+                      {ui("Reducing average repair duration from")} <strong>{ramsResults.mttr.toFixed(1)}h</strong> {ui("to")} <strong>{(ramsResults.mttr * 0.7).toFixed(1)}h</strong> {ui("yields:")}
                     </div>
                     <div className="grid grid-cols-2 gap-2 font-mono text-xs pt-1">
                       <div className="p-2 rounded-lg bg-card/60 border">
-                        <div className="text-[10px] text-muted-foreground">Annual Production Savings</div>
+                        <div className="text-[10px] text-muted-foreground">{ui("Annual Production Savings")}</div>
                         <div className="font-bold text-emerald-600 dark:text-emerald-400">
                           +${(ramsResults.annualLostProductionCost * 0.3).toLocaleString(undefined, { maximumFractionDigits: 0 })}
                         </div>
                       </div>
                       <div className="p-2 rounded-lg bg-card/60 border">
-                        <div className="text-[10px] text-muted-foreground">Recaptured Uptime</div>
+                        <div className="text-[10px] text-muted-foreground">{ui("Recaptured Uptime")}</div>
                         <div className="font-bold text-primary">
-                          +{(ramsResults.annualizedDowntimeHours * 0.3).toFixed(1)} hrs/yr
+                          +{(ramsResults.annualizedDowntimeHours * 0.3).toFixed(1)} {ui("hrs/yr")}
                         </div>
                       </div>
                     </div>
@@ -1267,7 +1268,7 @@ Timestamp: ${new Date().toISOString()}
 
                 <CardFooter className="p-4 sm:p-6 pt-0">
                   <div className="w-full text-[11px] text-muted-foreground">
-                    💡 Implementing predictive condition monitoring (vibration &amp; oil analysis) typically increases MTBF by 25–40%.
+                    {ui("💡 Implementing predictive condition monitoring (vibration & oil analysis) typically increases MTBF by 25–40%.")}
                   </div>
                 </CardFooter>
               </Card>

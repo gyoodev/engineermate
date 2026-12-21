@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { ShieldCheck, Award, Wrench, Zap } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 
 export interface ReputationTier {
   level: number;
@@ -86,6 +86,7 @@ export function ReputationBadge({
   size?: 'xs' | 'sm' | 'md';
   className?: string;
 }) {
+  const ui = useUiText();
   const { t } = useTranslation('community');
   const points = explicitPoints !== undefined ? explicitPoints : calculateReputationPoints(userProfile);
   const tier = getReputationTier(points);
@@ -112,13 +113,13 @@ export function ReputationBadge({
           >
             <Icon className={cn(size === 'xs' ? 'w-2.5 h-2.5' : size === 'sm' ? 'w-3 h-3' : 'w-3.5 h-3.5', tier.colorClass)} />
             <span className="truncate max-w-[120px]">{title}</span>
-            {showPoints && <span className="font-mono opacity-75 text-[9px]">({points} pts)</span>}
+            {showPoints && <span className="font-mono opacity-75 text-[9px]">({points} {ui("pts)")}</span>}
           </Badge>
         </TooltipTrigger>
         <TooltipContent side="top" className="text-xs max-w-xs space-y-1">
           <p className="font-semibold text-foreground">{title} ({tierLabel} {tier.level})</p>
           <p className="text-muted-foreground text-[11px]">
-            {scoreLabel} <strong className="text-foreground">{points} pts</strong>. {scoreExpl}
+            {scoreLabel} <strong className="text-foreground">{points} {ui("pts")}</strong>. {scoreExpl}
           </p>
         </TooltipContent>
       </Tooltip>

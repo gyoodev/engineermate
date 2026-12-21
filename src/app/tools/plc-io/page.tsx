@@ -11,7 +11,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Cpu, ChevronsRight } from 'lucide-react';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 const formSchema = z.object({
@@ -25,6 +25,7 @@ const binToDec = (b: string) => parseInt(b, 2);
 
 
 export default function PlcIoPage() {
+  const ui = useUiText();
   const { t } = useTranslation('tools');
   const [result, setResult] = useState<{ dec: number; hex: string; bin: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -105,7 +106,7 @@ export default function PlcIoPage() {
                   <FormItem>
                     <FormLabel>{t('plcIo.addressLabel')}</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g., 255, 0xFF, or 0b11111111" {...field} />
+                      <Input placeholder={ui("e.g., 255, 0xFF, or 0b11111111")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

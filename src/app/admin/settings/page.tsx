@@ -45,7 +45,7 @@ import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 
 const settingsSchema = z.object({
   // General platform settings
@@ -88,12 +88,13 @@ const channelFields = [
 ] as const;
 
 export default function AdminSettingsPage() {
+  const ui = useUiText();
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
   const { toast } = useToast();
-  const { t, lang } = useTranslation('admin');
+  const { t } = useTranslation('admin');
   const { t: common } = useTranslation('common');
-  const bg=lang==='bg';
+
   const [testingPayPal,setTestingPayPal]=useState(false);
   const [paypalResult,setPaypalResult]=useState<{ok:boolean;message:string}>();
 
@@ -201,15 +202,15 @@ export default function AdminSettingsPage() {
 
   async function checkPayPal(){
       const messages:Record<string,string>={
-        firebase:bg?'Firebase не успя да провери сесията. Проверете проекта и правата на Firebase Admin.':'Firebase session verification failed. Check project and Admin permissions.',
-        project:bg?'Browser и server използват различни Firebase проекти.':'The browser and server use different Firebase projects.',
-        auth:bg?'Firebase Auth не може да валидира server token-а.':'Firebase Auth cannot validate the server token.',
-        session:bg?'Сесията е изтекла. Излезте и влезте отново.':'The Firebase session is expired. Sign in again.',
-        firestore:bg?'Firebase Admin няма достъп до Firestore или admin профила.':'Firebase Admin cannot access Firestore or the admin profile.',
-      admin:bg?'Влезте отново с администраторски права.':'Sign in again as an administrator.',
-      missing:bg?'Запазете Client ID, Secret и среда.':'Save Client ID, secret and environment first.',
-      gateway:bg?'Неуспешна връзка с PayPal. Проверете ключовете и избраната среда.':'PayPal authentication failed. Check the credentials and environment.',
-      limit:bg?'Опитайте отново след минута.':'Try again in a minute.',
+        firebase:ui("Firebase session verification failed. Check project and Admin permissions."),
+        project:ui("The browser and server use different Firebase projects."),
+        auth:ui("Firebase Auth cannot validate the server token."),
+        session:ui("The Firebase session is expired. Sign in again."),
+        firestore:ui("Firebase Admin cannot access Firestore or the admin profile."),
+      admin:ui("Sign in again as an administrator."),
+      missing:ui("Save Client ID, secret and environment first."),
+      gateway:ui("PayPal authentication failed. Check the credentials and environment."),
+      limit:ui("Try again in a minute."),
     };
     setTestingPayPal(true);
     setPaypalResult(undefined);
@@ -226,10 +227,10 @@ export default function AdminSettingsPage() {
         }}),
       });
       const result=await response.json();
-      if(response.ok && result.success)setPaypalResult({ok:true,message:`PayPal · ${result.environment} — ${bg?'успешна връзка':'connected'}`});
+      if(response.ok && result.success)setPaypalResult({ok:true,message:`PayPal · ${result.environment} — ${ui("connected")}`});
       else setPaypalResult({ok:false,message:messages[result.code] || messages.gateway});
     }catch{
-      setPaypalResult({ok:false,message:bg?'Проверката е недостъпна.':'Connection test unavailable.'});
+      setPaypalResult({ok:false,message:ui("Connection test unavailable.")});
     }finally{setTestingPayPal(false)}
   }
 
@@ -261,7 +262,7 @@ export default function AdminSettingsPage() {
         description: t('settings.toast.successDescription') || 'Platform, PayPal, Mailer, and File Upload configuration updated successfully.',
       });
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Error', description: error.message });
+      toast({ variant: 'destructive', title: ui("Error"), description: error.message });
     } finally {
       setLoading(false);
     }
@@ -307,19 +308,19 @@ export default function AdminSettingsPage() {
           description: data.message,
         });
       } else {
-        setSmtpTestResult({ success: false, message: data.error || 'Connection failed.' });
+        setSmtpTestResult({ success: false, message: data.error || ui("Connection failed.") });
         toast({
           variant: 'destructive',
           title: t('settings.smtp.testFailedTitle') || 'SMTP Test Failed',
-          description: data.error || 'Could not connect to SMTP server.',
+          description: data.error || ui("Could not connect to SMTP server."),
         });
       }
     } catch (err: any) {
-      setSmtpTestResult({ success: false, message: err.message || 'Network error.' });
+      setSmtpTestResult({ success: false, message: err.message || ui("Network error.") });
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: err.message || 'Failed to trigger test email.',
+        title: ui("Error"),
+        description: err.message || ui("Failed to trigger test email."),
       });
     } finally {
       setIsTestingSmtp(false);
@@ -341,8 +342,8 @@ export default function AdminSettingsPage() {
           <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
             <Shield className="h-12 w-12 text-destructive" />
           </div>
-          <CardTitle className="pt-4 text-xl">Access Denied</CardTitle>
-          <CardDescription>You need administrator permissions to view system settings.</CardDescription>
+          <CardTitle className="pt-4 text-xl">{ui("Access Denied")}</CardTitle>
+          <CardDescription>{ui("You need administrator permissions to view system settings.")}</CardDescription>
         </CardHeader>
       </Card>
     );
@@ -361,20 +362,20 @@ export default function AdminSettingsPage() {
             </CardDescription>
           </div>
           <Badge variant="outline" className="w-fit text-xs gap-1 py-1">
-            <Sparkles className="w-3.5 h-3.5 text-primary" /> {form.formState.isDirty ? (bg?'Незапазени промени':'Unsaved changes') : (bg?'Настройки':'Configuration')}
+            <Sparkles className="w-3.5 h-3.5 text-primary" /> {form.formState.isDirty ? (ui("Unsaved changes")) : (ui("Configuration"))}
           </Badge>
         </div>
       </CardHeader>
 
       <CardContent className="pt-0">
-        <nav className="adm-jump" aria-label={bg?'Настройки':'Settings'}>
-          <a href="#general"><Globe/>{bg?'Общи':'General'}</a>
+        <nav className="adm-jump" aria-label={ui("Settings")}>
+          <a href="#general"><Globe/>{ui("General")}</a>
           <a href="#contact"><LifeBuoy/>{t('settings.contact.title') || 'Contact page'}</a>
           <a href="#smtp"><Mail/>SMTP</a>
-          <a href="#uploads"><UploadCloud/>{bg?'Файлове':'Uploads'}</a>
+          <a href="#uploads"><UploadCloud/>{ui("Uploads")}</a>
           <a href="#paypal"><CreditCard/>PayPal</a>
-          <a href="#pricing"><Tag/>{bg?'Цени':'Pricing'}</a>
-          <a href="#banners"><Bell/>{bg?'Известия':'Banners'}</a>
+          <a href="#pricing"><Tag/>{ui("Pricing")}</a>
+          <a href="#banners"><Bell/>{ui("Banners")}</a>
         </nav>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -482,11 +483,11 @@ export default function AdminSettingsPage() {
                       <FormLabel className="text-xs font-semibold">
                         {field.value ? (
                           <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px]">
-                            SMTP Active
+                            {ui("SMTP Active")}
                           </Badge>
                         ) : (
                           <Badge variant="outline" className="text-muted-foreground text-[10px]">
-                            SMTP Disabled
+                            {ui("SMTP Disabled")}
                           </Badge>
                         )}
                       </FormLabel>
@@ -499,7 +500,7 @@ export default function AdminSettingsPage() {
               <div className="p-4 rounded-xl border glass-panel space-y-4">
                 {/* Presets Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
-                  <span className="text-[11px] font-semibold text-muted-foreground">Quick Provider Presets:</span>
+                  <span className="text-[11px] font-semibold text-muted-foreground">{ui("Quick Provider Presets:")}</span>
                   <div className="flex items-center gap-1.5">
                     <Button
                       type="button"
@@ -512,7 +513,7 @@ export default function AdminSettingsPage() {
                       }}
                       className="h-6 text-[10px] px-2.5"
                     >
-                      Gmail (Port 587)
+                      {ui("Gmail (Port 587)")}
                     </Button>
                     <Button
                       type="button"
@@ -525,7 +526,7 @@ export default function AdminSettingsPage() {
                       }}
                       className="h-6 text-[10px] px-2.5"
                     >
-                      Outlook / 365
+                      {ui("Outlook / 365")}
                     </Button>
                   </div>
                 </div>
@@ -534,26 +535,26 @@ export default function AdminSettingsPage() {
                 {(form.watch('smtpHost')?.toLowerCase().includes('gmail') || form.watch('smtpUser')?.toLowerCase().includes('@gmail')) && (
                   <div className="p-3 rounded-lg bg-sky-500/10 border border-sky-500/30 text-xs space-y-1 text-sky-800 dark:text-sky-200">
                     <div className="font-semibold flex items-center gap-1.5 text-sky-600 dark:text-sky-400">
-                      <Shield className="w-3.5 h-3.5" /> Gmail / Google Workspace Setup Instructions
+                      <Shield className="w-3.5 h-3.5" /> {ui("Gmail / Google Workspace Setup Instructions")}
                     </div>
                     <p className="text-[11px] leading-relaxed text-muted-foreground">
-                      Google does not accept regular Google account passwords for SMTP. You must generate a <strong>16-character App Password</strong>:
+                      {ui("Google does not accept regular Google account passwords for SMTP. You must generate a")} <strong>{ui("16-character App Password")}</strong>:
                     </p>
                     <ol className="list-decimal pl-4 space-y-0.5 text-[11px] text-muted-foreground">
-                      <li>Enable <strong>2-Step Verification</strong> on your Google Account.</li>
+                      <li>{ui("Enable")} <strong>{ui("2-Step Verification")}</strong> {ui("on your Google Account.")}</li>
                       <li>
-                        Visit{' '}
+                        {ui("Visit")}{' '}
                         <a
                           href="https://myaccount.google.com/apppasswords"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="font-semibold text-primary hover:underline inline-flex items-center gap-0.5"
                         >
-                          myaccount.google.com/apppasswords ↗
+                          {ui("myaccount.google.com/apppasswords ↗")}
                         </a>
                       </li>
-                      <li>Create an app named <strong>EngineerMate</strong> and copy the 16-character code.</li>
-                      <li>Paste the 16-character code directly into the <strong>SMTP Password</strong> field below.</li>
+                      <li>{ui("Create an app named")} <strong>EngineerMate</strong> {ui("and copy the 16-character code.")}</li>
+                      <li>{ui("Paste the 16-character code directly into the")} <strong>{ui("SMTP Password")}</strong> {ui("field below.")}</li>
                     </ol>
                   </div>
                 )}
@@ -567,7 +568,7 @@ export default function AdminSettingsPage() {
                         <FormLabel className="text-xs">{t('settings.smtp.host') || 'SMTP Host'}</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="e.g., smtp.gmail.com, mail.engineermate.com"
+                            placeholder={ui("e.g., smtp.gmail.com, mail.engineermate.com")}
                             className="h-9 text-xs font-mono"
                             {...field}
                           />
@@ -634,7 +635,7 @@ export default function AdminSettingsPage() {
                             onClick={() => setShowSmtpPass(!showSmtpPass)}
                           >
                             {showSmtpPass ? <EyeOff className="w-3 h-3 mr-1" /> : <Eye className="w-3 h-3 mr-1" />}
-                            {showSmtpPass ? 'Hide' : 'Show'}
+                            {showSmtpPass ? ui("Hide") : ui("Show")}
                           </Button>
                         </div>
                         <FormControl>
@@ -756,7 +757,7 @@ export default function AdminSettingsPage() {
                         <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
                       )}
                       <div className="space-y-0.5">
-                        <p className="font-semibold">{smtpTestResult.success ? 'SMTP Connection Succeeded' : 'SMTP Error'}</p>
+                        <p className="font-semibold">{smtpTestResult.success ? ui("SMTP Connection Succeeded") : ui("SMTP Error")}</p>
                         <p className="text-[11px] leading-tight font-mono">{smtpTestResult.message}</p>
                       </div>
                     </div>
@@ -775,7 +776,7 @@ export default function AdminSettingsPage() {
                     <UploadCloud className="w-4 h-4 text-primary" /> {t('settings.mega.title') || 'MEGA file uploads'}
                   </h3>
                   <p className="text-xs text-muted-foreground">
-                    {bg?'Само за прикачени файлове в общността. Библиотеката използва хостинга на приложението.':'Community attachments only. Reference documents use application storage.'}
+                    {ui("Community attachments only. Reference documents use application storage.")}
                   </p>
                 </div>
                 <Badge variant="outline" className="text-[11px] font-mono gap-1 border-primary/30 text-primary">
@@ -841,15 +842,15 @@ export default function AdminSettingsPage() {
                     <CreditCard className="w-4 h-4 text-primary" /> {t('settings.paypal.title') || 'PayPal Payment Gateway'}
                   </h3>
                   <p className="text-xs text-muted-foreground">
-                    {bg?'Проверката използва запазените настройки и не създава плащане. Mate+ се таксува в EUR.':'Test the saved credentials without creating a payment. Mate+ checkout uses EUR.'}
+                    {ui("Test the saved credentials without creating a payment. Mate+ checkout uses EUR.")}
                   </p>
                 </div>
               </div>
               <div className="flex flex-wrap gap-3 items-center">
                 <Button type="button" onClick={checkPayPal} disabled={loading || testingPayPal || form.formState.isDirty} className="gap-2">
-                  {testingPayPal?<Loader2 className="animate-spin"/>:<Server/>}{bg?'Провери връзката':'Test connection'}
+                  {testingPayPal?<Loader2 className="animate-spin"/>:<Server/>}{ui("Test connection")}
                 </Button>
-                {form.formState.isDirty ? <span className="text-xs text-amber-300">{bg?'Първо запазете настройките.':'Save changes first.'}</span>
+                {form.formState.isDirty ? <span className="text-xs text-amber-300">{ui("Save changes first.")}</span>
                   : paypalResult && <span role="status" className={paypalResult.ok?'text-sm text-emerald-300':'text-sm text-red-300'}>{paypalResult.message}</span>}
               </div>
 
@@ -912,7 +913,7 @@ export default function AdminSettingsPage() {
                             onClick={() => setShowSecret(!showSecret)}
                           >
                             {showSecret ? <EyeOff className="w-3 h-3 mr-1" /> : <Eye className="w-3 h-3 mr-1" />}
-                            {showSecret ? 'Hide' : 'Show'}
+                            {showSecret ? ui("Hide") : ui("Show")}
                           </Button>
                         </div>
                         <FormControl>
@@ -938,15 +939,15 @@ export default function AdminSettingsPage() {
                         <Select onValueChange={field.onChange} value={field.value}>
                           <FormControl>
                             <SelectTrigger className="h-9 text-xs font-semibold">
-                              <SelectValue placeholder="Select mode" />
+                              <SelectValue placeholder={ui("Select mode")} />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
                             <SelectItem value="live" className="text-xs text-emerald-600 font-semibold">
-                              Live Production
+                              {ui("Live Production")}
                             </SelectItem>
                             <SelectItem value="sandbox" className="text-xs text-amber-600 font-semibold">
-                              Sandbox Test
+                              {ui("Sandbox Test")}
                             </SelectItem>
                           </SelectContent>
                         </Select>
@@ -967,16 +968,16 @@ export default function AdminSettingsPage() {
                         <Select onValueChange={field.onChange} value={field.value}>
                           <FormControl>
                             <SelectTrigger className="h-9 text-xs">
-                              <SelectValue placeholder="Select currency" />
+                              <SelectValue placeholder={ui("Select currency")} />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="EUR" className="text-xs">EUR (€) - Euro</SelectItem>
-                            <SelectItem value="USD" className="text-xs">USD ($) - US Dollar</SelectItem>
-                            <SelectItem value="BGN" className="text-xs">BGN (лв) - Bulgarian Lev</SelectItem>
-                            <SelectItem value="GBP" className="text-xs">GBP (£) - British Pound</SelectItem>
-                            <SelectItem value="CAD" className="text-xs">CAD ($) - Canadian Dollar</SelectItem>
-                            <SelectItem value="AUD" className="text-xs">AUD ($) - Australian Dollar</SelectItem>
+                            <SelectItem value="EUR" className="text-xs">{ui("EUR (€) - Euro")}</SelectItem>
+                            <SelectItem value="USD" className="text-xs">{ui("USD ($) - US Dollar")}</SelectItem>
+                            <SelectItem value="BGN" className="text-xs">{ui("BGN (лв) - Bulgarian Lev")}</SelectItem>
+                            <SelectItem value="GBP" className="text-xs">{ui("GBP (£) - British Pound")}</SelectItem>
+                            <SelectItem value="CAD" className="text-xs">{ui("CAD ($) - Canadian Dollar")}</SelectItem>
+                            <SelectItem value="AUD" className="text-xs">{ui("AUD ($) - Australian Dollar")}</SelectItem>
                           </SelectContent>
                         </Select>
                         <FormMessage />
@@ -993,7 +994,7 @@ export default function AdminSettingsPage() {
                         <FormLabel className="text-xs">{t('settings.paypal.paypalWebhookId') || 'PayPal Webhook ID (Optional)'}</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="e.g., 4LH837190V..."
+                            placeholder={ui("e.g., 4LH837190V...")}
                             {...field}
                             className="h-9 text-xs font-mono"
                           />
@@ -1022,7 +1023,7 @@ export default function AdminSettingsPage() {
                     <FormItem>
                       <FormLabel className="text-xs font-semibold">{t('settings.payments.matePlusPrice') || 'Mate+ Monthly Regular Price (€)'}</FormLabel>
                       <FormControl><Input type="number" step="0.01" min="0" placeholder="e.g. 15.00" {...field} className="h-9 text-xs font-mono" /></FormControl>
-                      <FormDescription className="text-[11px]">Standard full subscription price charged monthly.</FormDescription>
+                      <FormDescription className="text-[11px]">{ui("Standard full subscription price charged monthly.")}</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -1073,7 +1074,7 @@ export default function AdminSettingsPage() {
                           />
                         </FormControl>
                         <FormDescription className="text-[11px] text-muted-foreground">
-                          Subscribers will pay this discounted amount while seeing the regular price crossed out.
+                          {ui("Subscribers will pay this discounted amount while seeing the regular price crossed out.")}
                         </FormDescription>
                         <FormMessage />
                       </FormItem>
@@ -1134,7 +1135,7 @@ export default function AdminSettingsPage() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-xs">{t('settings.notification.notificationMessage') || 'Announcement Text'}</FormLabel>
-                    <FormControl><Textarea placeholder="e.g. New Hydraulic Simulator Pro tool is now live!" rows={2} {...field} className="text-xs" /></FormControl>
+                    <FormControl><Textarea placeholder={ui("e.g. New Hydraulic Simulator Pro tool is now live!")} rows={2} {...field} className="text-xs" /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )}

@@ -1,5 +1,6 @@
 'use client';
 
+import { useUiText } from '@/hooks/use-translation';
 import React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -18,6 +19,7 @@ export function IndustryBadgeChip({
   showAuthority?: boolean;
   className?: string;
 }) {
+  const ui = useUiText();
   const badge = getIndustryBadge(badgeId);
   if (!badge) return null;
 
@@ -47,14 +49,14 @@ export function IndustryBadgeChip({
         <TooltipContent side="top" className="max-w-xs text-xs p-3 space-y-1.5 shadow-xl border border-border">
           <div className="flex items-center gap-1.5 font-bold text-foreground">
             <ShieldCheck className={cn('w-4 h-4', badge.colorClass)} />
-            <span>{badge.name}</span>
+            <span>{ui(badge.name)}</span>
           </div>
           <p className="text-[11px] text-muted-foreground leading-relaxed">
-            {badge.description}
+            {ui(badge.description)}
           </p>
           {showAuthority && (
             <div className="text-[10px] font-mono text-primary pt-1 border-t border-border/50">
-              Authority: {badge.authority}
+              {ui("Authority:")} {badge.authority}
             </div>
           )}
         </TooltipContent>

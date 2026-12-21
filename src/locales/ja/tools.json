@@ -243,558 +243,641 @@
         "tipsTitle": "現場・技術実践のヒント:",
         "tools": {
             "ohmsLaw": {
-                "title": "How Ohm's Law Calculator Works",
-                "badge": "DC Circuits & Power",
+                "title": "オームの法則計算機の仕組み",
+                "badge": "DC 回路と電源",
                 "standards": [
                     "Ohm's Law",
                     "Joule's Law"
                 ],
-                "howItWorks": "Ohm's Law defines the fundamental linear relationship between Voltage (V), Current (I), and Resistance (R): V = I × R. Combined with Joule's Law of electrical power (P = V × I), providing any two known parameters completely resolves all circuit characteristics.",
+                "howItWorks": "オームの法則は電圧、電流、抵抗の関係を表します。電力の式と組み合わせると、既知の 2 量から残りを求められます。 V = I × R; P = V × I.",
                 "howToUse": [
-                    "Select the parameter you wish to solve for (Voltage, Current, Resistance, or Power).",
-                    "Enter the two known operating values in the displayed fields.",
-                    "Click Calculate to derive the exact result with proper electrical engineering units."
+                    "解決したいパラメータ (電圧、電流、抵抗、または電力) を選択します。",
+                    "表示されたフィールドに 2 つの既知の動作値を入力します。",
+                    "[計算]をクリックして、適切な電気工学単位を使用して正確な結果を導き出します。"
                 ],
-                "formula": "V = I × R  |  P = V × I  |  P = I² × R  |  P = V² / R",
                 "tips": [
-                    "Ensure inputs use standard base units (Volts, Amps, Ohms, Watts).",
-                    "For complex AC inductive or capacitive loads, account for power factor and impedance (Z)."
-                ]
+                    "入力に標準の基本単位 (ボルト、アンペア、オーム、ワット) が使用されていることを確認します。",
+                    "複雑な AC 誘導性負荷または容量性負荷の場合、力率とインピーダンス (Z) を考慮します。"
+                ],
+                "formula": "V = I × R  |  P = V × I  |  P = I² × R  |  P = V² / R"
             },
             "threePhasePower": {
-                "title": "How 3-Phase Power Calculator Works",
-                "badge": "3-Phase AC Power Triangle",
+                "title": "三相電力計算機の仕組み",
+                "badge": "3 相 AC 電源トライアングル",
                 "standards": [
                     "IEC 60038",
                     "IEEE 1459"
                 ],
-                "howItWorks": "In a balanced 3-phase AC system, power is transferred through three AC waveforms displaced by 120°. The Power Triangle links Real Active Power (kW, usable mechanical work), Reactive Power (kVAR, magnetizing flux for inductive loads), and Total Apparent Power (kVA, required generation/cable capacity).",
+                "howItWorks": "平衡三相 AC システムでは、電力は 120 度ずれた 3 つの AC 波形を通じて伝送されます。電力トライアングルは、実有効電力 (kW、使用可能な機械仕事)、無効電力 (kVAR、誘導負荷の磁束)、および総皮相電力 (kVA、必要な発電/ケーブル容量) をリンクします。",
                 "howToUse": [
-                    "Enter the Line-to-Line RMS Voltage (V_LL, e.g., 400V or 480V).",
-                    "Input the measured Line Current (A) per phase.",
-                    "Set the load Power Factor (cos φ, typically 0.80 to 0.95 for AC induction motors).",
-                    "Click Calculate to derive Active Power (kW), Apparent Power (kVA), and Reactive Power (kVAR)."
+                    "ライン間 RMS 電圧 (V_LL、例: 400V または 480V) を入力します。",
+                    "相あたりの測定された線電流 (A) を入力します。",
+                    "負荷力率 (cos φ、AC 誘導電動機の場合は通常 0.80 ～ 0.95) を設定します。",
+                    "[計算]をクリックして有効電力 (kW)、皮相電力 (kVA)、無効電力 (kVAR) を計算します。"
                 ],
-                "formula": "P (kW) = (√3 × V_LL × I × cos φ) / 1000  |  S (kVA) = (√3 × V_LL × I) / 1000  |  Q (kVAR) = √(S² - P²)",
                 "tips": [
-                    "Always input Line-to-Line voltage (V_LL), not phase-to-neutral (V_LN = V_LL / √3).",
-                    "Low power factor increases conductor heating (I²R loss) without producing extra mechanical output."
-                ]
+                    "常にラインツーラインの電圧(V_LL)、フェーズツーニュートラル(V_LN = V_LL / √3)を入力します。",
+                    "力率が低いため、余分な機械出力を生成することなく、導体の加熱 (I²R 損失) が増加します。"
+                ],
+                "formula": "P (kW) = (√3 × V_LL × I × cos φ) / 1000  |  S (kVA) = (√3 × V_LL × I) / 1000  |  Q (kVAR) = √(S² - P²)"
             },
             "cableSizing": {
-                "title": "How Cable Sizing Calculator Works",
-                "badge": "NEC & IEC Sizing",
+                "title": "ケーブル サイズ計算ツールの仕組み",
+                "badge": "NEC・IEC ケーブル選定",
                 "standards": [
                     "NEC Table 8",
                     "IEC 60364-5-52"
                 ],
-                "howItWorks": "Conductor resistance causes voltage drop along circuit length, generating heat and lowering operating voltage at the equipment terminals. This calculator solves for the minimum conductor gauge (AWG) that restricts voltage loss within code-compliant percentages.",
+                "howItWorks": "導体抵抗により回路の長さに沿って電圧降下が発生し、熱が発生し、機器の端子での動作電圧が低下します。この計算ツールは、コードに準拠したパーセンテージ内で電圧損失を制限する最小導体ゲージ (AWG) を求めます。",
                 "howToUse": [
-                    "Select phase configuration (Single-Phase 1Φ or Three-Phase 3Φ).",
-                    "Enter nominal Voltage (V) and full-load Current (A).",
-                    "Enter one-way run Distance (feet) from the panel to the equipment.",
-                    "Specify the maximum permissible Voltage Drop percentage (e.g. 3%).",
-                    "Click Calculate to get the minimum required AWG wire gauge."
+                    "相構成(単相1Φまたは三相3Φ)を選択します。",
+                    "公称電圧 (V) と全負荷電流 (A) を入力します。",
+                    "パネルから機器までの片道の距離 (フィート) を入力します。",
+                    "最大許容電圧降下パーセンテージ (例: 3%) を指定します。",
+                    "[計算]をクリックして、最小必要な AWG ワイヤ ゲージを取得します。"
                 ],
-                "formula": "1Φ: V_drop = 2 × I × R × L  |  3Φ: V_drop = √3 × I × R × L  |  % Drop = (V_drop / V_nominal) × 100",
                 "tips": [
-                    "NEC recommends a maximum 3% voltage drop on branch circuits and 5% total (feeder + branch).",
-                    "Long runs (>100 ft) often require conductor upsizing beyond thermal ampacity to avoid motor under-voltage trips."
-                ]
+                    "NECは、分岐回路の最大3%の電圧低下と5%の合計(フィーダー+分岐)をお勧めします。",
+                    "長距離運転 (>100 フィート) では、モーターの不足電圧トリップを避けるために、熱電流容量を超えて導体を大型化する必要があることがよくあります。"
+                ],
+                "formula": "1Φ: V_drop = 2 × I × R × L  |  3Φ: V_drop = √3 × I × R × L  |  % Drop = (V_drop / V_nominal) × 100"
             },
             "motorCurrent": {
-                "title": "How Motor Full-Load Current Calculator Works",
-                "badge": "Full-Load Amperage (FLA)",
+                "title": "モーター全負荷電流計算機の仕組み",
+                "badge": "全負荷アンペア数 (FLA)",
                 "standards": [
                     "NEMA MG-1",
                     "IEC 60034-1"
                 ],
-                "howItWorks": "AC electric motors convert electrical energy into mechanical shaft power with intrinsic copper, iron, and windage losses. Full-Load Amperage (FLA) is the current drawn at 100% rated shaft load, incorporating motor efficiency (η) and power factor (cos φ).",
+                "howItWorks": "AC 電気モーターは、固有の銅、鉄、風損による電気エネルギーを機械シャフト動力に変換します。全負荷アンペア数 (FLA) は、モーター効率 (η) と力率 (cos φ) を組み込んだ、100% 定格軸負荷で引き出される電流です。",
                 "howToUse": [
-                    "Enter rated mechanical output Power and choose units (HP or kW, where 1 HP = 746 W).",
-                    "Select phase type (1Φ or 3Φ) and line Voltage (V).",
-                    "Input nameplate Efficiency % (e.g. 88–95% for IE2/IE3/IE4 induction motors).",
-                    "Input nameplate Power Factor (cos φ, typically 0.80–0.88).",
-                    "Click Calculate to derive the full-load operating current (A)."
+                    "定格の機械出力電力を入力し、ユニット(HPまたはkW、HP = 746 W)を選択します。",
+                    "相タイプ(1Φまたは3Φ)と線間電圧(V)を選択します。",
+                    "ネームプレートの効率 % を入力します (例: IE2/IE3/IE4 誘導モーターの場合は 88 ～ 95%)。",
+                    "入力銘板の力率 (cos φ、通常 0.80 ～ 0.88)。",
+                    "[計算]をクリックして全負荷動作電流 (A) を求めます。"
                 ],
-                "formula": "1Φ: I = P_watts / (V × η × cos φ)  |  3Φ: I = P_watts / (√3 × V × η × cos φ)",
                 "tips": [
-                    "Motor locked rotor inrush current (LRA) is typically 6× to 8× the steady-state FLA.",
-                    "Size thermal overload protection (OLR) and branch circuit conductors according to calculated FLA."
-                ]
+                    "モーターがロックされたローター突入電流 (LRA) は、通常、定常状態の FLA の 6 倍から 8 倍です。",
+                    "計算された FLA に従って、熱過負荷保護 (OLR) および分岐回路導体のサイズを設定します。"
+                ],
+                "formula": "1Φ: I = P_watts / (V × η × cos φ)  |  3Φ: I = P_watts / (√3 × V × η × cos φ)"
             },
             "motorRpm": {
-                "title": "How AC Motor RPM Calculator Works",
-                "badge": "Synchronous Speed & Poles",
+                "title": "AC モーター RPM 計算機の仕組み",
+                "badge": "同期速度と極",
                 "standards": [
                     "NEMA MG-1",
                     "IEC 60034-12"
                 ],
-                "howItWorks": "The rotational velocity of the rotating magnetic stator field in an AC electric motor is strictly governed by the supply frequency (Hz) and the number of magnetic pole windings. Synchronous speed represents theoretical 0% slip speed.",
+                "howItWorks": "AC 電動機の固定子の回転磁界の回転速度は、供給周波数 (Hz) と磁極巻線の数によって厳密に支配されます。同期速度は理論上の 0% のスリップ速度を表します。",
                 "howToUse": [
-                    "Enter the power grid/VFD line Frequency in Hertz (50 Hz or 60 Hz).",
-                    "Enter the number of magnetic Poles (even number: 2, 4, 6, 8, etc.).",
-                    "Click Calculate to derive synchronous RPM."
+                    "電力網/VFD 回線の周波数をヘルツ単位で入力します (50 Hz または 60 Hz)。",
+                    "磁極数（偶数：2、4、6、8など）を入力します。",
+                    "[計算]をクリックして同期 RPM を導出します。"
                 ],
-                "formula": "N_sync (RPM) = (120 × Frequency) / Poles  |  Rotor Speed = N_sync × (1 - Slip)",
                 "tips": [
-                    "At 50 Hz: 2P=3000 RPM, 4P=1500 RPM, 6P=1000 RPM, 8P=750 RPM.",
-                    "At 60 Hz: 2P=3600 RPM, 4P=1800 RPM, 6P=1200 RPM, 8P=900 RPM.",
-                    "Real-world induction motor nameplate RPM is 2–5% lower than synchronous speed due to torque-producing rotor slip."
-                ]
+                    "50 Hz の場合：2P = 3000 RPM、4P = 1500 RPM、6P = 1000 RPM、8P = 750 RPM。",
+                    "60 Hz の場合：2P = 3600 RPM、4P = 1800 RPM、6P = 1200 RPM、8P = 900 RPM。",
+                    "誘導電動機の実際の銘板回転数は、トルクを生み出す回転子すべりにより同期速度より2～5%低くなります。"
+                ],
+                "formula": "N_sync (RPM) = (120 × Frequency) / Poles  |  Rotor Speed = N_sync × (1 - Slip)"
             },
             "powerFactor": {
-                "title": "How Power Factor Correction Calculator Works",
-                "badge": "PFC Capacitor Sizing",
+                "title": "力率補正計算機の仕組み",
+                "badge": "PFC コンデンサのサイズ設定",
                 "standards": [
                     "IEEE 1459",
                     "IEC 61921"
                 ],
-                "howItWorks": "Inductive loads (motors and transformers) demand reactive magnetizing power (kVAR) that lags voltage. Power Factor Correction (PFC) calculates the exact capacitance rating (kVAR) needed to supply this reactive flux locally, eliminating utility penalty surcharges and reducing distribution conductor I²R heating.",
+                "howItWorks": "誘導負荷 (モーターおよび変圧器) は、電圧に遅れる無効磁化電力 (kVAR) を必要とします。力率補正 (PFC) は、この無効磁束を局所的に供給するために必要な正確な静電容量定格 (kVAR) を計算し、公共料金の追加料金を排除し、配電導体の I²R 加熱を削減します。",
                 "howToUse": [
-                    "Enter total plant or feeder Real Active Power in kW.",
-                    "Enter the measured Current Power Factor (e.g., 0.70 to 0.85).",
-                    "Specify the desired Target Power Factor (typically 0.95 to 0.98).",
-                    "Click Calculate to derive the exact capacitor bank size in kVAR."
+                    "プラントまたはフィーダの合計有効電力を kW 単位で入力します。",
+                    "測定された現在の力率を入力します (例: 0.70 ～ 0.85)。",
+                    "目的の目標力率を指定します (通常は 0.95 ～ 0.98)。",
+                    "[計算]をクリックして、正確なコンデンサ バンク サイズを kVAR 単位で算出します。"
                 ],
-                "formula": "Q_comp (kVAR) = P_kW × [tan(arccos(PF_current)) - tan(arccos(PF_target))]",
                 "tips": [
-                    "Targeting 0.95–0.98 PF is ideal; never overcompensate past 1.0 (leading PF), which causes grid overvoltage resonance.",
-                    "If harmonics (THD-V > 5%) or VFDs exist, install detuned harmonic blocking reactors with capacitor banks."
-                ]
+                    "PF 0.95 ～ 0.98 を目標とするのが理想的です。グリッド過電圧共振を引き起こす 1.0 (先行 PF) を超えて過補償しないでください。",
+                    "高調波 (THD-V > 5%) または VFD が存在する場合は、コンデンサ バンクを備えた離調高調波阻止リアクトルを取り付けます。"
+                ],
+                "formula": "Q_comp (kVAR) = P_kW × [tan(arccos(PF_current)) - tan(arccos(PF_target))]"
             },
             "resistorColorCode": {
-                "title": "How Resistor Color Code Calculator Works",
-                "badge": "IEC 60062 Color Bands",
+                "title": "抵抗のカラーコード計算機の仕組み",
+                "badge": "IEC 60062 カラーコード",
                 "standards": [
                     "IEC 60062",
                     "EIA-RS-279"
                 ],
-                "howItWorks": "Axial leaded resistors use standardized colored rings to encode resistance and manufacturing tolerance. On a 4-band resistor: Band 1 is 1st significant digit, Band 2 is 2nd digit, Band 3 is the decimal power multiplier (10ⁿ), and Band 4 is tolerance percentage (Gold = ±5%, Silver = ±10%, Brown = ±1%).",
+                "howItWorks": "色帯は抵抗値と許容差を示します。4 本帯では最初の 2 本が有効数字、3 本目が倍率、4 本目が許容差です。 10ⁿ; Au ±5%, Ag ±10%, 🟤 ±1%.",
                 "howToUse": [
-                    "Orient the resistor so the tolerance band (Gold/Silver, separated by a wider gap) is on the right.",
-                    "Select the colors for Band 1 (first digit) and Band 2 (second digit).",
-                    "Select the color for Band 3 (multiplier).",
-                    "Select the color for Band 4 (tolerance).",
-                    "Click Calculate to get the nominal resistance value with metric prefix (Ω, kΩ, MΩ)."
+                    "許容範囲バンド (金/銀、より広いギャップで区切られている) が右側になるように抵抗器の向きを合わせます。",
+                    "バンド1(1桁目)とバンド2(2桁目)の色を選択します。",
+                    "バンド 3 (乗数) の色を選択します。",
+                    "バンド4(許容値)の色を選択します。",
+                    "[計算]をクリックして、メートル法接頭辞 (Ω、kΩ、MΩ) を付けた公称抵抗値を取得します。"
                 ],
-                "formula": "R = (Digit₁ × 10 + Digit₂) × 10^Multiplier  ± Tolerance%",
                 "tips": [
-                    "Mnemonic for color digits 0-9: Black(0), Brown(1), Red(2), Orange(3), Yellow(4), Green(5), Blue(6), Violet(7), Grey(8), White(9).",
-                    "Gold on the multiplier band multiplies by 0.1; Silver multiplies by 0.01."
-                ]
+                    "色の数字 0 ～ 9 のニーモニック: 黒(0)、茶色(1)、赤(2)、オレンジ(3)、黄(4)、緑(5)、青(6)、紫(7)、灰色(8)、白(9)。",
+                    "乗数バンドのゴールドは 0.1 倍になります。シルバーは 0.01 倍になります。"
+                ],
+                "formula": "R = (Digit₁ × 10 + Digit₂) × 10^Multiplier  ± Tolerance%"
             },
             "seriesParallel": {
-                "title": "How Series & Parallel Calculator Works",
-                "badge": "Circuit Network Analysis",
+                "title": "直列並列計算機の仕組み",
+                "badge": "回路ネットワーク解析",
                 "standards": [
                     "Kirchhoff's Laws"
                 ],
-                "howItWorks": "Equivalent impedance depends on component physics: Resistors in series add directly (R_eq = ΣR_i) while in parallel their conductances add (1/R_eq = Σ(1/R_i)). Capacitors behave conversely: parallel capacitors add surface area directly (C_eq = ΣC_i), while series capacitors add reciprocally (1/C_eq = Σ(1/C_i)).",
+                "howItWorks": "抵抗は直列、静電容量は並列で値を足します。逆の接続では各値の逆数を足します。 Rₛ = ΣRᵢ; 1/Rₚ = Σ(1/Rᵢ); Cₚ = ΣCᵢ; 1/Cₛ = Σ(1/Cᵢ).",
                 "howToUse": [
-                    "Choose the Component Type (Resistors or Capacitors).",
-                    "Select Circuit Configuration (Series or Parallel).",
-                    "Enter values separated by commas (e.g., 100, 220, 470).",
-                    "Click Calculate to derive the exact equivalent network value."
+                    "コンポーネントのタイプ (抵抗またはコンデンサ) を選択します。",
+                    "回路構成(直列または並列)を選択します。",
+                    "値をカンマで区切って入力します (例: 100、220、470)。",
+                    "[計算]をクリックして、正確に同等のネットワーク値を導き出します。"
                 ],
-                "formula": "Resistors: R_series = ΣR_i | 1/R_parallel = Σ(1/R_i)  ||  Capacitors: C_parallel = ΣC_i | 1/C_series = Σ(1/C_i)",
                 "tips": [
-                    "Ensure all input values use consistent units (e.g. all in Ohms, or all in µF).",
-                    "The equivalent resistance of any parallel combination is always strictly less than the smallest individual resistor."
-                ]
+                    "すべての入力値に一貫した単位が使用されていることを確認します (たとえば、すべてオーム単位、またはすべてμF 単位)。",
+                    "並列組み合わせの等価抵抗は、常に最小の個別抵抗よりも厳密に小さくなります。"
+                ],
+                "formula": "Resistors: R_series = ΣR_i | 1/R_parallel = Σ(1/R_i)  ||  Capacitors: C_parallel = ΣC_i | 1/C_series = Σ(1/C_i)"
             },
             "plcIo": {
-                "title": "How PLC I/O & Radix Converter Works",
-                "badge": "PLC Memory & Radix",
+                "title": "PLC I/O および基数コンバータの仕組み",
+                "badge": "PLC メモリと基数",
                 "standards": [
                     "IEC 61131-3",
                     "Modbus RTU/TCP"
                 ],
-                "howItWorks": "Industrial controllers (Siemens, Rockwell, Schneider, Mitsubishi) address physical I/O and data registers in binary bits, 8-bit bytes, 16-bit words, and 32-bit double words. This tool converts memory offsets and register values between Decimal, Hexadecimal (0x), and Binary (0b).",
+                "howItWorks": "産業用コントローラ (Siemens、Rockwell、Schneider、Mitsubishi) は、物理 I/O およびデータ レジスタをバイナリ ビット、8 ビット バイト、16 ビット ワード、および 32 ビット ダブル ワードでアドレス指定します。このツールは、メモリ オフセットとレジスタ値を 10 進数、16 進数 (0x)、および 2 進数 (0b) の間で変換します。",
                 "howToUse": [
-                    "Input the PLC register, tag offset, or bitmask in Decimal (e.g. 255), Hex (e.g. 0xFF), or Binary (0b11111111).",
-                    "Click Convert to view the synchronized representation across all bases.",
-                    "Use the binary bit pattern for digital I/O card diagnosis and hex values for Modbus/SCADA register mapping."
+                    "PLC レジスタ、タグ オフセット、またはビットマスクを 10 進数 (例: 255)、16 進数 (例: 0xFF)、または 2 進数 (0b11111111) で入力します。",
+                    "[変換] をクリックして、すべての塩基にわたる同期された表現を表示します。",
+                    "デジタル I/O カード診断にはバイナリ ビット パターンを使用し、Modbus/SCADA レジスタ マッピングには 16 進値を使用します。"
                 ],
-                "formula": "Binary (Base 2) ↔ Hexadecimal (Base 16: 4 bits/nibble) ↔ Decimal (Base 10)",
                 "tips": [
-                    "Prefix hexadecimal values with '0x' and binary values with '0b'.",
-                    "A single 16-bit PLC word (INT/WORD) spans 0 to 65,535 in unsigned decimal (0x0000 to 0xFFFF)."
-                ]
+                    "16 進値の先頭には「0x」を付け、2 進値の先頭には「0b」を付けます。",
+                    "単一の 16 ビット PLC ワード (INT/WORD) は、符号なし 10 進数で 0 ～ 65,535 (0x0000 ～ 0xFFFF) の範囲に及びます。"
+                ],
+                "formula": "Binary (Base 2) ↔ Hexadecimal (Base 16: 4 bits/nibble) ↔ Decimal (Base 10)"
             },
             "plcTimerConverter": {
-                "title": "How PLC Timer Converter Works",
-                "badge": "PLC Timer Preset & Base",
+                "title": "PLC タイマー コンバータの仕組み",
+                "badge": "PLC タイマー プリセットとベース",
                 "standards": [
                     "IEC 61131-3 (TON/TOF)",
                     "Allen-Bradley & Siemens S7"
                 ],
-                "howItWorks": "PLCs calculate elapsed delay in timer instructions (TON, TOF, RTO) by counting accumulator ticks where each tick equals the configured Timebase. Total delay is the integer Preset multiplied by the Timebase resolution.",
+                "howItWorks": "PLC は、アキュムレータ ティックをカウントすることによってタイマー命令 (TON、TOF、RTO) の経過遅延を計算します。ここで、各ティックは設定されたタイムベースと等しくなります。合計遅延は、プリセットの整数にタイムベース解像度を掛けたものです。",
                 "howToUse": [
-                    "Enter the integer Preset value from the PLC ladder logic.",
-                    "Select the timer Timebase (1.0s, 0.1s, 0.01s, or 0.001s / 1ms).",
-                    "Click Calculate to derive total actual delay time in seconds and milliseconds."
+                    "PLC ラダー ロジックからの整数のプリセット値を入力します。",
+                    "タイマーの時間単位を選択します。 (1.0 s, 0.1 s, 0.01 s, 0.001 s / 1 ms)",
+                    "[計算]をクリックして、実際の合計遅延時間を秒とミリ秒で計算します。"
                 ],
-                "formula": "Delay Duration (Seconds) = Preset (Integer) × Timebase (Seconds)",
                 "tips": [
-                    "Example: A Preset of 50 on a 0.1s timebase yields exactly 5.0 seconds delay.",
-                    "Modern IEC 61131-3 controllers express time constants using TIME literals like T#5s200ms."
-                ]
+                    "例: 0.1 秒のタイムベースで 50 のプリセットは、正確に 5.0 秒の遅延を生成します。",
+                    "最新の IEC 61131-3 コントローラーは、T#5s200ms のような TIME リテラルを使用して時定数を表します。"
+                ],
+                "formula": "Delay Duration (Seconds) = Preset (Integer) × Timebase (Seconds)"
             },
             "unitConverter": {
-                "title": "How Engineering Unit Converter Works",
-                "badge": "SI & Imperial Scaling",
+                "title": "工学単位コンバータの仕組み",
+                "badge": "SI およびインペリアル スケーリング",
                 "standards": [
                     "NIST SP 811",
                     "ISO 80000"
                 ],
-                "howItWorks": "Engineering analysis requires exact scaling between Metric SI and US Customary units. This tool computes conversions for Length, Pressure, Area, Volume, Velocity, Mass, Power, Volumetric Flow, and Thermodynamic Temperature.",
+                "howItWorks": "工学分析では、メートル法 SI 単位と米国慣用単位間の正確なスケーリングが必要です。このツールは、長さ、圧力、面積、体積、速度、質量、電力、体積流量、熱力学温度の変換を計算します。",
                 "howToUse": [
-                    "Select the physical Dimension Category (e.g. Pressure, Flow, Power).",
-                    "Type the numerical value in the Input field.",
-                    "Select the source ('From') and target ('To') units.",
-                    "Use the Swap button (⇄) to invert conversion direction at any time."
+                    "物理寸法カテゴリ (圧力、流量、電力など) を選択します。",
+                    "入力フィールドに数値を入力します。",
+                    "ソース単位 ('From') とターゲット単位 ('To') を選択します。",
+                    "スワップ ボタン (⇄) を使用すると、いつでも変換方向を反転できます。"
                 ],
-                "formula": "V_target = (V_source / Factor_source) × Factor_target  |  °F = (°C × 9/5) + 32  |  K = °C + 273.15",
                 "tips": [
                     "1 bar = 100 kPa = 14.504 psi | 1 kW = 1.341 hp | 1 m³/h = 4.403 GPM.",
-                    "Verify whether gauge pressure (psig) or absolute pressure (psia) is needed in thermodynamic calculations."
-                ]
+                    "熱力学計算でゲージ圧 (psig) または絶対圧 (psia) が必要かどうかを確認します。"
+                ],
+                "formula": "V_target = (V_source / Factor_source) × Factor_target  |  °F = (°C × 9/5) + 32  |  K = °C + 273.15"
             },
             "bearingLife": {
-                "title": "How Bearing L10h Life Calculator Works",
+                "title": "ベアリング L10h 寿命計算機の仕組み",
                 "badge": "ISO 281 L10h Life",
                 "standards": [
                     "ISO 281",
                     "ANSI/ABMA Std 9 & 11"
                 ],
-                "howItWorks": "Rolling bearings experience sub-surface cyclic shear stress fatigue. The ISO 281 L10h rating life is the duration in running hours that 90% of identical bearings will achieve without flaking or spalling under dynamic load rating (C), applied load (P), and speed (RPM), with life exponent p = 3 (ball) or p = 10/3 (roller).",
+                "howItWorks": "ISO 281 の定格寿命 L10h は同一軸受の 90% が疲労剥離を起こさずに到達する運転時間です。基本動定格荷重、実荷重、回転速度で決まります。 L10h ∝ (C/P)ᵖ; p = 3 (●), p = 10/3 (▰).",
                 "howToUse": [
-                    "Select Rolling Element Geometry (Ball Bearing: p=3, or Roller Bearing: p=3.33).",
-                    "Enter Dynamic Load Rating (C) from manufacturer datasheet (SKF, FAG, NSK, Timken).",
-                    "Enter Equivalent Dynamic Applied Load (P = X·F_r + Y·F_a).",
-                    "Enter Shaft Operating Speed (RPM).",
-                    "Click Calculate to derive L10h nominal operating life hours."
+                    "圧延要素幾何学(ボールベアリング:p=3、または軸受:p=3.33)を選択します。",
+                    "メーカーのデータシート (SKF、FAG、NSK、Timken) から動的定格荷重 (C) を入力します。",
+                    "同等性動的応用負荷(P = X・F_r + Y・F_a)を入力して下さい。",
+                    "シャフト動作速度 (RPM) を入力します。",
+                    "[計算]をクリックして、L10h 公称動作寿命時間を導き出します。"
                 ],
-                "formula": "L₁₀ (10⁶ revs) = (C / P)^p  |  L₁₀h (hours) = (1,000,000 / (60 × RPM)) × (C / P)^p",
                 "tips": [
-                    "Halving the radial load P increases ball bearing fatigue life by 8× (2³ = 8) and roller bearing life by ~10×.",
-                    "For continuous industrial service (8,760 hrs/yr), design for an L10h rating exceeding 40,000–60,000 hours."
-                ]
+                    "放射状の負荷のPを運搬すると、8×(23 = 8)のボールベアリングの疲労寿命が増加し、ローラーベアリング寿命が〜10×になります。",
+                    "継続的な産業用サービス (8,760 時間/年) の場合は、40,000 ～ 60,000 時間を超える L10h 定格向けに設計してください。"
+                ],
+                "formula": "L₁₀ (10⁶ revs) = (C / P)^p  |  L₁₀h (hours) = (1,000,000 / (60 × RPM)) × (C / P)^p"
             },
             "beltLength": {
-                "title": "How Belt Length Calculator Works",
-                "badge": "V-Belt & Timing Belt Sizing",
+                "title": "ベルト長さ計算機の仕組み",
+                "badge": "Vベルトとタイミングベルトのサイズ調整",
                 "standards": [
                     "ISO 4184",
                     "RMA / MPTA Standards"
                 ],
-                "howItWorks": "A continuous power transmission belt spans two rotating sheaves. Total pitch length (L) comprises both straight tangent spans plus the arc-of-contact wrap angles around the driver (D₁) and driven (D₂) pitch diameters.",
+                "howItWorks": "連続動力伝達ベルトが 2 つの回転シーブにまたがっています。ピッチの合計長さ (L) は、両方の直線接線スパンに、ドライバー (D1) とドリブン (D2) のピッチ直径の周りの接触円弧ラップ角度を加えたもので構成されます。",
                 "howToUse": [
-                    "Enter Driver Sheave Pitch Diameter D1 (mm or inches).",
-                    "Enter Driven Sheave Pitch Diameter D2 (mm or inches).",
-                    "Enter Center-to-Center shaft distance C (same units).",
-                    "Click Calculate to derive total pitch belt length."
+                    "ドライバーシーブのピッチ直径 D1 (mm またはインチ) を入力します。",
+                    "従動シーブのピッチ直径 D2 (mm またはインチ) を入力します。",
+                    "軸中心間距離 C を入力します (単位は同じ)。",
+                    "[計算]をクリックしてピッチベルトの合計長さを算出します。"
                 ],
-                "formula": "L ≈ 2·C + (π/2)·(D₁ + D₂) + (D₂ - D₁)² / (4·C)",
                 "tips": [
-                    "Ensure all dimensions (D1, D2, C) use the same units (all mm or all inches).",
-                    "Use the pitch datum diameter, not the outer physical sheave flange diameter."
-                ]
+                    "すべての寸法 (D1、D2、C) が同じ単位 (すべて mm またはすべてインチ) を使用していることを確認します。",
+                    "外側の物理的なシーブ フランジの直径ではなく、ピッチ データムの直径を使用します。"
+                ],
+                "formula": "L ≈ 2·C + (π/2)·(D₁ + D₂) + (D₂ - D₁)² / (4·C)"
             },
             "beltPulleySpeed": {
-                "title": "How Belt & Pulley Speed Calculator Works",
-                "badge": "Transmission Speed Ratio",
+                "title": "ベルトとプーリーの速度計算の仕組み",
+                "badge": "伝送速度比",
                 "standards": [
                     "ISO 10816",
                     "Machinery's Handbook"
                 ],
-                "howItWorks": "In mechanical belt transmissions, pitch line linear surface velocity is conserved across both sheaves (v = π·D₁·N₁ = π·D₂·N₂). Rotational output velocity is strictly inversely proportional to pulley pitch diameters.",
+                "howItWorks": "滑りがない場合、両プーリーのピッチ線速度は同じです。回転速度はピッチ径に反比例します。 v = π·D₁·N₁ = π·D₂·N₂.",
                 "howToUse": [
-                    "Enter Driver Shaft Speed N1 (e.g. motor RPM).",
-                    "Enter Driver Pulley Pitch Diameter D1.",
-                    "Enter Driven Pulley Pitch Diameter D2.",
-                    "Click Calculate to derive Driven Shaft Speed N2 (RPM)."
+                    "ドライバーシャフト速度 N1 (例: モーター RPM) を入力します。",
+                    "ドライバープーリーのピッチ直径 D1 を入力します。",
+                    "従動プーリのピッチ直径 D2 を入力します。",
+                    "[計算]をクリックして、被駆動シャフト速度 N2 (RPM) を計算します。"
                 ],
-                "formula": "N₂ = (N₁ × D₁) / D₂  |  Transmission Ratio i = D₂ / D₁  |  Output Torque T₂ ≈ T₁ × i",
                 "tips": [
-                    "Larger driven pulley (D2 > D1) reduces output speed while multiplying mechanical output torque.",
-                    "Maintain belt linear pitch velocity under 30 m/s (~6,000 ft/min) for standard cast iron sheaves."
-                ]
+                    "ドリブンプーリーを大きくすると (D2 > D1)、機械出力トルクが増大する一方で出力速度が低下します。",
+                    "標準の鋳鉄シーブの場合、ベルトの直線ピッチ速度を 30 m/s (約 6,000 フィート/分) 未満に維持します。"
+                ],
+                "formula": "N₂ = (N₁ × D₁) / D₂  |  Transmission Ratio i = D₂ / D₁  |  Output Torque T₂ ≈ T₁ × i"
             },
             "pumpFlow": {
-                "title": "How Centrifugal Pump Flow & Power Calculator Works",
-                "badge": "Centrifugal Pump Power & TDH",
+                "title": "遠心ポンプの流量と出力の計算方法",
+                "badge": "遠心ポンプの出力と TDH",
                 "standards": [
                     "Hydraulic Institute (HI)",
                     "ISO 9906"
                 ],
-                "howItWorks": "Pumps convert mechanical shaft energy into fluid pressure and flow. Hydraulic Water Power (kW) is the net energy transferred directly to the fluid. Shaft Brake Power (kW / BHP) is the mechanical driving power required from the electric motor, accounting for internal hydraulic and volumetric losses.",
+                "howItWorks": "ポンプは、機械シャフトのエネルギーを流体の圧力と流量に変換します。油圧水出力 (kW) は、流体に直接伝達される正味エネルギーです。シャフト ブレーキ パワー (kW / BHP) は、電気モーターに必要な機械的駆動力であり、内部の油圧損失と体積損失が考慮されます。",
                 "howToUse": [
-                    "Enter Volumetric Flow Rate Q (m³/h).",
-                    "Enter Total Dynamic Head TDH (meters, summing static lift and friction loss).",
-                    "Enter Fluid Density ρ (1000 kg/m³ for water).",
-                    "Enter Pump Efficiency % at operating point (typically 65–85%).",
-                    "Click Calculate to derive Hydraulic Power (kW) and required Motor Brake Power (kW)."
+                    "体積流量 Q (m3/h) を入力します。",
+                    "総動的揚程 TDH (メートル、静揚力と摩擦損失の合計) を入力します。",
+                    "流体密度 ρ (水の場合は 1000 kg/m3) を入力します。",
+                    "動作点でのポンプ効率 % を入力します (通常は 65 ～ 85%)。",
+                    "[計算]をクリックして、油圧出力 (kW) と必要なモーター ブレーキ出力 (kW) を算出します。"
                 ],
-                "formula": "P_hyd (kW) = (Q [m³/h] × H [m] × ρ [kg/m³] × 9.81) / 3,600,000  |  P_brake = P_hyd / (η / 100)",
                 "tips": [
-                    "Add a 15–20% safety margin when selecting the electric motor to avoid overload during runout conditions.",
-                    "If pumping viscous liquids or heavy slurries, multiply brake power by the fluid's specific gravity (SG)."
-                ]
+                    "振れ状態での過負荷を避けるために、電気モーターを選択するときは 15 ～ 20% の安全マージンを追加してください。",
+                    "粘性液体または重いスラリーを圧送する場合は、ブレーキ力に液体の比重 (SG) を掛けます。"
+                ],
+                "formula": "P_hyd (kW) = (Q [m³/h] × H [m] × ρ [kg/m³] × 9.81) / 3,600,000  |  P_brake = P_hyd / (η / 100)"
             },
             "torqueConverter": {
-                "title": "How Torque Converter Works",
-                "badge": "Rotational Moment & Torque",
+                "title": "トルクコンバータの仕組み",
+                "badge": "回転モーメントとトルク",
                 "standards": [
                     "ISO 80000-4",
                     "ASME B107"
                 ],
-                "howItWorks": "Torque (moment of force, τ = F × r) measures rotational force acting at a radial distance from a shaft axis. This converter scales between SI Newton-meters (Nm), US Pound-force feet (lbf·ft), and Kilogram-force meters (kgf·m).",
+                "howItWorks": "トルク(力の移動、τ = F × r)は、シャフト軸から放射状距離で動作する回転力を測定します。このコンバーターは、SIニュートンメーター(Nm)、USポンドフォースフィート(lbf・ft)、キルグラムフォースメーター(kgf・m)の中間をスケールアップします。",
                 "howToUse": [
-                    "Enter the torque value in the input field.",
-                    "Select the source unit (Nm, lbf·ft, or kgf·m).",
-                    "Select the destination unit to view converted torque.",
-                    "Use the Swap button (⇄) to reverse conversion directions."
+                    "入力欄にトルク値を入力します。",
+                    "発生単位(Nm、lbf・ft、kgf・m)を選択します。",
+                    "換算トルクを表示する対象ユニットを選択します。",
+                    "変換方向を逆にするには、スワップ ボタン (⇄) を使用します。"
                 ],
-                "formula": "1 Nm = 0.73756 lbf·ft = 0.10197 kgf·m  |  1 lbf·ft = 1.35582 Nm",
                 "tips": [
-                    "Always confirm torque wrench calibration units before tightening critical flanges and motor mount bolts.",
-                    "Electric motor shaft torque is related to power by: Torque (Nm) = (9550 × Power_kW) / RPM."
-                ]
+                    "重要なフランジやモーター取り付けボルトを締める前に、必ずトルクレンチ校正ユニットを確認してください。",
+                    "電動モータシャフトトルクは、トルク(Nm)=(9550×パワー_kW)/回転数でパワーに関係しています。"
+                ],
+                "formula": "1 Nm = 0.73756 lbf·ft = 0.10197 kgf·m  |  1 lbf·ft = 1.35582 Nm"
             },
             "thermalExpansion": {
-                "title": "How Thermal Expansion Calculator Works",
-                "badge": "Linear Thermal Strain",
+                "title": "熱膨張計算の仕組み",
+                "badge": "線形熱ひずみ",
                 "standards": [
                     "ASTM E228",
                     "ISO 11359"
                 ],
-                "howItWorks": "Solids expand as temperature rises due to atomic lattice vibrations. Dimensional growth (ΔL) is directly proportional to initial length (L₀), thermal differential (ΔT), and the material's specific Coefficient of Linear Thermal Expansion (α).",
+                "howItWorks": "固体は温度が上昇すると原子格子振動により膨張します。寸法増加 (ΔL) は、初期長さ (L₀)、熱差 (ΔT)、および材料固有の線熱膨張係数 (α) に正比例します。",
                 "howToUse": [
-                    "Select the Alloy / Material (Carbon Steel, Aluminum, Copper, or Custom α).",
-                    "Enter Initial Component / Pipe Length L0.",
-                    "Enter Temperature Delta ΔT (T_operating - T_ambient).",
-                    "Click Calculate to derive total elongation ΔL in same length units."
+                    "合金/材質(炭素鋼、アルミニウム、銅、カスタムα)を選択してください。",
+                    "初期コンポーネント / パイプ長さ L0 を入力します。",
+                    "温度デルタ ΔT (T_operating - T_ambient) を入力します。",
+                    "[計算]をクリックして、同じ長さ単位で総伸び ΔL を導き出します。"
                 ],
-                "formula": "ΔL = α × L₀ × ΔT  |  L_final = L₀ + ΔL",
                 "tips": [
-                    "Long steam and boiler lines require expansion joints or omega loops to prevent destructive nozzle loads on connected equipment.",
-                    "Structural steel expands ~1.2 mm per 10 meters for every 10°C temperature rise."
-                ]
+                    "長い蒸気ラインとボイラーラインには、接続された機器への破壊的なノズル負荷を防ぐために伸縮継手またはオメガループが必要です。",
+                    "構造用鋼は、温度が 10°C 上昇するたびに、10 メートルあたり最大 1.2 mm 膨張します。"
+                ],
+                "formula": "ΔL = α × L₀ × ΔT  |  L_final = L₀ + ΔL"
             },
             "shaftAlignment": {
-                "title": "How Laser & Dial Shaft Alignment Calculator Works",
-                "badge": "Rim & Face Method",
+                "title": "レーザーとダイヤル シャフト アライメント カリキュレーターの仕組み",
+                "badge": "リム&フェイス法",
                 "standards": [
                     "ISO 10816",
                     "ANSI/ASA S2.75"
                 ],
-                "howItWorks": "Coupling misalignment causes high 1× and 2× vibration frequencies and extreme bearing radial loading. The Rim-and-Face dial indicator method uses geometric trigonometry to solve the exact shim thickness needed under the front and rear feet of the moveable machine.",
+                "howItWorks": "カップリングのミスアライメントは、1 倍および 2 倍の高い振動周波数と極度のベアリングのラジアル荷重を引き起こします。リムアンドフェイス ダイヤル インジケーター方法では、幾何学的な三角法を使用して、可動機械の前部と後部の足の下に必要な正確なシムの厚さを解決します。",
                 "howToUse": [
-                    "Mount Dial A on Face (axial angularity) and Dial B on Rim (radial parallel offset).",
-                    "Zero the dials at 12:00, sweep 180° to 6:00, and record Total Indicator Readings (TIR).",
-                    "Measure distances: C (dial sweep diameter), D (coupling center to front foot), and E (front to back foot spacing).",
-                    "Click Calculate to derive required shim adjustments (+ to add shims, - to remove shims)."
+                    "ダイヤル A を面 (軸方向の角度) に取り付け、ダイヤル B をリム (半径方向の平行オフセット) に取り付けます。",
+                    "ダイヤルを 12:00 にゼロに設定し、180° から 6:00 までスイープし、合計インジケーター読み取り値 (TIR) を記録します。",
+                    "距離を測定します: C (ダイヤル スイープの直径)、D (中心から前足までの結合)、および E (前足から後足までの間隔)。",
+                    "[計算] をクリックして必要なシム調整を導き出します (+ はシムを追加し、- はシムを削除します)。"
                 ],
-                "formula": "θ = (Dial_A - Dial_B) / (2·C)  |  Front Foot = -Parallel + (θ · D)  |  Back Foot = -Parallel - (θ · (D + 2E))",
                 "tips": [
-                    "Inspect and correct Soft Foot (< 0.05 mm / 0.002 in) before making final shim corrections.",
-                    "Target tolerances: Angular < 0.05 mm/100mm, Parallel < 0.05 mm for standard 1500/1800 RPM drives."
-                ]
+                    "最終的なシム修正を行う前に、ソフト フット (< 0.05 mm / 0.002 インチ) を検査して修正します。",
+                    "目標公差: 標準 1500/1800 RPM ドライブの場合、角度 < 0.05 mm/100 mm、平行 < 0.05 mm。"
+                ],
+                "formula": "θ = (Dial_A - Dial_B) / (2·C)  |  Front Foot = -Parallel + (θ · D)  |  Back Foot = -Parallel - (θ · (D + 2E))"
             },
             "vibrationAnalysis": {
-                "title": "How ISO 10816 Vibration Severity Analyzer Works",
+                "title": "ISO 10816 振動シビアリティ アナライザーの仕組み",
                 "badge": "ISO 10816-3 Severity",
                 "standards": [
                     "ISO 10816-3",
                     "ISO 20816-1"
                 ],
-                "howItWorks": "Overall mechanical vibration velocity (RMS mm/s over 10 Hz – 1,000 Hz) directly reflects destructive dynamic forces on bearings and foundations. ISO 10816-3 categorizes severity into 4 operational health zones: Good (Zone A), Satisfactory (Zone B), Unsatisfactory / Warning (Zone C), and Unacceptable / Critical (Zone D).",
+                "howItWorks": "全体的な機械振動速度 (10 Hz ～ 1,000 Hz にわたる RMS mm/s) は、ベアリングや基礎にかかる動的破壊力を直接反映します。 ISO 10816-3 では、重大度を 4 つの運用上の健全性ゾーンに分類しています。良好 (ゾーン A)、満足 (ゾーン B)、不満足 / 警告 (ゾーン C)、および許容不可能 / クリティカル (ゾーン D) です。",
                 "howToUse": [
-                    "Select the Machine Class (Motor, Pump, Fan, or Compressor).",
-                    "Enter measured Dominant Frequency (Hz) and overall Vibration Velocity Amplitude (RMS mm/s).",
-                    "Click Analyze to evaluate ISO severity level and recommended corrective actions."
+                    "マシン クラス (モーター、ポンプ、ファン、またはコンプレッサー) を選択します。",
+                    "測定された主周波数 (Hz) と全体の振動速度振幅 (RMS mm/s) を入力します。",
+                    "[分析] をクリックして ISO 重大度レベルと推奨される修正措置を評価します。"
                 ],
-                "formula": "v_RMS = √[ (1/T) ∫ v(t)² dt ]  |  Alarm Zones: A (Good) < B (OK) < C (Warning) < D (Danger)",
                 "tips": [
-                    "1× Running Speed vibration primarily signifies mechanical mass unbalance.",
-                    "2× Running Speed vibration indicates coupling angular or parallel offset misalignment.",
-                    "Vibration > 7.1 mm/s RMS on standard motors warrants immediate shutdown and inspection."
-                ]
+                    "1x 走行速度の振動は主に機械質量の不均衡を意味します。",
+                    "2 倍の走行速度の振動は、カップリングの角度または平行オフセットの位置ずれを示します。",
+                    "標準モーターの振動 > 7.1 mm/s RMS の場合は、直ちに停止して検査する必要があります。"
+                ],
+                "formula": "v_RMS = √[ (1/T) ∫ v(t)² dt ]  |  Alarm Zones: A (Good) < B (OK) < C (Warning) < D (Danger)"
             },
             "hydraulicSimulator": {
-                "title": "How Hydraulic & Darcy-Weisbach Simulator Works",
-                "badge": "Darcy-Weisbach & Reynolds",
+                "title": "油圧および Darcy-Weisbach シミュレータの仕組み",
+                "badge": "ダーシー・ワイスバッハ & レイノルズ",
                 "standards": [
                     "ISO 4413",
                     "Moody Chart",
                     "Colebrook-White"
                 ],
-                "howItWorks": "Fluids flowing through pressurized conduits experience viscous shear friction and wall turbulence. The dimensionless Reynolds Number (Re = v·D / ν) determines the flow regime (Laminar: Re < 2,300, Transition: 2,300–4,000, Turbulent: Re > 4,000). Total pressure drop is computed from Darcy-Weisbach friction plus minor fitting head losses.",
+                "howItWorks": "加圧された管路を流れる流体には、粘性せん断摩擦と壁面乱流が生じます。無次元レイノルズ数（Re = v·D / ν）が流動状態を決めます（層流：Re < 2,300、遷移流：2,300～4,000、乱流：Re > 4,000）。全圧力損失は、ダーシー・ワイスバッハの摩擦損失と継手類の局所損失を合計して計算します。",
                 "howToUse": [
-                    "Select the Fluid Medium (ISO VG 32/46/68 Oil, Water, or Glycol Mix) to automatically set kinematic viscosity (ν) and density (ρ).",
-                    "Select the Pipe Material (Steel, Stainless, Copper, PVC) to load surface roughness (ε).",
-                    "Adjust Inner Diameter (mm), Line Length (meters), and Flow Rate (L/min).",
-                    "Specify fitting counts (Elbows and Valves) to evaluate minor head loss (ΣK·v²/2g).",
-                    "Review velocity (m/s), regime classification, total friction drop (bar), and required motor shaft power (kW)."
+                    "流体媒体 (ISO VG 32/46/68 油、水、またはグリコール混合物) を選択して、動粘度 (ν) と密度 (ρ) を自動的に設定します。",
+                    "表面粗さ (ε) をロードするパイプの材質 (スチール、ステンレス、銅、PVC) を選択します。",
+                    "内径(mm)、ライン長さ(メートル)、流量(L/min)を調整します。",
+                    "微小損失水頭 (ΣK・v²/2g) を評価するための継手数 (エルボとバルブ) を指定します。",
+                    "速度 (m/s)、レジーム分類、総摩擦降下 (bar)、および必要なモーター シャフト出力 (kW) を確認します。"
                 ],
-                "formula": "Re = (v × D) / ν  |  ΔP = [f × (L / D) + ΣK] × (ρ·v² / 2)  |  P_hyd (kW) = (Q × ΔP) / 1000",
                 "tips": [
-                    "Recommended fluid velocity in hydraulic pressure lines: 2.0 to 4.5 m/s (6.5–15 ft/s); suction lines: 0.5 to 1.2 m/s.",
-                    "High flow velocities (>5 m/s) generate excessive turbulence, fluid overheating, oil oxidation, and cavitation."
-                ]
+                    "油圧ラインの推奨流体速度: 2.0 ～ 4.5 m/s (6.5 ～ 15 フィート/秒)。吸引ライン: 0.5 ～ 1.2 m/s。",
+                    "流速が速い (>5 m/s) と、過剰な乱流、流体の過熱、オイルの酸化、キャビテーションが発生します。"
+                ],
+                "formula": "Re = (v × D) / ν  |  ΔP = [f × (L / D) + ΣK] × (ρ·v² / 2)  |  P_hyd (kW) = (Q × ΔP) / 1000"
             },
             "aiCopilot": {
-                "title": "How AI Diagnostics Co-Pilot Works",
-                "badge": "AI Multi-Parameter Diagnostics",
+                "title": "AI 診断コパイロットの仕組み",
+                "badge": "AI マルチパラメータ診断",
                 "standards": [
                     "ISO 13374 (Condition Monitoring)",
                     "ISO 14224 FMEA"
                 ],
-                "howItWorks": "The AI Diagnostic Engine cross-correlates multi-sensor telemetry—including accumulated runtime hours, thermal temperature gradients, vibration severity spectra, acoustic timbre, and lubricant degradation—against failure mode probability models (FMEA / FMECA) and Arrhenius thermal aging physics to predict root causes.",
+                "howItWorks": "AI 診断エンジンは、累積稼働時間、熱温度勾配、振動強度スペクトル、音響音色、潤滑剤劣化などのマルチセンサー テレメトリを、故障モード確率モデル (FMEA / FMECA) およびアレニウスの熱老化物理学と相互相関させて、根本原因を予測します。",
                 "howToUse": [
-                    "Select the Equipment Classification (Electric Motor, Centrifugal Pump, Gearbox, Compressor, Hydraulic Power Unit).",
-                    "Input Operating Runtime Hours, Load Factor %, and Skin/Bearing Temperature (°C).",
-                    "Select observed Vibration Level (Normal, Elevated, Severe, Critical) and Acoustic Profile.",
-                    "Click Run AI Diagnostics to generate risk rankings, failure mode probabilities, and step-by-step corrective SOPs."
+                    "機器分類（電動機、遠心ポンプ、ギアボックス、コンプレッサー、油圧ユニット）を選択します。",
+                    "動作稼働時間、負荷率 %、および皮膚/軸受温度 (°C) を入力します。",
+                    "観測された振動レベル (通常、上昇、重大、重大) と音響プロファイルを選択します。",
+                    "[Run AI Diagnostics] をクリックして、リスク ランキング、障害モードの確率、および段階的な修正 SOP を生成します。"
                 ],
-                "formula": "Risk Index = f(Thermal Delta, Vibration Velocity, Acoustic Signature, Runtime Aging) | Arrhenius: ΔT=+10°C → 50% Insulation Life",
                 "tips": [
-                    "For electric motors, exceeding Class F insulation temperature (155°C) by 10°C reduces dielectric lifespan by 50%.",
-                    "Use the Print / Export SOP button to attach verified diagnostic reports to maintenance work orders."
-                ]
+                    "電気モーターの場合、クラス F 絶縁温度 (155°C) を 10°C 超えると、誘電体の寿命が 50% 減少します。",
+                    "[SOP の印刷 / エクスポート] ボタンを使用して、検証済みの診断レポートをメンテナンス作業指示書に添付します。"
+                ],
+                "formula": "Risk Index = f(Thermal Delta, Vibration Velocity, Acoustic Signature, Runtime Aging) | Arrhenius: ΔT=+10°C → 50% Insulation Life"
             },
             "partRecognizer": {
-                "title": "How AI Part Recognizer Works",
-                "badge": "Vision AI Component Identification",
+                "title": "AI パーツ認識機能の仕組み",
+                "badge": "Vision AI コンポーネントの識別",
                 "standards": [
                     "Multimodal AI Vision",
                     "Industrial Spare Parts Catalog"
                 ],
-                "howItWorks": "Utilizes multimodal visual neural networks to analyze photos of mechanical components, bearings, seals, valves, and electrical switchgear. It extracts visible geometric dimensions, etching stamps, thread patterns, and material finishes to match against OEM catalogs.",
+                "howItWorks": "マルチモーダル ビジュアル ニューラル ネットワークを利用して、機械コンポーネント、ベアリング、シール、バルブ、電気開閉装置の写真を分析します。目に見える幾何学的寸法、エッチングスタンプ、ねじパターン、材料仕上げを抽出して、OEM カタログと照合します。",
                 "howToUse": [
-                    "Click the upload container to upload a crisp, well-lit photo of the unknown or broken part.",
-                    "Optional: Provide contextual clues in the description box (e.g. parent machine, approximate size, application).",
-                    "Click Recognize Part to receive classification, specifications, and suggested replacement part numbers."
+                    "アップロード コンテナをクリックして、不明な部品または壊れた部品の鮮明で明るい写真をアップロードします。",
+                    "オプション: 説明ボックスに文脈上の手がかりを入力します (親マシン、おおよそのサイズ、アプリケーションなど)。",
+                    "[部品の認識] をクリックすると、分類、仕様、および推奨される交換部品番号が表示されます。"
                 ],
-                "formula": "Visual Feature Extractor → Neural Embedding → Industrial Parts Graph Matching",
                 "tips": [
-                    "Photograph manufacturer markings, stamped model codes, and seal lip profiles in sharp focus.",
-                    "Place a measuring tape, coin, or scale next to the part for precise geometric recognition."
-                ]
+                    "メーカーの刻印、刻印されたモデルコード、シールリップの輪郭を鮮明に撮影します。",
+                    "正確な幾何学的な認識のために、部品の隣に巻尺、コイン、またはスケールを置きます。"
+                ],
+                "formula": "Visual Feature Extractor → Neural Embedding → Industrial Parts Graph Matching"
             },
             "barcodeScanner": {
-                "title": "How Barcode & QR Scanner Works",
-                "badge": "1D / 2D Industrial Code Scanner",
+                "title": "バーコード & QR スキャナーの仕組み",
+                "badge": "1D / 2D 工業用コードスキャナー",
                 "standards": [
                     "ISO/IEC 15417 (Code 128)",
                     "ISO/IEC 18004 (QR)",
                     "DataMatrix"
                 ],
-                "howItWorks": "Optical scanning decodes 1D linear barcodes (Code 128, EAN, UPC) and 2D matrix symbologies (QR Code, DataMatrix) on equipment nameplates, spare parts packaging, and warehouse inventory bins, linking directly to technical datasheets and OEM parts.",
+                "howItWorks": "光学スキャンにより、機器の銘板、スペアパーツの梱包、倉庫の在庫箱にある 1D リニア バーコード (Code 128、EAN、UPC) および 2D マトリックス シンボル (QR コード、DataMatrix) をデコードし、技術データシートや OEM 部品に直接リンクします。",
                 "howToUse": [
-                    "Choose between Live Camera Scan or Upload Image mode.",
-                    "For Live Camera: aim camera squarely at the barcode under adequate lighting.",
-                    "For Image Upload: select a captured photo from your mobile device or PC.",
-                    "Review the decoded component identifier, manufacturer metadata, and part specs."
+                    "ライブ カメラ スキャン モードまたは画像アップロード モードを選択します。",
+                    "ライブカメラの場合: 適切な照明の下でカメラをバーコードに直接向けます。",
+                    "画像アップロードの場合: モバイル デバイスまたは PC からキャプチャした写真を選択します。",
+                    "デコードされたコンポーネント識別子、メーカーのメタデータ、部品仕様を確認します。"
                 ],
-                "formula": "Optical Luminance Thresholding → Edge Transition Decode → Radix Payload Mapping",
                 "tips": [
-                    "Tilt the camera 10–20° to avoid direct specular reflections from glossy steel machine nameplates.",
-                    "Wipe away oily film and dust from barcode labels to improve contrast and instant lock-on."
-                ]
+                    "光沢のある鋼製機械の銘板からの直接の鏡面反射を避けるために、カメラを 10 ～ 20°傾けます。",
+                    "バーコードラベルの油膜やホコリを拭き取り、コントラストと瞬時のロックオンを向上させます。"
+                ],
+                "formula": "Optical Luminance Thresholding → Edge Transition Decode → Radix Payload Mapping"
             },
             "reliabilityMtbfMttr": {
-                "title": "How RAMS MTBF / MTTR Reliability Suite Works",
+                "title": "RAMS MTBF / MTTR 信頼性スイートの仕組み",
                 "badge": "ISO 14224 & IEEE 493 RAMS",
                 "standards": [
                     "ISO 14224 (Equipment Reliability)",
                     "IEEE 493 (Gold Book)",
                     "MIL-HDBK-217"
                 ],
-                "howItWorks": "RAMS frameworks mathematically evaluate machinery health: MTBF measures average operational uptime between breakdowns (T_op / N), MTTR measures mean corrective downtime to restore operation (T_down / N), and Failure Intensity λ (1 / MTBF) models the exponential mission survival probability R(t) = exp(-λt).",
+                "howItWorks": "マシンの健全性を数学的に評価するRAMSフレームワーク:MTBFは、故障(T_op / N)間の平均稼働稼働稼働時間を測定し、MTTRは、動作(T_down / N)を回復するための是正ダウンタイムを意味し、障害強度λ(1 / MTBF)は、指数関数的なミッションの生存確率R(t) = exp(-λt)モデルをモデル化します。",
                 "howToUse": [
-                    "Select an Industrial Benchmark Preset (Slurry Pump, CNC Spindle, Packaging Line, Chiller, Robot, VFD) or input custom data.",
-                    "Aggregate Sizing: enter operating timeframe, accumulated downtime, and verified breakdown incident counts.",
-                    "Incident Log: log failure events with subsystem tags and maintenance costs to analyze empirical standard deviation (σ).",
-                    "Mission Decay: adjust continuous run goal (t) to plot survival curve R(t) and inspect B10/B50 life thresholds.",
-                    "Availability & Loss: benchmark against Six Sigma 'Nines of Availability' and simulate financial ROI from MTTR reduction."
+                    "工業用ベンチマーク プリセット (スラリー ポンプ、CNC スピンドル、包装ライン、チラー、ロボット、VFD) を選択するか、カスタム データを入力します。",
+                    "集計サイジング: 稼働時間枠、累積ダウンタイム、検証された故障インシデント数を入力します。",
+                    "インシデント ログ: サブシステム タグとメンテナンス コストを含む障害イベントをログに記録し、経験的な標準偏差 (σ) を分析します。",
+                    "ミッション減衰: 連続実行目標 (t) を調整して生存曲線 R(t) をプロットし、B10/B50 寿命のしきい値を検査します。",
+                    "可用性と損失: シックス シグマの「可用性のナイン」に対するベンチマークを作成し、MTTR の削減による財務 ROI をシミュレートします。"
                 ],
-                "formula": "MTBF = (T_total - T_down) / N  |  MTTR = T_down / N  |  λ = 1 / MTBF  |  Ao = MTBF / (MTBF + MTTR)  |  R(t) = e^(-λt)",
                 "tips": [
-                    "Inherent Availability (Ao) reflects equipment design capability, whereas Operational Availability factors in real-world maintenance logistics.",
-                    "A 30% reduction in MTTR via rapid response SOPs and parts kitting often delivers faster ROI than increasing MTBF alone."
-                ]
+                    "固有の可用性 (Ao) は機器の設計能力を反映しますが、運用上の可用性は現実世界の保守ロジスティクスを考慮します。",
+                    "迅速な対応 SOP と部品キッティングによる MTTR の 30% 削減は、多くの場合、MTBF のみを増加させるよりも速い ROI を実現します。"
+                ],
+                "formula": "MTBF = (T_total - T_down) / N  |  MTTR = T_down / N  |  λ = 1 / MTBF  |  Ao = MTBF / (MTBF + MTTR)  |  R(t) = e^(-λt)"
             },
             "predictiveMaintenance": {
-                "title": "How Predictive Maintenance AI Works",
-                "badge": "Predictive Maintenance (PdM)",
+                "title": "予知保全 AI の仕組み",
+                "badge": "予知メンテナンス (PdM)",
                 "standards": [
                     "ISO 13374 (Condition Monitoring)",
                     "PdM 4.0"
                 ],
-                "howItWorks": "Predictive Maintenance uses machine learning classifiers and thermal/vibrational aging models to analyze runtime sensor telemetry. It detects subtle multi-sensor degradation signatures before catastrophic functional breakdown occurs.",
+                "howItWorks": "予測メンテナンスは、機械学習分類器と熱/振動経年変化モデルを使用して、ランタイム センサー テレメトリを分析します。致命的な機能故障が発生する前に、マルチセンサーの微妙な劣化の兆候を検出します。",
                 "howToUse": [
-                    "Option A (Batch Data Analysis): Paste CSV telemetry (e.g. equipment_id, runtime_hours, temperature, vibration_level) and click Analyze Data.",
-                    "Option B (Component Failure Mode Lookup): Enter component category and operating hours to retrieve known failure modes and inspection intervals.",
-                    "Review prioritized risk classifications and schedule proactive maintenance tasks."
+                    "オプション A (バッチ データ分析): CSV テレメトリ (例: Equipment_id、runtime_hours、温度、vibration_level) を貼り付け、[Analyze Data] をクリックします。",
+                    "オプション B (コンポーネント故障モード検索): コンポーネント カテゴリと稼働時間を入力して、既知の故障モードと検査間隔を取得します。",
+                    "優先順位付けされたリスク分類を確認し、事前のメンテナンス タスクをスケジュールします。"
                 ],
-                "formula": "Telemetry Feature Matrix → Time-Series Anomaly Detection → Remaining Useful Life (RUL)",
                 "tips": [
-                    "Provide normal baseline operating temperatures and vibration levels for more accurate anomaly detection.",
-                    "Acting on early warnings prevents secondary damage to shafts, couplings, and motor windings."
-                ]
+                    "より正確な異常検出のために、通常のベースライン動作温度と振動レベルを提供します。",
+                    "早期警告に基づいて行動することで、シャフト、カップリング、モーター巻線への二次的な損傷を防ぎます。"
+                ],
+                "formula": "Telemetry Feature Matrix → Time-Series Anomaly Detection → Remaining Useful Life (RUL)"
+            },
+            "analogScaling": {
+                "title": "PLC アナログ信号スケーリング",
+                "badge": "PLC アナログ I/O および送信機",
+                "standards": [
+                    "IEC 61131-3",
+                    "NAMUR NE43",
+                    "ISA-50.1"
+                ],
+                "howItWorks": "産業用アナログ入力モジュールは、電気送信信号 (4 ～ 20mA、0 ～ 10V) をサンプリングし、生の整数 ADC カウントにデジタル化します (例: Siemens の 0..27648、Rockwell の 0..32767)。この計算機は、線形スケーリングの傾き m と切片 c を確立して、生の整数値を校正された工学単位にマッピングします。",
+                "howToUse": [
+                    "PLC ハードウェア ファミリ (Siemens S7-1200/1500、Rockwell ControlLogix、またはカスタム ADC) を選択します。",
+                    "トランスミッターの電気信号タイプ (4 ～ 20mA 電流ループ、0 ～ 10V 電圧) を選択します。",
+                    "プロセスエンジニアリング単位の範囲を定義します (例: 0 ～ 100 bar、-50 ～ +150 °C)。",
+                    "インタラクティブ スライダーを使用して、ライブ センサー値をシミュレートし、NAMUR NE43 障害しきい値をテストし、自動生成された SCL / 構造化テキスト ロジックをコピーします。"
+                ],
+                "tips": [
+                    "NAMUR NE43 規格では、3.6mA 未満の電流を断線故障、20.5mA を超える電流を短絡/範囲超過故障と定義しています。",
+                    "アナログ信号ライン上の 50/60 Hz ノイズを防ぐために、片端接地終端を備えたシールド付きツイストペア ケーブルを使用してください。"
+                ],
+                "formula": "Linear Equation: EU = ((Raw - RawMin) / (RawMax - RawMin)) × (EUMax - EUMin) + EUMin"
+            },
+            "modbusCalculator": {
+                "title": "Modbusフレーム計算機",
+                "badge": "フィールドバス通信",
+                "standards": [
+                    "Modbus-IDA v1.1b",
+                    "EIA-485 / RS-485",
+                    "IEC 61158"
+                ],
+                "howItWorks": "Modbus RTU は RS-485 シリアル通信で CRC-16 を使用します。Modbus TCP は 7 バイトの MBAP ヘッダーとポート 502 を使用し、シリアル CRC は不要です。 CRC-16/Modbus: 0xA001, Init 0xFFFF.",
+                "howToUse": [
+                    "CRC-16 およびフレーム ディセクター: 生の 16 進メッセージ バイトを貼り付けてチェックサムを計算し、送信準備の整った RTU パケットを生成します。",
+                    "フレーム ビルダー: 機能コード (01、02、03、04、05、06、16)、スレーブ ID、およびレジスタ アドレスを選択して、有効な RTU および TCP パケット文字列を構築します。",
+                    "レジスタ アドレス指定: 1 ベースの PLC / SCADA タグ アドレス (40001、30001、00001) と生の 0 ベースのワイヤ 16 進オフセット (0x0000) の間で変換します。",
+                    "32 ビット フロート デコーダ: 2 つの 16 ビット保持レジスタを結合して、ビッグ エンディアン、リトル エンディアン、およびバイト スワップ形式にわたる IEEE-754 単精度浮動小数点を生成します。"
+                ],
+                "tips": [
+                    "Modbus RTU では、連続するフレーム間に 3.5 文字時間のサイレント バス アイドル時間が必要です。",
+                    "RS-485 バスでは、信号の反射を排除するために物理的なラインの両端に 120Ω の終端抵抗が必要です。"
+                ],
+                "formula": "CRC-16/Modbus: Poly = 0xA001 (0x8005 reversed), Init = 0xFFFF, Low Byte First (LSB then MSB)"
+            },
+            "pcbTraceWidth": {
+                "title": "PCB トレース幅",
+                "badge": "PCB レイアウト標準",
+                "standards": [
+                    "IPC-2152",
+                    "IPC-2221B",
+                    "UL 796"
+                ],
+                "howItWorks": "電流が PCB の銅配線を流れると、電気抵抗によってジュール熱 (I²R) が発生します。 IPC-2152 規格では、最大連続電流 (アンペア) と許容導体温度上昇 (ΔT °C) を銅の最小断面積に関連付ける式を指定しています。",
+                "howToUse": [
+                    "トレースが安全に伝導する必要があるターゲット連続電流 (A) を指定します。",
+                    "許容温度上昇 (ΔT) を設定します。標準値は保守的な設計の場合は 10°C、コンパクトなレイアウトの場合は 20°C です。",
+                    "銅の厚さ (オンス/平方フィート) を選択します。標準は 1 オンス (35 μm)、高出力基板の場合は 2 オンス (70 μm)、高密度の内層の場合は 0.5 オンス (17.5 μm) です。",
+                    "レイヤー配置の選択: 外部トレース (上部/下部) は、絶縁された内部層トレースよりもはるかに速く外気に熱を放散します。"
+                ],
+                "tips": [
+                    "FR-4 断熱により、内部電源プレーン トレースには外部トレースの約 2 倍の断面積が必要です。",
+                    "大電流 (>5A) の場合は、ポリゴン注入を使用するか、並列サーマル ビアのアレイを使用して上部と下部のトレースをつなぎ合わせます。"
+                ],
+                "formula": "IPC-2221 Area: A = ( I / (k · ΔT^0.44) )^(1 / 0.725) | Width = Area / Thickness"
+            },
+            "smdDecoder": {
+                "title": "SMDコードデコーダ",
+                "badge": "SMD パッケージおよび EIA コード",
+                "standards": [
+                    "EIA-96",
+                    "EIA-RS-198",
+                    "IPC-SM-782"
+                ],
+                "howItWorks": "表面実装デバイス (SMD/SMT) は、物理的なサイズの制限により、コンパクトなマーキング コードを使用します。 3 桁コード (±5%) は、有効数字 2 桁に 10 の乗数を加えたものを使用します。 4 桁コード (±1%) は 3 桁と乗数を使用します。 EIA-96 では、96 値の 10 進数の 2 桁のインデックスと乗数文字 (Z、Y、X、A、B、C、D、E、F) を使用します。",
+                "howToUse": [
+                    "SMD 抵抗器: 3 桁 (例: 103)、4 桁 (例: 4702)、10 進表記 (例: 4R7、R050)、または EIA-96 コード (例: 01C、68X) を入力します。",
+                    "SMD コンデンサ: 3 桁のコンデンサのマーク (例: 104) を入力して、pF、nF、および µF で値を計算します。",
+                    "SMD フットプリント: コンポーネントのワット数、動作電圧、およびパッドの形状を確認するには、パッケージ寸法参照表を参照してください。"
+                ],
+                "tips": [
+                    "文字「R」は、僅かなオーム値の小数点を表します。例えば、R050 = 0.050Ω(50mΩ電流感抵抗抵抗)。",
+                    "0805 および 0603 は、産業用組み込み制御装置および PLC サブボードで最も一般的なパッケージ サイズです。"
+                ],
+                "formula": "3-Digit: (D1 D2) × 10^D3 Ω | 4-Digit: (D1 D2 D3) × 10^D4 Ω | EIA-96: Base(Index) × Multiplier"
             }
         }
     },
     "reliabilityMtbfMttr": {
-        "title": "Industrial Reliability & RAMS Suite",
-        "subtitle": "MTBF, MTTR, MTTF, Malfunction Rate (λ) & Operational Availability",
-        "description": "Certified reliability calculations adhering to ISO 14224, IEEE 493 (Gold Book), and MIL-HDBK-217.",
+        "title": "産業用信頼性および RAMS スイート",
+        "subtitle": "MTBF、MTTR、MTTF、故障率 (λ) および稼働率",
+        "description": "ISO 14224、IEEE 493 (Gold Book)、および MIL-HDBK-217 に準拠した認証済みの信頼性計算。",
         "tabs": {
-            "aggregate": "Aggregate Estimator",
-            "incidentLog": "Incident Log & Stats",
-            "missionCurve": "Reliability Curve R(t)",
-            "availability": "Availability & Cost Impact"
+            "aggregate": "集計推定ツール",
+            "incidentLog": "インシデントログと統計",
+            "missionCurve": "信頼性曲線 R(t)",
+            "availability": "可用性とコストへの影響"
         },
         "inputs": {
-            "totalOperatingTime": "Total Operating Time (T_op / T_total)",
-            "totalDowntime": "Total Repair Downtime (T_down)",
-            "failureCount": "Failure Count (N_failures)",
-            "timeUnit": "Operating Time Base",
-            "hourlyCost": "Hourly Downtime Cost Rate ($/hr)",
-            "repairCost": "Average Repair Labor & Parts Cost ($/incident)",
-            "missionTime": "Target Continuous Mission Duration (t)",
-            "presetLabel": "Load Industrial Benchmark Preset"
+            "totalOperatingTime": "合計動作時間 (T_op / T_total)",
+            "totalDowntime": "合計修復ダウンタイム (T_down)",
+            "failureCount": "失敗数 (N_failures)",
+            "timeUnit": "動作時間ベース",
+            "hourlyCost": "時間当たりのダウンタイム費用率 ($/時間)",
+            "repairCost": "平均修理工賃および部品コスト (1 件あたりのドル)",
+            "missionTime": "目標連続ミッション継続時間 (t)",
+            "presetLabel": "産業用ベンチマーク プリセットをロード"
         },
         "metrics": {
-            "mtbf": "Mean Time Between Failures (MTBF)",
-            "mttr": "Mean Time To Repair (MTTR)",
-            "mttf": "Mean Time To Failure (MTTF)",
-            "failureRate": "Malfunction / Failure Rate (λ)",
-            "availability": "Operational Availability (Ao)",
-            "unavailability": "System Unavailability (Q)",
-            "reliabilityR": "Mission Survival Probability R(t)",
-            "unreliabilityF": "Failure Probability F(t)",
-            "annualCost": "Annualized Downtime Financial Impact",
-            "fit": "Failures in Time (FIT / 10⁹ hrs)",
-            "afr": "Annualized Failure Rate (AFR %)"
+            "mtbf": "平均故障間隔 (MTBF)",
+            "mttr": "平均修復時間 (MTTR)",
+            "mttf": "平均故障時間 (MTTF)",
+            "failureRate": "誤動作・故障率 (λ)",
+            "availability": "運用上の可用性 (Ao)",
+            "unavailability": "システムが利用できない (Q)",
+            "reliabilityR": "ミッション生存確率 R(t)",
+            "unreliabilityF": "故障確率 F(t)",
+            "annualCost": "年間ダウンタイムの財務上の影響",
+            "fit": "時間内の障害 (FIT / 10⁹ 時間)",
+            "afr": "年間故障率 (AFR %)"
         },
         "presets": {
-            "pump": "Continuous Centrifugal Pump",
-            "cnc": "CNC High-Speed Spindle Drive",
-            "packaging": "Automated Packaging Line",
-            "chiller": "Industrial Screw Chiller Package",
-            "robot": "6-Axis Robotic Welding Cell",
-            "vfd": "Inverter-Duty VFD & Motor System"
+            "pump": "連続遠心ポンプ",
+            "cnc": "CNC高速スピンドルドライブ",
+            "packaging": "自動包装ライン",
+            "chiller": "工業用スクリューチラーパッケージ",
+            "robot": "6 軸ロボット溶接セル",
+            "vfd": "インバータデューティ VFD およびモーター システム"
         },
         "units": {
-            "hours": "Hours",
-            "days": "Days",
-            "shifts": "8h Shifts",
-            "cycles": "Cycles"
+            "hours": "時間",
+            "days": "日日時",
+            "shifts": "8時間シフト",
+            "cycles": "サイクル"
         },
-        "isoCompliance": "ISO 14224 & IEEE 493 RAMS Standard Compliance"
+        "isoCompliance": "ISO 14224・IEEE 493 RAMS規格準拠"
     }
 }

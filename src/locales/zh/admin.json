@@ -18,7 +18,7 @@
             "subscriptions": "会员订阅",
             "requests": "资料申请",
             "actions": "常用操作",
-            "contact": "Inbox"
+            "contact": "收件箱"
         }
     },
     "overview": {
@@ -231,7 +231,7 @@
             "description": "配置 PayPal 官方 REST API 接口密钥与环境。",
             "paypalEmail": "PayPal 企业收款邮箱",
             "paypalEmailPlaceholder": "例如：payments@yourcompany.com",
-            "paypalClientId": "PayPal REST Client ID",
+            "paypalClientId": "PayPal REST 客户端 ID",
             "paypalClientIdPlaceholder": "粘贴在 PayPal 开发者平台生成的 Client ID",
             "paypalClientSecret": "PayPal Secret Key (密钥)",
             "paypalClientSecretPlaceholder": "粘贴 PayPal REST App 的 Secret 密钥",
@@ -285,23 +285,36 @@
             "missingCredsDesc": "请在测试前完整填写主机、用户名和密码。"
         },
         "mega": {
-            "title": "MEGA file uploads",
-            "enable": "Enable MEGA uploads",
-            "description": "Signed-in users can attach PDFs, PNGs and JPEGs up to 4 MiB. Anyone with a file link can download it.",
-            "folder": "Destination folder ID or Cloud Drive URL",
-            "folderHelp": "Use the 8-character folder ID or the URL from your signed-in MEGA drive. Leave blank for the drive root.",
-            "testHelp": "Upload a small text file to the selected folder to check the current connection. Tests work even when community uploads are off.",
-            "test": "Test MEGA upload",
-            "success": "Upload successful",
-            "failed": "MEGA test unavailable. Try again.",
-            "open": "Open test file",
-            "account": "Connect or replace a MEGA account",
-            "accountHelp": "Use a dedicated account. A successful test immediately replaces the server session. Your password and code are not saved. Save the folder and upload switch separately in platform settings.",
-            "email": "MEGA email",
-            "password": "MEGA password",
-            "code": "Two-factor code (if enabled)",
-            "connect": "Test and connect",
-            "connected": "MEGA connected"
+            "title": "MEGA 文件上传",
+            "enable": "启用 MEGA 上传",
+            "description": "登录用户可附加不超过 4 MiB 的 PDF、PNG 和 JPEG 文件。任何持有链接的人均可下载文件。",
+            "folder": "目标文件夹ID或云驱动 URL",
+            "folderHelp": "使用您在 MEGA 驱动器中签名的 8 字符文件夹 ID 或 URL。 请为驱动器根留空白 。",
+            "testHelp": "上传一个小文本文件到选中的文件夹中检查当前连接。 即使社区上传关闭, 测试也会有效 。",
+            "test": "测试 MEGA 上传",
+            "success": "上传成功",
+            "failed": "MEGA测试没有,再试一次",
+            "open": "打开测试文件",
+            "account": "连接或替换一个MEGA账户",
+            "accountHelp": "请使用专用账户。测试成功后将立即替换服务器会话。密码和验证码不会保存。请另行保存文件夹和上传开关设置。",
+            "email": "MEGA 电子邮件",
+            "password": "MEGA 密码",
+            "code": "二要素代码( 如果启用)",
+            "connect": "测试和连接",
+            "connected": "MEGA 连接"
+        },
+        "contact": {
+            "title": "联系页面",
+            "help": "这些信息将公开显示。自定义文字适用于所有语言。清空字段即可恢复默认值。支持邮箱仅用于更改联系页面的电子邮件链接。",
+            "directSupport": "卡片标题",
+            "directSupportDesc": "简介",
+            "emailLabel": "邮箱标签",
+            "supportEmail": "公开的支持邮箱",
+            "slaLabel": "响应时间标签",
+            "slaDesc": "响应时间",
+            "privacyLabel": "保密标签",
+            "privacyDesc": "保密声明",
+            "preview": "实时预览"
         }
     },
     "tools": {

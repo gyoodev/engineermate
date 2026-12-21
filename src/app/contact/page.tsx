@@ -28,7 +28,7 @@ import { Badge } from '@/components/ui/badge';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import Link from 'next/link';
 
 const contactFormSchema = z.object({
@@ -42,6 +42,7 @@ const contactFormSchema = z.object({
 type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 export default function ContactUsPage() {
+  const ui = useUiText();
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -86,8 +87,8 @@ export default function ContactUsPage() {
     if (!firestore) {
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: 'Database service is currently unavailable.',
+        title: ui("Error"),
+        description: ui("Database service is currently unavailable."),
       });
       return;
     }
@@ -119,7 +120,7 @@ export default function ContactUsPage() {
       toast({
         variant: 'destructive',
         title: t('contact.errorTitle') || 'Submission Failed',
-        description: error.message || 'Could not submit your message. Please try again.',
+        description: error.message || ui("Could not submit your message. Please try again."),
       });
     } finally {
       setIsSubmitting(false);
@@ -219,7 +220,7 @@ export default function ContactUsPage() {
                 </p>
                 <div className="pt-2">
                   <Badge variant="outline" className="font-mono text-xs px-3 py-1 bg-muted">
-                    Reference ID: #{submittedRefId}
+                    {ui("Reference ID: #")}{submittedRefId}
                   </Badge>
                 </div>
               </div>
@@ -256,7 +257,7 @@ export default function ContactUsPage() {
                           <FormItem>
                             <FormLabel className="text-xs font-semibold">{t('contact.formName') || 'Your Name'} *</FormLabel>
                             <FormControl>
-                              <Input placeholder="e.g., Alexander Petrov" className="text-xs bg-card/60 h-10" {...field} />
+                              <Input placeholder={ui("e.g., Alexander Petrov")} className="text-xs bg-card/60 h-10" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -294,7 +295,7 @@ export default function ContactUsPage() {
                           <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                             <FormControl>
                               <SelectTrigger className="text-xs bg-card/60 h-10">
-                                <SelectValue placeholder="Select Category" />
+                                <SelectValue placeholder={ui("Select Category")} />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>

@@ -30,7 +30,7 @@ import {
   FileText
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { useToolAvailability } from '@/components/tool-availability';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
@@ -44,6 +44,7 @@ interface DiagnosisResult {
 }
 
 export default function AiCopilotPage() {
+  const ui = useUiText();
   const { planFor } = useToolAvailability();
   const { toast } = useToast();
   const { t } = useTranslation('mateplus');
@@ -206,7 +207,7 @@ export default function AiCopilotPage() {
       setIsAnalyzing(false);
       toast({
         title: "Diagnosis Generated",
-        description: `Diagnostic completed with ${riskLevel} priority assessment.`,
+        description: `${ui('PRIORITY')}: ${ui(riskLevel[0] + riskLevel.slice(1).toLowerCase())}`,
       });
     }, 900);
   };
@@ -233,18 +234,18 @@ export default function AiCopilotPage() {
               <div className="p-2 rounded-xl bg-primary/10 text-primary">
                 <BrainCircuit className="w-8 h-8" />
               </div>
-              <span>AI Engineering Diagnostics Co-Pilot</span>
+              <span>{ui("AI Engineering Diagnostics Co-Pilot")}</span>
               {planFor('/tools/ai-copilot') === 'mate+' && <Badge className="bg-role-mateplus text-white text-xs font-semibold px-2 py-0.5 ml-2">
-                Mate+ Pro
+                {ui("Mate+ Pro")}
               </Badge>}
             </PageHeaderTitle>
             <PageHeaderDescription>
-              Predictive machinery health diagnosis, root-cause probability rankings, and standard engineering remediation SOPs.
+              {ui("Predictive machinery health diagnosis, root-cause probability rankings, and standard engineering remediation SOPs.")}
             </PageHeaderDescription>
           </div>
           {result && (
             <Button variant="outline" size="sm" onClick={handlePrint} className="gap-2">
-              <Printer className="w-4 h-4" /> Print / Export SOP
+              <Printer className="w-4 h-4" /> {ui("Print / Export SOP")}
             </Button>
           )}
         </div>
@@ -275,23 +276,23 @@ export default function AiCopilotPage() {
             <CardHeader className="pb-4">
               <CardTitle className="text-lg flex items-center gap-2">
                 <Cpu className="w-5 h-5 text-primary" />
-                Equipment & Operating Symptoms
+                {ui("Equipment & Operating Symptoms")}
               </CardTitle>
               <CardDescription>
-                Provide runtime telemetry and observed physical indicators.
+                {ui("Provide runtime telemetry and observed physical indicators.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
               <div className="space-y-2">
-                <Label htmlFor="equip-type">Equipment Classification</Label>
+                <Label htmlFor="equip-type">{ui("Equipment Classification")}</Label>
                 <Select value={equipmentType} onValueChange={setEquipmentType}>
                   <SelectTrigger id="equip-type">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="motor">⚡ Electric 3-Phase Induction Motor</SelectItem>
-                    <SelectItem value="pump">💧 Centrifugal Process Pump</SelectItem>
-                    <SelectItem value="gearbox">⚙️ Heavy Duty Industrial Gearbox</SelectItem>
+                    <SelectItem value="motor">{ui("⚡ Electric 3-Phase Induction Motor")}</SelectItem>
+                    <SelectItem value="pump">{ui("💧 Centrifugal Process Pump")}</SelectItem>
+                    <SelectItem value="gearbox">{ui("⚙️ Heavy Duty Industrial Gearbox")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -299,7 +300,7 @@ export default function AiCopilotPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="op-hours" className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-muted-foreground" /> Hours in Service
+                    <Clock className="w-3.5 h-3.5 text-muted-foreground" /> {ui("Hours in Service")}
                   </Label>
                   <Input
                     id="op-hours"
@@ -310,7 +311,7 @@ export default function AiCopilotPage() {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="load-pct" className="flex items-center gap-1.5">
-                    <Zap className="w-3.5 h-3.5 text-muted-foreground" /> Load Factor ({loadFactor}%)
+                    <Zap className="w-3.5 h-3.5 text-muted-foreground" /> {ui("Load Factor (")}{loadFactor}%)
                   </Label>
                   <Slider
                     id="load-pct"
@@ -327,7 +328,7 @@ export default function AiCopilotPage() {
               <div className="space-y-2 pt-1">
                 <Label htmlFor="temp-val" className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
-                    <Thermometer className="w-3.5 h-3.5 text-muted-foreground" /> Housing / Winding Temp
+                    <Thermometer className="w-3.5 h-3.5 text-muted-foreground" /> {ui("Housing / Winding Temp")}
                   </span>
                   <span className="font-semibold text-primary">{temperature} °C</span>
                 </Label>
@@ -343,7 +344,7 @@ export default function AiCopilotPage() {
 
               <div className="space-y-2">
                 <Label className="flex items-center gap-1.5">
-                  <Activity className="w-3.5 h-3.5 text-muted-foreground" /> Vibration Severity (ISO 10816)
+                  <Activity className="w-3.5 h-3.5 text-muted-foreground" /> {ui("Vibration Severity (ISO 10816)")}
                 </Label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {(['normal', 'elevated', 'severe', 'critical'] as const).map((lvl) => (
@@ -355,7 +356,7 @@ export default function AiCopilotPage() {
                       onClick={() => setVibrationLevel(lvl)}
                       className="capitalize text-xs h-8"
                     >
-                      {lvl}
+                      {ui(lvl[0].toUpperCase() + lvl.slice(1))}
                     </Button>
                   ))}
                 </div>
@@ -363,32 +364,32 @@ export default function AiCopilotPage() {
 
               <div className="space-y-2">
                 <Label htmlFor="acoustic" className="flex items-center gap-1.5">
-                  <Volume2 className="w-3.5 h-3.5 text-muted-foreground" /> Acoustic Signature
+                  <Volume2 className="w-3.5 h-3.5 text-muted-foreground" /> {ui("Acoustic Signature")}
                 </Label>
                 <Select value={acousticProfile} onValueChange={setAcousticProfile}>
                   <SelectTrigger id="acoustic">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="normal">Smooth / Nominal sound</SelectItem>
-                    <SelectItem value="whine">High-Frequency Whine / Screech</SelectItem>
-                    <SelectItem value="cavitation">Gravel / Cavitation Crackling</SelectItem>
-                    <SelectItem value="knocking">Rhythmic Knocking / Thump</SelectItem>
+                    <SelectItem value="normal">{ui("Smooth / Nominal sound")}</SelectItem>
+                    <SelectItem value="whine">{ui("High-Frequency Whine / Screech")}</SelectItem>
+                    <SelectItem value="cavitation">{ui("Gravel / Cavitation Crackling")}</SelectItem>
+                    <SelectItem value="knocking">{ui("Rhythmic Knocking / Thump")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="oil">Lubricant Condition</Label>
+                <Label htmlFor="oil">{ui("Lubricant Condition")}</Label>
                 <Select value={oilCondition} onValueChange={setOilCondition}>
                   <SelectTrigger id="oil">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="clean">Clear & In-Spec (ISO Cleanliness)</SelectItem>
-                    <SelectItem value="dark">Darkened / Oxidized / High TAN</SelectItem>
-                    <SelectItem value="emulsified">Milky / Water Emulsion (&gt;500 ppm)</SelectItem>
-                    <SelectItem value="metal_flakes">Visible Metal Particulates / Ferrous Spall</SelectItem>
+                    <SelectItem value="clean">{ui("Clear & In-Spec (ISO Cleanliness)")}</SelectItem>
+                    <SelectItem value="dark">{ui("Darkened / Oxidized / High TAN")}</SelectItem>
+                    <SelectItem value="emulsified">{ui("Milky / Water Emulsion (>500 ppm)")}</SelectItem>
+                    <SelectItem value="metal_flakes">{ui("Visible Metal Particulates / Ferrous Spall")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -402,12 +403,12 @@ export default function AiCopilotPage() {
                 {isAnalyzing ? (
                   <>
                     <BrainCircuit className="w-4 h-4 animate-spin" />
-                    Analyzing Failure Vectors...
+                    {ui("Analyzing Failure Vectors...")}
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4" />
-                    Execute AI Health Diagnosis
+                    {ui("Execute AI Health Diagnosis")}
                   </>
                 )}
               </Button>
@@ -420,9 +421,9 @@ export default function AiCopilotPage() {
           {!result ? (
             <Card className="glass-panel h-full flex flex-col items-center justify-center p-12 text-center text-muted-foreground border-dashed">
               <BrainCircuit className="w-16 h-16 text-primary/30 mb-4 animate-pulse" />
-              <CardTitle className="text-xl text-foreground">Awaiting Equipment Telemetry</CardTitle>
+              <CardTitle className="text-xl text-foreground">{ui("Awaiting Equipment Telemetry")}</CardTitle>
               <CardDescription className="max-w-md mt-2">
-                Adjust the telemetry values on the left panel and click &quot;Execute AI Health Diagnosis&quot; to generate real-time root-cause failure probabilities and remediation standard operating procedures.
+                {ui("Adjust the telemetry values on the left panel and click \"Execute AI Health Diagnosis\" to generate real-time root-cause failure probabilities and remediation standard operating procedures.")}
               </CardDescription>
             </Card>
           ) : (
@@ -439,23 +440,23 @@ export default function AiCopilotPage() {
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <Badge variant={getRiskBadgeVariant(result.riskLevel)} className="text-xs px-2.5 py-0.5">
-                        {result.riskLevel} PRIORITY
+                        {ui(result.riskLevel[0] + result.riskLevel.slice(1).toLowerCase())} {ui("PRIORITY")}
                       </Badge>
-                      <span className="text-xs text-muted-foreground">Criticality Index: {result.riskScore}/100</span>
+                      <span className="text-xs text-muted-foreground">{ui("Criticality Index:")} {result.riskScore}/100</span>
                     </div>
                     <p className="text-sm font-medium">
                       {result.riskLevel === 'CRITICAL'
-                        ? 'High probability of catastrophic mechanical seizure. Recommend immediate shutdown & inspection.'
+                        ? ui("High probability of catastrophic mechanical seizure. Recommend immediate shutdown & inspection.")
                         : result.riskLevel === 'HIGH'
-                        ? 'Accelerated degradation detected. Schedule maintenance within 48-72 operational hours.'
+                        ? ui("Accelerated degradation detected. Schedule maintenance within 48-72 operational hours.")
                         : result.riskLevel === 'MODERATE'
-                        ? 'Telemetry deviates from baseline. Increase inspection interval and recheck lubrication.'
-                        : 'Machinery operates within acceptable standard tolerances.'}
+                        ? ui("Telemetry deviates from baseline. Increase inspection interval and recheck lubrication.")
+                        : ui("Machinery operates within acceptable standard tolerances.")}
                     </p>
                   </div>
                   <div className="w-20 text-right">
                     <span className="text-3xl font-bold font-headline">{result.riskScore}%</span>
-                    <p className="text-[10px] text-muted-foreground uppercase">Risk Index</p>
+                    <p className="text-[10px] text-muted-foreground uppercase">{ui("Risk Index")}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -463,9 +464,9 @@ export default function AiCopilotPage() {
               {/* Tabs for Failure Modes, SOP Checklist, and Formulas */}
               <Tabs defaultValue="modes" className="w-full">
                 <TabsList className="grid grid-cols-3 w-full">
-                  <TabsTrigger value="modes">Root Cause Modes</TabsTrigger>
-                  <TabsTrigger value="sop">Remediation SOP</TabsTrigger>
-                  <TabsTrigger value="formulas">Formulas & Actions</TabsTrigger>
+                  <TabsTrigger value="modes">{ui("Root Cause Modes")}</TabsTrigger>
+                  <TabsTrigger value="sop">{ui("Remediation SOP")}</TabsTrigger>
+                  <TabsTrigger value="formulas">{ui("Formulas & Actions")}</TabsTrigger>
                 </TabsList>
 
                 {/* Tab 1: Failure Modes */}
@@ -474,13 +475,13 @@ export default function AiCopilotPage() {
                     <Card key={idx} className="glass-card">
                       <CardContent className="p-4 space-y-2">
                         <div className="flex justify-between items-center">
-                          <span className="font-semibold text-sm">{mode.name}</span>
+                          <span className="font-semibold text-sm">{ui(mode.name)}</span>
                           <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-primary/10 text-primary">
-                            {mode.probability}% Probability
+                            {mode.probability}{ui("% Probability")}
                           </span>
                         </div>
                         <Progress value={mode.probability} className="h-1.5" />
-                        <p className="text-xs text-muted-foreground pt-1">{mode.description}</p>
+                        <p className="text-xs text-muted-foreground pt-1">{ui(mode.description)}</p>
                       </CardContent>
                     </Card>
                   ))}
@@ -492,10 +493,10 @@ export default function AiCopilotPage() {
                     <CardHeader className="pb-3">
                       <CardTitle className="text-base flex items-center gap-2">
                         <FileText className="w-4 h-4 text-primary" />
-                        Standard Operating Procedure (SOP) Checklist
+                        {ui("Standard Operating Procedure (SOP) Checklist")}
                       </CardTitle>
                       <CardDescription>
-                        Step-by-step engineering inspection and repair workflow.
+                        {ui("Step-by-step engineering inspection and repair workflow.")}
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-3">
@@ -504,7 +505,7 @@ export default function AiCopilotPage() {
                           <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs mt-0.5">
                             {idx + 1}
                           </div>
-                          <span className="text-xs leading-relaxed text-foreground/90">{step}</span>
+                          <span className="text-xs leading-relaxed text-foreground/90">{ui(step)}</span>
                         </div>
                       ))}
                     </CardContent>
@@ -517,14 +518,14 @@ export default function AiCopilotPage() {
                     <CardHeader className="pb-2">
                       <CardTitle className="text-sm flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                        Preventative Reliability Measures
+                        {ui("Preventative Reliability Measures")}
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-2 text-xs">
                       {result.preventativeActions.map((action, idx) => (
                         <div key={idx} className="flex items-center gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                          <span>{action}</span>
+                          <span>{ui(action)}</span>
                         </div>
                       ))}
                     </CardContent>
@@ -534,7 +535,7 @@ export default function AiCopilotPage() {
                     <CardHeader className="pb-2">
                       <CardTitle className="text-sm flex items-center gap-2">
                         <Cpu className="w-4 h-4 text-primary" />
-                        Governing Equations Reference
+                        {ui("Governing Equations Reference")}
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-2">

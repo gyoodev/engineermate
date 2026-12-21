@@ -30,12 +30,12 @@
     "searchPlaceholder": "Elektro-Rechner, Ohmsches Gesetz, Motoren durchsuchen...",
     "launchCalculator": "Rechner starten",
     "noCalculatorsFound": "Keine Rechner gefunden",
-    "modbusCalculator": "Modbus RTU/TCP & CRC-16 Inspector",
-    "modbusCalculatorDesc": "Compute CRC-16 checksums, build frames, map PLC registers, and decode 32-bit float words.",
-    "analogSignalScaling": "PLC Analog Signal & Sensor Scaling",
-    "analogSignalScalingDesc": "Scale 4-20mA, 0-10V, and ADC counts to engineering units, test NAMUR NE43, and generate SCL code.",
-    "pcbTraceWidth": "PCB Trace Width & Current (IPC-2152)",
-    "pcbTraceWidthDesc": "Calculate required track width, copper cross-section, resistance, voltage drop, and high-voltage clearance.",
-    "smdDecoder": "SMD Component Code & EIA-96 Decoder",
-    "smdDecoderDesc": "Decode 3/4-digit SMD resistors, EIA-96 precision markings, and 3-digit capacitor values."
+    "modbusCalculator": "Modbus RTU/TCP & CRC-16 Inspektor",
+    "modbusCalculatorDesc": "Berechnen Sie CRC-16-Prüfsummen, erstellen Sie Frames, ordnen Sie SPS-Register zu und dekodieren Sie 32-Bit-Float-Wörter.",
+    "analogSignalScaling": "Analoges Signal & Sensor-Skalierung",
+    "analogSignalScalingDesc": "Skalieren Sie 4–20 mA, 0–10 V und ADC-Zählungen in technische Einheiten, testen Sie NAMUR NE43 und generieren Sie SCL-Code.",
+    "pcbTraceWidth": "PCB-Leiterbahnbreite und -strom (IPC-2152)",
+    "pcbTraceWidthDesc": "Berechnen Sie die erforderliche Leiterbahnbreite, den Kupferquerschnitt, den Widerstand, den Spannungsabfall und den Hochspannungsabstand.",
+    "smdDecoder": "SMD-Komponentencode und EIA-96-Decoder",
+    "smdDecoderDesc": "Dekodieren Sie 3/4-stellige SMD-Widerstände, EIA-96-Präzisionsmarkierungen und 3-stellige Kondensatorwerte."
 }

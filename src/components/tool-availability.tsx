@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Loader2, Wrench } from 'lucide-react';
 import { useFirestore } from '@/firebase';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText } from '@/hooks/use-translation';
 import { available, pageTools, planForUrl, requiredPlan, type Plans } from '@/lib/tool-catalog';
 import type { ToolPlan } from '@/lib/tool-access';
 import { PremiumFeatureGuard } from './premium-feature-guard';
@@ -77,32 +77,33 @@ export function ToolAvailabilityProvider({ children }: { children: ReactNode }) 
 }
 
 export function ToolStatus() {
+  const ui = useUiText();
   const { error, disabled, retry } = useToolAvailability();
-  const { lang } = useTranslation('common');
-  const bg = lang === 'bg';
+
   return (
     <div role="status" className="mx-auto flex min-h-48 max-w-lg flex-col items-center justify-center gap-4 p-6 text-center">
       {error ? <>
-        <p>{bg ? 'Неуспешна проверка на наличните инструменти.' : 'Could not load tool availability.'}</p>
-        <Button onClick={retry}>{bg ? 'Опитай отново' : 'Retry'}</Button>
+        <p>{ui("Could not load tool availability.")}</p>
+        <Button onClick={retry}>{ui("Retry")}</Button>
       </> : !disabled ? (
-        <Loader2 className="animate-spin text-primary" aria-label={bg ? 'Зареждане' : 'Loading'} />
+        <Loader2 className="animate-spin text-primary" aria-label={ui("Loading")} />
       ) : <>
         <Wrench className="text-primary" />
-        <h1 className="text-xl font-semibold">{bg ? 'Инструментът временно не е достъпен.' : 'This tool is temporarily unavailable.'}</h1>
-        <Button asChild variant="outline"><Link href="/">{bg ? 'Начало' : 'Home'}</Link></Button>
+        <h1 className="text-xl font-semibold">{ui("This tool is temporarily unavailable.")}</h1>
+        <Button asChild variant="outline"><Link href="/">{ui("Home")}</Link></Button>
       </>}
     </div>
   );
 }
 
 export function ToolGate({ children }: { children: ReactNode }) {
+  const ui = useUiText();
   const path = usePathname();
   const { disabled, enabled, planFor } = useToolAvailability();
   const catalog = ['/workbench', '/electrical', '/maintenance', '/mateplus'].includes(path);
   if ((catalog && !disabled) || !enabled(path)) return <ToolStatus />;
   if (planFor(path) === 'mate+') {
-    return <PremiumFeatureGuard title={pageTools.find(tool => tool.href === path)?.title}>{children}</PremiumFeatureGuard>;
+    return <PremiumFeatureGuard title={ui(pageTools.find(tool => tool.href === path)?.title || '')}>{children}</PremiumFeatureGuard>;
   }
   return children;
 }

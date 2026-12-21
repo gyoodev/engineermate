@@ -243,558 +243,641 @@
         "tipsTitle": "Mühendislik ve Saha İpuçları:",
         "tools": {
             "ohmsLaw": {
-                "title": "How Ohm's Law Calculator Works",
-                "badge": "DC Circuits & Power",
+                "title": "Ohm Yasası Hesaplayıcısı Nasıl Çalışır",
+                "badge": "DC Devreler ve Güç",
                 "standards": [
                     "Ohm's Law",
                     "Joule's Law"
                 ],
-                "howItWorks": "Ohm's Law defines the fundamental linear relationship between Voltage (V), Current (I), and Resistance (R): V = I × R. Combined with Joule's Law of electrical power (P = V × I), providing any two known parameters completely resolves all circuit characteristics.",
+                "howItWorks": "Ohm yasası gerilim, akım ve direnci ilişkilendirir. Güç eşitliğiyle birlikte iki bilinen değer diğerlerini hesaplamak için yeterlidir. V = I × R; P = V × I.",
                 "howToUse": [
-                    "Select the parameter you wish to solve for (Voltage, Current, Resistance, or Power).",
-                    "Enter the two known operating values in the displayed fields.",
-                    "Click Calculate to derive the exact result with proper electrical engineering units."
+                    "Çözmek istediğiniz parametreyi seçin (Gerilim, Akım, Direnç veya Güç).",
+                    "Gösterilen alanlarda bilinen iki işletim değerlerini girin.",
+                    "Doğru elektrik mühendisliği birimleri ile kesin sonucu elde etmek için Hesaplamak."
                 ],
-                "formula": "V = I × R  |  P = V × I  |  P = I² × R  |  P = V² / R",
                 "tips": [
-                    "Ensure inputs use standard base units (Volts, Amps, Ohms, Watts).",
-                    "For complex AC inductive or capacitive loads, account for power factor and impedance (Z)."
-                ]
+                    "Girişlerin standart temel birimleri (Volt, Amper, Ohm, Watt) kullandığından emin olun.",
+                    "Karmaşık AC endüktif veya kapasitif yükler için güç faktörünü ve empedansı (Z) hesaba katın."
+                ],
+                "formula": "V = I × R  |  P = V × I  |  P = I² × R  |  P = V² / R"
             },
             "threePhasePower": {
-                "title": "How 3-Phase Power Calculator Works",
-                "badge": "3-Phase AC Power Triangle",
+                "title": "Üç Fazlı Güç Hesaplayıcısı Nasıl Çalışır",
+                "badge": "3-Phase AC Power Üçgen",
                 "standards": [
                     "IEC 60038",
                     "IEEE 1459"
                 ],
-                "howItWorks": "In a balanced 3-phase AC system, power is transferred through three AC waveforms displaced by 120°. The Power Triangle links Real Active Power (kW, usable mechanical work), Reactive Power (kVAR, magnetizing flux for inductive loads), and Total Apparent Power (kVA, required generation/cable capacity).",
+                "howItWorks": "Dengeli bir 3 fazlı AC sisteminde güç, 120° yer değiştiren üç AC dalga formu yoluyla aktarılır. Güç Üçgeni, Gerçek Aktif Gücü (kW, kullanılabilir mekanik iş), Reaktif Gücü (kVAR, endüktif yükler için mıknatıslama akısı) ve Toplam Görünen Gücü (kVA, gerekli üretim/kablo kapasitesi) birbirine bağlar.",
                 "howToUse": [
-                    "Enter the Line-to-Line RMS Voltage (V_LL, e.g., 400V or 480V).",
-                    "Input the measured Line Current (A) per phase.",
-                    "Set the load Power Factor (cos φ, typically 0.80 to 0.95 for AC induction motors).",
-                    "Click Calculate to derive Active Power (kW), Apparent Power (kVA), and Reactive Power (kVAR)."
+                    "Hattan Hatta RMS Gerilimini girin (V_LL, örneğin 400V veya 480V).",
+                    "Kontrollü Line Current (A) her aşamada.",
+                    "Yük Güç Faktörünü ayarlayın (cos φ, AC endüksiyon motorları için genellikle 0,80 - 0,95).",
+                    "Aktif Gücü (kW), Görünür Gücü (kVA) ve Reaktif Gücü (kVAR) elde etmek için Hesapla'ya tıklayın."
                 ],
-                "formula": "P (kW) = (√3 × V_LL × I × cos φ) / 1000  |  S (kVA) = (√3 × V_LL × I) / 1000  |  Q (kVAR) = √(S² - P²)",
                 "tips": [
-                    "Always input Line-to-Line voltage (V_LL), not phase-to-neutral (V_LN = V_LL / √3).",
-                    "Low power factor increases conductor heating (I²R loss) without producing extra mechanical output."
-                ]
+                    "Her zaman giriş Line-to-Line gerilimi (V_LL), faz-to-neutral (V_LN = V_LL / √3).",
+                    "Düşük güç faktörü ekstra mekanik çıktı üretmeksizin iletken ısıtma (I2R kaybı) arttırır."
+                ],
+                "formula": "P (kW) = (√3 × V_LL × I × cos φ) / 1000  |  S (kVA) = (√3 × V_LL × I) / 1000  |  Q (kVAR) = √(S² - P²)"
             },
             "cableSizing": {
-                "title": "How Cable Sizing Calculator Works",
+                "title": "Kablo Kesiti Hesaplayıcısı Nasıl Çalışır",
                 "badge": "NEC & IEC Sizing",
                 "standards": [
                     "NEC Table 8",
                     "IEC 60364-5-52"
                 ],
-                "howItWorks": "Conductor resistance causes voltage drop along circuit length, generating heat and lowering operating voltage at the equipment terminals. This calculator solves for the minimum conductor gauge (AWG) that restricts voltage loss within code-compliant percentages.",
+                "howItWorks": "İletken direnci devre uzunluğu boyunca voltaj düşüşüne neden olur, ısı üretir ve ekipman terminallerinde çalışma voltajını düşürür. Bu hesaplayıcı, voltaj kaybını kodla uyumlu yüzdeler dahilinde sınırlayan minimum iletken ölçüsünü (AWG) çözer.",
                 "howToUse": [
-                    "Select phase configuration (Single-Phase 1Φ or Three-Phase 3Φ).",
-                    "Enter nominal Voltage (V) and full-load Current (A).",
-                    "Enter one-way run Distance (feet) from the panel to the equipment.",
-                    "Specify the maximum permissible Voltage Drop percentage (e.g. 3%).",
-                    "Click Calculate to get the minimum required AWG wire gauge."
+                    "Aşama yapılandırmasını seçin (Single-Phase 1 2011 veya Three-Phase 3RUS).",
+                    "nominal gerilim (V) ve tam yük akımı (A) girin.",
+                    "Panelden ekipmana bir uzaktan (feet) girin.",
+                    "En yüksek izinsiz gerilim damla oranını (örneğin 3).",
+                    "Gerekli 2+0 tel ölçüm almak için Hesaplamak."
                 ],
-                "formula": "1Φ: V_drop = 2 × I × R × L  |  3Φ: V_drop = √3 × I × R × L  |  % Drop = (V_drop / V_nominal) × 100",
                 "tips": [
-                    "NEC recommends a maximum 3% voltage drop on branch circuits and 5% total (feeder + branch).",
-                    "Long runs (>100 ft) often require conductor upsizing beyond thermal ampacity to avoid motor under-voltage trips."
-                ]
+                    "NEC, şube devrelerinde maksimum% 3 gerilim düşüşü ve toplam% 5 (feeder + şube) önerir.",
+                    "Uzun çalışmalar (>100 ft), motorun düşük voltaj kesintilerini önlemek için genellikle iletkenin termal kapasitesinin ötesinde yükseltilmesini gerektirir."
+                ],
+                "formula": "1Φ: V_drop = 2 × I × R × L  |  3Φ: V_drop = √3 × I × R × L  |  % Drop = (V_drop / V_nominal) × 100"
             },
             "motorCurrent": {
-                "title": "How Motor Full-Load Current Calculator Works",
-                "badge": "Full-Load Amperage (FLA)",
+                "title": "Motor Tam Yük Akımı Hesaplayıcısı Nasıl Çalışır",
+                "badge": "Tam Yük Amperajı (FLA)",
                 "standards": [
                     "NEMA MG-1",
                     "IEC 60034-1"
                 ],
-                "howItWorks": "AC electric motors convert electrical energy into mechanical shaft power with intrinsic copper, iron, and windage losses. Full-Load Amperage (FLA) is the current drawn at 100% rated shaft load, incorporating motor efficiency (η) and power factor (cos φ).",
+                "howItWorks": "AC elektrik motorları, elektrik enerjisini içsel bakır, demir ve rüzgâr kayıpları ile mekanik şaft gücüne dönüştürür. Tam Yük Amperajı (FLA), motor verimliliğini (η) ve güç faktörünü (cos φ) içeren, %100 nominal şaft yükünde çekilen akımdır.",
                 "howToUse": [
-                    "Enter rated mechanical output Power and choose units (HP or kW, where 1 HP = 746 W).",
-                    "Select phase type (1Φ or 3Φ) and line Voltage (V).",
-                    "Input nameplate Efficiency % (e.g. 88–95% for IE2/IE3/IE4 induction motors).",
-                    "Input nameplate Power Factor (cos φ, typically 0.80–0.88).",
-                    "Click Calculate to derive the full-load operating current (A)."
+                    "Mekanik çıktı Güç girin ve 1 HP = 746 W) birimleri seçin.",
+                    "Aşama tipi (1, 2011 veya 3tam) ve linefer (V) seçin.",
+                    "Giriş etiketi Verimlilik %'si (örn. IE2/IE3/IE4 endüksiyon motorları için %88–95).",
+                    "Giriş adı plaka Güç Faktörü (cos φ, tipik olarak 0.80–0.88).",
+                    "Mevcut tam yük işletim akımı (A) elde etmek için Hesaplamak için tıklayın."
                 ],
-                "formula": "1Φ: I = P_watts / (V × η × cos φ)  |  3Φ: I = P_watts / (√3 × V × η × cos φ)",
                 "tips": [
-                    "Motor locked rotor inrush current (LRA) is typically 6× to 8× the steady-state FLA.",
-                    "Size thermal overload protection (OLR) and branch circuit conductors according to calculated FLA."
-                ]
+                    "Motor kilitli rotor ani akımı (LRA) tipik olarak kararlı durum FLA'sının 6 ila 8 katıdır.",
+                    "Sıcaklık aşırı yükleme koruması (OLR) ve şube devre iletkenleri hesaplanan FLA'ya göre."
+                ],
+                "formula": "1Φ: I = P_watts / (V × η × cos φ)  |  3Φ: I = P_watts / (√3 × V × η × cos φ)"
             },
             "motorRpm": {
-                "title": "How AC Motor RPM Calculator Works",
-                "badge": "Synchronous Speed & Poles",
+                "title": "AC Motor Devir Hesaplayıcısı Nasıl Çalışır",
+                "badge": "Senkron Hız ve Poles",
                 "standards": [
                     "NEMA MG-1",
                     "IEC 60034-12"
                 ],
-                "howItWorks": "The rotational velocity of the rotating magnetic stator field in an AC electric motor is strictly governed by the supply frequency (Hz) and the number of magnetic pole windings. Synchronous speed represents theoretical 0% slip speed.",
+                "howItWorks": "Bir AC elektrik motorunda dönen manyetik stator alanının dönme hızı, besleme frekansı (Hz) ve manyetik kutup sargılarının sayısı tarafından sıkı bir şekilde yönetilir. Senkron hız teorik %0 kayma hızını temsil eder.",
                 "howToUse": [
-                    "Enter the power grid/VFD line Frequency in Hertz (50 Hz or 60 Hz).",
-                    "Enter the number of magnetic Poles (even number: 2, 4, 6, 8, etc.).",
-                    "Click Calculate to derive synchronous RPM."
+                    "Hertz'deki güç ızgara/VFD hattı Frekansı girin (50 Hz veya 60 Hz).",
+                    "Manyetik Kutupların sayısını girin (çift sayı: 2, 4, 6, 8, vb.).",
+                    "senkronizasyonlu RPM elde etmek için Hesaplamak'a tıklayın."
                 ],
-                "formula": "N_sync (RPM) = (120 × Frequency) / Poles  |  Rotor Speed = N_sync × (1 - Slip)",
                 "tips": [
-                    "At 50 Hz: 2P=3000 RPM, 4P=1500 RPM, 6P=1000 RPM, 8P=750 RPM.",
-                    "At 60 Hz: 2P=3600 RPM, 4P=1800 RPM, 6P=1200 RPM, 8P=900 RPM.",
-                    "Real-world induction motor nameplate RPM is 2–5% lower than synchronous speed due to torque-producing rotor slip."
-                ]
+                    "50 Hz: 2P = 3000 RPM, 4P = 1500 RPM, 6P = 1000 RPM, 8P = 750 RPM.",
+                    "60 Hz: 2P = 3600 RPM, 4P = 1800 RPM, 6P = 1200 RPM, 8P = 900 RPM.",
+                    "Asenkron motorun gerçek plaka devri, tork üreten rotor kayması nedeniyle senkron hızdan %2–5 daha düşüktür."
+                ],
+                "formula": "N_sync (RPM) = (120 × Frequency) / Poles  |  Rotor Speed = N_sync × (1 - Slip)"
             },
             "powerFactor": {
-                "title": "How Power Factor Correction Calculator Works",
-                "badge": "PFC Capacitor Sizing",
+                "title": "Güç Faktörü Düzeltme Hesaplayıcısı Nasıl Çalışır",
+                "badge": "PFC Kapasitör Boyutlandırması",
                 "standards": [
                     "IEEE 1459",
                     "IEC 61921"
                 ],
-                "howItWorks": "Inductive loads (motors and transformers) demand reactive magnetizing power (kVAR) that lags voltage. Power Factor Correction (PFC) calculates the exact capacitance rating (kVAR) needed to supply this reactive flux locally, eliminating utility penalty surcharges and reducing distribution conductor I²R heating.",
+                "howItWorks": "Endüktif yükler (motorlar ve transformatörler), voltajın gerisinde kalan reaktif mıknatıslama gücü (kVAR) gerektirir. Güç Faktörü Düzeltme (PFC), bu reaktif akıyı yerel olarak sağlamak için gereken kapasitans değerini (kVAR) tam olarak hesaplayarak şebeke ceza ek ücretlerini ortadan kaldırır ve dağıtım iletkeni I²R ısınmasını azaltır.",
                 "howToUse": [
-                    "Enter total plant or feeder Real Active Power in kW.",
-                    "Enter the measured Current Power Factor (e.g., 0.70 to 0.85).",
-                    "Specify the desired Target Power Factor (typically 0.95 to 0.98).",
-                    "Click Calculate to derive the exact capacitor bank size in kVAR."
+                    "Tüm bitki veya yemleyici Real Active Power in kW.",
+                    "Ölçülen Current Power Factor (e.g., 0.70 to 0.85) girin.",
+                    "İstenen Hedef Güç Faktörünü (tipik olarak 0.98) açın.",
+                    "KVAR'da tam kapasiteli banka boyutunu elde etmek için tıklayın."
                 ],
-                "formula": "Q_comp (kVAR) = P_kW × [tan(arccos(PF_current)) - tan(arccos(PF_target))]",
                 "tips": [
-                    "Targeting 0.95–0.98 PF is ideal; never overcompensate past 1.0 (leading PF), which causes grid overvoltage resonance.",
-                    "If harmonics (THD-V > 5%) or VFDs exist, install detuned harmonic blocking reactors with capacitor banks."
-                ]
+                    "0,95–0,98 PF'yi hedeflemek idealdir; asla 1,0'ı (önde gelen PF) aşmayın, bu da şebekede aşırı gerilim rezonansına neden olur.",
+                    "Harmonikler (THD-V > %5) veya VFD'ler mevcutsa, kapasitör banklarıyla ayarı bozulmuş harmonik engelleme reaktörleri kurun."
+                ],
+                "formula": "Q_comp (kVAR) = P_kW × [tan(arccos(PF_current)) - tan(arccos(PF_target))]"
             },
             "resistorColorCode": {
-                "title": "How Resistor Color Code Calculator Works",
-                "badge": "IEC 60062 Color Bands",
+                "title": "Direnç Renk Kodu Hesaplayıcısı Nasıl Çalışır",
+                "badge": "IEC 60062 Renk Bantları",
                 "standards": [
                     "IEC 60062",
                     "EIA-RS-279"
                 ],
-                "howItWorks": "Axial leaded resistors use standardized colored rings to encode resistance and manufacturing tolerance. On a 4-band resistor: Band 1 is 1st significant digit, Band 2 is 2nd digit, Band 3 is the decimal power multiplier (10ⁿ), and Band 4 is tolerance percentage (Gold = ±5%, Silver = ±10%, Brown = ±1%).",
+                "howItWorks": "Renk bantları direnç ve toleransı gösterir. Dört bantta ilk iki bant rakamları, üçüncü çarpanı, dördüncü toleransı belirtir. 10ⁿ; Au ±5%, Ag ±10%, 🟤 ±1%.",
                 "howToUse": [
-                    "Orient the resistor so the tolerance band (Gold/Silver, separated by a wider gap) is on the right.",
-                    "Select the colors for Band 1 (first digit) and Band 2 (second digit).",
-                    "Select the color for Band 3 (multiplier).",
-                    "Select the color for Band 4 (tolerance).",
-                    "Click Calculate to get the nominal resistance value with metric prefix (Ω, kΩ, MΩ)."
+                    "Direnci, tolerans bandı (Altın/Gümüş, daha geniş bir boşlukla ayrılmış) sağda olacak şekilde yönlendirin.",
+                    "Band 1 (ilk sayısal) ve Band 2 (ikinci haneli) için renkleri seçin.",
+                    "Band 3 için renk seçin (multiplier).",
+                    "Band 4 için renk seçin (tolerance).",
+                    "Metrik önekle (Ω, kΩ, MΩ) nominal direnç değerini almak için Hesapla'ya tıklayın."
                 ],
-                "formula": "R = (Digit₁ × 10 + Digit₂) × 10^Multiplier  ± Tolerance%",
                 "tips": [
-                    "Mnemonic for color digits 0-9: Black(0), Brown(1), Red(2), Orange(3), Yellow(4), Green(5), Blue(6), Violet(7), Grey(8), White(9).",
-                    "Gold on the multiplier band multiplies by 0.1; Silver multiplies by 0.01."
-                ]
+                    "0-9 arasındaki renkli rakamlar için anımsatıcı: Siyah(0), Kahverengi(1), Kırmızı(2), Turuncu(3), Sarı(4), Yeşil(5), Mavi(6), Mor(7), Gri(8), Beyaz(9).",
+                    "Çarpan bandındaki altın 0,1 ile çarpılır; Gümüş 0,01 ile çarpılır."
+                ],
+                "formula": "R = (Digit₁ × 10 + Digit₂) × 10^Multiplier  ± Tolerance%"
             },
             "seriesParallel": {
-                "title": "How Series & Parallel Calculator Works",
-                "badge": "Circuit Network Analysis",
+                "title": "Seri ve Paralel Hesaplayıcı Nasıl Çalışır",
+                "badge": "Devre Ağı Analizi",
                 "standards": [
                     "Kirchhoff's Laws"
                 ],
-                "howItWorks": "Equivalent impedance depends on component physics: Resistors in series add directly (R_eq = ΣR_i) while in parallel their conductances add (1/R_eq = Σ(1/R_i)). Capacitors behave conversely: parallel capacitors add surface area directly (C_eq = ΣC_i), while series capacitors add reciprocally (1/C_eq = Σ(1/C_i)).",
+                "howItWorks": "Seri bağlı dirençler ve paralel bağlı kapasiteler toplanır. Ters bağlantılarda değerlerin tersleri toplanır. Rₛ = ΣRᵢ; 1/Rₚ = Σ(1/Rᵢ); Cₚ = ΣCᵢ; 1/Cₛ = Σ(1/Cᵢ).",
                 "howToUse": [
-                    "Choose the Component Type (Resistors or Capacitors).",
-                    "Select Circuit Configuration (Series or Parallel).",
-                    "Enter values separated by commas (e.g., 100, 220, 470).",
-                    "Click Calculate to derive the exact equivalent network value."
+                    "Kompoze Type (Resistörler veya Capacitors) seçin.",
+                    "Devre Konsülasyonu (erişim veya paralel) seçin.",
+                    "Değerleri virgülle ayırarak girin (ör. 100, 220, 470).",
+                    "Tam eşdeğer ağ değerini elde etmek için Hesaplamak."
                 ],
-                "formula": "Resistors: R_series = ΣR_i | 1/R_parallel = Σ(1/R_i)  ||  Capacitors: C_parallel = ΣC_i | 1/C_series = Σ(1/C_i)",
                 "tips": [
-                    "Ensure all input values use consistent units (e.g. all in Ohms, or all in µF).",
-                    "The equivalent resistance of any parallel combination is always strictly less than the smallest individual resistor."
-                ]
+                    "Tüm giriş değerlerinin tutarlı birimler kullandığından emin olun (ör. tümü Ohm cinsinden veya tümü µF cinsinden).",
+                    "Herhangi bir paralel kombinasyonun eşdeğer direnci her zaman en küçük bireysel direniciden daha az."
+                ],
+                "formula": "Resistors: R_series = ΣR_i | 1/R_parallel = Σ(1/R_i)  ||  Capacitors: C_parallel = ΣC_i | 1/C_series = Σ(1/C_i)"
             },
             "plcIo": {
-                "title": "How PLC I/O & Radix Converter Works",
-                "badge": "PLC Memory & Radix",
+                "title": "PLC G/Ç ve Taban Dönüştürücü Nasıl Çalışır",
+                "badge": "PLC Belleği ve Radix",
                 "standards": [
                     "IEC 61131-3",
                     "Modbus RTU/TCP"
                 ],
-                "howItWorks": "Industrial controllers (Siemens, Rockwell, Schneider, Mitsubishi) address physical I/O and data registers in binary bits, 8-bit bytes, 16-bit words, and 32-bit double words. This tool converts memory offsets and register values between Decimal, Hexadecimal (0x), and Binary (0b).",
+                "howItWorks": "Endüstriyel kontrolörler (Siemens, Rockwell, Schneider, Mitsubishi) fiziksel G/Ç'yi ve veri kayıtlarını ikili bitler, 8 bit bayt, 16 bit sözcükler ve 32 bit çift sözcükler halinde adresler. Bu araç, bellek uzaklıklarını ve kayıt değerlerini Ondalık, Onaltılı (0x) ve İkili (0b) arasında dönüştürür.",
                 "howToUse": [
-                    "Input the PLC register, tag offset, or bitmask in Decimal (e.g. 255), Hex (e.g. 0xFF), or Binary (0b11111111).",
-                    "Click Convert to view the synchronized representation across all bases.",
-                    "Use the binary bit pattern for digital I/O card diagnosis and hex values for Modbus/SCADA register mapping."
+                    "PLC kaydını, etiket ofsetini veya bit maskesini Ondalık (örn. 255), Hex (örn. 0xFF) veya İkili (0b11111111) olarak girin.",
+                    "Tüm üsler boyunca senkronize temsilini görüntülemek için tıklayın.",
+                    "Dijital G/Ç kartı teşhisi için ikili bit modelini ve Modbus/SCADA kayıt eşlemesi için onaltılık değerleri kullanın."
                 ],
-                "formula": "Binary (Base 2) ↔ Hexadecimal (Base 16: 4 bits/nibble) ↔ Decimal (Base 10)",
                 "tips": [
-                    "Prefix hexadecimal values with '0x' and binary values with '0b'.",
-                    "A single 16-bit PLC word (INT/WORD) spans 0 to 65,535 in unsigned decimal (0x0000 to 0xFFFF)."
-                ]
+                    "Onaltılı değerlerin önüne '0x' ve ikili değerlerin önüne '0b' ekleyin.",
+                    "Tek bir 16 bitlik PLC sözcüğü (INT/WORD), işaretsiz ondalık sayı olarak 0 ila 65.535'i kapsar (0x0000 ila 0xFFFF)."
+                ],
+                "formula": "Binary (Base 2) ↔ Hexadecimal (Base 16: 4 bits/nibble) ↔ Decimal (Base 10)"
             },
             "plcTimerConverter": {
-                "title": "How PLC Timer Converter Works",
-                "badge": "PLC Timer Preset & Base",
+                "title": "PLC Zamanlayıcı Dönüştürücü Nasıl Çalışır",
+                "badge": "PLC Zamanlayıcı Ön Ayarı ve Tabanı",
                 "standards": [
                     "IEC 61131-3 (TON/TOF)",
                     "Allen-Bradley & Siemens S7"
                 ],
-                "howItWorks": "PLCs calculate elapsed delay in timer instructions (TON, TOF, RTO) by counting accumulator ticks where each tick equals the configured Timebase. Total delay is the integer Preset multiplied by the Timebase resolution.",
+                "howItWorks": "PLC'ler, her onayın yapılandırılmış Zaman Tabanına eşit olduğu akümülatör onay işaretlerini sayarak zamanlayıcı talimatlarında (TON, TOF, RTO) geçen gecikmeyi hesaplar. Toplam gecikme, Ön Ayar tamsayısının Zaman Tabanı çözünürlüğüyle çarpımıdır.",
                 "howToUse": [
-                    "Enter the integer Preset value from the PLC ladder logic.",
-                    "Select the timer Timebase (1.0s, 0.1s, 0.01s, or 0.001s / 1ms).",
-                    "Click Calculate to derive total actual delay time in seconds and milliseconds."
+                    "PLC merdiven mantığından tam olarak başlangıç değeri girin.",
+                    "Zamanlayıcının zaman tabanını seçin. (1.0 s, 0.1 s, 0.01 s, 0.001 s / 1 ms)",
+                    "saniyeler ve milisaniyelerde toplam gerçek gecikme süresi elde etmek için tıklayın."
                 ],
-                "formula": "Delay Duration (Seconds) = Preset (Integer) × Timebase (Seconds)",
                 "tips": [
-                    "Example: A Preset of 50 on a 0.1s timebase yields exactly 5.0 seconds delay.",
-                    "Modern IEC 61131-3 controllers express time constants using TIME literals like T#5s200ms."
-                ]
+                    "Örnek: 0,1 saniyelik bir zaman tabanında 50'lik bir Ön Ayar tam olarak 5,0 saniyelik gecikme sağlar.",
+                    "Modern IEC 61131-3 kontrolörleri, zaman sabitlerini T#5s200ms gibi TIME değişmez değerlerini kullanarak ifade eder."
+                ],
+                "formula": "Delay Duration (Seconds) = Preset (Integer) × Timebase (Seconds)"
             },
             "unitConverter": {
-                "title": "How Engineering Unit Converter Works",
-                "badge": "SI & Imperial Scaling",
+                "title": "Mühendislik Birim Dönüştürücü Nasıl Çalışır",
+                "badge": "SI ve Imperial Ölçeklendirme",
                 "standards": [
                     "NIST SP 811",
                     "ISO 80000"
                 ],
-                "howItWorks": "Engineering analysis requires exact scaling between Metric SI and US Customary units. This tool computes conversions for Length, Pressure, Area, Volume, Velocity, Mass, Power, Volumetric Flow, and Thermodynamic Temperature.",
+                "howItWorks": "Mühendislik analizi, Metrik SI ve ABD Geleneksel birimleri arasında tam ölçeklendirme gerektirir. Bu araç Uzunluk, Basınç, Alan, Hacim, Hız, Kütle, Güç, Hacimsel Akış ve Termodinamik Sıcaklık dönüşümlerini hesaplar.",
                 "howToUse": [
-                    "Select the physical Dimension Category (e.g. Pressure, Flow, Power).",
-                    "Type the numerical value in the Input field.",
-                    "Select the source ('From') and target ('To') units.",
-                    "Use the Swap button (⇄) to invert conversion direction at any time."
+                    "Fiziksel Boyut Kategorisini seçin (örneğin Basınç, Akış, Güç).",
+                    "Giriş alanında sayısal değeri yazın.",
+                    "Kaynak ('From') ve hedef (To') birimleri seçin.",
+                    "İstediğiniz zaman dönüştürme yönünü tersine çevirmek için Değiştir düğmesini (⇄) kullanın."
                 ],
-                "formula": "V_target = (V_source / Factor_source) × Factor_target  |  °F = (°C × 9/5) + 32  |  K = °C + 273.15",
                 "tips": [
                     "1 bar = 100 kPa = 14.504 psi | 1 kW = 1.341 hp | 1 m³/h = 4.403 GPM.",
-                    "Verify whether gauge pressure (psig) or absolute pressure (psia) is needed in thermodynamic calculations."
-                ]
+                    "Termodinamik hesaplamalarda gösterge basıncının mı (psig) yoksa mutlak basıncın mı (psia) gerekli olduğunu doğrulayın."
+                ],
+                "formula": "V_target = (V_source / Factor_source) × Factor_target  |  °F = (°C × 9/5) + 32  |  K = °C + 273.15"
             },
             "bearingLife": {
-                "title": "How Bearing L10h Life Calculator Works",
+                "title": "Rulman L10h Ömrü Hesaplayıcısı Nasıl Çalışır",
                 "badge": "ISO 281 L10h Life",
                 "standards": [
                     "ISO 281",
                     "ANSI/ABMA Std 9 & 11"
                 ],
-                "howItWorks": "Rolling bearings experience sub-surface cyclic shear stress fatigue. The ISO 281 L10h rating life is the duration in running hours that 90% of identical bearings will achieve without flaking or spalling under dynamic load rating (C), applied load (P), and speed (RPM), with life exponent p = 3 (ball) or p = 10/3 (roller).",
+                "howItWorks": "ISO 281 L10h ömrü, özdeş rulmanların %90’ının yorulma hasarı olmadan ulaşacağı saattir. Yük kapasitesine, yüke ve devre bağlıdır. L10h ∝ (C/P)ᵖ; p = 3 (●), p = 10/3 (▰).",
                 "howToUse": [
-                    "Select Rolling Element Geometry (Ball Bearing: p=3, or Roller Bearing: p=3.33).",
-                    "Enter Dynamic Load Rating (C) from manufacturer datasheet (SKF, FAG, NSK, Timken).",
-                    "Enter Equivalent Dynamic Applied Load (P = X·F_r + Y·F_a).",
-                    "Enter Shaft Operating Speed (RPM).",
-                    "Click Calculate to derive L10h nominal operating life hours."
+                    "Demiryolu Element Geometry (Ballpar: p=3 veya Roller bakımı: p= 3.33).",
+                    "Üretici veri sayfasından (SKF, FAG, NSK, Timken) Dinamik Yük Değerini (C) girin.",
+                    "Equivalent Dynamic Applied Load (P = X·F_r + Y·F_a) girin.",
+                    "Shaft İşletim Hızını Girin (RPM).",
+                    "L10h nominal işletim yaşam saatlerini elde etmek için hesap açın."
                 ],
-                "formula": "L₁₀ (10⁶ revs) = (C / P)^p  |  L₁₀h (hours) = (1,000,000 / (60 × RPM)) × (C / P)^p",
                 "tips": [
-                    "Halving the radial load P increases ball bearing fatigue life by 8× (2³ = 8) and roller bearing life by ~10×.",
-                    "For continuous industrial service (8,760 hrs/yr), design for an L10h rating exceeding 40,000–60,000 hours."
-                ]
+                    "Radyal yük P'yi 8 kat azaltmak yatak ömrünü 8 kat artırır ve ~10 kat daha uzun ömür sağlar.",
+                    "Sürekli endüstriyel hizmet için (8.760 saat/yıl), 40.000–60.000 saati aşan L10h derecesine göre tasarım yapın."
+                ],
+                "formula": "L₁₀ (10⁶ revs) = (C / P)^p  |  L₁₀h (hours) = (1,000,000 / (60 × RPM)) × (C / P)^p"
             },
             "beltLength": {
-                "title": "How Belt Length Calculator Works",
-                "badge": "V-Belt & Timing Belt Sizing",
+                "title": "Kayış Uzunluğu Hesaplayıcısı Nasıl Çalışır",
+                "badge": "V-Belt & Timing Kemer Sizing",
                 "standards": [
                     "ISO 4184",
                     "RMA / MPTA Standards"
                 ],
-                "howItWorks": "A continuous power transmission belt spans two rotating sheaves. Total pitch length (L) comprises both straight tangent spans plus the arc-of-contact wrap angles around the driver (D₁) and driven (D₂) pitch diameters.",
+                "howItWorks": "Sürekli bir güç aktarım kayışı iki dönen makaraya uzanır. Toplam hatve uzunluğu (L), hem düz teğet açıklıkları hem de sürücü etrafındaki temas yayı sarma açılarını (D₁) ve tahrik edilen (D₂) hatve çaplarını içerir.",
                 "howToUse": [
-                    "Enter Driver Sheave Pitch Diameter D1 (mm or inches).",
-                    "Enter Driven Sheave Pitch Diameter D2 (mm or inches).",
-                    "Enter Center-to-Center shaft distance C (same units).",
-                    "Click Calculate to derive total pitch belt length."
+                    "Sürücü Sheave Saha D1 (mm veya inç) girin.",
+                    "Driven Sheave Saha Çapı D2 (mm veya inç).",
+                    "Merkez-to-Center mil mesafe C (same birimleri).",
+                    "Toplam uzay uzunluğu elde etmek için Hesaplamak."
                 ],
-                "formula": "L ≈ 2·C + (π/2)·(D₁ + D₂) + (D₂ - D₁)² / (4·C)",
                 "tips": [
-                    "Ensure all dimensions (D1, D2, C) use the same units (all mm or all inches).",
-                    "Use the pitch datum diameter, not the outer physical sheave flange diameter."
-                ]
+                    "Tüm boyutların (D1, D2, C) aynı birimleri (tümü mm veya tümü inç) kullandığından emin olun.",
+                    "Dış fiziksel kasnak flanşı çapını değil, hatve veri çapını kullanın."
+                ],
+                "formula": "L ≈ 2·C + (π/2)·(D₁ + D₂) + (D₂ - D₁)² / (4·C)"
             },
             "beltPulleySpeed": {
-                "title": "How Belt & Pulley Speed Calculator Works",
-                "badge": "Transmission Speed Ratio",
+                "title": "Kayış ve Kasnak Hızı Hesaplayıcısı Nasıl Çalışır",
+                "badge": "Transmission Hız Oranı",
                 "standards": [
                     "ISO 10816",
                     "Machinery's Handbook"
                 ],
-                "howItWorks": "In mechanical belt transmissions, pitch line linear surface velocity is conserved across both sheaves (v = π·D₁·N₁ = π·D₂·N₂). Rotational output velocity is strictly inversely proportional to pulley pitch diameters.",
+                "howItWorks": "Kayma yoksa iki kasnağın çizgisel hızı aynıdır. Dönüş hızı etkin çapla ters orantılıdır. v = π·D₁·N₁ = π·D₂·N₂.",
                 "howToUse": [
-                    "Enter Driver Shaft Speed N1 (e.g. motor RPM).",
-                    "Enter Driver Pulley Pitch Diameter D1.",
-                    "Enter Driven Pulley Pitch Diameter D2.",
-                    "Click Calculate to derive Driven Shaft Speed N2 (RPM)."
+                    "Sürücü Shaft Speed N1 (e.g. motor RPM) girin.",
+                    "Sürücü Pulley Saha D1'e girin.",
+                    "Driven Pulley Saha D2'ye girin.",
+                    "Driven Shaft Speed N2 (RPM) satın almak için Hesaplamak İçin Tıklayınız."
                 ],
-                "formula": "N₂ = (N₁ × D₁) / D₂  |  Transmission Ratio i = D₂ / D₁  |  Output Torque T₂ ≈ T₁ × i",
                 "tips": [
-                    "Larger driven pulley (D2 > D1) reduces output speed while multiplying mechanical output torque.",
-                    "Maintain belt linear pitch velocity under 30 m/s (~6,000 ft/min) for standard cast iron sheaves."
-                ]
+                    "Daha büyük tahrikli kasnak (D2 > D1), mekanik çıkış torkunu artırırken çıkış hızını azaltır.",
+                    "Standart dökme demir makaralar için kayış doğrusal hatve hızını 30 m/s'nin (~6.000 ft/dak) altında tutun."
+                ],
+                "formula": "N₂ = (N₁ × D₁) / D₂  |  Transmission Ratio i = D₂ / D₁  |  Output Torque T₂ ≈ T₁ × i"
             },
             "pumpFlow": {
-                "title": "How Centrifugal Pump Flow & Power Calculator Works",
-                "badge": "Centrifugal Pump Power & TDH",
+                "title": "Santrifüj Pompa Debi ve Güç Hesaplayıcısı Nasıl Çalışır",
+                "badge": "Frekanslı Pompa Gücü & TDH",
                 "standards": [
                     "Hydraulic Institute (HI)",
                     "ISO 9906"
                 ],
-                "howItWorks": "Pumps convert mechanical shaft energy into fluid pressure and flow. Hydraulic Water Power (kW) is the net energy transferred directly to the fluid. Shaft Brake Power (kW / BHP) is the mechanical driving power required from the electric motor, accounting for internal hydraulic and volumetric losses.",
+                "howItWorks": "Pompalar mekanik şaft enerjisini sıvı basıncına ve akışına dönüştürür. Hidrolik Su Gücü (kW), doğrudan akışkana aktarılan net enerjidir. Şaft Fren Gücü (kW / BHP), dahili hidrolik ve hacimsel kayıpları hesaba katan, elektrik motorundan gereken mekanik tahrik gücüdür.",
                 "howToUse": [
-                    "Enter Volumetric Flow Rate Q (m³/h).",
-                    "Enter Total Dynamic Head TDH (meters, summing static lift and friction loss).",
-                    "Enter Fluid Density ρ (1000 kg/m³ for water).",
-                    "Enter Pump Efficiency % at operating point (typically 65–85%).",
-                    "Click Calculate to derive Hydraulic Power (kW) and required Motor Brake Power (kW)."
+                    "Volumetrik Flow Rate Q (m3/h) girin.",
+                    "Total Dynamic Head TDH (metreler, statik asansör ve sürtünme kaybı).",
+                    "Akışkanlar Konsülü (1000 kg/m3 su için).",
+                    "İşletme noktasındaki pompa verimliliğini % olarak girin (tipik olarak %65–85).",
+                    "Hidrolik Gücü (kW) ve gerekli Motor Fren Gücü (kW)."
                 ],
-                "formula": "P_hyd (kW) = (Q [m³/h] × H [m] × ρ [kg/m³] × 9.81) / 3,600,000  |  P_brake = P_hyd / (η / 100)",
                 "tips": [
-                    "Add a 15–20% safety margin when selecting the electric motor to avoid overload during runout conditions.",
-                    "If pumping viscous liquids or heavy slurries, multiply brake power by the fluid's specific gravity (SG)."
-                ]
+                    "Bitme koşullarında aşırı yükü önlemek için elektrik motorunu seçerken %15–20'lik bir güvenlik marjı ekleyin.",
+                    "Viskoz sıvılar veya ağır bulamaçlar pompalanıyorsa, fren gücünü sıvının özgül ağırlığı (SG) ile çarpın."
+                ],
+                "formula": "P_hyd (kW) = (Q [m³/h] × H [m] × ρ [kg/m³] × 9.81) / 3,600,000  |  P_brake = P_hyd / (η / 100)"
             },
             "torqueConverter": {
-                "title": "How Torque Converter Works",
-                "badge": "Rotational Moment & Torque",
+                "title": "Tork Dönüştürücü Nasıl Çalışır",
+                "badge": "Rotational Moment & Tork",
                 "standards": [
                     "ISO 80000-4",
                     "ASME B107"
                 ],
-                "howItWorks": "Torque (moment of force, τ = F × r) measures rotational force acting at a radial distance from a shaft axis. This converter scales between SI Newton-meters (Nm), US Pound-force feet (lbf·ft), and Kilogram-force meters (kgf·m).",
+                "howItWorks": "Tork (Komşun, = F × r) bir mil eksenden radyyel bir mesafede hareket eden rotasyonel kuvvet önlemleri. SI Newton-meters (Nm), ABD Pound-force ayaklar (lbf·ft) ve Kilogram-force metre (kgf·m) arasındaki bu dönüştürücü ölçekler.",
                 "howToUse": [
-                    "Enter the torque value in the input field.",
-                    "Select the source unit (Nm, lbf·ft, or kgf·m).",
-                    "Select the destination unit to view converted torque.",
-                    "Use the Swap button (⇄) to reverse conversion directions."
+                    "girdi alanında tork değeri girin.",
+                    "Kaynak birimini seçin (Nm, lbf·ft veya kgf·m).",
+                    "Basığa dönüştürülmüş toparlama birimini seçin.",
+                    "Dönüştürme yönlerini tersine çevirmek için Değiştir düğmesini (⇄) kullanın."
                 ],
-                "formula": "1 Nm = 0.73756 lbf·ft = 0.10197 kgf·m  |  1 lbf·ft = 1.35582 Nm",
                 "tips": [
-                    "Always confirm torque wrench calibration units before tightening critical flanges and motor mount bolts.",
-                    "Electric motor shaft torque is related to power by: Torque (Nm) = (9550 × Power_kW) / RPM."
-                ]
+                    "Kritik flanşları ve motor montaj cıvatalarını sıkmadan önce mutlaka tork anahtarı kalibrasyon birimlerini onaylayın.",
+                    "Elektrikli motor mil tokması, güçle ilgilidir: Torun (Nm) = (9550 × Power_kW) / RPM."
+                ],
+                "formula": "1 Nm = 0.73756 lbf·ft = 0.10197 kgf·m  |  1 lbf·ft = 1.35582 Nm"
             },
             "thermalExpansion": {
-                "title": "How Thermal Expansion Calculator Works",
-                "badge": "Linear Thermal Strain",
+                "title": "Isıl Genleşme Hesaplayıcısı Nasıl Çalışır",
+                "badge": "Linear Termal Strain",
                 "standards": [
                     "ASTM E228",
                     "ISO 11359"
                 ],
-                "howItWorks": "Solids expand as temperature rises due to atomic lattice vibrations. Dimensional growth (ΔL) is directly proportional to initial length (L₀), thermal differential (ΔT), and the material's specific Coefficient of Linear Thermal Expansion (α).",
+                "howItWorks": "Atomik kafes titreşimleri nedeniyle sıcaklık arttıkça katılar genişler. Boyutsal büyüme (ΔL), başlangıç uzunluğu (L₀), termal diferansiyel (ΔT) ve malzemenin spesifik Doğrusal Termal Genleşme Katsayısı (α) ile doğrudan orantılıdır.",
                 "howToUse": [
-                    "Select the Alloy / Material (Carbon Steel, Aluminum, Copper, or Custom α).",
-                    "Enter Initial Component / Pipe Length L0.",
-                    "Enter Temperature Delta ΔT (T_operating - T_ambient).",
-                    "Click Calculate to derive total elongation ΔL in same length units."
+                    "Alaşımı / Malzemeyi seçin (Karbon Çelik, Alüminyum, Bakır veya Özel α).",
+                    "Başlangıç Kompiyon / Pipe Length L0.",
+                    "Sıcaklık Farkı ΔT (T_operating - T_ambient) girin.",
+                    "Toplam uzamayı ΔL aynı uzunluk birimlerinde elde etmek için Hesapla'ya tıklayın."
                 ],
-                "formula": "ΔL = α × L₀ × ΔT  |  L_final = L₀ + ΔL",
                 "tips": [
-                    "Long steam and boiler lines require expansion joints or omega loops to prevent destructive nozzle loads on connected equipment.",
-                    "Structural steel expands ~1.2 mm per 10 meters for every 10°C temperature rise."
-                ]
+                    "Uzun buhar ve kazan hatları, bağlı ekipman üzerindeki yıkıcı nozül yüklerini önlemek için genleşme derzleri veya omega döngüleri gerektirir.",
+                    "Yapısal çelik, her 10°C ısı artışı için 10 metre başına ~1.2 mm genişletir."
+                ],
+                "formula": "ΔL = α × L₀ × ΔT  |  L_final = L₀ + ΔL"
             },
             "shaftAlignment": {
-                "title": "How Laser & Dial Shaft Alignment Calculator Works",
-                "badge": "Rim & Face Method",
+                "title": "Lazer ve Kadranlı Şaft Hizalama Hesaplayıcısı Nasıl Çalışır",
+                "badge": "Jant ve Yüz Yöntemi",
                 "standards": [
                     "ISO 10816",
                     "ANSI/ASA S2.75"
                 ],
-                "howItWorks": "Coupling misalignment causes high 1× and 2× vibration frequencies and extreme bearing radial loading. The Rim-and-Face dial indicator method uses geometric trigonometry to solve the exact shim thickness needed under the front and rear feet of the moveable machine.",
+                "howItWorks": "Kaplin yanlış hizalaması yüksek 1× ve 2× titreşim frekanslarına ve aşırı rulman radyal yüküne neden olur. Kenar ve Yüz kadranlı gösterge yöntemi, hareketli makinenin ön ve arka ayakları altında gereken tam ayar sacı kalınlığını çözmek için geometrik trigonometri kullanır.",
                 "howToUse": [
-                    "Mount Dial A on Face (axial angularity) and Dial B on Rim (radial parallel offset).",
-                    "Zero the dials at 12:00, sweep 180° to 6:00, and record Total Indicator Readings (TIR).",
-                    "Measure distances: C (dial sweep diameter), D (coupling center to front foot), and E (front to back foot spacing).",
-                    "Click Calculate to derive required shim adjustments (+ to add shims, - to remove shims)."
+                    "Kadran A'yı Yüzeye (eksenel açısallık) ve Kadran B'yi Jant'a (radyal paralel sapma) monte edin.",
+                    "Kadranları saat 12:00'de sıfırlayın, 180°'den 6:00'ya kadar tarayın ve Toplam Gösterge Okumalarını (TIR) kaydedin.",
+                    "Mesafeleri ölçün: C (kadran tarama çapı), D (bağlantı merkezinden ön ayağa) ve E (önden arkaya ayak aralığı).",
+                    "Gerekli dolgu ayarlarını elde etmek için Hesapla'ya tıklayın (aralık eklemek için +, altlıkları kaldırmak için -)."
                 ],
-                "formula": "θ = (Dial_A - Dial_B) / (2·C)  |  Front Foot = -Parallel + (θ · D)  |  Back Foot = -Parallel - (θ · (D + 2E))",
                 "tips": [
-                    "Inspect and correct Soft Foot (< 0.05 mm / 0.002 in) before making final shim corrections.",
-                    "Target tolerances: Angular < 0.05 mm/100mm, Parallel < 0.05 mm for standard 1500/1800 RPM drives."
-                ]
+                    "Son ayar düzeltmelerini yapmadan önce Yumuşak Ayağı (< 0,05 mm / 0,002 inç) inceleyin ve düzeltin.",
+                    "Hedef toleranslar: Standart 1500/1800 RPM sürücüler için açısal < 0,05 mm/100 mm, Paralel < 0,05 mm."
+                ],
+                "formula": "θ = (Dial_A - Dial_B) / (2·C)  |  Front Foot = -Parallel + (θ · D)  |  Back Foot = -Parallel - (θ · (D + 2E))"
             },
             "vibrationAnalysis": {
-                "title": "How ISO 10816 Vibration Severity Analyzer Works",
+                "title": "ISO 10816 Titreşim Şiddeti Analizörü Nasıl Çalışır",
                 "badge": "ISO 10816-3 Severity",
                 "standards": [
                     "ISO 10816-3",
                     "ISO 20816-1"
                 ],
-                "howItWorks": "Overall mechanical vibration velocity (RMS mm/s over 10 Hz – 1,000 Hz) directly reflects destructive dynamic forces on bearings and foundations. ISO 10816-3 categorizes severity into 4 operational health zones: Good (Zone A), Satisfactory (Zone B), Unsatisfactory / Warning (Zone C), and Unacceptable / Critical (Zone D).",
+                "howItWorks": "Genel mekanik titreşim hızı (10 Hz üzerinde RMS mm/s – 1.000 Hz), mesnetler ve temeller üzerindeki yıkıcı dinamik kuvvetleri doğrudan yansıtır. ISO 10816-3, ciddiyeti 4 operasyonel sağlık bölgesine ayırır: İyi (Bölge A), Tatmin Edici (Bölge B), Yetersiz / Uyarı (Bölge C) ve Kabul Edilemez / Kritik (Bölge D).",
                 "howToUse": [
-                    "Select the Machine Class (Motor, Pump, Fan, or Compressor).",
-                    "Enter measured Dominant Frequency (Hz) and overall Vibration Velocity Amplitude (RMS mm/s).",
-                    "Click Analyze to evaluate ISO severity level and recommended corrective actions."
+                    "Makine Sınıfı (Motor, pompa, Fan veya kompresör) seçin.",
+                    "Ölçülen Baskın Frekansı (Hz) ve genel Titreşim Hızı Genliğini (RMS mm/s) girin.",
+                    "ISO ciddiyet seviyesini değerlendirmek ve doğru eylemleri tavsiye etmek için Analyze."
                 ],
-                "formula": "v_RMS = √[ (1/T) ∫ v(t)² dt ]  |  Alarm Zones: A (Good) < B (OK) < C (Warning) < D (Danger)",
                 "tips": [
-                    "1× Running Speed vibration primarily signifies mechanical mass unbalance.",
-                    "2× Running Speed vibration indicates coupling angular or parallel offset misalignment.",
-                    "Vibration > 7.1 mm/s RMS on standard motors warrants immediate shutdown and inspection."
-                ]
+                    "1× Hız titreşimi öncelikle mekanik kütle dengesizliğini işaret eder.",
+                    "2× Run Speed vi, angular veya paralel dengeleme yanlışlığını gösterir.",
+                    "Titreşim > 7.1 mm / RMS standart motorlarda derhal kapatma ve denetim garanti eder."
+                ],
+                "formula": "v_RMS = √[ (1/T) ∫ v(t)² dt ]  |  Alarm Zones: A (Good) < B (OK) < C (Warning) < D (Danger)"
             },
             "hydraulicSimulator": {
-                "title": "How Hydraulic & Darcy-Weisbach Simulator Works",
-                "badge": "Darcy-Weisbach & Reynolds",
+                "title": "Hidrolik ve Darcy-Weisbach Simülatörü Nasıl Çalışır",
+                "badge": "Darcy-Weisbach ve Reynolds",
                 "standards": [
                     "ISO 4413",
                     "Moody Chart",
                     "Colebrook-White"
                 ],
-                "howItWorks": "Fluids flowing through pressurized conduits experience viscous shear friction and wall turbulence. The dimensionless Reynolds Number (Re = v·D / ν) determines the flow regime (Laminar: Re < 2,300, Transition: 2,300–4,000, Turbulent: Re > 4,000). Total pressure drop is computed from Darcy-Weisbach friction plus minor fitting head losses.",
+                "howItWorks": "Basınçlı borularda akan akışkanlar viskoz kayma sürtünmesi ve cidar türbülansı yaşar. Boyutsuz Reynolds sayısı (Re = v·D / ν) akış rejimini belirler (laminer: Re < 2.300, geçiş: 2.300–4.000, türbülanslı: Re > 4.000). Toplam basınç kaybı, Darcy-Weisbach sürtünmesi ile bağlantı elemanlarının yerel kayıplarının toplamıdır.",
                 "howToUse": [
-                    "Select the Fluid Medium (ISO VG 32/46/68 Oil, Water, or Glycol Mix) to automatically set kinematic viscosity (ν) and density (ρ).",
-                    "Select the Pipe Material (Steel, Stainless, Copper, PVC) to load surface roughness (ε).",
-                    "Adjust Inner Diameter (mm), Line Length (meters), and Flow Rate (L/min).",
-                    "Specify fitting counts (Elbows and Valves) to evaluate minor head loss (ΣK·v²/2g).",
-                    "Review velocity (m/s), regime classification, total friction drop (bar), and required motor shaft power (kW)."
+                    "Kinematik viskoziteyi (ν) ve yoğunluğu (ρ) otomatik olarak ayarlamak için Sıvı Ortamı (ISO VG 32/46/68 Yağ, Su veya Glikol Karışımı) seçin.",
+                    "Yüzey pürüzlülüğünü (ε) yüklemek için Boru Malzemesini (Çelik, Paslanmaz, Bakır, PVC) seçin.",
+                    "İç Çapı (mm), Hat Uzunluğunu (metre) ve Akış Hızını (L/dak) ayarlayın.",
+                    "Küçük yük kaybını (ΣK·v²/2g) değerlendirmek için bağlantı sayılarını (Dirsekler ve Valfler) belirtin.",
+                    "Hızı (m/s), rejim sınıflandırmasını, toplam sürtünme düşüşünü (bar) ve gerekli motor şaft gücünü (kW) gözden geçirin."
                 ],
-                "formula": "Re = (v × D) / ν  |  ΔP = [f × (L / D) + ΣK] × (ρ·v² / 2)  |  P_hyd (kW) = (Q × ΔP) / 1000",
                 "tips": [
-                    "Recommended fluid velocity in hydraulic pressure lines: 2.0 to 4.5 m/s (6.5–15 ft/s); suction lines: 0.5 to 1.2 m/s.",
-                    "High flow velocities (>5 m/s) generate excessive turbulence, fluid overheating, oil oxidation, and cavitation."
-                ]
+                    "Hidrolik basınç hatlarında önerilen sıvı hızı: 2,0 ila 4,5 m/s (6,5–15 ft/s); emme hatları: 0,5 ila 1,2 m/s.",
+                    "Yüksek akış hızları (>5 m/s) aşırı türbülansa, sıvının aşırı ısınmasına, yağın oksidasyonuna ve kavitasyona neden olur."
+                ],
+                "formula": "Re = (v × D) / ν  |  ΔP = [f × (L / D) + ΣK] × (ρ·v² / 2)  |  P_hyd (kW) = (Q × ΔP) / 1000"
             },
             "aiCopilot": {
-                "title": "How AI Diagnostics Co-Pilot Works",
-                "badge": "AI Multi-Parameter Diagnostics",
+                "title": "Yapay Zeka Teşhis Yardımcısı Nasıl Çalışır",
+                "badge": "AI Multi-Parameter Teşhisleri",
                 "standards": [
                     "ISO 13374 (Condition Monitoring)",
                     "ISO 14224 FMEA"
                 ],
-                "howItWorks": "The AI Diagnostic Engine cross-correlates multi-sensor telemetry—including accumulated runtime hours, thermal temperature gradients, vibration severity spectra, acoustic timbre, and lubricant degradation—against failure mode probability models (FMEA / FMECA) and Arrhenius thermal aging physics to predict root causes.",
+                "howItWorks": "AI Teşhis Motoru, temel nedenleri tahmin etmek için arıza modu olasılık modellerine (FMEA / FMECA) ve Arrhenius termal yaşlanma fiziğine karşı, birikmiş çalışma süresi saatleri, termal sıcaklık gradyanları, titreşim şiddeti spektrumları, akustik tını ve yağlayıcı bozulması dahil olmak üzere çoklu sensörlü telemetriyi çapraz ilişkilendirir.",
                 "howToUse": [
-                    "Select the Equipment Classification (Electric Motor, Centrifugal Pump, Gearbox, Compressor, Hydraulic Power Unit).",
-                    "Input Operating Runtime Hours, Load Factor %, and Skin/Bearing Temperature (°C).",
-                    "Select observed Vibration Level (Normal, Elevated, Severe, Critical) and Acoustic Profile.",
-                    "Click Run AI Diagnostics to generate risk rankings, failure mode probabilities, and step-by-step corrective SOPs."
+                    "Ekipman Sınıflandırmasını seçin (Elektrik Motoru, Santrifüj Pompa, Şanzıman, Kompresör, Hidrolik Güç Ünitesi).",
+                    "Çalışma süresi saatini, yük faktörü %’sini ve yatak sıcaklığını (°C) girin.",
+                    "Gözlemlenen Titreşim Düzeyini (Normal, Yüksek, Şiddetli, Kritik) ve Akustik Profili seçin.",
+                    "Risk sıralamalarını, hata modu olasılıklarını ve adım adım düzeltici SOP'leri oluşturmak için Yapay Zeka Teşhislerini Çalıştır'a tıklayın."
                 ],
-                "formula": "Risk Index = f(Thermal Delta, Vibration Velocity, Acoustic Signature, Runtime Aging) | Arrhenius: ΔT=+10°C → 50% Insulation Life",
                 "tips": [
-                    "For electric motors, exceeding Class F insulation temperature (155°C) by 10°C reduces dielectric lifespan by 50%.",
-                    "Use the Print / Export SOP button to attach verified diagnostic reports to maintenance work orders."
-                ]
+                    "Elektrik motorları için, F Sınıfı yalıtım sıcaklığının (155°C) 10°C aşılması dielektrik ömrünü %50 azaltır.",
+                    "Bakım iş emirlerine doğrulanmış teşhis raporları eklemek için Yazdır / Export SOP düğmesine tıklayın."
+                ],
+                "formula": "Risk Index = f(Thermal Delta, Vibration Velocity, Acoustic Signature, Runtime Aging) | Arrhenius: ΔT=+10°C → 50% Insulation Life"
             },
             "partRecognizer": {
-                "title": "How AI Part Recognizer Works",
-                "badge": "Vision AI Component Identification",
+                "title": "Yapay Zeka Parça Tanıyıcı Nasıl Çalışır",
+                "badge": "Vizyon AI Biformasyonu Tanımlama",
                 "standards": [
                     "Multimodal AI Vision",
                     "Industrial Spare Parts Catalog"
                 ],
-                "howItWorks": "Utilizes multimodal visual neural networks to analyze photos of mechanical components, bearings, seals, valves, and electrical switchgear. It extracts visible geometric dimensions, etching stamps, thread patterns, and material finishes to match against OEM catalogs.",
+                "howItWorks": "Mekanik bileşenlerin, yatakların, contaların, vanaların ve elektrik anahtarlama donanımının fotoğraflarını analiz etmek için çok modlu görsel sinir ağlarını kullanır. OEM kataloglarıyla eşleşecek şekilde görünür geometrik boyutları, gravür damgalarını, iplik desenlerini ve malzeme kaplamalarını çıkarır.",
                 "howToUse": [
-                    "Click the upload container to upload a crisp, well-lit photo of the unknown or broken part.",
-                    "Optional: Provide contextual clues in the description box (e.g. parent machine, approximate size, application).",
-                    "Click Recognize Part to receive classification, specifications, and suggested replacement part numbers."
+                    "Bilinmeyen veya bozuk parçanın net, iyi aydınlatılmış bir fotoğrafını yüklemek için yükleme kapsayıcısına tıklayın.",
+                    "İsteğe bağlı: Açıklama kutusuna bağlamsal ipuçları sağlayın (ör. ana makine, yaklaşık boyut, uygulama).",
+                    "Sınıflama, özellikler almak için bir bölümünüzü tanıyın ve bölüm numaraları önerdiniz."
                 ],
-                "formula": "Visual Feature Extractor → Neural Embedding → Industrial Parts Graph Matching",
                 "tips": [
-                    "Photograph manufacturer markings, stamped model codes, and seal lip profiles in sharp focus.",
-                    "Place a measuring tape, coin, or scale next to the part for precise geometric recognition."
-                ]
+                    "Fotoğraf üreticisi işaret eder, damgalanmış model kodları ve sert odakta dudak profillerini mühürle.",
+                    "Bir ölçüm kaseti, para veya ölçek kesin geometrik tanıma için bir sonraki."
+                ],
+                "formula": "Visual Feature Extractor → Neural Embedding → Industrial Parts Graph Matching"
             },
             "barcodeScanner": {
-                "title": "How Barcode & QR Scanner Works",
-                "badge": "1D / 2D Industrial Code Scanner",
+                "title": "Barkod ve QR Tarayıcı Nasıl Çalışır",
+                "badge": "1D / 2D Endüstriyel Kod Tarayıcı",
                 "standards": [
                     "ISO/IEC 15417 (Code 128)",
                     "ISO/IEC 18004 (QR)",
                     "DataMatrix"
                 ],
-                "howItWorks": "Optical scanning decodes 1D linear barcodes (Code 128, EAN, UPC) and 2D matrix symbologies (QR Code, DataMatrix) on equipment nameplates, spare parts packaging, and warehouse inventory bins, linking directly to technical datasheets and OEM parts.",
+                "howItWorks": "Optik tarama, ekipman isim plakaları, yedek parça ambalajları ve depo envanter kutularındaki 1 boyutlu doğrusal barkodların (Kod 128, EAN, UPC) ve 2 boyutlu matris sembolojilerinin (QR Code, DataMatrix) kodunu çözer ve doğrudan teknik veri sayfalarına ve OEM parçalarına bağlanır.",
                 "howToUse": [
-                    "Choose between Live Camera Scan or Upload Image mode.",
-                    "For Live Camera: aim camera squarely at the barcode under adequate lighting.",
-                    "For Image Upload: select a captured photo from your mobile device or PC.",
-                    "Review the decoded component identifier, manufacturer metadata, and part specs."
+                    "Live Camera Scan veya Upload Image modu arasında seçim yapın.",
+                    "Canlı Kamera için: Ekran kamera düzgün bir aydınlatma altında barkodda karek.",
+                    "Görüntü adı için: mobil cihazınızdan veya PC'nizden yakalanan bir fotoğraf seçin.",
+                    "Decoded bileşen tanımlayıcısını, üreticisi metadata'yı ve parça spekizlerini gözden geçirin."
                 ],
-                "formula": "Optical Luminance Thresholding → Edge Transition Decode → Radix Payload Mapping",
                 "tips": [
-                    "Tilt the camera 10–20° to avoid direct specular reflections from glossy steel machine nameplates.",
-                    "Wipe away oily film and dust from barcode labels to improve contrast and instant lock-on."
-                ]
+                    "Parlak çelik makine isim plakalarının doğrudan aynasal yansımalarını önlemek için kamerayı 10–20° eğin.",
+                    "Kontrastı ve anında kilitlenmeyi iyileştirmek için barkod etiketlerindeki yağlı filmi ve tozu silin."
+                ],
+                "formula": "Optical Luminance Thresholding → Edge Transition Decode → Radix Payload Mapping"
             },
             "reliabilityMtbfMttr": {
-                "title": "How RAMS MTBF / MTTR Reliability Suite Works",
+                "title": "RAMS MTBF / MTTR Güvenilirlik Paketi Nasıl Çalışır",
                 "badge": "ISO 14224 & IEEE 493 RAMS",
                 "standards": [
                     "ISO 14224 (Equipment Reliability)",
                     "IEEE 493 (Gold Book)",
                     "MIL-HDBK-217"
                 ],
-                "howItWorks": "RAMS frameworks mathematically evaluate machinery health: MTBF measures average operational uptime between breakdowns (T_op / N), MTTR measures mean corrective downtime to restore operation (T_down / N), and Failure Intensity λ (1 / MTBF) models the exponential mission survival probability R(t) = exp(-λt).",
+                "howItWorks": "RAMS, makine sağlığını matematiksel olarak değerlendirmektedir: MTBF, arızalar arasındaki ortalama operasyonel olarak çalışır (T_op / N), MTTR önlemleri, işletimi geri yükleme zamanı (T_down / N), ve Başarısızlık Intensity (1 / MTBF) üstel görev süresi R (t) = exp(- t).",
                 "howToUse": [
-                    "Select an Industrial Benchmark Preset (Slurry Pump, CNC Spindle, Packaging Line, Chiller, Robot, VFD) or input custom data.",
-                    "Aggregate Sizing: enter operating timeframe, accumulated downtime, and verified breakdown incident counts.",
-                    "Incident Log: log failure events with subsystem tags and maintenance costs to analyze empirical standard deviation (σ).",
-                    "Mission Decay: adjust continuous run goal (t) to plot survival curve R(t) and inspect B10/B50 life thresholds.",
-                    "Availability & Loss: benchmark against Six Sigma 'Nines of Availability' and simulate financial ROI from MTTR reduction."
+                    "Bir Endüstriyel Karşılaştırma Ön Ayarı seçin (Bulamaç Pompası, CNC İş Mili, Paketleme Hattı, Soğutucu, Robot, VFD) veya özel verileri girin.",
+                    "Toplam Boyutlandırma: çalışma zaman dilimini, toplam kesinti süresini ve doğrulanmış arıza olay sayılarını girin.",
+                    "Olay Günlüğü: ampirik standart sapmayı (σ) analiz etmek için arıza olaylarını alt sistem etiketleriyle ve bakım maliyetleriyle günlüğe kaydedin.",
+                    "Görev Çürümesi: R(t) hayatta kalma eğrisini çizmek ve B10/B50 yaşam eşiklerini incelemek için sürekli koşu hedefini (t) ayarlayın.",
+                    "Kullanılabilirlik ve Kayıp: Altı Sigma 'Dokuzlu Kullanılabilirlik' ile karşılaştırma yapın ve MTTR azalmasından elde edilen finansal ROI'yi simüle edin."
                 ],
-                "formula": "MTBF = (T_total - T_down) / N  |  MTTR = T_down / N  |  λ = 1 / MTBF  |  Ao = MTBF / (MTBF + MTTR)  |  R(t) = e^(-λt)",
                 "tips": [
-                    "Inherent Availability (Ao) reflects equipment design capability, whereas Operational Availability factors in real-world maintenance logistics.",
-                    "A 30% reduction in MTTR via rapid response SOPs and parts kitting often delivers faster ROI than increasing MTBF alone."
-                ]
+                    "Doğal Kullanılabilirlik (Ao), ekipman tasarım yeteneğini yansıtırken, Operasyonel Kullanılabilirlik, gerçek dünya bakım lojistiğini etkiler.",
+                    "Hızlı yanıt veren SOP'ler ve parça kitleri aracılığıyla MTTR'de %30'luk bir azalma, genellikle tek başına MTBF'yi artırmaktan daha hızlı yatırım getirisi sağlar."
+                ],
+                "formula": "MTBF = (T_total - T_down) / N  |  MTTR = T_down / N  |  λ = 1 / MTBF  |  Ao = MTBF / (MTBF + MTTR)  |  R(t) = e^(-λt)"
             },
             "predictiveMaintenance": {
-                "title": "How Predictive Maintenance AI Works",
-                "badge": "Predictive Maintenance (PdM)",
+                "title": "Kestirimci Bakım Yapay Zekası Nasıl Çalışır",
+                "badge": "Öngörücü Bakım (PdM)",
                 "standards": [
                     "ISO 13374 (Condition Monitoring)",
                     "PdM 4.0"
                 ],
-                "howItWorks": "Predictive Maintenance uses machine learning classifiers and thermal/vibrational aging models to analyze runtime sensor telemetry. It detects subtle multi-sensor degradation signatures before catastrophic functional breakdown occurs.",
+                "howItWorks": "Kestirimci Bakım, çalışma zamanı sensör telemetrisini analiz etmek için makine öğrenimi sınıflandırıcılarını ve termal/titreşimsel eskime modellerini kullanır. Yıkıcı işlevsel bozulma meydana gelmeden önce, çoklu sensördeki ince bozulma işaretlerini tespit eder.",
                 "howToUse": [
-                    "Option A (Batch Data Analysis): Paste CSV telemetry (e.g. equipment_id, runtime_hours, temperature, vibration_level) and click Analyze Data.",
-                    "Option B (Component Failure Mode Lookup): Enter component category and operating hours to retrieve known failure modes and inspection intervals.",
-                    "Review prioritized risk classifications and schedule proactive maintenance tasks."
+                    "Seçenek A (Toplu Veri Analizi): CSV telemetrisini (ör. Equipment_id, runtime_hours, sıcaklık, titreşim_düzeyi) yapıştırın ve Verileri Analiz Et'e tıklayın.",
+                    "Seçenek B (Bileşen Arıza Modu Arama): Bilinen arıza modlarını ve inceleme aralıklarını almak için bileşen kategorisini ve çalışma saatlerini girin.",
+                    "Rapor, risk sınıflandırmalarına öncelik verdi ve proaktif bakım görevleri planladı."
                 ],
-                "formula": "Telemetry Feature Matrix → Time-Series Anomaly Detection → Remaining Useful Life (RUL)",
                 "tips": [
-                    "Provide normal baseline operating temperatures and vibration levels for more accurate anomaly detection.",
-                    "Acting on early warnings prevents secondary damage to shafts, couplings, and motor windings."
-                ]
+                    "Daha doğru anomaly algılama için normal temel işletim sıcaklıkları ve titreşim seviyelerini sağlayın.",
+                    "Erken uyarılara göre hareket etmek millerin, kaplinlerin ve motor sargılarının ikincil hasar görmesini önler."
+                ],
+                "formula": "Telemetry Feature Matrix → Time-Series Anomaly Detection → Remaining Useful Life (RUL)"
+            },
+            "analogScaling": {
+                "title": "PLC analog sinyal ölçeklendirme",
+                "badge": "PLC Analog I /O & 3",
+                "standards": [
+                    "IEC 61131-3",
+                    "NAMUR NE43",
+                    "ISA-50.1"
+                ],
+                "howItWorks": "Endüstriyel analog giriş modülleri, elektriksel verici sinyallerini (4-20mA, 0-10V) örnekler ve bunları ham tamsayı ADC sayımlarına (örn. Siemens'te 0..27648, Rockwell'de 0..32767) sayısallaştırır. Bu hesaplayıcı, ham tamsayı değerlerini kalibre edilmiş mühendislik birimleriyle eşlemek için doğrusal ölçeklendirme eğimi m'yi ve c kesimini oluşturur.",
+                "howToUse": [
+                    "PLC donanım ailenizi seçin (Siemens S7-1200/1500, Rockwell ControlLogix veya Özel ADC).",
+                    "verici elektrik sinyali tipini seçin (4-2090 mevcut döngü, 0-10V gerilim).",
+                    "Proses Mühendisliği Birimi aralığını tanımlayın (örn. 0 ila 100 bar, -50 ila +150 °C).",
+                    "Canlı sensör değerlerini simüle etmek, NAMUR NE43 hata eşiklerini test etmek ve otomatik olarak oluşturulan SCL / Yapılandırılmış Metin mantığını kopyalamak için etkileşimli kaydırıcıyı kullanın."
+                ],
+                "tips": [
+                    "NAMUR NE43 standardı, 3,6 mA'nin altındaki akımları kablo kopması arızası ve 20,5 mA'nın üzerindeki akımları kısa devre/aralık aşımı arızası olarak tanımlar.",
+                    "Analog sinyal hatlarında 50/60 Hz gürültüyü önlemek için tek uçlu toprak sonlandırmalı, korumalı çift bükümlü kablo kullanın."
+                ],
+                "formula": "Linear Equation: EU = ((Raw - RawMin) / (RawMax - RawMin)) × (EUMax - EUMin) + EUMin"
+            },
+            "modbusCalculator": {
+                "title": "Modbus çerçeve hesaplayıcısı",
+                "badge": "Saha veri yolu iletişimi",
+                "standards": [
+                    "Modbus-IDA v1.1b",
+                    "EIA-485 / RS-485",
+                    "IEC 61158"
+                ],
+                "howItWorks": "Modbus RTU, seri RS-485 ağlarında CRC-16 kullanır. Modbus TCP, seri CRC olmadan 7 baytlık MBAP başlığı ve 502 numaralı bağlantı noktasını kullanır. CRC-16/Modbus: 0xA001, Init 0xFFFF.",
+                "howToUse": [
+                    "CRC-16 ve Çerçeve Ayırıcı: Sağlama toplamını hesaplamak ve iletilmeye hazır RTU paketleri oluşturmak için ham onaltılı mesaj baytlarını yapıştırın.",
+                    "Çerçeve Oluşturucu: Geçerli RTU ve TCP paket dizeleri oluşturmak için İşlev Kodunu (01, 02, 03, 04, 05, 06, 16), Bağımlı Kimliği ve Kayıt Adresini seçin.",
+                    "Kayıt Adresleme: 1 tabanlı PLC / SCADA etiket adresleri (40001, 30001, 00001) ve ham 0 tabanlı kablolu altıgen ofsetler (0x0000) arasında dönüştürme.",
+                    "32-Bit Kayan Kod Çözücü: İki adet 16 bit tutma kaydını Big-Endian, Little-Endian ve Bayt Değiştirmeli formatlarda IEEE-754 Tek Hassasiyetli Kayan noktalarda birleştirin."
+                ],
+                "tips": [
+                    "Modbus RTU, ardışık çerçeveler arasında sessiz otobüs boş zamanlarını gerektirir.",
+                    "RS-485 veri yolları, sinyal yansımalarını ortadan kaldırmak için her iki fiziksel hat ucunda 120Ω sonlandırma dirençlerine ihtiyaç duyar."
+                ],
+                "formula": "CRC-16/Modbus: Poly = 0xA001 (0x8005 reversed), Init = 0xFFFF, Low Byte First (LSB then MSB)"
+            },
+            "pcbTraceWidth": {
+                "title": "PCB iz genişliği",
+                "badge": "PCB Layout Standartları",
+                "standards": [
+                    "IPC-2152",
+                    "IPC-2221B",
+                    "UL 796"
+                ],
+                "howItWorks": "Elektrik akımı bir PCB bakır izinden aktığında, elektrik direnci Joule ısısı (I²R) üretir. IPC-2152 standardı, maksimum sürekli akım (Amper) ve izin verilen iletken sıcaklık artışını (ΔT °C) minimum kesit bakır alanıyla ilişkilendiren formülleri belirtir.",
+                "howToUse": [
+                    "Hedef Sürekli Şimdiki (A) izi güvenli bir şekilde yürütmek için tıklayın.",
+                    "İzin Verilen Sıcaklık Artışını (ΔT) ayarlayın: tipik değerler muhafazakar tasarımlar için 10°C veya kompakt düzenler için 20°C'dir.",
+                    "Bakır Kalınlığını (oz/ft²) seçin: 1 oz (35 µm) standarttır, yüksek güçlü kartlar için 2 oz (70 µm), yoğun iç katmanlar için 0,5 oz (17,5 µm).",
+                    "Katman Yerleşimini Seçin: Dış izler (Üst/Alt), yalıtımlı Dahili iç katman izlerine göre ısıyı açık havaya çok daha hızlı dağıtır."
+                ],
+                "tips": [
+                    "Dahili güç düzlemi izleri, FR-4 ısı yalıtımı nedeniyle harici izlerin yaklaşık 2 katı kesit alanı gerektirir.",
+                    "Yüksek akımlı çalışmalar için (>5A), çokgen dökümler kullanın veya paralel termal yol dizileri kullanarak üst ve alt izleri birbirine dikin."
+                ],
+                "formula": "IPC-2221 Area: A = ( I / (k · ΔT^0.44) )^(1 / 0.725) | Width = Area / Thickness"
+            },
+            "smdDecoder": {
+                "title": "SMD kod çözücü",
+                "badge": "Windows Paket & EIA Kodları",
+                "standards": [
+                    "EIA-96",
+                    "EIA-RS-198",
+                    "IPC-SM-782"
+                ],
+                "howItWorks": "Yüzeye monte cihazlar (SMD/SMT), fiziksel boyut sınırlamaları nedeniyle kompakt işaretleme kodları kullanır. 3 basamaklı kodlar (±%5) 2 anlamlı basamak artı 10 çarpanın kuvvetini kullanır; 4 basamaklı kodlar (±%1) 3 basamak artı çarpanı kullanır; EIA-96, 96 değerli on yıla ait 2 basamaklı bir indeks artı bir çarpan harfi (Z, Y, X, A, B, C, D, E, F) kullanır.",
+                "howToUse": [
+                    "SMD Dirençleri: 3 basamaklı (ör. 103), 4 basamaklı (ör. 4702), ondalık gösterim (ör. 4R7, R050) veya EIA-96 kodlarını (ör. 01C, 68X) yazın.",
+                    "SMD Kapasitörler: Değeri pF, nF ve µF cinsinden hesaplamak için 3 basamaklı kapasitör işaretlerini (örn. 104) girin.",
+                    "SMD Ayak İzleri: Bileşen watt değerini, çalışma voltajını ve ped geometrisini tanımlamak için paket boyutu referans tablosuna bakın."
+                ],
+                "tips": [
+                    "Mektup ‘R’, kesik ohm değerleri için bir dekimal noktası temsil eder: e.g. R050 = 0.050 GU (50 mGU şu anki anlamda direnici).",
+                    "0805 ve 0603, endüstriyel gömülü kontroller ve PLC alt kartları için en yaygın paket boyutlarıdır."
+                ],
+                "formula": "3-Digit: (D1 D2) × 10^D3 Ω | 4-Digit: (D1 D2 D3) × 10^D4 Ω | EIA-96: Base(Index) × Multiplier"
             }
         }
     },
     "reliabilityMtbfMttr": {
-        "title": "Industrial Reliability & RAMS Suite",
-        "subtitle": "MTBF, MTTR, MTTF, Malfunction Rate (λ) & Operational Availability",
-        "description": "Certified reliability calculations adhering to ISO 14224, IEEE 493 (Gold Book), and MIL-HDBK-217.",
+        "title": "Endüstriyel Güvenilirlik ve RAMS Suite",
+        "subtitle": "MTBF, MTTR, MTTF, Arıza Oranı (λ) ve Operasyonel Kullanılabilirlik",
+        "description": "ISO 14224, IEEE 493 (Altın Kitap) ve MIL-HDBK-217'ye uygun sertifikalı güvenilirlik hesaplamaları.",
         "tabs": {
-            "aggregate": "Aggregate Estimator",
-            "incidentLog": "Incident Log & Stats",
-            "missionCurve": "Reliability Curve R(t)",
-            "availability": "Availability & Cost Impact"
+            "aggregate": "Toplam Tahminci",
+            "incidentLog": "Olay Log & Stats",
+            "missionCurve": "Reliability Curve R (t)",
+            "availability": "Kullanılabilirlik ve Maliyet Etkisi"
         },
         "inputs": {
-            "totalOperatingTime": "Total Operating Time (T_op / T_total)",
-            "totalDowntime": "Total Repair Downtime (T_down)",
-            "failureCount": "Failure Count (N_failures)",
-            "timeUnit": "Operating Time Base",
-            "hourlyCost": "Hourly Downtime Cost Rate ($/hr)",
-            "repairCost": "Average Repair Labor & Parts Cost ($/incident)",
-            "missionTime": "Target Continuous Mission Duration (t)",
-            "presetLabel": "Load Industrial Benchmark Preset"
+            "totalOperatingTime": "Total İşletim Zamanı (T_op / T_top)",
+            "totalDowntime": "Toplam Onarım Kesinti Süresi (T_down)",
+            "failureCount": "Başarısızlık Kont (N_failures)",
+            "timeUnit": "Zaman Base",
+            "hourlyCost": "Saatlik Maliyeti (/hr)",
+            "repairCost": "Ortalama Onarım İşçi ve Parçalar Maliyet (/incident)",
+            "missionTime": "Hedef Sürekli Misyon Süresi (t)",
+            "presetLabel": "Endüstriyel Karşılaştırma Ön Ayarını Yükle"
         },
         "metrics": {
-            "mtbf": "Mean Time Between Failures (MTBF)",
-            "mttr": "Mean Time To Repair (MTTR)",
-            "mttf": "Mean Time To Failure (MTTF)",
-            "failureRate": "Malfunction / Failure Rate (λ)",
-            "availability": "Operational Availability (Ao)",
-            "unavailability": "System Unavailability (Q)",
-            "reliabilityR": "Mission Survival Probability R(t)",
-            "unreliabilityF": "Failure Probability F(t)",
-            "annualCost": "Annualized Downtime Financial Impact",
-            "fit": "Failures in Time (FIT / 10⁹ hrs)",
-            "afr": "Annualized Failure Rate (AFR %)"
+            "mtbf": "Başarısızlıklar (MTBF) arasındaki zaman (MTBF)",
+            "mttr": "Zaman Onarım (MTTR)",
+            "mttf": "Başarısızlık Zamanı (MTTF)",
+            "failureRate": "Arıza / Arıza Oranı (λ)",
+            "availability": "Operasyonel erişilebilirlik (Ao)",
+            "unavailability": "Sistem Unavailability (Q)",
+            "reliabilityR": "Misyon Yaşama Olasılık R(t)",
+            "unreliabilityF": "Başarısızlık Olasılık F (t)",
+            "annualCost": "Yıllıkleştirilmiş Downtime Financial Influence",
+            "fit": "Zamandaki Başarısızlık (FIT / 109 hrs)",
+            "afr": "Yıllık Başarısızlık Oranı (AFR %)"
         },
         "presets": {
-            "pump": "Continuous Centrifugal Pump",
-            "cnc": "CNC High-Speed Spindle Drive",
-            "packaging": "Automated Packaging Line",
-            "chiller": "Industrial Screw Chiller Package",
-            "robot": "6-Axis Robotic Welding Cell",
-            "vfd": "Inverter-Duty VFD & Motor System"
+            "pump": "Sürekli Filtrel Pump",
+            "cnc": "CNC Yüksek Hızlı İş Mili Tahrik",
+            "packaging": "Otomatik Ambalaj Hattı",
+            "chiller": "Industrial Vida Soğutma Paketi",
+            "robot": "6-Axis Robotic Kaynak Hücreleri",
+            "vfd": "İntrat-Duty VFD & Motor Sistemi"
         },
         "units": {
-            "hours": "Hours",
-            "days": "Days",
-            "shifts": "8h Shifts",
-            "cycles": "Cycles"
+            "hours": "Saat",
+            "days": "Gün",
+            "shifts": "8 saatlik Vardiyalar",
+            "cycles": "Lisanslar"
         },
-        "isoCompliance": "ISO 14224 & IEEE 493 RAMS Standard Compliance"
+        "isoCompliance": "ISO 14224 ve IEEE 493 RAMS Standart Uyumu"
     }
 }

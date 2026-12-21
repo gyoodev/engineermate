@@ -33,7 +33,7 @@
         "hydraulicSimulator": "Hydraulik-Simulator",
         "predictiveFailure": "Vorausschauende KI-Analyse",
         "reference": "Wissensdatenbank",
-        "community": "Community",
+        "community": "Gemeinschaft",
         "communityForum": "Ingenieur-Forum",
         "myProfile": "Mein Profil",
         "myProfileAndSettings": "Mein Profil & Einstellungen",
@@ -45,7 +45,7 @@
         "mobileNav": "Mobile Navigation",
         "platformSubtitle": "Plattform für Industrie-Ingenieure",
         "selectLanguage": "Sprache auswählen",
-        "reliabilitySolver": "Reliability & MTBF/MTTR"
+        "reliabilitySolver": "Zuverlässigkeit und MTBF/MTTR"
     },
     "logoutToast": {
         "title": "Abgemeldet",
@@ -61,7 +61,7 @@
         "equipmentDb": "Anlagen-DB",
         "mateplus": "Mate+",
         "referenceLibrary": "Bibliothek",
-        "community": "Community",
+        "community": "Gemeinschaft",
         "underDevelopment": "In Entwicklung"
     },
     "welcomeBackToast": {
@@ -108,6 +108,6 @@
         "successDesc": "Unser Team wird sich in Kürze bei Ihnen melden.",
         "errorTitle": "Senden fehlgeschlagen"
     },
-    "footerSupport": "Support",
-    "backToTop": "Back to top"
+    "footerSupport": "Hilfe",
+    "backToTop": "Nach oben"
 }

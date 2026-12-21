@@ -11,7 +11,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Thermometer } from 'lucide-react';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
@@ -29,6 +29,7 @@ const formSchema = z.object({
 });
 
 export default function ThermalExpansionPage() {
+  const ui = useUiText();
   const { t } = useTranslation('tools');
   const [result, setResult] = useState<number | null>(null);
 
@@ -126,7 +127,7 @@ export default function ThermalExpansionPage() {
                                 <SelectItem value="steel">{t('thermalExpansion.materials.steel')}</SelectItem>
                                 <SelectItem value="aluminum">{t('thermalExpansion.materials.aluminum')}</SelectItem>
                                 <SelectItem value="copper">{t('thermalExpansion.materials.copper')}</SelectItem>
-                                <SelectItem value="custom">Custom</SelectItem>
+                                <SelectItem value="custom">{ui("Custom")}</SelectItem>
                             </SelectContent>
                         </Select>
                     </FormItem>

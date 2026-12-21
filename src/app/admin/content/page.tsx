@@ -36,7 +36,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
@@ -57,6 +57,7 @@ const iconList = [
 ];
 
 const IconPicker = ({ value, onChange, onOpenChange }: { value?: string; onChange: (value: string) => void; onOpenChange: (open: boolean) => void }) => {
+  const ui = useUiText();
   const [open, setOpen] = useState(false);
   const SelectedIcon = value ? ((LucideIcons as any)[value] as React.ElementType) : null;
 
@@ -73,9 +74,9 @@ const IconPicker = ({ value, onChange, onOpenChange }: { value?: string; onChang
       </PopoverTrigger>
       <PopoverContent className="w-[240px] p-0">
         <Command>
-          <CommandInput placeholder="Search icons..." className="h-9 text-xs" />
+          <CommandInput placeholder={ui("Search icons...")} className="h-9 text-xs" />
           <CommandList>
-            <CommandEmpty>No icon found.</CommandEmpty>
+            <CommandEmpty>{ui("No icon found.")}</CommandEmpty>
             <CommandGroup>
               {iconList.map((iconName) => {
                 const Icon = (LucideIcons as any)[iconName] as React.ElementType;
@@ -106,6 +107,7 @@ const IconPicker = ({ value, onChange, onOpenChange }: { value?: string; onChang
 };
 
 function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: () => void }) {
+  const ui = useUiText();
   const [loading, setLoading] = useState(false);
   const [isIconPickerOpen, setIsIconPickerOpen] = useState(false);
   const firestore = useFirestore();
@@ -148,13 +150,13 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
       const id = isEditMode ? section.id : values.name.en.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
       await setDoc(doc(firestore, 'reference_sections', id), { ...values, id });
       toast({
-        title: isEditMode ? 'Section Updated' : 'Section Created',
-        description: `Successfully saved "${values.name.en}".`,
+        title: isEditMode ? ui("Section Updated") : ui("Section Created"),
+        description: values.name.en,
       });
       onFormSubmit();
       form.reset();
     } catch (e: any) {
-      toast({ variant: 'destructive', title: 'Error', description: e.message });
+      toast({ variant: 'destructive', title: ui("Error"), description: e.message });
     } finally {
       setLoading(false);
     }
@@ -169,8 +171,8 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
             name="name.en"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-xs">Section Name (EN)</FormLabel>
-                <FormControl><Input placeholder="e.g. Electrical Reference" {...field} /></FormControl>
+                <FormLabel className="text-xs">{ui("Section Name (EN)")}</FormLabel>
+                <FormControl><Input placeholder={ui("e.g. Electrical Reference")} {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -180,7 +182,7 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
             name="name.bg"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-xs">Section Name (BG)</FormLabel>
+                <FormLabel className="text-xs">{ui("Section Name (BG)")}</FormLabel>
                 <FormControl><Input placeholder="e.g. Електротехника" {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
@@ -194,7 +196,7 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
             name="description.en"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-xs">Description (EN)</FormLabel>
+                <FormLabel className="text-xs">{ui("Description (EN)")}</FormLabel>
                 <FormControl><Textarea rows={2} {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
@@ -205,7 +207,7 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
             name="description.bg"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-xs">Description (BG)</FormLabel>
+                <FormLabel className="text-xs">{ui("Description (BG)")}</FormLabel>
                 <FormControl><Textarea rows={2} {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
@@ -219,7 +221,7 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
             name="icon"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-xs">Icon</FormLabel>
+                <FormLabel className="text-xs">{ui("Icon")}</FormLabel>
                 <FormControl>
                   <IconPicker value={field.value} onChange={field.onChange} onOpenChange={setIsIconPickerOpen} />
                 </FormControl>
@@ -232,7 +234,7 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
             name="order"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-xs">Display Order</FormLabel>
+                <FormLabel className="text-xs">{ui("Display Order")}</FormLabel>
                 <FormControl><Input type="number" {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
@@ -241,7 +243,7 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
         </div>
 
         <Button type="submit" disabled={loading || isIconPickerOpen} className="w-full font-semibold">
-          {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : isEditMode ? 'Save Section' : 'Create Section'}
+          {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : isEditMode ? ui("Save Section") : ui("Create Section")}
         </Button>
       </form>
     </Form>
@@ -249,6 +251,7 @@ function SectionForm({ section, onFormSubmit }: { section?: any; onFormSubmit: (
 }
 
 function SectionItem({ section }: { section: any }) {
+  const ui = useUiText();
   const firestore = useFirestore();
   const { lang } = useTranslation('admin');
   const { toast } = useToast();
@@ -265,9 +268,9 @@ function SectionItem({ section }: { section: any }) {
     if (!firestore || !window.confirm('Delete this section and all its articles?')) return;
     try {
       await deleteDoc(doc(firestore, path));
-      toast({ title: 'Section Deleted' });
+      toast({ title: ui("Section Deleted") });
     } catch (e: any) {
-      toast({ variant: 'destructive', title: 'Error', description: e.message });
+      toast({ variant: 'destructive', title: ui("Error"), description: e.message });
     }
   };
 
@@ -293,18 +296,18 @@ function SectionItem({ section }: { section: any }) {
           <Dialog open={isSectionFormOpen} onOpenChange={setSectionFormOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" size="sm" className="text-xs h-8">
-                <Edit className="w-3 h-3 mr-1.5" /> Edit Section
+                <Edit className="w-3 h-3 mr-1.5" /> {ui("Edit Section")}
               </Button>
             </DialogTrigger>
             <DialogContent className="max-w-lg w-[95vw]">
               <DialogHeader>
-                <DialogTitle>Edit Section</DialogTitle>
+                <DialogTitle>{ui("Edit Section")}</DialogTitle>
               </DialogHeader>
               <SectionForm section={section} onFormSubmit={() => setSectionFormOpen(false)} />
             </DialogContent>
           </Dialog>
           <Button variant="destructive" size="sm" onClick={() => deleteItem(`reference_sections/${section.id}`)} className="text-xs h-8">
-            <Trash2 className="w-3 h-3 mr-1.5" /> Delete
+            <Trash2 className="w-3 h-3 mr-1.5" /> {ui("Delete")}
           </Button>
         </div>
 
@@ -330,16 +333,16 @@ function SectionItem({ section }: { section: any }) {
                       rel="noopener noreferrer"
                       className="text-primary hover:underline text-[11px] flex items-center gap-1"
                     >
-                      <DownloadCloud className="w-3 h-3" /> File
+                      <DownloadCloud className="w-3 h-3" /> {ui("File")}
                     </a>
                   )}
-                  <span className="text-muted-foreground font-mono text-[10px]">Order: {article.order ?? 0}</span>
+                  <span className="text-muted-foreground font-mono text-[10px]">{ui("Order:")} {article.order ?? 0}</span>
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <p className="text-xs text-muted-foreground py-2 text-center">No articles under this section.</p>
+          <p className="text-xs text-muted-foreground py-2 text-center">{ui("No articles under this section.")}</p>
         )}
       </AccordionContent>
     </AccordionItem>
@@ -347,8 +350,9 @@ function SectionItem({ section }: { section: any }) {
 }
 
 function ContributionsApprovalManager({ sections }: { sections: any[] }) {
+  const ui = useUiText();
   const firestore = useFirestore();
-  const { lang } = useTranslation('admin');
+  const { lang, t } = useTranslation('admin');
   const { toast } = useToast();
   const [filterStatus, setFilterStatus] = useState<'all' | 'pending' | 'approved' | 'rejected'>('pending');
   const [searchQuery, setSearchQuery] = useState('');
@@ -422,14 +426,14 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
       }
 
       toast({
-        title: 'Document Approved & Published',
-        description: `"${item.title}" is now live in the Reference Library.`,
+        title: ui("Document Approved & Published"),
+        description: `${ui('Reference library')} · ${item.title}`,
       });
     } catch (err: any) {
       toast({
         variant: 'destructive',
-        title: 'Approval Failed',
-        description: err.message || 'Could not approve contribution.',
+        title: ui("Approval Failed"),
+        description: err.message || ui("Could not approve contribution."),
       });
     } finally {
       setApprovingId(null);
@@ -444,24 +448,24 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
         rejectedAt: serverTimestamp(),
       });
       toast({
-        title: 'Contribution Rejected',
-        description: `Marked "${item.title}" as rejected.`,
+        title: ui("Contribution Rejected"),
+        description: item.title,
       });
     } catch (err: any) {
-      toast({ variant: 'destructive', title: 'Error', description: err.message });
+      toast({ variant: 'destructive', title: ui("Error"), description: err.message });
     }
   };
 
   const handleDelete = async (item: any) => {
-    if (!firestore || !window.confirm(`Delete submission "${item.title}"?`)) return;
+    if (!firestore || !window.confirm(`${t('content.confirmDelete') || ui('Delete Submission')}\n${item.title}`)) return;
     try {
       if(item.storage==='host'){
         const res=await authFetch(`/api/reference/${encodeURIComponent(item.id)}`,{method:'DELETE'});
         if(!res.ok)throw new Error('Failed to remove submission.');
       } else await deleteDoc(doc(firestore, 'reference_contributions', item.id));
-      toast({ title: 'Contribution Deleted' });
+      toast({ title: ui("Contribution Deleted") });
     } catch (err: any) {
-      toast({ variant: 'destructive', title: 'Error', description: err.message });
+      toast({ variant: 'destructive', title: ui("Error"), description: err.message });
     }
   };
 
@@ -476,7 +480,7 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
             onClick={() => setFilterStatus('pending')}
             className="h-8 text-xs gap-1.5"
           >
-            <Clock className="w-3.5 h-3.5" /> Pending Approval
+            <Clock className="w-3.5 h-3.5" /> {ui("Pending Approval")}
             {pendingCount > 0 && (
               <Badge className="ml-1 h-4 px-1.5 text-[10px] bg-amber-500 text-white hover:bg-amber-600">
                 {pendingCount}
@@ -489,7 +493,7 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
             onClick={() => setFilterStatus('approved')}
             className="h-8 text-xs gap-1.5"
           >
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Approved
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> {ui("Approved")}
           </Button>
           <Button
             variant={filterStatus === 'rejected' ? 'default' : 'outline'}
@@ -497,7 +501,7 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
             onClick={() => setFilterStatus('rejected')}
             className="h-8 text-xs gap-1.5"
           >
-            <XCircle className="w-3.5 h-3.5 text-rose-500" /> Rejected
+            <XCircle className="w-3.5 h-3.5 text-rose-500" /> {ui("Rejected")}
           </Button>
           <Button
             variant={filterStatus === 'all' ? 'default' : 'outline'}
@@ -505,14 +509,14 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
             onClick={() => setFilterStatus('all')}
             className="h-8 text-xs"
           >
-            All Submissions ({contributions.length})
+            {ui("All Submissions (")}{contributions.length})
           </Button>
         </div>
 
         <div className="relative w-full sm:w-64">
           <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search documents..."
+            placeholder={ui("Search documents...")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-8 text-xs h-8"
@@ -528,11 +532,11 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
       ) : filteredContributions.length === 0 ? (
         <div className="text-center py-12 border rounded-xl bg-muted/20">
           <FileCheck className="w-10 h-10 text-muted-foreground/60 mx-auto mb-2" />
-          <p className="text-sm font-semibold text-foreground">No Submissions Found</p>
+          <p className="text-sm font-semibold text-foreground">{ui("No Submissions Found")}</p>
           <p className="text-xs text-muted-foreground mt-0.5">
             {filterStatus === 'pending'
-              ? 'There are currently no document submissions awaiting approval.'
-              : 'No documents match your current filter query.'}
+              ? ui("There are currently no document submissions awaiting approval.")
+              : ui("No documents match your current filter query.")}
           </p>
         </div>
       ) : (
@@ -564,7 +568,7 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
                       </Badge>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Submitted by: <span className="font-medium text-foreground">{item.userEmail || item.userId || 'Anonymous'}</span>
+                      {ui("Submitted by:")} <span className="font-medium text-foreground">{item.userEmail || item.userId || ui('Anonymous')}</span>
                     </p>
                   </div>
 
@@ -582,7 +586,7 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
                         ) : (
                           <CheckCircle2 className="w-3.5 h-3.5" />
                         )}
-                        Approve & Publish
+                        {ui("Approve & Publish")}
                       </Button>
                     )}
 
@@ -593,7 +597,7 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
                         onClick={() => handleReject(item)}
                         className="h-8 text-xs border-rose-500/30 text-rose-600 hover:bg-rose-500/10"
                       >
-                        <XCircle className="w-3.5 h-3.5 mr-1" /> Reject
+                        <XCircle className="w-3.5 h-3.5 mr-1" /> {ui("Reject")}
                       </Button>
                     )}
 
@@ -619,7 +623,7 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
                   <div className="flex items-center gap-2 overflow-hidden">
                     <FileText className="w-4 h-4 text-primary flex-shrink-0" />
                     <div className="truncate">
-                      <span className="font-semibold text-foreground truncate block">{item.fileName || 'Technical Document'}</span>
+                      <span className="font-semibold text-foreground truncate block">{item.fileName || ui('Technical Document')}</span>
                       {item.fileId && <span className="text-[10px] text-muted-foreground">ID: {item.fileId}</span>}
                     </div>
                   </div>
@@ -634,8 +638,8 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
                         link.download=item.fileName;
                         link.click();
                         setTimeout(()=>URL.revokeObjectURL(link.href),30000);
-                      }catch{toast({variant:'destructive',title:'Unable to download document'});}
-                    }}>Inspect File</Button>
+                      }catch{toast({variant:'destructive',title:ui("Unable to download document")});}
+                    }}>{ui("Inspect File")}</Button>
                   ) : (item.fileUrl || item.directLink) && (
                     <a
                       href={item.directLink || item.fileUrl}
@@ -643,7 +647,7 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-primary hover:underline text-xs font-semibold px-2.5 py-1 rounded-md bg-primary/10 hover:bg-primary/20 transition-colors flex-shrink-0"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" /> Inspect File
+                      <ExternalLink className="w-3.5 h-3.5" /> {ui("Inspect File")}
                     </a>
                   )}
                 </div>
@@ -657,6 +661,7 @@ function ContributionsApprovalManager({ sections }: { sections: any[] }) {
 }
 
 export default function AdminContentPage() {
+  const ui = useUiText();
   const { t } = useTranslation('admin');
   const firestore = useFirestore();
   const [isSectionFormOpen, setSectionFormOpen] = useState(false);
@@ -708,7 +713,7 @@ export default function AdminContentPage() {
         <Tabs defaultValue="approvals" className="w-full">
           <TabsList className="mb-4">
             <TabsTrigger value="approvals" className="text-xs gap-1.5">
-              <FileCheck className="w-3.5 h-3.5" /> Document Approvals
+              <FileCheck className="w-3.5 h-3.5" /> {ui("Document Approvals")}
               {pendingCount > 0 && (
                 <Badge className="ml-1 h-4 px-1.5 text-[10px] bg-amber-500 text-white hover:bg-amber-600">
                   {pendingCount}
@@ -716,7 +721,7 @@ export default function AdminContentPage() {
               )}
             </TabsTrigger>
             <TabsTrigger value="sections" className="text-xs gap-1.5">
-              <Library className="w-3.5 h-3.5" /> Reference Sections & Articles ({sections?.length || 0})
+              <Library className="w-3.5 h-3.5" /> {ui("Reference Sections & Articles (")}{sections?.length || 0})
             </TabsTrigger>
           </TabsList>
 

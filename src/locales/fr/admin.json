@@ -18,7 +18,7 @@
             "subscriptions": "Abonnements",
             "requests": "Demandes",
             "actions": "Actions",
-            "contact": "Inbox"
+            "contact": "Boîte de réception"
         }
     },
     "overview": {
@@ -236,7 +236,7 @@
             "paypalClientSecret": "Clé Secrète PayPal",
             "paypalClientSecretPlaceholder": "Collez votre Clé Secrète PayPal REST",
             "paypalEnvironment": "Environnement Passerelle",
-            "paypalEnvironmentLive": "Live (Production)",
+            "paypalEnvironmentLive": "En direct (Production)",
             "paypalEnvironmentSandbox": "Sandbox (Test)",
             "paypalCurrency": "Devise",
             "paypalWebhookId": "Webhook ID PayPal (Optionnel)",
@@ -285,23 +285,36 @@
             "missingCredsDesc": "Veuillez renseigner l'hôte, le nom d'utilisateur et le mot de passe."
         },
         "mega": {
-            "title": "MEGA file uploads",
-            "enable": "Enable MEGA uploads",
-            "description": "Signed-in users can attach PDFs, PNGs and JPEGs up to 4 MiB. Anyone with a file link can download it.",
-            "folder": "Destination folder ID or Cloud Drive URL",
-            "folderHelp": "Use the 8-character folder ID or the URL from your signed-in MEGA drive. Leave blank for the drive root.",
-            "testHelp": "Upload a small text file to the selected folder to check the current connection. Tests work even when community uploads are off.",
-            "test": "Test MEGA upload",
-            "success": "Upload successful",
-            "failed": "MEGA test unavailable. Try again.",
-            "open": "Open test file",
-            "account": "Connect or replace a MEGA account",
-            "accountHelp": "Use a dedicated account. A successful test immediately replaces the server session. Your password and code are not saved. Save the folder and upload switch separately in platform settings.",
-            "email": "MEGA email",
-            "password": "MEGA password",
-            "code": "Two-factor code (if enabled)",
-            "connect": "Test and connect",
-            "connected": "MEGA connected"
+            "title": "Téléchargement de fichiers MEGA",
+            "enable": "Activer les téléchargements MEGA",
+            "description": "Les utilisateurs connectés peuvent joindre des fichiers PDF, PNG et JPEG de 4 MiB maximum. Toute personne disposant du lien peut télécharger le fichier.",
+            "folder": "ID du dossier de destination ou URL du lecteur Cloud",
+            "folderHelp": "Utilisez l'ID du dossier 8 caractères ou l'URL de votre lecteur MEGA connecté. Laissez-le vide pour la racine du lecteur.",
+            "testHelp": "Télécharger un petit fichier texte dans le dossier sélectionné pour vérifier la connexion actuelle. Tests fonctionnent même lorsque les téléchargements de communauté sont désactivés.",
+            "test": "Tester le téléchargement de MEGA",
+            "success": "Envoi réussi",
+            "failed": "Essai MEGA non disponible.",
+            "open": "Ouvrir le fichier test",
+            "account": "Connectez ou remplacez un compte MEGA",
+            "accountHelp": "Utilisez un compte dédié. Un test réussi remplace immédiatement la session du serveur. Le mot de passe et le code ne sont pas conservés. Enregistrez séparément le dossier et l’option de téléversement.",
+            "email": "Courriel MEGA",
+            "password": "Mot de passe MEGA",
+            "code": "Code à deux facteurs (si activé)",
+            "connect": "Essai et connexion",
+            "connected": "MEGA connecté"
+        },
+        "contact": {
+            "title": "Page de contact",
+            "help": "Ces informations sont publiques. Le texte personnalisé apparaît dans toutes les langues. Videz un champ pour rétablir sa valeur par défaut. L’adresse d’assistance modifie uniquement le lien de courriel de la page de contact.",
+            "directSupport": "Titre de la fiche",
+            "directSupportDesc": "Présentation",
+            "emailLabel": "Libellé du courriel",
+            "supportEmail": "Adresse publique d’assistance",
+            "slaLabel": "Libellé du délai de réponse",
+            "slaDesc": "Délai de réponse",
+            "privacyLabel": "Libellé de confidentialité",
+            "privacyDesc": "Avis de confidentialité",
+            "preview": "Aperçu en direct"
         }
     },
     "tools": {

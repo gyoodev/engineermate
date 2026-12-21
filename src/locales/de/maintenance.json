@@ -26,6 +26,6 @@
     "searchPlaceholder": "Wartungswerkzeuge, Pumpen, Lager durchsuchen...",
     "launchTool": "Werkzeug starten",
     "noToolsFound": "Keine Wartungswerkzeuge gefunden",
-    "reliabilityCalculator": "RAMS Reliability, MTBF & MTTR Solver",
-    "reliabilityCalculatorDesc": "Calculate MTBF, MTTR, failure rate λ, availability, and mission survival probability per ISO 14224."
+    "reliabilityCalculator": "RAMS-Zuverlässigkeit, MTBF- und MTTR-Löser",
+    "reliabilityCalculatorDesc": "Berechnen Sie MTBF, MTTR, Ausfallrate λ, Verfügbarkeit und Missionsüberlebenswahrscheinlichkeit gemäß ISO 14224."
 }

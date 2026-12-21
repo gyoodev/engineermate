@@ -17,7 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
@@ -29,6 +29,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
 
 function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any[]; onFormSubmit: () => void }) {
+  const ui = useUiText();
   const [loading, setLoading] = useState(false);
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -54,7 +55,7 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
   async function onSubmit(values: z.infer<typeof newCategorySchema>) {
     setLoading(true);
     if (!firestore) {
-      toast({ variant: 'destructive', title: 'Error', description: 'Firestore is not available.' });
+      toast({ variant: 'destructive', title: ui("Error"), description: ui("Firestore is not available.") });
       setLoading(false);
       return;
     }
@@ -83,7 +84,7 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
       onFormSubmit();
       form.reset();
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Error', description: error.message });
+      toast({ variant: 'destructive', title: ui("Error"), description: error.message });
     } finally {
       setLoading(false);
     }
@@ -151,10 +152,10 @@ function NewCategoryForm({ mainCategories, onFormSubmit }: { mainCategories: any
               <div className="space-y-0.5 pr-2">
                 <FormLabel className="text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
                   <Lock className="w-3.5 h-3.5 text-amber-500" />
-                  Lock Category (Staff-Only Discussions)
+                  {ui("Lock Category (Staff-Only Discussions)")}
                 </FormLabel>
                 <FormDescription className="text-[11px]">
-                  When locked, only administrators and moderators can publish new topics or post comments in this category.
+                  {ui("When locked, only administrators and moderators can publish new topics or post comments in this category.")}
                 </FormDescription>
               </div>
               <FormControl>
@@ -180,6 +181,7 @@ function EditCategoryForm({
   mainCategories: any[];
   onFormSubmit: () => void;
 }) {
+  const ui = useUiText();
   const [loading, setLoading] = useState(false);
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -204,7 +206,7 @@ function EditCategoryForm({
   async function onSubmit(values: z.infer<typeof editCategorySchema>) {
     setLoading(true);
     if (!firestore || !category) {
-      toast({ variant: 'destructive', title: 'Error', description: 'Firestore is not available.' });
+      toast({ variant: 'destructive', title: ui("Error"), description: ui("Firestore is not available.") });
       setLoading(false);
       return;
     }
@@ -226,12 +228,12 @@ function EditCategoryForm({
       await setDoc(categoryRef, updatePayload, { merge: true });
 
       toast({
-        title: 'Category Updated',
-        description: `Category "${values.name}" was successfully updated.`,
+        title: ui("Category Updated"),
+        description: values.name,
       });
       onFormSubmit();
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Error', description: error.message });
+      toast({ variant: 'destructive', title: ui("Error"), description: error.message });
     } finally {
       setLoading(false);
     }
@@ -245,7 +247,7 @@ function EditCategoryForm({
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Category Name</FormLabel>
+              <FormLabel>{ui("Category Name")}</FormLabel>
               <FormControl>
                 <Input {...field} />
               </FormControl>
@@ -258,7 +260,7 @@ function EditCategoryForm({
           name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Description</FormLabel>
+              <FormLabel>{ui("Description")}</FormLabel>
               <FormControl>
                 <Textarea {...field} />
               </FormControl>
@@ -271,15 +273,15 @@ function EditCategoryForm({
           name="parentId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Parent Category</FormLabel>
+              <FormLabel>{ui("Parent Category")}</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select parent category" />
+                    <SelectValue placeholder={ui("Select parent category")} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  <SelectItem value="none">None (Top Level Category)</SelectItem>
+                  <SelectItem value="none">{ui("None (Top Level Category)")}</SelectItem>
                   {mainCategories
                     .filter((c) => c.id !== category.id)
                     .map((cat) => (
@@ -301,10 +303,10 @@ function EditCategoryForm({
               <div className="space-y-0.5 pr-2">
                 <FormLabel className="text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
                   <Lock className="w-3.5 h-3.5 text-amber-500" />
-                  Lock Category (Staff-Only Discussions)
+                  {ui("Lock Category (Staff-Only Discussions)")}
                 </FormLabel>
                 <FormDescription className="text-[11px]">
-                  When locked, only administrators and moderators can publish new topics or post comments in this category.
+                  {ui("When locked, only administrators and moderators can publish new topics or post comments in this category.")}
                 </FormDescription>
               </div>
               <FormControl>
@@ -314,7 +316,7 @@ function EditCategoryForm({
           )}
         />
         <Button type="submit" disabled={loading} className="w-full">
-          {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : 'Save Changes'}
+          {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : ui("Save Changes")}
         </Button>
       </form>
     </Form>
@@ -356,6 +358,7 @@ const AuthorCell = memo(({ authorId }: { authorId: string }) => {
 AuthorCell.displayName = 'AuthorCell';
 
 function CategoryManager() {
+  const ui = useUiText();
   const firestore = useFirestore();
   const { t } = useTranslation('admin');
   const { toast } = useToast();
@@ -392,16 +395,16 @@ function CategoryManager() {
     try {
       await setDoc(doc(firestore, 'thread_categories', categoryId), { isLocked: nextLocked }, { merge: true });
       toast({
-        title: nextLocked ? 'Category Locked' : 'Category Unlocked',
+        title: nextLocked ? ui("Category Locked") : ui("Category Unlocked"),
         description: nextLocked
-          ? `Category "${categoryName}" is now locked. Only administrators and moderators can post discussions or replies here.`
-          : `Category "${categoryName}" is now open for all community members to participate.`,
+          ? `${categoryName} · ${ui("When locked, only administrators and moderators can publish new topics or post comments in this category.")}`
+          : categoryName,
       });
     } catch (err: any) {
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: err.message || 'Failed to update category lock status.',
+        title: ui("Error"),
+        description: err.message || ui("Failed to update category lock status."),
       });
     }
   };
@@ -411,14 +414,14 @@ function CategoryManager() {
     try {
       await deleteDoc(doc(firestore, 'thread_categories', categoryId));
       toast({
-        title: 'Category Deleted',
-        description: 'Category removed from community taxonomy.',
+        title: ui("Category Deleted"),
+        description: ui("Category removed from community taxonomy."),
       });
     } catch (err: any) {
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: err.message || 'Failed to delete category.',
+        title: ui("Error"),
+        description: err.message || ui("Failed to delete category."),
       });
     }
   };
@@ -468,7 +471,7 @@ function CategoryManager() {
                           <p className="font-semibold text-sm sm:text-base">{mainCat.name}</p>
                           {mainCat.isLocked && (
                             <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px] gap-1 px-1.5 py-0 h-4">
-                              <Lock className="w-2.5 h-2.5" /> Locked
+                              <Lock className="w-2.5 h-2.5" /> {ui("Locked")}
                             </Badge>
                           )}
                         </div>
@@ -486,10 +489,10 @@ function CategoryManager() {
                         "h-8 text-xs gap-1",
                         mainCat.isLocked ? "bg-amber-600 hover:bg-amber-700 text-white" : "text-muted-foreground hover:text-foreground"
                       )}
-                      title={mainCat.isLocked ? "Unlock Category" : "Lock Category (Staff Only)"}
+                      title={mainCat.isLocked ? ui("Unlock Category") : ui("Lock Category (Staff Only)")}
                     >
                       {mainCat.isLocked ? <Lock className="w-3.5 h-3.5" /> : <LockOpen className="w-3.5 h-3.5" />}
-                      <span className="hidden md:inline">{mainCat.isLocked ? 'Locked' : 'Lock'}</span>
+                      <span className="hidden md:inline">{mainCat.isLocked ? ui("Locked") : ui("Lock")}</span>
                     </Button>
 
                     <Button
@@ -497,10 +500,10 @@ function CategoryManager() {
                       size="sm"
                       onClick={() => setEditingCategory(mainCat)}
                       className="h-8 text-xs gap-1 text-muted-foreground hover:text-foreground"
-                      title="Edit Category"
+                      title={ui("Edit Category")}
                     >
                       <Edit className="w-3.5 h-3.5" />
-                      <span className="hidden md:inline">Edit</span>
+                      <span className="hidden md:inline">{ui("Edit")}</span>
                     </Button>
 
                     <AlertDialog>
@@ -511,18 +514,18 @@ function CategoryManager() {
                       </AlertDialogTrigger>
                       <AlertDialogContent>
                         <AlertDialogHeader>
-                          <AlertDialogTitle>Delete Category</AlertDialogTitle>
+                          <AlertDialogTitle>{ui("Delete Category")}</AlertDialogTitle>
                           <AlertDialogDescription>
-                            Are you sure you want to delete &quot;{mainCat.name}&quot;? This action cannot be undone.
+                            {ui("Are you sure you want to delete \"")}{mainCat.name}{ui("\"? This action cannot be undone.")}
                           </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogCancel>{ui("Cancel")}</AlertDialogCancel>
                           <AlertDialogAction
                             onClick={() => handleDeleteCategory(mainCat.id)}
                             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                           >
-                            Delete
+                            {ui("Delete")}
                           </AlertDialogAction>
                         </AlertDialogFooter>
                       </AlertDialogContent>
@@ -547,12 +550,12 @@ function CategoryManager() {
                                     <p className="font-medium">{subCat.name}</p>
                                     {isDirectlyLocked && (
                                       <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[9px] gap-1 px-1 py-0 h-4">
-                                        <Lock className="w-2.5 h-2.5" /> Locked
+                                        <Lock className="w-2.5 h-2.5" /> {ui("Locked")}
                                       </Badge>
                                     )}
                                     {!isDirectlyLocked && isParentLocked && (
                                       <Badge variant="outline" className="bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30 text-[9px] gap-1 px-1.5 py-0 h-4">
-                                        <Lock className="w-2 h-2 text-amber-500" /> Inherited (Parent Locked)
+                                        <Lock className="w-2 h-2 text-amber-500" /> {ui("Inherited (Parent Locked)")}
                                       </Badge>
                                     )}
                                   </div>
@@ -568,10 +571,10 @@ function CategoryManager() {
                                         "h-7 text-[11px] gap-1 px-2",
                                         isSubLocked ? "bg-amber-600 hover:bg-amber-700 text-white" : "text-muted-foreground hover:text-foreground"
                                       )}
-                                      title={isDirectlyLocked ? "Unlock Subcategory" : isParentLocked ? "Parent category is locked (subcategories are locked by default)" : "Lock Subcategory"}
+                                      title={isDirectlyLocked ? ui("Unlock Subcategory") : isParentLocked ? ui("Parent category is locked (subcategories are locked by default)") : ui("Lock Subcategory")}
                                     >
                                       {isSubLocked ? <Lock className="w-3 h-3" /> : <LockOpen className="w-3 h-3" />}
-                                      <span>{isDirectlyLocked ? 'Locked' : isParentLocked ? 'Parent Locked' : 'Lock'}</span>
+                                      <span>{isDirectlyLocked ? ui("Locked") : isParentLocked ? ui("Parent Locked") : ui("Lock")}</span>
                                     </Button>
 
                                     <Button
@@ -581,7 +584,7 @@ function CategoryManager() {
                                       className="h-7 text-[11px] gap-1 px-2 text-muted-foreground hover:text-foreground"
                                     >
                                       <Edit className="w-3 h-3" />
-                                      <span>Edit</span>
+                                      <span>{ui("Edit")}</span>
                                     </Button>
 
                                     <AlertDialog>
@@ -592,18 +595,18 @@ function CategoryManager() {
                                       </AlertDialogTrigger>
                                       <AlertDialogContent>
                                         <AlertDialogHeader>
-                                          <AlertDialogTitle>Delete Subcategory</AlertDialogTitle>
+                                          <AlertDialogTitle>{ui("Delete Subcategory")}</AlertDialogTitle>
                                           <AlertDialogDescription>
-                                            Are you sure you want to delete subcategory &quot;{subCat.name}&quot;?
+                                            {ui("Are you sure you want to delete subcategory \"")}{subCat.name}&quot;?
                                           </AlertDialogDescription>
                                         </AlertDialogHeader>
                                         <AlertDialogFooter>
-                                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                          <AlertDialogCancel>{ui("Cancel")}</AlertDialogCancel>
                                           <AlertDialogAction
                                             onClick={() => handleDeleteCategory(subCat.id)}
                                             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                                           >
-                                            Delete
+                                            {ui("Delete")}
                                           </AlertDialogAction>
                                         </AlertDialogFooter>
                                       </AlertDialogContent>
@@ -617,7 +620,7 @@ function CategoryManager() {
                       </Table>
                     </div>
                   ) : (
-                    <p className="text-xs text-muted-foreground py-2 text-center">No subcategories defined</p>
+                    <p className="text-xs text-muted-foreground py-2 text-center">{ui("No subcategories defined")}</p>
                   )}
                 </AccordionContent>
               </AccordionItem>
@@ -628,9 +631,9 @@ function CategoryManager() {
         <Dialog open={!!editingCategory} onOpenChange={(open) => !open && setEditingCategory(null)}>
           <DialogContent className="max-w-lg w-[95vw]">
             <DialogHeader>
-              <DialogTitle>Edit Category</DialogTitle>
+              <DialogTitle>{ui("Edit Category")}</DialogTitle>
               <DialogDescription>
-                Update category details, taxonomy nesting, or staff moderation lock.
+                {ui("Update category details, taxonomy nesting, or staff moderation lock.")}
               </DialogDescription>
             </DialogHeader>
             {editingCategory && (
@@ -648,6 +651,7 @@ function CategoryManager() {
 }
 
 function ThreadManager() {
+  const ui = useUiText();
   const firestore = useFirestore();
   const { t } = useTranslation('admin');
   const { toast } = useToast();
@@ -682,7 +686,7 @@ function ThreadManager() {
         description: t('community.toast.thread.deleteSuccessDescription') || 'Thread removed from community.',
       });
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Error', description: error.message });
+      toast({ variant: 'destructive', title: ui("Error"), description: error.message });
     } finally {
       setIsDeleting(false);
     }
@@ -721,8 +725,8 @@ function ThreadManager() {
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Error Deleting Threads',
-        description: error.message || 'Failed to delete all community threads.',
+        title: ui("Error Deleting Threads"),
+        description: error.message || ui("Failed to delete all community threads."),
       });
     } finally {
       setIsDeletingAll(false);
@@ -745,8 +749,8 @@ function ThreadManager() {
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: error.message || 'Failed to update thread lock status.',
+        title: ui("Error"),
+        description: error.message || ui("Failed to update thread lock status."),
       });
     }
   };
@@ -827,7 +831,7 @@ function ThreadManager() {
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-1.5 flex-1 min-w-0">
                         {thread.isLocked && (
-                          <span title="Locked" className="text-amber-500 flex-shrink-0">
+                          <span title={ui("Locked")} className="text-amber-500 flex-shrink-0">
                             <Lock className="w-3 h-3" />
                           </span>
                         )}
@@ -855,13 +859,13 @@ function ThreadManager() {
                           size="icon"
                           onClick={() => handleToggleLock(thread.id, thread.isLocked)}
                           className="h-7 w-7 text-xs"
-                          title={thread.isLocked ? "Unlock Discussion" : "Lock Discussion"}
+                          title={thread.isLocked ? ui("Unlock Discussion") : ui("Lock Discussion")}
                         >
                           {thread.isLocked ? <Lock className="w-3.5 h-3.5 text-amber-500" /> : <LockOpen className="w-3.5 h-3.5 text-muted-foreground" />}
                         </Button>
                         <Button variant="ghost" size="sm" asChild className="h-7 text-xs px-2">
                           <Link href={`/community/${thread.numericId}`} target="_blank">
-                            <Eye className="w-3.5 h-3.5 mr-1" /> View
+                            <Eye className="w-3.5 h-3.5 mr-1" /> {ui("View")}
                           </Link>
                         </Button>
                       </div>
@@ -869,7 +873,7 @@ function ThreadManager() {
                   </div>
                 ))
               ) : (
-                <p className="text-center py-6 text-xs text-muted-foreground">No threads found.</p>
+                <p className="text-center py-6 text-xs text-muted-foreground">{ui("No threads found.")}</p>
               )}
             </div>
 
@@ -878,12 +882,12 @@ function ThreadManager() {
               <Table className="w-full min-w-[650px]">
                 <TableHeader>
                   <TableRow className="text-xs">
-                    <TableHead>Discussion Topic</TableHead>
-                    <TableHead>Author</TableHead>
-                    <TableHead>Category</TableHead>
-                    <TableHead>Comments</TableHead>
-                    <TableHead>Created Date</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead>{ui("Discussion Topic")}</TableHead>
+                    <TableHead>{ui("Author")}</TableHead>
+                    <TableHead>{ui("Category")}</TableHead>
+                    <TableHead>{ui("Comments")}</TableHead>
+                    <TableHead>{ui("Created Date")}</TableHead>
+                    <TableHead className="text-right">{ui("Actions")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody className="text-xs">
@@ -893,7 +897,7 @@ function ThreadManager() {
                         <TableCell className="font-medium max-w-[220px]">
                           <div className="flex items-center gap-1.5">
                             {thread.isLocked && (
-                              <span title="Thread is locked" className="text-amber-500 flex-shrink-0">
+                              <span title={ui("Thread is locked")} className="text-amber-500 flex-shrink-0">
                                 <Lock className="w-3.5 h-3.5" />
                               </span>
                             )}
@@ -926,7 +930,7 @@ function ThreadManager() {
                             <DropdownMenuContent align="end">
                               <DropdownMenuItem asChild>
                                 <Link href={`/community/${thread.numericId}`} target="_blank">
-                                  <Eye className="w-3.5 h-3.5 mr-2" /> View Discussion
+                                  <Eye className="w-3.5 h-3.5 mr-2" /> {ui("View Discussion")}
                                 </Link>
                               </DropdownMenuItem>
                               <DropdownMenuItem onClick={() => handleToggleLock(thread.id, thread.isLocked)} className="cursor-pointer">
@@ -950,24 +954,24 @@ function ThreadManager() {
                                     className="w-full justify-start text-xs font-normal text-destructive hover:text-destructive px-2 py-1.5"
                                     disabled={isDeleting}
                                   >
-                                    <Trash2 className="w-3.5 h-3.5 mr-2" /> Delete Thread
+                                    <Trash2 className="w-3.5 h-3.5 mr-2" /> {ui("Delete Thread")}
                                   </Button>
                                 </AlertDialogTrigger>
                                 <AlertDialogContent className="max-w-md w-[95vw]">
                                   <AlertDialogHeader>
-                                    <AlertDialogTitle>Delete Discussion Thread</AlertDialogTitle>
+                                    <AlertDialogTitle>{ui("Delete Discussion Thread")}</AlertDialogTitle>
                                     <AlertDialogDescription>
-                                      Are you sure you want to delete this thread? This action cannot be undone.
+                                      {ui("Are you sure you want to delete this thread? This action cannot be undone.")}
                                     </AlertDialogDescription>
                                   </AlertDialogHeader>
                                   <AlertDialogFooter>
-                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                    <AlertDialogCancel>{ui("Cancel")}</AlertDialogCancel>
                                     <AlertDialogAction
                                       onClick={() => handleDeleteThread(thread.id)}
                                       disabled={isDeleting}
                                       className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                                     >
-                                      Confirm Delete
+                                      {ui("Confirm Delete")}
                                     </AlertDialogAction>
                                   </AlertDialogFooter>
                                 </AlertDialogContent>
@@ -980,7 +984,7 @@ function ThreadManager() {
                   ) : (
                     <TableRow>
                       <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">
-                        No community discussions found.
+                        {ui("No community discussions found.")}
                       </TableCell>
                     </TableRow>
                   )}

@@ -1,0 +1,214 @@
+# EngineerMate — page and function map
+
+Open this file as Markdown with Mermaid support. Each block below is a separate
+diagram. The route names also work as a plain-text index. In the first diagram,
+arrows show navigation. In the other diagrams, labels describe calls, reads,
+writes and redirects. A cylinder represents stored data.
+
+## 1. Navigation
+
+```mermaid
+flowchart TD
+  shell["AppLayout · Navbar · footer"] --> home["/"]
+  shell --> auth["/login ↔ /register"]
+  auth -->|success| home
+  shell --> profile["/profile"]
+  profile --> public["/community/user/[userId]"]
+  profile --> thread["/community/[numericId]"]
+  home --> electrical["/electrical"]
+  home --> maintenance["/maintenance"]
+  home --> plus["/mateplus"]
+  home --> work["/workbench"]
+  home -->|Find a tool| search["QuickSearch · Ctrl/Cmd K"]
+  search --> work
+  search --> tools["Individual tool pages · see §2"]
+  home -->|quick access| tools
+  electrical --> tools
+  maintenance --> tools
+  plus --> tools
+  plus --> plans["/subscription"]
+  plans --> plus
+  home --> equipment["/equipment"]
+  maintenance --> equipment
+  home --> ops["/operations"]
+  equipment <-->|asset ID in URL fragment| ops
+  ops -->|OEE| work
+  home --> library["/reference"]
+  home --> forum["/community"]
+  forum --> thread
+  thread --> public
+  shell --> faq["/faq"]
+  faq --> forum
+  faq --> plans
+  shell --> support["/contact"]
+  support --> faq
+  support --> forum
+  support --> cookies["/cookie-policy"]
+  shell --> cookies
+  shell --> privacy["/privacy"]
+  shell --> terms["/terms"]
+  shell -->|admin| admin["/admin · see §6"]
+  shell -->|moderator| mod["/moderator · see §4"]
+  old["/calculators"] -->|redirect| work
+  oldContact["/contact-us"] -->|same page| support
+  oldCookie["/cookies"] -->|same page| cookies
+  oldAdmin["/admin/dashboard"] -->|redirect| admin
+```
+
+`src/app/layout.tsx` mounts `FirebaseClientProvider` and `AppLayout`.
+`src/components/app-layout.tsx` connects the language and tool providers,
+session tracking, banners, navigation, search and `ToolGate`. Routes are
+relative to `src/app`; a folder with `page.tsx` renders a page, while
+`route.ts` handles HTTP requests. Brackets indicate dynamic URL segments.
+
+## 2. Calculators, search and access
+
+```mermaid
+flowchart LR
+  manager["/admin/tools/calculators"] -->|changesFor · planChanges · hasConflict| settings[("calculator_settings")]
+  manager <-->|exportSettings · restoreChanges| backup["JSON backup"]
+  settings -->|snapshot| provider["ToolAvailabilityProvider"]
+  catalog["app-data.ts + tool-catalog.ts"] --> managed["managedTools"]
+  solvers["engineering/tools.ts · solvers"] --> managed
+  managed --> manager
+  managed --> listings["/subscription · /mateplus"]
+  provider -->|enabled · planFor| listings
+  provider -->|available · planForUrl| gate["ToolGate"]
+  gate -->|disabled or unavailable| status["ToolStatus"]
+  gate -->|Mate+| guard["PremiumFeatureGuard · useUserRole"]
+  guard -->|upgrade| plans["/subscription"]
+  guard -->|eligible| page["Tool page"]
+  gate -->|free| page
+  page --> help["ToolHelpBanner · tools.toolHelp.tools"]
+  solvers --> work["/workbench#solverId"]
+  provider -->|per-solver access| work
+  work -->|solve| results["Results · copy · share · print"]
+  work <-->|favorites and history| local[("Browser localStorage")]
+```
+
+Tool pages by subject. The actual Free/Mate+ lists depend on administrator
+settings. Multiple reliability cards open the same solver.
+
+| Subject | Routes |
+| --- | --- |
+| Power and wiring | `/tools/ohms-law`, `/tools/cable-sizing`, `/tools/three-phase-power`, `/tools/motor-current`, `/tools/power-factor`, `/tools/electrical-fault-analyzer` |
+| Electronics and units | `/tools/smd-code-calculator`, `/tools/pcb-trace-width`, `/tools/resistor-color-code`, `/tools/series-parallel-calculator`, `/tools/unit-converter` |
+| Controls | `/tools/analog-signal-scaling`, `/tools/modbus-calculator`, `/tools/plc-io`, `/tools/plc-timer-converter`, `/tools/plc-modbus-diagnostics` |
+| Drives and mechanics | `/tools/bearing-life`, `/tools/belt-length-calculator`, `/tools/belt-pulley-speed`, `/tools/motor-rpm`, `/tools/torque-converter`, `/tools/thermal-expansion`, `/tools/shaft-alignment` |
+| Fluids | `/tools/pump-flow`, `/tools/hydraulic-simulator`, `/tools/pump-system-optimizer` |
+| Diagnostics | `/tools/reliability-mtbf-mttr`, `/tools/vibration-analysis`, `/tools/ai-copilot`, `/tools/machine-health-score`, `/tools/sensor-anomaly-detector`, `/predictive-maintenance` |
+| Field work | `/tools/part-recognizer`, `/tools/barcode-scanner`, `/tools/ai-maintenance-report`, `/tools/maintenance-sop-builder`, `/tools/spare-parts-optimizer` |
+
+## 3. Equipment and engineering services
+
+```mermaid
+flowchart LR
+  equipment["/equipment"] <-->|equipment records| assets[("users/uid/equipment")]
+  equipment -->|nameplate photo| api["POST /api/engineering"]
+  ops["/operations"] -->|analysis request| api
+  api --> auth["requestUser · consumeQuota"] --> model["Genkit · ai.generate"]
+  assets --> ops
+  ops <-->|useRecords · addDoc · runTransaction| logs[("users/uid: workOrders, parts, measurements")]
+  scanner["/tools/barcode-scanner"] -->|BarcodeScanner · match equipment or SKU| ops
+  predict["/predictive-maintenance"] --> predictions["predictFailuresFromData · suggestFailureModes"]
+  photo["/tools/part-recognizer"] --> recognition["recognizePart"]
+  predictions --> flows["src/ai/flows"]
+  recognition --> flows
+```
+
+## 4. Community, moderation and uploads
+
+```mermaid
+flowchart TD
+  community["/community · NewThreadForm"] --> threads[("community_threads")]
+  threads -->|query numericId| thread["/community/[numericId]"]
+  thread <-->|replies| comments[("community_threads/id/comments")]
+  thread -->|ReportDialog| reports[("reports")]
+  mod["/moderator"] --> review["/moderator/reports"]
+  reports --> review
+  mod --> warnings["/moderator/warnings"]
+  warnings --> records[("users/uid/warnings")]
+  admin["/admin/community"] --> threads
+  admin --> categories[("thread_categories")] --> community
+  community --> upload["uploadFileViaApi"]
+  thread --> upload
+  upload --> files["POST /api/upload"]
+  files -->|uploadToMega| mega["MEGA Cloud Drive"]
+  files -->|link and metadata| uploads[("user_uploads")] --> profile["/profile"]
+  upload -->|reference contribution| ref["POST /api/reference"]
+  library["/reference"] --> upload
+  ref -->|saveReference| queue[("reference_contributions + private files")]
+  queue --> content["/admin/content"]
+  content --> reviewFile["/api/reference/[file]"]
+  reviewFile -->|GET preview · DELETE remove| queue
+  reviewFile -->|POST approve| published[("reference_sections/id/articles + published files")]
+  published --> library
+  library -->|downloadReference| get["GET /library/reference/[file]"]
+  library --> requests[("information_requests")] --> inbox["/admin/requests"]
+```
+
+`src/lib/upload-file.ts` selects the endpoint. Community attachments use
+`src/lib/mega.ts`. Library documents use `src/lib/reference-storage.ts`
+with separate review and public storage on disk or in Firestore.
+
+## 5. Checkout and subscription expiry
+
+```mermaid
+flowchart TD
+  plans["/subscription"] --> config["GET /api/paypal/config"]
+  plans -->|checkoutPost| create["POST /api/paypal/create-order"]
+  create -->|createPayPalOrderOnServer| paypal["PayPal"]
+  create --> orders[("checkout: user, currency, expected cents")]
+  plans -->|on approval| capture["POST /api/paypal/capture-order"]
+  paypal --> webhook["POST /api/paypal/webhook"]
+  webhook -->|verified event| settle["checkout.ts · settle"]
+  capture --> settle
+  orders --> settle
+  settle <-->|getPayPalOrderOnServer · capturePayPalOrderOnServer| paypal
+  settle -->|validated completed capture| activate["activateUserMatePlus"]
+  activate --> payments[("payments · decimal amount")] --> ledger["/admin/payments"]
+  activate --> users[("users + public_profiles")]
+  activate --> subs[("subscriptions")]
+  users --> access["useUserRole · Mate+ access"]
+  scheduled["Scheduled job"] -->|authenticated GET| expire["/api/cron/check-subscriptions"]
+  manual["/admin/subscriptions · /admin/tools"] -->|admin POST| expire
+  expire -->|run · processPages| users
+  expire -->|expire active records| subs
+```
+
+## 6. Administration, settings and language
+
+```mermaid
+flowchart TD
+  shell["AdminLayout · AdminShell"] --> overview["/admin · Dashboard"]
+  shell --> people["/admin/users"]
+  people -->|role change| sync["POST /api/admin/sync-role"]
+  sync --> identities[("Firebase Auth claims + public_profiles")]
+  recovery["POST /api/admin/restore-access"] -->|trusted account recovery| identities
+  shell --> other["Community, content, requests · §4"]
+  shell --> finance["Payments, subscriptions · §5"]
+  shell --> tools["/admin/tools"]
+  tools --> manager["/admin/tools/calculators · §2"]
+  tools --> settings["/admin/settings"]
+  shell --> settings
+  settings -->|private configuration| private[("app_settings/general")]
+  settings -->|public fields only| public[("public_settings/general")]
+  settings --> tests["POST /api/admin/test-smtp · /api/admin/test-paypal"]
+  settings --> connection["POST /api/admin/test-mega"] --> session[("private_integrations/mega")]
+  public --> banners["SiteBanners · Navbar"]
+  public -->|readContactChannels| card["ContactChannelsCard"]
+  settings -->|live preview| card
+  contact["/contact"] --> card
+  contact -->|submit| messages[("contact_submissions")]
+  messages --> inbox["/admin/contact"]
+  inbox -->|reply| mail["POST /api/admin/send-email"] --> smtp["SMTP"]
+  prefs[("localStorage + users/uid.language")] --> lang["LanguageProvider"]
+  lang --> ui["useTranslation · useUiText"]
+  locales["src/locales/language/*.json"] --> ui
+  ui --> pages["Pages, components and default contact text"]
+```
+
+The public support address controls a `mailto:` link. The contact form writes
+to the inbox independently. Custom contact text is shared across languages;
+clearing it restores the visitor's localized default. Run `npm run test:i18n`
+after changing translation files or adding labels.

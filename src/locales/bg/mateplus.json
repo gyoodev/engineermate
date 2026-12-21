@@ -1,5 +1,5 @@
 {
-    "title": "Mate+ Премиум Инженерни Инструменти",
+    "title": "Mate+ Premium инженерни инструменти",
     "description": "Пълен професионален пакет от 12 симулатора, AI диагностични модули и физически калкулатори по ISO/IEC стандарти.",
     "notSubscribedTitle": "Това е Mate+ премиум функция",
     "notSubscribedDescription": "Този инструмент е ексклузивен за абонати на Mate+. Вашият текущ план не включва достъп.",
@@ -15,7 +15,8 @@
         "ai": "AI Диагностика",
         "electrical": "Електротехника",
         "mechanical": "Механика",
-        "fluid": "Хидравлика и флуиди"
+        "fluid": "Хидравлика и флуиди",
+        "workbench": "Работен плот"
     },
     "tools": {
         "mttr-calculator": {
@@ -47,39 +48,39 @@
             "description": "Качване на снимки на детайли за автоматична класификация на спецификации и материали.",
             "toast": {
                 "noImage": {
-                    "title": "Image required",
-                    "description": "Upload an image first."
+                    "title": "Изисква се изображение",
+                    "description": "Първо качи снимка."
                 },
                 "error": {
-                    "title": "Recognition failed",
-                    "description": "Could not recognize this part."
+                    "title": "Неуспешно признаване",
+                    "description": "Тази част не може да се разпознае."
                 }
             },
             "premiumFeature": {
-                "title": "Mate+ feature",
-                "description": "Upgrade to use part recognition.",
-                "upgradeButton": "Upgrade to Mate+"
+                "title": "Функция за Мате+",
+                "description": "Подобрява се, за да се използва част признаване.",
+                "upgradeButton": "Надградете до Mate+"
             },
             "input": {
-                "imageLabel": "Part image",
-                "uploadInstruction": "Upload a clear image",
-                "descriptionLabel": "Additional description",
-                "descriptionPlaceholder": "Describe the part or symptoms",
-                "recognizingButton": "Recognizing...",
-                "recognizeButton": "Recognize part"
+                "imageLabel": "Част от изображението",
+                "uploadInstruction": "Качване на ясно изображение",
+                "descriptionLabel": "Допълнително описание",
+                "descriptionPlaceholder": "Опишете частта или симптомите",
+                "recognizingButton": "Разпознавам...",
+                "recognizeButton": "Разпознаване на част"
             },
             "results": {
-                "title": "Recognition results",
-                "loading": "Analyzing image...",
-                "errorTitle": "No result",
-                "partName": "Part name",
-                "materials": "Materials",
-                "description": "Description",
-                "manufacturerUrl": "Manufacturer website",
-                "visitManufacturer": "Visit manufacturer",
-                "productUrl": "Product page",
-                "viewProductPage": "View product page",
-                "noResults": "No results found"
+                "title": "Резултати от признаването",
+                "loading": "Анализиране на изображението...",
+                "errorTitle": "Няма резултат",
+                "partName": "Наименование на частта",
+                "materials": "Материали",
+                "description": "Описание",
+                "manufacturerUrl": "Уебсайт на производителя",
+                "visitManufacturer": "Посещение производител",
+                "productUrl": "Продуктова страница",
+                "viewProductPage": "Преглед на продуктовата страница",
+                "noResults": "Не са установени резултати"
             }
         },
         "vibration-analysis": {
@@ -119,12 +120,64 @@
             "description": "Оценка на цялостната ефективност на машините чрез наличност, производителност и качество."
         },
         "ai-copilot": {
-            "title": "AI engineering copilot",
-            "description": "Get engineering assistance and diagnostic guidance."
+            "title": "Ал-Инженерен втори пилот",
+            "description": "Вземи инженерна помощ и диагностично ръководство."
         },
         "hydraulic-simulator": {
-            "title": "Hydraulic simulator",
-            "description": "Model hydraulic system performance."
+            "title": "Хидравличен симулатор",
+            "description": "Модел на хидравлична система."
+        },
+        "harmonic-distortion": {
+            "title": "IEEE 519 Общо хармонично изкривяване (THD)",
+            "description": "Изравнява се напрежението и токовото хармонично изкривяване (THD-V/THD-I) от индивидуални хармонични спектри."
+        },
+        "cable-thermal-derating": {
+            "title": "IEC 60364 Матрица за термично намаляване на кабели",
+            "description": "Симулиране на усилване на кабела въз основа на околната топлина, облицовка на състезателната пътека и термална устойчивост на почвата."
+        },
+        "belt-pulley-speed": {
+            "title": "Скорост на предаване на пуловера и колана",
+            "description": "Решаване на RPM, разстояние от центъра до центъра, скорост на наклона и коефициент на умножение на въртящия момент."
+        },
+        "pump-flow": {
+            "title": "Центробежни помпи Операционни криви",
+            "description": "Анализирайте кривите на ефективността на помпата, хидравлична мощност (kW/HP) и обща динамична глава (TDH)."
+        },
+        "thermal-expansion": {
+            "title": "Термолинеен удължение и клирънс",
+            "description": "Изчислете изискванията за растежа на шахтата и разширението на цикъла на различните индустриални температурни наклони."
+        },
+        "ai-maintenance-report": {
+            "title": "AI доклад за поддръжка генератор",
+            "description": "Създаване на професионални доклади за поддръжка от полеви симптоми, измервания и оборудване снимки."
+        },
+        "machine-health-score": {
+            "title": "Машинно здраве резултат Dashboard",
+            "description": "Комбинирайте вибрациите, температурата, времето за бягане и историята на неуспехите в прозрачен здравен резултат на актив."
+        },
+        "sensor-anomaly-detector": {
+            "title": "Детектор за сензорни тенденции и аномалии",
+            "description": "Качване на CSV телеметрия на повърхностни шипове, тенденции и необичайни сензорни отчитания."
+        },
+        "spare-parts-optimizer": {
+            "title": "Оптимизация на резервни части",
+            "description": "Изчислете запасите за безопасност, точките за пренареждане, буферите за критичност и стойността на инвентара."
+        },
+        "plc-modbus-diagnostics": {
+            "title": "PLC / Modbus диагностичен асистент",
+            "description": "Анализирайте кодовете за алармата, регистрирайте снимки и I/O състояния с направлявана поредица за отстраняване на неизправности."
+        },
+        "electrical-fault-analyzer": {
+            "title": "Електрическа неизправност и късо-кръгов анализатор",
+            "description": "Очаква се да има трифазен потенциален ток на повредата и прекъсващ прекъсвач."
+        },
+        "pump-system-optimizer": {
+            "title": "Помпа система за завоя оптимизатор",
+            "description": "Сравняване на търсенето на главата на системата с главата на помпата и да се оцени работната точка."
+        },
+        "maintenance-sop-builder": {
+            "title": "Дигитален конструктор на SOP за поддръжка",
+            "description": "Създаване на структурирани процедури за поддръжка с контрол на безопасността, стъпки и готов за печат износ."
         }
     },
     "premiumFeature": {

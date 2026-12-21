@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Loader2, MoreHorizontal, PlusCircle, ExternalLink, FileWarning, Trash2, ShieldCheck } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogClose } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -108,6 +108,7 @@ function AddWarningForm({ targetUser, onFormSubmit }: { targetUser: any, onFormS
 
 
 function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (open: boolean) => void }) {
+  const ui = useUiText();
     const firestore = useFirestore();
     const { t } = useTranslation('moderator');
     const [showAddWarning, setShowAddWarning] = useState(false);
@@ -130,7 +131,7 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
             await updateDoc(doc(firestore, `users/${user.id}/warnings`, warningId), { status: 'forgiven' });
             toast({ title: t('warnings.toast.forgiveSuccessTitle'), description: t('warnings.toast.forgiveSuccessDescription') });
         } catch (error: any) {
-            toast({ variant: 'destructive', title: "Error", description: error.message });
+            toast({ variant: 'destructive', title: ui("Error"), description: error.message });
         }
     };
 
@@ -140,7 +141,7 @@ function UserWarningsDialog({ user, onOpenChange }: { user: any, onOpenChange: (
             await deleteDoc(doc(firestore, `users/${user.id}/warnings`, warningId));
             toast({ title: t('warnings.toast.removeSuccessTitle'), description: t('warnings.toast.removeSuccessDescription') });
         } catch (error: any) {
-            toast({ variant: 'destructive', title: "Error", description: error.message });
+            toast({ variant: 'destructive', title: ui("Error"), description: error.message });
         }
     };
 

@@ -15,7 +15,8 @@
         "ai": "AI Diagnostics",
         "electrical": "Electrical",
         "mechanical": "Mechanical",
-        "fluid": "Fluid & Hydraulics"
+        "fluid": "Fluid & Hydraulics",
+        "workbench": "Workbench"
     },
     "tools": {
         "mttr-calculator": {
@@ -125,6 +126,58 @@
         "hydraulic-simulator": {
             "title": "Hydraulic simulator",
             "description": "Model hydraulic system performance."
+        },
+        "harmonic-distortion": {
+            "title": "IEEE 519 Total Harmonic Distortion (THD)",
+            "description": "Compute voltage and current harmonic distortion (THD-V / THD-I) from individual harmonic spectra."
+        },
+        "cable-thermal-derating": {
+            "title": "IEC 60364 Thermal Derating Matrix",
+            "description": "Simulate cable ampacity derating based on ambient heat, raceway bundling, and soil thermal resistivity."
+        },
+        "belt-pulley-speed": {
+            "title": "Pulley & Belt Transmission Speed",
+            "description": "Solve driven RPM, center-to-center distance, pitch line velocity, and torque multiplication ratio."
+        },
+        "pump-flow": {
+            "title": "Centrifugal Pump Operating Curves",
+            "description": "Analyze pump performance curves, hydraulic power output (kW/HP), and total dynamic head (TDH)."
+        },
+        "thermal-expansion": {
+            "title": "Thermal Linear Elongation & Clearance",
+            "description": "Calculate shaft growth and expansion loop requirements across varying industrial temperature gradients."
+        },
+        "ai-maintenance-report": {
+            "title": "AI Maintenance Report Generator",
+            "description": "Create professional maintenance reports from field symptoms, measurements and equipment photos."
+        },
+        "machine-health-score": {
+            "title": "Machine Health Score Dashboard",
+            "description": "Combine vibration, temperature, runtime and failure history into a transparent asset health score."
+        },
+        "sensor-anomaly-detector": {
+            "title": "Sensor Trend & Anomaly Detector",
+            "description": "Upload CSV telemetry to surface spikes, trends and abnormal sensor readings."
+        },
+        "spare-parts-optimizer": {
+            "title": "Spare Parts Optimization Tool",
+            "description": "Calculate safety stock, reorder points, criticality buffers and inventory value."
+        },
+        "plc-modbus-diagnostics": {
+            "title": "PLC / Modbus Diagnostic Assistant",
+            "description": "Analyze alarm codes, register snapshots and I/O states with a guided troubleshooting sequence."
+        },
+        "electrical-fault-analyzer": {
+            "title": "Electrical Fault & Short-Circuit Analyzer",
+            "description": "Estimate three-phase prospective fault current and check breaker interrupting capacity."
+        },
+        "pump-system-optimizer": {
+            "title": "Pump System Curve Optimizer",
+            "description": "Compare system head demand with pump head and estimate the operating point."
+        },
+        "maintenance-sop-builder": {
+            "title": "Digital Maintenance SOP Builder",
+            "description": "Create structured maintenance procedures with safety controls, steps and print-ready export."
         }
     },
     "premiumFeature": {

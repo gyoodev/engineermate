@@ -11,7 +11,7 @@
     "activeSession": "Session Active",
     "editProfile": "Modifier le Profil",
     "signOut": "Déconnexion",
-    "discussions": "Discussions",
+    "discussions": "Débat",
     "discussionsDesc": "Sujets lancés dans la Communauté",
     "solvedQA": "Questions Résolues",
     "solvedQADesc": "Réponses vérifiées par des pairs",
@@ -109,20 +109,22 @@
         "status": "Statut",
         "date": "Date"
     },
-    "createAccount": "Create account",
-    "achievementsTitle": "Community badges and achievements",
-    "achievementsDesc": "Automatically awarded for technical contributions.",
-    "fullName": "Full name",
-    "workplacePlaceholder": "Enter your workplace",
-    "jobTypePlaceholder": "Enter your job title",
-    "areaOfExpertisePlaceholder": "Enter your expertise",
-    "countryPlaceholder": "Select your country",
-    "countrySearchPlaceholder": "Search countries",
-    "countryNoResult": "No country found",
+    "createAccount": "Créer un compte",
+    "achievementsTitle": "Bestiaux et réalisations communautaires",
+    "achievementsDesc": "Octroi automatique de contributions techniques.",
+    "fullName": "Nom complet",
+    "workplacePlaceholder": "Entrez dans votre lieu de travail",
+    "jobTypePlaceholder": "Entrez votre titre de travail",
+    "areaOfExpertisePlaceholder": "Entrez votre expertise",
+    "countryPlaceholder": "Sélectionnez votre pays",
+    "countrySearchPlaceholder": "Pays de recherche",
+    "countryNoResult": "Aucun pays trouvé",
     "uploads": {
-        "title": "Uploaded files",
-        "description": "Files uploaded by this account. New attachments are hosted on MEGA.",
-        "open": "Preview / Download",
-        "empty": "No files uploaded yet."
-    }
+        "title": "Fichiers téléchargés",
+        "description": "Les fichiers téléchargés par ce compte. De nouvelles pièces jointes sont hébergées sur MEGA.",
+        "open": "Aperçu / Téléchargement",
+        "empty": "Aucun fichier téléchargé."
+    },
+    "moderator": "Modérateur",
+    "admin": "Administrateur"
 }

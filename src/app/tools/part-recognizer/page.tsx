@@ -6,7 +6,7 @@ import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from '@/components/ui/button';
 import { Eye, Crown, Loader2, Upload, AlertTriangle, Image as ImageIcon, ExternalLink } from 'lucide-react';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { useUser } from '@/firebase';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
@@ -17,6 +17,7 @@ import { recognizePart, RecognizePartOutput } from '@/ai/flows/recognize-part-fl
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 export default function PartRecognizerPage() {
+  const ui = useUiText();
   const { t } = useTranslation('mateplus');
   const { toast } = useToast();
   const [recognizing, setRecognizing] = useState(false);
@@ -60,7 +61,7 @@ export default function PartRecognizerPage() {
       const response = await recognizePart({ photoDataUri: uploadedImage, description }, await user?.getIdToken());
       setResult(response);
     } catch (e: any) {
-      setError(e.message || 'An unknown error occurred during recognition.');
+      setError(e.message || ui("An unknown error occurred during recognition."));
       toast({
         variant: 'destructive',
         title: t('tools.part-recognizer.toast.error.title'),
@@ -109,7 +110,7 @@ export default function PartRecognizerPage() {
                   onClick={() => fileInputRef.current?.click()}
                 >
                   {uploadedImage ? (
-                    <img src={uploadedImage} alt="Uploaded part" className="max-h-full max-w-full object-contain rounded-md" />
+                    <img src={uploadedImage} alt={ui("Uploaded part")} className="max-h-full max-w-full object-contain rounded-md" />
                   ) : (
                     <div className="text-center">
                       <ImageIcon className="mx-auto h-12 w-12 text-muted-foreground" />

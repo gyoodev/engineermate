@@ -243,558 +243,641 @@
         "tipsTitle": "نصائح هندسية وميدانية:",
         "tools": {
             "ohmsLaw": {
-                "title": "How Ohm's Law Calculator Works",
-                "badge": "DC Circuits & Power",
+                "title": "كيف تعمل حاسبة قانون أوم",
+                "badge": "دوائر التيار المستمر والقدرة",
                 "standards": [
                     "Ohm's Law",
                     "Joule's Law"
                 ],
-                "howItWorks": "Ohm's Law defines the fundamental linear relationship between Voltage (V), Current (I), and Resistance (R): V = I × R. Combined with Joule's Law of electrical power (P = V × I), providing any two known parameters completely resolves all circuit characteristics.",
+                "howItWorks": "يربط قانون أوم الجهد والتيار والمقاومة. ومع معادلة القدرة تكفي قيمتان معلومتان لحساب الباقي. V = I × R; P = V × I.",
                 "howToUse": [
-                    "Select the parameter you wish to solve for (Voltage, Current, Resistance, or Power).",
-                    "Enter the two known operating values in the displayed fields.",
-                    "Click Calculate to derive the exact result with proper electrical engineering units."
+                    "(اختار البارامترات التي ترغب في حلها (الملفات، التيار، المقاومة، السلطة",
+                    "أدخلي قيمتي التشغيل المعروفة في الحقول المُعرضة",
+                    "قم بالحسابات لتحصل على النتيجة بالضبط مع وحدات الهندسة الكهربائية المناسبة"
                 ],
-                "formula": "V = I × R  |  P = V × I  |  P = I² × R  |  P = V² / R",
                 "tips": [
-                    "Ensure inputs use standard base units (Volts, Amps, Ohms, Watts).",
-                    "For complex AC inductive or capacitive loads, account for power factor and impedance (Z)."
-                ]
+                    "ضمان استخدام المدخلات لوحدات القاعدة الموحدة (المجلدات، أمبس، أوموس، ووات).",
+                    "وبالنسبة للحمولات المعقّدة من مركبات AC، أو التي تُحمّل أُسرة، فإنّها تُمثّل عامل القوة والعجز (Z)."
+                ],
+                "formula": "V = I × R  |  P = V × I  |  P = I² × R  |  P = V² / R"
             },
             "threePhasePower": {
-                "title": "How 3-Phase Power Calculator Works",
-                "badge": "3-Phase AC Power Triangle",
+                "title": "كيف تعمل حاسبة القدرة ثلاثية الطور",
+                "badge": "مثلث قدرة التيار المتردد ثلاثي الطور",
                 "standards": [
                     "IEC 60038",
                     "IEEE 1459"
                 ],
-                "howItWorks": "In a balanced 3-phase AC system, power is transferred through three AC waveforms displaced by 120°. The Power Triangle links Real Active Power (kW, usable mechanical work), Reactive Power (kVAR, magnetizing flux for inductive loads), and Total Apparent Power (kVA, required generation/cable capacity).",
+                "howItWorks": "وفي نظام متوازن لمركبات الكربون المكلورة من ثلاث مراحل، تنقل الطاقة من خلال ثلاث موجات من مركبات الكربون المشبع بالفلور مشردة بـ 120 درجة، وتربط مثلث السلطة بقوة النشاط (كوا، العمل الميكانيكي الصالح للاستخدام)، والقوى التفاعلية (كفار، التدفق المغنطيسي للحمولات الخصبة)، والقوى المتوافرة (كوفا، الجيل اللازم/القدرة).",
                 "howToUse": [
-                    "Enter the Line-to-Line RMS Voltage (V_LL, e.g., 400V or 480V).",
-                    "Input the measured Line Current (A) per phase.",
-                    "Set the load Power Factor (cos φ, typically 0.80 to 0.95 for AC induction motors).",
-                    "Click Calculate to derive Active Power (kW), Apparent Power (kVA), and Reactive Power (kVAR)."
+                    "أدخل جهد الخط الفعال بين الأطوار (V_LL، مثل 400V أو 480V).",
+                    "(أ) أن يُدخل الخط المقاس (ألف) في كل مرحلة.",
+                    "(أ) أن تضع مفاعل الطاقة (كوس، 0.80 إلى 0.95 في العادة لسيارات الاختطاف التابعة لشركة AC).",
+                    "اضغط احسب لاشتقاق القدرة الفعالة (kW) والقدرة الظاهرية (kVA) والقدرة التفاعلية (kVAR)."
                 ],
-                "formula": "P (kW) = (√3 × V_LL × I × cos φ) / 1000  |  S (kVA) = (√3 × V_LL × I) / 1000  |  Q (kVAR) = √(S² - P²)",
                 "tips": [
-                    "Always input Line-to-Line voltage (V_LL), not phase-to-neutral (V_LN = V_LL / √3).",
-                    "Low power factor increases conductor heating (I²R loss) without producing extra mechanical output."
-                ]
+                    "دائماً ما يُدخل الفولط من خط إلى آخر (V_L)، وليس من حيث المحايد (V_N = V_L / √/3).",
+                    "ويزيد عامل الطاقة المنخفض من تدفئة الموصلات (فقدان الجهاز الميكانيكي) دون إنتاج ناتج آلي إضافي."
+                ],
+                "formula": "P (kW) = (√3 × V_LL × I × cos φ) / 1000  |  S (kVA) = (√3 × V_LL × I) / 1000  |  Q (kVAR) = √(S² - P²)"
             },
             "cableSizing": {
-                "title": "How Cable Sizing Calculator Works",
-                "badge": "NEC & IEC Sizing",
+                "title": "كيف تعمل حاسبة تحجيم الكابلات",
+                "badge": "تحجيم NEC وIEC",
                 "standards": [
                     "NEC Table 8",
                     "IEC 60364-5-52"
                 ],
-                "howItWorks": "Conductor resistance causes voltage drop along circuit length, generating heat and lowering operating voltage at the equipment terminals. This calculator solves for the minimum conductor gauge (AWG) that restricts voltage loss within code-compliant percentages.",
+                "howItWorks": "وتتسبب مقاومة السلوك في انخفاض حجم الفولط على طول الدائرة، مما يولد حرارة وانخفاضا في حجم التشغيل في محطات المعدات، ويحل هذا الحاسب مقياس الحد الأدنى لسلوك الوصل الذي يقيد فقدان الفولط في حدود النسب المئوية الممتثلة للمدونة.",
                 "howToUse": [
-                    "Select phase configuration (Single-Phase 1Φ or Three-Phase 3Φ).",
-                    "Enter nominal Voltage (V) and full-load Current (A).",
-                    "Enter one-way run Distance (feet) from the panel to the equipment.",
-                    "Specify the maximum permissible Voltage Drop percentage (e.g. 3%).",
-                    "Click Calculate to get the minimum required AWG wire gauge."
+                    "اختر تكوين الأطوار (أحادي الطور 1Φ أو ثلاثي الطور 3Φ).",
+                    "أدخل الجهد الاسمي (V) وتيار الحمل الكامل (A).",
+                    "أدخلوا في اتجاه واحد من المشغلات من اللوحة إلى المعدات",
+                    "تحديد النسبة القصوى المسموح بها للهبوط (مثل 3 في المائة).",
+                    "قم بالحساب للحصول على الحد الأدنى المطلوب من جهاز التتبع"
                 ],
-                "formula": "1Φ: V_drop = 2 × I × R × L  |  3Φ: V_drop = √3 × I × R × L  |  % Drop = (V_drop / V_nominal) × 100",
                 "tips": [
-                    "NEC recommends a maximum 3% voltage drop on branch circuits and 5% total (feeder + branch).",
-                    "Long runs (>100 ft) often require conductor upsizing beyond thermal ampacity to avoid motor under-voltage trips."
-                ]
+                    "وتوصي اللجنة الوطنية بأن يخفض مستوى الفول بنسبة 3 في المائة على دوائر الفرع و5 في المائة على الأكثر (الإطعام + الفرع).",
+                    "وكثيرا ما يتطلب طول فترات التشغيل (100 قدما) زيادة في السلوك إلى ما يتجاوز سرعة الحرارة لتجنب الرحلات دون المحركات."
+                ],
+                "formula": "1Φ: V_drop = 2 × I × R × L  |  3Φ: V_drop = √3 × I × R × L  |  % Drop = (V_drop / V_nominal) × 100"
             },
             "motorCurrent": {
-                "title": "How Motor Full-Load Current Calculator Works",
-                "badge": "Full-Load Amperage (FLA)",
+                "title": "كيف تعمل حاسبة تيار الحمل الكامل للمحرك",
+                "badge": "تيار الحمل الكامل (FLA)",
                 "standards": [
                     "NEMA MG-1",
                     "IEC 60034-1"
                 ],
-                "howItWorks": "AC electric motors convert electrical energy into mechanical shaft power with intrinsic copper, iron, and windage losses. Full-Load Amperage (FLA) is the current drawn at 100% rated shaft load, incorporating motor efficiency (η) and power factor (cos φ).",
+                "howItWorks": "وتحوّل محركات الكهرباء التابعة للشركة الطاقة الكهربائية إلى طاقة متحركة ذات نحاس متين والحديد وخسائر في الهواء، أما الأمبيراج الكامل فهو الذي يُسحب حالياً بنسبة 100 في المائة من الحمولة المتحركة المُعدّلة، ويضمّن كفاءة السيارات (الطاقة الكهربائية) وعامل الطاقة (الكوسكوم).",
                 "howToUse": [
-                    "Enter rated mechanical output Power and choose units (HP or kW, where 1 HP = 746 W).",
-                    "Select phase type (1Φ or 3Φ) and line Voltage (V).",
-                    "Input nameplate Efficiency % (e.g. 88–95% for IE2/IE3/IE4 induction motors).",
-                    "Input nameplate Power Factor (cos φ, typically 0.80–0.88).",
-                    "Click Calculate to derive the full-load operating current (A)."
+                    "Enter ratedميكانيكي output Power and choose units (HP or kW, where 1 HP = 746 W).",
+                    "اختر نوع الطور (1Φ أو 3Φ) وجهد الخط (V).",
+                    "أدخل نسبة الكفاءة من لوحة البيانات (مثل 88–95% لمحركات الحث IE2/IE3/IE4).",
+                    "أدخل معامل القدرة من لوحة البيانات (cos φ، عادةً 0.80–0.88).",
+                    "(ج) حساب دقيق لاستخلاص التيار التشغيلي الكامل (ألف)."
                 ],
-                "formula": "1Φ: I = P_watts / (V × η × cos φ)  |  3Φ: I = P_watts / (√3 × V × η × cos φ)",
                 "tips": [
-                    "Motor locked rotor inrush current (LRA) is typically 6× to 8× the steady-state FLA.",
-                    "Size thermal overload protection (OLR) and branch circuit conductors according to calculated FLA."
-                ]
+                    "عادةً ما يساوي تيار بدء المحرك ذي العضو الدوار المقفل (LRA) من 6 إلى 8 أضعاف تيار الحمل الكامل المستقر (FLA).",
+                    "حجم الحماية من الحمل الزائد الحراري (OLR) وموصلات الدائرة الفرعية وفقًا لـ FLA المحسوبة."
+                ],
+                "formula": "1Φ: I = P_watts / (V × η × cos φ)  |  3Φ: I = P_watts / (√3 × V × η × cos φ)"
             },
             "motorRpm": {
-                "title": "How AC Motor RPM Calculator Works",
-                "badge": "Synchronous Speed & Poles",
+                "title": "كيف تعمل حاسبة سرعة محرك التيار المتردد",
+                "badge": "الانزلاق والأقطاب",
                 "standards": [
                     "NEMA MG-1",
                     "IEC 60034-12"
                 ],
-                "howItWorks": "The rotational velocity of the rotating magnetic stator field in an AC electric motor is strictly governed by the supply frequency (Hz) and the number of magnetic pole windings. Synchronous speed represents theoretical 0% slip speed.",
+                "howItWorks": "إن سرعة التناوب في حقل المحركات المغناطيسية المتناوبة في محرك كهربائي تابع للشركة تحكمها بدقة تواتر الإمداد وعدد رياح القطب المغنطيسي، وتمثل السرعة المتزامنة سرعة الزلقة النظرية بنسبة ٠,٠ في المائة.",
                 "howToUse": [
-                    "Enter the power grid/VFD line Frequency in Hertz (50 Hz or 60 Hz).",
-                    "Enter the number of magnetic Poles (even number: 2, 4, 6, 8, etc.).",
-                    "Click Calculate to derive synchronous RPM."
+                    "أدخل شبكة الطاقة/خط الترددات في هرتز (50 هرتز أو 60 هرتز).",
+                    "أدخل عدد البولنديين المغناطيسيين (الرقم 11: 2، 4، 6، 8، إلخ).",
+                    "قم بالحسابات لإستخراج كاميرا متزامنة"
                 ],
-                "formula": "N_sync (RPM) = (120 × Frequency) / Poles  |  Rotor Speed = N_sync × (1 - Slip)",
                 "tips": [
-                    "At 50 Hz: 2P=3000 RPM, 4P=1500 RPM, 6P=1000 RPM, 8P=750 RPM.",
-                    "At 60 Hz: 2P=3600 RPM, 4P=1800 RPM, 6P=1200 RPM, 8P=900 RPM.",
-                    "Real-world induction motor nameplate RPM is 2–5% lower than synchronous speed due to torque-producing rotor slip."
-                ]
+                    "عند 50 هرتز: 2P=3000 دورة/دقيقة، 4P=1500، 6P=1000، 8P=750.",
+                    "عند 60 هرتز: 2P=3600 دورة/دقيقة، 4P=1800، 6P=1200، 8P=900.",
+                    "تكون سرعة دوران المحرك التحريضي الفعلية على اللوحة الاسمية أقل بنسبة 2–5% من السرعة المتزامنة بسبب انزلاق الدوار المنتج للعزم."
+                ],
+                "formula": "N_sync (RPM) = (120 × Frequency) / Poles  |  Rotor Speed = N_sync × (1 - Slip)"
             },
             "powerFactor": {
-                "title": "How Power Factor Correction Calculator Works",
-                "badge": "PFC Capacitor Sizing",
+                "title": "كيف تعمل حاسبة تصحيح معامل القدرة",
+                "badge": "تحديد حجم مكثف PFC",
                 "standards": [
                     "IEEE 1459",
                     "IEC 61921"
                 ],
-                "howItWorks": "Inductive loads (motors and transformers) demand reactive magnetizing power (kVAR) that lags voltage. Power Factor Correction (PFC) calculates the exact capacitance rating (kVAR) needed to supply this reactive flux locally, eliminating utility penalty surcharges and reducing distribution conductor I²R heating.",
+                "howItWorks": "وتطالب الحمولات المحفزة (المحركات والمحولات) بإعادة ضخ الطاقة المغناطيسية التي تُستخدم في التكسير، وتحسب تصحيحات عوامل القوة تقديراً دقيقاً للقدرات اللازمة لتوريد هذا التدفق الرجعي محلياً، وإزالة الرسوم الإضافية على المرافق العامة، وتخفيض التدفئة في مفاعلات التوزيع I2R.",
                 "howToUse": [
-                    "Enter total plant or feeder Real Active Power in kW.",
-                    "Enter the measured Current Power Factor (e.g., 0.70 to 0.85).",
-                    "Specify the desired Target Power Factor (typically 0.95 to 0.98).",
-                    "Click Calculate to derive the exact capacitor bank size in kVAR."
+                    "أدخل مجموع النبات أو الطاقة العاملة في مجال التغذية في الـ (كيو.",
+                    "أدخل مفاعل الطاقة الحالي المقيس (مثل 0.70 إلى 0.85).",
+                    "تحديد مفاعل الطاقة المستهدف المرغوب فيه (من 0.95 إلى 0.98).",
+                    "قم بحسابات الحاسبة لإستخلاص حجم مصرف الكابسكتور بالضبط في الـ \"كى آر\""
                 ],
-                "formula": "Q_comp (kVAR) = P_kW × [tan(arccos(PF_current)) - tan(arccos(PF_target))]",
                 "tips": [
-                    "Targeting 0.95–0.98 PF is ideal; never overcompensate past 1.0 (leading PF), which causes grid overvoltage resonance.",
-                    "If harmonics (THD-V > 5%) or VFDs exist, install detuned harmonic blocking reactors with capacitor banks."
-                ]
+                    "إن استهداف 0.95-0.98 PF هو مثالي؛ ولا يتجاوز أبداً التعويض السابق 1.0 (الدفع بالطائرة)، مما يتسبب في تمرد على الشبكة.",
+                    "وإذا كانت الوئامات (الثانية الخامسة من يناير) أو الـ 5 في المائة من الـ ديوان الـ فـي الـفـيـة) موجودة، فإن مفاعلات الحجب المتجانسة الملغومة مع مصارف الكابـات."
+                ],
+                "formula": "Q_comp (kVAR) = P_kW × [tan(arccos(PF_current)) - tan(arccos(PF_target))]"
             },
             "resistorColorCode": {
-                "title": "How Resistor Color Code Calculator Works",
-                "badge": "IEC 60062 Color Bands",
+                "title": "كيف تعمل حاسبة رمز ألوان المقاومة",
+                "badge": "أشرطة الألوان IEC 60062",
                 "standards": [
                     "IEC 60062",
                     "EIA-RS-279"
                 ],
-                "howItWorks": "Axial leaded resistors use standardized colored rings to encode resistance and manufacturing tolerance. On a 4-band resistor: Band 1 is 1st significant digit, Band 2 is 2nd digit, Band 3 is the decimal power multiplier (10ⁿ), and Band 4 is tolerance percentage (Gold = ±5%, Silver = ±10%, Brown = ±1%).",
+                "howItWorks": "تبيّن الحلقات الملونة المقاومة والتفاوت. في المقاومة ذات الحلقات الأربع تمثل الأوليان رقمين والثالثة المضاعف والرابعة التفاوت. 10ⁿ; Au ±5%, Ag ±10%, 🟤 ±1%.",
                 "howToUse": [
-                    "Orient the resistor so the tolerance band (Gold/Silver, separated by a wider gap) is on the right.",
-                    "Select the colors for Band 1 (first digit) and Band 2 (second digit).",
-                    "Select the color for Band 3 (multiplier).",
-                    "Select the color for Band 4 (tolerance).",
-                    "Click Calculate to get the nominal resistance value with metric prefix (Ω, kΩ, MΩ)."
+                    "توجه المقاوم إلى اليمين حتى تكون فرقة التسامح (القلعة/السلف، التي تفصلها فجوة أوسع)",
+                    "(أ) اختيار الألوان للفرقة 1 (الرقم الأول) والفرقة 2 (رقم ثان).",
+                    "(ب) اختيار لون الضمادة 3 (المورد).",
+                    "(أ) اختيار لون الضمادة 4 (التسامح).",
+                    "قم بحساب قيمة المقاومة الاسمية مع التكهن المائي (مُتعَدّة، مُتَعَدَّة، مَع مَرَّة)"
                 ],
-                "formula": "R = (Digit₁ × 10 + Digit₂) × 10^Multiplier  ± Tolerance%",
                 "tips": [
-                    "Mnemonic for color digits 0-9: Black(0), Brown(1), Red(2), Orange(3), Yellow(4), Green(5), Blue(6), Violet(7), Grey(8), White(9).",
-                    "Gold on the multiplier band multiplies by 0.1; Silver multiplies by 0.01."
-                ]
+                    "تذكير للأرقام الملونة من 0 إلى 9: أسود (0)، بني (1)، أحمر (2)، برتقالي (3)، أصفر (4)، أخضر (5)، أزرق (6)، بنفسجي (7)، رمادي (8)، أبيض (9).",
+                    "ذهب على مجموعة المضاعفات بـ 0.1؛ وتعددات فضية بـ 0.01."
+                ],
+                "formula": "R = (Digit₁ × 10 + Digit₂) × 10^Multiplier  ± Tolerance%"
             },
             "seriesParallel": {
-                "title": "How Series & Parallel Calculator Works",
-                "badge": "Circuit Network Analysis",
+                "title": "كيف تعمل حاسبة التوالي والتوازي",
+                "badge": "تحليل شبكة الدوائر",
                 "standards": [
                     "Kirchhoff's Laws"
                 ],
-                "howItWorks": "Equivalent impedance depends on component physics: Resistors in series add directly (R_eq = ΣR_i) while in parallel their conductances add (1/R_eq = Σ(1/R_i)). Capacitors behave conversely: parallel capacitors add surface area directly (C_eq = ΣC_i), while series capacitors add reciprocally (1/C_eq = Σ(1/C_i)).",
+                "howItWorks": "تجمع المقاومات على التوالي والسعات على التوازي. وفي التوصيل المعاكس تجمع مقلوبات القيم. Rₛ = ΣRᵢ; 1/Rₚ = Σ(1/Rᵢ); Cₚ = ΣCᵢ; 1/Cₛ = Σ(1/Cᵢ).",
                 "howToUse": [
-                    "Choose the Component Type (Resistors or Capacitors).",
-                    "Select Circuit Configuration (Series or Parallel).",
-                    "Enter values separated by commas (e.g., 100, 220, 470).",
-                    "Click Calculate to derive the exact equivalent network value."
+                    "اختيار نوع العنصر (الموجهون أو المكثفون).",
+                    "حدد تكوين الدائرة (سلسلة أو متوازية).",
+                    "أدخل قيمًا مفصولة بفواصل (على سبيل المثال، 100، 220، 470).",
+                    "قم بالحسابات لتحصل على القيمة المكافئة للشبكة"
                 ],
-                "formula": "Resistors: R_series = ΣR_i | 1/R_parallel = Σ(1/R_i)  ||  Capacitors: C_parallel = ΣC_i | 1/C_series = Σ(1/C_i)",
                 "tips": [
-                    "Ensure all input values use consistent units (e.g. all in Ohms, or all in µF).",
-                    "The equivalent resistance of any parallel combination is always strictly less than the smallest individual resistor."
-                ]
+                    "ضمان استخدام جميع قيم المدخلات لوحدات متسقة (مثلاً في كل الأورام أو في كل الميكروفونات).",
+                    "والمقاومة المكافئة لأي مزيج متوازي هي دائما أقل من أصغر مقاوم فردي."
+                ],
+                "formula": "Resistors: R_series = ΣR_i | 1/R_parallel = Σ(1/R_i)  ||  Capacitors: C_parallel = ΣC_i | 1/C_series = Σ(1/C_i)"
             },
             "plcIo": {
-                "title": "How PLC I/O & Radix Converter Works",
-                "badge": "PLC Memory & Radix",
+                "title": "كيف يعمل محول PLC I/O والأنظمة العددية",
+                "badge": "ذاكرة PLC والأنظمة العددية",
                 "standards": [
                     "IEC 61131-3",
                     "Modbus RTU/TCP"
                 ],
-                "howItWorks": "Industrial controllers (Siemens, Rockwell, Schneider, Mitsubishi) address physical I/O and data registers in binary bits, 8-bit bytes, 16-bit words, and 32-bit double words. This tool converts memory offsets and register values between Decimal, Hexadecimal (0x), and Binary (0b).",
+                "howItWorks": "تعنون المتحكمات الصناعية (Siemens وRockwell وSchneider وMitsubishi) المداخل والمخارج الفعلية وسجلات البيانات ببتات ثنائية وبايتات 8 بت وكلمات 16 بت وكلمات مزدوجة 32 بت. تحوّل هذه الأداة إزاحات الذاكرة وقيم السجلات بين النظام العشري والسادس عشر (0x) والثنائي (0b).",
                 "howToUse": [
-                    "Input the PLC register, tag offset, or bitmask in Decimal (e.g. 255), Hex (e.g. 0xFF), or Binary (0b11111111).",
-                    "Click Convert to view the synchronized representation across all bases.",
-                    "Use the binary bit pattern for digital I/O card diagnosis and hex values for Modbus/SCADA register mapping."
+                    "أدخل سجل PLC أو إزاحة الوسم أو قناع البتات بالنظام العشري (مثل 255) أو السادس عشر (مثل 0xFF) أو الثنائي (0b11111111).",
+                    "انقروا لينظروا إلى التمثيل المتزامن في جميع القواعد",
+                    "(ج) استخدام نمط التشخيص الثنائي لبطاقات الإي أو الرقمية وقيم سداسي لمسح سجلات مودبوس/كاديا."
                 ],
-                "formula": "Binary (Base 2) ↔ Hexadecimal (Base 16: 4 bits/nibble) ↔ Decimal (Base 10)",
                 "tips": [
-                    "Prefix hexadecimal values with '0x' and binary values with '0b'.",
-                    "A single 16-bit PLC word (INT/WORD) spans 0 to 65,535 in unsigned decimal (0x0000 to 0xFFFF)."
-                ]
+                    "\"بريكس) قيم سداسيّة) مع قيم (0x) و (ب) ثنائية\"",
+                    "تمتد كلمة PLC واحدة بسعة 16 بت (INT/WORD) من 0 إلى 65,535 في النظام العشري غير الموقّع (0x0000 إلى 0xFFFF)."
+                ],
+                "formula": "Binary (Base 2) ↔ Hexadecimal (Base 16: 4 bits/nibble) ↔ Decimal (Base 10)"
             },
             "plcTimerConverter": {
-                "title": "How PLC Timer Converter Works",
-                "badge": "PLC Timer Preset & Base",
+                "title": "كيف يعمل محول مؤقت PLC",
+                "badge": "قاعدة PLC Timer",
                 "standards": [
                     "IEC 61131-3 (TON/TOF)",
                     "Allen-Bradley & Siemens S7"
                 ],
-                "howItWorks": "PLCs calculate elapsed delay in timer instructions (TON, TOF, RTO) by counting accumulator ticks where each tick equals the configured Timebase. Total delay is the integer Preset multiplied by the Timebase resolution.",
+                "howItWorks": "وتحسب البلدان النامية غير الساحلية التأخير في التعليمات المتعلقة بتوقيت (TON, TOF, RTO) وذلك بحساب دقات تراكمية حيث يساوى كل دغدغة قاعدة الوقت المهيأة، والتأخير الكلي هو المهيأ الذي يضاعفه قرار قاعدة التايمز.",
                 "howToUse": [
-                    "Enter the integer Preset value from the PLC ladder logic.",
-                    "Select the timer Timebase (1.0s, 0.1s, 0.01s, or 0.001s / 1ms).",
-                    "Click Calculate to derive total actual delay time in seconds and milliseconds."
+                    "أدخلي قيمة البخار من منطق السلم",
+                    "اختر القاعدة الزمنية للمؤقت. (1.0 s, 0.1 s, 0.01 s, 0.001 s / 1 ms)",
+                    "قم بالحسابات لتحصل على وقت تأخير فعلي في ثواني وثانيات"
                 ],
-                "formula": "Delay Duration (Seconds) = Preset (Integer) × Timebase (Seconds)",
                 "tips": [
-                    "Example: A Preset of 50 on a 0.1s timebase yields exactly 5.0 seconds delay.",
-                    "Modern IEC 61131-3 controllers express time constants using TIME literals like T#5s200ms."
-                ]
+                    "مثال: إن فترة ما قبل 50 على 0.1 من قاعدة زمنية تُحدث تأخيراً بـ 5.0 ثانية.",
+                    "تعبر المتحكمات الحديثة وفق IEC 61131-3 عن الثوابت الزمنية باستخدام تعبيرات TIME مثل T#5s200ms."
+                ],
+                "formula": "Delay Duration (Seconds) = Preset (Integer) × Timebase (Seconds)"
             },
             "unitConverter": {
-                "title": "How Engineering Unit Converter Works",
-                "badge": "SI & Imperial Scaling",
+                "title": "كيف يعمل محول الوحدات الهندسية",
+                "badge": "الوحدات الدولية والإمبراطورية",
                 "standards": [
                     "NIST SP 811",
                     "ISO 80000"
                 ],
-                "howItWorks": "Engineering analysis requires exact scaling between Metric SI and US Customary units. This tool computes conversions for Length, Pressure, Area, Volume, Velocity, Mass, Power, Volumetric Flow, and Thermodynamic Temperature.",
+                "howItWorks": "ويتطلب التحليل الهندسي زيادة دقيقة بين أجهزة القياس والوحدات الجمركية في الولايات المتحدة، وتحسب هذه الأداة تحويلات إلى مناطق لينغت والضغوط والمنطقة والفولومي والفولكيتي والماس والكهرباء وتدفقات الفولوميتر والدرجة الحرارة.",
                 "howToUse": [
-                    "Select the physical Dimension Category (e.g. Pressure, Flow, Power).",
-                    "Type the numerical value in the Input field.",
-                    "Select the source ('From') and target ('To') units.",
-                    "Use the Swap button (⇄) to invert conversion direction at any time."
+                    "(ب) اختيار فئة الدفن المادي (مثل الضغط، وتدفق الطاقة، والطاقة).",
+                    "نوع القيمة العددية في مجال المدخلات.",
+                    "اختاروا المصدر (الفرن) والوحدات المستهدفة",
+                    "استخدم زر Swap (⇄) لعكس اتجاه التحويل في أي وقت."
                 ],
-                "formula": "V_target = (V_source / Factor_source) × Factor_target  |  °F = (°C × 9/5) + 32  |  K = °C + 273.15",
                 "tips": [
                     "1 bar = 100 kPa = 14.504 psi | 1 kW = 1.341 hp | 1 m³/h = 4.403 GPM.",
-                    "Verify whether gauge pressure (psig) or absolute pressure (psia) is needed in thermodynamic calculations."
-                ]
+                    "التحقق مما إذا كان هناك حاجة إلى ضغط قياسي أو ضغط مطلق (السرطان) في الحسابات الدينامية الحرارية."
+                ],
+                "formula": "V_target = (V_source / Factor_source) × Factor_target  |  °F = (°C × 9/5) + 32  |  K = °C + 273.15"
             },
             "bearingLife": {
-                "title": "How Bearing L10h Life Calculator Works",
-                "badge": "ISO 281 L10h Life",
+                "title": "كيف تعمل حاسبة عمر المحمل L10h",
+                "badge": "عمر L10h وفق ISO 281",
                 "standards": [
                     "ISO 281",
                     "ANSI/ABMA Std 9 & 11"
                 ],
-                "howItWorks": "Rolling bearings experience sub-surface cyclic shear stress fatigue. The ISO 281 L10h rating life is the duration in running hours that 90% of identical bearings will achieve without flaking or spalling under dynamic load rating (C), applied load (P), and speed (RPM), with life exponent p = 3 (ball) or p = 10/3 (roller).",
+                "howItWorks": "العمر L10h حسب ISO 281 هو عدد الساعات الذي تبلغه 90% من المحامل المتماثلة دون تلف إجهاد. يعتمد على سعة التحميل والحمل والسرعة. L10h ∝ (C/P)ᵖ; p = 3 (●), p = 10/3 (▰).",
                 "howToUse": [
-                    "Select Rolling Element Geometry (Ball Bearing: p=3, or Roller Bearing: p=3.33).",
-                    "Enter Dynamic Load Rating (C) from manufacturer datasheet (SKF, FAG, NSK, Timken).",
-                    "Enter Equivalent Dynamic Applied Load (P = X·F_r + Y·F_a).",
-                    "Enter Shaft Operating Speed (RPM).",
-                    "Click Calculate to derive L10h nominal operating life hours."
+                    "اختر هندسة العنصر الدوار (محمل كروي: p=3، أو محمل أسطواني: p=3.33).",
+                    "أدخل تصنيف الحمل الديناميكي (C) من ورقة بيانات الشركة المصنعة (SKF، FAG، NSK، Timken).",
+                    "أدخل الحمل الديناميكي المكافئ المطبّق (P = X·F_r + Y·F_a).",
+                    "أدخل سرعة تشغيل العمود (RPM).",
+                    "قم بالحسابات لتحصل على ساعات الحياة الإسمية ل10h"
                 ],
-                "formula": "L₁₀ (10⁶ revs) = (C / P)^p  |  L₁₀h (hours) = (1,000,000 / (60 × RPM)) × (C / P)^p",
                 "tips": [
-                    "Halving the radial load P increases ball bearing fatigue life by 8× (2³ = 8) and roller bearing life by ~10×.",
-                    "For continuous industrial service (8,760 hrs/yr), design for an L10h rating exceeding 40,000–60,000 hours."
-                ]
+                    "تخفيض الحمولة الإشعاعية P يزيد الكرة التي تحمل الحياة الدهنية بنسبة 8 x (23 = 8) و اللفّة التي تحمل الحياة بحلول الساعة 10 ×",
+                    ")٦( بالنسبة للخدمة الصناعية المستمرة )٧٦٠ ٨ ساعة/ساعة(، تصميم لمقياس L10h يتجاوز ٠٠٠ ٤٠ ساعة."
+                ],
+                "formula": "L₁₀ (10⁶ revs) = (C / P)^p  |  L₁₀h (hours) = (1,000,000 / (60 × RPM)) × (C / P)^p"
             },
             "beltLength": {
-                "title": "How Belt Length Calculator Works",
-                "badge": "V-Belt & Timing Belt Sizing",
+                "title": "كيف تعمل حاسبة طول السير",
+                "badge": "تحجيم سيور V وسيور التوقيت",
                 "standards": [
                     "ISO 4184",
                     "RMA / MPTA Standards"
                 ],
-                "howItWorks": "A continuous power transmission belt spans two rotating sheaves. Total pitch length (L) comprises both straight tangent spans plus the arc-of-contact wrap angles around the driver (D₁) and driven (D₂) pitch diameters.",
+                "howItWorks": "ويغطي حزام نقل الطاقة المستمر قنبلتين متناوبتين، ويشمل طول الإبرة الإجمالية (ل) كلا من اللصينات المستقيمة بالإضافة إلى زوايا الغلاف المكون من قوس التردد حول السائق (دال-1) وأجهزة الإرسال (دال-2) المسمّاة.",
                 "howToUse": [
-                    "Enter Driver Sheave Pitch Diameter D1 (mm or inches).",
-                    "Enter Driven Sheave Pitch Diameter D2 (mm or inches).",
-                    "Enter Center-to-Center shaft distance C (same units).",
-                    "Click Calculate to derive total pitch belt length."
+                    "مطياف د/١ )مليمتر أو بوصات(",
+                    "أدخل قطر درجة الحزم المدفوعة D2 (مم أو بوصة).",
+                    "الدخول إلى المركز من مسافة سي (وحدات سم واحدة).",
+                    "قم بالحسابات لتحصل على طول حزام الرمي"
                 ],
-                "formula": "L ≈ 2·C + (π/2)·(D₁ + D₂) + (D₂ - D₁)² / (4·C)",
                 "tips": [
-                    "Ensure all dimensions (D1, D2, C) use the same units (all mm or all inches).",
-                    "Use the pitch datum diameter, not the outer physical sheave flange diameter."
-                ]
+                    "(د-1، مد-2، جيم) استخدام جميع الأبعاد (دال-1، دال-2) نفس الوحدات (جميعها مم أو جميع بوصة).",
+                    "استخدمي قطر القاع وليس قطر الغطس الخارجي"
+                ],
+                "formula": "L ≈ 2·C + (π/2)·(D₁ + D₂) + (D₂ - D₁)² / (4·C)"
             },
             "beltPulleySpeed": {
-                "title": "How Belt & Pulley Speed Calculator Works",
-                "badge": "Transmission Speed Ratio",
+                "title": "كيف تعمل حاسبة سرعة السير والبكرة",
+                "badge": "معدل السرعة",
                 "standards": [
                     "ISO 10816",
                     "Machinery's Handbook"
                 ],
-                "howItWorks": "In mechanical belt transmissions, pitch line linear surface velocity is conserved across both sheaves (v = π·D₁·N₁ = π·D₂·N₂). Rotational output velocity is strictly inversely proportional to pulley pitch diameters.",
+                "howItWorks": "عند غياب الانزلاق تتساوى السرعة الخطية للبكرتين وتتناسب سرعة الدوران عكسيًا مع القطر الفعال. v = π·D₁·N₁ = π·D₂·N₂.",
                 "howToUse": [
-                    "Enter Driver Shaft Speed N1 (e.g. motor RPM).",
-                    "Enter Driver Pulley Pitch Diameter D1.",
-                    "Enter Driven Pulley Pitch Diameter D2.",
-                    "Click Calculate to derive Driven Shaft Speed N2 (RPM)."
+                    "أدخل سرعة عمود التشغيل N1 (على سبيل المثال عدد دورات المحرك في الدقيقة).",
+                    "مطياف د. 1",
+                    "أدخل (د.د.د) (بيتش دي.2)",
+                    "اضغط احسب لاشتقاق سرعة العمود المُدار N2 (دورة/دقيقة)."
                 ],
-                "formula": "N₂ = (N₁ × D₁) / D₂  |  Transmission Ratio i = D₂ / D₁  |  Output Torque T₂ ≈ T₁ × i",
                 "tips": [
-                    "Larger driven pulley (D2 > D1) reduces output speed while multiplying mechanical output torque.",
-                    "Maintain belt linear pitch velocity under 30 m/s (~6,000 ft/min) for standard cast iron sheaves."
-                ]
+                    "تعمل البكرة الأكبر حجمًا (D2 > D1) على تقليل سرعة الخرج مع مضاعفة عزم الدوران الميكانيكي للخرج.",
+                    "حافظ على سرعة الرمي على الحزام تحت 30 متراً (000 6 متر/دقيق) لقطع الحديد الطبقية القياسية."
+                ],
+                "formula": "N₂ = (N₁ × D₁) / D₂  |  Transmission Ratio i = D₂ / D₁  |  Output Torque T₂ ≈ T₁ × i"
             },
             "pumpFlow": {
-                "title": "How Centrifugal Pump Flow & Power Calculator Works",
-                "badge": "Centrifugal Pump Power & TDH",
+                "title": "كيف تعمل حاسبة تدفق وقدرة المضخة الطاردة المركزية",
+                "badge": "قدرة المضخة الطاردة المركزية وTDH",
                 "standards": [
                     "Hydraulic Institute (HI)",
                     "ISO 9906"
                 ],
-                "howItWorks": "Pumps convert mechanical shaft energy into fluid pressure and flow. Hydraulic Water Power (kW) is the net energy transferred directly to the fluid. Shaft Brake Power (kW / BHP) is the mechanical driving power required from the electric motor, accounting for internal hydraulic and volumetric losses.",
+                "howItWorks": "تحوّل المضخات الطاقة الميكانيكية للعمود إلى ضغط وتدفق للسائل. القدرة المائية الهيدروليكية (kW) هي الطاقة الصافية المنقولة مباشرة إلى السائل. قدرة الفرملة على العمود (kW / BHP) هي القدرة الميكانيكية المطلوبة من المحرك الكهربائي مع احتساب الفقد الهيدروليكي والحجمي الداخلي.",
                 "howToUse": [
-                    "Enter Volumetric Flow Rate Q (m³/h).",
-                    "Enter Total Dynamic Head TDH (meters, summing static lift and friction loss).",
-                    "Enter Fluid Density ρ (1000 kg/m³ for water).",
-                    "Enter Pump Efficiency % at operating point (typically 65–85%).",
-                    "Click Calculate to derive Hydraulic Power (kW) and required Motor Brake Power (kW)."
+                    "أدخل معدل التدفق الحجمي Q (m³/h).",
+                    "أدخل المجموع الكلي للرأس الديناميكي (المقاييس، تلخيص الرفع الثابت والخسائر في الاحتكاك).",
+                    "أدخل كثافة السائل ρ (1000 كغ/م³ للماء).",
+                    "نسبة مئوية من الكفاءة في استخدام الضخ (من 65 إلى 85 في المائة).",
+                    "اضغط احسب لاشتقاق القدرة الهيدروليكية (kW) وقدرة الفرملة المطلوبة للمحرك (kW)."
                 ],
-                "formula": "P_hyd (kW) = (Q [m³/h] × H [m] × ρ [kg/m³] × 9.81) / 3,600,000  |  P_brake = P_hyd / (η / 100)",
                 "tips": [
-                    "Add a 15–20% safety margin when selecting the electric motor to avoid overload during runout conditions.",
-                    "If pumping viscous liquids or heavy slurries, multiply brake power by the fluid's specific gravity (SG)."
-                ]
+                    "يضاف هامش أمان يتراوح بين 15 و 20 في المائة عند اختيار المحرك الكهربائي لتجنب تحميله أثناء فترة انقطاع الكهرباء.",
+                    "إذا ضخ السوائل الفاسدة أو السوائل الثقيلة، قوة الفرامل المتعددة من قبل الجاذبية الخاصة بالسوائل."
+                ],
+                "formula": "P_hyd (kW) = (Q [m³/h] × H [m] × ρ [kg/m³] × 9.81) / 3,600,000  |  P_brake = P_hyd / (η / 100)"
             },
             "torqueConverter": {
-                "title": "How Torque Converter Works",
-                "badge": "Rotational Moment & Torque",
+                "title": "كيف يعمل محول العزم",
+                "badge": "عزم الدوران والقوة الدورانية",
                 "standards": [
                     "ISO 80000-4",
                     "ASME B107"
                 ],
-                "howItWorks": "Torque (moment of force, τ = F × r) measures rotational force acting at a radial distance from a shaft axis. This converter scales between SI Newton-meters (Nm), US Pound-force feet (lbf·ft), and Kilogram-force meters (kgf·m).",
+                "howItWorks": "يقيس العزم (عزم القوة، τ = F × r) القوة الدورانية المؤثرة على مسافة شعاعية من محور العمود. يحوّل هذا المحول بين وحدات SI نيوتن·متر (Nm) والرطل-قوة قدم الأمريكية (lbf·ft) والكيلوغرام-قوة متر (kgf·m).",
                 "howToUse": [
-                    "Enter the torque value in the input field.",
-                    "Select the source unit (Nm, lbf·ft, or kgf·m).",
-                    "Select the destination unit to view converted torque.",
-                    "Use the Swap button (⇄) to reverse conversion directions."
+                    "أدخل القيمة العاتية في مجال المدخلات",
+                    "(ب) اختيار وحدة المصدر (Nm, lbf ft, or kgf ·m).",
+                    "اختار وحدة الوجهة لتنظر إلى تراك المحوّل.",
+                    "استخدم زر Swap (⇄) لعكس اتجاهات التحويل."
                 ],
-                "formula": "1 Nm = 0.73756 lbf·ft = 0.10197 kgf·m  |  1 lbf·ft = 1.35582 Nm",
                 "tips": [
-                    "Always confirm torque wrench calibration units before tightening critical flanges and motor mount bolts.",
-                    "Electric motor shaft torque is related to power by: Torque (Nm) = (9550 × Power_kW) / RPM."
-                ]
+                    "دائماً ما يؤكد وحدات المعايرة المُتعاطية قبل أن يُشدّد الإرتفاعات الحرجة و قفزات السيارات",
+                    "وتتصل مشعلات السيارات الكهربائية بالطاقة بواسطة: تورك (Nm) = (9550 × Power_kW)/ RPM."
+                ],
+                "formula": "1 Nm = 0.73756 lbf·ft = 0.10197 kgf·m  |  1 lbf·ft = 1.35582 Nm"
             },
             "thermalExpansion": {
-                "title": "How Thermal Expansion Calculator Works",
-                "badge": "Linear Thermal Strain",
+                "title": "كيف تعمل حاسبة التمدد الحراري",
+                "badge": "التمدد الحراري الخطي",
                 "standards": [
                     "ASTM E228",
                     "ISO 11359"
                 ],
-                "howItWorks": "Solids expand as temperature rises due to atomic lattice vibrations. Dimensional growth (ΔL) is directly proportional to initial length (L₀), thermal differential (ΔT), and the material's specific Coefficient of Linear Thermal Expansion (α).",
+                "howItWorks": "تتوسع الجفافات في ارتفاع درجة الحرارة بسبب الاهتزازات بالخصوبة الذرية، والنمو الديموقراطي متناسب بشكل مباشر مع طولها الأولي (L0)، وفرق الحرارة (DT)، والمعامل المحدد للمادة للتوسع الحراري الخطي (L).",
                 "howToUse": [
-                    "Select the Alloy / Material (Carbon Steel, Aluminum, Copper, or Custom α).",
-                    "Enter Initial Component / Pipe Length L0.",
-                    "Enter Temperature Delta ΔT (T_operating - T_ambient).",
-                    "Click Calculate to derive total elongation ΔL in same length units."
+                    "(أ) اختيار اللحية/المواد (الفول السوداني، الألمنيوم، النحاس، أو العرف ألفا).",
+                    "أدخل المكوّن الأولي/الضغط على L0",
+                    "أدخل فرق درجة الحرارة ΔT (T_operating - T_ambient).",
+                    "قم بالحسابات لتحصل على الانحرافات الكاملة في نفس الوحدات"
                 ],
-                "formula": "ΔL = α × L₀ × ΔT  |  L_final = L₀ + ΔL",
                 "tips": [
-                    "Long steam and boiler lines require expansion joints or omega loops to prevent destructive nozzle loads on connected equipment.",
-                    "Structural steel expands ~1.2 mm per 10 meters for every 10°C temperature rise."
-                ]
+                    "وتحتاج خطوط البخار والمغلي الطويلة إلى توسيع المفاصل أو حلقات الأوميغا لمنع تحميل المصابيح المدمرة على المعدات ذات الصلة.",
+                    "ويتوسع الصلب الهيكلي من حيث ارتفاع درجة حرارة كل 10 درجات مئوية إلى 1.2 ملم لكل 10 درجات مئوية."
+                ],
+                "formula": "ΔL = α × L₀ × ΔT  |  L_final = L₀ + ΔL"
             },
             "shaftAlignment": {
-                "title": "How Laser & Dial Shaft Alignment Calculator Works",
-                "badge": "Rim & Face Method",
+                "title": "كيف تعمل حاسبة محاذاة العمود بالليزر والمؤشر",
+                "badge": "طريقة الوجه",
                 "standards": [
                     "ISO 10816",
                     "ANSI/ASA S2.75"
                 ],
-                "howItWorks": "Coupling misalignment causes high 1× and 2× vibration frequencies and extreme bearing radial loading. The Rim-and-Face dial indicator method uses geometric trigonometry to solve the exact shim thickness needed under the front and rear feet of the moveable machine.",
+                "howItWorks": "ويتسبب سوء الفهم المزدوج في ارتفاع ترددات اليقظة وكميات التسارع في الحمل الإشعاعي الشديد، وتستخدم طريقة مؤشر الموجة والشبكة ثلاثية المقاييس الأرضية لحل السميك الدقيق الذي يحتاجه الجهاز المتحرك في المقدمة والأقدام الخلفية للآلة التي يمكن نقلها.",
                 "howToUse": [
-                    "Mount Dial A on Face (axial angularity) and Dial B on Rim (radial parallel offset).",
-                    "Zero the dials at 12:00, sweep 180° to 6:00, and record Total Indicator Readings (TIR).",
-                    "Measure distances: C (dial sweep diameter), D (coupling center to front foot), and E (front to back foot spacing).",
-                    "Click Calculate to derive required shim adjustments (+ to add shims, - to remove shims)."
+                    "ثبّت المؤشر A على الوجه (الزاوية المحورية) والمؤشر B على الحافة (الإزاحة الشعاعية المتوازية).",
+                    "صفر من الأغلفة عند الساعة 12: 00، ومسح 180 درجة إلى 6: 00، وتسجيل مجموع مؤشرات القراءة.",
+                    "مسافات القياس: جيم (قياس المسح الإشعاعي)، ودال (مركز التقارب إلى القدم الأمامية)، و(إي) (مواجهة المسافات الخلفية).",
+                    "قم بالحسابات لإستخراج التعديلات اللازمة (+ لإضافة شيم، لإزالة الشموع)."
                 ],
-                "formula": "θ = (Dial_A - Dial_B) / (2·C)  |  Front Foot = -Parallel + (θ · D)  |  Back Foot = -Parallel - (θ · (D + 2E))",
                 "tips": [
-                    "Inspect and correct Soft Foot (< 0.05 mm / 0.002 in) before making final shim corrections.",
-                    "Target tolerances: Angular < 0.05 mm/100mm, Parallel < 0.05 mm for standard 1500/1800 RPM drives."
-                ]
+                    "افحص وصحّح القدم المرتخية (أقل من 0.05 مم / 0.002 بوصة) قبل إجراء تصحيحات الرقائق النهائية.",
+                    ":: التسامحات المستهدفة: ngular 0.05 mm/100mm, Parallel 0.05 ملم for standard 1500/1800 RPM drives."
+                ],
+                "formula": "θ = (Dial_A - Dial_B) / (2·C)  |  Front Foot = -Parallel + (θ · D)  |  Back Foot = -Parallel - (θ · (D + 2E))"
             },
             "vibrationAnalysis": {
-                "title": "How ISO 10816 Vibration Severity Analyzer Works",
-                "badge": "ISO 10816-3 Severity",
+                "title": "كيف يعمل محلل شدة الاهتزاز ISO 10816",
+                "badge": "شدة الاهتزاز وفق ISO 10816-3",
                 "standards": [
                     "ISO 10816-3",
                     "ISO 20816-1"
                 ],
-                "howItWorks": "Overall mechanical vibration velocity (RMS mm/s over 10 Hz – 1,000 Hz) directly reflects destructive dynamic forces on bearings and foundations. ISO 10816-3 categorizes severity into 4 operational health zones: Good (Zone A), Satisfactory (Zone B), Unsatisfactory / Warning (Zone C), and Unacceptable / Critical (Zone D).",
+                "howItWorks": "إن سرعة اليقظة الميكانيكية عموما )مليمتر مليمتر/أكثر من ١٠ هرتز - ٠٠٠ ١ هرتز( تعكس مباشرة القوى الدينامية المدمرة على المحملات والمؤسسات، ويصنف المعيار ISO 10816-3 درجة الشدة في ٤ مناطق صحية تنفيذية: جيد )الزون ألف(، مرض )الزبون باء(، الإنذار غير المرضي )الزمن جيم(، و/الخطي غير المقبول )الزند(.",
                 "howToUse": [
-                    "Select the Machine Class (Motor, Pump, Fan, or Compressor).",
-                    "Enter measured Dominant Frequency (Hz) and overall Vibration Velocity Amplitude (RMS mm/s).",
-                    "Click Analyze to evaluate ISO severity level and recommended corrective actions."
+                    "(أ) اختيار فئة الماكينة (موتورز، بومب، فان، أو منافس).",
+                    "أدخل التردد السائد المقاس (هرتز) وسعة سرعة الاهتزاز الإجمالية (RMS مم/ثانية).",
+                    "(ج) تحليل مدى شدة المنظمة الدولية لتوحيد المقاييس والتوصية باتخاذ إجراءات تصحيحية."
                 ],
-                "formula": "v_RMS = √[ (1/T) ∫ v(t)² dt ]  |  Alarm Zones: A (Good) < B (OK) < C (Warning) < D (Danger)",
                 "tips": [
-                    "1× Running Speed vibration primarily signifies mechanical mass unbalance.",
-                    "2× Running Speed vibration indicates coupling angular or parallel offset misalignment.",
-                    "Vibration > 7.1 mm/s RMS on standard motors warrants immediate shutdown and inspection."
-                ]
+                    "1 ركض × سرعة يقظة يعني أساساً عدم توازن الكتلة الميكانيكية",
+                    "(2) تشير عملية فرز تسارع السرعة إلى حدوث تضارب في الانحرافات أو التوازي مع التعويض عن سوء الفهم.",
+                    "ويُستوجب القصف بـ 7.1 ملم/سائقة RMS على محركات موحدة إغلاقها والتفتيش عليها فورا."
+                ],
+                "formula": "v_RMS = √[ (1/T) ∫ v(t)² dt ]  |  Alarm Zones: A (Good) < B (OK) < C (Warning) < D (Danger)"
             },
             "hydraulicSimulator": {
-                "title": "How Hydraulic & Darcy-Weisbach Simulator Works",
-                "badge": "Darcy-Weisbach & Reynolds",
+                "title": "كيف يعمل محاكي التدفق الهيدروليكي ودارسي-فايسباخ",
+                "badge": "دارسي - ويسباخ رينولدز",
                 "standards": [
                     "ISO 4413",
                     "Moody Chart",
                     "Colebrook-White"
                 ],
-                "howItWorks": "Fluids flowing through pressurized conduits experience viscous shear friction and wall turbulence. The dimensionless Reynolds Number (Re = v·D / ν) determines the flow regime (Laminar: Re < 2,300, Transition: 2,300–4,000, Turbulent: Re > 4,000). Total pressure drop is computed from Darcy-Weisbach friction plus minor fitting head losses.",
+                "howItWorks": "تتعرض السوائل المتدفقة عبر أنابيب مضغوطة إلى احتكاك لزج واضطراب عند الجدار. يحدد رقم رينولدز اللابُعدي (Re = v·D / ν) نظام التدفق (طبقي: Re < 2300، انتقالي: 2300–4000، مضطرب: Re > 4000). يُحسب إجمالي هبوط الضغط من احتكاك دارسي-فايسباخ مع الفقد الموضعي للتجهيزات.",
                 "howToUse": [
-                    "Select the Fluid Medium (ISO VG 32/46/68 Oil, Water, or Glycol Mix) to automatically set kinematic viscosity (ν) and density (ρ).",
-                    "Select the Pipe Material (Steel, Stainless, Copper, PVC) to load surface roughness (ε).",
-                    "Adjust Inner Diameter (mm), Line Length (meters), and Flow Rate (L/min).",
-                    "Specify fitting counts (Elbows and Valves) to evaluate minor head loss (ΣK·v²/2g).",
-                    "Review velocity (m/s), regime classification, total friction drop (bar), and required motor shaft power (kW)."
+                    "(أ) اختيار الفوليد المتوسط (المكتب التنفيذي 32/46/68 للنفط أو المياه أو غليكول ميكس) لوضع اللفافية الكينماتية (النف) والكثافة تلقائياً.",
+                    "(ب) اختيار مادة البيب (الستيريل، الستانليس، النحاس، البوليسترين) لتحميل خام السطح (الانكليزية).",
+                    "عدل القياس الداخلي (م م)، الخط لينغث (متر)، ومعدل التدفق (ل/م).",
+                    "(أ) تحديد عمليات حساب التجهيز (الأوقاف والقيم) لتقييم الخسائر الثانوية في الرأس (مجموعها 5/2غ).",
+                    "مراجعة السرعة (م/ث)، تصنيف النظام، انخفاض الاحتكاك الكلي (بار)، وقدرة عمود المحرك المطلوبة (كيلوواط)."
                 ],
-                "formula": "Re = (v × D) / ν  |  ΔP = [f × (L / D) + ΣK] × (ρ·v² / 2)  |  P_hyd (kW) = (Q × ΔP) / 1000",
                 "tips": [
-                    "Recommended fluid velocity in hydraulic pressure lines: 2.0 to 4.5 m/s (6.5–15 ft/s); suction lines: 0.5 to 1.2 m/s.",
-                    "High flow velocities (>5 m/s) generate excessive turbulence, fluid overheating, oil oxidation, and cavitation."
-                ]
+                    "سرعة السائل الموصى بها في خطوط الضغط الهيدروليكية: ٢,٠ إلى ٤,٥ م/م )٦,٥-١٥ حرف/ص(؛ خطوط الوصايا: من ٠,٥ إلى ١,٢ متر/م.",
+                    "وتولد سرعة التدفق المرتفع (نحو 5 م/ق) اضطراباً مفرطاً، وتسخين السوائل، وتسمين النفط، والكافية."
+                ],
+                "formula": "Re = (v × D) / ν  |  ΔP = [f × (L / D) + ΣK] × (ρ·v² / 2)  |  P_hyd (kW) = (Q × ΔP) / 1000"
             },
             "aiCopilot": {
-                "title": "How AI Diagnostics Co-Pilot Works",
-                "badge": "AI Multi-Parameter Diagnostics",
+                "title": "كيف يعمل المساعد الذكي للتشخيص",
+                "badge": "تشخيص الذكاء الاصطناعي متعدد المعلمات",
                 "standards": [
                     "ISO 13374 (Condition Monitoring)",
                     "ISO 14224 FMEA"
                 ],
-                "howItWorks": "The AI Diagnostic Engine cross-correlates multi-sensor telemetry—including accumulated runtime hours, thermal temperature gradients, vibration severity spectra, acoustic timbre, and lubricant degradation—against failure mode probability models (FMEA / FMECA) and Arrhenius thermal aging physics to predict root causes.",
+                "howItWorks": "يربط محرك التشخيص بالذكاء الاصطناعي القياسات المتعددة للمستشعرات — بما فيها ساعات التشغيل المتراكمة والتدرجات الحرارية وأطياف شدة الاهتزاز والجرس الصوتي وتدهور زيوت التشحيم — بنماذج احتمالية لأوضاع الفشل (FMEA / FMECA) وفيزياء التقادم الحراري لأرهينيوس للتنبؤ بالأسباب الجذرية.",
                 "howToUse": [
-                    "Select the Equipment Classification (Electric Motor, Centrifugal Pump, Gearbox, Compressor, Hydraulic Power Unit).",
-                    "Input Operating Runtime Hours, Load Factor %, and Skin/Bearing Temperature (°C).",
-                    "Select observed Vibration Level (Normal, Elevated, Severe, Critical) and Acoustic Profile.",
-                    "Click Run AI Diagnostics to generate risk rankings, failure mode probabilities, and step-by-step corrective SOPs."
+                    "(ب) اختيار تصنيف المعدات (الحركة الكهربائية، وحزمة الحرق، وصناديق الطاقات، والضغط، ووحدة الطاقة الهيدروليكية).",
+                    "أدخل ساعات تشغيل التشغيل، وعامل التحميل %، ودرجة حرارة الجلد/المحمل (درجة مئوية).",
+                    "حدد مستوى الاهتزاز الملحوظ (عادي، مرتفع، شديد، حرج) والملف الصوتي.",
+                    "انقر فوق تشغيل AI Diagnostics لإنشاء تصنيفات المخاطر واحتمالات وضع الفشل وإجراءات التشغيل القياسية التصحيحية خطوة بخطوة."
                 ],
-                "formula": "Risk Index = f(Thermal Delta, Vibration Velocity, Acoustic Signature, Runtime Aging) | Arrhenius: ΔT=+10°C → 50% Insulation Life",
                 "tips": [
-                    "For electric motors, exceeding Class F insulation temperature (155°C) by 10°C reduces dielectric lifespan by 50%.",
-                    "Use the Print / Export SOP button to attach verified diagnostic reports to maintenance work orders."
-                ]
+                    "وبالنسبة للمحركات الكهربائية، فإن درجة الحرارة التي تتجاوز درجة حرارة العزل من الدرجة واو (155 درجة مئوية) بـ 10 درجات مئوية تقلل من العمر الديليكتري بنسبة 50 في المائة.",
+                    "(ب) استخدام زر المطبوع/الصادرات من المواد المستنفدة للأوزون لربط تقارير تشخيصية متحققة بأوامر عمل الصيانة."
+                ],
+                "formula": "Risk Index = f(Thermal Delta, Vibration Velocity, Acoustic Signature, Runtime Aging) | Arrhenius: ΔT=+10°C → 50% Insulation Life"
             },
             "partRecognizer": {
-                "title": "How AI Part Recognizer Works",
-                "badge": "Vision AI Component Identification",
+                "title": "كيف يعمل التعرف على الأجزاء بالذكاء الاصطناعي",
+                "badge": "التعرف البصري على الأجزاء بالذكاء الاصطناعي",
                 "standards": [
                     "Multimodal AI Vision",
                     "Industrial Spare Parts Catalog"
                 ],
-                "howItWorks": "Utilizes multimodal visual neural networks to analyze photos of mechanical components, bearings, seals, valves, and electrical switchgear. It extracts visible geometric dimensions, etching stamps, thread patterns, and material finishes to match against OEM catalogs.",
+                "howItWorks": "تستخدم شبكات عصبية بصرية متعددة الوسائط لتحليل صور المكونات الميكانيكية، والعلامات، والأختام، والصمامات، والمفاتيح الكهربائية، وتستخرج مناً من البُعد الجيولوجي المرئي، الختم، والأنماط الخياطة، والانتهاء من المواد لتتم مطابقتها مع فهرس OEM.",
                 "howToUse": [
-                    "Click the upload container to upload a crisp, well-lit photo of the unknown or broken part.",
-                    "Optional: Provide contextual clues in the description box (e.g. parent machine, approximate size, application).",
-                    "Click Recognize Part to receive classification, specifications, and suggested replacement part numbers."
+                    "قم بضغط الحاوية لتحميل صورة من الجُزء المجهول أو المُحطم",
+                    "اختياري: توفير أدلة سياقية في صندوق الوصف (مثل آلة الآباء، وحجمها التقريبي، وتطبيقها).",
+                    "(ج) الاعتراف بجزء لتلقي التصنيف والمواصفات وأرقام أجزاء الاستبدال المقترحة."
                 ],
-                "formula": "Visual Feature Extractor → Neural Embedding → Industrial Parts Graph Matching",
                 "tips": [
-                    "Photograph manufacturer markings, stamped model codes, and seal lip profiles in sharp focus.",
-                    "Place a measuring tape, coin, or scale next to the part for precise geometric recognition."
-                ]
+                    "علامات صناع الصور، رموز نموذجية مطروحة، وملامح الشفاه الختمية في تركيز حاد.",
+                    "وضع شريط قياس، عملة أو نطاق بجانب الجزء الخاص بالتعرف على القياسات الجغرافية بدقة."
+                ],
+                "formula": "Visual Feature Extractor → Neural Embedding → Industrial Parts Graph Matching"
             },
             "barcodeScanner": {
-                "title": "How Barcode & QR Scanner Works",
-                "badge": "1D / 2D Industrial Code Scanner",
+                "title": "كيف يعمل ماسح الباركود ورموز QR",
+                "badge": "ماسح الرموز الصناعية 1D / 2D",
                 "standards": [
                     "ISO/IEC 15417 (Code 128)",
                     "ISO/IEC 18004 (QR)",
                     "DataMatrix"
                 ],
-                "howItWorks": "Optical scanning decodes 1D linear barcodes (Code 128, EAN, UPC) and 2D matrix symbologies (QR Code, DataMatrix) on equipment nameplates, spare parts packaging, and warehouse inventory bins, linking directly to technical datasheets and OEM parts.",
+                "howItWorks": "رموز الشفرات الضوئية للمسح الضوئي للرموز من 1D خطي (Code 128, EAN, UPC) و 2D المصفوفة (QR Code, DataMatrix) على لوحات أسماء المعدات، وتعبئة قطع الغيار، وملفات المخزون، التي تربط مباشرة بصحائف البيانات التقنية وقطع غيار OEM.",
                 "howToUse": [
-                    "Choose between Live Camera Scan or Upload Image mode.",
-                    "For Live Camera: aim camera squarely at the barcode under adequate lighting.",
-                    "For Image Upload: select a captured photo from your mobile device or PC.",
-                    "Review the decoded component identifier, manufacturer metadata, and part specs."
+                    "اختر بين أشعة الكاميرا الحية أو طريقة التصوير",
+                    "للكاميرا الحية: صوب الكاميرا مباشرة في الشواء تحت الإضاءة الكافية.",
+                    "لـ \"إميغاج\" في تحميل: اختيار صورة مأخوذة من جهازك المحمول أو \"بي سي\"",
+                    "قم بمراجعة معرف المكون الذي تم فك تشفيره، وبيانات تعريف الشركة المصنعة، ومواصفات الجزء."
                 ],
-                "formula": "Optical Luminance Thresholding → Edge Transition Decode → Radix Payload Mapping",
                 "tips": [
-                    "Tilt the camera 10–20° to avoid direct specular reflections from glossy steel machine nameplates.",
-                    "Wipe away oily film and dust from barcode labels to improve contrast and instant lock-on."
-                ]
+                    "تذيب الكاميرا 10-20 درجة لتجنب التأملات المباشرة المضاربة من الألة الصلبة المُتوهجة.",
+                    "امسحوا أفلام الزيت و غبار من علامات الشوكود لتحسين التناقض و القفل الفوري"
+                ],
+                "formula": "Optical Luminance Thresholding → Edge Transition Decode → Radix Payload Mapping"
             },
             "reliabilityMtbfMttr": {
-                "title": "How RAMS MTBF / MTTR Reliability Suite Works",
-                "badge": "ISO 14224 & IEEE 493 RAMS",
+                "title": "كيف تعمل مجموعة موثوقية RAMS MTBF / MTTR",
+                "badge": "ISO 14224 و IEEE 493 RAMS",
                 "standards": [
                     "ISO 14224 (Equipment Reliability)",
                     "IEEE 493 (Gold Book)",
                     "MIL-HDBK-217"
                 ],
-                "howItWorks": "RAMS frameworks mathematically evaluate machinery health: MTBF measures average operational uptime between breakdowns (T_op / N), MTTR measures mean corrective downtime to restore operation (T_down / N), and Failure Intensity λ (1 / MTBF) models the exponential mission survival probability R(t) = exp(-λt).",
+                "howItWorks": "تقيّم أطر RAMS صحة الآلات رياضياً: يقيس MTBF متوسط وقت التشغيل بين الأعطال (T_op / N)، ويقيس MTTR متوسط وقت التوقف التصحيحي لاستعادة التشغيل (T_down / N)، ويُمثّل معدل شدة الفشل λ (1 / MTBF) احتمال بقاء المهمة الأسي R(t) = exp(-λt).",
                 "howToUse": [
-                    "Select an Industrial Benchmark Preset (Slurry Pump, CNC Spindle, Packaging Line, Chiller, Robot, VFD) or input custom data.",
-                    "Aggregate Sizing: enter operating timeframe, accumulated downtime, and verified breakdown incident counts.",
-                    "Incident Log: log failure events with subsystem tags and maintenance costs to analyze empirical standard deviation (σ).",
-                    "Mission Decay: adjust continuous run goal (t) to plot survival curve R(t) and inspect B10/B50 life thresholds.",
-                    "Availability & Loss: benchmark against Six Sigma 'Nines of Availability' and simulate financial ROI from MTTR reduction."
+                    "(ب) اختيار مُنشأة صناعية (مُجمعة سلوري ، و سي إن سبندل وخط التعبئة، و &quot",
+                    "الحجم الإجمالي: أدخل الإطار الزمني للتشغيل، ووقت التوقف المتراكم، وعدد حوادث الأعطال التي تم التحقق منها.",
+                    "سجل الحوادث: سجّل أحداث الأعطال مع وسوم النظام الفرعي وتكاليف الصيانة لتحليل الانحراف المعياري التجريبي (σ).",
+                    "اضمحلال المهمة: اضبط هدف التشغيل المستمر (t) لرسم منحنى البقاء R(t) وفحص حدود العمر B10/B50.",
+                    "(الفقدان: معيار قياسي ضد (سيغما) تسعة من (التوفر) و محاكاة (المكتب) المالي من تخفيض (ميتر)"
                 ],
-                "formula": "MTBF = (T_total - T_down) / N  |  MTTR = T_down / N  |  λ = 1 / MTBF  |  Ao = MTBF / (MTBF + MTTR)  |  R(t) = e^(-λt)",
                 "tips": [
-                    "Inherent Availability (Ao) reflects equipment design capability, whereas Operational Availability factors in real-world maintenance logistics.",
-                    "A 30% reduction in MTTR via rapid response SOPs and parts kitting often delivers faster ROI than increasing MTBF alone."
-                ]
+                    "ويعكس توافرها القدرة على تصميم المعدات، في حين أن عوامل التوافر التشغيلي في مجال اللوجستيات المتعلقة بصيانة العالم الحقيقي.",
+                    "غالبًا ما يؤدي التخفيض بنسبة 30% في MTTR من خلال إجراءات التشغيل المعيارية (SOPs) للاستجابة السريعة ومجموعة الأجزاء إلى توفير عائد استثمار أسرع من زيادة MTBF وحدها."
+                ],
+                "formula": "MTBF = (T_total - T_down) / N  |  MTTR = T_down / N  |  λ = 1 / MTBF  |  Ao = MTBF / (MTBF + MTTR)  |  R(t) = e^(-λt)"
             },
             "predictiveMaintenance": {
-                "title": "How Predictive Maintenance AI Works",
-                "badge": "Predictive Maintenance (PdM)",
+                "title": "كيف يعمل الذكاء الاصطناعي للصيانة التنبؤية",
+                "badge": "الصيانة التنبؤية",
                 "standards": [
                     "ISO 13374 (Condition Monitoring)",
                     "PdM 4.0"
                 ],
-                "howItWorks": "Predictive Maintenance uses machine learning classifiers and thermal/vibrational aging models to analyze runtime sensor telemetry. It detects subtle multi-sensor degradation signatures before catastrophic functional breakdown occurs.",
+                "howItWorks": "(ج) استخدامات الصيانة الافتراضية لتصنيف أجهزة التصنيف، ونماذج العصر الحراري/الذبذبية لتحليل أجهزة الاستشعار عن بعد في فترات الدوام، وهي تكتشف توقيعات تحلل متعددة أجهزة الاستشعار دون الإقليمية قبل حدوث انهيار وظيفي كارثي.",
                 "howToUse": [
-                    "Option A (Batch Data Analysis): Paste CSV telemetry (e.g. equipment_id, runtime_hours, temperature, vibration_level) and click Analyze Data.",
-                    "Option B (Component Failure Mode Lookup): Enter component category and operating hours to retrieve known failure modes and inspection intervals.",
-                    "Review prioritized risk classifications and schedule proactive maintenance tasks."
+                    "الخيار ألف (تحليل البيانات): قياسات عن بعد بواسطة القس (CSV) (مثل المعدات - id، وزمن العمل - ساعة، ودرجة الحرارة، والهتز - المستوى)، ونقر بيانات التحليل.",
+                    "الخيار باء (البحث عن طريقة الفشل): إدخال الفئة وساعات التشغيل لاسترجاع أساليب الفشل المعروفة وفترات التفتيش.",
+                    "استعراض تصنيفات المخاطر ذات الأولوية والجدول الزمني لمهام الصيانة الاستباقية."
                 ],
-                "formula": "Telemetry Feature Matrix → Time-Series Anomaly Detection → Remaining Useful Life (RUL)",
                 "tips": [
-                    "Provide normal baseline operating temperatures and vibration levels for more accurate anomaly detection.",
-                    "Acting on early warnings prevents secondary damage to shafts, couplings, and motor windings."
-                ]
+                    "توفير درجات حرارة التشغيل الأساسية العادية ومستويات الاهتزاز لكشف الشذوذ بشكل أدق.",
+                    "فالتصرف في الإنذار المبكر يحول دون إلحاق أضرار ثانوية بالسرقات، والقوارب، ورياح السيارات."
+                ],
+                "formula": "Telemetry Feature Matrix → Time-Series Anomaly Detection → Remaining Useful Life (RUL)"
+            },
+            "analogScaling": {
+                "title": "تحجيم الإشارة التناظرية PLC",
+                "badge": "مداخل/مخارج PLC التناظرية وأجهزة الإرسال",
+                "standards": [
+                    "IEC 61131-3",
+                    "NAMUR NE43",
+                    "ISA-50.1"
+                ],
+                "howItWorks": "عينة من نماذج مدخلات المشابك الصناعية إشارات أجهزة الإرسال الكهربائية (4-20mA و 0-10V) ورقمنة هذه الأجهزة في عديات البخار الخام (مثل 0.2748 في سيمنس، 0.3767 في روكويل)، وينشئ هذا الحساب الموصل خطاً يرتقي منحدراً واعتراضاً من طراز c لرسم قيم المبيدات الخام في وحدات هندسية مُعينة.",
+                "howToUse": [
+                    "(اختاروا أسرتكم (الرجال S7-1200/1500، أو (روكويل سيك سيلوغكس)، أو (كوم أي سي دي)",
+                    "اختر نوع الإشارة الكهربائية للجهاز (الرقم 4-20mA)",
+                    "حدد نطاق وحدة هندسة العمليات (على سبيل المثال، من 0 إلى 100 بار، -50 إلى +150 درجة مئوية).",
+                    "استخدم المنزلق التفاعلي لمحاكاة قيم المستشعرات المباشرة، واختبار حدود أخطاء NAMUR NE43، ونسخ منطق SCL / النص المنظم المُولّد تلقائياً."
+                ],
+                "tips": [
+                    "ويحدد معيار NAMUR NE43 التيارات دون 3.6mA بأنها عيوب في كسر الأسلاك، وأكثر من 20.5mA بأنها أخطاء في الدائرة القصيرة/الخارجة عن المدى.",
+                    "استخدمي كوخ الملتوية المحمي مع الإنهاء الأرضي الوحيد لمنع 50/60 Hz الضجيج على خطوط الإشارات المشابهة"
+                ],
+                "formula": "Linear Equation: EU = ((Raw - RawMin) / (RawMax - RawMin)) × (EUMax - EUMin) + EUMin"
+            },
+            "modbusCalculator": {
+                "title": "حاسبة إطارات Modbus",
+                "badge": "اتصالات حافلة المجال",
+                "standards": [
+                    "Modbus-IDA v1.1b",
+                    "EIA-485 / RS-485",
+                    "IEC 61158"
+                ],
+                "howItWorks": "يستخدم Modbus RTU فحص CRC-16 على شبكات RS-485 التسلسلية. يستخدم Modbus TCP ترويسة MBAP من 7 بايتات والمنفذ 502 دون الفحص التسلسلي. CRC-16/Modbus: 0xA001, Init 0xFFFF.",
+                "howToUse": [
+                    "CRC-16 و Frame Dissector: Paste raw hex message bytes to calculate checksum and generate ready-to-transmit RTUpackets.",
+                    "Frame Builder: Select Function Code (01, 02, 03, 04, 05, 06, 16), Slave ID, and Register Address to build valid RTU و TCPpacket strings.",
+                    "معالجة السجل: تُحول بين عناوين البطاقات القائمة على أساس واحد من PLC/SCADA (40001 و30001 و00001) وقابلات سداسي كلوريد السلك الخام (0x00).",
+                    "مفكك أعداد الفاصلة العائمة 32 بت: ادمج سجلّي حفظ 16 بت في عدد عائم أحادي الدقة IEEE-754 عبر تنسيقات Big-Endian وLittle-Endian وتبديل البايتات."
+                ],
+                "tips": [
+                    "ويحتاج مودبوس للوحدة إلى 3.5 أوقات من أوقات الدوام في الحافلات الصامتة بين أطر متتالية.",
+                    "RS-485 الحافلات تتطلب 120 مقاوما للإنهاء في كلا الخطين الماديين للقضاء على انعكاسات الإشارات."
+                ],
+                "formula": "CRC-16/Modbus: Poly = 0xA001 (0x8005 reversed), Init = 0xFFFF, Low Byte First (LSB then MSB)"
+            },
+            "pcbTraceWidth": {
+                "title": "عرض مسار PCB",
+                "badge": "معايير IPC-2152",
+                "standards": [
+                    "IPC-2152",
+                    "IPC-2221B",
+                    "UL 796"
+                ],
+                "howItWorks": "وعندما تتدفق الطاقة الكهربائية من خلال أثر النحاس PCB، تولد المقاومة الكهربائية حرارة جوول (I2R). ويحدد معيار IPC-2152 الصيغ المتصلة بالحد الأقصى للسيارات المستمرة (الأبوم) وارتفاع درجة حرارة السلوك المسموح به (DT °C) إلى الحد الأدنى من المساحة الشاملة للنحاس.",
+                "howToUse": [
+                    "(أ) أن يحدد الهدف الحالي المستمر (ألف) أن الأثر يجب أن يُجرى بأمان.",
+                    "تحديد درجة الحرارة المسموح بها (الرمز (D.T): القيم النموذجية هي 10 درجات مئوية بالنسبة للتصميمات المحافظة أو 20 درجة مئوية بالنسبة لمخططات التعاقد.",
+                    "(أ) اختيار مرض النحاس (نوز/نفوق2): 1 oz (35 ميكروم) معيار، 2 oz (70 ميكروم)، لوحات عالية الطاقة، 0.5 oz (17.5 ميكروم).",
+                    "اختر موضع الطبقة: تعمل المسارات الخارجية (أعلى / أسفل) على تبديد الحرارة أسرع بكثير في الهواء الطلق مقارنة بمسارات الطبقة الداخلية المعزولة."
+                ],
+                "tips": [
+                    "وتحتاج آثار طائرات الطاقة الداخلية إلى ما يقرب من 2 x المنطقة المتقاطعة من الآثار الخارجية بسبب العزل الحراري لثاني أكسيد الكربون.",
+                    "بالنسبة للتيار العالي (> 5A)، استخدم صب المضلعات أو قم بتجميع الآثار العلوية والسفلية معًا باستخدام صفائف من الممرات الحرارية المتوازية."
+                ],
+                "formula": "IPC-2221 Area: A = ( I / (k · ΔT^0.44) )^(1 / 0.725) | Width = Area / Thickness"
+            },
+            "smdDecoder": {
+                "title": "مفكك رموز SMD",
+                "badge": "حزم SMD ورموز EIA",
+                "standards": [
+                    "EIA-96",
+                    "EIA-RS-198",
+                    "IPC-SM-782"
+                ],
+                "howItWorks": "تستخدم المكوّنات السطحية (SMD/SMT) رموز وسم مدمجة بسبب قيود الحجم. تستخدم الرموز المكوّنة من 3 أرقام (±5%) رقمين معنويين مع مضاعف قوة للعدد 10؛ وتستخدم رموز 4 أرقام (±1%) ثلاثة أرقام مع مضاعف؛ ويستخدم EIA-96 فهرساً من رقمين من نطاق 96 قيمة مع حرف مضاعف (Z, Y, X, A, B, C, D, E, F).",
+                "howToUse": [
+                    "SMD Resistors: Type 3-digit (e.g. 103), 4-digit(e.g, 4702), decimal notation (e.مثال 4R7, R050), or EIA-96 codes (e. example 01C, 68X).",
+                    "مكثفات SMD: أدخل ترميز المكثف المكوّن من 3 أرقام (مثل 104) لحساب القيمة بوحدات pF وnF وµF.",
+                    "آثار SMD: راجع الجدول المرجعي لأبعاد العبوة لتحديد القوة الكهربائية للمكونات، وجهد التشغيل، وهندسة اللوحة."
+                ],
+                "tips": [
+                    "رسالة \"R\" تمثل نقطة عشرية لقيم أوم جزئية مثل \"R050\" = 0.050 درجة مئوية (50 متراً من مقاوم الحس الحالي).",
+                    "0805 و0603 هما أكثر أحجام الطرود شيوعا للضوابط الصناعية المدمجة واللوحات الفرعية لمركبات PLC."
+                ],
+                "formula": "3-Digit: (D1 D2) × 10^D3 Ω | 4-Digit: (D1 D2 D3) × 10^D4 Ω | EIA-96: Base(Index) × Multiplier"
             }
         }
     },
     "reliabilityMtbfMttr": {
-        "title": "Industrial Reliability & RAMS Suite",
-        "subtitle": "MTBF, MTTR, MTTF, Malfunction Rate (λ) & Operational Availability",
-        "description": "Certified reliability calculations adhering to ISO 14224, IEEE 493 (Gold Book), and MIL-HDBK-217.",
+        "title": "موقع الموثوقية الصناعية",
+        "subtitle": "MTBF, MTTR, MTTF, Malfunction Rate (co) و Operational Availability",
+        "description": "حسابات موثوقية معتمدة وفق ISO 14224 وIEEE 493 (الكتاب الذهبي) وMIL-HDBK-217.",
         "tabs": {
-            "aggregate": "Aggregate Estimator",
-            "incidentLog": "Incident Log & Stats",
-            "missionCurve": "Reliability Curve R(t)",
-            "availability": "Availability & Cost Impact"
+            "aggregate": "المنشط المجمّع",
+            "incidentLog": "Incident Log و Stats",
+            "missionCurve": "(ر) منح الاستقلالية",
+            "availability": "الأثر المترتب على التكلفة"
         },
         "inputs": {
-            "totalOperatingTime": "Total Operating Time (T_op / T_total)",
-            "totalDowntime": "Total Repair Downtime (T_down)",
-            "failureCount": "Failure Count (N_failures)",
-            "timeUnit": "Operating Time Base",
-            "hourlyCost": "Hourly Downtime Cost Rate ($/hr)",
-            "repairCost": "Average Repair Labor & Parts Cost ($/incident)",
-            "missionTime": "Target Continuous Mission Duration (t)",
-            "presetLabel": "Load Industrial Benchmark Preset"
+            "totalOperatingTime": "مجموع وقت التشغيل (تي -وب)/تي - المجموع)",
+            "totalDowntime": "مجموع ساعات العمل في الإصلاح (ت - صفر)",
+            "failureCount": "الفشل الكونت (N_failures)",
+            "timeUnit": "قاعدة التوقيت التشغيلي",
+            "hourlyCost": "معدل تكلفة العمل غير المنفق (بالدولار/الشهر)",
+            "repairCost": "متوسط تكلفة عمل الإصلاح (دولار/حادث)",
+            "missionTime": "المدة (t)",
+            "presetLabel": "نقطة البداية"
         },
         "metrics": {
-            "mtbf": "Mean Time Between Failures (MTBF)",
-            "mttr": "Mean Time To Repair (MTTR)",
-            "mttf": "Mean Time To Failure (MTTF)",
-            "failureRate": "Malfunction / Failure Rate (λ)",
-            "availability": "Operational Availability (Ao)",
-            "unavailability": "System Unavailability (Q)",
-            "reliabilityR": "Mission Survival Probability R(t)",
-            "unreliabilityF": "Failure Probability F(t)",
-            "annualCost": "Annualized Downtime Financial Impact",
-            "fit": "Failures in Time (FIT / 10⁹ hrs)",
-            "afr": "Annualized Failure Rate (AFR %)"
+            "mtbf": "متوسط الوقت بين حالات الفشل (MTBF)",
+            "mttr": "متوسط وقت الإصلاح (MTTR)",
+            "mttf": "متوسط الوقت حتى الفشل (MTTF)",
+            "failureRate": "معدل العطل / الفشل (λ)",
+            "availability": "التوفر التشغيلي (Ao)",
+            "unavailability": "عدم توافر النظام (Q)",
+            "reliabilityR": "احتمال بقاء البعثة",
+            "unreliabilityF": "عدم القدرة على التنبؤ",
+            "annualCost": "الأثر المالي السنوي المترتب على العمل",
+            "fit": "الفشل في الوقت (FIT / 109 hrs)",
+            "afr": "معدل الفشل السنوي (نسبة مئوية)"
         },
         "presets": {
-            "pump": "Continuous Centrifugal Pump",
-            "cnc": "CNC High-Speed Spindle Drive",
-            "packaging": "Automated Packaging Line",
-            "chiller": "Industrial Screw Chiller Package",
-            "robot": "6-Axis Robotic Welding Cell",
-            "vfd": "Inverter-Duty VFD & Motor System"
+            "pump": "الكم المستمر من الطاردات المركزية",
+            "cnc": "محرك المغزل عالي السرعة باستخدام الحاسب الآلي",
+            "packaging": "خط التعبئة الآلي",
+            "chiller": "مجموعة من شرائح الدجاج الصناعية",
+            "robot": "خلية اللحام الآلي",
+            "vfd": "نظام محركات الدفتر - الدويتي"
         },
         "units": {
-            "hours": "Hours",
-            "days": "Days",
-            "shifts": "8h Shifts",
-            "cycles": "Cycles"
+            "hours": "ساعات",
+            "days": "أيام",
+            "shifts": "مناوبات 8 ساعات",
+            "cycles": "الحلقتان"
         },
-        "isoCompliance": "ISO 14224 & IEEE 493 RAMS Standard Compliance"
+        "isoCompliance": "الامتثال لمعايير ISO 14224 وIEEE 493 (RAMS)"
     }
 }

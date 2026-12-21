@@ -81,7 +81,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { Separator } from '@/components/ui/separator';
 import { RichContentRenderer } from '@/components/community/rich-content-renderer';
 import { ReputationBadge } from '@/components/community/reputation-badge';
@@ -105,6 +105,7 @@ function ReportDialog({
   contentType: 'thread' | 'comment';
   onOpenChange: (open: boolean) => void;
 }) {
+  const ui = useUiText();
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -156,7 +157,7 @@ function ReportDialog({
     <DialogContent>
       <DialogHeader>
         <DialogTitle>{t('thread.reportDialog.title')}</DialogTitle>
-        <DialogDescription>{t('thread.reportDialog.description', { contentType })}</DialogDescription>
+        <DialogDescription>{t('thread.reportDialog.description', { contentType: ui(contentType === 'thread' ? 'Thread' : 'Comment').toLocaleLowerCase() })}</DialogDescription>
       </DialogHeader>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -226,6 +227,7 @@ function CommentItem({
   onQuote: (text: string, author: string) => void;
   onMarkSolution: (commentId: string) => void;
 }) {
+  const ui = useUiText();
   const { user } = useUser();
   const firestore = useFirestore();
   const [openReport, setOpenReport] = useState(false);
@@ -307,7 +309,7 @@ function CommentItem({
               </span>
             </div>
             <p className="text-[11px] text-muted-foreground mt-0.5">
-              {comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : 'Just now'}
+              {comment.createdDate ? new Date(comment.createdDate.seconds * 1000).toLocaleString() : ui("Just now")}
             </p>
           </div>
         </div>
@@ -365,6 +367,7 @@ function CommentItem({
 }
 
 export default function ThreadDetailPage() {
+  const ui = useUiText();
   const { numericId } = useParams();
   const router = useRouter();
   const { user, isUserLoading } = useUser();
@@ -389,14 +392,14 @@ export default function ThreadDetailPage() {
       await deleteDoc(doc(firestore, 'community_threads', liveThread.id));
       toast({
         title: t('admin.allThreadsDeleted') || 'Thread Deleted',
-        description: 'Discussion thread was successfully deleted by Administrator.',
+        description: ui("Discussion thread was successfully deleted by Administrator."),
       });
       router.push('/community');
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Error Deleting Thread',
-        description: error.message || 'Could not delete thread.',
+        title: ui("Error Deleting Thread"),
+        description: error.message || ui("Could not delete thread."),
       });
       setIsDeleting(false);
     }
@@ -458,8 +461,8 @@ export default function ThreadDetailPage() {
       localStorage.setItem('em_bookmarked_threads', JSON.stringify(ids));
       setIsBookmarked(!exists);
       toast({
-        title: exists ? 'Bookmark Removed' : 'Thread Bookmarked',
-        description: exists ? 'Removed from saved discussions.' : 'Saved to your bookmarked discussions.',
+        title: exists ? ui("Bookmark Removed") : ui("Thread Bookmarked"),
+        description: exists ? ui("Removed from saved discussions.") : ui("Saved to your bookmarked discussions."),
       });
     } catch {}
   };
@@ -468,8 +471,8 @@ export default function ThreadDetailPage() {
     if (typeof window !== 'undefined') {
       navigator.clipboard.writeText(window.location.href);
       toast({
-        title: 'Link Copied',
-        description: 'Discussion link copied to clipboard.',
+        title: ui("Link Copied"),
+        description: ui("Discussion link copied to clipboard."),
       });
     }
   };
@@ -553,14 +556,14 @@ export default function ThreadDetailPage() {
           size: file.size,
         });
         toast({
-          title: 'File Uploaded',
-          description: `Attached "${file.name}" via MEGA`,
+          title: ui("File Uploaded"),
+          description: `MEGA · ${file.name}`,
         });
       } catch (err: any) {
         toast({
           variant: 'destructive',
-          title: 'File Upload Failed',
-          description: err.message || 'Could not upload file to MEGA',
+          title: ui("File Upload Failed"),
+          description: err.message || ui("Could not upload file to MEGA"),
         });
       } finally {
         setIsUploadingCommentFile(false);
@@ -590,7 +593,7 @@ export default function ThreadDetailPage() {
       toast({
         variant: 'destructive',
         title: t('toast.errorTitle'),
-        description: error.message || 'Failed to update thread lock status.',
+        description: error.message || ui("Failed to update thread lock status."),
       });
     }
   };
@@ -620,7 +623,7 @@ export default function ThreadDetailPage() {
     }
 
     if (!newComment.trim() && !commentFile) {
-      toast({ variant: 'destructive', title: 'Empty comment', description: 'Cannot post an empty comment.' });
+      toast({ variant: 'destructive', title: ui("Empty comment"), description: ui("Cannot post an empty comment.") });
       return;
     }
 
@@ -653,7 +656,7 @@ export default function ThreadDetailPage() {
       toast({
         variant: 'destructive',
         title: t('toast.errorTitle'),
-        description: error.message || 'Could not post your comment.',
+        description: error.message || ui("Could not post your comment."),
       });
     } finally {
       setIsPosting(false);
@@ -677,7 +680,7 @@ export default function ThreadDetailPage() {
       toast({
         variant: 'destructive',
         title: t('toast.errorTitle'),
-        description: error.message || 'Could not like the thread.',
+        description: error.message || ui("Could not like the thread."),
       });
     }
   };
@@ -691,14 +694,14 @@ export default function ThreadDetailPage() {
         solvedCommentId: commentId,
       });
       toast({
-        title: 'Solution Accepted!',
-        description: 'This reply has been marked as the verified engineering solution.',
+        title: ui("Solution Accepted!"),
+        description: ui("This reply has been marked as the verified engineering solution."),
       });
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: error.message || 'Failed to mark accepted solution.',
+        title: ui("Error"),
+        description: error.message || ui("Failed to mark accepted solution."),
       });
     }
   };
@@ -731,7 +734,7 @@ export default function ThreadDetailPage() {
         <AlertTriangle className="w-12 h-12 text-primary mx-auto mb-3" />
         <h2 className="text-xl font-bold">{t('thread.threadNotFound')}</h2>
         <Button asChild className="mt-4">
-          <Link href="/community">Return to Community</Link>
+          <Link href="/community">{ui("Return to Community")}</Link>
         </Button>
       </div>
     );
@@ -770,7 +773,7 @@ export default function ThreadDetailPage() {
           <div className="flex flex-wrap items-center gap-2 mb-2">
             {isCategoryLocked && (
               <Badge variant="outline" className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-semibold flex items-center gap-1">
-                <Lock className="w-3.5 h-3.5" /> Category Locked (Staff Only)
+                <Lock className="w-3.5 h-3.5" /> {ui("Category Locked (Staff Only)")}
               </Badge>
             )}
             {isThreadLocked && (
@@ -780,7 +783,7 @@ export default function ThreadDetailPage() {
             )}
             {liveThread.isSolved && (
               <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Solved Discussion
+                <CheckCircle2 className="w-3.5 h-3.5" /> {ui("Solved Discussion")}
               </Badge>
             )}
             {liveThread.tag && (
@@ -790,7 +793,7 @@ export default function ThreadDetailPage() {
             )}
             {liveThread.rcaData && (
               <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-semibold flex items-center gap-1">
-                <GitBranch className="w-3.5 h-3.5" /> Root Cause Analysis (5-Why)
+                <GitBranch className="w-3.5 h-3.5" /> {ui("Root Cause Analysis (5-Why)")}
               </Badge>
             )}
           </div>
@@ -823,7 +826,7 @@ export default function ThreadDetailPage() {
                 <span>
                   {liveThread.createdDate
                     ? new Date(liveThread.createdDate.seconds * 1000).toLocaleDateString()
-                    : 'Recently'}
+                    : ui("Recently")}
                 </span>
               </CardDescription>
             </div>
@@ -834,10 +837,10 @@ export default function ThreadDetailPage() {
                 size="sm"
                 onClick={() => setOpenExportDialog(true)}
                 className="h-8 gap-1.5 text-xs text-primary border-primary/30 hover:bg-primary/10"
-                title="Export as SOP / Work Instruction PDF"
+                title={ui("Export as SOP / Work Instruction PDF")}
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Export SOP (PDF)</span>
+                <span className="hidden sm:inline">{ui("Export SOP (PDF)")}</span>
               </Button>
 
               {canModerate && (
@@ -861,11 +864,11 @@ export default function ThreadDetailPage() {
                 size="icon"
                 onClick={handleToggleBookmark}
                 className={cn('h-8 w-8', isBookmarked && 'text-primary')}
-                title={isBookmarked ? 'Remove Bookmark' : 'Bookmark Thread'}
+                title={isBookmarked ? ui("Remove Bookmark") : ui("Bookmark Thread")}
               >
                 <Bookmark className={cn('w-4 h-4', isBookmarked && 'fill-current')} />
               </Button>
-              <Button variant="ghost" size="icon" onClick={handleShare} className="h-8 w-8" title="Share Discussion">
+              <Button variant="ghost" size="icon" onClick={handleShare} className="h-8 w-8" title={ui("Share Discussion")}>
                 <Share2 className="w-4 h-4" />
               </Button>
 
@@ -945,7 +948,7 @@ export default function ThreadDetailPage() {
                             {isDeleting ? (
                               <>
                                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                                Deleting...
+                                {ui("Deleting...")}
                               </>
                             ) : (
                               t('admin.deleteSingleThread') || 'Delete Thread'
@@ -976,12 +979,12 @@ export default function ThreadDetailPage() {
                 <FileText className="w-5 h-5 text-blue-500 flex-shrink-0" />
                 <div className="truncate">
                   <p className="font-semibold text-foreground truncate">{liveThread.attachedFile.name}</p>
-                  <p className="text-[10px] text-muted-foreground">Technical attachment</p>
+                  <p className="text-[10px] text-muted-foreground">{ui("Technical attachment")}</p>
                 </div>
               </div>
               <Button asChild size="sm" variant="outline" className="h-8 text-xs gap-1.5 border-blue-500/40 hover:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex-shrink-0">
                 <a href={liveThread.attachedFile.url} target="_blank" rel="noopener noreferrer">
-                  <Download className="w-3.5 h-3.5" /> Download Document
+                  <Download className="w-3.5 h-3.5" /> {ui("Download Document")}
                 </a>
               </Button>
             </div>
@@ -1041,7 +1044,7 @@ export default function ThreadDetailPage() {
               <span className="flex items-center gap-1.5 font-medium">
                 <Lock className="w-3.5 h-3.5 flex-shrink-0" />
                 {isCategoryLocked
-                  ? 'Staff Override: This category is locked for regular members, but you can post comments as a Moderator/Admin.'
+                  ? ui("Staff Override: This category is locked for regular members, but you can post comments as a Moderator/Admin.")
                   : (t('thread.lockedModeratorNote') || 'This thread is locked for regular members. You can reply as a moderator or unlock it.')}
               </span>
               {isThreadLocked && (
@@ -1080,12 +1083,12 @@ export default function ThreadDetailPage() {
                     {isUploadingCommentFile ? (
                       <>
                         <Loader2 className="w-3 h-3 animate-spin text-blue-500" />
-                        Uploading {commentUploadProgress}%
+                        {ui("Uploading")} {commentUploadProgress}%
                       </>
                     ) : (
                       <>
                         <Paperclip className="w-3 h-3 text-blue-500" />
-                        {commentFile ? 'File Attached' : '+Attach File'}
+                        {commentFile ? ui("File Attached") : ui("+Attach File")}
                       </>
                     )}
                   </Button>
@@ -1125,7 +1128,7 @@ export default function ThreadDetailPage() {
                 <div className="space-y-1.5 p-2.5 rounded-lg border border-blue-500/30 bg-blue-500/5">
                   <div className="flex items-center justify-between text-xs font-semibold">
                     <span className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-medium">
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" /> Uploading
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" /> {ui("Uploading")}
                     </span>
                     <span className="font-mono font-bold text-blue-600 dark:text-blue-400">{commentUploadProgress}%</span>
                   </div>
@@ -1144,7 +1147,7 @@ export default function ThreadDetailPage() {
                     <FileText className="w-4 h-4 text-blue-500 flex-shrink-0" />
                     <div className="truncate">
                       <span className="font-semibold text-foreground truncate block">{commentFile.name}</span>
-                      <span className="text-[10px] text-muted-foreground">Attached via MEGA</span>
+                      <span className="text-[10px] text-muted-foreground">{ui("Attached via MEGA")}</span>
                     </div>
                   </div>
                   <Button

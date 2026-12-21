@@ -1,5 +1,5 @@
 {
-    "title": "أدوات Mate+ الهندسية المتقدمة",
+    "title": "أدوات Mate+ الهندسية المتميزة",
     "description": "حزمة متكاملة تشمل 12 محاكيًا في الوقت الفعلي، محركات تشخيص بالذكاء الاصطناعي، وحاسبات فيزيائية دقيقة.",
     "notSubscribedTitle": "هذه ميزة متقدمة خاصة بـ Mate+",
     "notSubscribedDescription": "هذه الأداة حصرية لمشتركي باقة Mate+.",
@@ -15,7 +15,8 @@
         "electrical": "كهرباء",
         "mechanical": "ميكانيكا",
         "fluid": "سوائل وهيدروليك",
-        "kpi": "📊 KPI & Reliability"
+        "kpi": "📊 مؤشرات الأداء الرئيسية والموثوقية",
+        "workbench": "مساحة العمل"
     },
     "tools": {
         "hydraulics-flow": {
@@ -31,39 +32,39 @@
             "description": "تصنيف المكونات الصناعية ومواصفاتها آلياً من خلال الصور.",
             "toast": {
                 "noImage": {
-                    "title": "Image required",
-                    "description": "Upload an image first."
+                    "title": "التصوير المطلوب",
+                    "description": "ارفعي صورة أولاً"
                 },
                 "error": {
-                    "title": "Recognition failed",
-                    "description": "Could not recognize this part."
+                    "title": "فشل الاعتراف",
+                    "description": "لم أستطع التعرف على هذا الجزء"
                 }
             },
             "premiumFeature": {
-                "title": "Mate+ feature",
-                "description": "Upgrade to use part recognition.",
-                "upgradeButton": "Upgrade to Mate+"
+                "title": "ميزات + سمة",
+                "description": "ترقّي إلى استخدام الاعتراف الجزئي.",
+                "upgradeButton": "الترقية إلى Mate+"
             },
             "input": {
-                "imageLabel": "Part image",
-                "uploadInstruction": "Upload a clear image",
-                "descriptionLabel": "Additional description",
-                "descriptionPlaceholder": "Describe the part or symptoms",
-                "recognizingButton": "Recognizing...",
-                "recognizeButton": "Recognize part"
+                "imageLabel": "صورة جزئية",
+                "uploadInstruction": "تحميل صورة واضحة",
+                "descriptionLabel": "وصف إضافي",
+                "descriptionPlaceholder": "وصف الجزء أو الأعراض",
+                "recognizingButton": "....",
+                "recognizeButton": "الاعتراف بجزء"
             },
             "results": {
-                "title": "Recognition results",
-                "loading": "Analyzing image...",
-                "errorTitle": "No result",
-                "partName": "Part name",
-                "materials": "Materials",
-                "description": "Description",
-                "manufacturerUrl": "Manufacturer website",
-                "visitManufacturer": "Visit manufacturer",
-                "productUrl": "Product page",
-                "viewProductPage": "View product page",
-                "noResults": "No results found"
+                "title": "نتائج الاعتراف",
+                "loading": "صورة تحليلية...",
+                "errorTitle": "لا نتيجة",
+                "partName": "اسم الجزء",
+                "materials": "المواد",
+                "description": "الوصف",
+                "manufacturerUrl": "موقع المصنع",
+                "visitManufacturer": "مصنّع زائر",
+                "productUrl": "صفحة المنتج",
+                "viewProductPage": "عدد منتجات الفيديو",
+                "noResults": "لم تعثر أي نتائج"
             }
         },
         "vibration-analysis": {
@@ -103,28 +104,80 @@
             "description": "قياس كفاءة المعدات من خلال الجاهزية والأداء ومعدل الجودة."
         },
         "mttr-calculator": {
-            "title": "MTTR (Mean Time To Repair) Calculator",
-            "description": "Calculate average corrective maintenance and recovery duration per incident to evaluate maintainability and technician efficiency."
+            "title": "حاسبة MTTR (متوسط وقت الإصلاح)",
+            "description": "حساب متوسط مدة الصيانة التصحيحية والانتعاش لكل حادث لتقييم مدى القدرة على الصيانة والكفاءة التقنية."
         },
         "mtbf-calculator": {
-            "title": "MTBF (Mean Time Between Failures) Calculator",
-            "description": "Evaluate mean operating uptime hours between breakdowns to benchmark machine reliability and availability."
+            "title": "حاسبة MTBF (متوسط الوقت بين حالات الفشل).",
+            "description": "(ب) تقدير متوسط ساعات العمل الإضافية بين الانهيار إلى درجة موثوقية الأجهزة ومدى توافرها."
         },
         "malfunction-rate-calculator": {
-            "title": "Malfunction & Failure Rate (λ) Calculator",
-            "description": "Determine failure frequency (λ), FIT rates per billion hours, and annualized failure percentage (AFR %)."
+            "title": "معدل العجز (العجز)",
+            "description": "حدّد تكرار الأعطال (λ)، ومعدلات FIT لكل مليار ساعة، ونسبة الأعطال السنوية (AFR %)."
         },
         "reliability-mtbf-mttr": {
-            "title": "Industrial Reliability & RAMS Solver (MTBF / MTTR)",
-            "description": "Calculate MTBF, MTTR, MTTF, failure rate λ, inherent availability Ao, and exponential mission reliability curves R(t) per ISO 14224."
+            "title": "Industrial Reliability و RAMS Solver (MTBF / MTTR)",
+            "description": "احسب MTBF وMTTR وMTTF ومعدل الفشل λ والتوفر الكامن Ao ومنحنيات موثوقية المهمة الأسية R(t) وفق ISO 14224."
         },
         "ai-copilot": {
-            "title": "AI engineering copilot",
-            "description": "Get engineering assistance and diagnostic guidance."
+            "title": "AI هندسة النواة",
+            "description": "الحصول على مساعدة هندسية وتوجيه تشخيصي."
         },
         "hydraulic-simulator": {
-            "title": "Hydraulic simulator",
-            "description": "Model hydraulic system performance."
+            "title": "المحفز الهيدروليكي",
+            "description": "أداء النظام الهيدروليكي النموذجي"
+        },
+        "harmonic-distortion": {
+            "title": "IEEE 519 إجمالي التشوه التوافقي (THD)",
+            "description": "حساب الجهد والتشوه التوافقي الحالي (THD-V / THD-I) من الأطياف التوافقية الفردية."
+        },
+        "cable-thermal-derating": {
+            "title": "IEC 60364 مصفوفة التخفيض الحراري",
+            "description": ":: تبسيط عملية تهدئة السلامة على السلك استنادا إلى الحرارة المحيطة، وحزمة السباقات، والمقاومة الحرارية للتربة."
+        },
+        "belt-pulley-speed": {
+            "title": "سرعة نقل البكرة والسير",
+            "description": "\"الحلول هو من يقود \"الآليات الميكانيكية و المسافة من المركز إلى المركز و سرعة خط الرمي و نسبة التكاثر"
+        },
+        "pump-flow": {
+            "title": "منافذ تشغيلية في نظام Centrifugal Pump",
+            "description": ":: تحليل منحنى أداء المضخات، والناتج الهادرولي للطاقة (KW/HP)، والرأس الديناميكي الكلي."
+        },
+        "thermal-expansion": {
+            "title": "خط الترميز الحراري",
+            "description": "(ب) حساب احتياجات النمو الطفح والتوسع في عدد المتغيرات في درجات الحرارة الصناعية."
+        },
+        "ai-maintenance-report": {
+            "title": "AI الصيانة",
+            "description": ":: إعداد تقارير عن الصيانة المهنية من الأعراض الميدانية والقياسات والصور الملتقطة للمعدات."
+        },
+        "machine-health-score": {
+            "title": "لوحة دفتر كهرباء",
+            "description": "التهوية ودرجة الحرارة والوقت وتاريخ الفشل في تحقيق هدف شفاف في مجال صحة الأصول."
+        },
+        "sensor-anomaly-detector": {
+            "title": "جهاز الاستشعار",
+            "description": "رفع قياسات الأشعة السينية إلى المسامير السطحية، والاتجاهات، وقراءات الاستشعار الشاذة."
+        },
+        "spare-parts-optimizer": {
+            "title": "استخدام أصناف من المفاعلات على الوجه الأمثل",
+            "description": "حساب المخزون من الأمان، ونقاط إعادة التنظيم، والحواجز الحرجة، وقيمة المخزون."
+        },
+        "plc-modbus-diagnostics": {
+            "title": "مساعد دياغنواتيك",
+            "description": "تحليل رموز الإنذار، تسجيل الطلقات، وتذكر I/O مع سلسلة مرشدة من الاضطرابات."
+        },
+        "electrical-fault-analyzer": {
+            "title": "محلل للدائرة القصيرة",
+            "description": "تقديرات العطلة المتوقعة من ثلاث مراحل، والتي تُحدّد قدرة على التوقف عن العمل"
+        },
+        "pump-system-optimizer": {
+            "title": "نظام التعبئة",
+            "description": "مقارنة بين الطلب على رأس النظام وبين رأس المضخة وتقدير نقطة التشغيل."
+        },
+        "maintenance-sop-builder": {
+            "title": "منشئ إجراءات التشغيل القياسية للصيانة الرقمية",
+            "description": "وضع إجراءات صيانة منظمة مع ضوابط السلامة، والخطوات، والتصدير الجاهزة للطباعة."
         }
     },
     "premiumFeature": {

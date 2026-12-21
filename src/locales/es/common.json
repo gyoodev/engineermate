@@ -45,7 +45,7 @@
         "mobileNav": "Navegación Móvil",
         "platformSubtitle": "Plataforma de Ingeniería Industrial",
         "selectLanguage": "Seleccionar idioma",
-        "reliabilitySolver": "Reliability & MTBF/MTTR"
+        "reliabilitySolver": "Confiabilidad y MTBF/MTTR"
     },
     "logoutToast": {
         "title": "Sesión Cerrada",
@@ -108,6 +108,6 @@
         "successDesc": "Nuestro equipo se comunicará con usted pronto.",
         "errorTitle": "Error al enviar"
     },
-    "footerSupport": "Support",
-    "backToTop": "Back to top"
+    "footerSupport": "Ayuda",
+    "backToTop": "Volver arriba"
 }

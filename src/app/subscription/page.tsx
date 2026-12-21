@@ -11,7 +11,7 @@ import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/fireb
 import { doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { useUserRole } from '@/hooks/useUserRole';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { useRouter } from 'next/navigation';
@@ -30,6 +30,7 @@ interface PayPalConfig {
 }
 
 function SubscriptionPageContent() {
+  const ui = useUiText();
   const { enabled, disabled, planFor } = useToolAvailability();
   const activeTools = managedTools.filter(tool => enabled(tool.href));
   const matePlusTools = activeTools.filter(tool => planFor(tool.href) === 'mate+');
@@ -40,8 +41,7 @@ function SubscriptionPageContent() {
   const firestore = useFirestore();
   const router = useRouter();
   const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
-  const { t, lang, isLoading: isTranslationsLoading } = useTranslation('subscription');
-  const bg = lang === 'bg';
+  const { t, isLoading: isTranslationsLoading } = useTranslation('subscription');
   const [isClient, setIsClient] = useState(false);
   const [isCapturing, setIsCapturing] = useState(false);
   const [paypalConfig, setPaypalConfig] = useState<PayPalConfig | null>(null);
@@ -102,11 +102,11 @@ function SubscriptionPageContent() {
       const data = await res.json().catch(()=>({}));
       const orderId = data.orderId || data.id;
       if (!res.ok || !orderId) {
-        throw new Error(data.error || 'Failed to initialize PayPal order.');
+        throw new Error(data.error || ui("Failed to initialize PayPal order."));
       }
       return orderId;
     } catch (err: any) {
-      setPaymentError(err.message || "Unable to start checkout. Please try again.");
+      setPaymentError(err.message || ui("Unable to start checkout. Please try again."));
       throw err;
     }
   };
@@ -118,7 +118,7 @@ function SubscriptionPageContent() {
       const res = await checkoutPost(auth, uid, '/api/paypal/capture-order', {orderId});
       const result = await res.json().catch(()=>({}));
       if (!res.ok || !result.success) {
-        throw new Error(result.error || 'Failed to capture payment with PayPal.');
+        throw new Error(result.error || ui("Failed to capture payment with PayPal."));
       }
 
       toast({
@@ -132,7 +132,7 @@ function SubscriptionPageContent() {
       }, 800);
     } catch (error: any) {
       console.error("PayPal capture error:", error);
-      setPaymentError(error.message || "Check your payment status before retrying.");
+      setPaymentError(error.message || ui("Check your payment status before retrying."));
     } finally {
       setIsCapturing(false);
     }
@@ -165,9 +165,7 @@ function SubscriptionPageContent() {
           {t('headerTitle') || 'Elevate Your Engineering Workflow'}
         </h1>
         <p className="text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-           {bg
-             ? 'Получете достъп до инженерните инструменти, симулации и доклади в Mate+.'
-             : 'Access the engineering calculators, simulations and reporting tools in Mate+.'}
+           {ui("Access the engineering calculators, simulations and reporting tools in Mate+.")}
         </p>
       </div>
 
@@ -232,9 +230,9 @@ function SubscriptionPageContent() {
               ))}
             </ul>
             {disabled && <details className="rounded-xl border p-3 text-sm">
-              <summary className="cursor-pointer font-medium">{bg ? 'Безплатни инструменти' : 'Free tools'} ({freeTools.length})</summary>
+              <summary className="cursor-pointer font-medium">{ui("Free tools")} ({freeTools.length})</summary>
               <div className="mt-3 grid max-h-60 gap-2 overflow-auto text-xs">
-                {freeTools.map(tool => <Link key={tool.id} prefetch={false} href={tool.href} className="hover:text-primary">{tool.title}</Link>)}
+                {freeTools.map(tool => <Link key={tool.id} prefetch={false} href={tool.href} className="hover:text-primary">{ui(tool.title)}</Link>)}
               </div>
             </details>}
           </CardContent>
@@ -254,16 +252,14 @@ function SubscriptionPageContent() {
           <CardHeader className="pb-4">
             <div className="flex items-center gap-2 mb-1">
                  <Badge className="bg-role-mateplus text-white text-xs font-semibold gap-1">
-                 <Crown className="w-3 h-3 fill-current" /> Mate+ {disabled && `· ${activeTools.length} ${bg ? 'инструмента' : 'tools'}`}
+                 <Crown className="w-3 h-3 fill-current" /> Mate+ {disabled && `· ${activeTools.length} ${ui("tools")}`}
               </Badge>
             </div>
             <CardTitle className="text-2xl font-bold font-headline flex items-center gap-2">
               {t('fullEngineeringSuite') || 'Full Engineering Suite'}
             </CardTitle>
              <CardDescription className="text-xs">
-               {bg
-                 ? 'Пълен достъп до AI диагностика, калкулатори, симулации и доклади.'
-                 : 'Complete access to AI diagnostics, engineering calculators, simulations and reports.'}
+               {ui("Complete access to AI diagnostics, engineering calculators, simulations and reports.")}
             </CardDescription>
           </CardHeader>
 
@@ -278,19 +274,17 @@ function SubscriptionPageContent() {
               <span className="text-xs text-muted-foreground font-medium">{t('perMonth') || '/ month'}</span>
               {isDiscountActive && (
                 <Badge className="bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[10px] font-bold ml-1">
-                  PROMO
+                  {ui("PROMO")}
                 </Badge>
               )}
             </div>
 
              <div className="rounded-2xl border border-role-mateplus/20 bg-role-mateplus/5 p-4">
                <div className="flex items-center gap-2 text-sm font-semibold text-role-mateplus">
-                 <CheckCircle2 className="h-4 w-4" /> {bg ? 'Включени инженерни инструменти' : 'Included engineering tools'}
+                 <CheckCircle2 className="h-4 w-4" /> {ui("Included engineering tools")}
                </div>
                <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                  {disabled && (bg
-                    ? `${freeTools.length} безплатни инструмента и още ${matePlusTools.length} само за Mate+.`
-                    : `${freeTools.length} free tools plus ${matePlusTools.length} Mate+ exclusives.`)}
+                  {disabled && `${ui("Free tools")}: ${freeTools.length} · ${ui("Mate+ exclusive tools")}: ${matePlusTools.length}`}
                </p>
              </div>
           </CardContent>
@@ -298,7 +292,7 @@ function SubscriptionPageContent() {
           <CardFooter className="pt-0">
             <div className="w-full min-w-0">
               {user && <div className="flex items-center justify-between border-t pt-4 mb-3 text-sm font-semibold">
-                <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-emerald-400"/>Secure checkout</span>
+                <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-emerald-400"/>{ui("Secure checkout")}</span>
                 <span>{currencySymbol}{price.toFixed(2)}</span>
               </div>}
               {isCapturing ? (
@@ -311,7 +305,7 @@ function SubscriptionPageContent() {
                   <Link href="/login">{t('loginToSubscribe') || 'Log In to Subscribe'}</Link>
                 </Button>
               ) : configFailed ? (
-                <p role="alert" className="text-sm text-amber-200">PayPal is currently unavailable. Please try again later.</p>
+                <p role="alert" className="text-sm text-amber-200">{ui("PayPal is currently unavailable. Please try again later.")}</p>
               ) : !paypalConfig ? (
                 <div className="flex justify-center py-4">
                   <Loader2 className="animate-spin h-6 w-6 text-role-mateplus" />
@@ -328,7 +322,7 @@ function SubscriptionPageContent() {
                     onApprove={data=>onApprove(user.uid,data.orderID)}
                     onError={(err: any) => {
                       console.error("PayPal checkout error:", err);
-                      setPaymentError(previous=>previous || 'PayPal could not complete checkout. Check payment status before retrying.');
+                      setPaymentError(previous=>previous || ui("PayPal could not complete checkout. Check payment status before retrying."));
                     }}
                     onCancel={() => {
                       toast({
@@ -341,7 +335,7 @@ function SubscriptionPageContent() {
                 </PayPalScriptProvider>
                 </div>
               )}
-              {paymentError && <p role="alert" className="mt-3 rounded-xl border border-red-400/30 bg-red-400/10 px-3 py-2 text-sm text-red-200">{paymentError}</p>}
+              {paymentError && <p role="alert" className="mt-3 rounded-xl border border-red-400/30 bg-red-400/10 px-3 py-2 text-sm text-red-200">{ui(paymentError)}</p>}
             </div>
           </CardFooter>
         </Card>
@@ -349,10 +343,10 @@ function SubscriptionPageContent() {
 
       <section className="space-y-4">
         <div className="text-center">
-          <Badge variant="outline" className="border-role-mateplus/30 text-role-mateplus">Mate+ Professional Toolkit</Badge>
-          <h2 className="mt-3 text-2xl font-bold font-headline">{bg ? 'Само с Mate+' : 'Mate+ exclusive tools'}</h2>
+          <Badge variant="outline" className="border-role-mateplus/30 text-role-mateplus">{ui("Mate+ Professional Toolkit")}</Badge>
+          <h2 className="mt-3 text-2xl font-bold font-headline">{ui("Mate+ exclusive tools")}</h2>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground">
-            {bg ? 'Абонаментът включва и всички безплатни инструменти.' : 'Your subscription also includes all free tools.'}
+            {ui("Your subscription also includes all free tools.")}
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -364,8 +358,8 @@ function SubscriptionPageContent() {
                   {index + 1}
                 </span>
                 <div>
-                  <h3 className="text-sm font-semibold"><Link href={href} prefetch={false} className="hover:text-primary">{title}</Link></h3>
-                  {detail && <p className="mt-1 text-xs leading-5 text-muted-foreground">{detail}</p>}
+                  <h3 className="text-sm font-semibold"><Link href={href} prefetch={false} className="hover:text-primary">{ui(title)}</Link></h3>
+                  {detail && <p className="mt-1 text-xs leading-5 text-muted-foreground">{ui(detail)}</p>}
                 </div>
               </CardContent>
             </Card>

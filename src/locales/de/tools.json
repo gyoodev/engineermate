@@ -255,11 +255,11 @@
                     "Geben Sie die beiden bekannten Messwerte in die entsprechenden Felder ein.",
                     "Klicken Sie auf Berechnen, um das präzise Ergebnis mit korrekten SI-Einheiten zu erhalten."
                 ],
-                "formula": "V = I × R  |  P = V × I  |  P = I² × R  |  P = V² / R",
                 "tips": [
                     "Achten Sie auf die Eingabe von Basiseinheiten (Volt, Ampere, Ohm, Watt).",
                     "Bei induktiven oder kapazitiven Wechselstromlasten müssen Phasenverschiebung und Scheinwiderstand (Z) berücksichtigt werden."
-                ]
+                ],
+                "formula": "V = I × R  |  P = V × I  |  P = I² × R  |  P = V² / R"
             },
             "threePhasePower": {
                 "title": "Funktionsweise des Drehstromrechners",
@@ -275,11 +275,11 @@
                     "Stellen Sie den Leistungsfaktor der Last ein (cos φ, typisch 0,80–0,95 bei Asynchronmotoren).",
                     "Klicken Sie auf Berechnen, um Wirkleistung (kW), Scheinleistung (kVA) und Blindleistung (kVAR) zu berechnen."
                 ],
-                "formula": "P (kW) = (√3 × V_LL × I × cos φ) / 1000  |  S (kVA) = (√3 × V_LL × I) / 1000  |  Q (kVAR) = √(S² - P²)",
                 "tips": [
                     "Verwenden Sie stets die Leiterspannung (V_LL, z. B. 400V), nicht die Strangspannung (230V).",
                     "Ein schlechter Leistungsfaktor belastet die Zuleitungen durch Blindstromwärme (I²R-Verluste)."
-                ]
+                ],
+                "formula": "P (kW) = (√3 × V_LL × I × cos φ) / 1000  |  S (kVA) = (√3 × V_LL × I) / 1000  |  Q (kVAR) = √(S² - P²)"
             },
             "cableSizing": {
                 "title": "Funktionsweise des Kabeldimensionierungs-Rechners",
@@ -296,11 +296,11 @@
                     "Geben Sie den maximal zulässigen Spannungsabfall in Prozent an (z. B. 3%).",
                     "Klicken Sie auf Berechnen, um den empfohlenen Leiterquerschnitt zu erhalten."
                 ],
-                "formula": "1Φ: V_drop = 2 × I × R × L  |  3Φ: V_drop = √3 × I × R × L  |  % Drop = (V_drop / V_nominal) × 100",
                 "tips": [
                     "Normen empfehlen maximal 3% Spannungsfall im Endstromkreis und 5% insgesamt.",
                     "Bei langen Leitungen muss der Querschnitt oft erhöht werden, um Unterspannungsabschaltungen von Motoren zu verhindern."
-                ]
+                ],
+                "formula": "1Φ: V_drop = 2 × I × R × L  |  3Φ: V_drop = √3 × I × R × L  |  % Drop = (V_drop / V_nominal) × 100"
             },
             "motorCurrent": {
                 "title": "Funktionsweise des Motor-Nennstromrechners",
@@ -317,11 +317,11 @@
                     "Geben Sie den Leistungsfaktor cos φ laut Typenschild ein (z. B. 0,85).",
                     "Klicken Sie auf Berechnen, um den Nennstrom (A) zu ermitteln."
                 ],
-                "formula": "1Φ: I = P_watts / (V × η × cos φ)  |  3Φ: I = P_watts / (√3 × V × η × cos φ)",
                 "tips": [
                     "Der Anlaufstrom (LRA) von Asynchronmotoren beträgt typischerweise das 6- bis 8-fache des Nennstroms (FLA).",
                     "Motorschutzschalter und Schütze sind auf den berechneten Nennstrom einzustellen."
-                ]
+                ],
+                "formula": "1Φ: I = P_watts / (V × η × cos φ)  |  3Φ: I = P_watts / (√3 × V × η × cos φ)"
             },
             "motorRpm": {
                 "title": "Funktionsweise des Motordrehzahl-Rechners",
@@ -336,11 +336,12 @@
                     "Wählen Sie die Anzahl der Magnetpole (2, 4, 6, 8 usw.).",
                     "Klicken Sie auf Berechnen, um die synchrone Drehzahl in U/min zu erhalten."
                 ],
-                "formula": "N_sync (U/min) = (120 × Frequenz) / Pole  |  Rotordrehzahl = N_sync × (1 - Schlupf)",
                 "tips": [
-                    "Bei 50 Hz: 2-polig = 3000 U/min, 4-polig = 1500 U/min, 6-polig = 1000 U/min.",
-                    "Asynchronmotoren laufen unter Last um ca. 2–5% langsamer (Nennschlupf)."
-                ]
+                    "50 Hz: 2P = 3000 RPM, 4P = 1500 RPM, 6P = 1000 RPM, 8P = 750 RPM.",
+                    "60 Hz: 2P = 3600 RPM, 4P = 1800 RPM, 6P = 1200 RPM, 8P = 900 RPM.",
+                    "Die tatsächliche Nenndrehzahl eines Induktionsmotors liegt wegen des läuferbedingten Schlupfs 2–5 % unter der Synchrondrehzahl."
+                ],
+                "formula": "N_sync (U/min) = (120 × Frequenz) / Pole  |  Rotordrehzahl = N_sync × (1 - Schlupf)"
             },
             "powerFactor": {
                 "title": "Funktionsweise des Blindleistungskompensations-Rechners",
@@ -356,11 +357,11 @@
                     "Geben Sie den angestrebten Ziel-Leistungsfaktor ein (z. B. 0,95 bis 0,98).",
                     "Klicken Sie auf Berechnen, um die benötigte Kondensatorleistung in kVAR zu ermitteln."
                 ],
-                "formula": "Q_comp (kVAR) = P_kW × [tan(arccos(PF_ist)) - tan(arccos(PF_ziel))]",
                 "tips": [
                     "Ein Zielwert von cos φ 0,95–0,98 ist optimal; vermeiden Sie Überkompensation (>1,0 kapazitiv).",
                     "Bei vorhandenen Frequenzumrichtern sind verdrosselte Blindleistungs-Kondensatoren einzusetzen."
-                ]
+                ],
+                "formula": "Q_comp (kVAR) = P_kW × [tan(arccos(PF_ist)) - tan(arccos(PF_ziel))]"
             },
             "resistorColorCode": {
                 "title": "Funktionsweise des Widerstands-Farbcode-Rechners",
@@ -377,11 +378,11 @@
                     "Wählen Sie die Toleranzfarbe (Ring 4).",
                     "Klicken Sie auf Berechnen für den Nennwiderstandswert (Ω, kΩ, MΩ)."
                 ],
-                "formula": "R = (Ziffer₁ × 10 + Ziffer₂) × 10^Multiplikator  ± Toleranz%",
                 "tips": [
                     "Gold als Multiplikator bedeutet Faktor 0,1; Silber bedeutet Faktor 0,01.",
                     "Präzisionswiderstände besitzen 5 Farbringe (3 Ziffern + Multiplikator + Toleranz)."
-                ]
+                ],
+                "formula": "R = (Ziffer₁ × 10 + Ziffer₂) × 10^Multiplikator  ± Toleranz%"
             },
             "seriesParallel": {
                 "title": "Funktionsweise des Reihen- & Parallelschaltungsrechners",
@@ -396,11 +397,11 @@
                     "Geben Sie die Werte kommagetrennt ein (z. B. 100, 220, 470).",
                     "Klicken Sie auf Berechnen, um die Gesamtimpedanz zu erhalten."
                 ],
-                "formula": "Widerstände: R_reihe = ΣR | 1/R_parallel = Σ(1/R)  ||  Kondensatoren: C_parallel = ΣC | 1/C_reihe = Σ(1/C)",
                 "tips": [
                     "Verwenden Sie für alle Werte dieselbe Einheit (z. B. nur Ohm oder nur µF).",
                     "Der Gesamtwiderstand einer Parallelschaltung ist immer kleiner als der kleinste Einzelwiderstand."
-                ]
+                ],
+                "formula": "Widerstände: R_reihe = ΣR | 1/R_parallel = Σ(1/R)  ||  Kondensatoren: C_parallel = ΣC | 1/C_reihe = Σ(1/C)"
             },
             "plcIo": {
                 "title": "Funktionsweise des SPS-I/O & Zahlensystemrechners",
@@ -415,11 +416,11 @@
                     "Klicken Sie auf Umrechnen, um die synchronisierte Darstellung in allen Basen zu sehen.",
                     "Nutzen Sie das Bitmuster zur Fehlersuche an SPS-Digitalkarten und Hex-Werte für Modbus-Register."
                 ],
-                "formula": "Binär (Basis 2) ↔ Hexadezimal (Basis 16: 4 Bit/Nibble) ↔ Dezimal (Basis 10)",
                 "tips": [
                     "Verwenden Sie '0x' für Hexadezimalwerte und '0b' für Binärwerte.",
                     "Ein 16-Bit SPS-Wort (WORD/INT) umfasst vorzeichenlos den Bereich von 0 bis 65.535 (0x0000 bis 0xFFFF)."
-                ]
+                ],
+                "formula": "Binär (Basis 2) ↔ Hexadezimal (Basis 16: 4 Bit/Nibble) ↔ Dezimal (Basis 10)"
             },
             "plcTimerConverter": {
                 "title": "Funktionsweise des SPS-Timer-Umrechners",
@@ -431,14 +432,14 @@
                 "howItWorks": "SPS-Zeitglieder berechnen Verzögerungszeiten durch Multiplikation des ganzzahligen Vorgabewerts (Preset) mit der eingestellten Zeitbasis (Timebase: 1.0s, 0.1s, 0.01s, 0.001s).",
                 "howToUse": [
                     "Geben Sie den Preset-Wert aus dem SPS-Programm ein.",
-                    "Wählen Sie die Zeitbasis (1,0s, 0,1s, 0,01s oder 0,001s).",
+                    "Zeitbasis des Timers auswählen. (1.0 s, 0.1 s, 0.01 s, 0.001 s / 1 ms)",
                     "Klicken Sie auf Berechnen, um die genaue Verzögerungszeit in Sekunden zu erhalten."
                 ],
-                "formula": "Verzögerung (Sekunden) = Preset (Ganzzahl) × Zeitbasis (Sekunden)",
                 "tips": [
                     "Beispiel: Preset 50 bei 0,1s Zeitbasis ergibt exakt 5,0 Sekunden Schaltverzögerung.",
                     "Moderne Steuerungen nach IEC 61131-3 verwenden Zeitliterale wie T#5s200ms."
-                ]
+                ],
+                "formula": "Verzögerung (Sekunden) = Preset (Ganzzahl) × Zeitbasis (Sekunden)"
             },
             "unitConverter": {
                 "title": "Funktionsweise des Einheitenumrechners",
@@ -454,11 +455,11 @@
                     "Wählen Sie Ausgangs- und Zieleinheit aus.",
                     "Nutzen Sie die Vertauschtaste (⇄) für schnelles Umschalten der Richtung."
                 ],
-                "formula": "V_ziel = (V_quelle / Faktor_quelle) × Faktor_ziel  |  °F = (°C × 9/5) + 32  |  K = °C + 273.15",
                 "tips": [
                     "1 bar = 100 kPa = 14,504 psi | 1 kW = 1,341 hp | 1 m³/h = 4,403 GPM.",
                     "Achten Sie bei thermodynamischen Berechnungen auf Relativdruck (barg) vs. Absolutdruck (bara)."
-                ]
+                ],
+                "formula": "V_ziel = (V_quelle / Faktor_quelle) × Faktor_ziel  |  °F = (°C × 9/5) + 32  |  K = °C + 273.15"
             },
             "bearingLife": {
                 "title": "Funktionsweise des Wälzlager-Lebensdauerrechners L10h",
@@ -475,11 +476,11 @@
                     "Geben Sie die Betriebsdrehzahl der Welle in U/min ein.",
                     "Klicken Sie auf Berechnen, um die Nennlebensdauer L10h in Betriebsstunden zu berechnen."
                 ],
-                "formula": "L₁₀ (10⁶ Umdrehungen) = (C / P)^p  |  L₁₀h (Stunden) = (1.000.000 / (60 × U/min)) × (C / P)^p",
                 "tips": [
                     "Eine Halbierung der Radiallast P verachtfacht die Lebensdauer eines Kugellagers (2³ = 8).",
                     "Im Dauerbetrieb (8.760 h/Jahr) sollten Industrieanlagen auf eine L10h-Lebensdauer von > 40.000–60.000 Stunden ausgelegt werden."
-                ]
+                ],
+                "formula": "L₁₀ (10⁶ Umdrehungen) = (C / P)^p  |  L₁₀h (Stunden) = (1.000.000 / (60 × U/min)) × (C / P)^p"
             },
             "beltLength": {
                 "title": "Funktionsweise des Riemenlängenrechners",
@@ -495,11 +496,11 @@
                     "Geben Sie den Wellenachsabstand C (mm) ein.",
                     "Klicken Sie auf Berechnen, um die Riemenwirklänge zu ermitteln."
                 ],
-                "formula": "L ≈ 2·C + (π/2)·(D₁ + D₂) + (D₂ - D₁)² / (4·C)",
                 "tips": [
                     "Verwenden Sie für alle Maße (D1, D2, C) dieselbe Einheit (nur mm oder nur Zoll).",
                     "Verwenden Sie stets den Wirkdurchmesser (Pitch Diameter), nicht den Außenborddurchmesser."
-                ]
+                ],
+                "formula": "L ≈ 2·C + (π/2)·(D₁ + D₂) + (D₂ - D₁)² / (4·C)"
             },
             "beltPulleySpeed": {
                 "title": "Funktionsweise des Riemenübersetzungs-Rechners",
@@ -515,11 +516,11 @@
                     "Geben Sie den Durchmesser der Abtriebsscheibe D2 ein.",
                     "Klicken Sie auf Berechnen, um die Abtriebsdrehzahl N2 (U/min) zu berechnen."
                 ],
-                "formula": "N₂ = (N₁ × D₁) / D₂  |  Übersetzungsverhältnis i = D₂ / D₁  |  Abtriebsmoment T₂ ≈ T₁ × i",
                 "tips": [
                     "Eine größere Abtriebsscheibe (D2 > D1) reduziert die Drehzahl und vervielfacht das Drehmoment.",
                     "Halten Sie die Riemenumfangsgeschwindigkeit unter 30 m/s bei Graugussscheiben."
-                ]
+                ],
+                "formula": "N₂ = (N₁ × D₁) / D₂  |  Übersetzungsverhältnis i = D₂ / D₁  |  Abtriebsmoment T₂ ≈ T₁ × i"
             },
             "pumpFlow": {
                 "title": "Funktionsweise des Pumpenleistungsrechners",
@@ -536,11 +537,11 @@
                     "Geben Sie den Pumpenwirkungsgrad in % ein (typisch 65–85%).",
                     "Klicken Sie auf Berechnen für hydraulische Leistung und Antriebsleistung (kW)."
                 ],
-                "formula": "P_hyd (kW) = (Q [m³/h] × H [m] × ρ [kg/m³] × 9.81) / 3.600.000  |  P_antrieb = P_hyd / (η / 100)",
                 "tips": [
                     "Planen Sie bei der Motorauslegung eine Leistungsreserve von 15–20% ein.",
                     "Bei hochviskosen Medien oder Schlämmen muss die Motorleistung mit der spezifischen Dichte skaliert werden."
-                ]
+                ],
+                "formula": "P_hyd (kW) = (Q [m³/h] × H [m] × ρ [kg/m³] × 9.81) / 3.600.000  |  P_antrieb = P_hyd / (η / 100)"
             },
             "torqueConverter": {
                 "title": "Funktionsweise des Drehmoment-Umrechners",
@@ -556,11 +557,11 @@
                     "Wählen Sie die Zieleinheit aus.",
                     "Nutzen Sie die Vertauschtaste (⇄) für sofortige Umkehrung."
                 ],
-                "formula": "1 Nm = 0,73756 lbf·ft = 0,10197 kgf·m  |  1 lbf·ft = 1,35582 Nm",
                 "tips": [
                     "Prüfen Sie stets die Kalibriereinheit des Drehmomentschlüssels vor dem Anziehen kritischer Flansche.",
                     "Das Drehmoment eines Elektromotors berechnet sich aus: Drehmoment (Nm) = (9550 × Leistung_kW) / U/min."
-                ]
+                ],
+                "formula": "1 Nm = 0,73756 lbf·ft = 0,10197 kgf·m  |  1 lbf·ft = 1,35582 Nm"
             },
             "thermalExpansion": {
                 "title": "Funktionsweise des Längenausdehnungs-Rechners",
@@ -576,11 +577,11 @@
                     "Geben Sie die Temperaturdifferenz ΔT ein (T_betrieb - T_umgebung).",
                     "Klicken Sie auf Berechnen, um die Gesamtausdehnung ΔL zu erhalten."
                 ],
-                "formula": "ΔL = α × L₀ × ΔT  |  L_ende = L₀ + ΔL",
                 "tips": [
                     "Dampf- und Heißwasserrohre benötigen Dehnungsbögen oder Kompensatoren gegen unzulässige Stutzenkräfte.",
                     "Baustahl dehnt sich um etwa 1,2 mm pro 10 Meter bei 10°C Temperaturanstieg aus."
-                ]
+                ],
+                "formula": "ΔL = α × L₀ × ΔT  |  L_ende = L₀ + ΔL"
             },
             "shaftAlignment": {
                 "title": "Funktionsweise des Wellenausrichtungs-Rechners",
@@ -596,11 +597,11 @@
                     "Messen Sie die Abstände: C (Messkreisdurchmesser), D (Kupplung bis Vorderfuß), E (Fußabstand).",
                     "Klicken Sie auf Berechnen (+ bedeutet Platten hinzufügen, - entfernen)."
                 ],
-                "formula": "θ = (Uhr_A - Uhr_B) / (2·C)  |  Vorderfuß = -Parallel + (θ · D)  |  Hinterfuß = -Parallel - (θ · (D + 2E))",
                 "tips": [
                     "Prüfen Sie vorab auf 'Kippfuß' (Soft Foot < 0,05 mm).",
                     "Ausrichttoleranzen: Winkel < 0,05 mm/100mm, Parallelversatz < 0,05 mm bei 1500/1800 U/min."
-                ]
+                ],
+                "formula": "θ = (Uhr_A - Uhr_B) / (2·C)  |  Vorderfuß = -Parallel + (θ · D)  |  Hinterfuß = -Parallel - (θ · (D + 2E))"
             },
             "vibrationAnalysis": {
                 "title": "Funktionsweise des Schwingungsanalyse-Rechners nach ISO 10816",
@@ -615,16 +616,16 @@
                     "Geben Sie die dominante Frequenz (Hz) und die Gesamtschwinggeschwindigkeit (RMS mm/s) ein.",
                     "Klicken Sie auf Analysieren für die ISO-Zoneneinstufung und Handlungsempfehlungen."
                 ],
-                "formula": "v_RMS = √[ (1/T) ∫ v(t)² dt ]  |  Alarmzonen: A (Gut) < B (OK) < C (Warnung) < D (Gefahr)",
                 "tips": [
                     "1× Drehfeldfrequenz weist meist auf Unwucht hin.",
                     "2× Drehfeldfrequenz deutet auf Kupplungs- oder Wellenversatz hin.",
                     "Schwingungswerte > 7,1 mm/s RMS bei Standardmotoren erfordern sofortiges Handeln."
-                ]
+                ],
+                "formula": "v_RMS = √[ (1/T) ∫ v(t)² dt ]  |  Alarmzonen: A (Gut) < B (OK) < C (Warnung) < D (Gefahr)"
             },
             "hydraulicSimulator": {
                 "title": "Funktionsweise des Hydraulik- & Rohrleitungssimulators",
-                "badge": "Darcy-Weisbach & Reynolds",
+                "badge": "Darcy-Weisbach und Reynolds",
                 "standards": [
                     "ISO 4413",
                     "Moody-Diagramm",
@@ -638,11 +639,11 @@
                     "Geben Sie Formstücke und Ventile für lokale Druckverluste an.",
                     "Prüfen Sie Strömungsgeschwindigkeit, Strömungsregime, Gesamtdruckabfall (bar) und Antriebsleistung (kW)."
                 ],
-                "formula": "Re = (v × D) / ν  |  ΔP = [f × (L / D) + ΣK] × (ρ·v² / 2)  |  P_hyd (kW) = (Q × ΔP) / 1000",
                 "tips": [
                     "Empfohlene Fließgeschwindigkeit in Hydraulik-Druckleitungen: 2,0 bis 4,5 m/s; Saugleitungen: 0,5 bis 1,2 m/s.",
                     "Geschwindigkeiten > 5 m/s führen zu Kavitation, starker Ölerwärmung und Lärm."
-                ]
+                ],
+                "formula": "Re = (v × D) / ν  |  ΔP = [f × (L / D) + ΣK] × (ρ·v² / 2)  |  P_hyd (kW) = (Q × ΔP) / 1000"
             },
             "aiCopilot": {
                 "title": "Funktionsweise des KI-Diagnose-Assistenten",
@@ -658,11 +659,11 @@
                     "Wählen Sie Schwingungspegel und akustisches Verhalten aus.",
                     "Klicken Sie auf KI-Diagnose starten für Risikobewertung, Fehlerwahrscheinlichkeiten und Standard-Reparatur-SOPs."
                 ],
-                "formula": "Risikoindex = f(Temperatur, Vibration, Akustik, Alterung) | Arrhenius: ΔT=+10°C → 50% Isolationslebensdauer",
                 "tips": [
                     "Bei Elektromotoren halbiert eine Temperaturüberschreitung um 10°C die Lebensdauer der Wicklungsisolation.",
                     "Nutzen Sie die Export-/Druckfunktion der generierten SOP für Wartungsaufträge."
-                ]
+                ],
+                "formula": "Risikoindex = f(Temperatur, Vibration, Akustik, Alterung) | Arrhenius: ΔT=+10°C → 50% Isolationslebensdauer"
             },
             "partRecognizer": {
                 "title": "Funktionsweise der KI-Bauteilerkennung",
@@ -677,11 +678,11 @@
                     "Optional: Geben Sie Kontextdaten (Maschine, Einbauort, Maße) im Textfeld ein.",
                     "Klicken Sie auf Bauteil erkennen für Spezifikationen und Ersatzteilnummern."
                 ],
-                "formula": "Bildmerkmalsextraktion → Neuronale Vektoren → Abgleich mit Ersatzteildatenbank",
                 "tips": [
                     "Fotografieren Sie Typenprägungen und Dichtlippen im Makromodus.",
                     "Legen Sie einen Maßstab oder eine Münze als Größenreferenz neben das Bauteil."
-                ]
+                ],
+                "formula": "Bildmerkmalsextraktion → Neuronale Vektoren → Abgleich mit Ersatzteildatenbank"
             },
             "barcodeScanner": {
                 "title": "Funktionsweise des Barcode- & QR-Scanners",
@@ -698,11 +699,11 @@
                     "Bei Upload: Wählen Sie ein Foto aus der Galerie.",
                     "Sehen Sie Teilenummer, Hersteller und technische Spezifikationen ein."
                 ],
-                "formula": "Optische Schwellenwertfilterung → Kantenmusterdekodierung → Datenauslese",
                 "tips": [
                     "Neigen Sie die Kamera leicht (10–20°), um störende Lichtreflexe auf Metallschildern zu vermeiden.",
                     "Reinigen Sie staubige oder ölige Etiketten für schnellere Erfassung."
-                ]
+                ],
+                "formula": "Optische Schwellenwertfilterung → Kantenmusterdekodierung → Datenauslese"
             },
             "reliabilityMtbfMttr": {
                 "title": "Funktionsweise der RAMS-Zuverlässigkeitssuite (MTBF / MTTR)",
@@ -720,15 +721,15 @@
                     "Zuverlässigkeitskurve: Passen Sie die Missionszeit (t) an zur Ermittlung von R(t) und B10-Lebensdauer.",
                     "Verfügbarkeit & ROI: Berechnen Sie Ausfallkosten und den finanziellen Ertrag einer MTTR-Reduktion."
                 ],
-                "formula": "MTBF = (T_ges - T_stillstand) / N  |  MTTR = T_stillstand / N  |  λ = 1 / MTBF  |  Ao = MTBF / (MTBF + MTTR)  |  R(t) = e^(-λt)",
                 "tips": [
                     "Die operative Verfügbarkeit (Ao) spiegelt reale Instandhaltungslogistik wider.",
                     "Eine 30%-ige Verkürzung der MTTR durch vorkonfektionierte Ersatzteil-Kits bringt oft den schnellsten ROI."
-                ]
+                ],
+                "formula": "MTBF = (T_ges - T_stillstand) / N  |  MTTR = T_stillstand / N  |  λ = 1 / MTBF  |  Ao = MTBF / (MTBF + MTTR)  |  R(t) = e^(-λt)"
             },
             "predictiveMaintenance": {
                 "title": "Funktionsweise der vorausschauenden KI-Wartung",
-                "badge": "Predictive Maintenance (PdM)",
+                "badge": "Vorausschauende Wartung (PdM)",
                 "standards": [
                     "ISO 13374",
                     "PdM 4.0"
@@ -739,61 +740,144 @@
                     "Option B (Komponentenprüfung): Geben Sie Bauteiltyp und Betriebsstunden ein zur Abfrage typischer Fehlermuster.",
                     "Prüfen Sie Risikostufen und leiten Sie gezielte Instandhaltungsmaßnahmen ein."
                 ],
-                "formula": "Sensordatenmatrix → Zeitreihen-Anomalieerkennung → Restlebensdauer (RUL)",
                 "tips": [
                     "Die Eingabe normaler Referenzwerte erhöht die Diagnosegenauigkeit erheblich.",
                     "Frühzeitiges Eingreifen verhindert teure Folgeschäden an Wellen, Lagern und Wicklungen."
-                ]
+                ],
+                "formula": "Sensordatenmatrix → Zeitreihen-Anomalieerkennung → Restlebensdauer (RUL)"
+            },
+            "analogScaling": {
+                "title": "Analogsignalskalierung für PLC",
+                "badge": "SPS-Analog-E/A und Sender",
+                "standards": [
+                    "IEC 61131-3",
+                    "NAMUR NE43",
+                    "ISA-50.1"
+                ],
+                "howItWorks": "Industrielle analoge Eingangsmodule tasten elektrische Sendersignale (4–20 mA, 0–10 V) ab und digitalisieren sie in rohe, ganzzahlige ADC-Zählungen (z. B. 0..27648 bei Siemens, 0..32767 bei Rockwell). Dieser Rechner ermittelt die lineare Skalierungssteigung m und den Achsenabschnitt c, um ganzzahlige Rohwerte auf kalibrierte technische Einheiten abzubilden.",
+                "howToUse": [
+                    "Wählen Sie Ihre SPS-Hardwarefamilie (Siemens S7-1200/1500, Rockwell ControlLogix oder Custom ADC).",
+                    "Wählen Sie den elektrischen Signaltyp des Senders (4–20 mA Stromschleife, 0–10 V Spannung).",
+                    "Definieren Sie den Bereich der verfahrenstechnischen Einheit (z. B. 0 bis 100 bar, -50 bis +150 °C).",
+                    "Verwenden Sie den interaktiven Schieberegler, um Live-Sensorwerte zu simulieren, NAMUR NE43-Fehlerschwellen zu testen und die automatisch generierte SCL-/strukturierte Textlogik zu kopieren."
+                ],
+                "tips": [
+                    "Die Norm NAMUR NE43 definiert Ströme unter 3,6 mA als Drahtbruchfehler und über 20,5 mA als Kurzschluss-/Bereichsüberschreitungsfehler.",
+                    "Verwenden Sie abgeschirmte Twisted-Pair-Kabel mit Single-Ended-Erdungsabschluss, um 50/60-Hz-Rauschen auf analogen Signalleitungen zu verhindern."
+                ],
+                "formula": "Linear Equation: EU = ((Raw - RawMin) / (RawMax - RawMin)) × (EUMax - EUMin) + EUMin"
+            },
+            "modbusCalculator": {
+                "title": "Modbusrahmenrechner",
+                "badge": "Feldbuskommunikation",
+                "standards": [
+                    "Modbus-IDA v1.1b",
+                    "EIA-485 / RS-485",
+                    "IEC 61158"
+                ],
+                "howItWorks": "Modbus RTU nutzt CRC-16 auf seriellen RS-485-Netzen. Modbus TCP verwendet einen 7-Byte-MBAP-Header und Port 502 ohne serielle CRC. CRC-16/Modbus: 0xA001, Init 0xFFFF.",
+                "howToUse": [
+                    "CRC-16 & Frame Dissector: Fügen Sie rohe Hex-Nachrichtenbytes ein, um die Prüfsumme zu berechnen und sendebereite RTU-Pakete zu generieren.",
+                    "Frame Builder: Wählen Sie Funktionscode (01, 02, 03, 04, 05, 06, 16), Slave-ID und Registeradresse aus, um gültige RTU- und TCP-Paketzeichenfolgen zu erstellen.",
+                    "Registeradressierung: Konvertierung zwischen 1-basierten SPS-/SCADA-Tag-Adressen (40001, 30001, 00001) und rohen 0-basierten Wire-Hex-Offsets (0x0000).",
+                    "32-Bit-Float-Decoder: Kombinieren Sie zwei 16-Bit-Halteregister in IEEE-754 Single Precision Floats in den Formaten Big-Endian, Little-Endian und Byte-Swapped."
+                ],
+                "tips": [
+                    "Modbus RTU erfordert 3,5 Zeichenzeiten stillen Bus-Leerlaufs zwischen aufeinanderfolgenden Frames.",
+                    "RS-485-Busse erfordern 120-Ω-Abschlusswiderstände an beiden physischen Leitungsenden, um Signalreflexionen zu vermeiden."
+                ],
+                "formula": "CRC-16/Modbus: Poly = 0xA001 (0x8005 reversed), Init = 0xFFFF, Low Byte First (LSB then MSB)"
+            },
+            "pcbTraceWidth": {
+                "title": "Leiterbahnbreite",
+                "badge": "PCB-Layout-Normen",
+                "standards": [
+                    "IPC-2152",
+                    "IPC-2221B",
+                    "UL 796"
+                ],
+                "howItWorks": "Wenn elektrischer Strom durch eine Leiterplatten-Kupferbahn fließt, erzeugt der elektrische Widerstand Joulesche Wärme (I²R). Der IPC-2152-Standard legt Formeln fest, die den maximalen Dauerstrom (Ampere) und den zulässigen Leitertemperaturanstieg (ΔT °C) mit der minimalen Kupferquerschnittsfläche in Beziehung setzen.",
+                "howToUse": [
+                    "Geben Sie den angestrebten Dauerstrom (A) an, den die Leiterbahn sicher leiten muss.",
+                    "Legen Sie den zulässigen Temperaturanstieg (ΔT) fest: Typische Werte sind 10 °C für konservative Designs oder 20 °C für kompakte Layouts.",
+                    "Wählen Sie die Kupferdicke (oz/ft²): 1 oz (35 µm) ist Standard, 2 oz (70 µm) für Hochleistungsplatinen, 0,5 oz (17,5 µm) für dichte Innenschichten.",
+                    "Wählen Sie die Lagenplatzierung: Äußere Leiterbahnen (oben/unten) leiten die Wärme viel schneller an die freie Luft ab als isolierte innere Leiterbahnen."
+                ],
+                "tips": [
+                    "Interne Stromebenenbahnen benötigen aufgrund der FR-4-Wärmeisolierung etwa die doppelte Querschnittsfläche externer Bahnen.",
+                    "Verwenden Sie für Hochstromläufe (>5 A) Polygongüsse oder nähen Sie obere und untere Leiterbahnen mithilfe von Anordnungen paralleler thermischer Durchkontaktierungen zusammen."
+                ],
+                "formula": "IPC-2221 Area: A = ( I / (k · ΔT^0.44) )^(1 / 0.725) | Width = Area / Thickness"
+            },
+            "smdDecoder": {
+                "title": "SMD-Code-Decoder",
+                "badge": "SMD Paket & EIA Codes",
+                "standards": [
+                    "EIA-96",
+                    "EIA-RS-198",
+                    "IPC-SM-782"
+                ],
+                "howItWorks": "Oberflächenmontierte Geräte (SMD/SMT) verwenden aufgrund physikalischer Größenbeschränkungen kompakte Markierungscodes. 3-stellige Codes (±5 %) verwenden 2 signifikante Ziffern plus einen Zehnerpotenz-Multiplikator; 4-stellige Codes (±1 %) verwenden 3 Ziffern plus Multiplikator; EIA-96 verwendet einen zweistelligen Index aus der 96-Werte-Dekade plus einen Multiplikatorbuchstaben (Z, Y, X, A, B, C, D, E, F).",
+                "howToUse": [
+                    "SMD-Widerstände: Typ 3-stellig (z. B. 103), 4-stellig (z. B. 4702), Dezimalschreibweise (z. B. 4R7, R050) oder EIA-96-Codes (z. B. 01C, 68X).",
+                    "SMD-Kondensatoren: Geben Sie dreistellige Kondensatormarkierungen ein (z. B. 104), um den Wert in pF, nF und µF zu berechnen.",
+                    "SMD-Footprints: Konsultieren Sie die Referenztabelle der Gehäuseabmessungen, um die Wattleistung, die Arbeitsspannung und die Pad-Geometrie der Komponenten zu ermitteln."
+                ],
+                "tips": [
+                    "Der Buchstabe \"R\" steht für einen Dezimalpunkt für gebrochene Ohm-Werte: z. B. R050 = 0,005 Ω (50 mΩ Strommesswiderstand).",
+                    "0805 und 0603 sind die gängigsten Gehäusegrößen für industrielle eingebettete Steuerungen und SPS-Subplatinen."
+                ],
+                "formula": "3-Digit: (D1 D2) × 10^D3 Ω | 4-Digit: (D1 D2 D3) × 10^D4 Ω | EIA-96: Base(Index) × Multiplier"
             }
         }
     },
     "reliabilityMtbfMttr": {
-        "title": "Industrial Reliability & RAMS Suite",
-        "subtitle": "MTBF, MTTR, MTTF, Malfunction Rate (λ) & Operational Availability",
-        "description": "Certified reliability calculations adhering to ISO 14224, IEEE 493 (Gold Book), and MIL-HDBK-217.",
+        "title": "Industrielle Zuverlässigkeit & RAMS Suite",
+        "subtitle": "MTBF, MTTR, MTTF, Störungsrate (λ) und Betriebsverfügbarkeit",
+        "description": "Zertifizierte Zuverlässigkeitsberechnungen gemäß ISO 14224, IEEE 493 (Gold Book) und MIL-HDBK-217.",
         "tabs": {
-            "aggregate": "Aggregate Estimator",
-            "incidentLog": "Incident Log & Stats",
-            "missionCurve": "Reliability Curve R(t)",
-            "availability": "Availability & Cost Impact"
+            "aggregate": "Aggregationsschätzer",
+            "incidentLog": "Vorfallprotokoll und Statistiken",
+            "missionCurve": "Zuverlässigkeitskurve R(t)",
+            "availability": "Verfügbarkeit & Kostenauswirkungen"
         },
         "inputs": {
-            "totalOperatingTime": "Total Operating Time (T_op / T_total)",
-            "totalDowntime": "Total Repair Downtime (T_down)",
-            "failureCount": "Failure Count (N_failures)",
-            "timeUnit": "Operating Time Base",
-            "hourlyCost": "Hourly Downtime Cost Rate ($/hr)",
-            "repairCost": "Average Repair Labor & Parts Cost ($/incident)",
-            "missionTime": "Target Continuous Mission Duration (t)",
-            "presetLabel": "Load Industrial Benchmark Preset"
+            "totalOperatingTime": "Gesamtbetriebszeit (T_op / T_total)",
+            "totalDowntime": "Totale Reparaturausfallzeit (T_down)",
+            "failureCount": "Anzahl der Fehler (N_Fehler)",
+            "timeUnit": "Betriebszeitbasis",
+            "hourlyCost": "Ausfallkostensatz pro Stunde ($/Std.)",
+            "repairCost": "Durchschnittliche Reparaturarbeits- und Ersatzteilkosten ($/Vorfall)",
+            "missionTime": "Dauer des Zieleinsatzes (t)",
+            "presetLabel": "Industrielle Benchmark-Vorgabe für Last"
         },
         "metrics": {
-            "mtbf": "Mean Time Between Failures (MTBF)",
-            "mttr": "Mean Time To Repair (MTTR)",
-            "mttf": "Mean Time To Failure (MTTF)",
-            "failureRate": "Malfunction / Failure Rate (λ)",
-            "availability": "Operational Availability (Ao)",
-            "unavailability": "System Unavailability (Q)",
-            "reliabilityR": "Mission Survival Probability R(t)",
-            "unreliabilityF": "Failure Probability F(t)",
-            "annualCost": "Annualized Downtime Financial Impact",
-            "fit": "Failures in Time (FIT / 10⁹ hrs)",
-            "afr": "Annualized Failure Rate (AFR %)"
+            "mtbf": "Mittlere Zeit zwischen Ausfällen (MTBF)",
+            "mttr": "Mean Time To Repair (MTTR) Übersetzung (MTTR)",
+            "mttf": "Mean Time To Failure (MTTF) Übersetzung (MTTF)",
+            "failureRate": "Fehlfunktion/Fehlerquote (λ)",
+            "availability": "Betriebsverfügbarkeit (Ao)",
+            "unavailability": "System-Verfügbarkeit (Q)",
+            "reliabilityR": "Missionsüberlebenswahrscheinlichkeit R(t)",
+            "unreliabilityF": "Ausfallwahrscheinlichkeit F(t)",
+            "annualCost": "Annualisierte Ausfallzeiten finanzielle Auswirkungen",
+            "fit": "Zeitausfälle (FIT / 10⁹ Std.)",
+            "afr": "Jährliche Ausfallquote (AFR %)"
         },
         "presets": {
-            "pump": "Continuous Centrifugal Pump",
-            "cnc": "CNC High-Speed Spindle Drive",
-            "packaging": "Automated Packaging Line",
-            "chiller": "Industrial Screw Chiller Package",
-            "robot": "6-Axis Robotic Welding Cell",
-            "vfd": "Inverter-Duty VFD & Motor System"
+            "pump": "Kontinuierliche Zentrifugalpumpe",
+            "cnc": "CNC-Hochgeschwindigkeits-Spindelantrieb",
+            "packaging": "Automatische Verpackungslinie",
+            "chiller": "Industrieschraubenkühlerpaket",
+            "robot": "6-Achsen-Roboterschweißzelle",
+            "vfd": "Frequenzumrichter- und Motorsystem mit Wechselrichterbetrieb"
         },
         "units": {
-            "hours": "Hours",
-            "days": "Days",
-            "shifts": "8h Shifts",
-            "cycles": "Cycles"
+            "hours": "Stunden",
+            "days": "Tage",
+            "shifts": "8h Schichten",
+            "cycles": "Zyklen"
         },
-        "isoCompliance": "ISO 14224 & IEEE 493 RAMS Standard Compliance"
+        "isoCompliance": "Normkonformität mit ISO 14224 & IEEE 493 (RAMS)"
     }
 }

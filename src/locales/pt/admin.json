@@ -18,7 +18,7 @@
             "subscriptions": "Subscrições",
             "requests": "Pedidos",
             "actions": "Ações",
-            "contact": "Inbox"
+            "contact": "Caixa de entrada"
         }
     },
     "overview": {
@@ -285,23 +285,36 @@
             "missingCredsDesc": "Preencha Host, Usuário e Senha antes de testar."
         },
         "mega": {
-            "title": "MEGA file uploads",
-            "enable": "Enable MEGA uploads",
-            "description": "Signed-in users can attach PDFs, PNGs and JPEGs up to 4 MiB. Anyone with a file link can download it.",
-            "folder": "Destination folder ID or Cloud Drive URL",
-            "folderHelp": "Use the 8-character folder ID or the URL from your signed-in MEGA drive. Leave blank for the drive root.",
-            "testHelp": "Upload a small text file to the selected folder to check the current connection. Tests work even when community uploads are off.",
-            "test": "Test MEGA upload",
-            "success": "Upload successful",
-            "failed": "MEGA test unavailable. Try again.",
-            "open": "Open test file",
-            "account": "Connect or replace a MEGA account",
-            "accountHelp": "Use a dedicated account. A successful test immediately replaces the server session. Your password and code are not saved. Save the folder and upload switch separately in platform settings.",
-            "email": "MEGA email",
-            "password": "MEGA password",
-            "code": "Two-factor code (if enabled)",
-            "connect": "Test and connect",
-            "connected": "MEGA connected"
+            "title": "Envios de ficheiros MEGA",
+            "enable": "Ativar carregamentos MEGA",
+            "description": "Os utilizadores com sessão iniciada podem anexar PDF, PNG e JPEG até 4 MiB. Qualquer pessoa com a ligação pode descarregar o ficheiro.",
+            "folder": "ID da pasta de destino ou URL do Cloud Drive",
+            "folderHelp": "Utilize o ID da pasta de 8 caracteres ou o URL da sua unidade MEGA ligada. Deixe em branco para a raiz da unidade.",
+            "testHelp": "Carregue um pequeno ficheiro de texto para a pasta selecionada para verificar a ligação atual. Os testes funcionam mesmo quando os carregamentos da comunidade estão desativados.",
+            "test": "Teste o upload do MEGA",
+            "success": "Envio bem-sucedido",
+            "failed": "Teste MEGA indisponível. Tente novamente.",
+            "open": "Abrir ficheiro de teste",
+            "account": "Ligar ou substituir uma conta MEGA",
+            "accountHelp": "Use uma conta dedicada. Um teste bem-sucedido substitui de imediato a sessão do servidor. A palavra-passe e o código não são guardados. Guarde a pasta e a opção de carregamento em separado.",
+            "email": "MEGA e-mail",
+            "password": "MEGA palavra-passe",
+            "code": "Código de dois fatores (se ativado)",
+            "connect": "Teste e ligue",
+            "connected": "MEGA ligado"
+        },
+        "contact": {
+            "title": "Página de contacto",
+            "help": "Estes dados são públicos. O texto personalizado aparece em todos os idiomas. Limpe um campo para repor o valor predefinido. O endereço de apoio altera apenas a ligação de email da página de contacto.",
+            "directSupport": "Título do cartão",
+            "directSupportDesc": "Introdução",
+            "emailLabel": "Etiqueta do email",
+            "supportEmail": "Email público de apoio",
+            "slaLabel": "Etiqueta do tempo de resposta",
+            "slaDesc": "Tempo de resposta",
+            "privacyLabel": "Etiqueta de confidencialidade",
+            "privacyDesc": "Aviso de confidencialidade",
+            "preview": "Pré-visualização em tempo real"
         }
     },
     "tools": {
@@ -421,7 +434,7 @@
             "amountPlaceholder": "ex.: 1000 para €10.00",
             "currency": "Moeda",
             "status": "Estado",
-            "gateway": "Gateway",
+            "gateway": "Porta",
             "gatewayPlaceholder": "ex.: manual, paypal, stripe",
             "addButton": "Adicionar Pagamento Manual"
         },
@@ -539,7 +552,7 @@
         "sender": "Remetente",
         "category": "Categoria",
         "subjectAndMessage": "Assunto & Mensagem",
-        "status": "Status",
+        "status": "Estado",
         "date": "Data",
         "actions": "Ações",
         "viewAndReply": "Ver & Responder",

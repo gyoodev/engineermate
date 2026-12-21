@@ -109,20 +109,22 @@
         "status": "ステータス",
         "date": "決済日"
     },
-    "createAccount": "Create account",
-    "achievementsTitle": "Community badges and achievements",
-    "achievementsDesc": "Automatically awarded for technical contributions.",
-    "fullName": "Full name",
-    "workplacePlaceholder": "Enter your workplace",
-    "jobTypePlaceholder": "Enter your job title",
-    "areaOfExpertisePlaceholder": "Enter your expertise",
-    "countryPlaceholder": "Select your country",
-    "countrySearchPlaceholder": "Search countries",
-    "countryNoResult": "No country found",
+    "createAccount": "アカウントを作成する",
+    "achievementsTitle": "コミュニティバッジと実績",
+    "achievementsDesc": "技術的な貢献に対して自動的に授与されます。",
+    "fullName": "フルネーム",
+    "workplacePlaceholder": "職場に入る",
+    "jobTypePlaceholder": "役職を入力してください",
+    "areaOfExpertisePlaceholder": "専門知識を入力してください",
+    "countryPlaceholder": "国を選択してください",
+    "countrySearchPlaceholder": "国を検索",
+    "countryNoResult": "国が見つかりませんでした",
     "uploads": {
-        "title": "Uploaded files",
-        "description": "Files uploaded by this account. New attachments are hosted on MEGA.",
-        "open": "Preview / Download",
-        "empty": "No files uploaded yet."
-    }
+        "title": "アップロードされたファイル",
+        "description": "このアカウントによってアップロードされたファイル。新しい添付ファイルは MEGA でホストされます。",
+        "open": "プレビュー/ダウンロード",
+        "empty": "ファイルはまだアップロードされていません。"
+    },
+    "moderator": "モデレーター",
+    "admin": "管理者"
 }

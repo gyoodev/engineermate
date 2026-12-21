@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Database, PlusCircle, FileText, QrCode, Loader2, AlertCircle, Info, MoreHorizontal, Bell, Trash2, Edit, X, FileSpreadsheet } from "lucide-react";
 import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
 import { collection, query, addDoc, serverTimestamp, doc, deleteDoc, updateDoc } from 'firebase/firestore';
-import { useTranslation } from "@/hooks/use-translation";
+import { useUiText, useTranslation } from "@/hooks/use-translation";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
@@ -42,6 +42,7 @@ type Equipment = WithId<z.infer<typeof equipmentSchema>>;
 
 
 function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | null, onFormSubmit: () => void }) {
+  const ui = useUiText();
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -94,10 +95,10 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 max-h-[70vh] overflow-y-auto p-1 pr-4">
-        <label className="block text-sm">AI · Send nameplate photo to Gemini (JPEG/PNG/WebP under 2.8 MB). Verify all values before saving.
+        <label className="block text-sm">{ui("AI · Send nameplate photo to Gemini (JPEG/PNG/WebP under 2.8 MB). Verify all values before saving.")}
           <Input type="file" accept="image/jpeg,image/png,image/webp" disabled={loading} onChange={async e=>{
             const file=e.target.files?.[0];if(!file)return;
-            if(file.size>2800000){toast({title:'Photo too large'});return;}
+            if(file.size>2800000){toast({title:ui("Photo too large")});return;}
             setLoading(true);
             try{
               const image=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file)});
@@ -106,11 +107,11 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
               const data=await res.json();
               for(const key of ['name','model','manufacturer','type','serialNumber','ratings'] as const)
                 if(data[key])form.setValue(key,data[key],{shouldDirty:true});
-            }catch{toast({title:'Unable to read nameplate. Enter values manually.',variant:'destructive'});}
+            }catch{toast({title:ui("Unable to read nameplate. Enter values manually."),variant:'destructive'});}
             finally{setLoading(false);}
           }}/>
         </label>
-        <label className="block text-sm">Nameplate ratings<Textarea {...form.register('ratings')}/></label>
+        <label className="block text-sm">{ui("Nameplate ratings")}<Textarea {...form.register('ratings')}/></label>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <FormField control={form.control} name="name" render={({ field }) => (
             <FormItem><FormLabel>{t('form.name')}</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
@@ -154,6 +155,7 @@ function EquipmentForm({ equipment, onFormSubmit }: { equipment?: Equipment | nu
 import { BarcodeScanner } from '@/components/barcode-scanner';
 import {QRCodeSVG} from 'qrcode.react';
 export default function EquipmentPage() {
+  const ui = useUiText();
   const { t } = useTranslation('equipment');
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
@@ -278,12 +280,12 @@ export default function EquipmentPage() {
             <div className="space-y-4 max-h-[60vh] overflow-y-auto p-1 pr-2">
               {Object.entries(selectedEquipment || {}).map(([key, value]) => (
                 key !== 'id' && value && <div key={key}>
-                  <h4 className="font-semibold capitalize text-xs text-muted-foreground">{key.replace(/([A-Z])/g, ' $1')}</h4>
+                  <h4 className="font-semibold capitalize text-xs text-muted-foreground">{t(`form.${key}`) || key.replace(/([A-Z])/g, ' $1')}</h4>
                   <p className="text-xs text-foreground mt-0.5">{value.toString()}</p>
                 </div>
               ))}
               <QRCodeSVG value={'EM:'+selectedEquipment?.id} marginSize={4}/>
-              <Button asChild><Link href={'/operations#'+selectedEquipment?.id}>Maintenance & readings →</Link></Button>
+              <Button asChild><Link href={'/operations#'+selectedEquipment?.id}>{ui("Maintenance & readings →")}</Link></Button>
             </div>
             <div className="flex justify-end gap-2 mt-4 pt-2 border-t">
                 <Button variant="destructive" size="sm" onClick={() => handleDelete(selectedEquipment!.id)} disabled={isDeleting} className="text-xs">
@@ -303,7 +305,7 @@ export default function EquipmentPage() {
               <CardDescription className="text-xs">{t('allEquipmentDescription') || 'Logged industrial assets and maintenance registers.'}</CardDescription>
             </div>
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-              <Button asChild size="sm" variant="outline"><Link href="/operations">Work orders</Link></Button>
+              <Button asChild size="sm" variant="outline"><Link href="/operations">{ui("Work orders")}</Link></Button>
               <Dialog open={openScan} onOpenChange={setOpenScan}>
                 <DialogTrigger asChild>
                    <Button variant="outline" size="sm" className="text-xs h-8 gap-1.5 flex-1 sm:flex-none"><QrCode className="w-3.5 h-3.5" /> {t('scanQr')}</Button>
@@ -350,7 +352,7 @@ export default function EquipmentPage() {
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <p className="font-semibold text-xs text-foreground">{item.name}</p>
-                          <p className="text-[11px] text-muted-foreground">{item.type || 'Standard Asset'}</p>
+                          <p className="text-[11px] text-muted-foreground">{item.type || ui('Standard Asset')}</p>
                         </div>
                         <Button variant="ghost" size="sm" className="h-7 text-xs text-primary px-2" onClick={() => setSelectedEquipment(item)}>
                           {t('details')}
@@ -358,8 +360,8 @@ export default function EquipmentPage() {
                       </div>
                       {(item.manufacturer || item.model) && (
                         <div className="flex items-center gap-3 text-[10px] text-muted-foreground pt-1 border-t border-border/50">
-                          {item.manufacturer && <span>Mfr: {item.manufacturer}</span>}
-                          {item.model && <span>Model: {item.model}</span>}
+                          {item.manufacturer && <span>{ui("Mfr:")} {item.manufacturer}</span>}
+                          {item.model && <span>{ui("Model:")} {item.model}</span>}
                         </div>
                       )}
                     </div>

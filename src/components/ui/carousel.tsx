@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { UiText } from "@/hooks/use-translation"
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react"
@@ -217,7 +218,7 @@ const CarouselPrevious = React.forwardRef<
       {...props}
     >
       <ArrowLeft className="h-4 w-4" />
-      <span className="sr-only">Previous slide</span>
+      <span className="sr-only"><UiText>Previous slide</UiText></span>
     </Button>
   )
 })
@@ -246,7 +247,7 @@ const CarouselNext = React.forwardRef<
       {...props}
     >
       <ArrowRight className="h-4 w-4" />
-      <span className="sr-only">Next slide</span>
+      <span className="sr-only"><UiText>Next slide</UiText></span>
     </Button>
   )
 })

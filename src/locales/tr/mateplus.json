@@ -15,7 +15,8 @@
         "electrical": "Elektrik",
         "mechanical": "Mekanik",
         "fluid": "Akışkan ve Hidrolik",
-        "kpi": "📊 KPI & Reliability"
+        "kpi": "📊 KPI ve Güvenilirlik",
+        "workbench": "Çalışma alanı"
     },
     "tools": {
         "hydraulics-flow": {
@@ -31,39 +32,39 @@
             "description": "Makine parçalarını fotoğraftan otomatik sınıflandıran görüntü işleme aracı.",
             "toast": {
                 "noImage": {
-                    "title": "Image required",
-                    "description": "Upload an image first."
+                    "title": "Görüntü gerekli",
+                    "description": "İlk önce bir görüntüyü yükleyin."
                 },
                 "error": {
-                    "title": "Recognition failed",
-                    "description": "Could not recognize this part."
+                    "title": "Tanınmışlık başarısız",
+                    "description": "Bu bölümü tanıyamayabilir."
                 }
             },
             "premiumFeature": {
-                "title": "Mate+ feature",
-                "description": "Upgrade to use part recognition.",
-                "upgradeButton": "Upgrade to Mate+"
+                "title": "Mate + özelliği",
+                "description": "Kısm tanımasını kullanmaya yükseltin.",
+                "upgradeButton": "Mate+'a Yükselt"
             },
             "input": {
-                "imageLabel": "Part image",
-                "uploadInstruction": "Upload a clear image",
-                "descriptionLabel": "Additional description",
-                "descriptionPlaceholder": "Describe the part or symptoms",
-                "recognizingButton": "Recognizing...",
-                "recognizeButton": "Recognize part"
+                "imageLabel": "Bölüm görüntüsü",
+                "uploadInstruction": "Net bir görüntü",
+                "descriptionLabel": "Ek açıklama",
+                "descriptionPlaceholder": "Bölüm veya semptomları açıklayın",
+                "recognizingButton": "Tanık...",
+                "recognizeButton": "Bölüm"
             },
             "results": {
-                "title": "Recognition results",
-                "loading": "Analyzing image...",
-                "errorTitle": "No result",
-                "partName": "Part name",
-                "materials": "Materials",
-                "description": "Description",
-                "manufacturerUrl": "Manufacturer website",
-                "visitManufacturer": "Visit manufacturer",
-                "productUrl": "Product page",
-                "viewProductPage": "View product page",
-                "noResults": "No results found"
+                "title": "Tanımlama sonuçları",
+                "loading": "Analyating image...",
+                "errorTitle": "Sonuç yok",
+                "partName": "Bölüm Adı",
+                "materials": "Malzemeler",
+                "description": "Açıklama",
+                "manufacturerUrl": "Üretici web sitesi",
+                "visitManufacturer": "Ziyaret üreticisi",
+                "productUrl": "Ürün sayfası",
+                "viewProductPage": "Ürün sayfası",
+                "noResults": "Hiçbir sonuç bulunamadı"
             }
         },
         "vibration-analysis": {
@@ -103,28 +104,80 @@
             "description": "Kullanılabilirlik, performans ve kalite parametreleriyle verimlilik analizi."
         },
         "mttr-calculator": {
-            "title": "MTTR (Mean Time To Repair) Calculator",
-            "description": "Calculate average corrective maintenance and recovery duration per incident to evaluate maintainability and technician efficiency."
+            "title": "MTTR (Mean Time to Repair)",
+            "description": "Sürekli bakım ve kurtarma süresi, kullanılabilirliği ve teknisyen verimliliğini değerlendirmek için."
         },
         "mtbf-calculator": {
-            "title": "MTBF (Mean Time Between Failures) Calculator",
-            "description": "Evaluate mean operating uptime hours between breakdowns to benchmark machine reliability and availability."
+            "title": "MTBF (Mean Time Between Failures)",
+            "description": "Makinenin güvenilirliğini ve kullanılabilirliğini kıyaslamak için arızalar arasındaki ortalama çalışma süresi saatlerini değerlendirin."
         },
         "malfunction-rate-calculator": {
-            "title": "Malfunction & Failure Rate (λ) Calculator",
-            "description": "Determine failure frequency (λ), FIT rates per billion hours, and annualized failure percentage (AFR %)."
+            "title": "Arıza ve Arıza Oranı (λ) Hesaplayıcı",
+            "description": "Arıza sıklığını (λ), milyar saat başına FIT oranlarını ve yıllık arıza yüzdesini (%AFR) belirleyin."
         },
         "reliability-mtbf-mttr": {
-            "title": "Industrial Reliability & RAMS Solver (MTBF / MTTR)",
-            "description": "Calculate MTBF, MTTR, MTTF, failure rate λ, inherent availability Ao, and exponential mission reliability curves R(t) per ISO 14224."
+            "title": "Endüstriyel Güvenilirlik ve RAMS Solver (MTBF / MTTR)",
+            "description": "ISO 14224'e göre MTBF, MTTR, MTTF, arıza oranı λ, doğal kullanılabilirlik Ao ve üstel görev güvenilirlik eğrileri R(t)'yi hesaplayın."
         },
         "ai-copilot": {
-            "title": "AI engineering copilot",
-            "description": "Get engineering assistance and diagnostic guidance."
+            "title": "AI mühendisliği copilot",
+            "description": "Mühendislik yardımı ve tanı rehberliği alın."
         },
         "hydraulic-simulator": {
-            "title": "Hydraulic simulator",
-            "description": "Model hydraulic system performance."
+            "title": "Hidrolik Simülatörü",
+            "description": "Model hidrolik sistem performansı."
+        },
+        "harmonic-distortion": {
+            "title": "IEEE 519 Toplam Harmonik Bozulma (THD)",
+            "description": "Bireysel harmonik spektrumlardan gerilim ve akım harmonik bozulmasını (THD-V / THD-I) hesaplayın."
+        },
+        "cable-thermal-derating": {
+            "title": "IEC 60364 Termal Derating Matrisi",
+            "description": "Ortam sıcaklığına, yuvarlanma yolu demetlenmesine ve toprağın termal direncine dayalı olarak kablo yoğunluğu azalmasını simüle edin."
+        },
+        "belt-pulley-speed": {
+            "title": "Pulley & Kemer İletimi Hız",
+            "description": "Tahrik edilen RPM'yi, merkezden merkeze mesafeyi, eğim çizgisi hızını ve tork çarpım oranını çözün."
+        },
+        "pump-flow": {
+            "title": "Filtrel Pump İşletim",
+            "description": "Pompa performans eğrilerini, hidrolik güç çıkışını (kW/HP) ve toplam dinamik yükü (TDH) analiz edin."
+        },
+        "thermal-expansion": {
+            "title": "Termal Linear Elongation & Clearance",
+            "description": "Farklı endüstriyel sıcaklık gradyanları ile ilgili mil büyüme ve genişleme gereksinimlerini hesaplayın."
+        },
+        "ai-maintenance-report": {
+            "title": "AI Bakım Raporu Jeneratör",
+            "description": "Alan belirtileri, ölçümler ve ekipman fotoğraflarından profesyonel bakım raporları oluşturun."
+        },
+        "machine-health-score": {
+            "title": "Makine Sağlık Puanı Dashboard",
+            "description": "Titreşim, sıcaklık, runtime ve başarısızlık geçmişi şeffaf bir varlık sağlık puanına birleştirin."
+        },
+        "sensor-anomaly-detector": {
+            "title": "Sensör Trend & Anomaly dektör",
+            "description": "Yükleme CSV telemetri yüzeysel çatlaklara, trendlere ve anormal sensör okumalarına."
+        },
+        "spare-parts-optimizer": {
+            "title": "Yedek Parçalar Optimizasyon Aracı",
+            "description": "Güvenlik stoklarını hesaplayın, yeniden sipariş noktaları, kritiklik tamponları ve envanter değeri."
+        },
+        "plc-modbus-diagnostics": {
+            "title": "PLC / Modbus Tanı Asistan Yardımcı",
+            "description": "Kılavuzlu bir sorun giderme dizisiyle alarm kodlarını analiz edin, anlık görüntüleri ve G/Ç durumlarını kaydedin."
+        },
+        "electrical-fault-analyzer": {
+            "title": "Elektrik Hatası ve Kısa-Circuit Analiz",
+            "description": "Tahmini üç-fak olası hata mevcut ve kesici kesme kapasitesi kontrol edin."
+        },
+        "pump-system-optimizer": {
+            "title": "Pompa Sistemi Eğrisi Optimize Edici",
+            "description": "Karşılaştırma sistemi kafa pompa başı ile talep eder ve işletim noktasını tahmin eder."
+        },
+        "maintenance-sop-builder": {
+            "title": "Dijital Bakım SOP Oluşturucu",
+            "description": "Güvenlik kontrolleri, adımlar ve baskı hazır ihracat ile yapılandırılmış bakım prosedürleri oluşturun."
         }
     },
     "premiumFeature": {

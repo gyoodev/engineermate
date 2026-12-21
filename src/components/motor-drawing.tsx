@@ -1,3 +1,5 @@
+import { useUiText } from '@/hooks/use-translation';
+
 // Axial projection. The repeated ribs and fasteners share the same end-face ellipse.
 const polar = (i: number, n: number, r: number) => [
   r * 0.71 * Math.cos((2 * Math.PI * i) / n),
@@ -6,6 +8,7 @@ const polar = (i: number, n: number, r: number) => [
 const series = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 export default function MotorDrawing() {
+  const ui = useUiText();
   return (
     <svg className="motor" viewBox="0 0 640 430" fill="none" aria-hidden="true">
       <defs>
@@ -162,12 +165,12 @@ export default function MotorDrawing() {
         <circle cx="171" cy="184" r="3" fill="#ff9138" />
         <circle cx="436" cy="272" r="3" fill="#ff9138" />
       </g>
-      <g fontSize="11" fill="#fcb17d" fontFamily="monospace" letterSpacing="2">
+      <g fontSize="11" fill="#fcb17d" fontFamily="monospace" letterSpacing="1" direction="ltr">
         <text x="26" y="96">
-          STATOR
+          {ui("STATOR")}
         </text>
         <text x="527" y="322">
-          FRAME
+          {ui("FRAME")}
         </text>
       </g>
     </svg>

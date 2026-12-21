@@ -22,7 +22,7 @@ import {
   Layers,
   HelpCircle
 } from 'lucide-react';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { useToolAvailability } from '@/components/tool-availability';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
@@ -49,6 +49,7 @@ const PIPE_MATERIALS: Record<string, { name: string; roughnessMm: number }> = {
 };
 
 export default function HydraulicSimulatorPage() {
+  const ui = useUiText();
   const { planFor } = useToolAvailability();
   const { t } = useTranslation('mateplus');
 
@@ -150,13 +151,13 @@ export default function HydraulicSimulatorPage() {
               <div className="p-2 rounded-xl bg-primary/10 text-primary flex-shrink-0">
                 <Droplets className="w-6 h-6 sm:w-8 sm:h-8" />
               </div>
-              <span className="text-xl sm:text-2xl md:text-3xl">Hydraulic Simulator</span>
+              <span className="text-xl sm:text-2xl md:text-3xl">{ui("Hydraulic Simulator")}</span>
               {planFor('/tools/hydraulic-simulator') === 'mate+' && <Badge className="bg-role-mateplus text-white text-xs font-semibold px-2 py-0.5">
-                Mate+ Pro
+                {ui("Mate+ Pro")}
               </Badge>}
             </PageHeaderTitle>
             <PageHeaderDescription className="text-xs sm:text-sm mt-1">
-              Real-time Darcy-Weisbach flow solver, Reynolds regime dynamics, pipeline head loss, and hydraulic pump power sizing.
+              {ui("Real-time Darcy-Weisbach flow solver, Reynolds regime dynamics, pipeline head loss, and hydraulic pump power sizing.")}
             </PageHeaderDescription>
           </div>
         </div>
@@ -188,15 +189,15 @@ export default function HydraulicSimulatorPage() {
             <CardHeader className="pb-4">
               <CardTitle className="text-lg flex items-center gap-2">
                 <Gauge className="w-5 h-5 text-primary" />
-                Fluid & Pipeline Parameters
+                {ui("Fluid & Pipeline Parameters")}
               </CardTitle>
               <CardDescription className="text-xs">
-                Configure fluid viscosity, pipe diameter, flow rate, and fittings.
+                {ui("Configure fluid viscosity, pipe diameter, flow rate, and fittings.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
               <div className="space-y-1.5">
-                <Label htmlFor="fluid-select">Working Medium / Fluid</Label>
+                <Label htmlFor="fluid-select">{ui("Working Medium / Fluid")}</Label>
                 <Select value={fluidKey} onValueChange={setFluidKey}>
                   <SelectTrigger id="fluid-select">
                     <SelectValue />
@@ -204,7 +205,7 @@ export default function HydraulicSimulatorPage() {
                   <SelectContent>
                     {Object.entries(FLUIDS).map(([key, f]) => (
                       <SelectItem key={key} value={key}>
-                        {f.name} ({f.density} kg/m³, {f.viscosity} cSt)
+                        {ui(f.name)} ({f.density} kg/m³, {f.viscosity} cSt)
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -212,7 +213,7 @@ export default function HydraulicSimulatorPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="mat-select">Pipe Material & Roughness</Label>
+                <Label htmlFor="mat-select">{ui("Pipe Material & Roughness")}</Label>
                 <Select value={pipeMaterialKey} onValueChange={setPipeMaterialKey}>
                   <SelectTrigger id="mat-select">
                     <SelectValue />
@@ -220,7 +221,7 @@ export default function HydraulicSimulatorPage() {
                   <SelectContent>
                     {Object.entries(PIPE_MATERIALS).map(([key, m]) => (
                       <SelectItem key={key} value={key}>
-                        {m.name} (ε = {m.roughnessMm} mm)
+                        {ui(m.name)} (ε = {m.roughnessMm} mm)
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -229,7 +230,7 @@ export default function HydraulicSimulatorPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <Label htmlFor="id-mm">Inner Diameter (mm)</Label>
+                  <Label htmlFor="id-mm">{ui("Inner Diameter (mm)")}</Label>
                   <Input
                     id="id-mm"
                     type="number"
@@ -240,11 +241,11 @@ export default function HydraulicSimulatorPage() {
                     onChange={(e) => setInnerDiameterMm(Number(e.target.value))}
                   />
                   <span className="text-[11px] text-muted-foreground">
-                    ≈ {(innerDiameterMm / 25.4).toFixed(2)} inches
+                    ≈ {(innerDiameterMm / 25.4).toFixed(2)} {ui("inches")}
                   </span>
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="length-m">Pipe Length (m)</Label>
+                  <Label htmlFor="length-m">{ui("Pipe Length (m)")}</Label>
                   <Input
                     id="length-m"
                     type="number"
@@ -254,14 +255,14 @@ export default function HydraulicSimulatorPage() {
                     onChange={(e) => setPipeLengthM(Number(e.target.value))}
                   />
                   <span className="text-[11px] text-muted-foreground">
-                    ≈ {(pipeLengthM * 3.28084).toFixed(1)} feet
+                    ≈ {(pipeLengthM * 3.28084).toFixed(1)} {ui("feet")}
                   </span>
                 </div>
               </div>
 
               <div className="space-y-2 pt-1">
                 <Label htmlFor="flow-rate" className="flex items-center justify-between">
-                  <span>Volumetric Flow Rate</span>
+                  <span>{ui("Volumetric Flow Rate")}</span>
                   <span className="font-semibold text-primary">{flowRateLpm} L/min</span>
                 </Label>
                 <Slider
@@ -280,7 +281,7 @@ export default function HydraulicSimulatorPage() {
 
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="elbows">90° Elbows (K=0.75)</Label>
+                  <Label htmlFor="elbows">{ui("90° Elbows (K=0.75)")}</Label>
                   <Input
                     id="elbows"
                     type="number"
@@ -291,7 +292,7 @@ export default function HydraulicSimulatorPage() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="valves">Valves (K=0.15)</Label>
+                  <Label htmlFor="valves">{ui("Valves (K=0.15)")}</Label>
                   <Input
                     id="valves"
                     type="number"
@@ -314,17 +315,17 @@ export default function HydraulicSimulatorPage() {
               <div className="flex justify-between items-center">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Activity className="w-5 h-5 text-primary" />
-                  Calculated Hydraulic Pressure Drop
+                  {ui("Calculated Hydraulic Pressure Drop")}
                 </CardTitle>
                 <Badge variant="outline" className={`font-mono text-xs ${getRegimeColor(results.regime)}`}>
-                  {results.regime} FLOW
+                  {ui(results.regime[0] + results.regime.slice(1).toLowerCase())} {ui("Flow")}
                 </Badge>
               </div>
             </CardHeader>
             <CardContent className="space-y-4 pt-2">
               <div className="p-4 rounded-xl bg-card/80 border border-primary/20 flex items-baseline justify-between">
                 <div>
-                  <span className="text-xs text-muted-foreground uppercase font-medium">Total ΔP</span>
+                  <span className="text-xs text-muted-foreground uppercase font-medium">{ui("Total ΔP")}</span>
                   <div className="text-4xl font-bold font-headline text-primary">
                     {results.deltaPTotalBar.toFixed(3)} <span className="text-lg font-normal">bar</span>
                   </div>
@@ -342,28 +343,28 @@ export default function HydraulicSimulatorPage() {
               {/* Metrics Grid */}
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div className="p-3 rounded-lg bg-card/50 border">
-                  <span className="text-xs text-muted-foreground">Flow Velocity (v)</span>
+                  <span className="text-xs text-muted-foreground">{ui("Flow Velocity (v)")}</span>
                   <p className="text-lg font-semibold font-mono">{results.velocityMs.toFixed(2)} m/s</p>
                   <span className="text-[10px] text-muted-foreground">
-                    {results.velocityMs > 4 ? '⚠️ High velocity (noise/erosion)' : '✓ Within recommended limits'}
+                    {results.velocityMs > 4 ? ui("⚠️ High velocity (noise/erosion)") : ui("✓ Within recommended limits")}
                   </span>
                 </div>
                 <div className="p-3 rounded-lg bg-card/50 border">
-                  <span className="text-xs text-muted-foreground">Reynolds Number (Re)</span>
+                  <span className="text-xs text-muted-foreground">{ui("Reynolds Number (Re)")}</span>
                   <p className="text-lg font-semibold font-mono">{results.reynolds.toLocaleString()}</p>
                   <span className="text-[10px] text-muted-foreground">
-                    {results.regime === 'LAMINAR' ? 'Re < 2300 (Viscous damping)' : 'Re > 4000 (Turbulent mixing)'}
+                    {results.regime === 'LAMINAR' ? ui("Re < 2300 (Viscous damping)") : ui("Re > 4000 (Turbulent mixing)")}
                   </span>
                 </div>
                 <div className="p-3 rounded-lg bg-card/50 border">
-                  <span className="text-xs text-muted-foreground">Darcy Friction Factor (f)</span>
+                  <span className="text-xs text-muted-foreground">{ui("Darcy Friction Factor (f)")}</span>
                   <p className="text-lg font-semibold font-mono">{results.frictionFactor.toFixed(4)}</p>
-                  <span className="text-[10px] text-muted-foreground">Swamee-Jain explicit</span>
+                  <span className="text-[10px] text-muted-foreground">{ui("Swamee-Jain explicit")}</span>
                 </div>
                 <div className="p-3 rounded-lg bg-card/50 border">
-                  <span className="text-xs text-muted-foreground">Head Loss (h_L)</span>
+                  <span className="text-xs text-muted-foreground">{ui("Head Loss (h_L)")}</span>
                   <p className="text-lg font-semibold font-mono">{results.headLossMeters.toFixed(2)} m</p>
-                  <span className="text-[10px] text-muted-foreground">Fluid column height</span>
+                  <span className="text-[10px] text-muted-foreground">{ui("Fluid column height")}</span>
                 </div>
               </div>
 
@@ -371,9 +372,9 @@ export default function HydraulicSimulatorPage() {
               <div className="p-3.5 rounded-lg bg-muted/40 border space-y-2">
                 <div className="flex justify-between items-center text-xs">
                   <span className="font-semibold flex items-center gap-1.5">
-                    <Zap className="w-3.5 h-3.5 text-primary" /> Pumping Power Required
+                    <Zap className="w-3.5 h-3.5 text-primary" /> {ui("Pumping Power Required")}
                   </span>
-                  <span className="text-muted-foreground">Pump Efficiency: {pumpEfficiencyPct}%</span>
+                  <span className="text-muted-foreground">{ui("Pump Efficiency:")} {pumpEfficiencyPct}%</span>
                 </div>
                 <div className="flex justify-between items-baseline">
                   <div>
@@ -385,7 +386,7 @@ export default function HydraulicSimulatorPage() {
                     </span>
                   </div>
                   <span className="text-xs text-muted-foreground">
-                    Hydraulic: {results.hydPowerKw.toFixed(2)} kW
+                    {ui("Hydraulic:")} {results.hydPowerKw.toFixed(2)} kW
                   </span>
                 </div>
               </div>
@@ -396,7 +397,7 @@ export default function HydraulicSimulatorPage() {
           <Card className="glass-card">
             <CardHeader className="py-3">
               <CardTitle className="text-xs uppercase text-muted-foreground flex items-center gap-1.5 font-mono">
-                <Info className="w-3.5 h-3.5 text-primary" /> Standard Darcy-Weisbach Equations
+                <Info className="w-3.5 h-3.5 text-primary" /> {ui("Standard Darcy-Weisbach Equations")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-1.5 text-xs font-mono text-muted-foreground pb-4">

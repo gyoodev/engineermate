@@ -80,7 +80,7 @@ import { Separator } from '@/components/ui/separator';
 import { useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { useUserRole } from '@/hooks/useUserRole';
 import { ReputationBadge } from '@/components/community/reputation-badge';
 import { SchematicMarkupDialog } from '@/components/community/schematic-markup-dialog';
@@ -98,6 +98,7 @@ const newThreadSchema = z.object({
 });
 
 function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onFormSubmit: () => void }) {
+  const ui = useUiText();
   const [loading, setLoading] = useState(false);
   const [markupImage, setMarkupImage] = useState<string | null>(null);
   const [openMarkupDialog, setOpenMarkupDialog] = useState(false);
@@ -155,14 +156,14 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
           size: file.size,
         });
         toast({
-          title: 'File uploaded to MEGA',
-          description: `Attached "${file.name}" to discussion.`,
+          title: ui("File uploaded to MEGA"),
+          description: file.name,
         });
       } catch (err: any) {
         toast({
           variant: 'destructive',
-          title: 'File Upload Failed',
-          description: err.message || 'Could not upload file to MEGA',
+          title: ui("File Upload Failed"),
+          description: err.message || ui("Could not upload file to MEGA"),
         });
       } finally {
         setIsUploadingFile(false);
@@ -318,13 +319,13 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                         return (
                           <React.Fragment key={mainCat.id}>
                             <SelectItem value={mainCat.id} className="font-semibold text-primary">
-                              {mainCat.name} {isMainLocked ? '🔒 [Staff Only]' : ''}
+                              {mainCat.name} {isMainLocked ? ui("🔒 [Staff Only]") : ''}
                             </SelectItem>
                             {subCats.map((subCat: any) => {
                               const isSubLocked = Boolean(subCat.isLocked || isMainLocked);
                               return (
                                 <SelectItem key={subCat.id} value={subCat.id} className="pl-6 text-xs text-muted-foreground">
-                                  ↳ {subCat.name} {isSubLocked ? '🔒 [Staff Only]' : ''}
+                                  ↳ {subCat.name} {isSubLocked ? ui("🔒 [Staff Only]") : ''}
                                 </SelectItem>
                               );
                             })}
@@ -347,17 +348,17 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                   <Select onValueChange={field.onChange} defaultValue={field.value || 'General'}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Tag" />
+                        <SelectValue placeholder={ui("Tag")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
                       <SelectItem value="PLC">#PLC</SelectItem>
                       <SelectItem value="SCADA">#SCADA</SelectItem>
                       <SelectItem value="VFD">#VFD</SelectItem>
-                      <SelectItem value="Motors">#Motors</SelectItem>
-                      <SelectItem value="Hydraulics">#Hydraulics</SelectItem>
-                      <SelectItem value="Sensors">#Sensors</SelectItem>
-                      <SelectItem value="General">#General</SelectItem>
+                      <SelectItem value="Motors">{ui("#Motors")}</SelectItem>
+                      <SelectItem value="Hydraulics">{ui("#Hydraulics")}</SelectItem>
+                      <SelectItem value="Sensors">{ui("#Sensors")}</SelectItem>
+                      <SelectItem value="General">{ui("#General")}</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -370,9 +371,9 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
             <div className="p-3 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs flex items-start gap-2.5 text-amber-700 dark:text-amber-300">
               <Lock className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
               <div>
-                <p className="font-semibold">Selected Category is Locked</p>
+                <p className="font-semibold">{ui("Selected Category is Locked")}</p>
                 <p className="text-[11px] opacity-90 mt-0.5">
-                  Creating new discussions in this category is currently restricted to Administrators and Moderators.
+                  {ui("Creating new discussions in this category is currently restricted to Administrators and Moderators.")}
                 </p>
               </div>
             </div>
@@ -399,12 +400,12 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                   {isUploadingFile ? (
                     <>
                       <Loader2 className="w-3 h-3 animate-spin text-blue-500" />
-                      Uploading {uploadProgress}%
+                      {ui("Uploading")} {uploadProgress}%
                     </>
                   ) : (
                     <>
                       <Paperclip className="w-3 h-3 text-blue-500" />
-                      {attachedFile ? 'File Attached' : '+Attach File'}
+                      {attachedFile ? ui("File Attached") : ui("+Attach File")}
                     </>
                   )}
                 </Button>
@@ -424,7 +425,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                   onClick={() => setOpenMarkupDialog(true)}
                   className="h-6 px-2 text-[10px] gap-1"
                 >
-                  <PenTool className="w-3 h-3 text-red-500" /> +Schematic
+                  <PenTool className="w-3 h-3 text-red-500" /> {ui("+Schematic")}
                 </Button>
                 <Button
                   type="button"
@@ -433,7 +434,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                   onClick={() => insertCalculatorTag('ohms-law')}
                   className="h-6 px-2 text-[10px] gap-1"
                 >
-                  <Calculator className="w-3 h-3 text-primary" /> +Solver
+                  <Calculator className="w-3 h-3 text-primary" /> {ui("+Solver")}
                 </Button>
                 <Button
                   type="button"
@@ -442,7 +443,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                   onClick={() => setHasPoll(!hasPoll)}
                   className="h-6 px-2 text-[10px] gap-1"
                 >
-                  <BarChart3 className="w-3 h-3 text-purple-500" /> +Poll
+                  <BarChart3 className="w-3 h-3 text-purple-500" /> {ui("+Poll")}
                 </Button>
                 <Button
                   type="button"
@@ -451,7 +452,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                   onClick={() => setOpenRcaDialog(true)}
                   className="h-6 px-2 text-[10px] gap-1"
                 >
-                  <GitBranch className="w-3 h-3 text-amber-500" /> {rcaData ? 'RCA Attached' : '+RCA / 5-Why'}
+                  <GitBranch className="w-3 h-3 text-amber-500" /> {rcaData ? ui("RCA Attached") : ui("+RCA / 5-Why")}
                 </Button>
               </div>
             </div>
@@ -479,7 +480,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
             <div className="space-y-1.5 p-2.5 rounded-lg border border-blue-500/30 bg-blue-500/5">
               <div className="flex items-center justify-between text-xs font-semibold">
                 <span className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-medium">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" /> Uploading
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" /> {ui("Uploading")}
                 </span>
                 <span className="font-mono font-bold text-blue-600 dark:text-blue-400">{uploadProgress}%</span>
               </div>
@@ -498,7 +499,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                 <FileText className="w-4 h-4 text-blue-500 flex-shrink-0" />
                 <div className="truncate">
                   <span className="font-semibold text-foreground truncate block">{attachedFile.name}</span>
-                  <span className="text-[10px] text-muted-foreground">Hosted on MEGA</span>
+                  <span className="text-[10px] text-muted-foreground">{ui("Hosted on MEGA")}</span>
                 </div>
               </div>
               <Button
@@ -508,7 +509,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                 onClick={() => setAttachedFile(null)}
                 className="h-6 px-2 text-xs text-destructive hover:bg-destructive/10 flex-shrink-0"
               >
-                Remove
+                {ui("Remove")}
               </Button>
             </div>
           )}
@@ -536,7 +537,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
               <div className="flex items-center gap-2">
                 <GitBranch className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 <span className="font-semibold text-foreground">
-                  RCA 5-Why Attached: <strong className="text-primary">{rcaData.assetTag}</strong> ({rcaData.whySteps?.length || 0} Steps)
+                  {ui("RCA 5-Why Attached:")} <strong className="text-primary">{rcaData.assetTag}</strong> ({rcaData.whySteps?.length || 0} {ui("Steps)")}
                 </span>
               </div>
               <div className="flex items-center gap-1">
@@ -547,7 +548,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                   onClick={() => setOpenRcaDialog(true)}
                   className="h-6 px-2 text-[10px]"
                 >
-                  Edit
+                  {ui("Edit")}
                 </Button>
                 <Button
                   type="button"
@@ -673,6 +674,7 @@ function ThreadListItem({
   isAdmin?: boolean;
   onDeleteThread?: (threadId: string, e: React.MouseEvent) => void;
 }) {
+  const ui = useUiText();
   const { user } = useUser();
   const firestore = useFirestore();
   const [openSingleDelete, setOpenSingleDelete] = useState(false);
@@ -702,7 +704,7 @@ function ThreadListItem({
                 )}
                 {thread.isSolved && (
                   <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" /> Solved
+                    <CheckCircle2 className="w-3 h-3" /> {ui("Solved")}
                   </Badge>
                 )}
                 {thread.tag && (
@@ -712,17 +714,17 @@ function ThreadListItem({
                 )}
                 {thread.rcaData && (
                   <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[10px] font-semibold flex items-center gap-1">
-                    <GitBranch className="w-3 h-3" /> RCA 5-Why
+                    <GitBranch className="w-3 h-3" /> {ui("RCA 5-Why")}
                   </Badge>
                 )}
                 {thread.attachedFile && (
                   <Badge variant="outline" className="bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/30 text-[10px] font-semibold flex items-center gap-1">
-                    <Paperclip className="w-3 h-3" /> Attachment
+                    <Paperclip className="w-3 h-3" /> {ui("Attachment")}
                   </Badge>
                 )}
                 {thread.likeCount >= 5 && (
                   <Badge variant="outline" className="text-primary border-primary/30 text-[10px] flex items-center gap-1">
-                    <TrendingUp className="w-3 h-3" /> Trending
+                    <TrendingUp className="w-3 h-3" /> {ui("Trending")}
                   </Badge>
                 )}
               </div>
@@ -739,7 +741,7 @@ function ThreadListItem({
                   isBookmarked && "text-primary fill-primary"
                 )}
                 onClick={(e) => onToggleBookmark(String(thread.numericId || thread.id), e)}
-                title={isBookmarked ? "Remove Bookmark" : "Save Thread"}
+                title={isBookmarked ? ui("Remove Bookmark") : ui("Save Thread")}
               >
                 <Bookmark className={cn("w-4 h-4", isBookmarked && "fill-current")} />
               </Button>
@@ -756,7 +758,7 @@ function ThreadListItem({
                         e.stopPropagation();
                         setOpenSingleDelete(true);
                       }}
-                      title="Admin: Delete Thread"
+                      title={ui("Admin: Delete Thread")}
                     >
                       <Trash2 className="w-4 h-4" />
                     </Button>
@@ -812,7 +814,7 @@ function ThreadListItem({
 
             <span className="text-muted-foreground">·</span>
             <span className="text-muted-foreground text-[11px]">
-              {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}
+              {thread.createdDate ? new Date(thread.createdDate.seconds * 1000).toLocaleDateString() : ui("Just now")}
             </span>
           </CardDescription>
         </CardHeader>
@@ -820,7 +822,7 @@ function ThreadListItem({
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1">
               <MessageSquare className="w-3.5 h-3.5 text-primary" />
-              <strong className="text-foreground font-semibold">{thread.commentCount || 0}</strong> replies
+              <strong className="text-foreground font-semibold">{thread.commentCount || 0}</strong> {ui("replies")}
             </span>
             <span className="flex items-center gap-1">
               <ThumbsUp className="w-3.5 h-3.5" />
@@ -832,7 +834,7 @@ function ThreadListItem({
             </span>
           </div>
           <span className="text-primary font-medium flex items-center group-hover:translate-x-0.5 transition-transform text-[11px]">
-            Join Discussion <ArrowRight className="w-3 h-3 ml-1" />
+            {ui("Join Discussion")} <ArrowRight className="w-3 h-3 ml-1" />
           </span>
         </CardFooter>
       </Card>
@@ -841,6 +843,7 @@ function ThreadListItem({
 }
 
 function CommunityPageContent() {
+  const ui = useUiText();
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get('category');
 
@@ -867,13 +870,13 @@ function CommunityPageContent() {
       await deleteDoc(doc(firestore, 'community_threads', threadId));
       toast({
         title: t('admin.allThreadsDeleted') || 'Thread Deleted',
-        description: 'Discussion thread successfully deleted.',
+        description: ui("Discussion thread successfully deleted."),
       });
     } catch (error: any) {
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: error.message || 'Could not delete thread.',
+        title: ui("Error"),
+        description: error.message || ui("Could not delete thread."),
       });
     }
   };
@@ -897,8 +900,8 @@ function CommunityPageContent() {
         localStorage.setItem('em_bookmarked_threads', JSON.stringify(next));
       } catch {}
       toast({
-        title: exists ? 'Bookmark Removed' : 'Thread Bookmarked',
-        description: exists ? 'Thread removed from your saved list.' : 'Thread saved for quick reference.',
+        title: exists ? ui("Bookmark Removed") : ui("Thread Bookmarked"),
+        description: exists ? ui("Thread removed from your saved list.") : ui("Thread saved for quick reference."),
       });
       return next;
     });
@@ -1022,7 +1025,7 @@ function CommunityPageContent() {
         ) : (
           <Button asChild size="lg" className="font-semibold shadow-lg">
             <Link href="/login">
-              <Plus className="w-4 h-4 mr-2" /> Log In to Post
+              <Plus className="w-4 h-4 mr-2" /> {ui("Log In to Post")}
             </Link>
           </Button>
         )}
@@ -1068,10 +1071,10 @@ function CommunityPageContent() {
               <Lock className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
               <div>
                 <p className="font-bold text-amber-900 dark:text-amber-300">
-                  Locked Category (Staff Moderation)
+                  {ui("Locked Category (Staff Moderation)")}
                 </p>
                 <p className="text-[11px] text-amber-800/90 dark:text-amber-300/90 mt-0.5">
-                  This category is locked. Only administrators and moderators are authorized to publish new discussions or replies here.
+                  {ui("This category is locked. Only administrators and moderators are authorized to publish new discussions or replies here.")}
                 </p>
               </div>
             </div>
@@ -1082,8 +1085,8 @@ function CommunityPageContent() {
             {activeTab !== 'wiki' && <div className="relative">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
-                type="search" aria-label="Search discussions"
-                placeholder="Search topics, questions, or keywords..."
+                type="search" aria-label={ui("Search discussions")}
+                placeholder={ui("Search topics, questions, or keywords...")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 h-12 text-sm rounded-xl bg-background/70"
@@ -1136,15 +1139,15 @@ function CommunityPageContent() {
           ) : (
             <Card className="forum-empty text-center text-muted-foreground">
               <div>{activeTab==='saved'?<Bookmark/>:<MessageSquare/>}</div>
-              <CardTitle className="text-lg text-foreground">{searchQuery?'No matching discussions':activeTab==='saved'?'No saved discussions':activeTab==='all'&&!categoryParam?'Start a conversation':'No discussions found'}</CardTitle>
+              <CardTitle className="text-lg text-foreground">{searchQuery?ui("No matching discussions"):activeTab==='saved'?ui("No saved discussions"):activeTab==='all'&&!categoryParam?ui("Start a conversation"):ui("No discussions found")}</CardTitle>
               <CardDescription className="text-xs mt-1 max-w-sm mx-auto">
                 {searchQuery
-                  ? 'No results matched your search criteria. Try a different query.'
-                  : activeTab==='saved'?'Use the bookmark icon on a discussion to keep it here.':activeTab==='all'&&!categoryParam?'Share a fault code, a design question or a repair that worked.':'Try a different filter or browse all discussions.'}
+                  ? ui("No results matched your search criteria. Try a different query.")
+                  : activeTab==='saved'?ui("Use the bookmark icon on a discussion to keep it here."):activeTab==='all'&&!categoryParam?ui("Share a fault code, a design question or a repair that worked."):ui("Try a different filter or browse all discussions.")}
               </CardDescription>
               {searchQuery || activeTab!=='all' || categoryParam ?
-                <Button asChild variant="outline"><Link href="/community" onClick={()=>{setSearchQuery('');setActiveTab('all')}}>Clear filters</Link></Button> :
-                <Button asChild variant="outline"><Link href="/reference">Knowledge Base <ArrowRight/></Link></Button>}
+                <Button asChild variant="outline"><Link href="/community" onClick={()=>{setSearchQuery('');setActiveTab('all')}}>{ui("Clear filters")}</Link></Button> :
+                <Button asChild variant="outline"><Link href="/reference">{ui("Knowledge Base")} <ArrowRight/></Link></Button>}
             </Card>
           )}
         </div>
@@ -1152,19 +1155,19 @@ function CommunityPageContent() {
         {/* Right Sidebar: Categories & Community Guidelines */}
         <div className="forum-side lg:col-span-4 min-w-0 space-y-4">
           {threads && <div className="forum-counts">
-            <Link href="/community" onClick={()=>{setSearchQuery('');setActiveTab('all')}}><MessageSquare/>{threads.length}<small>Discussions</small></Link>
-            <Link href="/community" onClick={()=>{setSearchQuery('');setActiveTab('solved')}}><CheckCircle2/>{threads.filter(th=>th.isSolved).length}<small>Solved</small></Link>
+            <Link href="/community" onClick={()=>{setSearchQuery('');setActiveTab('all')}}><MessageSquare/>{threads.length}<small>{ui("Discussions")}</small></Link>
+            <Link href="/community" onClick={()=>{setSearchQuery('');setActiveTab('solved')}}><CheckCircle2/>{threads.filter(th=>th.isSolved).length}<small>{ui("Solved")}</small></Link>
           </div>}
           {/* Categories Widget */}
           {mainCategories.length>0 && <Card className="glass-card">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center justify-between">
                 <span className="flex items-center gap-2">
-                  <Folder className="w-4 h-4 text-primary" /> Categories
+                  <Folder className="w-4 h-4 text-primary" /> {ui("Categories")}
                 </span>
                 {categoryParam && (
                   <Button asChild variant="ghost" size="sm" className="h-7 text-xs text-primary">
-                    <Link href="/community">View All</Link>
+                    <Link href="/community">{ui("View All")}</Link>
                   </Button>
                 )}
               </CardTitle>
@@ -1212,14 +1215,14 @@ function CommunityPageContent() {
             <CardContent className="p-4 space-y-2">
               <div className="flex items-center gap-2 text-role-mateplus font-semibold text-sm">
                 <Crown className="w-4 h-4" />
-                <span>Mate+ Priority Q&amp;A</span>
+                <span>{ui("Mate+ Priority Q&A")}</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Mate+ subscribers receive verified answer badges and expedited peer review from certified mechanical and electrical engineers.
+                {ui("Mate+ subscribers receive verified answer badges and expedited peer review from certified mechanical and electrical engineers.")}
               </p>
               <Button asChild variant="outline" size="sm" className="w-full text-xs mt-2 border-role-mateplus/40 hover:bg-role-mateplus/10">
                 <Link href="/subscription">
-                  Learn about Mate+ Access <ArrowRight className="w-3 h-3 ml-1" />
+                  {ui("Learn about Mate+ Access")} <ArrowRight className="w-3 h-3 ml-1" />
                 </Link>
               </Button>
             </CardContent>
@@ -1229,7 +1232,7 @@ function CommunityPageContent() {
           <Card className="glass-card">
             <CardHeader className="pb-2">
               <CardTitle className="text-xs uppercase font-mono text-muted-foreground flex items-center gap-1.5">
-                <Tag className="w-3.5 h-3.5 text-primary" /> Popular Topics
+                <Tag className="w-3.5 h-3.5 text-primary" /> {ui("Popular Topics")}
               </CardTitle>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-1.5 pt-1">

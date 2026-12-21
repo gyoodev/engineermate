@@ -1,14 +1,14 @@
 'use client';
 
 import { Download } from 'lucide-react';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText } from '@/hooks/use-translation';
 import { useToolAvailability } from '@/components/tool-availability';
 import { Button } from '@/components/ui/button';
 import { exportSettings } from '@/lib/calculator-settings';
 
 export function CalculatorBackup({ busy }: { busy?: boolean }) {
+  const ui = useUiText();
   const { disabled, error, plans } = useToolAvailability();
-  const { lang } = useTranslation('admin');
   function download() {
     if (!disabled) return;
     const file = new Blob([exportSettings(disabled, plans)], { type: 'application/json' });
@@ -20,7 +20,7 @@ export function CalculatorBackup({ busy }: { busy?: boolean }) {
   }
   return (
     <Button size="sm" variant="outline" disabled={busy || !disabled || error} onClick={download}>
-      <Download size={15} className="mr-2" />{lang === 'bg' ? 'Изтегли JSON' : 'Export JSON'}
+      <Download size={15} className="mr-2" />{ui("Export JSON")}
     </Button>
   );
 }

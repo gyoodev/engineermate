@@ -23,7 +23,7 @@ import {
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { PageHeaderTitle, PageHeaderDescription } from '@/components/page-header';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { useToolAvailability } from '@/components/tool-availability';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -56,6 +56,7 @@ const CALCULATORS: CalculatorItem[] = [
 ];
 
 export default function ElectricalPage() {
+  const ui = useUiText();
   const { t } = useTranslation('calculators');
   const { enabled, planFor } = useToolAvailability();
 
@@ -76,10 +77,10 @@ export default function ElectricalPage() {
         q === '' ||
         localizedName.includes(q) ||
         localizedDesc.includes(q) ||
-        item.tag.toLowerCase().includes(q);
+        ui(item.tag).toLowerCase().includes(q) || item.tag.toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery, t, enabled]);
+  }, [selectedCategory, searchQuery, t, enabled, ui]);
 
 
 
@@ -89,7 +90,7 @@ export default function ElectricalPage() {
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <Badge className="bg-primary/15 text-primary border-primary/30 text-xs font-semibold px-2.5 py-0.5">
-              <CircuitBoard className="w-3.5 h-3.5 mr-1 inline" /> Electrical Engineering
+              <CircuitBoard className="w-3.5 h-3.5 mr-1 inline" /> {ui("Electrical Engineering")}
             </Badge>
           </div>
           <PageHeaderTitle className="text-xl sm:text-3xl font-bold tracking-tight">
@@ -148,7 +149,7 @@ export default function ElectricalPage() {
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <Badge variant="secondary" className="text-[10px] font-medium font-mono">
-                      {planFor(calc.href) === 'mate+' && 'Mate+ · '}{calc.tag}
+                      {planFor(calc.href) === 'mate+' && 'Mate+ · '}{ui(calc.tag)}
                     </Badge>
                   </div>
                   <CardTitle className="text-sm sm:text-base font-semibold group-hover:text-primary transition-colors line-clamp-2">
@@ -173,7 +174,7 @@ export default function ElectricalPage() {
         <div className="text-center py-12 text-muted-foreground glass-panel rounded-2xl">
           <Search className="w-8 h-8 mx-auto mb-2 opacity-40 text-primary" />
           <p className="font-semibold text-sm text-foreground">{t('noCalculatorsFound') || 'No calculators found'}</p>
-          <p className="text-xs mt-1">Try adjusting your search query or selected category.</p>
+          <p className="text-xs mt-1">{ui("Try adjusting your search query or selected category.")}</p>
         </div>
       )}
     </div>

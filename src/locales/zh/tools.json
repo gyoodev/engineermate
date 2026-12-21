@@ -243,558 +243,641 @@
         "tipsTitle": "现场工程实用提示：",
         "tools": {
             "ohmsLaw": {
-                "title": "How Ohm's Law Calculator Works",
-                "badge": "DC Circuits & Power",
+                "title": "如何使用奥姆定律计算器",
+                "badge": "DC 电路和电源",
                 "standards": [
                     "Ohm's Law",
                     "Joule's Law"
                 ],
-                "howItWorks": "Ohm's Law defines the fundamental linear relationship between Voltage (V), Current (I), and Resistance (R): V = I × R. Combined with Joule's Law of electrical power (P = V × I), providing any two known parameters completely resolves all circuit characteristics.",
+                "howItWorks": "欧姆定律描述电压、电流和电阻之间的关系。结合功率公式，已知其中两个量即可求出其余各量。 V = I × R; P = V × I.",
                 "howToUse": [
-                    "Select the parameter you wish to solve for (Voltage, Current, Resistance, or Power).",
-                    "Enter the two known operating values in the displayed fields.",
-                    "Click Calculate to derive the exact result with proper electrical engineering units."
+                    "选择您想要解决的参数( Voltage, Currency, Resistance, 或 Power) 。",
+                    "输入显示字段中的两个已知操作值。",
+                    "点击计算以得出正确的电动工程单元的准确结果。"
                 ],
-                "formula": "V = I × R  |  P = V × I  |  P = I² × R  |  P = V² / R",
                 "tips": [
-                    "Ensure inputs use standard base units (Volts, Amps, Ohms, Watts).",
-                    "For complex AC inductive or capacitive loads, account for power factor and impedance (Z)."
-                ]
+                    "确保输入使用标准基单元(伏特、安普、奥姆斯、瓦特)。",
+                    "对于复杂的AC导电负载或电容负载,计入功率因子和阻力(Z)."
+                ],
+                "formula": "V = I × R  |  P = V × I  |  P = I² × R  |  P = V² / R"
             },
             "threePhasePower": {
-                "title": "How 3-Phase Power Calculator Works",
-                "badge": "3-Phase AC Power Triangle",
+                "title": "三相电源计算器如何工作",
+                "badge": "3-阶段 AC 动力三角",
                 "standards": [
                     "IEC 60038",
                     "IEEE 1459"
                 ],
-                "howItWorks": "In a balanced 3-phase AC system, power is transferred through three AC waveforms displaced by 120°. The Power Triangle links Real Active Power (kW, usable mechanical work), Reactive Power (kVAR, magnetizing flux for inductive loads), and Total Apparent Power (kVA, required generation/cable capacity).",
+                "howItWorks": "在平衡的三相AC系统中,电能通过由120°取代的三相相相相波形式被转移. Power Triangle连接了Real Active Power(kW,可使用机械工作),Reactive Poer(kVAR,磁通以取出电负载)和Total Aprintent Power (kVA,需要的生成/可载能).",
                 "howToUse": [
-                    "Enter the Line-to-Line RMS Voltage (V_LL, e.g., 400V or 480V).",
-                    "Input the measured Line Current (A) per phase.",
-                    "Set the load Power Factor (cos φ, typically 0.80 to 0.95 for AC induction motors).",
-                    "Click Calculate to derive Active Power (kW), Apparent Power (kVA), and Reactive Power (kVAR)."
+                    "输入行对行RMS电压(V_LL,如400V或480V).",
+                    "输入每相位所测量行流 (A) 。",
+                    "设置负载功率因数（cos φ，交流感应电机通常为 0.80 至 0.95）。",
+                    "点击计算以获取活动电源( kW), 显电( kVA), 和反应电源( KVAR) 。"
                 ],
-                "formula": "P (kW) = (√3 × V_LL × I × cos φ) / 1000  |  S (kVA) = (√3 × V_LL × I) / 1000  |  Q (kVAR) = √(S² - P²)",
                 "tips": [
-                    "Always input Line-to-Line voltage (V_LL), not phase-to-neutral (V_LN = V_LL / √3).",
-                    "Low power factor increases conductor heating (I²R loss) without producing extra mechanical output."
-                ]
+                    "务必输入线电压 (V_LL)，不要输入相电压 (V_LN = V_LL / √3)。",
+                    "低功率因子增加导电热(I2R损失)而无需再产生额外的机械输出."
+                ],
+                "formula": "P (kW) = (√3 × V_LL × I × cos φ) / 1000  |  S (kVA) = (√3 × V_LL × I) / 1000  |  Q (kVAR) = √(S² - P²)"
             },
             "cableSizing": {
-                "title": "How Cable Sizing Calculator Works",
-                "badge": "NEC & IEC Sizing",
+                "title": "电缆大小计算器如何工作",
+                "badge": "NEC 和 IEC 缩放",
                 "standards": [
                     "NEC Table 8",
                     "IEC 60364-5-52"
                 ],
-                "howItWorks": "Conductor resistance causes voltage drop along circuit length, generating heat and lowering operating voltage at the equipment terminals. This calculator solves for the minimum conductor gauge (AWG) that restricts voltage loss within code-compliant percentages.",
+                "howItWorks": "导电器阻力会导致电压沿电路长度下降,产生热量并降低设备终端的运行电压。这个计算器解决了最小导电器(AWG)的电量,该电量表在符合密码的百分比范围内限制电压损失。",
                 "howToUse": [
-                    "Select phase configuration (Single-Phase 1Φ or Three-Phase 3Φ).",
-                    "Enter nominal Voltage (V) and full-load Current (A).",
-                    "Enter one-way run Distance (feet) from the panel to the equipment.",
-                    "Specify the maximum permissible Voltage Drop percentage (e.g. 3%).",
-                    "Click Calculate to get the minimum required AWG wire gauge."
+                    "选择相相相配置(单相相相 1+++ 或相相相相 相相相 三相相相).",
+                    "输入正文电压(V)和全载电流(A).",
+                    "输入从面板到设备的单向跑道距离(英尺)。",
+                    "指定最大允许伏特滴出百分比(例如3%)。",
+                    "点击计算以获得特设工作组所需的最低电线测量。"
                 ],
-                "formula": "1Φ: V_drop = 2 × I × R × L  |  3Φ: V_drop = √3 × I × R × L  |  % Drop = (V_drop / V_nominal) × 100",
                 "tips": [
-                    "NEC recommends a maximum 3% voltage drop on branch circuits and 5% total (feeder + branch).",
-                    "Long runs (>100 ft) often require conductor upsizing beyond thermal ampacity to avoid motor under-voltage trips."
-                ]
+                    "NEC建议分支回路最大降电3%,总降电5%(feeder + 分支).",
+                    "长跑(>100英尺)往往需要导电器提升到超过热速平和度来避免运动压低出行."
+                ],
+                "formula": "1Φ: V_drop = 2 × I × R × L  |  3Φ: V_drop = √3 × I × R × L  |  % Drop = (V_drop / V_nominal) × 100"
             },
             "motorCurrent": {
-                "title": "How Motor Full-Load Current Calculator Works",
-                "badge": "Full-Load Amperage (FLA)",
+                "title": "汽车全低电流计算器如何工作",
+                "badge": "全程无线飞行(FLA)",
                 "standards": [
                     "NEMA MG-1",
                     "IEC 60034-1"
                 ],
-                "howItWorks": "AC electric motors convert electrical energy into mechanical shaft power with intrinsic copper, iron, and windage losses. Full-Load Amperage (FLA) is the current drawn at 100% rated shaft load, incorporating motor efficiency (η) and power factor (cos φ).",
+                "howItWorks": "AC型电力机车将电能转化为具有内在铜、铁和风能损失的机械轴电源。 Full-Load Amperage(FLA)是100%额定轴负载所抽取的电流,包含电动机效率(Q)和功率系数(cos )。",
                 "howToUse": [
-                    "Enter rated mechanical output Power and choose units (HP or kW, where 1 HP = 746 W).",
-                    "Select phase type (1Φ or 3Φ) and line Voltage (V).",
-                    "Input nameplate Efficiency % (e.g. 88–95% for IE2/IE3/IE4 induction motors).",
-                    "Input nameplate Power Factor (cos φ, typically 0.80–0.88).",
-                    "Click Calculate to derive the full-load operating current (A)."
+                    "输入额定的机械输出功率并选择单位(HP或kW,其中1HP=746W.",
+                    "选择单相或三相（1Φ 或 3Φ），输入线电压 (V)。",
+                    "输入名牌效率% (例如IE2/IE3/IE4诱导电动机的88-95%).",
+                    "输入名牌\"功率因子\"(cos,一般为0.80–0.88).",
+                    "点击计算以得出全负荷运行电流( A) 。"
                 ],
-                "formula": "1Φ: I = P_watts / (V × η × cos φ)  |  3Φ: I = P_watts / (√3 × V × η × cos φ)",
                 "tips": [
-                    "Motor locked rotor inrush current (LRA) is typically 6× to 8× the steady-state FLA.",
-                    "Size thermal overload protection (OLR) and branch circuit conductors according to calculated FLA."
-                ]
+                    "汽车锁式转子倒置电流(LRA)一般为6×至8×稳态FLA.",
+                    "大小热超载防护(OLR)和分支回路导按计算FLA."
+                ],
+                "formula": "1Φ: I = P_watts / (V × η × cos φ)  |  3Φ: I = P_watts / (√3 × V × η × cos φ)"
             },
             "motorRpm": {
-                "title": "How AC Motor RPM Calculator Works",
-                "badge": "Synchronous Speed & Poles",
+                "title": "AC 汽车 RPM 计算器如何工作",
+                "badge": "同步速度( P)",
                 "standards": [
                     "NEMA MG-1",
                     "IEC 60034-12"
                 ],
-                "howItWorks": "The rotational velocity of the rotating magnetic stator field in an AC electric motor is strictly governed by the supply frequency (Hz) and the number of magnetic pole windings. Synchronous speed represents theoretical 0% slip speed.",
+                "howItWorks": "AC型电力机车自转磁性分层电动机的自转速度严格受供电频率(Hz)和磁极起风次数的制约. Synchronous速度代表了理论上的0%滑行速度.",
                 "howToUse": [
-                    "Enter the power grid/VFD line Frequency in Hertz (50 Hz or 60 Hz).",
-                    "Enter the number of magnetic Poles (even number: 2, 4, 6, 8, etc.).",
-                    "Click Calculate to derive synchronous RPM."
+                    "以赫兹(50赫兹或60赫兹)输入电网/VFD线路频率.",
+                    "输入磁波的数(偶数:2,4,6,8等).",
+                    "点击计算以获得同步 RPM 。"
                 ],
-                "formula": "N_sync (RPM) = (120 × Frequency) / Poles  |  Rotor Speed = N_sync × (1 - Slip)",
                 "tips": [
-                    "At 50 Hz: 2P=3000 RPM, 4P=1500 RPM, 6P=1000 RPM, 8P=750 RPM.",
-                    "At 60 Hz: 2P=3600 RPM, 4P=1800 RPM, 6P=1200 RPM, 8P=900 RPM.",
-                    "Real-world induction motor nameplate RPM is 2–5% lower than synchronous speed due to torque-producing rotor slip."
-                ]
+                    "50 Hz 时：2P = 3000 RPM，4P = 1500 RPM，6P = 1000 RPM，8P = 750 RPM。",
+                    "60 Hz 时：2P = 3600 RPM，4P = 1800 RPM，6P = 1200 RPM，8P = 900 RPM。",
+                    "由于产生转矩的转子转差，实际感应电机铭牌转速比同步转速低2–5%。"
+                ],
+                "formula": "N_sync (RPM) = (120 × Frequency) / Poles  |  Rotor Speed = N_sync × (1 - Slip)"
             },
             "powerFactor": {
-                "title": "How Power Factor Correction Calculator Works",
-                "badge": "PFC Capacitor Sizing",
+                "title": "电源因子校正计算器如何工作",
+                "badge": "PFC 电容大小",
                 "standards": [
                     "IEEE 1459",
                     "IEC 61921"
                 ],
-                "howItWorks": "Inductive loads (motors and transformers) demand reactive magnetizing power (kVAR) that lags voltage. Power Factor Correction (PFC) calculates the exact capacitance rating (kVAR) needed to supply this reactive flux locally, eliminating utility penalty surcharges and reducing distribution conductor I²R heating.",
+                "howItWorks": "活性负载(运动器和变压器)需要反应磁化功率(kVAR)而拖慢了电压. Power Factor Corrual (PFC)计算出当地提供这种活性通量所需的精确电容分级(kVOR),去除公用电刑附加费并减少分配导电I2R加热.",
                 "howToUse": [
-                    "Enter total plant or feeder Real Active Power in kW.",
-                    "Enter the measured Current Power Factor (e.g., 0.70 to 0.85).",
-                    "Specify the desired Target Power Factor (typically 0.95 to 0.98).",
-                    "Click Calculate to derive the exact capacitor bank size in kVAR."
+                    "输入总厂或支线 真正的活性电源 以千瓦计。",
+                    "输入测量的当前功率系数(例如:0.70到0.85).",
+                    "指定所希望的目标动力系数(通常为0.95至0.98)。",
+                    "点击计算以得出 kVAR 中准确的电容库大小 。"
                 ],
-                "formula": "Q_comp (kVAR) = P_kW × [tan(arccos(PF_current)) - tan(arccos(PF_target))]",
                 "tips": [
-                    "Targeting 0.95–0.98 PF is ideal; never overcompensate past 1.0 (leading PF), which causes grid overvoltage resonance.",
-                    "If harmonics (THD-V > 5%) or VFDs exist, install detuned harmonic blocking reactors with capacitor banks."
-                ]
+                    "0.95–0.98 公积金是理想的;从来没有过1.0(领导公积金)的过度补偿,这导致电网过高的压回.",
+                    "如果有口琴(THD-V > 5%)或VFD,则用电容器库安装已脱调口琴阻塞反应堆."
+                ],
+                "formula": "Q_comp (kVAR) = P_kW × [tan(arccos(PF_current)) - tan(arccos(PF_target))]"
             },
             "resistorColorCode": {
-                "title": "How Resistor Color Code Calculator Works",
-                "badge": "IEC 60062 Color Bands",
+                "title": "电阻颜色代码计算器如何工作",
+                "badge": "IEC 60062 色环",
                 "standards": [
                     "IEC 60062",
                     "EIA-RS-279"
                 ],
-                "howItWorks": "Axial leaded resistors use standardized colored rings to encode resistance and manufacturing tolerance. On a 4-band resistor: Band 1 is 1st significant digit, Band 2 is 2nd digit, Band 3 is the decimal power multiplier (10ⁿ), and Band 4 is tolerance percentage (Gold = ±5%, Silver = ±10%, Brown = ±1%).",
+                "howItWorks": "色环表示电阻值和容差。四环电阻的前两环为有效数字，第三环为倍率，第四环为容差。 10ⁿ; Au ±5%, Ag ±10%, 🟤 ±1%.",
                 "howToUse": [
-                    "Orient the resistor so the tolerance band (Gold/Silver, separated by a wider gap) is on the right.",
-                    "Select the colors for Band 1 (first digit) and Band 2 (second digit).",
-                    "Select the color for Band 3 (multiplier).",
-                    "Select the color for Band 4 (tolerance).",
-                    "Click Calculate to get the nominal resistance value with metric prefix (Ω, kΩ, MΩ)."
+                    "向抵抗者的方向行走,所以能容忍的乐队(金色/银色,被更宽的间隔所隔开)在右上.",
+                    "选择 Band 1 (第一位数) 和 Band 2 (第二位数)的颜色 。",
+                    "选择 Band 3 (乘数) 的颜色 。",
+                    "选择 Band 4 的颜色( 容忍 ) 。",
+                    "点击以获得带有强制前缀( 后缀, k后缀, M后缀) 的面值阻值 。"
                 ],
-                "formula": "R = (Digit₁ × 10 + Digit₂) × 10^Multiplier  ± Tolerance%",
                 "tips": [
-                    "Mnemonic for color digits 0-9: Black(0), Brown(1), Red(2), Orange(3), Yellow(4), Green(5), Blue(6), Violet(7), Grey(8), White(9).",
-                    "Gold on the multiplier band multiplies by 0.1; Silver multiplies by 0.01."
-                ]
+                    "颜色数字的元音为0-9: Black(0), Brown(1), 红色(2), 橙色(3), 黄色(4), 绿色(5), 蓝色(6), 紫色(7), 灰色(8), 白色(9).",
+                    "乘带上金相乘以0.1;银相乘以0.01."
+                ],
+                "formula": "R = (Digit₁ × 10 + Digit₂) × 10^Multiplier  ± Tolerance%"
             },
             "seriesParallel": {
-                "title": "How Series & Parallel Calculator Works",
-                "badge": "Circuit Network Analysis",
+                "title": "序列和并行计算器如何工作",
+                "badge": "电路网络分析",
                 "standards": [
                     "Kirchhoff's Laws"
                 ],
-                "howItWorks": "Equivalent impedance depends on component physics: Resistors in series add directly (R_eq = ΣR_i) while in parallel their conductances add (1/R_eq = Σ(1/R_i)). Capacitors behave conversely: parallel capacitors add surface area directly (C_eq = ΣC_i), while series capacitors add reciprocally (1/C_eq = Σ(1/C_i)).",
+                "howItWorks": "电阻串联时阻值相加，电容并联时电容量相加。相反的连接方式则将各值的倒数相加。 Rₛ = ΣRᵢ; 1/Rₚ = Σ(1/Rᵢ); Cₚ = ΣCᵢ; 1/Cₛ = Σ(1/Cᵢ).",
                 "howToUse": [
-                    "Choose the Component Type (Resistors or Capacitors).",
-                    "Select Circuit Configuration (Series or Parallel).",
-                    "Enter values separated by commas (e.g., 100, 220, 470).",
-                    "Click Calculate to derive the exact equivalent network value."
+                    "选择组件类型( 响应器或电容器) 。",
+                    "选择电路配置( 串或并行) 。",
+                    "输入以逗号分隔的值( 如 100, 220, 470) 。",
+                    "点击计算以得出精确的等同网络值。"
                 ],
-                "formula": "Resistors: R_series = ΣR_i | 1/R_parallel = Σ(1/R_i)  ||  Capacitors: C_parallel = ΣC_i | 1/C_series = Σ(1/C_i)",
                 "tips": [
-                    "Ensure all input values use consistent units (e.g. all in Ohms, or all in µF).",
-                    "The equivalent resistance of any parallel combination is always strictly less than the smallest individual resistor."
-                ]
+                    "确保所有输入值使用相容单位(例如全部在Ohms,或全部在μF).",
+                    "任何相平行结合的等同抗力都严格地低于最小的单个抗力."
+                ],
+                "formula": "Resistors: R_series = ΣR_i | 1/R_parallel = Σ(1/R_i)  ||  Capacitors: C_parallel = ΣC_i | 1/C_series = Σ(1/C_i)"
             },
             "plcIo": {
-                "title": "How PLC I/O & Radix Converter Works",
-                "badge": "PLC Memory & Radix",
+                "title": "PLC I/O & Radix 转换器工程",
+                "badge": "PLC 内存和 Radix",
                 "standards": [
                     "IEC 61131-3",
                     "Modbus RTU/TCP"
                 ],
-                "howItWorks": "Industrial controllers (Siemens, Rockwell, Schneider, Mitsubishi) address physical I/O and data registers in binary bits, 8-bit bytes, 16-bit words, and 32-bit double words. This tool converts memory offsets and register values between Decimal, Hexadecimal (0x), and Binary (0b).",
+                "howItWorks": "工业控制器( Siemens, Rockwell, Schneider, 三菱) 以 二进制位地址地址为物理 I/O 和数据注册器, 以 8-位字节, 16- 位字, 和 32- 位双字地址地址为地址。 此工具可以转换十进制、 十进制( 0x) 和 二进制( 0. b) 之间的内存相抵消和注册值 。",
                 "howToUse": [
-                    "Input the PLC register, tag offset, or bitmask in Decimal (e.g. 255), Hex (e.g. 0xFF), or Binary (0b11111111).",
-                    "Click Convert to view the synchronized representation across all bases.",
-                    "Use the binary bit pattern for digital I/O card diagnosis and hex values for Modbus/SCADA register mapping."
+                    "在十进制(如255),Hex(如0xFF)或二进制(0b111111)中输入PLC收录,标记偏移,或位掩码.",
+                    "单击“转换”查看所有基点的同步表示。",
+                    "使用二进制位图案进行数字一/O卡诊断和六进制值用于Modbus/SCADA注册映射."
                 ],
-                "formula": "Binary (Base 2) ↔ Hexadecimal (Base 16: 4 bits/nibble) ↔ Decimal (Base 10)",
                 "tips": [
-                    "Prefix hexadecimal values with '0x' and binary values with '0b'.",
-                    "A single 16-bit PLC word (INT/WORD) spans 0 to 65,535 in unsigned decimal (0x0000 to 0xFFFF)."
-                ]
+                    "前缀十六进制值为\"0x\",二进制值 为\"0b\".",
+                    "一个16位的单词PLC(INT/WORD)在无符号小数(0x000至0xFF)中跨度为0至65,535."
+                ],
+                "formula": "Binary (Base 2) ↔ Hexadecimal (Base 16: 4 bits/nibble) ↔ Decimal (Base 10)"
             },
             "plcTimerConverter": {
-                "title": "How PLC Timer Converter Works",
-                "badge": "PLC Timer Preset & Base",
+                "title": "PLC 计时器转换器如何工作",
+                "badge": "PLC 定时器预设基数( B)",
                 "standards": [
                     "IEC 61131-3 (TON/TOF)",
                     "Allen-Bradley & Siemens S7"
                 ],
-                "howItWorks": "PLCs calculate elapsed delay in timer instructions (TON, TOF, RTO) by counting accumulator ticks where each tick equals the configured Timebase. Total delay is the integer Preset multiplied by the Timebase resolution.",
+                "howItWorks": "PLCs 计算计时器指令( TON, TOF, RTO) 中已过期的延迟, 方法是计算每个计时器等于所配置的时间基的累积式勾选。 总延迟是整数 Preset 乘以时间基解析度 。",
                 "howToUse": [
-                    "Enter the integer Preset value from the PLC ladder logic.",
-                    "Select the timer Timebase (1.0s, 0.1s, 0.01s, or 0.001s / 1ms).",
-                    "Click Calculate to derive total actual delay time in seconds and milliseconds."
+                    "从 PLC 梯子逻辑输入整数预设值。",
+                    "选择定时器的时基。 (1.0 s, 0.1 s, 0.01 s, 0.001 s / 1 ms)",
+                    "点击计算以得出以秒和毫秒计的实际总延迟时间。"
                 ],
-                "formula": "Delay Duration (Seconds) = Preset (Integer) × Timebase (Seconds)",
                 "tips": [
-                    "Example: A Preset of 50 on a 0.1s timebase yields exactly 5.0 seconds delay.",
-                    "Modern IEC 61131-3 controllers express time constants using TIME literals like T#5s200ms."
-                ]
+                    "示例:在0.1s的时基上50的预设产生精确的5.0秒延迟.",
+                    "现代IEC 61131-3控制器使用T#5s200ms等TIME字元来表达时间常数."
+                ],
+                "formula": "Delay Duration (Seconds) = Preset (Integer) × Timebase (Seconds)"
             },
             "unitConverter": {
-                "title": "How Engineering Unit Converter Works",
-                "badge": "SI & Imperial Scaling",
+                "title": "工程单位转换器如何工作",
+                "badge": "SI 缩放( I)",
                 "standards": [
                     "NIST SP 811",
                     "ISO 80000"
                 ],
-                "howItWorks": "Engineering analysis requires exact scaling between Metric SI and US Customary units. This tool computes conversions for Length, Pressure, Area, Volume, Velocity, Mass, Power, Volumetric Flow, and Thermodynamic Temperature.",
+                "howItWorks": "工程分析需要在Metric SI和美国习惯单元之间精确地进行缩放。这个工具计算长度、压力、面积、体积、速度、质量、功率、体积流动和热力学温度的转换。",
                 "howToUse": [
-                    "Select the physical Dimension Category (e.g. Pressure, Flow, Power).",
-                    "Type the numerical value in the Input field.",
-                    "Select the source ('From') and target ('To') units.",
-                    "Use the Swap button (⇄) to invert conversion direction at any time."
+                    "选择物理维度类别(如:压力,流出,动力等).",
+                    "输入字段中的数值。",
+                    "选择源(从)和目标(从)单位。",
+                    "使用交换按钮( QQ) 来逆向转换 。"
                 ],
-                "formula": "V_target = (V_source / Factor_source) × Factor_target  |  °F = (°C × 9/5) + 32  |  K = °C + 273.15",
                 "tips": [
                     "1 bar = 100 kPa = 14.504 psi | 1 kW = 1.341 hp | 1 m³/h = 4.403 GPM.",
-                    "Verify whether gauge pressure (psig) or absolute pressure (psia) is needed in thermodynamic calculations."
-                ]
+                    "验证热力学计算中是否需要测量压力(psig)或绝对压力(psia)."
+                ],
+                "formula": "V_target = (V_source / Factor_source) × Factor_target  |  °F = (°C × 9/5) + 32  |  K = °C + 273.15"
             },
             "bearingLife": {
-                "title": "How Bearing L10h Life Calculator Works",
+                "title": "如何置放 L10h 生命计算器工作",
                 "badge": "ISO 281 L10h Life",
                 "standards": [
                     "ISO 281",
                     "ANSI/ABMA Std 9 & 11"
                 ],
-                "howItWorks": "Rolling bearings experience sub-surface cyclic shear stress fatigue. The ISO 281 L10h rating life is the duration in running hours that 90% of identical bearings will achieve without flaking or spalling under dynamic load rating (C), applied load (P), and speed (RPM), with life exponent p = 3 (ball) or p = 10/3 (roller).",
+                "howItWorks": "ISO 281 额定寿命 L10h 是 90% 的相同轴承在发生疲劳剥落前可达到的运行小时数，取决于额定动载荷、实际载荷和转速。 L10h ∝ (C/P)ᵖ; p = 3 (●), p = 10/3 (▰).",
                 "howToUse": [
-                    "Select Rolling Element Geometry (Ball Bearing: p=3, or Roller Bearing: p=3.33).",
-                    "Enter Dynamic Load Rating (C) from manufacturer datasheet (SKF, FAG, NSK, Timken).",
-                    "Enter Equivalent Dynamic Applied Load (P = X·F_r + Y·F_a).",
-                    "Enter Shaft Operating Speed (RPM).",
-                    "Click Calculate to derive L10h nominal operating life hours."
+                    "选择滚动元素几何(Ball Binding:p=3;或Roller Binding;p=3.33)。",
+                    "从制造商数据表(SKF,FAG,NSK,Timken)输入动态负载评分(C).",
+                    "输入等效动态应用负载(P = QQF_r + Y-F_a).",
+                    "输入Shaft操作速度(RPM).",
+                    "点击计算得出 L10h 名义运行寿命小时 。"
                 ],
-                "formula": "L₁₀ (10⁶ revs) = (C / P)^p  |  L₁₀h (hours) = (1,000,000 / (60 × RPM)) × (C / P)^p",
                 "tips": [
-                    "Halving the radial load P increases ball bearing fatigue life by 8× (2³ = 8) and roller bearing life by ~10×.",
-                    "For continuous industrial service (8,760 hrs/yr), design for an L10h rating exceeding 40,000–60,000 hours."
-                ]
+                    "将射线载荷P的相变使球承载疲劳寿命增加8×(23=8),而滚子承载寿命增加~10×.",
+                    "连续工业服务(8 760小时/年),设计时为L10小时,超过40 000至60 000小时。"
+                ],
+                "formula": "L₁₀ (10⁶ revs) = (C / P)^p  |  L₁₀h (hours) = (1,000,000 / (60 × RPM)) × (C / P)^p"
             },
             "beltLength": {
-                "title": "How Belt Length Calculator Works",
-                "badge": "V-Belt & Timing Belt Sizing",
+                "title": "带长计算器如何工作",
+                "badge": "V- Belt 带和时间大小",
                 "standards": [
                     "ISO 4184",
                     "RMA / MPTA Standards"
                 ],
-                "howItWorks": "A continuous power transmission belt spans two rotating sheaves. Total pitch length (L) comprises both straight tangent spans plus the arc-of-contact wrap angles around the driver (D₁) and driven (D₂) pitch diameters.",
+                "howItWorks": "连续的电源传输带跨出两个旋转的接头。总接头长度( L) 既包括直切相间距,也包括驱动器( D1) 周围的接头角和驱动( D2) 接头直径。",
                 "howToUse": [
-                    "Enter Driver Sheave Pitch Diameter D1 (mm or inches).",
-                    "Enter Driven Sheave Pitch Diameter D2 (mm or inches).",
-                    "Enter Center-to-Center shaft distance C (same units).",
-                    "Click Calculate to derive total pitch belt length."
+                    "输入驱动程序 Sheave Pitch 参数D1(毫米或英寸).",
+                    "输入 Drive Sheave Pitch 参数D2(毫米或英寸).",
+                    "输入中到中轴距 C( 相同的单位) 。",
+                    "点击计算得出总投球带长度 。"
                 ],
-                "formula": "L ≈ 2·C + (π/2)·(D₁ + D₂) + (D₂ - D₁)² / (4·C)",
                 "tips": [
-                    "Ensure all dimensions (D1, D2, C) use the same units (all mm or all inches).",
-                    "Use the pitch datum diameter, not the outer physical sheave flange diameter."
-                ]
+                    "确保所有尺寸(D1,D2,C)使用相同的单位(全毫米或全英寸).",
+                    "用投出直径,而不是外侧外侧外壳花纹直径."
+                ],
+                "formula": "L ≈ 2·C + (π/2)·(D₁ + D₂) + (D₂ - D₁)² / (4·C)"
             },
             "beltPulleySpeed": {
-                "title": "How Belt & Pulley Speed Calculator Works",
-                "badge": "Transmission Speed Ratio",
+                "title": "带和拉力速度计算器如何工作",
+                "badge": "传输速度比",
                 "standards": [
                     "ISO 10816",
                     "Machinery's Handbook"
                 ],
-                "howItWorks": "In mechanical belt transmissions, pitch line linear surface velocity is conserved across both sheaves (v = π·D₁·N₁ = π·D₂·N₂). Rotational output velocity is strictly inversely proportional to pulley pitch diameters.",
+                "howItWorks": "无打滑时，两带轮的节线速度相同。转速与节圆直径成反比。 v = π·D₁·N₁ = π·D₂·N₂.",
                 "howToUse": [
-                    "Enter Driver Shaft Speed N1 (e.g. motor RPM).",
-                    "Enter Driver Pulley Pitch Diameter D1.",
-                    "Enter Driven Pulley Pitch Diameter D2.",
-                    "Click Calculate to derive Driven Shaft Speed N2 (RPM)."
+                    "输入驱动发光速度N1(如:发动机RPM).",
+                    "输入 Pulley Pitch 参数D1 驱动程序。",
+                    "输入 Driven Pulley Pitch 参数D2.",
+                    "点击计算以获取 Driven Shaft 速度 N2( RPM) 。"
                 ],
-                "formula": "N₂ = (N₁ × D₁) / D₂  |  Transmission Ratio i = D₂ / D₁  |  Output Torque T₂ ≈ T₁ × i",
                 "tips": [
-                    "Larger driven pulley (D2 > D1) reduces output speed while multiplying mechanical output torque.",
-                    "Maintain belt linear pitch velocity under 30 m/s (~6,000 ft/min) for standard cast iron sheaves."
-                ]
+                    "更大的驱动拉力(D2 > D1)会降低输出速度,同时将机械输出扭矩相乘.",
+                    "保持带线性投球速度在30米/秒(~6000英尺/分)以内,用于标准铸铁接地."
+                ],
+                "formula": "N₂ = (N₁ × D₁) / D₂  |  Transmission Ratio i = D₂ / D₁  |  Output Torque T₂ ≈ T₁ × i"
             },
             "pumpFlow": {
-                "title": "How Centrifugal Pump Flow & Power Calculator Works",
-                "badge": "Centrifugal Pump Power & TDH",
+                "title": "离心泵流和电源计算器工作方式",
+                "badge": "离心泵动力和TDH",
                 "standards": [
                     "Hydraulic Institute (HI)",
                     "ISO 9906"
                 ],
-                "howItWorks": "Pumps convert mechanical shaft energy into fluid pressure and flow. Hydraulic Water Power (kW) is the net energy transferred directly to the fluid. Shaft Brake Power (kW / BHP) is the mechanical driving power required from the electric motor, accounting for internal hydraulic and volumetric losses.",
+                "howItWorks": "泵将机械轴能转换为流体压力和流体. 液力能(kW)是直接转移到流体上的净能. 沙夫克-刹车动力(kW / BHP)是电动机所需的机械驱动力,核算内部液压和体积损失.",
                 "howToUse": [
-                    "Enter Volumetric Flow Rate Q (m³/h).",
-                    "Enter Total Dynamic Head TDH (meters, summing static lift and friction loss).",
-                    "Enter Fluid Density ρ (1000 kg/m³ for water).",
-                    "Enter Pump Efficiency % at operating point (typically 65–85%).",
-                    "Click Calculate to derive Hydraulic Power (kW) and required Motor Brake Power (kW)."
+                    "输入卷流率Q(m3/h).",
+                    "输入总动态头 TDH( 计数, 相接静态升降和摩擦损失) 。",
+                    "输入流体密度为 $ (1000 kg/ m3 for water).",
+                    "在操作点输入泵效率%( 通常为65– 85 %) 。",
+                    "点击计算以获得液压动力(kW)和需要的摩托刹车动力(kw)."
                 ],
-                "formula": "P_hyd (kW) = (Q [m³/h] × H [m] × ρ [kg/m³] × 9.81) / 3,600,000  |  P_brake = P_hyd / (η / 100)",
                 "tips": [
-                    "Add a 15–20% safety margin when selecting the electric motor to avoid overload during runout conditions.",
-                    "If pumping viscous liquids or heavy slurries, multiply brake power by the fluid's specific gravity (SG)."
-                ]
+                    "在选择电动机时,增加15%-20%的安全系数,以避免在排出条件下超载.",
+                    "如果泵出粘性液体或重浆,由液体的特定重力(SG)相乘制动功率."
+                ],
+                "formula": "P_hyd (kW) = (Q [m³/h] × H [m] × ρ [kg/m³] × 9.81) / 3,600,000  |  P_brake = P_hyd / (η / 100)"
             },
             "torqueConverter": {
-                "title": "How Torque Converter Works",
-                "badge": "Rotational Moment & Torque",
+                "title": "如何使用 Torque 转换器",
+                "badge": "旋转动起和电线",
                 "standards": [
                     "ISO 80000-4",
                     "ASME B107"
                 ],
-                "howItWorks": "Torque (moment of force, τ = F × r) measures rotational force acting at a radial distance from a shaft axis. This converter scales between SI Newton-meters (Nm), US Pound-force feet (lbf·ft), and Kilogram-force meters (kgf·m).",
+                "howItWorks": "电压( 力动, \\ = F = r) 测量自旋力在从轴向上行走的光圈距离。 这种转换器在 SI 牛顿- 公尺( Nm) 、 英磅- 公分尺( lbf- ft) 和 Kilogram- 公相尺( kgf- m) 之间。",
                 "howToUse": [
-                    "Enter the torque value in the input field.",
-                    "Select the source unit (Nm, lbf·ft, or kgf·m).",
-                    "Select the destination unit to view converted torque.",
-                    "Use the Swap button (⇄) to reverse conversion directions."
+                    "输入输入字段的矩值。",
+                    "选择源单位( Nm, lbf- ft, 或 kgf- m) 。",
+                    "选择要查看已转换的矩形的目的地单位 。",
+                    "使用交换按钮( QQ) 来反转转换方向 。"
                 ],
-                "formula": "1 Nm = 0.73756 lbf·ft = 0.10197 kgf·m  |  1 lbf·ft = 1.35582 Nm",
                 "tips": [
-                    "Always confirm torque wrench calibration units before tightening critical flanges and motor mount bolts.",
-                    "Electric motor shaft torque is related to power by: Torque (Nm) = (9550 × Power_kW) / RPM."
-                ]
+                    "在收紧关键花栅和发动机上膛螺栓之前,始终确认扭矩扳手校正装置.",
+                    "电动机轴扭矩与功率相关: Torque (Nm) = (9550 × Power_kW) / RPM."
+                ],
+                "formula": "1 Nm = 0.73756 lbf·ft = 0.10197 kgf·m  |  1 lbf·ft = 1.35582 Nm"
             },
             "thermalExpansion": {
-                "title": "How Thermal Expansion Calculator Works",
-                "badge": "Linear Thermal Strain",
+                "title": "热扩展计算器如何工作",
+                "badge": "线性热力板",
                 "standards": [
                     "ASTM E228",
                     "ISO 11359"
                 ],
-                "howItWorks": "Solids expand as temperature rises due to atomic lattice vibrations. Dimensional growth (ΔL) is directly proportional to initial length (L₀), thermal differential (ΔT), and the material's specific Coefficient of Linear Thermal Expansion (α).",
+                "howItWorks": "固体会随着原子层振动而随温度升高而扩张. 维度生长(QQL)与初始长度(L0),热差(QQT),材料特定的线性热膨胀(α)的Coeculation.",
                 "howToUse": [
-                    "Select the Alloy / Material (Carbon Steel, Aluminum, Copper, or Custom α).",
-                    "Enter Initial Component / Pipe Length L0.",
-                    "Enter Temperature Delta ΔT (T_operating - T_ambient).",
-                    "Click Calculate to derive total elongation ΔL in same length units."
+                    "选择合金/材料(碳钢、铝、铜或自定义α)。",
+                    "输入初始组件/管道长度 L.",
+                    "输入温带 Delta QQT( T_ 操作 - T_ 环境) 。",
+                    "点击计算以得出相同长度单位的总延长 。"
                 ],
-                "formula": "ΔL = α × L₀ × ΔT  |  L_final = L₀ + ΔL",
                 "tips": [
-                    "Long steam and boiler lines require expansion joints or omega loops to prevent destructive nozzle loads on connected equipment.",
-                    "Structural steel expands ~1.2 mm per 10 meters for every 10°C temperature rise."
-                ]
+                    "长蒸汽和锅炉线需要扩张接头或omega环来防止连接设备上有破坏性的喷嘴负荷.",
+                    "结构钢每10°C的温度升高会膨胀~1.2毫米."
+                ],
+                "formula": "ΔL = α × L₀ × ΔT  |  L_final = L₀ + ΔL"
             },
             "shaftAlignment": {
-                "title": "How Laser & Dial Shaft Alignment Calculator Works",
-                "badge": "Rim & Face Method",
+                "title": "激光和拨号轴对齐计算器工作",
+                "badge": "环相形法( F)",
                 "standards": [
                     "ISO 10816",
                     "ANSI/ASA S2.75"
                 ],
-                "howItWorks": "Coupling misalignment causes high 1× and 2× vibration frequencies and extreme bearing radial loading. The Rim-and-Face dial indicator method uses geometric trigonometry to solve the exact shim thickness needed under the front and rear feet of the moveable machine.",
+                "howItWorks": "相接错对接导致高一×和高二×振动频率和极端承接光圈加载. 相接相接相和相接相相接相配位指示器方法使用几何三角测量法,来解析可移动相机前后脚下需要的精确的shim厚度.",
                 "howToUse": [
-                    "Mount Dial A on Face (axial angularity) and Dial B on Rim (radial parallel offset).",
-                    "Zero the dials at 12:00, sweep 180° to 6:00, and record Total Indicator Readings (TIR).",
-                    "Measure distances: C (dial sweep diameter), D (coupling center to front foot), and E (front to back foot spacing).",
-                    "Click Calculate to derive required shim adjustments (+ to add shims, - to remove shims)."
+                    "面上Dial A山(轴角)和相环上DiAL B(射线平行相抵).",
+                    "12:00拨号为0,扫出180°至6:00,并记录总指标读取(TIR).",
+                    "测量距离: C (拨打直径), D (对接中心到前足), E (前足相接后足相接.",
+                    "点击计算以得出所需的shim调整(+添加shims,-去除shims)."
                 ],
-                "formula": "θ = (Dial_A - Dial_B) / (2·C)  |  Front Foot = -Parallel + (θ · D)  |  Back Foot = -Parallel - (θ · (D + 2E))",
                 "tips": [
-                    "Inspect and correct Soft Foot (< 0.05 mm / 0.002 in) before making final shim corrections.",
-                    "Target tolerances: Angular < 0.05 mm/100mm, Parallel < 0.05 mm for standard 1500/1800 RPM drives."
-                ]
+                    "在进行最后shim修正之前检查并纠正软脚( < 0.05毫米/ 0.002英寸)。",
+                    "目标耐受性:角 < 0.05毫米/100毫米,标准1500/1800 RPM驱动器的平行 < 0.05.毫米。"
+                ],
+                "formula": "θ = (Dial_A - Dial_B) / (2·C)  |  Front Foot = -Parallel + (θ · D)  |  Back Foot = -Parallel - (θ · (D + 2E))"
             },
             "vibrationAnalysis": {
-                "title": "How ISO 10816 Vibration Severity Analyzer Works",
+                "title": "ISO 10816振动严重性分析器如何工作",
                 "badge": "ISO 10816-3 Severity",
                 "standards": [
                     "ISO 10816-3",
                     "ISO 20816-1"
                 ],
-                "howItWorks": "Overall mechanical vibration velocity (RMS mm/s over 10 Hz – 1,000 Hz) directly reflects destructive dynamic forces on bearings and foundations. ISO 10816-3 categorizes severity into 4 operational health zones: Good (Zone A), Satisfactory (Zone B), Unsatisfactory / Warning (Zone C), and Unacceptable / Critical (Zone D).",
+                "howItWorks": "整体机械振动速度(RMS mm/s 大于10个赫兹-1000赫兹)直接反映轴承和地基上破坏性活性力. ISO 10816-3将严重性分为4个运行健康区:好(A区),满意(B区),不满意/警告(C区)和不可接受/临界(D区).",
                 "howToUse": [
-                    "Select the Machine Class (Motor, Pump, Fan, or Compressor).",
-                    "Enter measured Dominant Frequency (Hz) and overall Vibration Velocity Amplitude (RMS mm/s).",
-                    "Click Analyze to evaluate ISO severity level and recommended corrective actions."
+                    "选择机器类(Motor, Pump, Fan, 或压缩机).",
+                    "输入测量的多分频率(Hz)和整体振动的高速地平面(RMS mm/s).",
+                    "点击分析来评价ISO的严厉程度,并建议纠正行动。"
                 ],
-                "formula": "v_RMS = √[ (1/T) ∫ v(t)² dt ]  |  Alarm Zones: A (Good) < B (OK) < C (Warning) < D (Danger)",
                 "tips": [
-                    "1× Running Speed vibration primarily signifies mechanical mass unbalance.",
-                    "2× Running Speed vibration indicates coupling angular or parallel offset misalignment.",
-                    "Vibration > 7.1 mm/s RMS on standard motors warrants immediate shutdown and inspection."
-                ]
+                    "1×跑速振动主要指机械质量不平衡.",
+                    "2×跑速振动表示相接角或相平行相接偏差.",
+                    "标准发动机上大于7.1毫米/秒的振动需要立即关闭和检查。"
+                ],
+                "formula": "v_RMS = √[ (1/T) ∫ v(t)² dt ]  |  Alarm Zones: A (Good) < B (OK) < C (Warning) < D (Danger)"
             },
             "hydraulicSimulator": {
-                "title": "How Hydraulic & Darcy-Weisbach Simulator Works",
-                "badge": "Darcy-Weisbach & Reynolds",
+                "title": "水力学 & Darcy- Weisbach 模拟器如何工作",
+                "badge": "达西-魏斯巴赫 & 雷诺兹",
                 "standards": [
                     "ISO 4413",
                     "Moody Chart",
                     "Colebrook-White"
                 ],
-                "howItWorks": "Fluids flowing through pressurized conduits experience viscous shear friction and wall turbulence. The dimensionless Reynolds Number (Re = v·D / ν) determines the flow regime (Laminar: Re < 2,300, Transition: 2,300–4,000, Turbulent: Re > 4,000). Total pressure drop is computed from Darcy-Weisbach friction plus minor fitting head losses.",
+                "howItWorks": "管内流动会产生黏性摩擦和湍流。雷诺数 Re = v·D / ν 决定流态：Re < 2300 为层流，2300 至 4000 为过渡流，Re > 4000 为湍流。总压降包括达西–魏斯巴赫沿程损失及管件局部损失。",
                 "howToUse": [
-                    "Select the Fluid Medium (ISO VG 32/46/68 Oil, Water, or Glycol Mix) to automatically set kinematic viscosity (ν) and density (ρ).",
-                    "Select the Pipe Material (Steel, Stainless, Copper, PVC) to load surface roughness (ε).",
-                    "Adjust Inner Diameter (mm), Line Length (meters), and Flow Rate (L/min).",
-                    "Specify fitting counts (Elbows and Valves) to evaluate minor head loss (ΣK·v²/2g).",
-                    "Review velocity (m/s), regime classification, total friction drop (bar), and required motor shaft power (kW)."
+                    "选择介质（ISO VG 32/46/68 液压油、水或乙二醇混合液），自动设置运动黏度和密度。",
+                    "选择管道材料(钢管,无泥管,铜管,PVC)来装载表面粗糙度(QQ).",
+                    "调整内相线(毫米)、行长(米)和流量(L/min)。",
+                    "指定评估小头损失的配位(Elbows和Valves) (XK-v2/2g)。",
+                    "审查速度(m/s),制度分类,总摩擦力下降(bar),以及需要运动轴功率(kW)."
                 ],
-                "formula": "Re = (v × D) / ν  |  ΔP = [f × (L / D) + ΣK] × (ρ·v² / 2)  |  P_hyd (kW) = (Q × ΔP) / 1000",
                 "tips": [
-                    "Recommended fluid velocity in hydraulic pressure lines: 2.0 to 4.5 m/s (6.5–15 ft/s); suction lines: 0.5 to 1.2 m/s.",
-                    "High flow velocities (>5 m/s) generate excessive turbulence, fluid overheating, oil oxidation, and cavitation."
-                ]
+                    "液压线上推荐的流体速度:2.0至4.5米/秒(6.5至15英尺/秒);吸取线:0.5至1.2米/秒.",
+                    "高流量快度(>5 m/s)产生过度的动荡,流出过热,被取出油氧化,并会起出焦."
+                ],
+                "formula": "Re = (v × D) / ν  |  ΔP = [f × (L / D) + ΣK] × (ρ·v² / 2)  |  P_hyd (kW) = (Q × ΔP) / 1000"
             },
             "aiCopilot": {
-                "title": "How AI Diagnostics Co-Pilot Works",
-                "badge": "AI Multi-Parameter Diagnostics",
+                "title": "AI 诊断共同试验如何运作",
+                "badge": "AI 多参数诊断",
                 "standards": [
                     "ISO 13374 (Condition Monitoring)",
                     "ISO 14224 FMEA"
                 ],
-                "howItWorks": "The AI Diagnostic Engine cross-correlates multi-sensor telemetry—including accumulated runtime hours, thermal temperature gradients, vibration severity spectra, acoustic timbre, and lubricant degradation—against failure mode probability models (FMEA / FMECA) and Arrhenius thermal aging physics to predict root causes.",
+                "howItWorks": "AI诊断引擎交叉传感器遥测——包括累积运行时间、热温梯度、振动重度光谱、声波分解和润滑剂降解——与故障模式概率模型(FMEA/FMECA)和Arhenius热衰老物理学相抗衡,以预测根源。",
                 "howToUse": [
-                    "Select the Equipment Classification (Electric Motor, Centrifugal Pump, Gearbox, Compressor, Hydraulic Power Unit).",
-                    "Input Operating Runtime Hours, Load Factor %, and Skin/Bearing Temperature (°C).",
-                    "Select observed Vibration Level (Normal, Elevated, Severe, Critical) and Acoustic Profile.",
-                    "Click Run AI Diagnostics to generate risk rankings, failure mode probabilities, and step-by-step corrective SOPs."
+                    "选择设备分类(电动汽车,离心泵,Gearbox,压缩机,液力动力装置).",
+                    "输入操作运行时数,负载系数%,和皮肤/熊皮温度(°C).",
+                    "选择观测到的振动水平(自然、高度、严重、临界)和声波剖面。",
+                    "点击运行AI诊断生成风险排名,故障模式概率,并分步纠正 SOP."
                 ],
-                "formula": "Risk Index = f(Thermal Delta, Vibration Velocity, Acoustic Signature, Runtime Aging) | Arrhenius: ΔT=+10°C → 50% Insulation Life",
                 "tips": [
-                    "For electric motors, exceeding Class F insulation temperature (155°C) by 10°C reduces dielectric lifespan by 50%.",
-                    "Use the Print / Export SOP button to attach verified diagnostic reports to maintenance work orders."
-                ]
+                    "对于电动机,超过F级绝缘温度(155°C)再取出10°C,使二电寿命减少50%.",
+                    "使用打印/导出 SOP 按钮将经核实的诊断报告附入维护工作命令."
+                ],
+                "formula": "Risk Index = f(Thermal Delta, Vibration Velocity, Acoustic Signature, Runtime Aging) | Arrhenius: ΔT=+10°C → 50% Insulation Life"
             },
             "partRecognizer": {
-                "title": "How AI Part Recognizer Works",
-                "badge": "Vision AI Component Identification",
+                "title": "AI 部分识别器如何工作",
+                "badge": "AI 构成部分识别",
                 "standards": [
                     "Multimodal AI Vision",
                     "Industrial Spare Parts Catalog"
                 ],
-                "howItWorks": "Utilizes multimodal visual neural networks to analyze photos of mechanical components, bearings, seals, valves, and electrical switchgear. It extracts visible geometric dimensions, etching stamps, thread patterns, and material finishes to match against OEM catalogs.",
+                "howItWorks": "利用多模式视觉神经网络分析机械组件、轴承、密封、阀门和电开关的照片。 它提取出可见几何尺寸、蚀刻邮票、线程图案和材料完成与OEM目录相匹配。",
                 "howToUse": [
-                    "Click the upload container to upload a crisp, well-lit photo of the unknown or broken part.",
-                    "Optional: Provide contextual clues in the description box (e.g. parent machine, approximate size, application).",
-                    "Click Recognize Part to receive classification, specifications, and suggested replacement part numbers."
+                    "单击上传容器上传一张清晰的、亮丽的未知部分或已破损部分的照片。",
+                    "可选性:在描述框中提供上下文线索(如母机,相近大小,应用等).",
+                    "点击 Dennow Part 以获得分类、规格和建议替换的部件编号。"
                 ],
-                "formula": "Visual Feature Extractor → Neural Embedding → Industrial Parts Graph Matching",
                 "tips": [
-                    "Photograph manufacturer markings, stamped model codes, and seal lip profiles in sharp focus.",
-                    "Place a measuring tape, coin, or scale next to the part for precise geometric recognition."
-                ]
+                    "照片制造商标识,印有\"模版\"代码,并突出重点地进行封口剖面.",
+                    "在部分相邻处放置一盘测量胶带,硬币或比例尺,以进行精确的几何识别."
+                ],
+                "formula": "Visual Feature Extractor → Neural Embedding → Industrial Parts Graph Matching"
             },
             "barcodeScanner": {
-                "title": "How Barcode & QR Scanner Works",
-                "badge": "1D / 2D Industrial Code Scanner",
+                "title": "条码和 QR 扫描器如何工作",
+                "badge": "1D / 2D 工业编码扫描仪",
                 "standards": [
                     "ISO/IEC 15417 (Code 128)",
                     "ISO/IEC 18004 (QR)",
                     "DataMatrix"
                 ],
-                "howItWorks": "Optical scanning decodes 1D linear barcodes (Code 128, EAN, UPC) and 2D matrix symbologies (QR Code, DataMatrix) on equipment nameplates, spare parts packaging, and warehouse inventory bins, linking directly to technical datasheets and OEM parts.",
+                "howItWorks": "光学扫描解码器在设备名牌,零配件包装,和仓库库存箱上,将1D线性条码(Code 128, EAN, UPC)和2D矩阵符号(QR代码,DataMatrix)直接与技术数据表和OEM部件相连接.",
                 "howToUse": [
-                    "Choose between Live Camera Scan or Upload Image mode.",
-                    "For Live Camera: aim camera squarely at the barcode under adequate lighting.",
-                    "For Image Upload: select a captured photo from your mobile device or PC.",
-                    "Review the decoded component identifier, manufacturer metadata, and part specs."
+                    "在 Live相机扫描或上传图像模式中选择 。",
+                    "瞄准摄像头 瞄准条码 照明充足",
+                    "对于图像上传:从您的移动设备或个人电脑中选择一个被捕获的照片.",
+                    "审查已解码的组件标识符、制造商元数据以及部分规格。"
                 ],
-                "formula": "Optical Luminance Thresholding → Edge Transition Decode → Radix Payload Mapping",
                 "tips": [
-                    "Tilt the camera 10–20° to avoid direct specular reflections from glossy steel machine nameplates.",
-                    "Wipe away oily film and dust from barcode labels to improve contrast and instant lock-on."
-                ]
+                    "倾斜相机10–20°,以避开光滑钢机名牌所直接取出出出光谱反射.",
+                    "擦去条码标签上有油的胶片和灰尘,以改善对比度和即时锁定度。"
+                ],
+                "formula": "Optical Luminance Thresholding → Edge Transition Decode → Radix Payload Mapping"
             },
             "reliabilityMtbfMttr": {
-                "title": "How RAMS MTBF / MTTR Reliability Suite Works",
-                "badge": "ISO 14224 & IEEE 493 RAMS",
+                "title": "RAMS MTBF/MTTR可靠性成套工具如何工作",
+                "badge": "ISO 14224 & IEEE 493 RAMS 标准",
                 "standards": [
                     "ISO 14224 (Equipment Reliability)",
                     "IEEE 493 (Gold Book)",
                     "MIL-HDBK-217"
                 ],
-                "howItWorks": "RAMS frameworks mathematically evaluate machinery health: MTBF measures average operational uptime between breakdowns (T_op / N), MTTR measures mean corrective downtime to restore operation (T_down / N), and Failure Intensity λ (1 / MTBF) models the exponential mission survival probability R(t) = exp(-λt).",
+                "howItWorks": "RAMS框架在数学上评价机械健康:MTBF测量断裂(T_op / N)之间平均运行时长,MTTR测量意味着纠正断裂后恢复运行时长(T_down / N\"),故障强度X%(1/MTBB)模型是指数任务存活概率R(t)=exp(---X).",
                 "howToUse": [
-                    "Select an Industrial Benchmark Preset (Slurry Pump, CNC Spindle, Packaging Line, Chiller, Robot, VFD) or input custom data.",
-                    "Aggregate Sizing: enter operating timeframe, accumulated downtime, and verified breakdown incident counts.",
-                    "Incident Log: log failure events with subsystem tags and maintenance costs to analyze empirical standard deviation (σ).",
-                    "Mission Decay: adjust continuous run goal (t) to plot survival curve R(t) and inspect B10/B50 life thresholds.",
-                    "Availability & Loss: benchmark against Six Sigma 'Nines of Availability' and simulate financial ROI from MTTR reduction."
+                    "选择工业基准预置(Slurry Pump,CNC Spindle,包装行,Chiller,Robot,VFD)或输入自定义数据.",
+                    "综合大小:输入运行时间段,累积故障时间,核实分解事件计数.",
+                    "事件日志:有子系统标记的日志故障事件和维护成本,用于分析经验性标准偏差(/6.",
+                    "任务衰变:调整连续跑入(t)个目标以图出生存曲线R(t)并检查B10/B50寿命阈值.",
+                    "可用性和损失:与六西格玛“可用性之九”的基准,以及MTTR减少的模拟财务ROI。"
                 ],
-                "formula": "MTBF = (T_total - T_down) / N  |  MTTR = T_down / N  |  λ = 1 / MTBF  |  Ao = MTBF / (MTBF + MTTR)  |  R(t) = e^(-λt)",
                 "tips": [
-                    "Inherent Availability (Ao) reflects equipment design capability, whereas Operational Availability factors in real-world maintenance logistics.",
-                    "A 30% reduction in MTTR via rapid response SOPs and parts kitting often delivers faster ROI than increasing MTBF alone."
-                ]
+                    "内在可得性(Ao)反映了设备设计能力,而实际世界维修后勤中的可操作性因素。",
+                    "通过快速响应规程和备件套装将 MTTR 缩短 30%，往往比延长 MTBF 更快获得投资回报。"
+                ],
+                "formula": "MTBF = (T_total - T_down) / N  |  MTTR = T_down / N  |  λ = 1 / MTBF  |  Ao = MTBF / (MTBF + MTTR)  |  R(t) = e^(-λt)"
             },
             "predictiveMaintenance": {
-                "title": "How Predictive Maintenance AI Works",
-                "badge": "Predictive Maintenance (PdM)",
+                "title": "AI如何预测维护工作",
+                "badge": "预测性维修(PdM)",
                 "standards": [
                     "ISO 13374 (Condition Monitoring)",
                     "PdM 4.0"
                 ],
-                "howItWorks": "Predictive Maintenance uses machine learning classifiers and thermal/vibrational aging models to analyze runtime sensor telemetry. It detects subtle multi-sensor degradation signatures before catastrophic functional breakdown occurs.",
+                "howItWorks": "预测性维护使用机器学习分级器和热活性衰老模型来分析运行时传感器遥测,在灾难性功能崩溃发生前能检测出微妙多传感器降解的特征.",
                 "howToUse": [
-                    "Option A (Batch Data Analysis): Paste CSV telemetry (e.g. equipment_id, runtime_hours, temperature, vibration_level) and click Analyze Data.",
-                    "Option B (Component Failure Mode Lookup): Enter component category and operating hours to retrieve known failure modes and inspection intervals.",
-                    "Review prioritized risk classifications and schedule proactive maintenance tasks."
+                    "选项A(批量数据分析):粘贴 CSV 遥测(如设备_id,运行时间_小时,温度,振动_平分)并点击Analyst Data.",
+                    "选项 B (组件失败模式查询): 输入组件类别和操作时间以检索已知的失败模式和检查间隔.",
+                    "审查优先风险分类并安排主动维护任务。"
                 ],
-                "formula": "Telemetry Feature Matrix → Time-Series Anomaly Detection → Remaining Useful Life (RUL)",
                 "tips": [
-                    "Provide normal baseline operating temperatures and vibration levels for more accurate anomaly detection.",
-                    "Acting on early warnings prevents secondary damage to shafts, couplings, and motor windings."
-                ]
+                    "提供正常基线操作温度和振动水平,以更精确地检测出异常.",
+                    "预警行动防止对轴线、接合线和运动起伏的二次破坏。"
+                ],
+                "formula": "Telemetry Feature Matrix → Time-Series Anomaly Detection → Remaining Useful Life (RUL)"
+            },
+            "analogScaling": {
+                "title": "PLC 模拟信号缩放",
+                "badge": "PLC 模拟I/O和传输器",
+                "standards": [
+                    "IEC 61131-3",
+                    "NAMUR NE43",
+                    "ISA-50.1"
+                ],
+                "howItWorks": "工业模拟输入模块对电源信号(4-20mA,0-10V)进行抽样,并把它们数字化为生整数ADC计数(如西门子的0.27648,Rockwell的0.32767). 这个计算器确立了线性缩放坡度m并截取c来将生整数映射到校正工程单元.",
+                "howToUse": [
+                    "选择您的 PLC 硬件家族( Siemens S7-1200/1500, Rockwell ControlLogix, 或 Custom ADC) 。",
+                    "选择发报机电能信号类型(4-20mA电流回路,0-10V电压).",
+                    "定义过程工程单元范围(如:0至100巴,-50至+150 °C).",
+                    "使用交互式滑行器来模拟活感器值,测试NAMUR NE43断层阈值,并复制自动生成的SCL /结构化文本逻辑."
+                ],
+                "tips": [
+                    "NAMUR NE43标准将3.6mA以下的电流定义为断线断层,而20.5mA以上定义为短路/超程断层.",
+                    "使用有屏蔽的扭曲-平面电缆,并有单限地终止,防止模拟信号线上50/60赫兹噪声."
+                ],
+                "formula": "Linear Equation: EU = ((Raw - RawMin) / (RawMax - RawMin)) × (EUMax - EUMin) + EUMin"
+            },
+            "modbusCalculator": {
+                "title": "Modbus 框架计算器",
+                "badge": "现场总线通信",
+                "standards": [
+                    "Modbus-IDA v1.1b",
+                    "EIA-485 / RS-485",
+                    "IEC 61158"
+                ],
+                "howItWorks": "Modbus RTU 在 RS-485 串行网络中采用 CRC-16 校验。Modbus TCP 使用 7 字节的 MBAP 报头和端口 502，无需串行 CRC。 CRC-16/Modbus: 0xA001, Init 0xFFFF.",
+                "howToUse": [
+                    "CRC-16 框架分部门( Framework Discion):粘贴原始的六进制消息字节来计算校验和并生成即时发送的RTU包.",
+                    "框架构建器:选择函数代码(01,02,03,04,05,06,16),Slave ID,和注册地址来构建有效的RTU & TCP包字符串.",
+                    "注册地址:在基于1的PLC/SCADA标记地址(40001,30001,00001)和基于0的原始线六进制相抵(0x000)之间转换.",
+                    "32-Bit Float解码器:将两个16位控取的收录器合并为IEEE-754单精度浮取分跨大-Endians,小-En Dians,和字节-被擦取格式."
+                ],
+                "tips": [
+                    "Modbus RTU要求连续帧间无声公交3.5个字符时段.",
+                    "RS-485型客车在两条物理线端需要120个阻断器来消除信号反射."
+                ],
+                "formula": "CRC-16/Modbus: Poly = 0xA001 (0x8005 reversed), Init = 0xFFFF, Low Byte First (LSB then MSB)"
+            },
+            "pcbTraceWidth": {
+                "title": "多氯联苯微量宽度",
+                "badge": "多氯联苯布局标准",
+                "standards": [
+                    "IPC-2152",
+                    "IPC-2221B",
+                    "UL 796"
+                ],
+                "howItWorks": "当电流通过一则PCB铜痕量时,电阻产生焦耳热(I2R). IPC-2152标准规定了与最大连续电流(Amps)和可允许导体温度升高(QQT °C)相连接的公式,以最小的跨剖面铜面积.",
+                "howToUse": [
+                    "指定追踪必须安全进行的目标连续电流(A)。",
+                    "设置可允许温度升起(QQT):典型值为保守设计为10°C,而紧凑布局为20°C.",
+                    "选择铜色的厚度(oz/ft2): 1 oz (35 μm)是标准,2 oz (70 μm (高功率板))是高能板,0.5 oz (17.5 μm)(密集内地层)是标准.",
+                    "选择层层布置:外部痕迹(Top/Bottom)比隔热内层痕迹更快地将热分解入露天."
+                ],
+                "tips": [
+                    "内部动力平面痕迹需要约2×由FR-4隔热而形成的外道痕迹的截面区域.",
+                    "对于高流跑(>5A),使用多相倒或缝接上下行迹一起使用平行热能通路的阵列."
+                ],
+                "formula": "IPC-2221 Area: A = ( I / (k · ΔT^0.44) )^(1 / 0.725) | Width = Area / Thickness"
+            },
+            "smdDecoder": {
+                "title": "SMD 代码解码器",
+                "badge": "SMD 软件包和 EMA 代码",
+                "standards": [
+                    "EIA-96",
+                    "EIA-RS-198",
+                    "IPC-SM-782"
+                ],
+                "howItWorks": "地平架设备(SMD/SMT)由于物理尺寸限制使用紧凑的标记代码. 3位码 (±5%)使用2个显著的位数并加10倍数的功率;4位码 (+1%)使用3位数并再加乘数; EIA-96使用96个值十年的2位数指数并加乘数字母(Z,Y,X,A,B,C,D,E,F).",
+                "howToUse": [
+                    "SMD活塞:3-位数(如103),4-位数 (如4702),小数点注音(如4R7,R050)或EIA-96代码(如01C,68X).",
+                    "SMD电容:输入3位电容标记(如104)以计算出pF,nF,和μF等值.",
+                    "SMD脚印:与包维参考表相会,以识别组件瓦特,工作电压,和垫几何."
+                ],
+                "tips": [
+                    "字母 “ R” 代表分数的 official 值的十进制点: 例如 R050 = comply complete comple (50m 时态的相接) 。",
+                    "0805和0603是工业嵌入式控制和PLC子板最常用的包大小."
+                ],
+                "formula": "3-Digit: (D1 D2) × 10^D3 Ω | 4-Digit: (D1 D2 D3) × 10^D4 Ω | EIA-96: Base(Index) × Multiplier"
             }
         }
     },
     "reliabilityMtbfMttr": {
-        "title": "Industrial Reliability & RAMS Suite",
-        "subtitle": "MTBF, MTTR, MTTF, Malfunction Rate (λ) & Operational Availability",
-        "description": "Certified reliability calculations adhering to ISO 14224, IEEE 493 (Gold Book), and MIL-HDBK-217.",
+        "title": "工业可靠性和RAMS套房",
+        "subtitle": "MTBF、MTTR、MTTF、功能失调率(XQ)和可操作性",
+        "description": "符合ISO 14224、IEEE 493(金本)和MIL-HDBK-217的认证可靠性计算。",
         "tabs": {
-            "aggregate": "Aggregate Estimator",
-            "incidentLog": "Incident Log & Stats",
-            "missionCurve": "Reliability Curve R(t)",
-            "availability": "Availability & Cost Impact"
+            "aggregate": "合计估计值",
+            "incidentLog": "事件日志和Stats",
+            "missionCurve": "可靠性曲线 R( t)",
+            "availability": "可用性和成本影响"
         },
         "inputs": {
-            "totalOperatingTime": "Total Operating Time (T_op / T_total)",
-            "totalDowntime": "Total Repair Downtime (T_down)",
-            "failureCount": "Failure Count (N_failures)",
-            "timeUnit": "Operating Time Base",
-            "hourlyCost": "Hourly Downtime Cost Rate ($/hr)",
-            "repairCost": "Average Repair Labor & Parts Cost ($/incident)",
-            "missionTime": "Target Continuous Mission Duration (t)",
-            "presetLabel": "Load Industrial Benchmark Preset"
+            "totalOperatingTime": "运行时间合计 (T_op / T_ 总计)",
+            "totalDowntime": "全部修复停工时间( T_ down)",
+            "failureCount": "失败计数( N)",
+            "timeUnit": "运营时间基数",
+            "hourlyCost": "每小时下行成本率(美元/小时)",
+            "repairCost": "平均修理工和零件费用(美元/事故)",
+            "missionTime": "持续任务期间 (t)",
+            "presetLabel": "装入工业基准预设"
         },
         "metrics": {
-            "mtbf": "Mean Time Between Failures (MTBF)",
-            "mttr": "Mean Time To Repair (MTTR)",
-            "mttf": "Mean Time To Failure (MTTF)",
-            "failureRate": "Malfunction / Failure Rate (λ)",
-            "availability": "Operational Availability (Ao)",
-            "unavailability": "System Unavailability (Q)",
-            "reliabilityR": "Mission Survival Probability R(t)",
-            "unreliabilityF": "Failure Probability F(t)",
-            "annualCost": "Annualized Downtime Financial Impact",
-            "fit": "Failures in Time (FIT / 10⁹ hrs)",
-            "afr": "Annualized Failure Rate (AFR %)"
+            "mtbf": "失败之间的平均时间 (MTBF)",
+            "mttr": "平均修复时间 (MTTR)",
+            "mttf": "平均失败时间 (MTTF)",
+            "failureRate": "故障率 (λ)",
+            "availability": "业务可用性(Ao)",
+            "unavailability": "系统不可用( Q)",
+            "reliabilityR": "任务生存概率R(t)",
+            "unreliabilityF": "故障概率F(t)",
+            "annualCost": "年度停工财务影响",
+            "fit": "故障时间(FIT/109小时)",
+            "afr": "年破损率(非洲法郎)"
         },
         "presets": {
-            "pump": "Continuous Centrifugal Pump",
-            "cnc": "CNC High-Speed Spindle Drive",
-            "packaging": "Automated Packaging Line",
-            "chiller": "Industrial Screw Chiller Package",
-            "robot": "6-Axis Robotic Welding Cell",
-            "vfd": "Inverter-Duty VFD & Motor System"
+            "pump": "连续离心泵",
+            "cnc": "CNC 高调 Spindle 驱动器",
+            "packaging": "自动包装线",
+            "chiller": "工业螺旋冷却器套装",
+            "robot": "6轴机器人焊接槽",
+            "vfd": "反转- 负重 VFD 和 汽车系统"
         },
         "units": {
-            "hours": "Hours",
-            "days": "Days",
-            "shifts": "8h Shifts",
-            "cycles": "Cycles"
+            "hours": "小时",
+            "days": "天数",
+            "shifts": "8小时班次",
+            "cycles": "周期数"
         },
-        "isoCompliance": "ISO 14224 & IEEE 493 RAMS Standard Compliance"
+        "isoCompliance": "符合 ISO 14224 与 IEEE 493 RAMS 标准"
     }
 }

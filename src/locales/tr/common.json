@@ -45,7 +45,7 @@
         "mobileNav": "Mobil Menü",
         "platformSubtitle": "Endüstriyel Mühendislik Platformu",
         "selectLanguage": "Dil Seçin",
-        "reliabilitySolver": "Reliability & MTBF/MTTR"
+        "reliabilitySolver": "Güvenilirlik ve MTBF /MTTR"
     },
     "logoutToast": {
         "title": "Çıkış Yapıldı",
@@ -108,6 +108,6 @@
         "successDesc": "Ekibimiz en kısa sürede sizinle iletişime geçecektir.",
         "errorTitle": "Gönderim Başarısız"
     },
-    "footerSupport": "Support",
-    "backToTop": "Back to top"
+    "footerSupport": "Destek",
+    "backToTop": "Başa dön"
 }

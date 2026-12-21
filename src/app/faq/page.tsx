@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { useTranslation } from "@/hooks/use-translation";
+import { useUiText, useTranslation } from "@/hooks/use-translation";
 import { HelpCircle, Search, Sparkles, MessageSquare, ArrowRight, ShieldCheck, Crown } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import Link from 'next/link';
 
 export default function FaqPage() {
+  const ui = useUiText();
   const { t } = useTranslation('faq');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -45,7 +46,7 @@ export default function FaqPage() {
       {/* Header Banner */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <Badge className="bg-primary/15 text-primary border-primary/30 text-xs font-semibold px-3 py-1 gap-1.5 mb-1">
-          <HelpCircle className="w-3.5 h-3.5" /> Knowledge &amp; Support Center
+          <HelpCircle className="w-3.5 h-3.5" /> {ui("Knowledge & Support Center")}
         </Badge>
         <PageHeaderTitle className="text-3xl sm:text-4xl font-bold tracking-tight">
           {t('title') || 'Frequently Asked Questions'}
@@ -59,7 +60,7 @@ export default function FaqPage() {
       <div className="relative max-w-lg mx-auto">
         <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
         <Input
-          placeholder="Search questions by keyword (e.g., PayPal, Mate+, AI, standards)..."
+          placeholder={ui("Search questions by keyword (e.g., PayPal, Mate+, AI, standards)...")}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="pl-10 h-11 text-xs rounded-full bg-card/60 glass-panel shadow-sm"
@@ -92,8 +93,8 @@ export default function FaqPage() {
       {filteredFaqs.length === 0 && (
         <Card className="glass-panel text-center py-12 text-muted-foreground">
           <HelpCircle className="w-10 h-10 mx-auto mb-2 opacity-30 text-primary" />
-          <p className="text-sm font-semibold text-foreground">No questions found</p>
-          <p className="text-xs mt-1">Try a different search query or reach out to our community.</p>
+          <p className="text-sm font-semibold text-foreground">{ui("No questions found")}</p>
+          <p className="text-xs mt-1">{ui("Try a different search query or reach out to our community.")}</p>
         </Card>
       )}
 
@@ -105,18 +106,18 @@ export default function FaqPage() {
               <MessageSquare className="w-6 h-6" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-foreground">Still have questions?</h2>
+              <h2 className="text-base font-semibold text-foreground">{ui("Still have questions?")}</h2>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Join our peer engineering forum or explore the Mate+ subscription options.
+                {ui("Join our peer engineering forum or explore the Mate+ subscription options.")}
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <Button asChild variant="outline" size="sm" className="text-xs">
-              <Link href="/community">Community Forum</Link>
+              <Link href="/community">{ui("Community Forum")}</Link>
             </Button>
             <Button asChild size="sm" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white text-xs font-semibold">
-              <Link href="/subscription">Mate+ Plans</Link>
+              <Link href="/subscription">{ui("Mate+ Plans")}</Link>
             </Button>
           </div>
         </CardContent>

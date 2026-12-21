@@ -10,7 +10,7 @@
         "form": {
             "topic": "Sujet / Thème",
             "topicPlaceholder": "ex. 'Indices d'étanchéité NEMA/IP'",
-            "description": "Description",
+            "description": "Désignation des marchandises",
             "descriptionPlaceholder": "Décrivez en détail les données techniques souhaitées...",
             "submit": "Envoyer la Demande"
         },

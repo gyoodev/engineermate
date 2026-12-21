@@ -30,12 +30,12 @@
     "searchPlaceholder": "ابحث في الحاسبات الكهربائية، قانون أوم، المحركات...",
     "launchCalculator": "تشغيل الحاسبة",
     "noCalculatorsFound": "لم يتم العثور على حاسبات",
-    "modbusCalculator": "Modbus RTU/TCP & CRC-16 Inspector",
-    "modbusCalculatorDesc": "Compute CRC-16 checksums, build frames, map PLC registers, and decode 32-bit float words.",
-    "analogSignalScaling": "PLC Analog Signal & Sensor Scaling",
-    "analogSignalScalingDesc": "Scale 4-20mA, 0-10V, and ADC counts to engineering units, test NAMUR NE43, and generate SCL code.",
-    "pcbTraceWidth": "PCB Trace Width & Current (IPC-2152)",
-    "pcbTraceWidthDesc": "Calculate required track width, copper cross-section, resistance, voltage drop, and high-voltage clearance.",
-    "smdDecoder": "SMD Component Code & EIA-96 Decoder",
-    "smdDecoderDesc": "Decode 3/4-digit SMD resistors, EIA-96 precision markings, and 3-digit capacitor values."
+    "modbusCalculator": "مفتش مودبوس للوحدة الإقليمية/المؤتمر التقني لاتفاقية حقوق الطفل رقم 16",
+    "modbusCalculatorDesc": "حساب المجموع الاختباري CRC-16، وبناء الإطارات، وتعيين سجلات PLC، وفك تشفير الكلمات العائمة ذات 32 بت.",
+    "analogSignalScaling": "PLC Analog Signal و Sensor Scaling",
+    "analogSignalScalingDesc": "مقياس 4-20 مللي أمبير، 0-10 فولت، وADC للوحدات الهندسية، واختبار NAMUR NE43، وإنشاء كود SCL.",
+    "pcbTraceWidth": "PCB Trace Width و Current (IPC-2152)",
+    "pcbTraceWidthDesc": "الحساب يتطلب مسحة المسار، وقطع النحاس، والمقاومة، وهبوط الفولط، وتطهير عالي التطوير.",
+    "smdDecoder": "SMD component Code و EIA-96 Decoder",
+    "smdDecoderDesc": "فك ترميز مقاومات SMD المكوّنة من 3/4 أرقام، وترميزات الدقة EIA-96، وقيم المكثفات المكوّنة من 3 أرقام."
 }

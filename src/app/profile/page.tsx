@@ -45,7 +45,7 @@ import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { useTranslation, useLanguage, SUPPORTED_LANGUAGES } from '@/hooks/use-translation';
+import { useUiText, useTranslation, useLanguage, SUPPORTED_LANGUAGES } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { useUserRole } from '@/hooks/useUserRole';
@@ -76,12 +76,14 @@ const getInitials = (name: string) => {
 };
 
 function ProfilePageContent() {
+  const ui = useUiText();
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const auth = useAuth();
   const { toast } = useToast();
   const { lang, setLanguage } = useLanguage();
   const { t } = useTranslation('profile');
+  const { t: register } = useTranslation('register');
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [languageOpen,setLanguageOpen] = useState(false);
   const [section,setSection] = useState('overview');
@@ -183,7 +185,7 @@ function ProfilePageContent() {
           description: t('passwordReset.successDescription') || `Sent password reset email to ${user.email}.`,
         });
       } catch (error: any) {
-        toast({ variant: 'destructive', title: 'Error', description: error.message });
+        toast({ variant: 'destructive', title: ui("Error"), description: error.message });
       }
     }
   };
@@ -200,7 +202,7 @@ function ProfilePageContent() {
       <div className="w-full max-w-6xl mx-auto px-4 py-16 flex justify-center items-center min-h-[50vh]">
         <div className="flex flex-col items-center gap-3">
           <Loader2 className="animate-spin h-10 w-10 text-primary" />
-          <p className="text-sm text-muted-foreground font-medium">Loading profile...</p>
+          <p className="text-sm text-muted-foreground font-medium">{ui("Loading profile...")}</p>
         </div>
       </div>
     );
@@ -223,8 +225,8 @@ function ProfilePageContent() {
         </section>
         <div className="profile-shortcuts">
           <Link href="/community"><MessageSquare/><strong>{t('discussions')}</strong>{t('discussionsDesc')}<ArrowRight/></Link>
-          <Link href="/subscription"><Crown/><strong>{t('planAndBilling')}</strong>Mate+ Pro<ArrowRight/></Link>
-          <Link href="/workbench"><Layers/><strong>Workbench</strong>{t('standardCalculators')}<ArrowRight/></Link>
+          <Link href="/subscription"><Crown/><strong>{t('planAndBilling')}</strong>{ui("Mate+ Pro")}<ArrowRight/></Link>
+          <Link href="/workbench"><Layers/><strong>{ui("Workbench")}</strong>{t('standardCalculators')}<ArrowRight/></Link>
         </div>
       </div>
     );
@@ -236,10 +238,10 @@ function ProfilePageContent() {
     email: user.email || userProfile?.email || '',
     photoURL: userProfile?.photoURL || user.photoURL || '',
     roleId: userProfile?.roleId || 'user',
-    country: userProfile?.country || 'Not Specified',
-    jobType: userProfile?.jobType || 'Engineer / Specialist',
-    area: userProfile?.area || 'General Engineering',
-    workplace: userProfile?.workplace || 'Not Specified',
+    country: ui(userProfile?.country || 'Not specified'),
+    jobType: userProfile?.jobType || ui('Not specified'),
+    area: userProfile?.area || ui('Not specified'),
+    workplace: userProfile?.workplace || ui('Not specified'),
     subscriptionEndDate: userProfile?.subscriptionEndDate,
     createdAt: userProfile?.createdDate || userProfile?.createdAt,
   };
@@ -336,7 +338,7 @@ function ProfilePageContent() {
               {/* Public Profile View Button */}
               <Button asChild variant="outline" size="sm" className="rounded-full text-xs h-9 px-4 gap-1.5 shadow-xs font-semibold">
                 <Link href={`/community/user/${user.uid}`}>
-                  <User className="w-3.5 h-3.5 text-primary" /> View Public Profile
+                  <User className="w-3.5 h-3.5 text-primary" /> {ui("View Public Profile")}
                 </Link>
               </Button>
 
@@ -436,11 +438,11 @@ function ProfilePageContent() {
               <CardContent className="space-y-3 text-xs">
                 <div className="flex items-center justify-between p-3 rounded-xl bg-card/60 border">
                   <span className="text-muted-foreground">{t('jobTitle') || 'Job Title'}</span>
-                  <span className="font-semibold text-foreground">{profileData.jobType}</span>
+                  <span className="font-semibold text-foreground">{register(`jobTypes.${profileData.jobType.replaceAll(' ', '').replace('&', 'And')}`) || profileData.jobType}</span>
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-xl bg-card/60 border">
                   <span className="text-muted-foreground">{t('expertiseDomain') || 'Expertise Domain'}</span>
-                  <span className="font-semibold text-foreground">{profileData.area}</span>
+                  <span className="font-semibold text-foreground">{register(`areas.${profileData.area.replaceAll(' ', '').replace('&', 'And')}`) || profileData.area}</span>
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-xl bg-card/60 border">
                   <span className="text-muted-foreground">{t('workplacePlant') || 'Workplace / Plant'}</span>
@@ -517,7 +519,7 @@ function ProfilePageContent() {
                         setLanguage(l.code);
                         toast({
                           title: `${l.flag} ${l.nativeName}`,
-                          description: `Interface language set to ${l.name}.`,
+                          description: ui("Language changed"),
                         });
                       }}
                       className={cn(
@@ -579,7 +581,7 @@ function ProfilePageContent() {
                     <Trophy className="w-4 h-4 text-amber-500" />
                     <span>{t('achievementsTitle') || 'Community Badges & Achievements'}</span>
                     <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] font-mono">
-                      {earnedCount} / {totalCount} Unlocked
+                      {earnedCount} / {totalCount} {ui("Unlocked")}
                     </Badge>
                   </CardTitle>
                   <CardDescription className="text-xs">
@@ -588,7 +590,7 @@ function ProfilePageContent() {
                 </div>
                 <Button asChild variant="outline" size="sm" className="text-xs h-7 self-start sm:self-auto gap-1">
                   <Link href={`/community/user/${user.uid}`}>
-                    <span>Public View</span> <ExternalLink className="w-3 h-3" />
+                    <span>{ui("Public View")}</span> <ExternalLink className="w-3 h-3" />
                   </Link>
                 </Button>
               </div>
@@ -598,7 +600,7 @@ function ProfilePageContent() {
               {earnedBadges.length > 0 && (
                 <div className="space-y-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                    <Check className="w-3.5 h-3.5" /> Unlocked Badges ({earnedBadges.length})
+                    <Check className="w-3.5 h-3.5" /> {ui("Unlocked Badges (")}{earnedBadges.length})
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                     {earnedBadges.map(({ badge, current, target }) => {
@@ -613,17 +615,17 @@ function ProfilePageContent() {
                               <div className={cn('p-1.5 rounded-lg border shadow-2xs', badge.badgeClass)}>
                                 <Icon className={cn('w-3.5 h-3.5', badge.colorClass)} />
                               </div>
-                              <span className="font-bold text-xs text-foreground">{badge.name}</span>
+                              <span className="font-bold text-xs text-foreground">{ui(badge.name)}</span>
                             </div>
                             <Badge className="bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[9px] px-1 py-0 font-bold">
-                              ✓ Earned
+                              {ui("✓ Earned")}
                             </Badge>
                           </div>
                           <p className="text-[10px] text-muted-foreground line-clamp-2 leading-relaxed">
-                            {badge.description}
+                            {ui(badge.description)}
                           </p>
                           <div className="text-[9px] font-mono text-muted-foreground pt-1 border-t border-border/40 flex justify-between">
-                            <span>Requirement: {badge.criteria}</span>
+                            <span>{ui("Requirement:")} {ui(badge.criteria)}</span>
                             <span className="font-bold text-emerald-600 dark:text-emerald-400">({current}/{target})</span>
                           </div>
                         </div>
@@ -637,7 +639,7 @@ function ProfilePageContent() {
               {inProgressBadges.length > 0 && (
                 <div className="space-y-2 pt-2 border-t">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
-                    <Target className="w-3.5 h-3.5 text-primary" /> Next Badges in Progress ({inProgressBadges.length})
+                    <Target className="w-3.5 h-3.5 text-primary" /> {ui("Next Badges in Progress (")}{inProgressBadges.length})
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                     {inProgressBadges.map(({ badge, current, target, progressPercent }) => {
@@ -652,20 +654,20 @@ function ProfilePageContent() {
                               <div className="p-1.5 rounded-lg bg-muted text-muted-foreground border">
                                 <Icon className="w-3.5 h-3.5" />
                               </div>
-                              <span className="font-bold text-xs text-foreground">{badge.name}</span>
+                              <span className="font-bold text-xs text-foreground">{ui(badge.name)}</span>
                             </div>
                             <span className="text-[10px] font-mono font-semibold text-muted-foreground">
                               {current}/{target} ({progressPercent}%)
                             </span>
                           </div>
                           <p className="text-[10px] text-muted-foreground line-clamp-2 leading-relaxed">
-                            {badge.description}
+                            {ui(badge.description)}
                           </p>
                           <div className="space-y-1">
                             <Progress value={progressPercent} className="h-1.5" />
                             <div className="text-[9px] font-mono text-muted-foreground flex justify-between">
-                              <span>Goal: {badge.criteria}</span>
-                              <span>{target - current} left</span>
+                              <span>{ui("Goal:")} {ui(badge.criteria)}</span>
+                              <span>{target - current} {ui("left")}</span>
                             </div>
                           </div>
                         </div>
@@ -750,12 +752,12 @@ function ProfilePageContent() {
                           <div className="flex items-center gap-2">
                             {th.isLocked && (
                               <Badge variant="outline" className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px] px-1.5 py-0 flex items-center gap-1">
-                                <Lock className="w-2.5 h-2.5" /> Locked
+                                <Lock className="w-2.5 h-2.5" /> {ui("Locked")}
                               </Badge>
                             )}
                             {th.isSolved && (
                               <Badge className="bg-emerald-500/15 text-emerald-600 text-[10px] px-1.5 py-0">
-                                Solved
+                                {ui("Solved")}
                               </Badge>
                             )}
                             <span className="font-semibold text-xs group-hover:text-primary transition-colors">
@@ -763,7 +765,7 @@ function ProfilePageContent() {
                             </span>
                           </div>
                           <span className="text-[10px] text-muted-foreground">
-                            {th.createdDate ? new Date(th.createdDate.seconds * 1000).toLocaleDateString() : 'Recent'}
+                            {th.createdDate ? new Date(th.createdDate.seconds * 1000).toLocaleDateString() : ui("Recent")}
                           </span>
                         </div>
                         <div className="flex items-center gap-3 text-xs text-muted-foreground self-end sm:self-auto">
@@ -813,7 +815,7 @@ function ProfilePageContent() {
                         <span className="font-mono text-[10px] text-muted-foreground">{t('transactionId') || 'Transaction ID'}: {p.id}</span>
                       </div>
                       <span className="text-[11px] text-muted-foreground font-mono">
-                        {p.createdDate ? new Date(p.createdDate.seconds * 1000).toLocaleDateString() : 'Just now'}
+                        {p.createdDate ? new Date(p.createdDate.seconds * 1000).toLocaleDateString() : ui("Just now")}
                       </span>
                     </div>
                   ))}

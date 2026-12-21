@@ -16,85 +16,74 @@ import {
   Repeat2,
   Zap,
 } from "lucide-react";
-import { useTranslation } from "@/hooks/use-translation";
+import { useUiText, useTranslation } from "@/hooks/use-translation";
 import MotorDrawing from "@/components/motor-drawing";
 import { useToolAvailability } from "@/components/tool-availability";
 
 export default function Home() {
+  const ui = useUiText();
   const { lang, t } = useTranslation("home");
   const { enabled } = useToolAvailability();
   const bg = lang === "bg";
   const modules = [
     {
       path: "/electrical",
-      title: bg ? "Електротехника" : "Electrical",
-      text: bg
-        ? "Мощност, проводници, двигатели и PLC."
-        : "Power, wiring, motor and PLC calculators.",
+      title: ui("Electrical"),
+      text: ui("Power, wiring, motor and PLC calculators."),
       icon: CircuitBoard,
       color: "#ff964c",
     },
     {
       path: "/maintenance",
-      title: bg ? "Поддръжка" : "Maintenance",
-      text: bg
-        ? "Анализ на вибрации, лагери и задвижвания."
-        : "Vibration, bearing life and alignment tools.",
+      title: ui("Maintenance"),
+      text: ui("Vibration, bearing life and alignment tools."),
       icon: Wrench,
       color: "#58cabb",
     },
     {
       path: "/mateplus",
-      title: bg ? "AI диагностика" : "AI diagnostics",
-      text: bg
-        ? "Разпознайте части и проучете повреди."
-        : "Identify parts and investigate failure modes.",
+      title: ui("AI diagnostics"),
+      text: ui("Identify parts and investigate failure modes."),
       icon: BrainCircuit,
       color: "#ad98ff",
     },
     {
       path: "/operations",
-      title: bg ? "Сервиз" : "Operations",
-      text: bg
-        ? "Поръчки, резервни части и измервания."
-        : "Work orders, spare parts and readings.",
+      title: ui("Operations"),
+      text: ui("Work orders, spare parts and readings."),
       icon: Activity,
       color: "#72afff",
     },
     {
       path: "/reference",
-      title: bg ? "Библиотека" : "Reference library",
-      text: bg
-        ? "Схеми, технически данни и справочници."
-        : "Schematics, datasheets and field guides.",
+      title: ui("Reference library"),
+      text: ui("Schematics, datasheets and field guides."),
       icon: BookOpen,
       color: "#eabb64",
     },
     {
       path: "/community",
-      title: bg ? "Общност" : "Community",
-      text: bg
-        ? "Обменяйте опит с други инженери."
-        : "Troubleshoot with other engineers.",
+      title: ui("Community"),
+      text: ui("Troubleshoot with other engineers."),
       icon: Users,
       color: "#ef90a2",
     },
   ];
   const links = [
-    { path: "ohms-law", title: bg ? "Закон на Ом" : "Ohm’s law", icon: Zap },
+    { path: "ohms-law", title: ui("Ohm’s law"), icon: Zap },
     {
       path: "motor-current",
-      title: bg ? "Ток на двигател" : "Motor current",
+      title: ui("Motor current"),
       icon: Calculator,
     },
     {
       path: "unit-converter",
-      title: bg ? "Мерни единици" : "Unit converter",
+      title: ui("Unit converter"),
       icon: Repeat2,
     },
     {
       path: "barcode-scanner",
-      title: bg ? "Баркод" : "Scan a code",
+      title: ui("Scan a code"),
       icon: ScanLine,
     },
   ].filter(({ path }) => enabled("/tools/" + path));
@@ -105,28 +94,26 @@ export default function Home() {
           <div className="intro-copy">
             <p className="draft-label">
               <i />
-              {bg ? "Инженерна платформа" : "Industrial engineering suite"}
+              {ui("Industrial engineering suite")}
             </p>
             <h1>
-              {bg ? "Инженерни" : "Engineering"}
+              {ui("Engineering")}
               <br />
-              <span>{bg ? "инструменти." : "toolkit."}</span>
+              <span>{ui("toolkit.")}</span>
             </h1>
             <p className="intro-summary">
-              {bg
-                ? "Изчислявайте, диагностицирайте и поддържайте оборудването си с инструменти за ежедневна работа."
-                : "Run calculations, diagnose faults and manage equipment from one engineering workspace."}
+              {ui("Run calculations, diagnose faults and manage equipment from one engineering workspace.")}
             </p>
             <div className="intro-actions">
               <Link href="/workbench" prefetch={false}>
-                {bg ? "Към инструментите" : "Open workbench"}
+                {ui("Open workbench")}
                 <ArrowRight size={18} />
               </Link>
               <button
                 onClick={() => window.dispatchEvent(new Event("em-search"))}
               >
                 <Search size={17} />
-                {bg ? "Търсене" : "Find a tool"}
+                {ui("Find a tool")}
                 <kbd>Ctrl K</kbd>
               </button>
             </div>
@@ -134,15 +121,15 @@ export default function Home() {
           <div className="draft">
             <MotorDrawing />
             <span>
-              FIG. 01 &nbsp; / &nbsp;{" "}
-              {bg ? "АСИНХРОНЕН ДВИГАТЕЛ" : "INDUCTION MOTOR"}
+              {ui("FIG.")} 01 &nbsp; / &nbsp;{" "}
+              {ui("INDUCTION MOTOR")}
             </span>
           </div>
         </div>
       </section>
       <div className="landing-width">
         {links.length > 0 && <section className="fast-links">
-          <strong>{bg ? "Бърз достъп" : "Quick access"}</strong>
+          <strong>{ui("Quick access")}</strong>
           {links.map(({ path, title, icon: Icon }) => (
             <Link key={path} href={"/tools/" + path} prefetch={false}>
               <Icon size={17} />
@@ -153,9 +140,9 @@ export default function Home() {
         </section>}
         <section className="modules">
           <div className="flex items-center justify-between gap-3 mb-5">
-            <h2>{bg ? "Работни области" : "Explore workspace"}</h2>
+            <h2>{ui("Explore workspace")}</h2>
             <Link href="/equipment" prefetch={false}>
-              {bg ? "Оборудване" : "My equipment"} <ArrowRight size={16} />
+              {ui("My equipment")} <ArrowRight size={16} />
             </Link>
           </div>
           <div className="module-grid">

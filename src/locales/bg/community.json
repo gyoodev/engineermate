@@ -42,9 +42,9 @@
         "addOption": "+ Добави нова опция",
         "attachedSchematicTitle": "Прикачена анотирана схема",
         "remove": "Премахни",
-        "categoryLockedTitle": "Category locked",
-        "categoryLockedDescription": "This category is locked. Only moderators and administrators can post.",
-        "selectCategory": "Select a category"
+        "categoryLockedTitle": "Категорията е заключена",
+        "categoryLockedDescription": "Тази категория е заключена. Само модератори и администратори могат да публикуват.",
+        "selectCategory": "Изберете категория"
     },
     "tabs": {
         "all": "Всички",
@@ -194,7 +194,7 @@
         "replying": "Отговаряне...",
         "reportDialog": {
             "title": "Докладвай съдържание",
-            "description": "Защо докладвате този {{contentType}}? Вашият доклад ще бъде прегледан от администратор.",
+            "description": "Защо докладвате това съдържание ({{contentType}})? Администратор ще прегледа сигнала ви.",
             "reasonLabel": "Причина за докладване",
             "reasonPlaceholder": "Изберете причина",
             "reasons": {

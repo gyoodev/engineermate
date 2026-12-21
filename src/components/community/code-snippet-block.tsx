@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Check, Copy, Download, Code2, Terminal, ChevronDown, ChevronUp } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 
 interface CodeSnippetBlockProps {
   code: string;
@@ -35,6 +35,7 @@ export function CodeSnippetBlock({
   title,
   className,
 }: CodeSnippetBlockProps) {
+  const ui = useUiText();
   const [copied, setCopied] = useState(false);
   const [expanded, setExpanded] = useState(true);
   const { toast } = useToast();
@@ -57,8 +58,8 @@ export function CodeSnippetBlock({
     } catch {
       toast({
         variant: 'destructive',
-        title: 'Copy Failed',
-        description: 'Please select and copy manually.',
+        title: ui("Copy Failed"),
+        description: ui("Please select and copy manually."),
       });
     }
   };
@@ -109,7 +110,7 @@ export function CodeSnippetBlock({
             size="sm"
             onClick={handleDownload}
             className="h-7 px-2 text-[11px] text-neutral-300 hover:text-white hover:bg-neutral-800"
-            title="Download Code File"
+            title={ui("Download Code File")}
           >
             <Download className="w-3.5 h-3.5 mr-1" />
             {t('code.export') || 'Export'}

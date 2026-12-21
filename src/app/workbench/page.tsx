@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage, useUiText } from '@/hooks/use-translation';
 import { useState, useEffect, useMemo } from "react";
 import { solvers as allSolvers, solve, Solver } from "@/engineering/tools";
 import { ToolStatus, useToolAvailability } from "@/components/tool-availability";
@@ -21,9 +22,9 @@ import {
 } from "lucide-react";
 
 type Snapshot = { id: string; name: string; values: number[]; time: string };
-function describe(tool: Solver, values: number[]) {
+function describe(tool: Solver, values: number[], ui: (text: string) => string) {
   return Object.entries(solve(tool, values))
-    .map(([key, v]) => `${key}: ${Number(v.toPrecision(7))}`)
+    .map(([key, v]) => `${ui(key)}: ${Number(v.toPrecision(7))}`)
     .join(" · ");
 }
 function read<T>(key: string, fallback: T): T {
@@ -40,6 +41,8 @@ export default function Workbench() {
 }
 
 function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
+  const ui = useUiText();
+  const { lang } = useLanguage();
   const { planFor } = useToolAvailability();
   const { isPremium, isLoading } = useUserRole();
   const locked = (solver: Solver) => !isPremium && planFor(`/workbench#${solver.id}`) === 'mate+';
@@ -59,7 +62,7 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
     try {
       localStorage.setItem("em:" + key, JSON.stringify(data));
     } catch {
-      say("Device storage unavailable");
+      say(ui("Device storage unavailable"));
     }
   }
   useEffect(() => {
@@ -85,17 +88,17 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
   }, [first]);
   if (!solvers.includes(tool) || locked(tool)) return (
     <div className="p-6 text-center">
-      {!solvers.includes(tool) ? <ToolStatus /> : <PremiumFeatureGuard title={tool.title}>{null}</PremiumFeatureGuard>}
-      {firstFree && !isLoading && <a className="underline" href={`#${firstFree.id}`}>Open workbench</a>}
+      {!solvers.includes(tool) ? <ToolStatus /> : <PremiumFeatureGuard title={ui(tool.title)}>{null}</PremiumFeatureGuard>}
+      {firstFree && !isLoading && <a className="underline" href={`#${firstFree.id}`}>{ui("Open workbench")}</a>}
     </div>
   );
   const values = inputs.map((s) => (s === "" ? NaN : Number(s)));
   let result = "",
     error = "";
   try {
-    result = describe(tool, values);
+    result = describe(tool, values, ui);
   } catch (e) {
-    error = (e as Error).message;
+    error = ui((e as Error).message);
   }
   const pinned = stars.includes(tool.id);
   const listed = solvers.filter(
@@ -103,16 +106,16 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
       (group === "All" ||
         group === s.group ||
         (group === "Favorites" && stars.includes(s.id))) &&
-      `${s.title} ${s.labels.join(" ")}`
+      `${s.title} ${ui(s.title)} ${s.labels.join(" ")} ${s.labels.map(ui).join(" ")}`
         .toLowerCase()
         .includes(query.toLowerCase()),
   );
   async function copy(value: string) {
     try {
       await navigator.clipboard.writeText(value);
-      say("Copied");
+      say(ui("Copied"));
     } catch {
-      say("Clipboard unavailable");
+      say(ui("Clipboard unavailable"));
     }
   }
   return (
@@ -125,16 +128,16 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
       <div className="flex justify-between gap-3 items-center">
         <div>
           <p className="uppercase tracking-widest text-primary text-xs">
-            EngineerMate / {solvers.length} tools
+            EngineerMate / {solvers.length} {ui("tools")}
           </p>
           <h1 className="page-title text-2xl md:text-4xl font-headline font-bold mt-1 tracking-tight">
-            Engineering workbench
+            {ui("Engineering workbench")}
           </h1>
         </div>
         <Button
           variant={large ? "default" : "outline"}
-          title="Large controls"
-          aria-label="Large controls"
+          title={ui("Large controls")}
+          aria-label={ui("Large controls")}
           aria-pressed={large}
           className="print:hidden"
           onClick={() => {
@@ -143,7 +146,7 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
           }}
         >
           <Maximize2 />
-          <span className="hidden sm:inline">Large controls</span>
+          <span className="hidden sm:inline">{ui("Large controls")}</span>
         </Button>
       </div>
       <div className="grid gap-5 md:grid-cols-[17rem_1fr] items-start">
@@ -154,19 +157,19 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
           onClick={() => expand(!expanded)}
         >
           <Search />
-          Browse all tools
+          {ui("Browse all tools")}
           <ChevronDown />
         </Button>
         <Card
           className={`p-3 space-y-3 md:block print:hidden ${expanded ? "" : "hidden"}`}
         >
           <Input
-            placeholder="Search tools or units"
+            placeholder={ui("Search tools or units")}
             value={query}
             onChange={(e) => filter(e.target.value)}
           />
           <select
-            aria-label="Category"
+            aria-label={ui("Category")}
             className="bg-background p-2 w-full border rounded"
             value={group}
             onChange={(e) => select(e.target.value)}
@@ -176,7 +179,7 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
               "Favorites",
               ...Array.from(new Set(solvers.map((s) => s.group))),
             ].map((g) => (
-              <option key={g}>{g}</option>
+              <option key={g} value={g}>{ui(g)}</option>
             ))}
           </select>
           <div className="max-h-40 md:max-h-[60vh] overflow-auto">
@@ -193,21 +196,21 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
                 }}
               >
                 {stars.includes(s.id) ? "★ " : ""}
-                {s.title}
+                {ui(s.title)}
                 {locked(s) && <span className="ml-2 text-xs text-primary">Mate+</span>}
               </button>
             ))}
-            {!listed.length && <p>No tools match.</p>}
+            {!listed.length && <p>{ui("No tools match.")}</p>}
           </div>
         </Card>
         <div className="space-y-4 min-w-0">
           <Card className="p-5 space-y-5">
             <div className="flex justify-between items-center gap-2">
               <Calculator className="text-primary shrink-0" />
-              <h2 className="text-xl font-semibold flex-1">{tool.title}</h2>
+              <h2 className="text-xl font-semibold flex-1">{ui(tool.title)}</h2>
               <Button
                 variant="outline"
-                aria-label="Favorite"
+                aria-label={ui("Favorite")}
                 aria-pressed={pinned}
                 onClick={() => {
                   const next = pinned
@@ -220,11 +223,11 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
                 <Star className={pinned ? "fill-primary text-primary" : ""} />
               </Button>
             </div>
-            <p className="text-muted-foreground">{tool.formula}</p>
+            <p className="text-muted-foreground" dir="auto">{ui(tool.formula)}</p>
             <div className="grid gap-4 sm:grid-cols-2">
               {tool.labels.map((field, i) => (
                 <label key={field} className="space-y-1">
-                  {field}
+                  {ui(field)}
                   <Input
                     type="number"
                     step="any"
@@ -243,12 +246,11 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
               {result || error}
             </output>
             <p className="text-xs text-muted-foreground">
-              Preliminary estimates. Verify units, assumptions and manufacturer
-              data before use.
+              {ui("Preliminary estimates. Verify units, assumptions and manufacturer data before use.")}
             </p>
             <div className="flex gap-2 flex-wrap print:hidden">
               <Input
-                placeholder="Optional template name"
+                placeholder={ui("Optional template name")}
                 value={name}
                 onChange={(e) => label(e.target.value)}
               />
@@ -269,21 +271,21 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
                 }}
               >
                 <BookmarkPlus />
-                Save on device
+                {ui("Save on device")}
               </Button>
               <Button
                 variant="outline"
                 onClick={() => edit(tool.defaults.map(String))}
               >
-                Example
+                {ui("Example")}
               </Button>
               <Button
                 variant="outline"
                 disabled={!result}
-                onClick={() => copy(tool.title + " · " + result)}
+                onClick={() => copy(ui(tool.title) + " · " + result)}
               >
                 <Copy />
-                Copy result
+                {ui("Copy result")}
               </Button>
               <Button
                 variant="outline"
@@ -295,11 +297,11 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
                 }
               >
                 <Link2 />
-                Share inputs
+                {ui("Share inputs")}
               </Button>
               <Button variant="outline" onClick={() => window.print()}>
                 <Printer />
-                Print / PDF
+                {ui("Print / PDF")}
               </Button>
               <span role="status">{message}</span>
             </div>
@@ -307,17 +309,17 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
           <Card className="p-5 space-y-3 print:hidden">
             <h2 className="flex items-center gap-2 text-lg font-semibold">
               <History size={20} className="text-primary" />
-              Saved comparisons · this browser
+              {ui("Saved comparisons · this browser")}
             </h2>
             {!history.length && (
-              <p>Save a result to compare runs or reuse inputs.</p>
+              <p>{ui("Save a result to compare runs or reuse inputs.")}</p>
             )}
             {history.map((h) => {
               const s = solvers.find((t) => t.id === h.id);
               if (!s || locked(s)) return null;
               let summary;
               try {
-                summary = describe(s, h.values);
+                summary = describe(s, h.values, ui);
               } catch {
                 return null;
               }
@@ -334,8 +336,8 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
                       edit(h.values.map(String));
                     }}
                   >
-                    <strong>{h.name || s.title}</strong> ·{" "}
-                    {new Date(h.time).toLocaleString()}
+                    <strong>{h.name || ui(s.title)}</strong> ·{" "}
+                    {new Date(h.time).toLocaleString(lang)}
                     <p>{summary}</p>
                   </button>
                   <Button
@@ -346,7 +348,7 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
                       persist("history", next);
                     }}
                   >
-                    Remove
+                    {ui("Remove")}
                   </Button>
                 </div>
               );

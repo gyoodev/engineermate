@@ -794,6 +794,89 @@
                     "Provide normal baseline operating temperatures and vibration levels for more accurate anomaly detection.",
                     "Acting on early warnings prevents secondary damage to shafts, couplings, and motor windings."
                 ]
+            },
+            "analogScaling": {
+                "title": "PLC analog signal scaling",
+                "badge": "PLC Analog I/O & Transmitters",
+                "standards": [
+                    "IEC 61131-3",
+                    "NAMUR NE43",
+                    "ISA-50.1"
+                ],
+                "howItWorks": "Industrial analog input modules sample electrical transmitter signals (4-20mA, 0-10V) and digitize them into raw integer ADC counts (e.g. 0..27648 in Siemens, 0..32767 in Rockwell). This calculator establishes the linear scaling slope m and intercept c to map raw integer values to calibrated engineering units.",
+                "howToUse": [
+                    "Select your PLC hardware family (Siemens S7-1200/1500, Rockwell ControlLogix, or Custom ADC).",
+                    "Choose the transmitter electrical signal type (4-20mA current loop, 0-10V voltage).",
+                    "Define the Process Engineering Unit range (e.g. 0 to 100 bar, -50 to +150 °C).",
+                    "Use the interactive slider to simulate live sensor values, test NAMUR NE43 fault thresholds, and copy the auto-generated SCL / Structured Text logic."
+                ],
+                "formula": "Linear Equation: EU = ((Raw - RawMin) / (RawMax - RawMin)) × (EUMax - EUMin) + EUMin",
+                "tips": [
+                    "NAMUR NE43 standard defines currents below 3.6mA as wire-break faults and above 20.5mA as short-circuit/over-range faults.",
+                    "Use shielded twisted-pair cabling with single-ended ground termination to prevent 50/60 Hz noise on analog signal lines."
+                ]
+            },
+            "modbusCalculator": {
+                "title": "Modbus frame calculator",
+                "badge": "Fieldbus Communications",
+                "standards": [
+                    "Modbus-IDA v1.1b",
+                    "EIA-485 / RS-485",
+                    "IEC 61158"
+                ],
+                "howItWorks": "Modbus RTU operates over RS-485 serial networks using binary byte framing with a 16-bit Cyclic Redundancy Check (CRC-16 polynomial 0xA001, seed 0xFFFF). Modbus TCP encapsulates the application protocol inside a 7-byte MBAP header over Ethernet port 502 without serial CRC.",
+                "howToUse": [
+                    "CRC-16 & Frame Dissector: Paste raw hex message bytes to calculate checksum and generate ready-to-transmit RTU packets.",
+                    "Frame Builder: Select Function Code (01, 02, 03, 04, 05, 06, 16), Slave ID, and Register Address to build valid RTU & TCP packet strings.",
+                    "Register Addressing: Convert between 1-based PLC / SCADA tag addresses (40001, 30001, 00001) and raw 0-based wire hex offsets (0x0000).",
+                    "32-Bit Float Decoder: Combine two 16-bit holding registers into IEEE-754 Single Precision Floats across Big-Endian, Little-Endian, and Byte-Swapped formats."
+                ],
+                "formula": "CRC-16/Modbus: Poly = 0xA001 (0x8005 reversed), Init = 0xFFFF, Low Byte First (LSB then MSB)",
+                "tips": [
+                    "Modbus RTU requires 3.5 character times of silent bus idle between consecutive frames.",
+                    "RS-485 buses require 120Ω termination resistors at both physical line ends to eliminate signal reflections."
+                ]
+            },
+            "pcbTraceWidth": {
+                "title": "PCB trace width",
+                "badge": "PCB Layout Standards",
+                "standards": [
+                    "IPC-2152",
+                    "IPC-2221B",
+                    "UL 796"
+                ],
+                "howItWorks": "When electric current flows through a PCB copper trace, electrical resistance generates Joule heat (I²R). The IPC-2152 standard specifies formulas relating maximum continuous current (Amps) and permissible conductor temperature rise (ΔT °C) to minimum cross-sectional copper area.",
+                "howToUse": [
+                    "Specify the Target Continuous Current (A) that the trace must safely conduct.",
+                    "Set the Allowable Temperature Rise (ΔT): typical values are 10°C for conservative designs or 20°C for compact layouts.",
+                    "Select the Copper Thickness (oz/ft²): 1 oz (35 µm) is standard, 2 oz (70 µm) for high-power boards, 0.5 oz (17.5 µm) for dense inner layers.",
+                    "Choose Layer Placement: External traces (Top/Bottom) dissipate heat much faster into open air than insulated Internal inner-layer traces."
+                ],
+                "formula": "IPC-2221 Area: A = ( I / (k · ΔT^0.44) )^(1 / 0.725) | Width = Area / Thickness",
+                "tips": [
+                    "Internal power plane traces require approximately 2× the cross-sectional area of external traces due to FR-4 thermal insulation.",
+                    "For high-current runs (>5A), use polygon pours or stitch top and bottom traces together using arrays of parallel thermal vias."
+                ]
+            },
+            "smdDecoder": {
+                "title": "SMD code decoder",
+                "badge": "SMD Package & EIA Codes",
+                "standards": [
+                    "EIA-96",
+                    "EIA-RS-198",
+                    "IPC-SM-782"
+                ],
+                "howItWorks": "Surface-mount devices (SMD/SMT) use compact marking codes due to physical size limitations. 3-digit codes (±5%) use 2 significant digits plus a power of 10 multiplier; 4-digit codes (±1%) use 3 digits plus multiplier; EIA-96 uses a 2-digit index from the 96-value decade plus a multiplier letter (Z, Y, X, A, B, C, D, E, F).",
+                "howToUse": [
+                    "SMD Resistors: Type 3-digit (e.g. 103), 4-digit (e.g. 4702), decimal notation (e.g. 4R7, R050), or EIA-96 codes (e.g. 01C, 68X).",
+                    "SMD Capacitors: Enter 3-digit capacitor markings (e.g. 104) to calculate value in pF, nF, and µF.",
+                    "SMD Footprints: Consult the package dimension reference table to identify component wattage, working voltage, and pad geometry."
+                ],
+                "formula": "3-Digit: (D1 D2) × 10^D3 Ω | 4-Digit: (D1 D2 D3) × 10^D4 Ω | EIA-96: Base(Index) × Multiplier",
+                "tips": [
+                    "Letter 'R' represents a decimal point for fractional ohm values: e.g. R050 = 0.050 Ω (50 mΩ current sense resistor).",
+                    "0805 and 0603 are the most common package sizes for industrial embedded controls and PLC sub-boards."
+                ]
             }
         }
     }

@@ -1,5 +1,6 @@
 'use client';
 
+import { useUiText } from '@/hooks/use-translation';
 import React, { useState, useMemo } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -76,6 +77,7 @@ const SIGNAL_PRESETS: Record<string, { sigMin: number; sigMax: number; unit: str
 };
 
 export default function AnalogSignalScalingPage() {
+  const ui = useUiText();
   const { toast } = useToast();
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -110,7 +112,7 @@ export default function AnalogSignalScalingPage() {
   const copyToClipboard = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
     setCopiedKey(key);
-    toast({ title: 'Copied to Clipboard', description: 'PLC code snippet copied.' });
+    toast({ title: ui("Copied to Clipboard"), description: ui("PLC code snippet copied.") });
     setTimeout(() => setCopiedKey(null), 2000);
   };
 
@@ -200,14 +202,14 @@ export default function AnalogSignalScalingPage() {
       <PageHeader>
         <div className="flex items-center gap-2 mb-1">
           <Badge className="bg-primary/15 text-primary border-primary/30 text-xs font-semibold px-2.5 py-0.5">
-            <Cpu className="w-3.5 h-3.5 mr-1 inline" /> Industrial Automation
+            <Cpu className="w-3.5 h-3.5 mr-1 inline" /> {ui("Industrial Automation")}
           </Badge>
         </div>
         <PageHeaderTitle className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
-          <Activity className="w-7 h-7 text-primary" /> PLC Analog Signal &amp; Sensor Scaling Solver
+          <Activity className="w-7 h-7 text-primary" /> {ui("PLC Analog Signal & Sensor Scaling Solver")}
         </PageHeaderTitle>
         <PageHeaderDescription className="text-xs sm:text-sm text-muted-foreground">
-          Convert 4-20mA, 0-10V, and ADC raw counts into real engineering units (temperature, pressure, level), verify NAMUR NE43 loop limits, and generate Siemens &amp; Rockwell SCL code.
+          {ui("Convert 4-20mA, 0-10V, and ADC raw counts into real engineering units (temperature, pressure, level), verify NAMUR NE43 loop limits, and generate Siemens & Rockwell SCL code.")}
         </PageHeaderDescription>
       </PageHeader>
 
@@ -234,16 +236,16 @@ export default function AnalogSignalScalingPage() {
         <Card className="lg:col-span-5 glass-card">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-primary" /> Transmitter &amp; PLC Setup
+              <Sliders className="w-4 h-4 text-primary" /> {ui("Transmitter & PLC Setup")}
             </CardTitle>
             <CardDescription className="text-xs">
-              Select controller hardware resolution and sensor range.
+              {ui("Select controller hardware resolution and sensor range.")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {/* PLC Hardware Preset */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">PLC Hardware Module</Label>
+              <Label className="text-xs font-semibold">{ui("PLC Hardware Module")}</Label>
               <Select value={hardwareKey} onValueChange={handleHardwareChange}>
                 <SelectTrigger className="text-xs">
                   <SelectValue />
@@ -251,7 +253,7 @@ export default function AnalogSignalScalingPage() {
                 <SelectContent className="text-xs">
                   {Object.entries(HARDWARE_PRESETS).map(([key, item]) => (
                     <SelectItem key={key} value={key}>
-                      {item.name}
+                      {ui(item.name)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -261,7 +263,7 @@ export default function AnalogSignalScalingPage() {
             {/* Raw ADC Counts */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label className="text-xs">Raw ADC Min</Label>
+                <Label className="text-xs">{ui("Raw ADC Min")}</Label>
                 <Input
                   type="number"
                   value={rawMinInput}
@@ -270,7 +272,7 @@ export default function AnalogSignalScalingPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs">Raw ADC Max</Label>
+                <Label className="text-xs">{ui("Raw ADC Max")}</Label>
                 <Input
                   type="number"
                   value={rawMaxInput}
@@ -282,28 +284,28 @@ export default function AnalogSignalScalingPage() {
 
             {/* Electrical Signal Standard */}
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">Electrical Loop Signal</Label>
+              <Label className="text-xs font-semibold">{ui("Electrical Loop Signal")}</Label>
               <Select value={signalKey} onValueChange={setSignalKey}>
                 <SelectTrigger className="text-xs font-mono">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="text-xs font-mono">
-                  <SelectItem value="4-20mA">4 - 20 mA (Current Loop / 2-Wire)</SelectItem>
-                  <SelectItem value="0-20mA">0 - 20 mA (Current)</SelectItem>
-                  <SelectItem value="0-10V">0 - 10 V (Voltage)</SelectItem>
-                  <SelectItem value="-10V..+10V">-10V .. +10V (Bipolar Voltage)</SelectItem>
-                  <SelectItem value="1-5V">1 - 5 V (Voltage)</SelectItem>
-                  <SelectItem value="0-5V">0 - 5 V (Voltage)</SelectItem>
+                  <SelectItem value="4-20mA">{ui("4 - 20 mA (Current Loop / 2-Wire)")}</SelectItem>
+                  <SelectItem value="0-20mA">{ui("0 - 20 mA (Current)")}</SelectItem>
+                  <SelectItem value="0-10V">{ui("0 - 10 V (Voltage)")}</SelectItem>
+                  <SelectItem value="-10V..+10V">{ui("-10V .. +10V (Bipolar Voltage)")}</SelectItem>
+                  <SelectItem value="1-5V">{ui("1 - 5 V (Voltage)")}</SelectItem>
+                  <SelectItem value="0-5V">{ui("0 - 5 V (Voltage)")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             {/* Process Engineering Range */}
             <div className="space-y-2 pt-2 border-t">
-              <Label className="text-xs font-semibold">Process Engineering Units (EU)</Label>
+              <Label className="text-xs font-semibold">{ui("Process Engineering Units (EU)")}</Label>
               <div className="grid grid-cols-3 gap-2">
                 <div className="space-y-1">
-                  <span className="text-[10px] text-muted-foreground">Min Value</span>
+                  <span className="text-[10px] text-muted-foreground">{ui("Min Value")}</span>
                   <Input
                     type="number"
                     value={engMinInput}
@@ -312,7 +314,7 @@ export default function AnalogSignalScalingPage() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <span className="text-[10px] text-muted-foreground">Max Value</span>
+                  <span className="text-[10px] text-muted-foreground">{ui("Max Value")}</span>
                   <Input
                     type="number"
                     value={engMaxInput}
@@ -321,11 +323,11 @@ export default function AnalogSignalScalingPage() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <span className="text-[10px] text-muted-foreground">Unit Symbol</span>
+                  <span className="text-[10px] text-muted-foreground">{ui("Unit Symbol")}</span>
                   <Input
                     value={engUnit}
                     onChange={(e) => setEngUnit(e.target.value)}
-                    placeholder="e.g. bar, °C, %"
+                    placeholder={ui("e.g. bar, °C, %")}
                     className="font-mono text-xs"
                   />
                 </div>
@@ -340,21 +342,21 @@ export default function AnalogSignalScalingPage() {
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center justify-between">
                 <span className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-primary" /> Live Calibration &amp; Simulation
+                  <Zap className="w-4 h-4 text-primary" /> {ui("Live Calibration & Simulation")}
                 </span>
                 <Badge variant="outline" className="font-mono text-xs">
-                  {calculations.currentPercent}% Span
+                  {calculations.currentPercent}{ui("% Span")}
                 </Badge>
               </CardTitle>
               <CardDescription className="text-xs">
-                Drag the signal slider to test live PLC conversion and NAMUR alarm limits.
+                {ui("Drag the signal slider to test live PLC conversion and NAMUR alarm limits.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-5">
               {/* Slider */}
               <div className="space-y-2">
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-muted-foreground">Test Signal Level:</span>
+                  <span className="text-muted-foreground">{ui("Test Signal Level:")}</span>
                   <strong className="font-mono text-primary text-sm">
                     {simSignal.toFixed(2)} {signalUnit}
                   </strong>
@@ -368,24 +370,24 @@ export default function AnalogSignalScalingPage() {
                   className="py-2"
                 />
                 <div className="flex justify-between text-[10px] font-mono text-muted-foreground">
-                  <span>Min ({sigMin} {signalUnit})</span>
+                  <span>{ui("Min (")}{sigMin} {signalUnit})</span>
                   <span>50% ({(sigMin + (sigMax - sigMin) / 2).toFixed(1)} {signalUnit})</span>
-                  <span>Max ({sigMax} {signalUnit})</span>
+                  <span>{ui("Max (")}{sigMax} {signalUnit})</span>
                 </div>
               </div>
 
               {/* 3-Part Live Result Grid */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div className="p-3 rounded-xl border bg-muted/30 space-y-1">
-                  <span className="text-[10px] text-muted-foreground">Loop Current / Voltage</span>
+                  <span className="text-[10px] text-muted-foreground">{ui("Loop Current / Voltage")}</span>
                   <p className="font-mono font-bold text-base text-foreground">
                     {simSignal.toFixed(2)} {signalUnit}
                   </p>
-                  <span className="text-[10px] text-muted-foreground block">{calculations.currentPercent}% Range</span>
+                  <span className="text-[10px] text-muted-foreground block">{calculations.currentPercent}{ui("% Range")}</span>
                 </div>
 
                 <div className="p-3 rounded-xl border bg-muted/30 space-y-1">
-                  <span className="text-[10px] text-muted-foreground">Raw Integer ADC Count</span>
+                  <span className="text-[10px] text-muted-foreground">{ui("Raw Integer ADC Count")}</span>
                   <p className="font-mono font-bold text-base text-primary">
                     {calculations.currentRaw}
                   </p>
@@ -395,11 +397,11 @@ export default function AnalogSignalScalingPage() {
                 </div>
 
                 <div className="p-3 rounded-xl border bg-primary/10 border-primary/20 space-y-1">
-                  <span className="text-[10px] text-primary font-semibold">Scaled Engineering Value</span>
+                  <span className="text-[10px] text-primary font-semibold">{ui("Scaled Engineering Value")}</span>
                   <p className="font-mono font-bold text-lg text-primary">
                     {calculations.currentEng} <span className="text-xs font-normal text-foreground">{engUnit}</span>
                   </p>
-                  <span className="text-[10px] text-muted-foreground block">Real / Float32</span>
+                  <span className="text-[10px] text-muted-foreground block">{ui("Real / Float32")}</span>
                 </div>
               </div>
 
@@ -419,9 +421,9 @@ export default function AnalogSignalScalingPage() {
                     <AlertTriangle className="w-4 h-4 flex-shrink-0" />
                   )}
                   <div>
-                    <p className="font-semibold">{calculations.namurStatus}</p>
+                    <p className="font-semibold">{ui(calculations.namurStatus)}</p>
                     <p className="text-[10px] opacity-85">
-                      NAMUR NE43 loop health monitoring standard.
+                      {ui("NAMUR NE43 loop health monitoring standard.")}
                     </p>
                   </div>
                 </div>
@@ -430,16 +432,16 @@ export default function AnalogSignalScalingPage() {
               {/* Linear Equation & Resolution metrics */}
               <div className="p-3 rounded-xl border bg-muted/20 space-y-1.5 text-xs font-mono">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Linear Slope (m):</span>
+                  <span className="text-muted-foreground">{ui("Linear Slope (m):")}</span>
                   <span>{calculations.slopeM.toExponential(4)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Intercept Offset (c):</span>
+                  <span className="text-muted-foreground">{ui("Intercept Offset (c):")}</span>
                   <span>{calculations.offsetC.toFixed(4)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Resolution per ADC Count:</span>
-                  <span>{calculations.euPerCount.toFixed(5)} {engUnit}/count</span>
+                  <span className="text-muted-foreground">{ui("Resolution per ADC Count:")}</span>
+                  <span>{calculations.euPerCount.toFixed(5)} {engUnit}{ui("/count")}</span>
                 </div>
               </div>
             </CardContent>
@@ -449,14 +451,14 @@ export default function AnalogSignalScalingPage() {
           <Card className="glass-card">
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-primary" /> Auto-Generated PLC Code Blocks
+                <Code2 className="w-4 h-4 text-primary" /> {ui("Auto-Generated PLC Code Blocks")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {/* Siemens SCL */}
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center">
-                  <Badge className="bg-primary/10 text-primary text-[10px]">Siemens TIA Portal (SCL)</Badge>
+                  <Badge className="bg-primary/10 text-primary text-[10px]">{ui("Siemens TIA Portal (SCL)")}</Badge>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -464,7 +466,7 @@ export default function AnalogSignalScalingPage() {
                     className="h-6 text-xs gap-1 px-2"
                   >
                     {copiedKey === 'siemens' ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
-                    <span className="text-[10px]">Copy SCL</span>
+                    <span className="text-[10px]">{ui("Copy SCL")}</span>
                   </Button>
                 </div>
                 <pre className="font-mono text-xs bg-muted/40 p-2.5 rounded-lg overflow-x-auto text-primary">
@@ -475,7 +477,7 @@ export default function AnalogSignalScalingPage() {
               {/* Rockwell Structured Text */}
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center">
-                  <Badge className="bg-teal-500/10 text-teal-600 dark:text-teal-400 text-[10px]">Rockwell Studio 5000 (Structured Text)</Badge>
+                  <Badge className="bg-teal-500/10 text-teal-600 dark:text-teal-400 text-[10px]">{ui("Rockwell Studio 5000 (Structured Text)")}</Badge>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -483,7 +485,7 @@ export default function AnalogSignalScalingPage() {
                     className="h-6 text-xs gap-1 px-2"
                   >
                     {copiedKey === 'rockwell' ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
-                    <span className="text-[10px]">Copy ST</span>
+                    <span className="text-[10px]">{ui("Copy ST")}</span>
                   </Button>
                 </div>
                 <pre className="font-mono text-xs bg-muted/40 p-2.5 rounded-lg overflow-x-auto text-teal-600 dark:text-teal-400">

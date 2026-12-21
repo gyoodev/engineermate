@@ -30,12 +30,12 @@
     "searchPlaceholder": "搜索电气计算器、欧姆定律、电机选型...",
     "launchCalculator": "启动计算器",
     "noCalculatorsFound": "未找到相关计算器",
-    "modbusCalculator": "Modbus RTU/TCP & CRC-16 Inspector",
-    "modbusCalculatorDesc": "Compute CRC-16 checksums, build frames, map PLC registers, and decode 32-bit float words.",
-    "analogSignalScaling": "PLC Analog Signal & Sensor Scaling",
-    "analogSignalScalingDesc": "Scale 4-20mA, 0-10V, and ADC counts to engineering units, test NAMUR NE43, and generate SCL code.",
-    "pcbTraceWidth": "PCB Trace Width & Current (IPC-2152)",
-    "pcbTraceWidthDesc": "Calculate required track width, copper cross-section, resistance, voltage drop, and high-voltage clearance.",
-    "smdDecoder": "SMD Component Code & EIA-96 Decoder",
-    "smdDecoderDesc": "Decode 3/4-digit SMD resistors, EIA-96 precision markings, and 3-digit capacitor values."
+    "modbusCalculator": "机动车RTU/TCP和CRC-16检查员",
+    "modbusCalculatorDesc": "计算 CRC-16 校验和,构建帧,映射 PLC 注册,并解码 32 位浮点字.",
+    "analogSignalScaling": "PLC 类似信号和传感器缩放",
+    "analogSignalScalingDesc": "分级为4-20mA,0-10V,ADC计数为工程单位,测试NAMUR NE43,并生成SCL代码.",
+    "pcbTraceWidth": "PCB 跟踪宽度和电流( IPC-2152)",
+    "pcbTraceWidthDesc": "计算所需轨距宽度,铜横截面,阻力,电压下降,高压通关.",
+    "smdDecoder": "SMD 组件代码和 EMA-96 解码器",
+    "smdDecoderDesc": "解码为3/4位数的 SMD 阻塞器, EIA-96 精密标记, 和3位数的电容器值."
 }

@@ -2,15 +2,16 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-import { useLanguage } from "@/hooks/use-translation";
+import { useUiText } from "@/hooks/use-translation";
 
 export function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
+  const ui = useUiText();
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream>();
   const [camera, setCamera] = useState(false);
   const [manual, setManual] = useState("");
   const [message, setMessage] = useState("");
-  const bg = useLanguage().lang === "bg";
+
   const stop = () =>
     stream.current?.getTracks().forEach((track) => track.stop());
   useEffect(() => () => stop(), []);
@@ -29,12 +30,12 @@ export function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
       setCamera(true);
       setMessage("");
     } catch {
-      setMessage(bg ? "Камерата е недостъпна." : "Camera unavailable.");
+      setMessage(ui("Camera unavailable."));
     }
   }
   function submit(code: string) {
     if (!code.trim() || code.length > 256) {
-      setMessage(bg ? "Невалиден код" : "Invalid ID");
+      setMessage(ui("Invalid ID"));
       return;
     }
     stop();
@@ -61,9 +62,7 @@ export function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
       );
     } catch {
       setMessage(
-        bg
-          ? "Кодът не е разчетен. Опитайте отново."
-          : "No readable code. Try another angle.",
+        ui("No readable code. Try another angle."),
       );
     } finally {
       bitmap?.close();
@@ -81,15 +80,11 @@ export function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
       />
       <Button onClick={() => (camera ? decode() : start())}>
         {camera
-          ? bg
-            ? "Сканирай"
-            : "Scan frame"
-          : bg
-            ? "Включи камера"
-            : "Start camera"}
+          ? ui("Scan frame")
+          : ui("Start camera")}
       </Button>
       <Input
-        aria-label="Barcode photo"
+        aria-label={ui("Barcode photo")}
         type="file"
         accept="image/*"
         onChange={(e) => {
@@ -101,11 +96,11 @@ export function BarcodeScanner({ onScan }: { onScan: (id: string) => void }) {
       <div className="flex gap-2">
         <Input
           value={manual}
-          placeholder={bg ? "Въведете код" : "Enter code"}
+          placeholder={ui("Enter code")}
           onChange={(e) => setManual(e.target.value)}
         />
         <Button variant="outline" onClick={() => submit(manual)}>
-          {bg ? "Търси" : "Look up"}
+          {ui("Look up")}
         </Button>
       </div>
       <p role="status">{message}</p>

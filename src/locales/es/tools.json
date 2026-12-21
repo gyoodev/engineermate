@@ -255,11 +255,11 @@
                     "Ingrese los dos valores conocidos en los campos correspondientes.",
                     "Haga clic en Calcular para obtener el resultado en unidades de ingeniería."
                 ],
-                "formula": "V = I × R  |  P = V × I  |  P = I² × R  |  P = V² / R",
                 "tips": [
                     "Utilice unidades base del SI (Voltios, Amperios, Ohmios, Vatios).",
                     "Para cargas de CA, considere la impedancia (Z) y el factor de potencia."
-                ]
+                ],
+                "formula": "V = I × R  |  P = V × I  |  P = I² × R  |  P = V² / R"
             },
             "threePhasePower": {
                 "title": "Cómo funciona la Potencia Trifásica",
@@ -275,11 +275,11 @@
                     "Ajuste el Factor de Potencia (cos φ, típico 0.80 a 0.95 en motores).",
                     "Haga clic en Calcular para obtener Potencia Activa (kW), Aparente (kVA) y Reactiva (kVAR)."
                 ],
-                "formula": "P (kW) = (√3 × V_LL × I × cos φ) / 1000  |  S (kVA) = (√3 × V_LL × I) / 1000  |  Q (kVAR) = √(S² - P²)",
                 "tips": [
                     "Ingrese siempre voltaje entre fases (V_LL), no de fase a neutro.",
                     "Un bajo factor de potencia incrementa las pérdidas por calor (I²R)."
-                ]
+                ],
+                "formula": "P (kW) = (√3 × V_LL × I × cos φ) / 1000  |  S (kVA) = (√3 × V_LL × I) / 1000  |  Q (kVAR) = √(S² - P²)"
             },
             "cableSizing": {
                 "title": "Cómo funciona el Dimensionamiento de Cables",
@@ -296,11 +296,11 @@
                     "Especifique la caída de voltaje máxima permitida (ej. 3%).",
                     "Haga clic en Calcular para obtener el calibre de cable recomendado."
                 ],
-                "formula": "1Φ: V_drop = 2 × I × R × L  |  3Φ: V_drop = √3 × I × R × L  |  % Drop = (V_drop / V_nominal) × 100",
                 "tips": [
                     "Se recomienda una caída máxima del 3% en circuitos ramales y 5% total.",
                     "En recorridos largos aumente el calibre para evitar disparos por bajo voltaje."
-                ]
+                ],
+                "formula": "1Φ: V_drop = 2 × I × R × L  |  3Φ: V_drop = √3 × I × R × L  |  % Drop = (V_drop / V_nominal) × 100"
             },
             "motorCurrent": {
                 "title": "Cómo funciona la Corriente a Plena Carga",
@@ -317,11 +317,11 @@
                     "Ingrese el factor de potencia (cos φ, ej. 0.85).",
                     "Haga clic en Calcular para derivar la corriente nominal (A)."
                 ],
-                "formula": "1Φ: I = P_watts / (V × η × cos φ)  |  3Φ: I = P_watts / (√3 × V × η × cos φ)",
                 "tips": [
                     "La corriente de arranque (LRA) suele ser de 6 a 8 veces la corriente nominal FLA.",
                     "Ajuste las protecciones térmicas según la corriente FLA calculada."
-                ]
+                ],
+                "formula": "1Φ: I = P_watts / (V × η × cos φ)  |  3Φ: I = P_watts / (√3 × V × η × cos φ)"
             },
             "motorRpm": {
                 "title": "Cómo funcionan las RPM del Motor de CA",
@@ -336,11 +336,12 @@
                     "Ingrese el número de polos magnéticos (2, 4, 6, 8, etc.).",
                     "Haga clic en Calcular para obtener las RPM síncronas."
                 ],
-                "formula": "N_sync (RPM) = (120 × Frecuencia) / Polos  |  Velocidad del Rotor = N_sync × (1 - Deslizamiento)",
                 "tips": [
-                    "A 50 Hz: 2P=3000 RPM, 4P=1500 RPM, 6P=1000 RPM.",
-                    "Las RPM reales bajo carga son un 2–5% menores debido al deslizamiento."
-                ]
+                    "50 Hz: 2P = 3000 RPM, 4P = 1500 RPM, 6P = 1000 RPM, 8P = 750 RPM.",
+                    "60 Hz: 2P = 3600 RPM, 4P = 1800 RPM, 6P = 1200 RPM, 8P = 900 RPM.",
+                    "Las RPM reales de placa de un motor de inducción son un 2–5 % inferiores a la velocidad síncrona debido al deslizamiento del rotor."
+                ],
+                "formula": "N_sync (RPM) = (120 × Frecuencia) / Polos  |  Velocidad del Rotor = N_sync × (1 - Deslizamiento)"
             },
             "powerFactor": {
                 "title": "Cómo funciona la Corrección de Factor de Potencia",
@@ -356,15 +357,15 @@
                     "Defina el factor de potencia objetivo deseado (ej. 0.95 a 0.98).",
                     "Haga clic en Calcular para obtener la potencia requerida en kVAR."
                 ],
-                "formula": "Q_comp (kVAR) = P_kW × [tan(arccos(PF_actual)) - tan(arccos(PF_objetivo))]",
                 "tips": [
                     "Un objetivo de 0.95–0.98 es ideal; no sobrecompense por encima de 1.0.",
                     "Si hay variadores de frecuencia, instale reactancias de desintonización."
-                ]
+                ],
+                "formula": "Q_comp (kVAR) = P_kW × [tan(arccos(PF_actual)) - tan(arccos(PF_objetivo))]"
             },
             "resistorColorCode": {
                 "title": "Cómo funciona el Código de Colores de Resistencias",
-                "badge": "Bandas de Color IEC 60062",
+                "badge": "Bandas de color IEC 60062",
                 "standards": [
                     "IEC 60062",
                     "EIA-RS-279"
@@ -377,11 +378,11 @@
                     "Seleccione la tolerancia (Banda 4).",
                     "Haga clic en Calcular para ver el valor nominal (Ω, kΩ, MΩ)."
                 ],
-                "formula": "R = (Dígito₁ × 10 + Dígito₂) × 10^Multiplicador  ± Tolerancia%",
                 "tips": [
                     "Oro en el multiplicador multiplica por 0.1; Plata por 0.01.",
                     "Las resistencias de precisión cuentan con 5 bandas."
-                ]
+                ],
+                "formula": "R = (Dígito₁ × 10 + Dígito₂) × 10^Multiplicador  ± Tolerancia%"
             },
             "seriesParallel": {
                 "title": "Cómo funciona el Calculador Serie y Paralelo",
@@ -396,11 +397,11 @@
                     "Ingrese los valores separados por comas (ej. 100, 220, 470).",
                     "Haga clic en Calcular para derivar el valor equivalente total."
                 ],
-                "formula": "Resistencias: R_serie = ΣR | 1/R_paralelo = Σ(1/R)  ||  Condensadores: C_paralelo = ΣC | 1/C_serie = Σ(1/C)",
                 "tips": [
                     "Verifique que todos los valores usen la misma unidad.",
                     "La resistencia equivalente en paralelo siempre es menor que la resistencia más pequeña."
-                ]
+                ],
+                "formula": "Resistencias: R_serie = ΣR | 1/R_paralelo = Σ(1/R)  ||  Condensadores: C_paralelo = ΣC | 1/C_serie = Σ(1/C)"
             },
             "plcIo": {
                 "title": "Cómo funciona el Conversor de PLC y Bases Numéricas",
@@ -415,11 +416,11 @@
                     "Haga clic en Convertir para ver la representación en todas las bases.",
                     "Use el patrón binario para diagnóstico de tarjetas y valores Hex para registros Modbus."
                 ],
-                "formula": "Binario (Base 2) ↔ Hexadecimal (Base 16) ↔ Decimal (Base 10)",
                 "tips": [
                     "Use el prefijo '0x' para hexadecimal y '0b' para binario.",
                     "Una palabra de 16 bits abarca de 0 a 65,535 en decimal sin signo (0x0000 a 0xFFFF)."
-                ]
+                ],
+                "formula": "Binario (Base 2) ↔ Hexadecimal (Base 16) ↔ Decimal (Base 10)"
             },
             "plcTimerConverter": {
                 "title": "Cómo funciona el Conversor de Temporizadores PLC",
@@ -431,14 +432,14 @@
                 "howItWorks": "Los temporizadores de PLC calculan el retardo multiplicando el valor entero Preset por la base de tiempo configurada (Timebase: 1.0s, 0.1s, 0.01s o 0.001s).",
                 "howToUse": [
                     "Ingrese el valor entero Preset de la lógica ladder.",
-                    "Seleccione la base de tiempo (1.0s, 0.1s, 0.01s o 0.001s).",
+                    "Seleccione la base de tiempo del temporizador. (1.0 s, 0.1 s, 0.01 s, 0.001 s / 1 ms)",
                     "Haga clic en Calcular para obtener el tiempo real en segundos."
                 ],
-                "formula": "Retardo (Segundos) = Preset (Entero) × Base de Tiempo (Segundos)",
                 "tips": [
                     "Ejemplo: Preset 50 con base 0.1s produce exactamente 5.0 segundos.",
                     "Controladores modernos usan literales de tiempo como T#5s200ms."
-                ]
+                ],
+                "formula": "Retardo (Segundos) = Preset (Entero) × Base de Tiempo (Segundos)"
             },
             "unitConverter": {
                 "title": "Cómo funciona el Conversor de Unidades de Ingeniería",
@@ -454,11 +455,11 @@
                     "Seleccione unidad de origen ('De') y destino ('A').",
                     "Use el botón de intercambio (⇄) para invertir direcciones."
                 ],
-                "formula": "V_destino = (V_origen / Factor_origen) × Factor_destino  |  °F = (°C × 9/5) + 32  |  K = °C + 273.15",
                 "tips": [
                     "1 bar = 100 kPa = 14.504 psi | 1 kW = 1.341 hp | 1 m³/h = 4.403 GPM.",
                     "Verifique si se requiere presión manométrica (psig) o absoluta (psia)."
-                ]
+                ],
+                "formula": "V_destino = (V_origen / Factor_origen) × Factor_destino  |  °F = (°C × 9/5) + 32  |  K = °C + 273.15"
             },
             "bearingLife": {
                 "title": "Cómo funciona la Vida Útil L10h de Rodamientos",
@@ -475,11 +476,11 @@
                     "Ingrese la velocidad de rotación en RPM.",
                     "Haga clic en Calcular para obtener la vida nominal L10h en horas."
                 ],
-                "formula": "L₁₀ (10⁶ revs) = (C / P)^p  |  L₁₀h (horas) = (1,000,000 / (60 × RPM)) × (C / P)^p",
                 "tips": [
                     "Reducir la carga a la mitad multiplica por 8 la vida de un rodamiento de bolas (2³ = 8).",
                     "En servicio industrial continuo diseñe para L10h > 40,000–60,000 horas."
-                ]
+                ],
+                "formula": "L₁₀ (10⁶ revs) = (C / P)^p  |  L₁₀h (horas) = (1,000,000 / (60 × RPM)) × (C / P)^p"
             },
             "beltLength": {
                 "title": "Cómo funciona el Calculador de Longitud de Correa",
@@ -495,11 +496,11 @@
                     "Ingrese Distancia entre Centros de Ejes C.",
                     "Haga clic en Calcular para obtener la longitud primitiva total."
                 ],
-                "formula": "L ≈ 2·C + (π/2)·(D₁ + D₂) + (D₂ - D₁)² / (4·C)",
                 "tips": [
                     "Asegúrese de usar las mismas unidades en todas las cotas.",
                     "Utilice el diámetro primitivo de paso, no el borde exterior de la polea."
-                ]
+                ],
+                "formula": "L ≈ 2·C + (π/2)·(D₁ + D₂) + (D₂ - D₁)² / (4·C)"
             },
             "beltPulleySpeed": {
                 "title": "Cómo funciona la Relación de Poleas y Velocidad",
@@ -515,11 +516,11 @@
                     "Ingrese el diámetro primitivo de polea conducida D2.",
                     "Haga clic en Calcular para obtener la velocidad del eje conducido N2."
                 ],
-                "formula": "N₂ = (N₁ × D₁) / D₂  |  Relación de Transmisión i = D₂ / D₁  |  Par de Salida T₂ ≈ T₁ × i",
                 "tips": [
                     "Una polea conducida mayor (D2 > D1) reduce la velocidad y multiplica el par.",
                     "Mantenga la velocidad lineal por debajo de 30 m/s en poleas de fundición."
-                ]
+                ],
+                "formula": "N₂ = (N₁ × D₁) / D₂  |  Relación de Transmisión i = D₂ / D₁  |  Par de Salida T₂ ≈ T₁ × i"
             },
             "pumpFlow": {
                 "title": "Cómo funciona el Calculador de Bombas Centrífugas",
@@ -536,11 +537,11 @@
                     "Ingrese Rendimiento de la Bomba en % (típicamente 65–85%).",
                     "Haga clic en Calcular para obtener Potencia Hidráulica y Potencia del Motor (kW)."
                 ],
-                "formula": "P_hyd (kW) = (Q [m³/h] × H [m] × ρ [kg/m³] × 9.81) / 3,600,000  |  P_freno = P_hyd / (η / 100)",
                 "tips": [
                     "Añada un margen de seguridad del 15–20% al seleccionar el motor eléctrico.",
                     "Con fluidos viscosos multiplique la potencia por el peso específico."
-                ]
+                ],
+                "formula": "P_hyd (kW) = (Q [m³/h] × H [m] × ρ [kg/m³] × 9.81) / 3,600,000  |  P_freno = P_hyd / (η / 100)"
             },
             "torqueConverter": {
                 "title": "Cómo funciona el Conversor de Par y Torque",
@@ -556,11 +557,11 @@
                     "Seleccione la unidad de destino.",
                     "Use el botón de intercambio (⇄) para invertir direcciones."
                 ],
-                "formula": "1 Nm = 0.73756 lbf·ft = 0.10197 kgf·m  |  1 lbf·ft = 1.35582 Nm",
                 "tips": [
                     "Verifique la unidad de la llave dinamométrica antes de apretar bridas críticas.",
                     "El par motor se relaciona con la potencia por: Par (Nm) = (9550 × Potencia_kW) / RPM."
-                ]
+                ],
+                "formula": "1 Nm = 0.73756 lbf·ft = 0.10197 kgf·m  |  1 lbf·ft = 1.35582 Nm"
             },
             "thermalExpansion": {
                 "title": "Cómo funciona la Dilatación Térmica",
@@ -576,11 +577,11 @@
                     "Ingrese el incremento de temperatura ΔT (T_operación - T_ambiente).",
                     "Haga clic en Calcular para obtener el alargamiento total ΔL."
                 ],
-                "formula": "ΔL = α × L₀ × ΔT  |  Longitud Final = L₀ + ΔL",
                 "tips": [
                     "Las tuberías de vapor requieren liras de dilatación para no dañar las bridas de bombas.",
                     "El acero estructural se expande ~1.2 mm cada 10 metros por cada 10°C."
-                ]
+                ],
+                "formula": "ΔL = α × L₀ × ΔT  |  Longitud Final = L₀ + ΔL"
             },
             "shaftAlignment": {
                 "title": "Cómo funciona la Alineación de Ejes con Comparador",
@@ -596,11 +597,11 @@
                     "Mida cotas: C (diámetro de barrido), D (distancia a pata delantera), E (distancia entre patas).",
                     "Haga clic en Calcular (+ añadir suplementos, - retirar suplementos)."
                 ],
-                "formula": "θ = (Reloj_A - Reloj_B) / (2·C)  |  Pata Delantera = -Paralelo + (θ · D)  |  Pata Trasera = -Paralelo - (θ · (D + 2E))",
                 "tips": [
                     "Corrija la 'pata coja' (Soft Foot < 0.05 mm) antes del ajuste final.",
                     "Tolerancias: angular < 0.05 mm/100mm, paralelo < 0.05 mm a 1500/1800 RPM."
-                ]
+                ],
+                "formula": "θ = (Reloj_A - Reloj_B) / (2·C)  |  Pata Delantera = -Paralelo + (θ · D)  |  Pata Trasera = -Paralelo - (θ · (D + 2E))"
             },
             "vibrationAnalysis": {
                 "title": "Cómo funciona el Análisis de Vibraciones ISO 10816",
@@ -615,12 +616,12 @@
                     "Ingrese la frecuencia dominante (Hz) y la velocidad RMS (mm/s).",
                     "Haga clic en Analizar para evaluar la zona de severidad ISO y acciones recomendadas."
                 ],
-                "formula": "v_RMS = √[ (1/T) ∫ v(t)² dt ]  |  Zonas: A (Excelente) < B (Aceptable) < C (Alerta) < D (Crítico)",
                 "tips": [
                     "Vibración a 1× RPM indica desequilibrio dinámico.",
                     "Vibración a 2× RPM indica desalineación de acoplamiento.",
                     "Vibraciones > 7.1 mm/s RMS en motores requieren parada e inspección inmediata."
-                ]
+                ],
+                "formula": "v_RMS = √[ (1/T) ∫ v(t)² dt ]  |  Zonas: A (Excelente) < B (Aceptable) < C (Alerta) < D (Crítico)"
             },
             "hydraulicSimulator": {
                 "title": "Cómo funciona el Simulador Hidráulico Darcy-Weisbach",
@@ -638,11 +639,11 @@
                     "Indique número de codos y válvulas para las pérdidas secundarias.",
                     "Examine velocidad, régimen de flujo, caída de presión (bar) y potencia hidráulica (kW)."
                 ],
-                "formula": "Re = (v × D) / ν  |  ΔP = [f × (L / D) + ΣK] × (ρ·v² / 2)  |  P_hyd (kW) = (Q × ΔP) / 1000",
                 "tips": [
                     "Velocidad recomendada en líneas de presión: 2.0 a 4.5 m/s; aspiración: 0.5 a 1.2 m/s.",
                     "Velocidades > 5 m/s causan turbulencia, calentamiento del aceite y cavitación."
-                ]
+                ],
+                "formula": "Re = (v × D) / ν  |  ΔP = [f × (L / D) + ΣK] × (ρ·v² / 2)  |  P_hyd (kW) = (Q × ΔP) / 1000"
             },
             "aiCopilot": {
                 "title": "Cómo funciona el Copiloto de Diagnóstico por IA",
@@ -658,11 +659,11 @@
                     "Seleccione nivel de vibraciones y patrón acústico.",
                     "Haga clic en Ejecutar Diagnóstico para generar ranking de riesgos y procedimientos SOP."
                 ],
-                "formula": "Índice de Riesgo = f(Temperatura, Vibración, Acústica, Desgaste) | Arrhenius: ΔT=+10°C → 50% vida aislamiento",
                 "tips": [
                     "En motores, superar la temperatura admisible en 10°C reduce a la mitad la vida útil del devanado.",
                     "Utilice el botón de exportación/impresión para órdenes de trabajo."
-                ]
+                ],
+                "formula": "Índice de Riesgo = f(Temperatura, Vibración, Acústica, Desgaste) | Arrhenius: ΔT=+10°C → 50% vida aislamiento"
             },
             "partRecognizer": {
                 "title": "Cómo funciona el Reconocimiento de Piezas por IA",
@@ -677,11 +678,11 @@
                     "Opcional: Indique detalles de contexto (máquina de origen, tamaño aproximado).",
                     "Haga clic en Reconocer Componente para obtener especificaciones y reemplazos sugeridos."
                 ],
-                "formula": "Extracción de Rasgos Visuales → Vectores Neuronales → Búsqueda en Catálogos OEM",
                 "tips": [
                     "Enfoque con claridad marcas del fabricante y códigos estampados.",
                     "Coloque una regla o moneda junto a la pieza como referencia de escala."
-                ]
+                ],
+                "formula": "Extracción de Rasgos Visuales → Vectores Neuronales → Búsqueda en Catálogos OEM"
             },
             "barcodeScanner": {
                 "title": "Cómo funciona el Escáner de Códigos y QR",
@@ -698,11 +699,11 @@
                     "Con subida: elija una fotografía de la galería.",
                     "Consulte los datos técnicos y fabricante de la pieza identificada."
                 ],
-                "formula": "Filtro Óptico por Umbral → Decodificación de Transiciones → Lectura de Identificador",
                 "tips": [
                     "Incline la cámara 10–20° para evitar reflejos sobre placas metálicas.",
                     "Limpie polvo o grasa sobre la etiqueta para una lectura instantánea."
-                ]
+                ],
+                "formula": "Filtro Óptico por Umbral → Decodificación de Transiciones → Lectura de Identificador"
             },
             "reliabilityMtbfMttr": {
                 "title": "Cómo funciona la Suite de Confiabilidad RAMS (MTBF / MTTR)",
@@ -720,11 +721,11 @@
                     "Curva de Supervivencia: ajuste el tiempo de misión (t) para evaluar R(t) y vida B10.",
                     "Disponibilidad y Pérdidas: evalúe los 'Nueves de Disponibilidad' y el ROI financiero."
                 ],
-                "formula": "MTBF = (T_total - T_parada) / N  |  MTTR = T_parada / N  |  λ = 1 / MTBF  |  Ao = MTBF / (MTBF + MTTR)  |  R(t) = e^(-λt)",
                 "tips": [
                     "La disponibilidad operacional (Ao) refleja la logística real de mantenimiento.",
                     "Reducir un 30% el MTTR mediante kits de repuestos suele ofrecer el ROI más rápido."
-                ]
+                ],
+                "formula": "MTBF = (T_total - T_parada) / N  |  MTTR = T_parada / N  |  λ = 1 / MTBF  |  Ao = MTBF / (MTBF + MTTR)  |  R(t) = e^(-λt)"
             },
             "predictiveMaintenance": {
                 "title": "Cómo funciona el Mantenimiento Predictivo con IA",
@@ -739,61 +740,144 @@
                     "Opción B (Consulta de Modos de Fallo): Ingrese tipo de componente y horas de servicio.",
                     "Consulte clasificaciones de riesgo y programe intervenciones de servicio."
                 ],
-                "formula": "Matriz de Telemetría → Detección de Anomalías Temporales → Vida Útil Remanente (RUL)",
                 "tips": [
                     "Incluya valores de referencia de operación normal para mejorar la precisión.",
                     "Intervenir ante una alerta temprana evita daños mecánicos secundarios."
-                ]
+                ],
+                "formula": "Matriz de Telemetría → Detección de Anomalías Temporales → Vida Útil Remanente (RUL)"
+            },
+            "analogScaling": {
+                "title": "Escalada de señal analógica PLC",
+                "badge": "PLC Analog I/O y Transmisores",
+                "standards": [
+                    "IEC 61131-3",
+                    "NAMUR NE43",
+                    "ISA-50.1"
+                ],
+                "howItWorks": "Módulos de entrada analógicos industriales muestra señales de transmisor eléctrico (4-20mA, 0-10V) y digitalígene en números de integer brutos ADC (por ejemplo 0..27648 en Siemens, 0..32767 en Rockwell). Esta calculadora establece la pendiente de escala lineal m e intercepta c para mapear valores de entero bruto a unidades de ingeniería calibradas.",
+                "howToUse": [
+                    "Seleccione su familia de hardware PLC (Siemens S7-1200/1500, Rockwell ControlLogix o ADC personalizada).",
+                    "Elija el tipo de señal eléctrica transmisor (4-20mA corriente de bucle, 0-10V tensión).",
+                    "Defina el rango de Unidad de Ingeniería de Procesos (por ejemplo 0 a 100 bar, -50 a +150 °C).",
+                    "Utilice el deslizador interactivo para simular valores de sensores en vivo, probar los umbrales de falla NAMUR NE43 y copiar la lógica de texto estructural y autogenerada."
+                ],
+                "tips": [
+                    "NAMUR NE43 estándar define las corrientes inferiores a 3.6mA como fallas de ruptura de alambre y por encima de 20.5mA como faltas de cortocircuito/sobre-range.",
+                    "Use cableado de cableado con cableado retorcido blindado con terminación de tierra de solo soporte para evitar ruido de 50/60 Hz en líneas de señal analógicas."
+                ],
+                "formula": "Linear Equation: EU = ((Raw - RawMin) / (RawMax - RawMin)) × (EUMax - EUMin) + EUMin"
+            },
+            "modbusCalculator": {
+                "title": "Calculadora de marcos Modbus",
+                "badge": "Comunicaciones de bus de campo",
+                "standards": [
+                    "Modbus-IDA v1.1b",
+                    "EIA-485 / RS-485",
+                    "IEC 61158"
+                ],
+                "howItWorks": "Modbus RTU emplea CRC-16 en redes serie RS-485. Modbus TCP utiliza una cabecera MBAP de 7 bytes y el puerto 502 sin CRC serie. CRC-16/Modbus: 0xA001, Init 0xFFFF.",
+                "howToUse": [
+                    "CRC-16 y Frame Dissector: Paste los bytes de mensajes de hex crudos para calcular la suma de comprobación y generar paquetes RTU listos para transmiser.",
+                    "Frame Builder: Select Function Code (01, 02, 03, 04, 05, 06, 16), Slave ID, y Register Address to build valid RTU & TCP packet strings.",
+                    "Dirección de registro: Convertir entre direcciones de etiquetas PLC / SCADA (40001, 30001, 00001) y offsets de hex de alambre de 0 basado en bruto (0x0000).",
+                    "Decodificador de Float 32-Bit: Combine dos registros de retención de 16 bits en formatos IEEE-754 Flotas de precisión únicas a través de formatos Big-Endian, Little-Endiano y Byte-Swapped."
+                ],
+                "tips": [
+                    "Modbus RTU requiere 3,5 tiempos de carácter de autobús silencioso que se descompone entre marcos consecutivos.",
+                    "Los autobuses RS-485 requieren resistencias a la terminación de 120Ω en ambos extremos de la línea física para eliminar las reflexiones de señal."
+                ],
+                "formula": "CRC-16/Modbus: Poly = 0xA001 (0x8005 reversed), Init = 0xFFFF, Low Byte First (LSB then MSB)"
+            },
+            "pcbTraceWidth": {
+                "title": "Ancho de traza PCB",
+                "badge": "PCB Normas de diseño",
+                "standards": [
+                    "IPC-2152",
+                    "IPC-2221B",
+                    "UL 796"
+                ],
+                "howItWorks": "Cuando la corriente eléctrica fluye a través de un rastro de cobre PCB, la resistencia eléctrica genera calor Joule (I2R). El estándar IPC-2152 especifica fórmulas relativas a la máxima corriente continua (Amps) y el aumento de temperatura de conductor permisible (ΔT °C) al mínimo área de cobre transversal.",
+                "howToUse": [
+                    "Especifique la Corriente Continuosa de Meta (A) que el trazo debe conducir de forma segura.",
+                    "Establece el Rise de Temperatura Permitible (ΔT): los valores típicos son de 10°C para diseños conservadores o de 20°C para planos compactos.",
+                    "Seleccione la espesor de cobre (oz/ft2): 1 oz (35 μm) es estándar, 2 oz (70 μm), para tableros de alta potencia, 0,5 oz (17,5 μm).",
+                    "Elija Colocación de capas: Los rastros externos (Top/Bottom) disipan el calor mucho más rápido en el aire abierto que los rastros de capa interna aislados."
+                ],
+                "tips": [
+                    "Los trazos de plano de potencia interna requieren aproximadamente 2× el área transversal de trazas externas debido a la aislante térmica FR-4.",
+                    "Para carreras de alta corriente (conej. 5A), utilice bifurcaciones de poligon o puntadas de arriba y de abajo junto con arrays de vias térmicas paralelas."
+                ],
+                "formula": "IPC-2221 Area: A = ( I / (k · ΔT^0.44) )^(1 / 0.725) | Width = Area / Thickness"
+            },
+            "smdDecoder": {
+                "title": "Decodificador de código SMD",
+                "badge": "Paquete SMD y Códigos EIA",
+                "standards": [
+                    "EIA-96",
+                    "EIA-RS-198",
+                    "IPC-SM-782"
+                ],
+                "howItWorks": "Los dispositivos de montaje superficial (SMD/SMT) utilizan códigos de marcado compactos debido a limitaciones de tamaño físico. Los códigos de 3 dígitos (±5%) usan 2 dígitos significativos más una potencia de 10 multiplicadores; códigos de 4 dígitos (1 %) usan 3 dígito más multiplicador; EIA-96 utiliza un índice de 2 dígtas desde la década de 96 valores más una letra de multiplicador (Z, Y, Y).",
+                "howToUse": [
+                    "Resisdores de DMO: Tipo 3-digit (p.ej. 103), 4-digito (p. ej. 4702), notación decimal (p.e. 4R7, R050), o códigos EIA-96 (p.: 01C, 68X).",
+                    "Capacitadores SMD: Introdúzca una marca de condensador de 3 dígitos (por ejemplo, 104) para calcular el valor en pF, nF y μF.",
+                    "Piezas de SMD: Consultar la tabla de referencia de dimensión de paquete para identificar el campo de componente, el voltaje de trabajo y la geometría de pad."
+                ],
+                "tips": [
+                    "La letra'R' representa un punto decimal para valores fraccionados de ohm: por ejemplo R050 = 0.050 Ω (50 mΩ resistor de sentido corriente).",
+                    "0805 y 0603 son los tamaños de paquete más comunes para los controles industriales embebidos y sub-boards PLC."
+                ],
+                "formula": "3-Digit: (D1 D2) × 10^D3 Ω | 4-Digit: (D1 D2 D3) × 10^D4 Ω | EIA-96: Base(Index) × Multiplier"
             }
         }
     },
     "reliabilityMtbfMttr": {
-        "title": "Industrial Reliability & RAMS Suite",
-        "subtitle": "MTBF, MTTR, MTTF, Malfunction Rate (λ) & Operational Availability",
-        "description": "Certified reliability calculations adhering to ISO 14224, IEEE 493 (Gold Book), and MIL-HDBK-217.",
+        "title": "Confiabilidad industrial y RAMS Suite",
+        "subtitle": "MTBF, MTTR, MTTF, Malfunction Rate (λ) y Operational Availability",
+        "description": "Cálculos de fiabilidad certificados que se adhieren a ISO 14224, IEEE 493 (Libro de Oro), y MIL-HDBK-217.",
         "tabs": {
-            "aggregate": "Aggregate Estimator",
-            "incidentLog": "Incident Log & Stats",
-            "missionCurve": "Reliability Curve R(t)",
-            "availability": "Availability & Cost Impact"
+            "aggregate": "Estimador Aggregate",
+            "incidentLog": "Registro de incidentes",
+            "missionCurve": "Curva de confiabilidad R(t)",
+            "availability": "Disponibilidad y Cost Impact"
         },
         "inputs": {
-            "totalOperatingTime": "Total Operating Time (T_op / T_total)",
-            "totalDowntime": "Total Repair Downtime (T_down)",
-            "failureCount": "Failure Count (N_failures)",
-            "timeUnit": "Operating Time Base",
-            "hourlyCost": "Hourly Downtime Cost Rate ($/hr)",
-            "repairCost": "Average Repair Labor & Parts Cost ($/incident)",
-            "missionTime": "Target Continuous Mission Duration (t)",
-            "presetLabel": "Load Industrial Benchmark Preset"
+            "totalOperatingTime": "Tiempo total de funcionamiento (T_op / T_total)",
+            "totalDowntime": "Reparación total de tiempo de inactividad (T_down)",
+            "failureCount": "Conde de fracaso (N_failures)",
+            "timeUnit": "Base de tiempo de funcionamiento",
+            "hourlyCost": "Tasa de gastos por horas de descanso ($/hr)",
+            "repairCost": "Costo medio de reparación de piezas de trabajo ($/incidente)",
+            "missionTime": "Objetivo de la Misión Permanente Duración t) (t)",
+            "presetLabel": "Carga de la Presta de Benchmark Industrial"
         },
         "metrics": {
-            "mtbf": "Mean Time Between Failures (MTBF)",
-            "mttr": "Mean Time To Repair (MTTR)",
-            "mttf": "Mean Time To Failure (MTTF)",
-            "failureRate": "Malfunction / Failure Rate (λ)",
-            "availability": "Operational Availability (Ao)",
-            "unavailability": "System Unavailability (Q)",
-            "reliabilityR": "Mission Survival Probability R(t)",
-            "unreliabilityF": "Failure Probability F(t)",
-            "annualCost": "Annualized Downtime Financial Impact",
-            "fit": "Failures in Time (FIT / 10⁹ hrs)",
-            "afr": "Annualized Failure Rate (AFR %)"
+            "mtbf": "Tiempo medio entre fracasos (MTBF)",
+            "mttr": "Tiempo medio de reparación (MTTR)",
+            "mttf": "Es un tiempo para fracasar (MTTF)",
+            "failureRate": "Mal funcionamiento / tasa de fracaso (λ)",
+            "availability": "Disponibilidad operacional (Ao)",
+            "unavailability": "Indisponibilidad de sistema (Q)",
+            "reliabilityR": "Misión de supervivencia Probabilidad R(t)",
+            "unreliabilityF": "Probabilidad de fracaso F(t)",
+            "annualCost": "Impacto financiero anualizado en tiempo de inactividad",
+            "fit": "Fallos en el tiempo (FIT / 109 hrs)",
+            "afr": "Tasa anual de fracaso (AFR %)"
         },
         "presets": {
-            "pump": "Continuous Centrifugal Pump",
-            "cnc": "CNC High-Speed Spindle Drive",
-            "packaging": "Automated Packaging Line",
-            "chiller": "Industrial Screw Chiller Package",
-            "robot": "6-Axis Robotic Welding Cell",
-            "vfd": "Inverter-Duty VFD & Motor System"
+            "pump": "Bomba centrífuga continua",
+            "cnc": "CNC de alta velocidad de la rueda de giro",
+            "packaging": "Línea de embalaje automática",
+            "chiller": "Paquete de Chiller de tornillo industrial",
+            "robot": "Célula de soldadura robótica de 6 ejes",
+            "vfd": "Sistema de motor de VFD inverter-Duty"
         },
         "units": {
-            "hours": "Hours",
-            "days": "Days",
-            "shifts": "8h Shifts",
-            "cycles": "Cycles"
+            "hours": "Horas",
+            "days": "Días",
+            "shifts": "8h Cambios",
+            "cycles": "Ciclos"
         },
-        "isoCompliance": "ISO 14224 & IEEE 493 RAMS Standard Compliance"
+        "isoCompliance": "Cumplimiento de las normas ISO 14224 e IEEE 493 (RAMS)"
     }
 }

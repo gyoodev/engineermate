@@ -7,7 +7,7 @@ import * as z from 'zod';
 import { useUser, useFirestore } from '@/firebase';
 import { doc, updateDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -109,6 +109,7 @@ const profileSchema = z.object({
 });
 
 export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: any, onOpenChange: (open: boolean) => void }) {
+  const ui = useUiText();
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -199,10 +200,10 @@ export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: 
             name="bio"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Professional Bio / Summary</FormLabel>
+                <FormLabel>{ui("Professional Bio / Summary")}</FormLabel>
                 <FormControl>
                   <Textarea
-                    placeholder="Briefly describe your plant, engineering focus, and background..."
+                    placeholder={ui("Briefly describe your plant, engineering focus, and background...")}
                     rows={2}
                     className="text-xs resize-none"
                     {...field}
@@ -237,7 +238,7 @@ export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: 
                       <SelectTrigger className="h-8 text-xs"><SelectValue placeholder={t('jobTypePlaceholder')} /></SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {jobTypes.map(job => <SelectItem key={job} value={job}>{job}</SelectItem>)}
+                      {jobTypes.map(job => <SelectItem key={job} value={job}>{t(`jobTypes.${job.replace(/ /g, '').replace('&','And')}`) || job}</SelectItem>)}
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -258,7 +259,7 @@ export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: 
                       <SelectTrigger className="h-8 text-xs"><SelectValue placeholder={t('areaOfExpertisePlaceholder')} /></SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {areasOfExpertise.map(area => <SelectItem key={area} value={area}>{area}</SelectItem>)}
+                      {areasOfExpertise.map(area => <SelectItem key={area} value={area}>{t(`areas.${area.replace(/ /g, '').replace('&','And')}`) || area}</SelectItem>)}
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -293,7 +294,7 @@ export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: 
                         role="combobox"
                         className={cn("w-full justify-between h-8 text-xs", !field.value && "text-muted-foreground")}
                       >
-                        {field.value ? countries.find(c => c.value === field.value)?.label : (t('countryPlaceholder') || "Select country")}
+                        {field.value ? ui(countries.find(c => c.value === field.value)?.label || '') : (t('countryPlaceholder') || "Select country")}
                         <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                       </Button>
                     </FormControl>
@@ -306,12 +307,12 @@ export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: 
                         <CommandGroup>
                           {countries.map(c => (
                             <CommandItem
-                              value={c.label}
+                              value={ui(c.label)}
                               key={c.value}
                               onSelect={() => form.setValue("country", c.value)}
                             >
                               <Check className={cn("mr-2 h-4 w-4", c.value === field.value ? "opacity-100" : "opacity-0")} />
-                              {c.label}
+                              {ui(c.label)}
                             </CommandItem>
                           ))}
                         </CommandGroup>
@@ -328,10 +329,10 @@ export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: 
           <div className="space-y-2 pt-2 border-t">
             <div className="flex items-center gap-1.5 font-semibold text-xs text-foreground">
               <Award className="w-4 h-4 text-primary" />
-              <span>Industry Specializations &amp; Credentials</span>
+              <span>{ui("Industry Specializations & Credentials")}</span>
             </div>
             <p className="text-[11px] text-muted-foreground">
-              Select verified certifications to display on your public forum author chip and profile.
+              {ui("Select verified certifications to display on your public forum author chip and profile.")}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
@@ -361,7 +362,7 @@ export function EditProfileDialog({ userProfile, onOpenChange }: { userProfile: 
                           {badge.category}
                         </Badge>
                       </div>
-                      <div className="text-[10px] line-clamp-1">{badge.name}</div>
+                      <div className="text-[10px] line-clamp-1">{ui(badge.name)}</div>
                     </div>
                   </div>
                 );

@@ -3,8 +3,8 @@
     "logout": "ログアウト",
     "login": "ログイン",
     "register": "新規登録",
-    "allRightsReserved": "All rights reserved.",
-    "developedBy": "Developed by GKDEV",
+    "allRightsReserved": "すべての著作権を留保します。",
+    "developedBy": "GKDEV によって開発されました",
     "faq": "よくある質問 (FAQ)",
     "privacyPolicy": "プライバシーポリシー",
     "termsOfUse": "利用規約",
@@ -45,7 +45,7 @@
         "mobileNav": "モバイルメニュー",
         "platformSubtitle": "産業エンジニアリング統合プラットフォーム",
         "selectLanguage": "言語を選択",
-        "reliabilitySolver": "Reliability & MTBF/MTTR"
+        "reliabilitySolver": "信頼性と MTBF/MTTR"
     },
     "logoutToast": {
         "title": "ログアウトしました",
@@ -108,6 +108,6 @@
         "successDesc": "エンジニアチームより追ってご連絡いたします。",
         "errorTitle": "送信に失敗しました"
     },
-    "footerSupport": "Support",
-    "backToTop": "Back to top"
+    "footerSupport": "サポート",
+    "backToTop": "先頭に戻る"
 }

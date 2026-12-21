@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Cable, ChevronsRight, AlertTriangle } from 'lucide-react';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToolAvailability } from '@/components/tool-availability';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
@@ -29,6 +29,7 @@ const formSchema = z.object({
 });
 
 export default function CableSizingPage() {
+  const ui = useUiText();
   const { enabled } = useToolAvailability();
   const { t } = useTranslation('tools');
   const [result, setResult] = useState<ReturnType<typeof selectAWG>>();
@@ -145,7 +146,7 @@ export default function CableSizingPage() {
                         <Select onValueChange={v=>{field.onChange(v);setResult(undefined)}} defaultValue={field.value}>
                         <FormControl>
                             <SelectTrigger>
-                            <SelectValue placeholder="Select phase" />
+                            <SelectValue placeholder={ui("Select phase")} />
                             </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -159,8 +160,8 @@ export default function CableSizingPage() {
                 </CardContent>
                 <CardFooter className="flex-col items-start gap-4">
                 <Button type="submit">{t('calculate')}</Button>
-                {enabled('/workbench#metric') && <a className="underline" href="/workbench#metric">Metric Cu/Al • mm²</a>}
-                {result===null && <p role="alert">No listed size meets the drop limit.</p>}
+                {enabled('/workbench#metric') && <a className="underline" href="/workbench#metric">{ui("Metric Cu/Al • mm²")}</a>}
+                {result===null && <p role="alert">{ui("No listed size meets the drop limit.")}</p>}
                 {result && (
                     <Card className="w-full bg-muted/50">
                     <CardHeader>

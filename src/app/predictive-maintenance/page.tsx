@@ -13,10 +13,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useUser } from '@/firebase';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { ToolHelpBanner } from '@/components/tool-help-banner';
 
 export default function PredictiveMaintenancePage() {
+  const ui = useUiText();
   const [predictionLoading, setPredictionLoading] = useState(false);
   const [predictionResult, setPredictionResult] = useState<PredictFailuresFromDataOutput | null>(null);
   const [predictionError, setPredictionError] = useState<string | null>(null);
@@ -41,7 +42,7 @@ export default function PredictiveMaintenancePage() {
       const response = await predictFailuresFromData({ equipmentData }, await user?.getIdToken());
       setPredictionResult(response);
     } catch (e: any) {
-      setPredictionError(e.message || 'An unknown error occurred.');
+      setPredictionError(e.message || ui("An unknown error occurred."));
     } finally {
       setPredictionLoading(false);
     }
@@ -61,7 +62,7 @@ export default function PredictiveMaintenancePage() {
       const response = await suggestFailureModes({ componentType, runtimeHours }, await user?.getIdToken());
       setSuggestionResult(response);
     } catch (e: any) {
-      setSuggestionError(e.message || 'An unknown error occurred.');
+      setSuggestionError(e.message || ui("An unknown error occurred."));
     } finally {
       setSuggestionLoading(false);
     }
@@ -97,8 +98,8 @@ export default function PredictiveMaintenancePage() {
       <div className="grid lg:grid-cols-2 gap-8">
         <Card>
           <CardHeader>
-            <CardTitle>Failure Prediction from Data</CardTitle>
-            <CardDescription>Paste your equipment runtime data (e.g., in CSV format) to identify likely failure candidates.</CardDescription>
+            <CardTitle>{ui("Failure Prediction from Data")}</CardTitle>
+            <CardDescription>{ui("Paste your equipment runtime data (e.g., in CSV format) to identify likely failure candidates.")}</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handlePredictSubmit}>
@@ -109,12 +110,12 @@ export default function PredictiveMaintenancePage() {
                 required
               />
               <Button type="submit" disabled={predictionLoading} className="mt-4 w-full">
-                {predictionLoading ? <Loader2 className="animate-spin" /> : 'Analyze Data'}
+                {predictionLoading ? <Loader2 className="animate-spin" /> : ui("Analyze Data")}
               </Button>
             </form>
             {predictionResult && (
               <div className="mt-6">
-                <h3 className="font-semibold text-lg mb-2">Analysis Result</h3>
+                <h3 className="font-semibold text-lg mb-2">{ui("Analysis Result")}</h3>
                 <Card className="bg-muted/50">
                   <CardContent className="p-4 whitespace-pre-wrap font-code text-sm">
                     {predictionResult.likelyFailureCandidates}
@@ -133,26 +134,26 @@ export default function PredictiveMaintenancePage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Suggest Failure Modes</CardTitle>
-            <CardDescription>Get a list of likely failure modes for a specific component type.</CardDescription>
+            <CardTitle>{ui("Suggest Failure Modes")}</CardTitle>
+            <CardDescription>{ui("Get a list of likely failure modes for a specific component type.")}</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSuggestSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="componentType">Component Type</Label>
-                <Input id="componentType" name="componentType" placeholder="e.g., motor, pump, bearing" required />
+                <Label htmlFor="componentType">{ui("Component Type")}</Label>
+                <Input id="componentType" name="componentType" placeholder={ui("e.g., motor, pump, bearing")} required />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="runtimeHours">Average Runtime (Hours)</Label>
+                <Label htmlFor="runtimeHours">{ui("Average Runtime (Hours)")}</Label>
                 <Input id="runtimeHours" name="runtimeHours" type="number" placeholder="e.g., 8000" />
               </div>
               <Button type="submit" disabled={suggestionLoading} className="w-full">
-                {suggestionLoading ? <Loader2 className="animate-spin" /> : 'Suggest Modes'}
+                {suggestionLoading ? <Loader2 className="animate-spin" /> : ui("Suggest Modes")}
               </Button>
             </form>
             {suggestionResult && (
               <div className="mt-6">
-                <h3 className="font-semibold text-lg mb-2">Suggested Modes</h3>
+                <h3 className="font-semibold text-lg mb-2">{ui("Suggested Modes")}</h3>
                 <Card className="bg-muted/50">
                   <CardContent className="p-4">
                     <ul className="space-y-2">

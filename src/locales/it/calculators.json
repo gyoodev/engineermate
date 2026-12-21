@@ -30,12 +30,12 @@
     "searchPlaceholder": "Cerca calcolatori elettrici, legge di Ohm, motori...",
     "launchCalculator": "Avvia Calcolatore",
     "noCalculatorsFound": "Nessun calcolatore trovato",
-    "modbusCalculator": "Modbus RTU/TCP & CRC-16 Inspector",
-    "modbusCalculatorDesc": "Compute CRC-16 checksums, build frames, map PLC registers, and decode 32-bit float words.",
-    "analogSignalScaling": "PLC Analog Signal & Sensor Scaling",
-    "analogSignalScalingDesc": "Scale 4-20mA, 0-10V, and ADC counts to engineering units, test NAMUR NE43, and generate SCL code.",
-    "pcbTraceWidth": "PCB Trace Width & Current (IPC-2152)",
-    "pcbTraceWidthDesc": "Calculate required track width, copper cross-section, resistance, voltage drop, and high-voltage clearance.",
-    "smdDecoder": "SMD Component Code & EIA-96 Decoder",
-    "smdDecoderDesc": "Decode 3/4-digit SMD resistors, EIA-96 precision markings, and 3-digit capacitor values."
+    "modbusCalculator": "Ispettore Modbus RTU/TCP e CRC-16",
+    "modbusCalculatorDesc": "Calcola checksum CRC-16, costruisci frame, mappa registri PLC e decodifica parole float a 32 bit.",
+    "analogSignalScaling": "Segnale analogico PLC e scalatura del sensore",
+    "analogSignalScalingDesc": "Scala i conteggi 4-20 mA, 0-10 V e ADC in unità ingegneristiche, testa NAMUR NE43 e genera codice SCL.",
+    "pcbTraceWidth": "Larghezza e corrente della traccia PCB (IPC-2152)",
+    "pcbTraceWidthDesc": "Calcola la larghezza del binario richiesta, la sezione trasversale del rame, la resistenza, la caduta di tensione e la distanza dall'alta tensione.",
+    "smdDecoder": "Codice componente SMD e decodificatore EIA-96",
+    "smdDecoderDesc": "Decodifica resistori SMD a 3/4 cifre, contrassegni di precisione EIA-96 e valori dei condensatori a 3 cifre."
 }

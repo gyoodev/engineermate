@@ -109,20 +109,22 @@
         "status": "Estado",
         "date": "Data"
     },
-    "createAccount": "Create account",
-    "achievementsTitle": "Community badges and achievements",
-    "achievementsDesc": "Automatically awarded for technical contributions.",
-    "fullName": "Full name",
-    "workplacePlaceholder": "Enter your workplace",
-    "jobTypePlaceholder": "Enter your job title",
-    "areaOfExpertisePlaceholder": "Enter your expertise",
-    "countryPlaceholder": "Select your country",
-    "countrySearchPlaceholder": "Search countries",
-    "countryNoResult": "No country found",
+    "createAccount": "Criar conta",
+    "achievementsTitle": "Selos e conquistas da comunidade",
+    "achievementsDesc": "Concedido automaticamente por contribuições técnicas.",
+    "fullName": "Nome completo",
+    "workplacePlaceholder": "Introduza o seu local de trabalho",
+    "jobTypePlaceholder": "Insira o seu cargo",
+    "areaOfExpertisePlaceholder": "Insira a sua experiência",
+    "countryPlaceholder": "Selecione o seu país",
+    "countrySearchPlaceholder": "Pesquisar países",
+    "countryNoResult": "Nenhum país encontrado",
     "uploads": {
-        "title": "Uploaded files",
-        "description": "Files uploaded by this account. New attachments are hosted on MEGA.",
-        "open": "Preview / Download",
-        "empty": "No files uploaded yet."
-    }
+        "title": "Ficheiros enviados",
+        "description": "Ficheiros enviados por esta conta. Os novos anexos são alojados no MEGA.",
+        "open": "Pré-visualização / Download",
+        "empty": "Ainda nenhum ficheiro enviado."
+    },
+    "moderator": "Moderador",
+    "admin": "Administrador"
 }

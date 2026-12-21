@@ -26,7 +26,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { format } from 'date-fns';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -38,6 +38,7 @@ const addSubSchema = z.object({
 });
 
 function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
+  const ui = useUiText();
   const [loading, setLoading] = useState(false);
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -82,7 +83,7 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
       toast({
         variant: 'destructive',
         title: t('subscriptions.toast.errorTitle') || 'Error',
-        description: error.message || 'Failed to update subscription.',
+        description: error.message || ui("Failed to update subscription."),
       });
     } finally {
       setLoading(false);
@@ -97,9 +98,9 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
           name="userId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>User UID in Firestore</FormLabel>
+              <FormLabel>{ui("User UID in Firestore")}</FormLabel>
               <FormControl>
-                <Input placeholder="e.g., 4n7T8q... or paste user UID" {...field} />
+                <Input placeholder={ui("e.g., 4n7T8q... or paste user UID")} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -110,7 +111,7 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
           name="duration"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Duration (Months)</FormLabel>
+              <FormLabel>{ui("Duration (Months)")}</FormLabel>
               <FormControl>
                 <Input type="number" min="1" max="36" {...field} />
               </FormControl>
@@ -119,7 +120,7 @@ function NewSubscriptionForm({ onFormSubmit }: { onFormSubmit: () => void }) {
           )}
         />
         <Button type="submit" disabled={loading} className="w-full bg-role-mateplus text-white font-semibold">
-          {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : 'Confirm & Grant Mate+'}
+          {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : ui("Confirm & Grant Mate+")}
         </Button>
       </form>
     </Form>
@@ -161,6 +162,7 @@ const UserCell = memo(({ userId }: { userId: string }) => {
 UserCell.displayName = 'UserCell';
 
 export default function AdminSubscriptionsPage() {
+  const ui = useUiText();
   const { t } = useTranslation('admin');
   const { toast } = useToast();
   const { user, isUserLoading } = useUser();
@@ -181,18 +183,18 @@ export default function AdminSubscriptionsPage() {
       const data = await res.json();
       if (res.ok) {
         toast({
-          title: 'Daily Expiry Check Completed',
-          description: `Processed ${data.checkedActiveSubscriptions ?? 0} active subscriptions and reverted ${data.revertedUsersCount ?? 0} expired accounts.`,
+          title: ui("Daily Expiry Check Completed"),
+          description: `${ui("Checked:")} ${data.checkedActiveSubscriptions ?? 0} · ${ui("Accounts moved to free:")} ${data.revertedUsersCount ?? 0}`,
         });
       } else {
         toast({
           variant: 'destructive',
-          title: 'Expiry Check Failed',
-          description: data.error || 'Failed to execute expiry worker.',
+          title: ui("Expiry Check Failed"),
+          description: data.error || ui("Failed to execute expiry worker."),
         });
       }
     } catch (e: any) {
-      toast({ variant: 'destructive', title: 'Network Error', description: e.message });
+      toast({ variant: 'destructive', title: ui("Network Error"), description: e.message });
     } finally {
       setIsRunningWorker(false);
     }
@@ -244,8 +246,8 @@ export default function AdminSubscriptionsPage() {
           <div className="mx-auto bg-destructive/10 p-4 rounded-full w-fit">
             <Shield className="h-12 w-12 text-destructive" />
           </div>
-          <CardTitle className="pt-4 text-xl">Access Denied</CardTitle>
-          <CardDescription>You need administrator permissions to view subscriptions.</CardDescription>
+          <CardTitle className="pt-4 text-xl">{ui("Access Denied")}</CardTitle>
+          <CardDescription>{ui("You need administrator permissions to view subscriptions.")}</CardDescription>
         </CardHeader>
       </Card>
     );
@@ -257,10 +259,10 @@ export default function AdminSubscriptionsPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <CardTitle className="text-xl flex items-center gap-2">
-              <Crown className="w-5 h-5 text-role-mateplus" /> Subscriptions Management
+              <Crown className="w-5 h-5 text-role-mateplus" /> {ui("Subscriptions Management")}
             </CardTitle>
             <CardDescription className="text-xs">
-              Manage Mate+ recurring memberships and grant manual subscription overrides.
+              {ui("Manage Mate+ recurring memberships and grant manual subscription overrides.")}
             </CardDescription>
           </div>
 
@@ -268,7 +270,7 @@ export default function AdminSubscriptionsPage() {
             <div className="relative flex-1 sm:w-56">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search user UID, plan..."
+                placeholder={ui("Search user UID, plan...")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-9 h-9 text-xs rounded-full bg-card/60 w-full"
@@ -278,12 +280,12 @@ export default function AdminSubscriptionsPage() {
             <div className="flex flex-wrap items-center gap-2">
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="h-9 text-xs flex-1 sm:w-28 rounded-full">
-                  <SelectValue placeholder="Status" />
+                  <SelectValue placeholder={ui("Status")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Plans</SelectItem>
-                  <SelectItem value="active">Active</SelectItem>
-                  <SelectItem value="expired">Expired</SelectItem>
+                  <SelectItem value="all">{ui("All Plans")}</SelectItem>
+                  <SelectItem value="active">{ui("Active")}</SelectItem>
+                  <SelectItem value="expired">{ui("Expired")}</SelectItem>
                 </SelectContent>
               </Select>
 
@@ -295,21 +297,21 @@ export default function AdminSubscriptionsPage() {
                 className="text-xs h-9 font-medium gap-1.5 rounded-full"
               >
                 {isRunningWorker ? <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" /> : <Calendar className="w-3.5 h-3.5 text-primary" />}
-                <span className="hidden sm:inline">Run Expiry Check</span>
-                <span className="sm:hidden">Check</span>
+                <span className="hidden sm:inline">{ui("Run Expiry Check")}</span>
+                <span className="sm:hidden">{ui("Check")}</span>
               </Button>
 
               <Dialog open={openNewSub} onOpenChange={setOpenNewSub}>
                 <DialogTrigger asChild>
                   <Button size="sm" className="bg-role-mateplus hover:bg-role-mateplus/90 text-white text-xs h-9 font-medium gap-1.5 shadow-sm rounded-full whitespace-nowrap">
-                    <PlusCircle className="w-3.5 h-3.5" /> Grant Plan
+                    <PlusCircle className="w-3.5 h-3.5" /> {ui("Grant Plan")}
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="max-w-lg w-[95vw]">
                   <DialogHeader>
-                    <DialogTitle>Grant Mate+ Subscription</DialogTitle>
+                    <DialogTitle>{ui("Grant Mate+ Subscription")}</DialogTitle>
                     <DialogDescription>
-                      Assign Mate+ role and extend subscription access for any user account.
+                      {ui("Assign Mate+ role and extend subscription access for any user account.")}
                     </DialogDescription>
                   </DialogHeader>
                   <NewSubscriptionForm onFormSubmit={() => setOpenNewSub(false)} />
@@ -324,7 +326,7 @@ export default function AdminSubscriptionsPage() {
           {error && (
             <Alert variant="destructive" className="mb-4">
               <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Error Loading Subscriptions</AlertTitle>
+              <AlertTitle>{ui("Error Loading Subscriptions")}</AlertTitle>
               <AlertDescription>{error.message}</AlertDescription>
             </Alert>
           )}
@@ -353,20 +355,20 @@ export default function AdminSubscriptionsPage() {
                             : 'bg-muted text-muted-foreground text-[9px] uppercase'
                         }
                       >
-                        {!isExpired ? 'Active' : 'Expired'}
+                        {!isExpired ? ui("Active") : ui("Expired")}
                       </Badge>
                     </div>
                     <div className="flex items-center justify-between text-xs pt-1 border-t border-border/50">
                       <span className="text-[11px] text-muted-foreground font-mono">{sub.planId || 'mate_plus_monthly'}</span>
                       <span className="text-[10px] text-muted-foreground">
-                        {end ? `Expires: ${format(end, 'PP')}` : 'No expiry'}
+                        {end ? `Expires: ${format(end, 'PP')}` : ui("No expiry")}
                       </span>
                     </div>
                   </div>
                 );
               })
             ) : (
-              <p className="text-center py-8 text-xs text-muted-foreground">No subscriptions found.</p>
+              <p className="text-center py-8 text-xs text-muted-foreground">{ui("No subscriptions found.")}</p>
             )}
           </div>
 
@@ -375,10 +377,10 @@ export default function AdminSubscriptionsPage() {
             <Table className="w-full min-w-[650px]">
               <TableHeader>
                 <TableRow className="text-xs">
-                  <TableHead>User Account</TableHead>
-                  <TableHead>Plan ID</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Expiration Date</TableHead>
+                  <TableHead>{ui("User Account")}</TableHead>
+                  <TableHead>{ui("Plan ID")}</TableHead>
+                  <TableHead>{ui("Status")}</TableHead>
+                  <TableHead>{ui("Expiration Date")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody className="text-xs">
@@ -411,7 +413,7 @@ export default function AdminSubscriptionsPage() {
                                 : 'bg-muted text-muted-foreground text-[10px] uppercase'
                             }
                           >
-                            {!isExpired ? 'Active' : 'Expired'}
+                            {!isExpired ? ui("Active") : ui("Expired")}
                           </Badge>
                         </TableCell>
                         <TableCell className="font-body text-muted-foreground">
@@ -423,7 +425,7 @@ export default function AdminSubscriptionsPage() {
                 ) : (
                   <TableRow>
                     <TableCell colSpan={4} className="h-24 text-center text-muted-foreground font-body">
-                      No subscriptions found.
+                      {ui("No subscriptions found.")}
                     </TableCell>
                   </TableRow>
                 )}

@@ -1,5 +1,6 @@
 'use client';
 
+import { useUiText } from '@/hooks/use-translation';
 import React, { useState, useMemo } from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from '@/components/page-header';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -55,6 +56,7 @@ function formatResistance(ohms: number): string {
 }
 
 export default function SmdCodeCalculatorPage() {
+  const ui = useUiText();
   // Resistor Code Input
   const [resistorCode, setResistorCode] = useState('103');
   // Capacitor Code Input
@@ -197,14 +199,14 @@ export default function SmdCodeCalculatorPage() {
       <PageHeader>
         <div className="flex items-center gap-2 mb-1">
           <Badge className="bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30 text-xs font-semibold px-2.5 py-0.5">
-            <Cpu className="w-3.5 h-3.5 mr-1 inline" /> Hardware &amp; PCB Assembly
+            <Cpu className="w-3.5 h-3.5 mr-1 inline" /> {ui("Hardware & PCB Assembly")}
           </Badge>
         </div>
         <PageHeaderTitle className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
-          <Hash className="w-7 h-7 text-primary" /> SMD Component Code &amp; EIA-96 Package Decoder
+          <Hash className="w-7 h-7 text-primary" /> {ui("SMD Component Code & EIA-96 Package Decoder")}
         </PageHeaderTitle>
         <PageHeaderDescription className="text-xs sm:text-sm text-muted-foreground">
-          Decode 3-digit, 4-digit, and EIA-96 precision SMD resistor codes, ceramic/tantalum capacitor markings, and reference standard SMD package footprints.
+          {ui("Decode 3-digit, 4-digit, and EIA-96 precision SMD resistor codes, ceramic/tantalum capacitor markings, and reference standard SMD package footprints.")}
         </PageHeaderDescription>
       </PageHeader>
 
@@ -228,13 +230,13 @@ export default function SmdCodeCalculatorPage() {
       <Tabs defaultValue="resistor" className="w-full space-y-6">
         <TabsList className="grid grid-cols-3 w-full max-w-md h-auto p-1 glass-card gap-1">
           <TabsTrigger value="resistor" className="text-xs py-2 gap-1.5">
-            <Hash className="w-3.5 h-3.5" /> SMD Resistor
+            <Hash className="w-3.5 h-3.5" /> {ui("SMD Resistor")}
           </TabsTrigger>
           <TabsTrigger value="capacitor" className="text-xs py-2 gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" /> SMD Capacitor
+            <Sparkles className="w-3.5 h-3.5" /> {ui("SMD Capacitor")}
           </TabsTrigger>
           <TabsTrigger value="packages" className="text-xs py-2 gap-1.5">
-            <Box className="w-3.5 h-3.5" /> Package Sizes
+            <Box className="w-3.5 h-3.5" /> {ui("Package Sizes")}
           </TabsTrigger>
         </TabsList>
 
@@ -244,15 +246,15 @@ export default function SmdCodeCalculatorPage() {
             <Card className="lg:col-span-5 glass-card">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Hash className="w-4 h-4 text-primary" /> Enter Resistor Marking
+                  <Hash className="w-4 h-4 text-primary" /> {ui("Enter Resistor Marking")}
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  Supports 3-digit, 4-digit, R-notation, and EIA-96 codes.
+                  {ui("Supports 3-digit, 4-digit, R-notation, and EIA-96 codes.")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-1.5">
-                  <Label className="text-xs">SMD Resistor Top Marking Code</Label>
+                  <Label className="text-xs">{ui("SMD Resistor Top Marking Code")}</Label>
                   <Input
                     value={resistorCode}
                     onChange={(e) => setResistorCode(e.target.value)}
@@ -263,7 +265,7 @@ export default function SmdCodeCalculatorPage() {
 
                 {/* Quick Example Presets */}
                 <div className="space-y-2 pt-2 border-t">
-                  <Label className="text-xs text-muted-foreground">Quick Presets:</Label>
+                  <Label className="text-xs text-muted-foreground">{ui("Quick Presets:")}</Label>
                   <div className="flex flex-wrap gap-1.5">
                     {['103', '472', '1001', '4702', '01C', '68X', '4R7', 'R050', '0R0'].map((preset) => (
                       <Button
@@ -284,7 +286,7 @@ export default function SmdCodeCalculatorPage() {
             <Card className="lg:col-span-7 glass-card card-top-accent">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-primary" /> Decoded Resistance Value
+                  <Sparkles className="w-4 h-4 text-primary" /> {ui("Decoded Resistance Value")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -292,34 +294,34 @@ export default function SmdCodeCalculatorPage() {
                   <div className="space-y-4">
                     {/* Primary Highlight */}
                     <div className="p-4 rounded-xl border bg-primary/10 border-primary/30 space-y-1">
-                      <span className="text-xs text-primary font-semibold">Nominal Resistance Value</span>
+                      <span className="text-xs text-primary font-semibold">{ui("Nominal Resistance Value")}</span>
                       <p className="font-mono font-bold text-2xl sm:text-3xl text-primary">
                         {decodedResistor.resistance}
                       </p>
                       <span className="text-xs text-muted-foreground block">
-                        Tolerance: <strong className="text-foreground">{decodedResistor.tolerance}</strong>
+                        {ui("Tolerance:")} <strong className="text-foreground">{decodedResistor.tolerance}</strong>
                       </span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="p-3 rounded-xl border bg-muted/30 space-y-1">
-                        <span className="text-[10px] text-muted-foreground">Encoding Format</span>
+                        <span className="text-[10px] text-muted-foreground">{ui("Encoding Format")}</span>
                         <p className="font-semibold text-xs text-foreground">{decodedResistor.type}</p>
                       </div>
                       <div className="p-3 rounded-xl border bg-muted/30 space-y-1">
-                        <span className="text-[10px] text-muted-foreground">Absolute Value (Ohms)</span>
+                        <span className="text-[10px] text-muted-foreground">{ui("Absolute Value (Ohms)")}</span>
                         <p className="font-mono font-bold text-xs text-foreground">{decodedResistor.rawOhms} Ω</p>
                       </div>
                     </div>
 
                     <div className="p-3 rounded-xl border bg-background/60 text-xs text-muted-foreground space-y-1">
-                      <span className="font-semibold text-foreground">Formula Breakdown:</span>
+                      <span className="font-semibold text-foreground">{ui("Formula Breakdown:")}</span>
                       <p>{decodedResistor.explanation}</p>
                     </div>
                   </div>
                 ) : (
                   <div className="p-8 text-center text-muted-foreground">
-                    <p className="text-xs">Invalid or unrecognized SMD code. Enter a standard 3-digit, 4-digit, or EIA-96 code.</p>
+                    <p className="text-xs">{ui("Invalid or unrecognized SMD code. Enter a standard 3-digit, 4-digit, or EIA-96 code.")}</p>
                   </div>
                 )}
               </CardContent>
@@ -333,15 +335,15 @@ export default function SmdCodeCalculatorPage() {
             <Card className="lg:col-span-5 glass-card">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-primary" /> SMD Capacitor Marking
+                  <Sparkles className="w-4 h-4 text-primary" /> {ui("SMD Capacitor Marking")}
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  Enter 3-digit EIA capacitor code (e.g. 104, 221, 475).
+                  {ui("Enter 3-digit EIA capacitor code (e.g. 104, 221, 475).")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Capacitor 3-Digit Code</Label>
+                  <Label className="text-xs">{ui("Capacitor 3-Digit Code")}</Label>
                   <Input
                     value={capacitorCode}
                     onChange={(e) => setCapacitorCode(e.target.value)}
@@ -351,7 +353,7 @@ export default function SmdCodeCalculatorPage() {
                 </div>
 
                 <div className="space-y-2 pt-2 border-t">
-                  <Label className="text-xs text-muted-foreground">Common Presets:</Label>
+                  <Label className="text-xs text-muted-foreground">{ui("Common Presets:")}</Label>
                   <div className="flex flex-wrap gap-1.5">
                     {['101', '102', '103', '104', '105', '473', '475', '224'].map((preset) => (
                       <Button
@@ -372,28 +374,28 @@ export default function SmdCodeCalculatorPage() {
             <Card className="lg:col-span-7 glass-card card-top-accent">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-primary" /> Capacitance Equivalencies
+                  <Sparkles className="w-4 h-4 text-primary" /> {ui("Capacitance Equivalencies")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 {decodedCapacitor ? (
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div className="p-4 rounded-xl border bg-primary/10 border-primary/30 space-y-1">
-                      <span className="text-[10px] text-primary font-semibold">Microfarads (µF)</span>
+                      <span className="text-[10px] text-primary font-semibold">{ui("Microfarads (µF)")}</span>
                       <p className="font-mono font-bold text-xl text-primary">{decodedCapacitor.uF}</p>
                     </div>
                     <div className="p-4 rounded-xl border bg-teal-500/10 border-teal-500/30 space-y-1">
-                      <span className="text-[10px] text-teal-600 dark:text-teal-400 font-semibold">Nanofarads (nF)</span>
+                      <span className="text-[10px] text-teal-600 dark:text-teal-400 font-semibold">{ui("Nanofarads (nF)")}</span>
                       <p className="font-mono font-bold text-xl text-teal-600 dark:text-teal-400">{decodedCapacitor.nF}</p>
                     </div>
                     <div className="p-4 rounded-xl border bg-muted/30 space-y-1">
-                      <span className="text-[10px] text-muted-foreground">Picofarads (pF)</span>
+                      <span className="text-[10px] text-muted-foreground">{ui("Picofarads (pF)")}</span>
                       <p className="font-mono font-bold text-xl text-foreground">{decodedCapacitor.pF}</p>
                     </div>
                   </div>
                 ) : (
                   <div className="p-8 text-center text-muted-foreground">
-                    <p className="text-xs">Enter a valid 3-digit capacitor code.</p>
+                    <p className="text-xs">{ui("Enter a valid 3-digit capacitor code.")}</p>
                   </div>
                 )}
               </CardContent>
@@ -406,10 +408,10 @@ export default function SmdCodeCalculatorPage() {
           <Card className="glass-card">
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
-                <Box className="w-4 h-4 text-primary" /> Standard SMD Footprint Dimensions &amp; Power Ratings
+                <Box className="w-4 h-4 text-primary" /> {ui("Standard SMD Footprint Dimensions & Power Ratings")}
               </CardTitle>
               <CardDescription className="text-xs">
-                Imperial vs Metric SMD package specifications, typical power limits, and max working voltages.
+                {ui("Imperial vs Metric SMD package specifications, typical power limits, and max working voltages.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-2">
@@ -417,12 +419,12 @@ export default function SmdCodeCalculatorPage() {
                 <Table className="text-xs font-mono">
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Imperial</TableHead>
-                      <TableHead>Metric (mm)</TableHead>
-                      <TableHead>Length (L)</TableHead>
-                      <TableHead>Width (W)</TableHead>
-                      <TableHead>Typical Power Rating</TableHead>
-                      <TableHead>Working Voltage</TableHead>
+                      <TableHead>{ui("Imperial")}</TableHead>
+                      <TableHead>{ui("Metric (mm)")}</TableHead>
+                      <TableHead>{ui("Length (L)")}</TableHead>
+                      <TableHead>{ui("Width (W)")}</TableHead>
+                      <TableHead>{ui("Typical Power Rating")}</TableHead>
+                      <TableHead>{ui("Working Voltage")}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

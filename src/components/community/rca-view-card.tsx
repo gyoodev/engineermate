@@ -1,5 +1,6 @@
 'use client';
 
+import { useUiText } from '@/hooks/use-translation';
 import React from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -24,6 +25,7 @@ export function RcaViewCard({
   rcaData: RcaData;
   className?: string;
 }) {
+  const ui = useUiText();
   if (!rcaData) return null;
 
   return (
@@ -35,10 +37,10 @@ export function RcaViewCard({
               <GitBranch className="w-4 h-4" />
             </div>
             <CardTitle className="text-xs sm:text-sm font-bold text-foreground flex items-center gap-2">
-              <span>Root Cause Analysis (5-Why Report)</span>
+              <span>{ui("Root Cause Analysis (5-Why Report)")}</span>
             </CardTitle>
             <Badge variant="outline" className="text-[10px] bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30">
-              CAPA Investigation
+              {ui("CAPA Investigation")}
             </Badge>
           </div>
 
@@ -64,14 +66,14 @@ export function RcaViewCard({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-2.5 rounded-lg bg-card/60 border border-border">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
-              Observed Failure Mode
+              {ui("Observed Failure Mode")}
             </span>
             <p className="font-semibold text-foreground">{rcaData.failureMode}</p>
           </div>
           {rcaData.operatingCondition && (
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
-                Operating Conditions
+                {ui("Operating Conditions")}
               </span>
               <p className="text-muted-foreground">{rcaData.operatingCondition}</p>
             </div>
@@ -83,7 +85,7 @@ export function RcaViewCard({
           <div className="space-y-2">
             <div className="flex items-center gap-1.5 font-bold text-foreground text-xs">
               <Layers className="w-3.5 h-3.5 text-primary" />
-              <span>5-Why Sequential Cause Breakdown</span>
+              <span>{ui("5-Why Sequential Cause Breakdown")}</span>
             </div>
 
             <div className="space-y-1.5 pl-2 relative before:absolute before:left-5 before:top-3 before:bottom-3 before:w-0.5 before:bg-primary/20">
@@ -93,7 +95,7 @@ export function RcaViewCard({
                     W{index + 1}
                   </div>
                   <div className="p-2 rounded-lg bg-card/80 border border-border/80 flex-1 text-[11px] leading-snug">
-                    <span className="font-semibold text-primary mr-1.5">Why?</span>
+                    <span className="font-semibold text-primary mr-1.5">{ui("Why?")}</span>
                     <span className="text-foreground">{why}</span>
                   </div>
                 </div>
@@ -106,7 +108,7 @@ export function RcaViewCard({
         <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 space-y-1">
           <div className="flex items-center gap-1.5 font-bold text-amber-700 dark:text-amber-400 text-xs">
             <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-            <span>Identified Root Cause</span>
+            <span>{ui("Identified Root Cause")}</span>
           </div>
           <p className="text-foreground text-[11px] font-medium leading-relaxed">
             {rcaData.rootCause}
@@ -119,7 +121,7 @@ export function RcaViewCard({
             <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 space-y-1">
               <div className="flex items-center gap-1.5 font-bold text-blue-600 dark:text-blue-400 text-xs">
                 <Wrench className="w-3.5 h-3.5" />
-                <span>Immediate Corrective Action</span>
+                <span>{ui("Immediate Corrective Action")}</span>
               </div>
               <p className="text-foreground text-[11px] leading-relaxed">
                 {rcaData.correctiveAction}
@@ -131,7 +133,7 @@ export function RcaViewCard({
             <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
               <div className="flex items-center gap-1.5 font-bold text-emerald-600 dark:text-emerald-400 text-xs">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Permanent Preventive Action (CAPA)</span>
+                <span>{ui("Permanent Preventive Action (CAPA)")}</span>
               </div>
               <p className="text-foreground text-[11px] leading-relaxed">
                 {rcaData.preventiveAction}

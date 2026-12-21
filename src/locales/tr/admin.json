@@ -18,7 +18,7 @@
             "subscriptions": "Abonelikler",
             "requests": "Talepler",
             "actions": "İşlemler",
-            "contact": "Inbox"
+            "contact": "Gelen kutusu"
         }
     },
     "overview": {
@@ -231,9 +231,9 @@
             "description": "PayPal REST API kimlik bilgilerini yapılandırın.",
             "paypalEmail": "PayPal Kurumsal E-posta",
             "paypalEmailPlaceholder": "örn. payments@sirketiniz.com",
-            "paypalClientId": "PayPal Client ID",
+            "paypalClientId": "PayPal Müşteri Kimliği",
             "paypalClientIdPlaceholder": "PayPal REST Client ID'nizi yapıştırın",
-            "paypalClientSecret": "PayPal Secret Key",
+            "paypalClientSecret": "PayPal Gizli Anahtarı",
             "paypalClientSecretPlaceholder": "PayPal REST Secret Key'inizi yapıştırın",
             "paypalEnvironment": "Ağ Geçidi Ortamı",
             "paypalEnvironmentLive": "Canlı (Production)",
@@ -274,7 +274,7 @@
             "password": "SMTP Parolası / Uygulama Parolası",
             "senderName": "Gönderen Adı",
             "senderEmail": "Gönderen E-postası (Reply-To)",
-            "secureSsl": "SSL (Port 465)",
+            "secureSsl": "SSL (Bağlantı Noktası 465)",
             "testSectionTitle": "SMTP Bağlantı Testi",
             "testSectionDesc": "Kimlik bilgilerini ve teslimatı doğrulamak için bir test e-postası gönderin.",
             "sendTest": "Test E-postası Gönder",
@@ -285,23 +285,36 @@
             "missingCredsDesc": "Lütfen test etmeden önce Sunucu, Kullanıcı Adı ve Parola alanlarını doldurun."
         },
         "mega": {
-            "title": "MEGA file uploads",
-            "enable": "Enable MEGA uploads",
-            "description": "Signed-in users can attach PDFs, PNGs and JPEGs up to 4 MiB. Anyone with a file link can download it.",
-            "folder": "Destination folder ID or Cloud Drive URL",
-            "folderHelp": "Use the 8-character folder ID or the URL from your signed-in MEGA drive. Leave blank for the drive root.",
-            "testHelp": "Upload a small text file to the selected folder to check the current connection. Tests work even when community uploads are off.",
-            "test": "Test MEGA upload",
-            "success": "Upload successful",
-            "failed": "MEGA test unavailable. Try again.",
-            "open": "Open test file",
-            "account": "Connect or replace a MEGA account",
-            "accountHelp": "Use a dedicated account. A successful test immediately replaces the server session. Your password and code are not saved. Save the folder and upload switch separately in platform settings.",
-            "email": "MEGA email",
-            "password": "MEGA password",
-            "code": "Two-factor code (if enabled)",
-            "connect": "Test and connect",
-            "connected": "MEGA connected"
+            "title": "MEGA file yükleri",
+            "enable": "Enable MEGA yükleri",
+            "description": "Oturum açan kullanıcılar en fazla 4 MiB boyutunda PDF, PNG ve JPEG ekleyebilir. Bağlantıya sahip herkes dosyayı indirebilir.",
+            "folder": "Hedef klasörü ID veya Cloud Drive URL",
+            "folderHelp": "8 karakterli klasör kimliğini veya oturum açtığınız MEGA sürücünüzdeki URL'yi kullanın. Sürücü kökü için boş bırakın.",
+            "testHelp": "Mevcut bağlantıyı kontrol etmek için seçilen klasöre küçük bir metin dosyası yükleyin. Testler, topluluk yüklemeleri kapalıyken bile çalışır.",
+            "test": "Test MEGA yükleme",
+            "success": "Başarılı yükleme",
+            "failed": "MEGA testi tekrar işe yaramadı.",
+            "open": "Açık test dosyası",
+            "account": "Connect veya bir MEGA hesabının değiştirilmesi",
+            "accountHelp": "Özel bir hesap kullanın. Başarılı test sunucu oturumunu hemen değiştirir. Şifre ve kod saklanmaz. Klasörü ve yükleme ayarını ayrıca kaydedin.",
+            "email": "MEGA e-posta",
+            "password": "MEGA şifresi",
+            "code": "İki faktörlü kod (eğer etkinleştirilir)",
+            "connect": "Test ve bağlantı kurmak",
+            "connected": "MEGA bağlantılı"
+        },
+        "contact": {
+            "title": "İletişim sayfası",
+            "help": "Bu bilgiler herkese açıktır. Özel metin tüm dillerde gösterilir. Varsayılan değeri geri yüklemek için alanı boş bırakın. Destek adresi yalnızca iletişim sayfasındaki e-posta bağlantısını değiştirir.",
+            "directSupport": "Kart başlığı",
+            "directSupportDesc": "Giriş",
+            "emailLabel": "E-posta etiketi",
+            "supportEmail": "Herkese açık destek e-postası",
+            "slaLabel": "Yanıt süresi etiketi",
+            "slaDesc": "Yanıt süresi",
+            "privacyLabel": "Gizlilik etiketi",
+            "privacyDesc": "Gizlilik bildirimi",
+            "preview": "Canlı önizleme"
         }
     },
     "tools": {

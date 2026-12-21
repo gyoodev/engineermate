@@ -55,7 +55,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { cn } from '@/lib/utils';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 
 const TermsDialogContent = dynamic(() => import('@/components/register/terms-dialog'));
 const PrivacyDialogContent = dynamic(() => import('@/components/register/privacy-dialog'));
@@ -154,6 +154,7 @@ const countries = [
 
 
 export default function RegisterPage() {
+  const ui = useUiText();
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -162,8 +163,8 @@ export default function RegisterPage() {
   const firestore = useFirestore();
   const router = useRouter();
   const { toast } = useToast();
-  const { t, lang, isLoading: isTranslationsLoading } = useTranslation('register');
-  const bg = lang === 'bg';
+  const { t, isLoading: isTranslationsLoading } = useTranslation('register');
+
 
   const formSchema = z
   .object({
@@ -228,7 +229,7 @@ export default function RegisterPage() {
   }, [passwordValue]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    if(!auth || !firestore){toast({title:'Registration unavailable. Firebase is not configured.',variant:'destructive'});return;}
+    if(!auth || !firestore){toast({title:ui("Registration unavailable. Firebase is not configured."),variant:'destructive'});return;}
     setLoading(true);
     try {
       const userCredential = await createUserWithEmailAndPassword(
@@ -297,21 +298,19 @@ export default function RegisterPage() {
           <div className="max-w-md">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-400/25 bg-orange-400/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-orange-200">
               <Sparkles className="h-3.5 w-3.5" />
-              {bg ? 'Създайте инженерния си профил' : 'Build your engineering profile'}
+              {ui("Build your engineering profile")}
             </div>
             <h1 className="text-5xl font-bold leading-[1.05] tracking-tight xl:text-6xl">
-              {bg ? 'Инструментите започват с добър профил.' : 'Better tools start with a better profile.'}
+              {ui("Better tools start with a better profile.")}
             </h1>
             <p className="mt-6 text-base leading-7 text-slate-300">
-              {bg
-                ? 'Персонализирайте работното си пространство и получавайте по-релевантни инженерни решения.'
-                : 'Personalize your workspace and get more relevant engineering workflows from day one.'}
+              {ui("Personalize your workspace and get more relevant engineering workflows from day one.")}
             </p>
             <div className="mt-8 space-y-3">
               {[
-                { icon: BriefcaseBusiness, text: bg ? 'Профил за вашата специалност' : 'A profile built around your specialty' },
-                { icon: Layers3, text: bg ? 'История на инструменти и проекти' : 'A history of your tools and projects' },
-                { icon: Globe2, text: bg ? 'Общност от инженери по света' : 'A global engineering community' },
+                { icon: BriefcaseBusiness, text: ui("A profile built around your specialty") },
+                { icon: Layers3, text: ui("A history of your tools and projects") },
+                { icon: Globe2, text: ui("A global engineering community") },
               ].map(({ icon: Icon, text }) => (
                 <div key={text} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 backdrop-blur">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.07] text-orange-300">
@@ -324,7 +323,7 @@ export default function RegisterPage() {
           </div>
 
           <p className="text-xs text-slate-500">
-            {bg ? 'Безплатен старт. Надградете до Mate+, когато сте готови.' : 'Start free. Upgrade to Mate+ when you are ready.'}
+            {ui("Start free. Upgrade to Mate+ when you are ready.")}
           </p>
         </section>
 
@@ -337,7 +336,7 @@ export default function RegisterPage() {
                   <span className="font-bold">Engineer<span className="text-orange-400">Mate</span></span>
                 </Link>
                 <span className="rounded-full border border-orange-400/20 bg-orange-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-orange-200">
-                  Join free
+                  {ui("Join free")}
                 </span>
               </div>
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -350,7 +349,7 @@ export default function RegisterPage() {
                 </div>
                 <div className="hidden items-center gap-2 pb-1 text-xs text-slate-400 sm:flex">
                   <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                  {bg ? 'Вашите данни са защитени' : 'Your data stays protected'}
+                  {ui("Your data stays protected")}
                 </div>
               </div>
             </CardHeader>
@@ -364,7 +363,7 @@ export default function RegisterPage() {
                   <FormItem>
                     <FormLabel className="text-slate-200">{t('fullName')}</FormLabel>
                     <FormControl>
-                      <Input placeholder="John Doe" {...field} />
+                      <Input placeholder={ui("John Doe")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -528,9 +527,9 @@ export default function RegisterPage() {
                             )}
                           >
                             {field.value
-                              ? countries.find(
+                              ? ui(countries.find(
                                   (country) => country.value === field.value
-                                )?.label
+                                )?.label || '')
                               : t('countryPlaceholder')}
                             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                           </Button>
@@ -544,7 +543,7 @@ export default function RegisterPage() {
                             <CommandGroup>
                               {countries.map((country) => (
                                 <CommandItem
-                                  value={country.label}
+                                  value={ui(country.label)}
                                   key={country.value}
                                   onSelect={() => {
                                     form.setValue("country", country.value)
@@ -558,7 +557,7 @@ export default function RegisterPage() {
                                         : "opacity-0"
                                     )}
                                   />
-                                  {country.label}
+                                  {ui(country.label)}
                                 </CommandItem>
                               ))}
                             </CommandGroup>

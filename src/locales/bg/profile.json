@@ -40,7 +40,7 @@
     "upgradeFor": "Надградете за €{{price}}/месец",
     "languageAndLocalization": "Език & Локализация",
     "languageDescription": "Изберете предпочитания от вас език за целия интерфейс на платформата.",
-    "english": "English",
+    "english": "Английски",
     "bulgarian": "Български",
     "securityAndCredentials": "Сигурност & Идентификация",
     "securityDescription": "Уникален идентификатор на профила и управление на паролата за вход.",
@@ -110,19 +110,21 @@
         "status": "Статус",
         "date": "Дата"
     },
-    "achievementsTitle": "Community badges and achievements",
-    "achievementsDesc": "Automatically awarded for technical contributions.",
-    "fullName": "Full name",
-    "workplacePlaceholder": "Enter your workplace",
-    "jobTypePlaceholder": "Enter your job title",
-    "areaOfExpertisePlaceholder": "Enter your expertise",
-    "countryPlaceholder": "Select your country",
-    "countrySearchPlaceholder": "Search countries",
-    "countryNoResult": "No country found",
+    "achievementsTitle": "Знаци и постижения на Общността",
+    "achievementsDesc": "Автоматично възлагане за технически принос.",
+    "fullName": "Пълно име",
+    "workplacePlaceholder": "Въведете работното си място",
+    "jobTypePlaceholder": "Въведете заглавието на длъжността си",
+    "areaOfExpertisePlaceholder": "Въведете своя опит",
+    "countryPlaceholder": "Изберете вашата държава",
+    "countrySearchPlaceholder": "Търсене в страни",
+    "countryNoResult": "Не е открита държава",
     "uploads": {
-        "title": "Uploaded files",
+        "title": "Качване на файлове",
         "description": "Файлове, качени от този акаунт. Новите прикачени файлове се съхраняват в MEGA.",
-        "open": "Preview / Download",
-        "empty": "No files uploaded yet."
-    }
+        "open": "Преглед / Изтегляне",
+        "empty": "Няма файлове качени все още."
+    },
+    "moderator": "Модератор",
+    "admin": "Администратор"
 }

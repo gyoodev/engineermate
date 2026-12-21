@@ -50,7 +50,7 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
@@ -139,6 +139,7 @@ function ManageUserBadgesModal({
   isOpen: boolean;
   onClose: () => void;
 }) {
+  const ui = useUiText();
   const { toast } = useToast();
   const firestore = useFirestore();
   const [isSaving, setIsSaving] = useState(false);
@@ -183,8 +184,8 @@ function ManageUserBadgesModal({
     if (!firestore || !targetUserId) {
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: 'Target user ID not found.',
+        title: ui("Error"),
+        description: ui("Target user ID not found."),
       });
       return;
     }
@@ -215,15 +216,15 @@ function ManageUserBadgesModal({
       }
 
       toast({
-        title: 'Community Badges Saved',
-        description: `Badges and reputation for ${user?.name || user?.email || 'user'} saved successfully.`,
+        title: ui("Community Badges Saved"),
+        description: user?.name || user?.email || ui('User'),
       });
       onClose();
     } catch (err: any) {
       toast({
         variant: 'destructive',
-        title: 'Update Failed',
-        description: err.message || 'Could not save badge changes.',
+        title: ui("Update Failed"),
+        description: err.message || ui("Could not save badge changes."),
       });
     } finally {
       setIsSaving(false);
@@ -242,10 +243,10 @@ function ManageUserBadgesModal({
             </div>
             <div>
               <DialogTitle className="text-base sm:text-lg font-bold">
-                Manage Community Badges &amp; Accreditations
+                {ui("Manage Community Badges & Accreditations")}
               </DialogTitle>
               <DialogDescription className="text-xs">
-                Configure verified industry credentials, grant special honors, and adjust reputation points for{' '}
+                {ui("Configure verified industry credentials, grant special honors, and adjust reputation points for")}{' '}
                 <strong className="text-foreground">{user?.name || user?.email || 'User'}</strong>.
               </DialogDescription>
             </div>
@@ -258,10 +259,10 @@ function ManageUserBadgesModal({
             <div className="flex items-center justify-between">
               <div className="font-bold text-foreground flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-primary" />
-                <span>Verified Industry Specializations</span>
+                <span>{ui("Verified Industry Specializations")}</span>
               </div>
               <Badge variant="outline" className="text-[10px]">
-                {selectedIndustryBadges.length} Active
+                {selectedIndustryBadges.length} {ui("Active")}
               </Badge>
             </div>
 
@@ -290,7 +291,7 @@ function ManageUserBadgesModal({
                           {badge.category}
                         </Badge>
                       </div>
-                      <p className="text-[11px] text-muted-foreground truncate">{badge.name}</p>
+                      <p className="text-[11px] text-muted-foreground truncate">{ui(badge.name)}</p>
                       <span className="text-[9px] font-mono text-primary block truncate">
                         {badge.authority}
                       </span>
@@ -306,10 +307,10 @@ function ManageUserBadgesModal({
             <div className="flex items-center justify-between">
               <div className="font-bold text-foreground flex items-center gap-1.5">
                 <Trophy className="w-4 h-4 text-amber-500" />
-                <span>Custom Administrator Honors &amp; Distinctions</span>
+                <span>{ui("Custom Administrator Honors & Distinctions")}</span>
               </div>
               <Badge variant="outline" className="text-[10px]">
-                {selectedCustomBadges.length} Awarded
+                {selectedCustomBadges.length} {ui("Awarded")}
               </Badge>
             </div>
 
@@ -332,9 +333,9 @@ function ManageUserBadgesModal({
                       className="mt-0.5 pointer-events-none"
                     />
                     <div className="space-y-0.5 min-w-0 flex-1">
-                      <span className="font-bold text-xs text-foreground block">{dist.name}</span>
+                      <span className="font-bold text-xs text-foreground block">{ui(dist.name)}</span>
                       <p className="text-[11px] text-muted-foreground line-clamp-2 leading-tight">
-                        {dist.description}
+                        {ui(dist.description)}
                       </p>
                     </div>
                   </div>
@@ -348,14 +349,14 @@ function ManageUserBadgesModal({
             <div className="flex items-center justify-between">
               <div className="font-bold text-foreground flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-emerald-500" />
-                <span>Community Activity Badges (Manual Override / Grant)</span>
+                <span>{ui("Community Activity Badges (Manual Override / Grant)")}</span>
               </div>
               <Badge variant="outline" className="text-[10px]">
-                {selectedActivityBadges.length} Manually Granted
+                {selectedActivityBadges.length} {ui("Manually Granted")}
               </Badge>
             </div>
             <p className="text-[11px] text-muted-foreground">
-              Optionally grant activity-based achievements directly to this user regardless of automatic metric thresholds.
+              {ui("Optionally grant activity-based achievements directly to this user regardless of automatic metric thresholds.")}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
@@ -381,11 +382,11 @@ function ManageUserBadgesModal({
                       <div className="flex items-center gap-1">
                         <Icon className={cn('w-3.5 h-3.5', act.colorClass)} />
                         <span className="font-semibold text-xs text-foreground truncate">
-                          {act.name}
+                          {ui(act.name)}
                         </span>
                       </div>
                       <p className="text-[10px] text-muted-foreground line-clamp-1">
-                        {act.criteria}
+                        {ui(act.criteria)}
                       </p>
                     </div>
                   </div>
@@ -399,10 +400,10 @@ function ManageUserBadgesModal({
             <div className="flex items-center justify-between">
               <div className="font-bold text-foreground flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-purple-500" />
-                <span>Reputation Score Adjustment</span>
+                <span>{ui("Reputation Score Adjustment")}</span>
               </div>
               <span className="font-mono font-bold text-primary text-xs">
-                Current: {reputationScore} Points
+                {ui("Current:")} {reputationScore} {ui("Points")}
               </span>
             </div>
 
@@ -413,7 +414,7 @@ function ManageUserBadgesModal({
                   value={reputationScore}
                   onChange={(e) => setReputationScore(Number(e.target.value) || 0)}
                   className="h-8 text-xs font-mono"
-                  placeholder="Enter custom reputation score..."
+                  placeholder={ui("Enter custom reputation score...")}
                 />
               </div>
 
@@ -425,7 +426,7 @@ function ManageUserBadgesModal({
                   onClick={() => handleAddReputation(25)}
                   className="h-8 text-xs gap-1"
                 >
-                  <PlusCircle className="w-3.5 h-3.5 text-emerald-500" /> +25 Pts
+                  <PlusCircle className="w-3.5 h-3.5 text-emerald-500" /> {ui("+25 Pts")}
                 </Button>
                 <Button
                   type="button"
@@ -434,7 +435,7 @@ function ManageUserBadgesModal({
                   onClick={() => handleAddReputation(50)}
                   className="h-8 text-xs gap-1"
                 >
-                  <PlusCircle className="w-3.5 h-3.5 text-emerald-500" /> +50 Pts
+                  <PlusCircle className="w-3.5 h-3.5 text-emerald-500" /> {ui("+50 Pts")}
                 </Button>
                 <Button
                   type="button"
@@ -443,7 +444,7 @@ function ManageUserBadgesModal({
                   onClick={() => handleAddReputation(100)}
                   className="h-8 text-xs gap-1"
                 >
-                  <PlusCircle className="w-3.5 h-3.5 text-amber-500" /> +100 Pts
+                  <PlusCircle className="w-3.5 h-3.5 text-amber-500" /> {ui("+100 Pts")}
                 </Button>
               </div>
             </div>
@@ -452,7 +453,7 @@ function ManageUserBadgesModal({
 
         <DialogFooter className="pt-4 border-t flex flex-row items-center justify-between">
           <Button type="button" variant="ghost" size="sm" onClick={onClose} className="text-xs">
-            Cancel
+            {ui("Cancel")}
           </Button>
           <Button
             type="button"
@@ -462,7 +463,7 @@ function ManageUserBadgesModal({
             className="text-xs font-semibold gap-1.5 shadow-md bg-primary text-primary-foreground"
           >
             {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
-            Save Badges &amp; Reputation
+            {ui("Save Badges & Reputation")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -479,6 +480,7 @@ function EditUserModal({
   isOpen: boolean;
   onClose: () => void;
 }) {
+  const ui = useUiText();
   const { toast } = useToast();
   const firestore = useFirestore();
   const { t } = useTranslation('admin');
@@ -590,8 +592,8 @@ function EditUserModal({
     } catch (err: any) {
       toast({
         variant: 'destructive',
-        title: 'Update Failed',
-        description: err.message || 'Could not save user changes.',
+        title: ui("Update Failed"),
+        description: err.message || ui("Could not save user changes."),
       });
     } finally {
       setIsSaving(false);
@@ -628,7 +630,7 @@ function EditUserModal({
                   <FormItem>
                     <FormLabel className="text-xs font-semibold">{t('userEdit.fullName') || 'Full Name'} *</FormLabel>
                     <FormControl>
-                      <Input placeholder="John Doe" className="h-9 text-xs bg-card/60" {...field} />
+                      <Input placeholder={ui("John Doe")} className="h-9 text-xs bg-card/60" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -661,14 +663,14 @@ function EditUserModal({
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="h-9 text-xs bg-card/60 font-semibold">
-                          <SelectValue placeholder="Select Role" />
+                          <SelectValue placeholder={ui("Select Role")} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="user" className="text-xs">Standard User</SelectItem>
-                        <SelectItem value="mate+" className="text-xs text-role-mateplus font-semibold">👑 Mate+ Pro Member</SelectItem>
-                        <SelectItem value="moderator" className="text-xs text-blue-600 font-semibold">🛡️ Moderator</SelectItem>
-                        <SelectItem value="admin" className="text-xs text-destructive font-semibold">🔑 Administrator</SelectItem>
+                        <SelectItem value="user" className="text-xs">{ui("Standard User")}</SelectItem>
+                        <SelectItem value="mate+" className="text-xs text-role-mateplus font-semibold">{ui("👑 Mate+ Pro Member")}</SelectItem>
+                        <SelectItem value="moderator" className="text-xs text-blue-600 font-semibold">{ui("🛡️ Moderator")}</SelectItem>
+                        <SelectItem value="admin" className="text-xs text-destructive font-semibold">{ui("🔑 Administrator")}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -685,17 +687,17 @@ function EditUserModal({
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="h-9 text-xs bg-card/60">
-                          <SelectValue placeholder="Subscription action" />
+                          <SelectValue placeholder={ui("Subscription action")} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="keep" className="text-xs">Keep Current Plan State</SelectItem>
-                        <SelectItem value="1m" className="text-xs">Grant / Extend 1 Month</SelectItem>
-                        <SelectItem value="3m" className="text-xs">Grant / Extend 3 Months</SelectItem>
-                        <SelectItem value="6m" className="text-xs">Grant / Extend 6 Months</SelectItem>
-                        <SelectItem value="12m" className="text-xs">Grant / Extend 1 Year</SelectItem>
-                        <SelectItem value="lifetime" className="text-xs text-role-mateplus font-semibold">Grant Lifetime Access</SelectItem>
-                        <SelectItem value="reset_free" className="text-xs text-destructive font-semibold">Revoke & Revert to Free</SelectItem>
+                        <SelectItem value="keep" className="text-xs">{ui("Keep Current Plan State")}</SelectItem>
+                        <SelectItem value="1m" className="text-xs">{ui("Grant / Extend 1 Month")}</SelectItem>
+                        <SelectItem value="3m" className="text-xs">{ui("Grant / Extend 3 Months")}</SelectItem>
+                        <SelectItem value="6m" className="text-xs">{ui("Grant / Extend 6 Months")}</SelectItem>
+                        <SelectItem value="12m" className="text-xs">{ui("Grant / Extend 1 Year")}</SelectItem>
+                        <SelectItem value="lifetime" className="text-xs text-role-mateplus font-semibold">{ui("Grant Lifetime Access")}</SelectItem>
+                        <SelectItem value="reset_free" className="text-xs text-destructive font-semibold">{ui("Revoke & Revert to Free")}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -713,7 +715,7 @@ function EditUserModal({
                   <FormItem>
                     <FormLabel className="text-xs">{t('userEdit.company') || 'Company / Plant'}</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g. Siemens Energy" className="h-9 text-xs bg-card/60" {...field} />
+                      <Input placeholder={ui("e.g. Siemens Energy")} className="h-9 text-xs bg-card/60" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -727,7 +729,7 @@ function EditUserModal({
                   <FormItem>
                     <FormLabel className="text-xs">{t('userEdit.jobTitle') || 'Job Title / Specialization'}</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g. Lead Vibration Engineer" className="h-9 text-xs bg-card/60" {...field} />
+                      <Input placeholder={ui("e.g. Lead Vibration Engineer")} className="h-9 text-xs bg-card/60" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -778,7 +780,7 @@ function EditUserModal({
                   <FormLabel className="text-xs">{t('userEdit.adminNotes') || 'Internal Administrative Notes'}</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Private notes visible only to Administrators..."
+                      placeholder={ui("Private notes visible only to Administrators...")}
                       rows={2}
                       className="text-xs bg-card/60"
                       {...field}
@@ -816,6 +818,7 @@ function UserActions({
   onEditModalOpen: (user: any) => void;
   onManageBadgesModalOpen: (user: any) => void;
 }) {
+  const ui = useUiText();
   const { toast } = useToast();
   const { user: currentUser } = useUser();
   const firestore = useFirestore();
@@ -836,11 +839,11 @@ function UserActions({
       await updateDoc(doc(firestore, 'users', targetUser.id), { roleId: newRole });
       if (!(await authFetch('/api/admin/sync-role',{method:'POST',body:JSON.stringify({uid:targetUser.id})})).ok) throw Error('Role sync failed');
       toast({
-        title: 'Role Updated',
-        description: `Updated role for ${targetUser.name || 'user'} to ${newRole}.`,
+        title: ui("Role Updated"),
+        description: `${targetUser.name || ui('User')} · ${newRole}`,
       });
     } catch (e: any) {
-      toast({ variant: 'destructive', title: 'Role Update Failed', description: e.message });
+      toast({ variant: 'destructive', title: ui("Role Update Failed"), description: e.message });
     }
   };
 
@@ -866,11 +869,11 @@ function UserActions({
       });
 
       toast({
-        title: 'Mate+ Deactivated',
-        description: `Reverted ${targetUser.name || 'user'} to standard Free plan.`,
+        title: ui("Mate+ Deactivated"),
+        description: `${targetUser.name || ui('User')} · ${ui('Free')}`,
       });
     } catch (e: any) {
-      toast({ variant: 'destructive', title: 'Deactivation Failed', description: e.message });
+      toast({ variant: 'destructive', title: ui("Deactivation Failed"), description: e.message });
     }
   };
 
@@ -886,13 +889,13 @@ function UserActions({
         createdDate: serverTimestamp(),
       });
       toast({
-        title: 'Warning Issued',
-        description: `A formal warning has been issued to ${targetUser.name || 'user'}.`,
+        title: ui("Warning Issued"),
+        description: targetUser.name || ui('User'),
       });
       form.reset();
       setOpenWarning(false);
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Error', description: error.message });
+      toast({ variant: 'destructive', title: ui("Error"), description: error.message });
     } finally {
       setLoading(false);
     }
@@ -911,45 +914,45 @@ function UserActions({
             onClick={() => onEditModalOpen(targetUser)}
             className="font-semibold text-primary cursor-pointer"
           >
-            <UserCog className="w-3.5 h-3.5 mr-2 text-primary" /> Edit User Details
+            <UserCog className="w-3.5 h-3.5 mr-2 text-primary" /> {ui("Edit User Details")}
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() => onManageBadgesModalOpen(targetUser)}
             className="font-medium text-amber-600 dark:text-amber-400 cursor-pointer"
           >
-            <Award className="w-3.5 h-3.5 mr-2 text-amber-500" /> Manage Community Badges
+            <Award className="w-3.5 h-3.5 mr-2 text-amber-500" /> {ui("Manage Community Badges")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuLabel className="text-xs">Subscription Controls</DropdownMenuLabel>
+          <DropdownMenuLabel className="text-xs">{ui("Subscription Controls")}</DropdownMenuLabel>
           {!isMatePlus ? (
             <DropdownMenuItem
               onClick={() => onActivateModalOpen(targetUser)}
               className="text-role-mateplus font-medium cursor-pointer"
             >
-              <Crown className="w-3.5 h-3.5 mr-2 text-role-mateplus" /> Activate Mate+ Plan
+              <Crown className="w-3.5 h-3.5 mr-2 text-role-mateplus" /> {ui("Activate Mate+ Plan")}
             </DropdownMenuItem>
           ) : (
             <DropdownMenuItem
               onClick={handleDeactivateMatePlus}
               className="text-destructive font-medium cursor-pointer"
             >
-              <XCircle className="w-3.5 h-3.5 mr-2" /> Deactivate Mate+ Plan
+              <XCircle className="w-3.5 h-3.5 mr-2" /> {ui("Deactivate Mate+ Plan")}
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
-          <DropdownMenuLabel className="text-xs">System Roles</DropdownMenuLabel>
+          <DropdownMenuLabel className="text-xs">{ui("System Roles")}</DropdownMenuLabel>
           <DropdownMenuItem onClick={() => handleRoleChange('user')}>
-            <UserCheck className="w-3.5 h-3.5 mr-2" /> Set Role: Standard User
+            <UserCheck className="w-3.5 h-3.5 mr-2" /> {ui("Set Role: Standard User")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => handleRoleChange('moderator')}>
-            <Shield className="w-3.5 h-3.5 mr-2" /> Set Role: Moderator
+            <Shield className="w-3.5 h-3.5 mr-2" /> {ui("Set Role: Moderator")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => handleRoleChange('admin')} className="text-destructive">
-            <KeyRound className="w-3.5 h-3.5 mr-2" /> Set Role: Admin
+            <KeyRound className="w-3.5 h-3.5 mr-2" /> {ui("Set Role: Admin")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setOpenWarning(true)} className="text-destructive">
-            <UserX className="w-3.5 h-3.5 mr-2" /> Issue Warning
+            <UserX className="w-3.5 h-3.5 mr-2" /> {ui("Issue Warning")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -957,8 +960,8 @@ function UserActions({
       <Dialog open={openWarning} onOpenChange={setOpenWarning}>
         <DialogContent className="max-w-lg w-[95vw] max-h-[85vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Issue Warning to {targetUser.name || 'User'}</DialogTitle>
-            <DialogDescription>Document the violation or reason for issuing this warning.</DialogDescription>
+            <DialogTitle>{ui("Issue Warning to")} {targetUser.name || 'User'}</DialogTitle>
+            <DialogDescription>{ui("Document the violation or reason for issuing this warning.")}</DialogDescription>
           </DialogHeader>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onWarningSubmit)} className="space-y-4 pt-2">
@@ -967,10 +970,10 @@ function UserActions({
                 name="reason"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-xs">Warning Reason / Notes</FormLabel>
+                    <FormLabel className="text-xs">{ui("Warning Reason / Notes")}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Explain the policy breach or guideline infraction..."
+                        placeholder={ui("Explain the policy breach or guideline infraction...")}
                         rows={4}
                         className="text-xs"
                         {...field}
@@ -981,7 +984,7 @@ function UserActions({
                 )}
               />
               <Button type="submit" disabled={loading} variant="destructive" className="w-full text-xs font-semibold">
-                {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : 'Confirm & Issue Warning'}
+                {loading ? <Loader2 className="animate-spin w-4 h-4 mr-2" /> : ui("Confirm & Issue Warning")}
               </Button>
             </form>
           </Form>
@@ -992,6 +995,7 @@ function UserActions({
 }
 
 export default function AdminUsersPage() {
+  const ui = useUiText();
   const { t } = useTranslation('admin');
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -1052,14 +1056,14 @@ export default function AdminUsersPage() {
       });
 
       toast({
-        title: 'Mate+ Activated',
-        description: `Successfully granted Mate+ to ${activateTargetUser.name || 'user'}${
-          selectedDuration === 'lifetime' ? ' (Lifetime)' : ` for ${selectedDuration} month(s).`
+        title: ui("Mate+ Activated"),
+        description: `${activateTargetUser.name || ui('User')} · ${
+          selectedDuration === 'lifetime' ? ui('Lifetime Plan') : `${t('subscriptions.form.duration')}: ${selectedDuration}`
         }`,
       });
       setActivateTargetUser(null);
     } catch (e: any) {
-      toast({ variant: 'destructive', title: 'Activation Failed', description: e.message });
+      toast({ variant: 'destructive', title: ui("Activation Failed"), description: e.message });
     } finally {
       setIsActivating(false);
     }
@@ -1086,11 +1090,11 @@ export default function AdminUsersPage() {
       });
 
       toast({
-        title: 'Mate+ Deactivated',
-        description: `Reverted ${targetUser.name || 'user'} to standard Free plan.`,
+        title: ui("Mate+ Deactivated"),
+        description: `${targetUser.name || ui('User')} · ${ui('Free')}`,
       });
     } catch (e: any) {
-      toast({ variant: 'destructive', title: 'Deactivation Failed', description: e.message });
+      toast({ variant: 'destructive', title: ui("Deactivation Failed"), description: e.message });
     }
   };
 
@@ -1120,14 +1124,14 @@ export default function AdminUsersPage() {
 
             <Select value={selectedRole} onValueChange={setSelectedRole}>
               <SelectTrigger className="h-9 text-xs w-full sm:w-32 rounded-full">
-                <SelectValue placeholder="All Roles" />
+                <SelectValue placeholder={ui("All Roles")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Roles</SelectItem>
-                <SelectItem value="user">Standard Users</SelectItem>
-                <SelectItem value="mate+">Mate+ Pro</SelectItem>
-                <SelectItem value="moderator">Moderators</SelectItem>
-                <SelectItem value="admin">Admins</SelectItem>
+                <SelectItem value="all">{ui("All Roles")}</SelectItem>
+                <SelectItem value="user">{ui("Standard Users")}</SelectItem>
+                <SelectItem value="mate+">{ui("Mate+ Pro")}</SelectItem>
+                <SelectItem value="moderator">{ui("Moderators")}</SelectItem>
+                <SelectItem value="admin">{ui("Admins")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -1167,7 +1171,7 @@ export default function AdminUsersPage() {
                           </p>
                           {isSuspended && (
                             <Badge variant="destructive" className="text-[9px] px-1 py-0">
-                              Suspended
+                              {ui("Suspended")}
                             </Badge>
                           )}
                         </div>
@@ -1184,16 +1188,16 @@ export default function AdminUsersPage() {
 
                   <div className="flex items-center justify-between text-xs pt-1 border-t border-border/50">
                     <div>
-                      <span className="text-[10px] text-muted-foreground block">Plan Status:</span>
+                      <span className="text-[10px] text-muted-foreground block">{ui("Plan Status:")}</span>
                       {targetUser.subscriptionEndDate ? (
                         <span className="text-[11px] font-medium text-role-mateplus flex items-center gap-1">
-                          <Calendar className="w-3 h-3" /> Until{' '}
+                          <Calendar className="w-3 h-3" /> {ui("Until")}{' '}
                           {new Date(targetUser.subscriptionEndDate.seconds * 1000).toLocaleDateString()}
                         </span>
                       ) : isMatePlus ? (
-                        <span className="text-[11px] font-semibold text-role-mateplus">Lifetime Plan</span>
+                        <span className="text-[11px] font-semibold text-role-mateplus">{ui("Lifetime Plan")}</span>
                       ) : (
-                        <span className="text-[11px] text-muted-foreground">Free Tier</span>
+                        <span className="text-[11px] text-muted-foreground">{ui("Free Tier")}</span>
                       )}
                     </div>
 
@@ -1204,7 +1208,7 @@ export default function AdminUsersPage() {
                         onClick={() => setEditTargetUser(targetUser)}
                         className="h-7 text-[11px] px-2 font-medium gap-1"
                       >
-                        <Edit className="w-3 h-3" /> Edit
+                        <Edit className="w-3 h-3" /> {ui("Edit")}
                       </Button>
 
                       <Button
@@ -1213,7 +1217,7 @@ export default function AdminUsersPage() {
                         onClick={() => setBadgeTargetUser(targetUser)}
                         className="h-7 text-[11px] px-2 font-medium gap-1 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/10"
                       >
-                        <Award className="w-3 h-3 text-amber-500" /> Badges ({targetUser.industryBadges?.length || targetUser.specializations?.length || 0})
+                        <Award className="w-3 h-3 text-amber-500" /> {ui("Badges (")}{targetUser.industryBadges?.length || targetUser.specializations?.length || 0})
                       </Button>
 
                       {!isMatePlus ? (
@@ -1231,7 +1235,7 @@ export default function AdminUsersPage() {
                           onClick={() => handleDeactivateDirect(targetUser)}
                           className="h-7 text-[11px] font-medium px-2.5 rounded-lg"
                         >
-                          <MinusCircle className="w-3 h-3 mr-1" /> Deactivate
+                          <MinusCircle className="w-3 h-3 mr-1" /> {ui("Deactivate")}
                         </Button>
                       )}
                       <UserActions
@@ -1246,7 +1250,7 @@ export default function AdminUsersPage() {
               );
             })
           ) : (
-            <p className="text-center py-8 text-xs text-muted-foreground">No users found.</p>
+            <p className="text-center py-8 text-xs text-muted-foreground">{ui("No users found.")}</p>
           )}
         </div>
 
@@ -1255,11 +1259,11 @@ export default function AdminUsersPage() {
           <Table className="w-full min-w-[760px]">
             <TableHeader>
               <TableRow className="text-xs">
-                <TableHead className="w-[240px]">User Account</TableHead>
-                <TableHead className="w-[200px]">Email &amp; Organization</TableHead>
-                <TableHead className="w-[110px]">Role</TableHead>
-                <TableHead className="w-[180px]">Subscription Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead className="w-[240px]">{ui("User Account")}</TableHead>
+                <TableHead className="w-[200px]">{ui("Email & Organization")}</TableHead>
+                <TableHead className="w-[110px]">{ui("Role")}</TableHead>
+                <TableHead className="w-[180px]">{ui("Subscription Status")}</TableHead>
+                <TableHead className="text-right">{ui("Actions")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody className="text-xs">
@@ -1292,7 +1296,7 @@ export default function AdminUsersPage() {
                               </p>
                               {isSuspended && (
                                 <Badge variant="destructive" className="text-[8px] px-1 py-0">
-                                  Suspended
+                                  {ui("Suspended")}
                                 </Badge>
                               )}
                             </div>
@@ -1327,13 +1331,13 @@ export default function AdminUsersPage() {
                           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                             <Calendar className="w-3.5 h-3.5 text-role-mateplus" />
                             <span>
-                              Until {new Date(targetUser.subscriptionEndDate.seconds * 1000).toLocaleDateString()}
+                              {ui("Until")} {new Date(targetUser.subscriptionEndDate.seconds * 1000).toLocaleDateString()}
                             </span>
                           </div>
                         ) : isMatePlus ? (
-                          <span className="text-role-mateplus font-medium text-xs">Lifetime / Managed</span>
+                          <span className="text-role-mateplus font-medium text-xs">{ui("Lifetime / Managed")}</span>
                         ) : (
-                          <span className="text-muted-foreground text-xs">Free Tier</span>
+                          <span className="text-muted-foreground text-xs">{ui("Free Tier")}</span>
                         )}
                       </TableCell>
                       <TableCell className="text-right">
@@ -1344,7 +1348,7 @@ export default function AdminUsersPage() {
                             onClick={() => setEditTargetUser(targetUser)}
                             className="h-7 text-xs font-semibold gap-1 px-2.5 hover:bg-primary hover:text-primary-foreground transition-all"
                           >
-                            <Edit className="w-3 h-3" /> Edit
+                            <Edit className="w-3 h-3" /> {ui("Edit")}
                           </Button>
 
                           <Button
@@ -1353,7 +1357,7 @@ export default function AdminUsersPage() {
                             onClick={() => setBadgeTargetUser(targetUser)}
                             className="h-7 text-xs font-semibold gap-1 px-2 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/10 transition-all"
                           >
-                            <Award className="w-3.5 h-3.5 text-amber-500" /> Badges ({targetUser.industryBadges?.length || targetUser.specializations?.length || 0})
+                            <Award className="w-3.5 h-3.5 text-amber-500" /> {ui("Badges (")}{targetUser.industryBadges?.length || targetUser.specializations?.length || 0})
                           </Button>
 
                           {!isMatePlus ? (
@@ -1363,7 +1367,7 @@ export default function AdminUsersPage() {
                               onClick={() => setActivateTargetUser(targetUser)}
                               className="h-7 text-xs border-role-mateplus/40 text-role-mateplus hover:bg-role-mateplus/10 font-medium px-2"
                             >
-                              <Crown className="w-3 h-3 mr-1" /> Activate
+                              <Crown className="w-3 h-3 mr-1" /> {ui("Activate")}
                             </Button>
                           ) : (
                             <Button
@@ -1372,7 +1376,7 @@ export default function AdminUsersPage() {
                               onClick={() => handleDeactivateDirect(targetUser)}
                               className="h-7 text-xs text-destructive hover:bg-destructive/10 font-medium px-2"
                             >
-                              <MinusCircle className="w-3 h-3 mr-1" /> Deactivate
+                              <MinusCircle className="w-3 h-3 mr-1" /> {ui("Deactivate")}
                             </Button>
                           )}
                           <UserActions
@@ -1389,7 +1393,7 @@ export default function AdminUsersPage() {
               ) : (
                 <TableRow>
                   <TableCell colSpan={5} className="text-center py-10 text-muted-foreground">
-                    No users found matching your search criteria.
+                    {ui("No users found matching your search criteria.")}
                   </TableCell>
                 </TableRow>
               )}
@@ -1421,26 +1425,26 @@ export default function AdminUsersPage() {
             <DialogContent className="max-w-md w-[95vw] max-h-[85vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2">
-                  <Crown className="w-5 h-5 text-role-mateplus" /> Activate Mate+ Plan
+                  <Crown className="w-5 h-5 text-role-mateplus" /> {ui("Activate Mate+ Plan")}
                 </DialogTitle>
                 <DialogDescription className="text-xs">
-                  Grant Mate+ diagnostic tools and simulation features to {activateTargetUser.name || 'this user'}.
+                  {ui("Grant Mate+ diagnostic tools and simulation features to")} {activateTargetUser.name || 'this user'}.
                 </DialogDescription>
               </DialogHeader>
 
               <div className="space-y-4 pt-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-foreground">Select Duration</label>
+                  <label className="text-xs font-semibold text-foreground">{ui("Select Duration")}</label>
                   <Select value={selectedDuration} onValueChange={setSelectedDuration}>
                     <SelectTrigger className="w-full text-xs h-9">
-                      <SelectValue placeholder="Choose duration" />
+                      <SelectValue placeholder={ui("Choose duration")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="1">1 Month Plan</SelectItem>
-                      <SelectItem value="3">3 Months Plan</SelectItem>
-                      <SelectItem value="6">6 Months Plan</SelectItem>
-                      <SelectItem value="12">1 Year (12 Months) Plan</SelectItem>
-                      <SelectItem value="lifetime">Lifetime / Permanent Access</SelectItem>
+                      <SelectItem value="1">{ui("1 Month Plan")}</SelectItem>
+                      <SelectItem value="3">{ui("3 Months Plan")}</SelectItem>
+                      <SelectItem value="6">{ui("6 Months Plan")}</SelectItem>
+                      <SelectItem value="12">{ui("1 Year (12 Months) Plan")}</SelectItem>
+                      <SelectItem value="lifetime">{ui("Lifetime / Permanent Access")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -1452,7 +1456,7 @@ export default function AdminUsersPage() {
                     onClick={() => setActivateTargetUser(null)}
                     className="text-xs"
                   >
-                    Cancel
+                    {ui("Cancel")}
                   </Button>
                   <Button
                     size="sm"
@@ -1461,7 +1465,7 @@ export default function AdminUsersPage() {
                     className="text-xs font-semibold bg-role-mateplus hover:bg-role-mateplus/90 text-white gap-1.5"
                   >
                     {isActivating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
-                    Confirm Activation
+                    {ui("Confirm Activation")}
                   </Button>
                 </div>
               </div>

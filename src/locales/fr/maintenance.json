@@ -26,6 +26,6 @@
     "searchPlaceholder": "Rechercher des utilitaires, pompes, roulements...",
     "launchTool": "Lancer l'Utilitaire",
     "noToolsFound": "Aucun utilitaire de maintenance trouvé",
-    "reliabilityCalculator": "RAMS Reliability, MTBF & MTTR Solver",
-    "reliabilityCalculatorDesc": "Calculate MTBF, MTTR, failure rate λ, availability, and mission survival probability per ISO 14224."
+    "reliabilityCalculator": "RMS Fiabilité, MTOB & MTTR Solveur",
+    "reliabilityCalculatorDesc": "Calculer la probabilité de survie de la mission, de la MTBF, de la TMTR, du taux de défaillance λ, de la disponibilité et de la mission par ISO 14224."
 }

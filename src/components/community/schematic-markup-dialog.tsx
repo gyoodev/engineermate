@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 
 type ToolType = 'pen' | 'arrow' | 'rect' | 'text';
@@ -49,6 +49,7 @@ export function SchematicMarkupDialog({
   onOpenChange,
   onSaveMarkup,
 }: SchematicMarkupDialogProps) {
+  const ui = useUiText();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [selectedTool, setSelectedTool] = useState<ToolType>('pen');
@@ -333,7 +334,7 @@ export function SchematicMarkupDialog({
               onClick={handleUndo}
               disabled={history.length === 0}
               className="h-8 text-xs gap-1"
-              title="Undo last stroke"
+              title={ui("Undo last stroke")}
             >
               <RotateCcw className="w-3.5 h-3.5" />
               {t('markup.undo') || 'Undo'}

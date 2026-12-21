@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Loader2, ShieldAlert } from "lucide-react";
 import { useUser, useFirestore } from "@/firebase";
 import { doc, onSnapshot, type Firestore } from "firebase/firestore";
-import { useTranslation } from "@/hooks/use-translation";
+import { useUiText, useTranslation } from "@/hooks/use-translation";
 import { AdminShell } from "@/components/admin/shell";
 import "./admin.css";
 
@@ -20,9 +20,10 @@ type Access = {
 // role. It is readable only by its owner (and staff) and users cannot change
 // their own roleId according to firestore.rules.
 export default function AdminLayout({ children }: { children: ReactNode }) {
+  const ui = useUiText();
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore() as Firestore | null;
-  const { t, lang } = useTranslation("admin");
+  const { t } = useTranslation("admin");
   const [access, setAccess] = useState<Access | null>(null);
   const [attempt, setAttempt] = useState(0);
 
@@ -75,9 +76,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         </h1>
         <p className="text-muted-foreground text-sm">
           {access?.error === "unavailable"
-            ? lang === "bg"
-              ? "Профилът не можа да бъде зареден от базата данни. Проверете връзката и опитайте отново."
-              : "Your profile could not be loaded from the database. Check your connection and try again."
+            ? ui("Your profile could not be loaded from the database. Check your connection and try again.")
             : t("layout.accessDeniedDescription")}
         </p>
         {access?.error && user && (
@@ -86,7 +85,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             className="rounded-lg bg-primary px-4 py-2 text-primary-foreground"
             onClick={() => setAttempt((n) => n + 1)}
           >
-            {lang === "bg" ? "Опитай отново" : "Retry"}
+            {ui("Retry")}
           </button>
         )}
         <Link
@@ -97,9 +96,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             ? t("layout.moderatorPanel")
             : user
               ? t("layout.goToDashboard")
-              : lang === "bg"
-                ? "Вход"
-                : "Sign in"}
+              : ui("Sign in")}
         </Link>
       </section>
     );

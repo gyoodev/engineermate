@@ -109,20 +109,22 @@
         "status": "Stato",
         "date": "Data"
     },
-    "createAccount": "Create account",
-    "achievementsTitle": "Community badges and achievements",
-    "achievementsDesc": "Automatically awarded for technical contributions.",
-    "fullName": "Full name",
-    "workplacePlaceholder": "Enter your workplace",
-    "jobTypePlaceholder": "Enter your job title",
-    "areaOfExpertisePlaceholder": "Enter your expertise",
-    "countryPlaceholder": "Select your country",
-    "countrySearchPlaceholder": "Search countries",
-    "countryNoResult": "No country found",
+    "createAccount": "Crea un account",
+    "achievementsTitle": "Badge e risultati della community",
+    "achievementsDesc": "Assegnato automaticamente per i contributi tecnici.",
+    "fullName": "Nome completo",
+    "workplacePlaceholder": "Inserisci il tuo posto di lavoro",
+    "jobTypePlaceholder": "Inserisci il tuo titolo professionale",
+    "areaOfExpertisePlaceholder": "Inserisci la tua esperienza",
+    "countryPlaceholder": "Seleziona il tuo paese",
+    "countrySearchPlaceholder": "Cerca paesi",
+    "countryNoResult": "Nessun paese trovato",
     "uploads": {
-        "title": "Uploaded files",
-        "description": "Files uploaded by this account. New attachments are hosted on MEGA.",
-        "open": "Preview / Download",
-        "empty": "No files uploaded yet."
-    }
+        "title": "File caricati",
+        "description": "File caricati da questo account. I nuovi allegati sono ospitati su MEGA.",
+        "open": "Anteprima/Scarica",
+        "empty": "Nessun file ancora caricato."
+    },
+    "moderator": "Moderatore",
+    "admin": "Amministratore"
 }

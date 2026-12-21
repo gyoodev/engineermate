@@ -1,5 +1,5 @@
 {
-    "title": "Mate+ プレミアムエンジニアリングツール",
+    "title": "Mate+ プレミアム工学ツール",
     "description": "12種類のリアルタイムシミュレータ、AI故障診断エンジン、精密物理ソルバーの統合スイート。",
     "notSubscribedTitle": "これは Mate+ プレミアム限定機能です",
     "notSubscribedDescription": "このツールは Mate+ 会員限定です。ご利用にはプランのアップグレードが必要です。",
@@ -15,7 +15,8 @@
         "electrical": "電気工学",
         "mechanical": "機械工学",
         "fluid": "流体・油圧",
-        "kpi": "📊 KPI & Reliability"
+        "kpi": "📊 KPI と信頼性",
+        "workbench": "ワークベンチ"
     },
     "tools": {
         "hydraulics-flow": {
@@ -31,39 +32,39 @@
             "description": "部品の写真をアップロードして、型番スペックや材質を自動識別します。",
             "toast": {
                 "noImage": {
-                    "title": "Image required",
-                    "description": "Upload an image first."
+                    "title": "画像が必要です",
+                    "description": "まず画像をアップロードしてください。"
                 },
                 "error": {
-                    "title": "Recognition failed",
-                    "description": "Could not recognize this part."
+                    "title": "認識に失敗しました",
+                    "description": "この部分を認識できませんでした。"
                 }
             },
             "premiumFeature": {
-                "title": "Mate+ feature",
-                "description": "Upgrade to use part recognition.",
-                "upgradeButton": "Upgrade to Mate+"
+                "title": "メイト+機能",
+                "description": "部品認識を使用するようにアップグレードします。",
+                "upgradeButton": "Mate+ にアップグレード"
             },
             "input": {
-                "imageLabel": "Part image",
-                "uploadInstruction": "Upload a clear image",
-                "descriptionLabel": "Additional description",
-                "descriptionPlaceholder": "Describe the part or symptoms",
-                "recognizingButton": "Recognizing...",
-                "recognizeButton": "Recognize part"
+                "imageLabel": "部分画像",
+                "uploadInstruction": "鮮明な画像をアップロードしてください",
+                "descriptionLabel": "追加説明",
+                "descriptionPlaceholder": "部位または症状を説明してください",
+                "recognizingButton": "認識中...",
+                "recognizeButton": "部分を認識"
             },
             "results": {
-                "title": "Recognition results",
-                "loading": "Analyzing image...",
-                "errorTitle": "No result",
-                "partName": "Part name",
-                "materials": "Materials",
-                "description": "Description",
-                "manufacturerUrl": "Manufacturer website",
-                "visitManufacturer": "Visit manufacturer",
-                "productUrl": "Product page",
-                "viewProductPage": "View product page",
-                "noResults": "No results found"
+                "title": "認識結果",
+                "loading": "画像を分析中...",
+                "errorTitle": "結果はありません",
+                "partName": "部品名",
+                "materials": "素材:",
+                "description": "説明",
+                "manufacturerUrl": "メーカーサイト",
+                "visitManufacturer": "メーカーにアクセス",
+                "productUrl": "商品ページ",
+                "viewProductPage": "製品ページを見る",
+                "noResults": "結果が見つかりませんでした"
             }
         },
         "vibration-analysis": {
@@ -103,28 +104,80 @@
             "description": "稼働率・性能稼働率・良品率から生産設備の総合効率を算出します。"
         },
         "mttr-calculator": {
-            "title": "MTTR (Mean Time To Repair) Calculator",
-            "description": "Calculate average corrective maintenance and recovery duration per incident to evaluate maintainability and technician efficiency."
+            "title": "MTTR (平均修復時間) 計算ツール",
+            "description": "保守性と技術者の効率を評価するために、インシデントごとの平均修正メンテナンスと復旧期間を計算します。"
         },
         "mtbf-calculator": {
-            "title": "MTBF (Mean Time Between Failures) Calculator",
-            "description": "Evaluate mean operating uptime hours between breakdowns to benchmark machine reliability and availability."
+            "title": "MTBF (平均故障間隔) 計算ツール",
+            "description": "マシンの信頼性と可用性のベンチマークとして、故障と故障の間の平均稼働時間を評価します。"
         },
         "malfunction-rate-calculator": {
-            "title": "Malfunction & Failure Rate (λ) Calculator",
-            "description": "Determine failure frequency (λ), FIT rates per billion hours, and annualized failure percentage (AFR %)."
+            "title": "誤動作および故障率 (λ) 計算ツール",
+            "description": "故障頻度 (λ)、10 億時間あたりの FIT 率、および年間故障率 (AFR %) を決定します。"
         },
         "reliability-mtbf-mttr": {
-            "title": "Industrial Reliability & RAMS Solver (MTBF / MTTR)",
-            "description": "Calculate MTBF, MTTR, MTTF, failure rate λ, inherent availability Ao, and exponential mission reliability curves R(t) per ISO 14224."
+            "title": "産業用信頼性および RAMS ソルバー (MTBF / MTTR)",
+            "description": "ISO 14224 に従って、MTBF、MTTR、MTTF、故障率 λ、固有の可用性 Ao、指数関数的ミッション信頼性曲線 R(t) を計算します。"
         },
         "ai-copilot": {
-            "title": "AI engineering copilot",
-            "description": "Get engineering assistance and diagnostic guidance."
+            "title": "AI エンジニアリング副操縦士",
+            "description": "エンジニアリング支援と診断指導を受けてください。"
         },
         "hydraulic-simulator": {
-            "title": "Hydraulic simulator",
-            "description": "Model hydraulic system performance."
+            "title": "油圧シミュレータ",
+            "description": "油圧システムのパフォーマンスをモデル化します。"
+        },
+        "harmonic-distortion": {
+            "title": "IEEE 519 総高調波ひずみ（THD）",
+            "description": "個々の高調波スペクトルから電圧および電流の高調波歪み (THD-V / THD-I) を計算します。"
+        },
+        "cable-thermal-derating": {
+            "title": "IEC 60364 熱デレーティングマトリックス",
+            "description": "周囲熱、レースウェイの結束、土壌の熱抵抗率に基づいてケーブルの電流容量ディレーティングをシミュレートします。"
+        },
+        "belt-pulley-speed": {
+            "title": "プーリー＆ベルト伝動速度",
+            "description": "駆動回転数、中心間距離、ピッチライン速度、トルク倍率を解きます。"
+        },
+        "pump-flow": {
+            "title": "遠心ポンプ動作曲線",
+            "description": "ポンプの性能曲線、油圧出力 (kW/HP)、および総動水頭 (TDH) を分析します。"
+        },
+        "thermal-expansion": {
+            "title": "熱線伸びとクリアランス",
+            "description": "さまざまな工業用温度勾配にわたるシャフトの成長と膨張ループの要件を計算します。"
+        },
+        "ai-maintenance-report": {
+            "title": "AI メンテナンス レポート ジェネレーター",
+            "description": "現場の症状、測定値、機器の写真から専門的なメンテナンスレポートを作成します。"
+        },
+        "machine-health-score": {
+            "title": "マシンヘルススコアダッシュボード",
+            "description": "振動、温度、実行時間、障害履歴を組み合わせて、透明な資産健全性スコアを作成します。"
+        },
+        "sensor-anomaly-detector": {
+            "title": "センサーのトレンドと異常検出器",
+            "description": "CSV テレメトリをアップロードして、スパイク、トレンド、異常なセンサー読み取り値を表面化します。"
+        },
+        "spare-parts-optimizer": {
+            "title": "スペアパーツ最適化ツール",
+            "description": "安全在庫、再注文ポイント、重要度バッファー、在庫金額を計算します。"
+        },
+        "plc-modbus-diagnostics": {
+            "title": "PLC / Modbus 診断アシスタント",
+            "description": "ガイド付きトラブルシューティング シーケンスに従ってアラーム コードを分析し、スナップショットと I/O 状態を登録します。"
+        },
+        "electrical-fault-analyzer": {
+            "title": "電気的故障および短絡アナライザー",
+            "description": "三相の予想故障電流を推定し、ブレーカーの遮断容量を確認します。"
+        },
+        "pump-system-optimizer": {
+            "title": "ポンプ システム カーブ オプティマイザー",
+            "description": "システムの揚程要求とポンプ揚程を比較し、動作点を推定します。"
+        },
+        "maintenance-sop-builder": {
+            "title": "デジタルメンテナンス SOP ビルダー",
+            "description": "安全制御、手順、印刷可能なエクスポートを備えた構造化されたメンテナンス手順を作成します。"
         }
     },
     "premiumFeature": {

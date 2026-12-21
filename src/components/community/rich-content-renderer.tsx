@@ -5,7 +5,7 @@ import { CodeSnippetBlock } from './code-snippet-block';
 import { InlineCalculatorEmbed } from './inline-calculator-embed';
 import { CommunityPoll, PollData } from './community-poll';
 import { cn } from '@/lib/utils';
-import { useTranslation } from '@/hooks/use-translation';
+import { useUiText, useTranslation } from '@/hooks/use-translation';
 
 interface RichContentRendererProps {
   content: string;
@@ -22,6 +22,7 @@ export function RichContentRenderer({
   markupImage,
   className,
 }: RichContentRendererProps) {
+  const ui = useUiText();
   const { t } = useTranslation('community');
   if (!content) return null;
 
@@ -66,7 +67,7 @@ export function RichContentRenderer({
             {t('markup.attachedTitle') || 'Attached Annotated Schematic:'}
           </span>
           <div className="rounded-lg overflow-hidden border shadow-sm max-w-2xl bg-white">
-            <img src={markupImage} alt="Annotated Schematic" className="w-full object-contain max-h-[450px]" />
+            <img src={markupImage} alt={ui("Annotated Schematic")} className="w-full object-contain max-h-[450px]" />
           </div>
         </div>
       )}
