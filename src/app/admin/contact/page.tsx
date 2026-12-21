@@ -217,10 +217,10 @@ export default function AdminContactPage() {
           body: JSON.stringify({
             to: selectedSubmission.email,
             recipientName: selectedSubmission.name,
-            subject: `Re: ${selectedSubmission.subject} [EngineerMate Support]`,
+            subject: `Re: ${selectedSubmission.subject} [TechMate Support]`,
             replyText: replyText.trim(),
             originalMessage: selectedSubmission.message,
-            adminName: userProfile?.name || user?.displayName || 'EngineerMate Support',
+            adminName: userProfile?.name || user?.displayName || 'TechMate Support',
             submissionId: selectedSubmission.id,
           }),
         });
@@ -270,9 +270,9 @@ export default function AdminContactPage() {
 
   // Launch External Email Client (1-Click Mailto)
   const handleOpenMailClient = (sub: any) => {
-    const subject = encodeURIComponent(`Re: ${sub.subject} [EngineerMate Support]`);
+    const subject = encodeURIComponent(`Re: ${sub.subject} [TechMate Support]`);
     const body = encodeURIComponent(
-      `Hello ${sub.name},\n\n${replyText ? replyText + '\n\n' : ''}---\nBest regards,\n${userProfile?.name || 'EngineerMate Support Team'}\nEngineerMate Industrial Engineering Platform\nhttps://engineermate.com`
+      `Hello ${sub.name},\n\n${replyText ? replyText + '\n\n' : ''}---\nBest regards,\n${userProfile?.name || 'TechMate Support Team'}\nTechMate Industrial Engineering Platform\nhttps://engineermate.com`
     );
     window.open(`mailto:${sub.email}?subject=${subject}&body=${body}`, '_blank');
   };
@@ -308,7 +308,7 @@ export default function AdminContactPage() {
     switch (templateType) {
       case 'technical':
         setReplyText(
-          `Hello ${senderName},\n\nThank you for reaching out to EngineerMate Technical Support.\n\nWe have reviewed the calculation parameters and machinery specifications you provided. Based on our diagnostic solver, ...\n\nPlease let us know if you require further telemetry checks or PLC logic adjustments.`
+          `Hello ${senderName},\n\nThank you for reaching out to TechMate Technical Support.\n\nWe have reviewed the calculation parameters and machinery specifications you provided. Based on our diagnostic solver, ...\n\nPlease let us know if you require further telemetry checks or PLC logic adjustments.`
         );
         break;
       case 'billing':
@@ -323,7 +323,7 @@ export default function AdminContactPage() {
         break;
       case 'general':
         setReplyText(
-          `Hello ${senderName},\n\nThank you for contacting EngineerMate.\n\nRegarding your inquiry, ...\n\nFeel free to reply if you have any additional questions!`
+          `Hello ${senderName},\n\nThank you for contacting TechMate.\n\nRegarding your inquiry, ...\n\nFeel free to reply if you have any additional questions!`
         );
         break;
     }

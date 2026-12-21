@@ -27,7 +27,7 @@
         "activeUsers": "Çevrimiçi Aktif Kullanıcılar",
         "activeUsersDescription": "Son 5 dakikada aktif olan kullanıcılar.",
         "welcome": "Hoş Geldiniz, {{name}}!",
-        "hubDescription": "EngineerMate yönetim merkezine hoş geldiniz.",
+        "hubDescription": "TechMate yönetim merkezine hoş geldiniz.",
         "hubNav": {
             "users": "Kullanıcı rollerini yönetin ve uyarılar verin.",
             "community": "Forum kategorilerini ve konuları denetleyin.",

@@ -1,6 +1,6 @@
 {
     "title": "Criar uma Conta",
-    "description": "Junte-se ao EngineerMate para aceder a ferramentas avançadas e a uma comunidade de especialistas.",
+    "description": "Junte-se ao TechMate para aceder a ferramentas avançadas e a uma comunidade de especialistas.",
     "fullName": "Nome Completo",
     "email": "E-mail",
     "password": "Palavra-passe",
@@ -56,7 +56,7 @@
     },
     "toast": {
         "successTitle": "Conta Criada",
-        "successDescription": "Bem-vindo ao EngineerMate! Já pode iniciar sessão.",
+        "successDescription": "Bem-vindo ao TechMate! Já pode iniciar sessão.",
         "errorTitle": "Falha no Registo",
         "errorDescription": "Ocorreu um erro inesperado. Por favor, tente novamente."
     },

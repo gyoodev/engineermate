@@ -134,7 +134,7 @@ export async function createPayPalOrderOnServer({
     purchase_units: [
       {
         reference_id: 'default',
-        description: 'EngineerMate Mate+ Subscription (1 Month)',
+        description: 'TechMate Mate+ Subscription (1 Month)',
         custom_id: userId,
         amount: {
           currency_code: targetCurrency,
@@ -143,7 +143,7 @@ export async function createPayPalOrderOnServer({
       },
     ],
     application_context: {
-      brand_name: 'EngineerMate',
+      brand_name: 'TechMate',
       shipping_preference: 'NO_SHIPPING',
       user_action: 'PAY_NOW',
     },

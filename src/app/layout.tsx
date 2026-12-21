@@ -18,7 +18,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'EngineerMate',
+  title: 'TechMate',
   manifest:'/manifest.webmanifest',
   icons:{icon:'/mark.svg'},
   description: 'Your all-in-one partner for engineering challenges.',

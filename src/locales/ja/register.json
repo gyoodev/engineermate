@@ -1,6 +1,6 @@
 {
     "title": "アカウント作成",
-    "description": "EngineerMate に参加して、高度な計算ツールと専門家コミュニティを活用しましょう。",
+    "description": "TechMate に参加して、高度な計算ツールと専門家コミュニティを活用しましょう。",
     "fullName": "氏名",
     "email": "メールアドレス",
     "password": "パスワード",
@@ -56,7 +56,7 @@
     },
     "toast": {
         "successTitle": "アカウント作成完了",
-        "successDescription": "EngineerMate へようこそ！ログインしてください。",
+        "successDescription": "TechMate へようこそ！ログインしてください。",
         "errorTitle": "登録に失敗しました",
         "errorDescription": "予期しないエラーが発生しました。もう一度お試しください。"
     },

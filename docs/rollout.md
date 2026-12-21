@@ -1,4 +1,4 @@
-# EngineerMate rollout
+# TechMate rollout
 
 Use Node 22.13+ and a test Firebase project first. Set the client environment fields listed in `src/firebase/config.ts`, server credentials in `src/firebase/admin.ts`, and ensure both refer to the same project. With no Firebase configuration the local workbench is available; cloud functions require setup.
 

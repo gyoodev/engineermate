@@ -1,6 +1,6 @@
 {
     "title": "Hesap Oluştur",
-    "description": "Güçlü mühendislik araçlarına ve uzman topluluğuna erişmek için EngineerMate'e katılın.",
+    "description": "Güçlü mühendislik araçlarına ve uzman topluluğuna erişmek için TechMate'e katılın.",
     "fullName": "Ad Soyad",
     "email": "E-posta",
     "password": "Şifre",
@@ -56,7 +56,7 @@
     },
     "toast": {
         "successTitle": "Hesap Oluşturuldu",
-        "successDescription": "EngineerMate'e hoş geldiniz! Artık giriş yapabilirsiniz.",
+        "successDescription": "TechMate'e hoş geldiniz! Artık giriş yapabilirsiniz.",
         "errorTitle": "Kayıt Başarısız",
         "errorDescription": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin."
     },

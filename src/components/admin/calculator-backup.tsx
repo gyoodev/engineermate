@@ -14,7 +14,7 @@ export function CalculatorBackup({ busy }: { busy?: boolean }) {
     const file = new Blob([exportSettings(disabled, plans)], { type: 'application/json' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(file);
-    link.download = `engineermate-calculators-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `techmate-calculators-${new Date().toISOString().slice(0, 10)}.json`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }

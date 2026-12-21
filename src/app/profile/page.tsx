@@ -214,7 +214,7 @@ function ProfilePageContent() {
         <section className="social-hero blueprint">
           <SocialDrawing profile/>
           <div className="social-copy">
-            <div className="draft-label"><Lock size={15}/> EngineerMate</div>
+            <div className="draft-label"><Lock size={15}/> TechMate</div>
             <h1>{t('title') || 'My Profile'}<span>.</span></h1>
             <p>{t('description')}</p>
             <div className="social-actions">

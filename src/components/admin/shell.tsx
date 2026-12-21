@@ -123,7 +123,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <div>
             <div className="draft-label">
               <i />
-              EngineerMate / {t("layout.adminPanel") || "Admin"}
+              TechMate / {t("layout.adminPanel") || "Admin"}
             </div>
             <h1>
               {label(current[1])}

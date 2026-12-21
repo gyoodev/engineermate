@@ -686,7 +686,7 @@ function ThreadListItem({
   );
   const { data: author } = useDoc(authorRef);
 
-  const authorName = user && author ? author.name || 'Engineer' : 'EngineerMate_User';
+  const authorName = user && author ? author.name || 'Engineer' : 'TechMate_User';
   const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : null;
   const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
 
@@ -1002,7 +1002,7 @@ function CommunityPageContent() {
       <section className="social-hero blueprint">
         <SocialDrawing/>
         <div className="social-copy">
-          <div className="draft-label"><Users size={16}/> EngineerMate</div>
+          <div className="draft-label"><Users size={16}/> TechMate</div>
           <h1>{t('title') || 'Community Forum'}<span>.</span></h1>
           <p>{t('description')}</p>
           <div className="social-actions">

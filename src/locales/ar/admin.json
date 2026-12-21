@@ -27,7 +27,7 @@
         "activeUsers": "المستخدمون النشطون الآن",
         "activeUsersDescription": "المستخدمون المتواجدون خلال آخر 5 دقائق.",
         "welcome": "مرحبًا بك، {{name}}!",
-        "hubDescription": "مركز التحكم لإدارة منصة EngineerMate بالكامل.",
+        "hubDescription": "مركز التحكم لإدارة منصة TechMate بالكامل.",
         "hubNav": {
             "users": "إدارة رتب المستخدمين وإصدار الإنذارات.",
             "community": "إدارة أقسام المنتدى ومراجعة المواضيع.",

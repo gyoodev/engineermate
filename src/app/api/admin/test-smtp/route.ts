@@ -50,20 +50,20 @@ export async function POST(req: NextRequest) {
     const recipient = testEmail || config.smtpSenderEmail || config.smtpUser;
     if (recipient) {
       await transporter.sendMail({
-        from: `"${config.smtpSenderName || 'EngineerMate Support'}" <${config.smtpSenderEmail || config.smtpUser}>`,
+        from: `"${config.smtpSenderName || 'TechMate Support'}" <${config.smtpSenderEmail || config.smtpUser}>`,
         to: recipient,
-        subject: 'EngineerMate SMTP Test Connection Successful',
-        text: `Hello,\n\nThis is a test email confirming that your EngineerMate SMTP mailer configuration is operating correctly.\n\nHost: ${config.smtpHost}\nPort: ${config.smtpPort}\nTimestamp: ${new Date().toISOString()}\n\nBest regards,\nEngineerMate Command Center`,
+        subject: 'TechMate SMTP Test Connection Successful',
+        text: `Hello,\n\nThis is a test email confirming that your TechMate SMTP mailer configuration is operating correctly.\n\nHost: ${config.smtpHost}\nPort: ${config.smtpPort}\nTimestamp: ${new Date().toISOString()}\n\nBest regards,\nTechMate Command Center`,
         html: `
           <div style="font-family: sans-serif; background-color: #0b1329; color: #f8fafc; padding: 24px; border-radius: 12px;">
-            <h2 style="color: #38bdf8; margin-top: 0;">EngineerMate SMTP Test Connection</h2>
+            <h2 style="color: #38bdf8; margin-top: 0;">TechMate SMTP Test Connection</h2>
             <p style="color: #94a3b8;">This test email confirms that your outgoing SMTP mail server configuration is fully operational.</p>
             <div style="background-color: #111e38; border: 1px solid #1e3a66; padding: 12px 16px; border-radius: 8px; font-family: monospace; font-size: 13px; color: #34d399;">
               &check; Authentication & TLS Handshake Verified<br />
               &check; Host: ${config.smtpHost}:${config.smtpPort}<br />
               &check; Sender: ${config.smtpSenderName} &lt;${config.smtpSenderEmail || config.smtpUser}&gt;
             </div>
-            <p style="font-size: 12px; color: #64748b; margin-top: 16px;">Sent automatically from the EngineerMate Administrator Settings page.</p>
+            <p style="font-size: 12px; color: #64748b; margin-top: 16px;">Sent automatically from the TechMate Administrator Settings page.</p>
           </div>
         `,
       });

@@ -98,7 +98,7 @@ export function WorkInstructionExportDialog({
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-lg text-primary tracking-tight uppercase">
-                  ENGINEERMATE
+                  TECHMATE
                 </span>
                 <span className="text-muted-foreground text-xs font-semibold">
                   {ui("| STANDARD OPERATING PROCEDURE")}

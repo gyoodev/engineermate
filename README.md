@@ -1,4 +1,4 @@
-# EngineerMate
+# TechMate
 
 This is an all-in-one web application designed for electrical and maintenance engineers, built with Next.js and Firebase in Firebase Studio.
 

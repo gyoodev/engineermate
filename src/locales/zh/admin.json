@@ -27,7 +27,7 @@
         "activeUsers": "当前实时在线用户",
         "activeUsersDescription": "在最近 5 分钟内有活动记录的活跃用户数。",
         "welcome": "欢迎回来，{{name}}！",
-        "hubDescription": "这里是 EngineerMate 工业工程平台的集中管控中心。",
+        "hubDescription": "这里是 TechMate 工业工程平台的集中管控中心。",
         "hubNav": {
             "users": "配置用户角色权限与下发违规警告记录。",
             "community": "维护论坛技术分类板块与审核讨论帖。",

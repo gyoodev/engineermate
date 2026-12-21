@@ -70,7 +70,7 @@ export function QuickSearch() {
         aria-describedby={undefined}
         className="w-[94vw] rounded-2xl"
       >
-        <DialogTitle>{ui("Search EngineerMate")}</DialogTitle>
+        <DialogTitle>{ui("Search TechMate")}</DialogTitle>
         <Input
           autoFocus
           value={filter}

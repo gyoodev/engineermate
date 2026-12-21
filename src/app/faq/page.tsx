@@ -52,7 +52,7 @@ export default function FaqPage() {
           {t('title') || 'Frequently Asked Questions'}
         </PageHeaderTitle>
         <PageHeaderDescription className="text-xs sm:text-sm text-muted-foreground">
-          {t('description') || 'Find answers to common questions about EngineerMate, Mate+ subscriptions, physical simulation tools, and payments.'}
+          {t('description') || 'Find answers to common questions about TechMate, Mate+ subscriptions, physical simulation tools, and payments.'}
         </PageHeaderDescription>
       </div>
 

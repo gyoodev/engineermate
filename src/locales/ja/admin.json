@@ -27,7 +27,7 @@
         "activeUsers": "リアルタイム接続ユーザー",
         "activeUsersDescription": "過去5分間にアクセスがあったユーザー数。",
         "welcome": "ようこそ、{{name}} さん！",
-        "hubDescription": "EngineerMate プラットフォームの管理コンソールです。",
+        "hubDescription": "TechMate プラットフォームの管理コンソールです。",
         "hubNav": {
             "users": "ユーザーロールの変更と警告処分の発行。",
             "community": "フォーラムのカテゴリ管理とトピック監視。",

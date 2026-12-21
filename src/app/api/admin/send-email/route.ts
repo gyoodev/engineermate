@@ -39,21 +39,21 @@ export async function POST(req: NextRequest) {
 
     // 2. Prepare transporter and content
     const transporter = createTransporter(config);
-    const emailSubject = subject || 'Response to your EngineerMate Inquiry';
+    const emailSubject = subject || 'Response to your TechMate Inquiry';
 
     const htmlContent = generateContactReplyHtml({
       recipientName: recipientName || 'Engineer',
       subject: emailSubject,
       replyText,
       originalMessage,
-      adminName: adminName || config.smtpSenderName || 'EngineerMate Support',
+      adminName: adminName || config.smtpSenderName || 'TechMate Support',
     });
 
     const info = await transporter.sendMail({
-      from: `"${config.smtpSenderName || 'EngineerMate Support'}" <${config.smtpSenderEmail || config.smtpUser}>`,
+      from: `"${config.smtpSenderName || 'TechMate Support'}" <${config.smtpSenderEmail || config.smtpUser}>`,
       to,
       subject: emailSubject,
-      text: `${replyText}\n\n---\nEngineerMate Industrial Engineering Support\nhttps://engineermate.com`,
+      text: `${replyText}\n\n---\nTechMate Industrial Engineering Support\nhttps://engineermate.com`,
       html: htmlContent,
     });
 

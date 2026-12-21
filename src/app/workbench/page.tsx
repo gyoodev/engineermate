@@ -128,7 +128,7 @@ function ActiveWorkbench({ solvers }: { solvers: Solver[] }) {
       <div className="flex justify-between gap-3 items-center">
         <div>
           <p className="uppercase tracking-widest text-primary text-xs">
-            EngineerMate / {solvers.length} {ui("tools")}
+            TechMate / {solvers.length} {ui("tools")}
           </p>
           <h1 className="page-title text-2xl md:text-4xl font-headline font-bold mt-1 tracking-tight">
             {ui("Engineering workbench")}

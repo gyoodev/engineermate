@@ -111,7 +111,7 @@ export default function LoginPage() {
         <section className="hidden flex-col justify-between px-10 py-10 lg:flex xl:px-16">
           <Link href="/" className="group flex w-fit items-center gap-3">
             <img src="/mark.svg" alt="" className="h-10 w-10 rounded-xl shadow-lg shadow-orange-500/20" />
-            <span className="text-lg font-bold tracking-tight">Engineer<span className="text-orange-400">Mate</span></span>
+            <span className="text-lg font-bold tracking-tight">Tech<span className="text-orange-400">Mate</span></span>
           </Link>
 
           <div className="max-w-xl">
@@ -140,7 +140,7 @@ export default function LoginPage() {
           </div>
 
           <p className="text-xs text-slate-500">
-            © {new Date().getFullYear()} EngineerMate · {ui('Built for engineers who keep systems moving.')}
+            © {new Date().getFullYear()} TechMate · {ui('Built for engineers who keep systems moving.')}
           </p>
         </section>
 
@@ -150,7 +150,7 @@ export default function LoginPage() {
               <div className="flex items-center justify-between lg:hidden">
                 <Link href="/" className="flex items-center gap-2">
                   <img src="/mark.svg" alt="" className="h-9 w-9 rounded-lg" />
-                  <span className="font-bold">Engineer<span className="text-orange-400">Mate</span></span>
+                  <span className="font-bold">Tech<span className="text-orange-400">Mate</span></span>
                 </Link>
                 <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
                   {ui("Secure")}

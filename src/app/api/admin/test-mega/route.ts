@@ -23,8 +23,8 @@ export async function POST(req: Request) {
   try {
     const start = Date.now();
     const data = await uploadToMega(
-      Buffer.from(`EngineerMate MEGA upload test\n${new Date(start).toISOString()}\n`),
-      `engineermate_test_${start}.txt`,
+      Buffer.from(`TechMate MEGA upload test\n${new Date(start).toISOString()}\n`),
+      `techmate_test_${start}.txt`,
       { test: body.data },
     );
     return Response.json({ success: true, data, latency: `${Date.now() - start}ms` });

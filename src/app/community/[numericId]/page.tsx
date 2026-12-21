@@ -239,7 +239,7 @@ function CommentItem({
   );
   const { data: author, isLoading } = useDoc(authorRef);
 
-  const authorName = user && author ? author.name || 'Engineer' : 'EngineerMate_User';
+  const authorName = user && author ? author.name || 'Engineer' : 'TechMate_User';
   const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : UserIcon;
   const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
   const roleName = user && author ? t(`thread.${author.roleId?.replace('+', '') || 'user'}Role`) : t('thread.memberRole');
@@ -716,7 +716,7 @@ export default function ThreadDetailPage() {
     }
   };
 
-  const authorName = user && author ? author.name || 'Engineer' : 'EngineerMate_User';
+  const authorName = user && author ? author.name || 'Engineer' : 'TechMate_User';
   const roleColorClass = user && author ? roleColorMap[author.roleId] : '';
   const RoleIcon = user && author ? roleIconMap[author.roleId] || Star : UserIcon;
 

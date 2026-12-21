@@ -27,7 +27,7 @@
         "activeUsers": "Aktive Benutzer online",
         "activeUsersDescription": "Benutzer mit Aktivität in den letzten 5 Minuten.",
         "welcome": "Willkommen, {{name}}!",
-        "hubDescription": "Dies ist Ihre Zentrale für die Verwaltung von EngineerMate.",
+        "hubDescription": "Dies ist Ihre Zentrale für die Verwaltung von TechMate.",
         "hubNav": {
             "users": "Benutzerrollen verwalten und Verwarnungen aussprechen.",
             "community": "Kategorien verwalten und Diskussionen moderieren.",

@@ -113,7 +113,7 @@ export function Navbar({ settings }: { settings?: any }) {
     }
   };
 
-  const siteName = settings?.siteName || 'EngineerMate';
+  const siteName = settings?.siteName || 'TechMate';
 
   const isRouteActive = (href: string) => {
     if (href === '/') return pathname === '/';
@@ -129,7 +129,7 @@ export function Navbar({ settings }: { settings?: any }) {
             <AppLogo />
             <div className="flex flex-col">
               <span className="text-xl font-bold font-headline tracking-tight text-foreground">
-                {siteName==='EngineerMate'?<>Engineer<span className="text-primary">Mate</span></>:siteName}
+                {siteName==='TechMate'?<>Tech<span className="text-primary">Mate</span></>:siteName}
               </span>
             </div>
           </Link>

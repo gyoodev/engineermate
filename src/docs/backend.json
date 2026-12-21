@@ -5,7 +5,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "UserProfile",
       "type": "object",
-      "description": "Represents a user profile in the EngineerMate application.",
+      "description": "Represents a user profile in the TechMate application.",
       "properties": {
         "id": {
           "type": "string",
@@ -343,7 +343,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "AppSettings",
       "type": "object",
-      "description": "Stores global settings for the EngineerMate application.",
+      "description": "Stores global settings for the TechMate application.",
       "properties": {
         "siteName": {
           "type": "string",

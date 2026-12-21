@@ -27,7 +27,7 @@
         "activeUsers": "Usuarios Activos Online",
         "activeUsersDescription": "Usuarios con actividad en los últimos 5 minutos.",
         "welcome": "¡Bienvenido, {{name}}!",
-        "hubDescription": "Este es su centro de administración para EngineerMate.",
+        "hubDescription": "Este es su centro de administración para TechMate.",
         "hubNav": {
             "users": "Gestionar roles de usuario y emitir advertencias.",
             "community": "Administrar categorías y revisar discusiones del foro.",

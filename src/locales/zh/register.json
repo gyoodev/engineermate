@@ -1,6 +1,6 @@
 {
     "title": "创建新账户",
-    "description": "加入 EngineerMate，使用专业级工程计算与诊断工具并融入工程师社区。",
+    "description": "加入 TechMate，使用专业级工程计算与诊断工具并融入工程师社区。",
     "fullName": "姓名",
     "email": "电子邮箱",
     "password": "密码",
@@ -56,7 +56,7 @@
     },
     "toast": {
         "successTitle": "账户注册成功",
-        "successDescription": "欢迎加入 EngineerMate！您现在可以登录系统。",
+        "successDescription": "欢迎加入 TechMate！您现在可以登录系统。",
         "errorTitle": "注册失败",
         "errorDescription": "发生意外错误，请重试。"
     },

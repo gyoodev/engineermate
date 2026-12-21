@@ -146,7 +146,7 @@ export default function ContactUsPage() {
           <Mail className="w-3.5 h-3.5" /> {t('contact.badge') || 'Support & Inquiries'}
         </Badge>
         <PageHeaderTitle className="text-3xl sm:text-4xl font-bold tracking-tight">
-          {t('contact.title') || 'Contact EngineerMate'}
+          {t('contact.title') || 'Contact TechMate'}
         </PageHeaderTitle>
         <PageHeaderDescription className="text-xs sm:text-sm text-muted-foreground">
           {t('contact.subtitle') ||

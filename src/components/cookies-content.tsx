@@ -21,7 +21,7 @@ export function CookiesContent() {
         </h2>
         <p>
           {t('policy.whatAreCookiesContent') ||
-            'Cookies and browser local storage are small text files or key-value data structures placed on your computer or mobile device when you access EngineerMate. They are widely utilized by modern web applications to make platforms work efficiently, ensure session security, and store personal engineering preferences.'}
+            'Cookies and browser local storage are small text files or key-value data structures placed on your computer or mobile device when you access TechMate. They are widely utilized by modern web applications to make platforms work efficiently, ensure session security, and store personal engineering preferences.'}
         </p>
       </section>
 

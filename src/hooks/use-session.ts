@@ -41,7 +41,7 @@ export function useSession() {
           if (lastVisit !== today) {
             toast({
               title: t('welcomeBackToast.title') || 'Welcome Back',
-              description: t('welcomeBackToast.description') || 'Welcome back to EngineerMate.',
+              description: t('welcomeBackToast.description') || 'Welcome back to TechMate.',
             });
             localStorage.setItem(LAST_VISIT_KEY, today);
           }

@@ -26,7 +26,7 @@ export async function getSmtpConfig(): Promise<SmtpConfig | null> {
       smtpSecure: data.smtpSecure !== undefined ? Boolean(data.smtpSecure) : process.env.SMTP_SECURE === 'true',
       smtpUser: data.smtpUser || process.env.SMTP_USER || '',
       smtpPass: data.smtpPass || process.env.SMTP_PASS || '',
-      smtpSenderName: data.smtpSenderName || process.env.SMTP_SENDER_NAME || 'EngineerMate Support',
+      smtpSenderName: data.smtpSenderName || process.env.SMTP_SENDER_NAME || 'TechMate Support',
       smtpSenderEmail: data.smtpSenderEmail || process.env.SMTP_SENDER_EMAIL || data.smtpUser || 'support@engineermate.com',
       smtpEnabled: data.smtpEnabled !== undefined ? Boolean(data.smtpEnabled) : true,
     };
@@ -67,7 +67,7 @@ export function parseSmtpError(error: any): string {
   const msg = error?.message || String(error);
 
   if (msg.includes('535') || msg.includes('5.7.8') || msg.includes('BadCredentials') || msg.includes('Username and Password not accepted')) {
-    return 'Gmail / Google Authentication Failed (535 5.7.8): Google requires a 16-character App Password (not your standard Google account password). Go to https://myaccount.google.com/apppasswords with 2-Step Verification enabled, create an App Password named "EngineerMate", and paste the 16-character code into the SMTP Password field.';
+    return 'Gmail / Google Authentication Failed (535 5.7.8): Google requires a 16-character App Password (not your standard Google account password). Go to https://myaccount.google.com/apppasswords with 2-Step Verification enabled, create an App Password named "TechMate", and paste the 16-character code into the SMTP Password field.';
   }
 
   if (msg.includes('ECONNREFUSED') || msg.includes('ETIMEDOUT')) {
@@ -182,7 +182,7 @@ export function generateContactReplyHtml({
 <body>
   <div class="container">
     <div class="header">
-      <h1>EngineerMate</h1>
+      <h1>TechMate</h1>
       <p>Industrial Engineering Platform & Diagnostic Desk</p>
     </div>
     <div class="content">
@@ -204,12 +204,12 @@ export function generateContactReplyHtml({
 
       <p style="font-size: 12px; color: #94a3b8; margin: 0;">
         Best regards,<br />
-        <strong style="color: #f1f5f9;">${adminName || 'EngineerMate Engineering Support'}</strong>
+        <strong style="color: #f1f5f9;">${adminName || 'TechMate Engineering Support'}</strong>
       </p>
     </div>
     <div class="footer">
-      <p style="margin: 0 0 6px 0;">This email was sent in response to your inquiry submitted on EngineerMate.</p>
-      <p style="margin: 0;">&copy; ${new Date().getFullYear()} EngineerMate. All rights reserved. &bull; <a href="https://engineermate.com">engineermate.com</a></p>
+      <p style="margin: 0 0 6px 0;">This email was sent in response to your inquiry submitted on TechMate.</p>
+      <p style="margin: 0;">&copy; ${new Date().getFullYear()} TechMate. All rights reserved. &bull; <a href="https://engineermate.com">engineermate.com</a></p>
     </div>
   </div>
 </body>

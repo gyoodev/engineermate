@@ -1,6 +1,6 @@
 {
     "title": "Konto erstellen",
-    "description": "Werden Sie Mitglied bei EngineerMate und nutzen Sie leistungsstarke Tools und eine Experten-Community.",
+    "description": "Werden Sie Mitglied bei TechMate und nutzen Sie leistungsstarke Tools und eine Experten-Community.",
     "fullName": "Vollständiger Name",
     "email": "E-Mail",
     "password": "Passwort",
@@ -56,7 +56,7 @@
     },
     "toast": {
         "successTitle": "Konto erstellt",
-        "successDescription": "Willkommen bei EngineerMate! Sie können sich jetzt anmelden.",
+        "successDescription": "Willkommen bei TechMate! Sie können sich jetzt anmelden.",
         "errorTitle": "Registrierung fehlgeschlagen",
         "errorDescription": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
     },

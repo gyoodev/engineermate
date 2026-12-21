@@ -1,7 +1,7 @@
 
 {
     "title": "Create an Account",
-    "description": "Join EngineerMate to access powerful tools and a community of experts.",
+    "description": "Join TechMate to access powerful tools and a community of experts.",
     "fullName": "Full Name",
     "email": "Email",
     "password": "Password",
@@ -57,7 +57,7 @@
     },
     "toast": {
         "successTitle": "Account Created",
-        "successDescription": "Welcome to EngineerMate! You can now log in.",
+        "successDescription": "Welcome to TechMate! You can now log in.",
         "errorTitle": "Registration Failed",
         "errorDescription": "An unexpected error occurred. Please try again."
     },

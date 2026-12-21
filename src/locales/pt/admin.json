@@ -27,7 +27,7 @@
         "activeUsers": "Utilizadores Ativos Online",
         "activeUsersDescription": "Utilizadores ativos nos últimos 5 minutos.",
         "welcome": "Bem-vindo, {{name}}!",
-        "hubDescription": "O seu centro de gestão da plataforma EngineerMate.",
+        "hubDescription": "O seu centro de gestão da plataforma TechMate.",
         "hubNav": {
             "users": "Gerir funções de utilizador e aplicar avisos disciplinares.",
             "community": "Administrar categorias e moderar o fórum.",

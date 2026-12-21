@@ -1,6 +1,6 @@
 {
- "name":"EngineerMate Workbench",
- "short_name":"EngineerMate",
+ "name":"TechMate Workbench",
+ "short_name":"TechMate",
  "start_url":"/workbench",
  "display":"standalone",
  "background_color":"#0d1117",

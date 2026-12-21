@@ -1,4 +1,4 @@
-# **App Name**: EngineerMate
+# **App Name**: TechMate
 
 ## Core Features:
 

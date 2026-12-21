@@ -1,4 +1,4 @@
-name: EngineerMate checks
+name: TechMate checks
 on: [push, pull_request]
 jobs:
   check:

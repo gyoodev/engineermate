@@ -75,7 +75,7 @@ const settingsSchema = z.object({
   smtpSecure: z.boolean().default(false),
   smtpUser: z.string().optional(),
   smtpPass: z.string().optional(),
-  smtpSenderName: z.string().default('EngineerMate Support'),
+  smtpSenderName: z.string().default('TechMate Support'),
   smtpSenderEmail: z.string().email('Invalid email address').or(z.literal('')).optional(),
   megaEnabled: z.boolean(),
   megaFolderId: z.string().refine(value => megaFolderId(value) !== null, 'Use an 8-character MEGA folder ID or Cloud Drive URL.'),
@@ -127,7 +127,7 @@ export default function AdminSettingsPage() {
   const form = useForm<SettingsFormValues>({
     resolver: zodResolver(settingsSchema) as any,
     defaultValues: {
-      siteName: 'EngineerMate',
+      siteName: 'TechMate',
       description: '',
       metaTags: '',
       siteAuthor: '',
@@ -151,7 +151,7 @@ export default function AdminSettingsPage() {
       smtpSecure: false,
       smtpUser: '',
       smtpPass: '',
-      smtpSenderName: 'EngineerMate Support',
+      smtpSenderName: 'TechMate Support',
       smtpSenderEmail: '',
       megaEnabled: true,
       megaFolderId: '',
@@ -164,7 +164,7 @@ export default function AdminSettingsPage() {
     if (settings && !isInitialResetRef.current) {
       isInitialResetRef.current = true;
       form.reset({
-        siteName: settings.siteName || 'EngineerMate',
+        siteName: settings.siteName || 'TechMate',
         description: settings.description || '',
         metaTags: settings.metaTags || '',
         siteAuthor: settings.siteAuthor || '',
@@ -188,7 +188,7 @@ export default function AdminSettingsPage() {
         smtpSecure: !!settings.smtpSecure,
         smtpUser: settings.smtpUser || '',
         smtpPass: settings.smtpPass || '',
-        smtpSenderName: settings.smtpSenderName || 'EngineerMate Support',
+        smtpSenderName: settings.smtpSenderName || 'TechMate Support',
         smtpSenderEmail: settings.smtpSenderEmail || '',
         megaEnabled: settings.megaEnabled !== false,
         megaFolderId: settings.megaFolderId || '',
@@ -553,7 +553,7 @@ export default function AdminSettingsPage() {
                           {ui("myaccount.google.com/apppasswords ↗")}
                         </a>
                       </li>
-                      <li>{ui("Create an app named")} <strong>EngineerMate</strong> {ui("and copy the 16-character code.")}</li>
+                      <li>{ui("Create an app named")} <strong>TechMate</strong> {ui("and copy the 16-character code.")}</li>
                       <li>{ui("Paste the 16-character code directly into the")} <strong>{ui("SMTP Password")}</strong> {ui("field below.")}</li>
                     </ol>
                   </div>
@@ -662,7 +662,7 @@ export default function AdminSettingsPage() {
                         <FormLabel className="text-xs">{t('settings.smtp.senderName') || 'From Name'}</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="EngineerMate Support"
+                            placeholder="TechMate Support"
                             className="h-9 text-xs"
                             {...field}
                           />

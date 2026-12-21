@@ -1,6 +1,6 @@
 {
     "title": "إنشاء حساب جديد",
-    "description": "انضم إلى EngineerMate للوصول إلى أدوات قوية ومجتمع من الخبراء.",
+    "description": "انضم إلى TechMate للوصول إلى أدوات قوية ومجتمع من الخبراء.",
     "fullName": "الاسم الكامل",
     "email": "البريد الإلكتروني",
     "password": "كلمة المرور",
@@ -56,7 +56,7 @@
     },
     "toast": {
         "successTitle": "تم إنشاء الحساب بنجاح",
-        "successDescription": "مرحبًا بك في EngineerMate! يمكنك الآن تسجيل الدخول.",
+        "successDescription": "مرحبًا بك في TechMate! يمكنك الآن تسجيل الدخول.",
         "errorTitle": "فشل إنشاء الحساب",
         "errorDescription": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى."
     },

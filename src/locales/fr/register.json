@@ -1,6 +1,6 @@
 {
     "title": "Créer un Compte",
-    "description": "Rejoignez EngineerMate pour accéder à des outils puissants et à une communauté d'experts.",
+    "description": "Rejoignez TechMate pour accéder à des outils puissants et à une communauté d'experts.",
     "fullName": "Nom Complet",
     "email": "E-mail",
     "password": "Mot de passe",
@@ -56,7 +56,7 @@
     },
     "toast": {
         "successTitle": "Compte Créé",
-        "successDescription": "Bienvenue sur EngineerMate ! Vous pouvez maintenant vous connecter.",
+        "successDescription": "Bienvenue sur TechMate ! Vous pouvez maintenant vous connecter.",
         "errorTitle": "Échec de l'Inscription",
         "errorDescription": "Une erreur inattendue est survenue. Veuillez réessayer."
     },

@@ -68,7 +68,7 @@ function MainAppContent({ children }: { children: React.ReactNode }) {
         <div className="landing-width">
           <div className="end-grid">
             <div>
-              <Link prefetch={false} href="/" className="end-logo"><AppLogo/>{appSettings?.siteName || 'EngineerMate'}</Link>
+              <Link prefetch={false} href="/" className="end-logo"><AppLogo/>{appSettings?.siteName || 'TechMate'}</Link>
               <a className="end-credit" href="https://gkdev.org" target="_blank" rel="noopener noreferrer">{t('developedBy')} <ArrowUpRight size={15}/></a>
             </div>
             {[
@@ -88,7 +88,7 @@ function MainAppContent({ children }: { children: React.ReactNode }) {
             }}><ArrowUp size={19}/></button>
           </div>
           <div className="end-legal">
-            <p>&copy; {new Date().getFullYear()} {appSettings?.siteName || 'EngineerMate'}. {t('allRightsReserved')}</p>
+            <p>&copy; {new Date().getFullYear()} {appSettings?.siteName || 'TechMate'}. {t('allRightsReserved')}</p>
             <Link prefetch={false} href="/terms" className="hover:text-primary transition-colors">{t('termsOfService') || 'Terms'}</Link>
             <Link prefetch={false} href="/privacy" className="hover:text-primary transition-colors">{t('privacyPolicy') || 'Privacy'}</Link>
             <Link prefetch={false} href="/cookie-policy" className="hover:text-primary transition-colors">{t('cookiePolicy') || 'Cookies'}</Link>
