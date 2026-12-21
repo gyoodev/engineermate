@@ -121,7 +121,7 @@
     "countryNoResult": "No country found",
     "uploads": {
         "title": "Uploaded files",
-        "description": "Files uploaded by this account. Downloads are hosted by storage.to.",
+        "description": "Файлове, качени от този акаунт. Новите прикачени файлове се съхраняват в MEGA.",
         "open": "Preview / Download",
         "empty": "No files uploaded yet."
     }

@@ -27,11 +27,19 @@ it("authorizes administrators from the Firestore profile role", async () => {
         roleId: "user",
       });
       await setDoc(doc(db, "app_settings/general"), { token: "private" });
+      await setDoc(doc(db, "private_integrations/mega"), { sid: "private" });
+      await setDoc(doc(db, "user_uploads/attachment"), { userId: "member", storage: "mega" });
     });
     const admin = env.authenticatedContext("admin-user").firestore();
     const member = env.authenticatedContext("member").firestore();
     await assertSucceeds(getDoc(doc(admin, "app_settings/general")));
     await assertFails(getDoc(doc(member, "app_settings/general")));
+    await assertFails(getDoc(doc(admin, "private_integrations/mega")));
+    await assertFails(getDoc(doc(member, "private_integrations/mega")));
+    await assertFails(setDoc(doc(admin, "private_integrations/mega"), { sid: "new" }));
+    await assertSucceeds(getDoc(doc(member, "user_uploads/attachment")));
+    await assertFails(getDoc(doc(env.authenticatedContext("stranger").firestore(), "user_uploads/attachment")));
+    await assertFails(setDoc(doc(member, "user_uploads/forged"), { userId: "member", storage: "mega" }));
     await assertSucceeds(
       updateDoc(doc(admin, "users/member"), { roleId: "moderator" }),
     );
@@ -39,7 +47,7 @@ it("authorizes administrators from the Firestore profile role", async () => {
   } finally {
     await env.cleanup();
   }
-}, 30000);
+}, 90000);
 
 it("isolates private records, entitlements and infrastructure settings", async () => {
   expect(process.env.FIRESTORE_EMULATOR_HOST).toBeTruthy();

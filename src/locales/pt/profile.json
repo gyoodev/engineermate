@@ -121,7 +121,7 @@
     "countryNoResult": "No country found",
     "uploads": {
         "title": "Uploaded files",
-        "description": "Files uploaded by this account. Downloads are hosted by storage.to.",
+        "description": "Files uploaded by this account. New attachments are hosted on MEGA.",
         "open": "Preview / Download",
         "empty": "No files uploaded yet."
     }
