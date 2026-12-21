@@ -1,5 +1,4 @@
 import { getAuth } from "firebase/auth";
-import { getFirestore, doc, setDoc, serverTimestamp } from "firebase/firestore";
 
 type UploadResponse = {
   success: boolean;
@@ -41,37 +40,17 @@ export async function uploadFileViaApi(
       if (e.lengthComputable)
         progress?.(Math.round((100 * e.loaded) / e.total));
     };
-    xhr.onload = async () => {
+    xhr.onload = () => {
       if (xhr.status !== 200 || !xhr.response?.success) {
         reject(new Error(xhr.response?.error || (xhr.status===413?"Maximum file size: 4 MiB.":`Upload rejected (HTTP ${xhr.status}).`)));
         return;
       }
-      try {
-        const uploaded = xhr.response.file;
-        if (!uploaded?.uploadId || !uploaded.url || !auth.currentUser) {
-          throw new Error("Upload metadata is incomplete.");
-        }
-        // Only the link and ownership metadata are stored in Firestore.
-        // The file bytes remain exclusively on storage.to.
-        await setDoc(doc(getFirestore(), "user_uploads", uploaded.uploadId), {
-          id: uploaded.uploadId,
-          userId: auth.currentUser.uid,
-          userEmail: auth.currentUser.email || null,
-          fileId: uploaded.fileId,
-          fileName: uploaded.fileName,
-          fileUrl: uploaded.url,
-          downloadUrl: uploaded.url,
-          previewUrl: uploaded.url,
-          storage: "storage.to",
-          size: uploaded.size || file.size,
-          contentType: uploaded.contentType || file.type || "application/octet-stream",
-          expiresAt: uploaded.expiresAt || null,
-          createdDate: serverTimestamp(),
-        });
-        resolve(xhr.response);
-      } catch {
-        reject(new Error("File uploaded, but its profile record could not be saved."));
+      // Reference submissions are private until review and return no share link.
+      if (!reference && (!xhr.response.file?.uploadId || !xhr.response.file.downloadPage)) {
+        reject(new Error("Upload metadata is incomplete."));
+        return;
       }
+      resolve(xhr.response);
     };
     xhr.onerror = xhr.ontimeout = () =>
       reject(new Error("Upload interrupted."));

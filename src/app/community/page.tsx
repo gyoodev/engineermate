@@ -155,14 +155,14 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
           size: file.size,
         });
         toast({
-          title: 'File Uploaded to Gofile',
+          title: 'File uploaded to MEGA',
           description: `Attached "${file.name}" to discussion.`,
         });
       } catch (err: any) {
         toast({
           variant: 'destructive',
           title: 'File Upload Failed',
-          description: err.message || 'Could not upload file via Gofile.io',
+          description: err.message || 'Could not upload file to MEGA',
         });
       } finally {
         setIsUploadingFile(false);
@@ -498,7 +498,7 @@ function NewThreadForm({ categories, onFormSubmit }: { categories: any[]; onForm
                 <FileText className="w-4 h-4 text-blue-500 flex-shrink-0" />
                 <div className="truncate">
                   <span className="font-semibold text-foreground truncate block">{attachedFile.name}</span>
-                  <span className="text-[10px] text-muted-foreground">Hosted via Gofile.io</span>
+                  <span className="text-[10px] text-muted-foreground">Hosted on MEGA</span>
                 </div>
               </div>
               <Button

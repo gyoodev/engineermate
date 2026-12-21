@@ -685,7 +685,7 @@ function ProfilePageContent() {
               </CardTitle>
               <CardDescription className="text-xs">
                 {t("uploads.description") ||
-                  "Files uploaded by this account. Downloads are hosted by storage.to."}
+                  "Files uploaded by this account. New attachments are hosted on MEGA."}
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-0">

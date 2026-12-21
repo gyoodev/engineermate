@@ -554,13 +554,13 @@ export default function ThreadDetailPage() {
         });
         toast({
           title: 'File Uploaded',
-          description: `Attached "${file.name}" via Gofile.io`,
+          description: `Attached "${file.name}" via MEGA`,
         });
       } catch (err: any) {
         toast({
           variant: 'destructive',
           title: 'File Upload Failed',
-          description: err.message || 'Could not upload file to Gofile.io',
+          description: err.message || 'Could not upload file to MEGA',
         });
       } finally {
         setIsUploadingCommentFile(false);
@@ -976,7 +976,7 @@ export default function ThreadDetailPage() {
                 <FileText className="w-5 h-5 text-blue-500 flex-shrink-0" />
                 <div className="truncate">
                   <p className="font-semibold text-foreground truncate">{liveThread.attachedFile.name}</p>
-                  <p className="text-[10px] text-muted-foreground">Technical Attachment via Gofile.io</p>
+                  <p className="text-[10px] text-muted-foreground">Technical attachment</p>
                 </div>
               </div>
               <Button asChild size="sm" variant="outline" className="h-8 text-xs gap-1.5 border-blue-500/40 hover:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex-shrink-0">
@@ -1144,7 +1144,7 @@ export default function ThreadDetailPage() {
                     <FileText className="w-4 h-4 text-blue-500 flex-shrink-0" />
                     <div className="truncate">
                       <span className="font-semibold text-foreground truncate block">{commentFile.name}</span>
-                      <span className="text-[10px] text-muted-foreground">Attached via Gofile.io</span>
+                      <span className="text-[10px] text-muted-foreground">Attached via MEGA</span>
                     </div>
                   </div>
                   <Button

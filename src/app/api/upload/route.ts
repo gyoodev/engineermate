@@ -1,5 +1,8 @@
 import { requestUser } from "@/lib/request-user";
-import { newUploadId, uploadToStorageTo } from "@/lib/storage-to";
+import { randomUUID } from "node:crypto";
+import { FieldValue } from "firebase-admin/firestore";
+import { adminDb } from "@/firebase/admin";
+import { MegaError, uploadToMega } from "@/lib/mega";
 
 export const maxDuration = 60;
 const fail = (status: number, error: string) =>
@@ -31,34 +34,29 @@ export async function POST(req: Request) {
       )
     )
       return fail(415, "Expected PDF, PNG or JPEG.");
-    if (!process.env.STORAGE_TO_API_KEY && !process.env.STORAGE_TO_TOKEN)
-      return fail(503, "File storage is not configured.");
-    const uploaded = await uploadToStorageTo(
-      bytes,
-      file.name,
-      file.type || "application/octet-stream",
-    );
-    const uploadId = newUploadId();
-    return Response.json({
-      success: true,
-      file: {
-        downloadPage: uploaded.url,
-        directLink: uploaded.url,
-        url: uploaded.url,
-        fileId: uploaded.id,
-        fileName: uploaded.filename,
-        size: uploaded.size,
-        contentType: uploaded.contentType,
-        uploadId,
-        userId: user.uid,
-        userEmail: user.email || null,
-        expiresAt: uploaded.expiresAt || null,
+    const uploadId = randomUUID();
+    const metadata = {
+      userId: user.uid,
+      userEmail: user.email || null,
+      storage: "mega",
+      size: file.size,
+      contentType: file.type || "application/octet-stream",
+      expiresAt: null,
+    };
+    const uploaded = await uploadToMega(bytes, file.name, {
+      async record({ fileId, fileName, url }) {
+        await adminDb.collection("user_uploads").doc(uploadId).create({
+          ...metadata, id: uploadId, fileId, fileName,
+          fileUrl: url, downloadUrl: url, previewUrl: url,
+          createdDate: FieldValue.serverTimestamp(),
+        });
       },
     });
-  } catch (error) {
-    console.error("User file upload failed", {
-      code: (error as { code?: string }).code || "unknown",
+    return Response.json({
+      success: true, file: { ...metadata, ...uploaded, uploadId, directLink: uploaded.url },
     });
+  } catch (error) {
+    if (error instanceof MegaError) return fail(503, error.message);
     return fail(503, "Could not upload the file. Please try again.");
   }
 }
