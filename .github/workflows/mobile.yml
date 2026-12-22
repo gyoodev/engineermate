@@ -1,0 +1,87 @@
+name: TechMate offline builds
+on:
+  workflow_dispatch:
+  push:
+    tags: ['mobile-v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        if: runner.os == 'Linux'
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm ci --prefix mobile
+      - run: npm run mobile:sync
+      - name: Test offline calculators
+        if: runner.os == 'Linux'
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:mobile
+      - name: Android debug APK
+        if: runner.os == 'Linux'
+        working-directory: mobile/android
+        run: |
+          bash gradlew assembleDebug
+          mkdir -p ../../packages
+          cp app/build/outputs/apk/debug/app-debug.apk ../../packages/TechMate-Android-debug.apk
+      - name: Build iOS Simulator and unsigned iPhone packages
+        if: runner.os == 'macOS'
+        working-directory: mobile
+        run: |
+          npm run ios
+          mkdir -p ../packages Payload
+          ditto -c -k --keepParent ios/DerivedData/Build/Products/Debug-iphonesimulator/App.app ../packages/TechMate-iOS-Simulator.zip
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath ios/DerivedData \
+            CODE_SIGNING_ALLOWED=NO build
+          ditto ios/DerivedData/Build/Products/Release-iphoneos/App.app Payload/App.app
+          test -x Payload/App.app/App
+          test -f Payload/App.app/public/index.html
+          zip -qr -y ../packages/TechMate-iOS-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ runner.os == 'Linux' && 'TechMate-Android' || 'TechMate-iOS' }}
+          if-no-files-found: error
+          path: packages/
+  release:
+    if: startsWith(github.ref, 'refs/tags/mobile-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: TechMate-*
+          merge-multiple: true
+          path: packages
+      - name: Publish offline preview
+        working-directory: packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          unzip -tq TechMate-Android-debug.apk
+          unzip -tq TechMate-iOS-unsigned.ipa
+          unzip -tq TechMate-iOS-Simulator.zip
+          sha256sum *.ipa *.apk *.zip > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --prerelease --title "TechMate Offline ${GITHUB_REF_NAME#mobile-}" \
+            --notes "16 offline calculators in 11 languages. Android: debug-signed APK for testing. iPhone: unsigned IPA; requires Apple signing and provisioning before installation. The Simulator ZIP runs in Xcode Simulator only. Online services and Mate+ are excluded." \
+            *.apk *.ipa *.zip SHA256SUMS.txt

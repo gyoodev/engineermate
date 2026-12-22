@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TechMate</string>
+    <string name="title_activity_main">TechMate</string>
+    <string name="package_name">app.techmate.offline</string>
+    <string name="custom_url_scheme">app.techmate.offline</string>
+</resources>

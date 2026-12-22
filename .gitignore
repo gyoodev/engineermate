@@ -16,6 +16,18 @@
 # next.js
 /.next/
 /out/
+/mobile/node_modules/
+/mobile/dist/
+/mobile/ios/DerivedData/
+*.apk
+*.ipa
+*.aab
+*.keystore
+*.jks
+/packages/
+/mobile/Payload/
+*.mobileprovision
+*.p12
 
 # production
 /build

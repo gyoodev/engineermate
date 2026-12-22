@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": "true",
   "scripts": {
+    "mobile:build": "vite build --config mobile/vite.config.mjs",
+    "mobile:sync": "npm run mobile:build && npm --prefix mobile run sync",
+    "test:mobile": "playwright test --config mobile/playwright.config.mjs",
     "test": "vitest run tests/tools.test.ts tests/checkout.test.ts tests/subscriptions.test.ts tests/reference.test.ts tests/mega.test.ts",
     "test:rules": "vitest run tests/security.test.ts",
     "test:ui": "playwright test tests/ui.spec.ts",
@@ -96,6 +99,7 @@
     "prettier": "^3.10.3",
     "tailwindcss": "^3.4.4",
     "typescript": "^5.5.3",
+    "vite": "^6.4.6",
     "vitest": "^3.2.6"
   }
 }

@@ -1,0 +1,6 @@
+{
+  "appId": "app.techmate.offline",
+  "appName": "TechMate",
+  "webDir": "dist",
+  "android": { "adjustMarginsForEdgeToEdge": "force" }
+}
