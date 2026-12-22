@@ -1,7 +1,8 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowLeft, ChevronRight } from 'lucide-react';
-import { LanguageProvider, SUPPORTED_LANGUAGES, useLanguage, useTranslation } from '@/hooks/use-translation';
+import { ArrowLeft, ChevronRight, WifiOff } from 'lucide-react';
+import { LanguageProvider, SUPPORTED_LANGUAGES, useLanguage, useTranslation, useUiText } from '@/hooks/use-translation';
+import { site } from './origin';
 import { electricalCalculators, maintenanceUtilities } from '@/lib/app-data';
 import { requiredPlan } from '@/lib/tool-catalog';
 import { Toaster } from '@/components/ui/toaster';
@@ -52,6 +53,7 @@ function Group({ namespace, tools }: { namespace: string; tools: typeof electric
 
 function Mobile() {
   const { lang, setLanguage } = useLanguage();
+  const ui = useUiText();
   const [route, setRoute] = useState(location.hash.slice(1));
   useEffect(() => {
     const change = () => {
@@ -78,6 +80,10 @@ function Mobile() {
       </select>
     </header>
     <main>{Page ? <Page/> : <>
+      <aside className="offline-notice">
+        <WifiOff size={20}/><span>{ui("Offline calculators")}</span>
+        <a href={site}>{ui("Retry")}</a>
+      </aside>
       <Group namespace="calculators" tools={electricalCalculators}/>
       <Group namespace="maintenance" tools={maintenanceUtilities}/>
     </>}</main>

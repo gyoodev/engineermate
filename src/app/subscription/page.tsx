@@ -13,6 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { useUserRole } from '@/hooks/useUserRole';
+import { useMobileApp } from '@/hooks/use-mobile-app';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -43,6 +44,7 @@ function SubscriptionPageContent() {
   const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
   const { t, isLoading: isTranslationsLoading } = useTranslation('subscription');
   const [isClient, setIsClient] = useState(false);
+  const native = useMobileApp();
   const [isCapturing, setIsCapturing] = useState(false);
   const [paypalConfig, setPaypalConfig] = useState<PayPalConfig | null>(null);
   const [paymentError,setPaymentError] = useState('');
@@ -302,10 +304,19 @@ function SubscriptionPageContent() {
                 </div>
               ) : !user ? (
                 <Button asChild size="lg" className="w-full bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-lg">
-                  <Link href="/login">{t('loginToSubscribe') || 'Log In to Subscribe'}</Link>
+                  <Link href="/login?next=subscription">{t('loginToSubscribe') || 'Log In to Subscribe'}</Link>
                 </Button>
               ) : configFailed ? (
                 <p role="alert" className="text-sm text-amber-200">{ui("PayPal is currently unavailable. Please try again later.")}</p>
+              ) : native ? (
+                <div className="space-y-3">
+                  <Button asChild size="lg" className="w-full">
+                    <a href="/subscription?browser=checkout" target="_blank" rel="noopener noreferrer">
+                      PayPal ↗
+                    </a>
+                  </Button>
+                  <p className="text-sm text-muted-foreground">{ui("Continue in your browser with the same TechMate account.")}</p>
+                </div>
               ) : !paypalConfig ? (
                 <div className="flex justify-center py-4">
                   <Loader2 className="animate-spin h-6 w-6 text-role-mateplus" />

@@ -1,4 +1,4 @@
-name: TechMate offline builds
+name: TechMate mobile builds
 on:
   workflow_dispatch:
   push:
@@ -30,7 +30,7 @@ jobs:
       - run: npm ci
       - run: npm ci --prefix mobile
       - run: npm run mobile:sync
-      - name: Test offline calculators
+      - name: Test online launch, retry and offline calculators
         if: runner.os == 'Linux'
         run: |
           npx playwright install --with-deps chromium
@@ -55,6 +55,7 @@ jobs:
           ditto ios/DerivedData/Build/Products/Release-iphoneos/App.app Payload/App.app
           test -x Payload/App.app/App
           test -f Payload/App.app/public/index.html
+          test -f Payload/App.app/public/offline.html
           zip -qr -y ../packages/TechMate-iOS-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
@@ -73,7 +74,7 @@ jobs:
           pattern: TechMate-*
           merge-multiple: true
           path: packages
-      - name: Publish offline preview
+      - name: Publish mobile preview
         working-directory: packages
         env:
           GH_TOKEN: ${{ github.token }}
@@ -83,6 +84,6 @@ jobs:
           unzip -tq TechMate-iOS-Simulator.zip
           sha256sum *.ipa *.apk *.zip > SHA256SUMS.txt
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
-            --prerelease --title "TechMate Offline ${GITHUB_REF_NAME#mobile-}" \
-            --notes "16 offline calculators in 11 languages. Android: debug-signed APK for testing. iPhone: unsigned IPA; requires Apple signing and provisioning before installation. The Simulator ZIP runs in Xcode Simulator only. Online services and Mate+ are excluded." \
+            --prerelease --title "TechMate Mobile ${GITHUB_REF_NAME#mobile-}" \
+            --notes "Opens the live TechMate site with account sign-in, Mate+, community, and the full tool catalog. Sign in with your existing account. Checkout opens in your browser. 16 local calculators are available when the site cannot load. Android: test APK; CI debug signatures can change, so back up local data before uninstalling an older preview. iPhone: unsigned IPA requires Apple signing and provisioning. The Simulator ZIP is for Xcode Simulator only." \
             *.apk *.ipa *.zip SHA256SUMS.txt

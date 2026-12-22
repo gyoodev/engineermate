@@ -1,5 +1,23 @@
 import { test, expect } from "@playwright/test";
 
+test.describe("TechMate mobile WebView", () => {
+  test.use({ userAgent: "Mozilla/5.0 (Android) TechMateApp/1.1", viewport: { width: 390, height: 844 } });
+
+  test("opens account forms and the Mate+ catalog from the home screen", async ({ page }) => {
+    const root = "http://127.0.0.1:9002";
+    await page.goto(root);
+    const nav = page.locator('header nav').filter({ has: page.locator('a[href="/login"]') });
+    await expect(nav.locator('a[href="/register"]')).toBeVisible();
+    await nav.locator('a[href="/login"]').click();
+    await expect(page.locator('input[autocomplete="username"]')).toBeVisible();
+    await expect(page.locator('input[autocomplete="current-password"]')).toBeVisible();
+    await page.goBack();
+    await nav.locator('a[href="/mateplus"]').click();
+    await expect(page).toHaveURL(`${root}/mateplus`);
+    await expect(page.locator('main h1').first()).toBeVisible();
+  });
+});
+
 test("checkout and scheduled work require authorization before any writes", async ({request})=>{
   const api="http://127.0.0.1:9002/api";
   for (const action of ["create-order","capture-order"]) {

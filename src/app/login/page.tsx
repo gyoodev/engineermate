@@ -73,7 +73,8 @@ export default function LoginPage() {
         title: t('toast.successTitle'),
         description: t('toast.successDescription'),
       });
-      router.push('/');
+      const checkout = new URLSearchParams(window.location.search).get('next') === 'subscription';
+      router.push(checkout ? '/subscription' : '/');
     } catch (error: any) {
       console.error('Login Error:', error);
       if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
@@ -180,7 +181,7 @@ export default function LoginPage() {
                         <FormControl>
                           <div className="relative">
                             <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-                            <Input className="h-12 border-white/10 bg-black/20 pl-10 text-white placeholder:text-slate-600" placeholder="your.email@example.com" {...field} />
+                            <Input type="email" autoComplete="username" autoCapitalize="none" className="h-12 border-white/10 bg-black/20 pl-10 text-white placeholder:text-slate-600" placeholder="your.email@example.com" {...field} />
                           </div>
                         </FormControl>
                         <FormMessage />
@@ -195,7 +196,7 @@ export default function LoginPage() {
                         <FormLabel className="text-slate-200">{t('password')}</FormLabel>
                         <div className="relative">
                           <FormControl>
-                            <Input className="h-12 border-white/10 bg-black/20 pr-12 text-white placeholder:text-slate-600" type={showPassword ? 'text' : 'password'} placeholder="••••••••" {...field} />
+                            <Input autoComplete="current-password" className="h-12 border-white/10 bg-black/20 pr-12 text-white placeholder:text-slate-600" type={showPassword ? 'text' : 'password'} placeholder="••••••••" {...field} />
                           </FormControl>
                           <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 h-9 w-9 -translate-y-1/2 text-slate-400 hover:bg-white/10 hover:text-white" onClick={() => setShowPassword(prev => !prev)} aria-label={showPassword ? ui("Hide password") : ui("Show password")}>
                             {showPassword ? <EyeOff /> : <Eye />}
