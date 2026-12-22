@@ -11,6 +11,7 @@ import { useTranslation, LanguageProvider } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 import { useSession } from '@/hooks/use-session';
 import { QuickSearch } from './quick-search';
+import { StoreButtons } from './store-buttons';
 import { ToolAvailabilityProvider, ToolGate } from './tool-availability';
 
 function SessionManager() {
@@ -70,6 +71,7 @@ function MainAppContent({ children }: { children: React.ReactNode }) {
             <div>
               <Link prefetch={false} href="/" className="end-logo"><AppLogo/>{appSettings?.siteName || 'TechMate'}</Link>
               <a className="end-credit" href="https://gkdev.org" target="_blank" rel="noopener noreferrer">{t('developedBy')} <ArrowUpRight size={15}/></a>
+              <StoreButtons links={appSettings?.storeLinks}/>
             </div>
             {[
               [t('nav.utilities') || 'Utilities & Tools', ['/workbench','Workbench',Calculator], ['/reference',t('nav.reference') || 'Knowledge Base',BookOpen]],

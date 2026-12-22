@@ -10,6 +10,8 @@ import { doc } from 'firebase/firestore';
 import { megaFolderId } from '@/lib/mega-folder';
 import { MegaConnection } from '@/components/admin/mega-connection';
 import { ContactChannelsCard } from '@/components/contact-channels-card';
+import { StoreButtons } from '@/components/store-buttons';
+import { listingUrl, publicStoreLinks, readStoreLinks, stores, type Store } from '@/lib/store-links';
 import { contactChannelsSchema, defaultSupportEmail, readContactChannels } from '@/lib/contact-channels';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -40,6 +42,7 @@ import {
   UploadCloud,
   HardDrive,
   FolderUp,
+  Smartphone,
 } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
@@ -47,9 +50,17 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { useUiText, useTranslation } from '@/hooks/use-translation';
 
+function storeSchema(store: Store) {
+  return z.object({ url: z.string().trim(), visible: z.boolean() }).refine(
+    link => !link.visible || !!listingUrl(store, link.url),
+    { path: ['url'], message: 'Enter a valid HTTPS link to this store’s app listing.' }
+  );
+}
+
 const settingsSchema = z.object({
   // General platform settings
   siteName: z.string().min(1, 'Site name is required'),
+  storeLinks: z.object({ googlePlay: storeSchema('googlePlay'), appStore: storeSchema('appStore') }),
   description: z.string(),
   metaTags: z.string(),
   siteAuthor: z.string(),
@@ -128,6 +139,7 @@ export default function AdminSettingsPage() {
     resolver: zodResolver(settingsSchema) as any,
     defaultValues: {
       siteName: 'TechMate',
+      storeLinks: readStoreLinks(),
       description: '',
       metaTags: '',
       siteAuthor: '',
@@ -165,6 +177,7 @@ export default function AdminSettingsPage() {
       isInitialResetRef.current = true;
       form.reset({
         siteName: settings.siteName || 'TechMate',
+        storeLinks: readStoreLinks(settings.storeLinks),
         description: settings.description || '',
         metaTags: settings.metaTags || '',
         siteAuthor: settings.siteAuthor || '',
@@ -252,8 +265,10 @@ export default function AdminSettingsPage() {
       const batch = writeBatch(firestore);
       batch.set(settingsRef, sanitizedValues, { merge: true });
       const fields = ['siteName','contactChannels','maintenanceMode','showNotification','notificationMessage','matePlusPrice','matePlusDiscountEnabled','matePlusDiscountPrice'];
-      batch.set(doc(firestore,'public_settings','general'),Object.fromEntries(
-        Object.entries(sanitizedValues).filter(([key,value]) => fields.includes(key) && value !== undefined)));
+      batch.set(doc(firestore,'public_settings','general'), {
+        ...Object.fromEntries(Object.entries(sanitizedValues).filter(([key,value]) => fields.includes(key) && value !== undefined)),
+        storeLinks: Object.fromEntries(publicStoreLinks(values.storeLinks).map(({ key, url }) => [key, { visible: true, url }])),
+      });
       await batch.commit();
       form.reset(sanitizedValues);
       setPaypalResult(undefined);
@@ -370,6 +385,7 @@ export default function AdminSettingsPage() {
       <CardContent className="pt-0">
         <nav className="adm-jump" aria-label={ui("Settings")}>
           <a href="#general"><Globe/>{ui("General")}</a>
+          <a href="#stores"><Smartphone/>{ui("App stores")}</a>
           <a href="#contact"><LifeBuoy/>{t('settings.contact.title') || 'Contact page'}</a>
           <a href="#smtp"><Mail/>SMTP</a>
           <a href="#uploads"><UploadCloud/>{ui("Uploads")}</a>
@@ -420,6 +436,39 @@ export default function AdminSettingsPage() {
                 )}
               />
             </div>
+
+            <Separator />
+
+            <section id="stores" className="space-y-4">
+              <h3 className="flex items-center gap-2 font-semibold">
+                <Smartphone className="size-4 text-primary"/>{ui("App stores")}
+              </h3>
+              <div className="grid gap-4 md:grid-cols-2">
+                {stores.map(({ key, name, example }) => (
+                  <div key={key} className="min-w-0 space-y-3 rounded-xl border p-4">
+                    <FormField control={form.control} name={`storeLinks.${key}.url`} render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{name} URL</FormLabel>
+                        <FormControl>
+                          <Input {...field} type="text" inputMode="url" autoCapitalize="none" spellCheck={false}
+                            maxLength={2048} dir="ltr" placeholder={example} className="text-xs"/>
+                        </FormControl>
+                        <FormMessage/>
+                      </FormItem>
+                    )}/>
+                    <FormField control={form.control} name={`storeLinks.${key}.visible`} render={({ field }) => (
+                      <FormItem className="flex items-center justify-between gap-3 space-y-0">
+                        <FormLabel className="text-xs">{ui("Show in footer")}<span className="sr-only"> {name}</span></FormLabel>
+                        <FormControl>
+                          <Switch checked={field.value} onCheckedChange={field.onChange}/>
+                        </FormControl>
+                      </FormItem>
+                    )}/>
+                  </div>
+                ))}
+              </div>
+              <StoreButtons links={form.watch('storeLinks')}/>
+            </section>
 
             <Separator />
 

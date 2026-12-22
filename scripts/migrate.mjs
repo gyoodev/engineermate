@@ -26,9 +26,14 @@ const fields = [
 await db
   .doc("public_settings/general")
   .set(
-    Object.fromEntries(
-      fields.filter((k) => k in settings).map((k) => [k, settings[k]]),
-    ),
+    {
+      ...Object.fromEntries(fields.filter((k) => k in settings).map((k) => [k, settings[k]])),
+      storeLinks: Object.fromEntries(['googlePlay', 'appStore'].flatMap(key => {
+        const link = settings.storeLinks?.[key];
+        return link?.visible === true && typeof link.url === 'string'
+          ? [[key, { visible: true, url: link.url }]] : [];
+      })),
+    },
   );
 for await (const doc of db.collection("users").stream()) {
   const uid = doc.id,

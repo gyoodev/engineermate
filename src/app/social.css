@@ -58,6 +58,10 @@
 .end-grid h2{color:#edf4fc;font-size:14px;font-weight:600;margin-bottom:10px}
 .end-logo{font-size:22px;font-weight:700;letter-spacing:-.04em;color:white}
 .end-credit{font-size:12px;margin-top:8px}
+.store-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.store-buttons a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid #485565;border-radius:10px;background:#06090e;color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.store-buttons a:hover,.store-buttons a:focus-visible{border-color:#ff9e59;color:#ff9e59}
+.end-grid .store-buttons a{min-height:44px;gap:7px}
 .end-grid button{border:1px solid #334051;border-radius:12px;height:42px;width:42px;display:grid;place-items:center;background:#151e2b}
 .end-legal{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;border-top:1px solid #253141;padding-block:24px;font-size:12px}
 .end-legal p{margin-right:auto}

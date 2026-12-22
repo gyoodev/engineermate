@@ -5,6 +5,36 @@ import { readdirSync } from "node:fs";
 import { available, pageTools, planForUrl, requiredPlan, toolId, unpublishedTools } from "../src/lib/tool-catalog";
 import { changesFor, exportSettings, hasConflict, managedTools, planChanges, restoreChanges } from "../src/lib/calculator-settings";
 import { hasMatePlus, type ToolPlan } from "../src/lib/tool-access";
+import { listingUrl, publicStoreLinks, readStoreLinks } from "../src/lib/store-links";
+
+describe("Footer store buttons", () => {
+  const play = "https://play.google.com/store/apps/details?id=app.techmate.offline&hl=bg";
+  const apple = "https://apps.apple.com/bg/app/techmate/id123456789";
+
+  it("keeps old settings hidden and publishes each store independently", () => {
+    expect(publicStoreLinks()).toEqual([]);
+    const links = readStoreLinks({
+      googlePlay: { url: play, visible: true },
+      appStore: { url: apple, visible: false },
+    });
+    expect(publicStoreLinks(links).map(link => link.url)).toEqual([play]);
+    links.appStore.visible = true;
+    expect(publicStoreLinks(links).map(link => link.url)).toEqual([play, apple]);
+    links.googlePlay.visible = false;
+    expect(publicStoreLinks(links).map(link => link.url)).toEqual([apple]);
+    expect(links.googlePlay.url).toBe(play);
+  });
+
+  it("only accepts HTTPS listings on the matching store", () => {
+    expect(listingUrl("appStore", "https://apps.apple.com/app/id123")).toBeTruthy();
+    for (const url of ["", apple, "javascript:alert(1)", play.replace("https:", "http:"),
+      play.replace(".com/", ".com.example/"), play.replace("id=", "other=")]) {
+      expect(publicStoreLinks({ googlePlay: { url, visible: true } })).toEqual([]);
+    }
+    expect(listingUrl("appStore", play)).toBeNull();
+    expect(listingUrl("appStore", "https://apps.apple.com/")).toBeNull();
+  });
+});
 
 describe("Calculator management", () => {
   it("preserves the prior gates and applies overrides to direct and shared links", () => {
