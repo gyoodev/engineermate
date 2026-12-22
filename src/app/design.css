@@ -229,15 +229,14 @@ header svg,
   outline: 2px solid #ff984f;
   outline-offset: 4px;
 }
-@keyframes gear-in {
-  from {
-    transform: translate(-28px, 0);
-    opacity: 0.2;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
+.motor-labels text {
+  font: 600 13px ui-monospace, monospace;
+  letter-spacing: .5px;
+  fill: #ffb47c;
+  paint-order: stroke;
+  stroke: #101923;
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 @keyframes icon-in {
   from {
@@ -248,9 +247,6 @@ header svg,
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .rotor {
-    animation: gear-in 0.95s cubic-bezier(0.2, 0.7, 0.25, 1);
-  }
   .page-title > svg {
     animation: icon-in 0.4s ease-out;
   }
@@ -341,6 +337,9 @@ header svg,
   }
   .draft span {
     font-size: 8px;
+  }
+  .motor-labels text {
+    font-size: 16px;
   }
   .intro-actions {
     margin-top: 20px;
