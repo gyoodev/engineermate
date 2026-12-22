@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { useToolAvailability } from './tool-availability';
-import { useMobileApp } from '@/hooks/use-mobile-app';
+import { useAppNavigation } from '@/hooks/use-mobile-app';
 import {
   Home,
   CircuitBoard,
@@ -82,7 +82,7 @@ export function Navbar({ settings }: { settings?: any }) {
   const { lang, setLanguage } = useLanguage();
   const { t } = useTranslation('common');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const native = useMobileApp();
+  const appNavigation = useAppNavigation();
 
   const currentLang = SUPPORTED_LANGUAGES.find((l) => l.code === lang) || SUPPORTED_LANGUAGES[0];
 
@@ -678,7 +678,7 @@ export function Navbar({ settings }: { settings?: any }) {
           </Sheet>
         </div>
       </div>
-      {native && pathname === '/' && (
+      {appNavigation && pathname === '/' && (
         <nav className="flex items-center justify-evenly gap-2 border-t px-3 text-sm font-semibold sm:hidden">
           <Link href="/mateplus" className="flex min-h-11 items-center gap-1 text-role-mateplus">
             <Crown size={16}/> Mate+

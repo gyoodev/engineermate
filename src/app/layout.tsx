@@ -12,6 +12,7 @@ import { AppLayout } from '@/components/app-layout';
 
 
 export const viewport: Viewport = {
+  themeColor: '#0d1117',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -19,8 +20,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: 'TechMate',
-  manifest:'/manifest.webmanifest',
-  icons:{icon:'/mark.svg'},
+  manifest: '/manifest.webmanifest?v=3',
+  appleWebApp: { capable: true, title: 'TechMate', statusBarStyle: 'default' },
+  icons: { icon: '/mark.svg', apple: { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' } },
   description: 'Your all-in-one partner for engineering challenges.',
 };
 

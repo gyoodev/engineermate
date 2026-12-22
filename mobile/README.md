@@ -1,5 +1,18 @@
 # TechMate mobile
 
+## Install on iPhone without Apple signing
+
+Open [TechMate](https://engineermate.vercel.app/) in Safari, tap Share, choose
+**Add to Home Screen**, leave **Open as Web App** enabled if shown, then tap
+**Add**. Launch the new TechMate icon and sign in with your existing account.
+The web app needs an internet connection for accounts and Mate+. This installation
+does not use the unsigned IPA or require an Apple Developer membership.
+
+The manifest retains `/workbench` as its `id` to keep the previous app identity
+for browsers that used the old start URL as the default ID. `start_url` is `/`.
+
+## Native builds
+
 The Android and iOS apps start at the live HTTPS site specified by the single
 host in `capacitor.config.json`. Keep that host under the project's control:
 it is trusted by both WebViews. Never use a wildcard or a deployment preview.

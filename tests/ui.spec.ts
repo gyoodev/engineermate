@@ -1,5 +1,17 @@
 import { test, expect } from "@playwright/test";
 
+test('iPhone Home Screen opens the full site with sign-in and Mate+', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+  const site = 'http://127.0.0.1:9002';
+  const manifest = await (await page.request.get(`${site}/manifest.webmanifest`)).json();
+  expect(manifest).toMatchObject({ start_url: '/', scope: '/', display: 'standalone', name: 'TechMate' });
+  await page.goto(site + manifest.start_url);
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/apple-touch-icon.png');
+  await expect(page.locator('header a[href="/mateplus"]:visible')).toBeVisible();
+  await expect(page.locator('header a[href="/login"]:visible')).toBeVisible();
+});
+
 test.describe("TechMate mobile WebView", () => {
   test.use({ userAgent: "Mozilla/5.0 (Android) TechMateApp/1.1", viewport: { width: 390, height: 844 } });
 
