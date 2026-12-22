@@ -16,11 +16,21 @@ for browsers that used the old start URL as the default ID. `start_url` is `/`.
 The Android and iOS apps start at the live HTTPS site specified by the single
 host in `capacitor.config.json`. Keep that host under the project's control:
 it is trusted by both WebViews. Never use a wildcard or a deployment preview.
-The installed app ID remains `app.techmate.offline` for compatibility.
+Android uses `app.techmate.mobile` in Gradle. iOS retains `app.techmate.offline`.
 
 Login, account data, Mate+ permissions and server routes use the website's
 Firebase and Next.js configuration. App and browser sessions are separate.
-PayPal checkout opens in the system browser; sign in there with the same account.
+
+Android uses Play Billing for two consumable passes: `mate_plus_month`
+(one month) and `mate_plus_year` (twelve months, no automatic renewal).
+Deploy the Next.js changes and configure `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`
+on the server with app-scoped Publisher API access for products, orders and
+consumption. Test both products through a Play internal track. Website PayPal
+checkout offers both passes; the yearly website price is the current monthly
+price × 12 (including any active discount before multiplying). Configure the
+matching yearly price in Play Console because Play Billing charges the price
+defined there and returns its localized price to the app. iOS retains browser
+checkout.
 The `TechMateApp/` user-agent marker only changes the UI, never authorization.
 
 On a disconnected launch or navigation failure, `offline.html` loads the bundled
@@ -39,9 +49,15 @@ Re-run sync after changing the web code. Use `npm run mobile:build` to create
 just `mobile/dist` for browser testing. Run `npm run test:mobile` with Chromium
 installed to check startup, retry and the offline tools.
 
-- Android: use JDK 21 and Android SDK 35. In `mobile/android`, run
+- Android: use JDK 21 and Android SDK 36. In `mobile/android`, run
   `gradlew.bat assembleDebug` on Windows or `bash gradlew assembleDebug` on Unix.
   The APK is at `app/build/outputs/apk/debug/app-debug.apk`.
+  For signed releases, set `TECHMATE_UPLOAD_STORE` to an absolute private
+  keystore path (alias `techmate-upload`) and provide `TECHMATE_UPLOAD_PASSWORD`
+  only in the build process environment. Run `gradlew.bat --no-daemon
+  :app:bundleRelease :app:assembleRelease :app:lintRelease`. Without the
+  keystore these builds are unsigned. Increment versionCode before every new
+  Play upload. Verify both signatures against the original upload certificate.
 - iOS: use macOS with Xcode 16+ and Swift Package Manager. Run
   `npm --prefix mobile run ios` for `mobile/ios/DerivedData/Build/Products/Debug-iphonesimulator/App.app`.
   For physical devices, open `mobile/ios/App/App.xcodeproj`, select your Apple

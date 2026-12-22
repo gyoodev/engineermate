@@ -216,7 +216,43 @@ it("creates an order for a verified customer without an email claim", async () =
     uid: "customer",
     cents: 999,
     currency: "EUR",
+    plan: "monthly",
+    durationMonths: 1,
   });
+});
+it("charges twelve times the current website price for a yearly pass and records its duration", async () => {
+  mock.verify.mockResolvedValue({ uid: "customer" });
+  mock.transaction.mockResolvedValue(true);
+  mock.settings.mockReturnValue({ matePlusPrice: 10 });
+  mock.collection.mockReturnValue({ doc: () => ({ create: mock.create }) });
+  mock.order.mockResolvedValue({ orderId: "ORDER12345" });
+  const annualRequest = new Request("https://example.org/api/paypal/create-order", {
+    method: "POST",
+    headers: { authorization: "Bearer session" },
+    body: JSON.stringify({ price: 120, plan: "yearly" }),
+  });
+  expect((await createOrder(annualRequest)).status).toBe(200);
+  expect(mock.order).toHaveBeenCalledWith(expect.objectContaining({ price: 120, plan: "yearly" }));
+  expect(mock.create).toHaveBeenCalledWith({
+    uid: "customer",
+    cents: 12000,
+    currency: "EUR",
+    plan: "yearly",
+    durationMonths: 12,
+  });
+});
+it("rejects a stale annual price before creating a PayPal order", async () => {
+  mock.verify.mockResolvedValue({ uid: "customer" });
+  mock.transaction.mockResolvedValue(true);
+  mock.settings.mockReturnValue({ matePlusPrice: 10 });
+  mock.order.mockResolvedValue({ orderId: "ORDER12345" });
+  const staleRequest = new Request("https://example.org/api/paypal/create-order", {
+    method: "POST",
+    headers: { authorization: "Bearer session" },
+    body: JSON.stringify({ price: 100, plan: "yearly" }),
+  });
+  expect((await createOrder(staleRequest)).status).toBe(409);
+  expect(mock.order).not.toHaveBeenCalled();
 });
 it("distinguishes revoked sessions from unavailable Firebase credentials", async () => {
   vi.stubEnv("NEXT_PUBLIC_FIREBASE_API_KEY", "");

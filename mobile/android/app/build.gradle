@@ -1,14 +1,14 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "app.techmate.offline"
+    namespace "app.techmate.mobile"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "app.techmate.offline"
+        applicationId "app.techmate.mobile"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.1"
+        versionCode 1
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +16,19 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (System.getenv('TECHMATE_UPLOAD_STORE')) {
+            upload {
+                storeFile file(System.getenv('TECHMATE_UPLOAD_STORE'))
+                keyAlias 'techmate-upload'
+                storePassword System.getenv('TECHMATE_UPLOAD_PASSWORD')
+                keyPassword System.getenv('TECHMATE_UPLOAD_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         release {
+            if (signingConfigs.findByName('upload')) signingConfig signingConfigs.upload
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
@@ -31,6 +42,8 @@ repositories {
 }
 
 dependencies {
+    implementation "androidx.webkit:webkit:$androidxWebkitVersion"
+    implementation 'com.android.billingclient:billing:8.3.0'
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"

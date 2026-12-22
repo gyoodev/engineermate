@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { useSession } from '@/hooks/use-session';
 import { QuickSearch } from './quick-search';
 import { StoreButtons } from './store-buttons';
+import { PlayPassProvider } from './play-pass';
 import { ToolAvailabilityProvider, ToolGate } from './tool-availability';
 
 function SessionManager() {
@@ -106,7 +107,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     <LanguageProvider>
       <ToolAvailabilityProvider>
         <QuickSearch />
-        <MainAppContent>{children}</MainAppContent>
+        <PlayPassProvider><MainAppContent>{children}</MainAppContent></PlayPassProvider>
       </ToolAvailabilityProvider>
       <CookieConsent />
     </LanguageProvider>

@@ -14,7 +14,7 @@
     "section4_content": "除本隐私政策所列明的必要业务支持外，我们绝不会向任何第三方出售或出租您的个人信息。",
     "section5_title": "5. 第三方服务集成",
     "section5_content_p1": "我们使用 Google Firebase 作为后端用户认证与数据库加密托管服务。",
-    "section5_content_p2": "支付流程由 PayPal / Stripe 安全网关处理，我们不在服务器上留存银行卡信息。请参阅",
+    "section5_content_p2": "Google Play 处理 Android 购买，PayPal 处理网页付款。我们使用账户和订单标识符、购买令牌及付款金额验证交易并管理 Mate+ 访问权限。",
     "stripePrivacyPolicy": "支付服务商隐私政策",
     "section6_title": "6. 数据安全保障",
     "section6_content": "我们实施了多重管理、技术和物理安全防护措施，以防止数据遭受未经授权的访问与泄露。",

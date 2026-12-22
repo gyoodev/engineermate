@@ -83,6 +83,15 @@ export default function ContactUsPage() {
     }
   }, [user, userProfile, form]);
 
+  const [deletion, setDeletion] = useState(false);
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get('delete') === '1') {
+      setDeletion(true);
+      form.setValue('subject', 'TechMate account deletion');
+      form.setValue('message', 'Please delete my TechMate account and associated data.');
+    }
+  }, [form]);
+
   const onSubmit = async (values: ContactFormValues) => {
     if (!firestore) {
       toast({
@@ -146,10 +155,10 @@ export default function ContactUsPage() {
           <Mail className="w-3.5 h-3.5" /> {t('contact.badge') || 'Support & Inquiries'}
         </Badge>
         <PageHeaderTitle className="text-3xl sm:text-4xl font-bold tracking-tight">
-          {t('contact.title') || 'Contact TechMate'}
+          {deletion ? `TechMate · ${ui("Request account deletion")}` : t('contact.title') || 'Contact TechMate'}
         </PageHeaderTitle>
         <PageHeaderDescription className="text-xs sm:text-sm text-muted-foreground">
-          {t('contact.subtitle') ||
+          {deletion ? ui("Submit this form with your account email. Support will verify ownership before deleting your account and data. Legally required payment records may be retained.") : t('contact.subtitle') ||
             'Have questions about machinery solvers, Mate+ subscriptions, or custom tool requirements? Reach out to our engineering support desk.'}
         </PageHeaderDescription>
       </div>

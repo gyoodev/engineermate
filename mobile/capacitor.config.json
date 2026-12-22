@@ -8,5 +8,5 @@
     "errorPath": "offline.html",
     "cleartext": false
   },
-  "android": { "adjustMarginsForEdgeToEdge": "force" }
+  "android": { "adjustMarginsForEdgeToEdge": "force", "appendUserAgent": "TechMateApp/1.0 TechMatePlay/1" }
 }

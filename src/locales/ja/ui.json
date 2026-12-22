@@ -1,5 +1,14 @@
 {
   "strings": {
+    "Monthly pass": "月間パス",
+    "Yearly pass": "年間パス",
+    "One month · No automatic renewal": "1か月 · 自動更新なし",
+    "12 months · No automatic renewal": "12か月 · 自動更新なし",
+    "for 12 months": "12か月間",
+    "Google Play · Monthly pass": "Google Play · 月間パス",
+    "Google Play · Yearly pass": "Google Play · 年間パス",
+    "Request account deletion": "アカウント削除を申請",
+    "Submit this form with your account email. Support will verify ownership before deleting your account and data. Legally required payment records may be retained.": "登録メールアドレスでフォームを送信してください。サポートが本人確認後にアカウントとデータを削除します。法令で必要な決済記録は保持する場合があります。",
     "Your all-in-one partner for engineering challenges.": "エンジニアリング上の課題に対するオールインワンのパートナー。",
     "Electrical": "電気計算",
     "Power, wiring, motor and PLC calculators.": "電力、配線、モーター、PLC の計算機。",

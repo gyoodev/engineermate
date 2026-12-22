@@ -15,7 +15,7 @@
     "section4_content": "We do not share your personal information with third parties except as described in this Privacy Policy. We may share information with vendors, consultants, and other third-party service providers who need access to such information to carry out work on our behalf.",
     "section5_title": "5. Third-Party Services",
     "section5_content_p1": "We use Firebase for backend services, including authentication and database management. Their privacy policy can be found on the Google website.",
-    "section5_content_p2": "We use Stripe for payment processing. We do not store your credit card information. Please review the",
+    "section5_content_p2": "Google Play processes Android purchases and PayPal processes web payments. We use account and order identifiers, purchase tokens and payment amounts to verify transactions and manage Mate+ access.",
     "stripePrivacyPolicy": "Stripe Privacy Policy",
     "section6_title": "6. Security of Your Information",
     "section6_content": "We use administrative, technical, and physical security measures to help protect your personal information. While we have taken reasonable steps to secure the personal information you provide to us, please be aware that despite our efforts, no security measures are perfect or impenetrable.",

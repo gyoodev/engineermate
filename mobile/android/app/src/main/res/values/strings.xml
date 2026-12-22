@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">TechMate</string>
     <string name="title_activity_main">TechMate</string>
-    <string name="package_name">app.techmate.offline</string>
-    <string name="custom_url_scheme">app.techmate.offline</string>
+    <string name="package_name">app.techmate.mobile</string>
+    <string name="custom_url_scheme">app.techmate.mobile</string>
 </resources>

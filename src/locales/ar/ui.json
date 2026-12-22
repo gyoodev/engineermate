@@ -1,5 +1,14 @@
 {
   "strings": {
+    "Monthly pass": "الخطة الشهرية",
+    "Yearly pass": "الخطة السنوية",
+    "One month · No automatic renewal": "شهر واحد · بدون تجديد تلقائي",
+    "12 months · No automatic renewal": "12 شهرًا · بدون تجديد تلقائي",
+    "for 12 months": "لمدة 12 شهرًا",
+    "Google Play · Monthly pass": "Google Play · الخطة الشهرية",
+    "Google Play · Yearly pass": "Google Play · الخطة السنوية",
+    "Request account deletion": "طلب حذف الحساب",
+    "Submit this form with your account email. Support will verify ownership before deleting your account and data. Legally required payment records may be retained.": "أرسل النموذج باستخدام بريد حسابك. سيتحقق الدعم من الملكية قبل حذف الحساب والبيانات. قد تُحفظ سجلات الدفع المطلوبة قانونًا.",
     "Your all-in-one partner for engineering challenges.": "شريكك الوحيد في مواجهة التحديات الهندسية",
     "Electrical": "الهندسة الكهربائية",
     "Power, wiring, motor and PLC calculators.": "الطاقة، الأسلاك، المحركات و حاسبات PLC.",

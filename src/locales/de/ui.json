@@ -1,5 +1,14 @@
 {
   "strings": {
+    "Monthly pass": "Monatspass",
+    "Yearly pass": "Jahrespass",
+    "One month · No automatic renewal": "Ein Monat · Keine automatische Verlängerung",
+    "12 months · No automatic renewal": "12 Monate · Keine automatische Verlängerung",
+    "for 12 months": "für 12 Monate",
+    "Google Play · Monthly pass": "Google Play · Monatspass",
+    "Google Play · Yearly pass": "Google Play · Jahrespass",
+    "Request account deletion": "Kontolöschung beantragen",
+    "Submit this form with your account email. Support will verify ownership before deleting your account and data. Legally required payment records may be retained.": "Senden Sie das Formular mit Ihrer Konto-E-Mail-Adresse. Der Support prüft die Inhaberschaft vor der Löschung von Konto und Daten. Gesetzlich erforderliche Zahlungsbelege können aufbewahrt werden.",
     "Your all-in-one partner for engineering challenges.": "Ihr Komplettpartner für technische Herausforderungen.",
     "Electrical": "Elektrotechnik",
     "Power, wiring, motor and PLC calculators.": "Strom-, Verkabelungs-, Motor- und SPS-Rechner.",

@@ -1,4 +1,5 @@
 import { getAuth, type Auth } from "firebase/auth";
+import type { MatePlusPlan } from "./mate-plus-plans";
 
 export async function authFetch(path: string, init: RequestInit = {}) {
   const auth = getAuth();
@@ -16,7 +17,7 @@ export async function checkoutPost(
   auth: Auth,
   expectedUid: string,
   path: "/api/paypal/create-order" | "/api/paypal/capture-order",
-  payload: { price: number } | { orderId: string },
+  payload: { price: number; plan?: MatePlusPlan } | { orderId: string },
 ) {
   await auth.authStateReady();
   async function send(refresh: boolean) {

@@ -1,7 +1,5 @@
-package app.techmate.offline;
+package app.techmate.mobile;
 
-import android.content.ActivityNotFoundException;
-import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.WebResourceRequest;
@@ -12,12 +10,21 @@ import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
 
 public class MainActivity extends BridgeActivity {
+    private PlayBilling billing;
+
+    @Override
+    public void onDestroy() {
+        if (billing != null) billing.close();
+        super.onDestroy();
+    }
+
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         if (bridge == null) return;
         WebView browser = bridge.getWebView();
         String site = bridge.getConfig().getAllowNavigation()[0];
+        billing = new PlayBilling(this, browser, "https://" + site);
         bridge.setWebViewClient(new BridgeWebViewClient(bridge) {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
@@ -34,11 +41,7 @@ public class MainActivity extends BridgeActivity {
                         (url.getPort() != -1 && url.getPort() != 443)) return true;
                     if (request.isForMainFrame() && "/subscription".equals(url.getPath()) &&
                         "checkout".equals(url.getQueryParameter("browser"))) {
-                        try {
-                            startActivity(new Intent(Intent.ACTION_VIEW, url));
-                        } catch (ActivityNotFoundException unavailable) {
-                            return false;
-                        }
+                        // Never open the legacy external checkout in the Play build.
                         return true;
                     }
                 }

@@ -14,7 +14,7 @@
     "section4_content": "Wir verkaufen oder vermieten Ihre Daten nicht. Wir geben Daten nur an geprüfte Dienstleister weiter, die in unserem Auftrag arbeiten.",
     "section5_title": "5. Drittanbieter-Dienste",
     "section5_content_p1": "Wir nutzen Google Firebase für Backend-Dienste und Datenbankverwaltung.",
-    "section5_content_p2": "Für Zahlungsabwicklungen nutzen wir PayPal / Stripe. Wir speichern keine Kreditkartendaten. Bitte beachten Sie die entsprechende",
+    "section5_content_p2": "Google Play verarbeitet Android-Käufe und PayPal Webzahlungen. Wir verwenden Konto- und Bestellkennungen, Kauftokens und Beträge zur Zahlungsprüfung und Verwaltung des Mate+ Zugangs.",
     "stripePrivacyPolicy": "Zahlungs-Datenschutzerklärung",
     "section6_title": "6. Datensicherheit",
     "section6_content": "Wir setzen angemessene technische und organisatorische Sicherheitsmaßnahmen ein, um Ihre personenbezogenen Daten zu schützen.",

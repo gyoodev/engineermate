@@ -1,5 +1,14 @@
 {
   "strings": {
+    "Monthly pass": "Месечен план",
+    "Yearly pass": "Годишен план",
+    "One month · No automatic renewal": "Един месец · Без автоматично подновяване",
+    "12 months · No automatic renewal": "12 месеца · Без автоматично подновяване",
+    "for 12 months": "за 12 месеца",
+    "Google Play · Monthly pass": "Google Play · Месечен план",
+    "Google Play · Yearly pass": "Google Play · Годишен план",
+    "Request account deletion": "Заявка за изтриване на акаунта",
+    "Submit this form with your account email. Support will verify ownership before deleting your account and data. Legally required payment records may be retained.": "Изпратете формуляра с имейла на акаунта. Екипът ще потвърди самоличността ви преди изтриване на акаунта и данните. Изискваните по закон платежни записи може да бъдат запазени.",
     "Electrical": "Електротехника",
     "Power, wiring, motor and PLC calculators.": "Мощност, проводници, двигатели и PLC.",
     "Maintenance": "Поддръжка",

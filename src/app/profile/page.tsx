@@ -46,6 +46,7 @@ import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { useUiText, useTranslation, useLanguage, SUPPORTED_LANGUAGES } from '@/hooks/use-translation';
+import { usePlayApp } from '@/hooks/use-mobile-app';
 import { cn } from '@/lib/utils';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { useUserRole } from '@/hooks/useUserRole';
@@ -87,6 +88,7 @@ function ProfilePageContent() {
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [languageOpen,setLanguageOpen] = useState(false);
   const [section,setSection] = useState('overview');
+  const play = usePlayApp();
   const jumpTo = (value:string) => {
     setSection(value);
     document.getElementById('profile-sections')?.scrollIntoView();
@@ -489,7 +491,7 @@ function ProfilePageContent() {
                       {t('upgradePrompt') || 'Upgrade to Mate+ to access real-time AI machinery diagnostics, vibration analysis, and priority peer Q&A.'}
                     </p>
                     <Button asChild size="sm" className="w-full bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-md">
-                      <Link href="/subscription">{t('upgradeFor', { price }) || `Upgrade for €${price}/mo`} <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
+                      <Link href="/subscription">{play ? 'Mate+ · Google Play' : t('upgradeFor', { price }) || `Upgrade for €${price}/mo`} <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
                     </Button>
                   </div>
                 )}
@@ -558,6 +560,7 @@ function ProfilePageContent() {
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-card/60 border">
                   <div>
+                    <Link className="block underline mb-3" href="/contact?delete=1">{ui("Request account deletion")}</Link>
                     <span className="font-semibold text-foreground block">{t('accountPassword') || 'Account Password'}</span>
                     <span className="text-[11px] text-muted-foreground">{t('passwordResetPrompt') || 'Send a password reset link to your registered email.'}</span>
                   </div>
@@ -793,7 +796,7 @@ function ProfilePageContent() {
                 <CreditCard className="w-4 h-4 text-primary" /> {t('paymentHistory') || 'Payment History & Receipts'}
               </CardTitle>
               <CardDescription className="text-xs">
-                {t('paymentHistoryDescription') || 'Transactions processed via PayPal and automated Mate+ plan renewals.'}
+                {play ? 'Mate+ · Google Play' : t('paymentHistoryDescription') || 'Transactions processed via PayPal and automated Mate+ plan renewals.'}
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-0">

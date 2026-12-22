@@ -14,7 +14,7 @@
     "section4_content": "Kişisel bilgilerinizi ticari amaçlarla üçüncü taraflarla paylaşmayız.",
     "section5_title": "5. Üçüncü Taraf Hizmetleri",
     "section5_content_p1": "Kimlik doğrulama ve veritabanı yönetimi için Google Firebase altyapısını kullanıyoruz.",
-    "section5_content_p2": "Ödeme işlemleri için PayPal / Stripe altyapısı kullanılmaktadır. Lütfen inceleyin:",
+    "section5_content_p2": "Android satın alımlarını Google Play, web ödemelerini PayPal işler. İşlemleri doğrulamak ve Mate+ erişimini yönetmek için hesap ve sipariş kimliklerini, satın alma jetonlarını ve ödeme tutarlarını kullanırız.",
     "stripePrivacyPolicy": "Ödeme Gizlilik Politikası",
     "section6_title": "6. Bilgi Güvenliği",
     "section6_content": "Kişisel bilgilerinizi korumak için idari, teknik ve fiziksel güvenlik önlemleri uyguluyoruz.",

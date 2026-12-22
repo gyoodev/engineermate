@@ -13,7 +13,10 @@ import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 import { useUiText, useTranslation } from '@/hooks/use-translation';
 import { useUserRole } from '@/hooks/useUserRole';
-import { useMobileApp } from '@/hooks/use-mobile-app';
+import { useMobileApp, usePlayApp } from '@/hooks/use-mobile-app';
+import { PlayPassButton } from '@/components/play-pass';
+import type { PlayPlan } from '@/components/play-pass';
+import { annualMatePlusPrice } from '@/lib/mate-plus-plans';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -45,13 +48,17 @@ function SubscriptionPageContent() {
   const { t, isLoading: isTranslationsLoading } = useTranslation('subscription');
   const [isClient, setIsClient] = useState(false);
   const native = useMobileApp();
+  const play = usePlayApp();
   const [isCapturing, setIsCapturing] = useState(false);
   const [paypalConfig, setPaypalConfig] = useState<PayPalConfig | null>(null);
   const [paymentError,setPaymentError] = useState('');
   const [configFailed,setConfigFailed] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<PlayPlan>('monthly');
 
   useEffect(() => {
     setIsClient(true);
+    if (new URLSearchParams(window.location.search).get('plan') === 'yearly')
+      setSelectedPlan('yearly');
   }, []);
 
   const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'public_settings', 'general') : null), [firestore]);
@@ -77,14 +84,14 @@ function SubscriptionPageContent() {
       }
       setConfigFailed(true);
     }
-    loadPayPalConfig();
+    if (!navigator.userAgent.includes('TechMatePlay/')) loadPayPalConfig();
   }, []);
 
   const regularPrice = typeof settings?.matePlusPrice === 'number' && settings.matePlusPrice > 0
     ? settings.matePlusPrice
     : 9.99;
 
-  const isDiscountActive = Boolean(
+  const isDiscountActive = !play && Boolean(
     settings?.matePlusDiscountEnabled &&
     typeof settings?.matePlusDiscountPrice === 'number' &&
     settings.matePlusDiscountPrice > 0 &&
@@ -92,6 +99,8 @@ function SubscriptionPageContent() {
   );
 
   const price = isDiscountActive ? settings.matePlusDiscountPrice! : regularPrice;
+  const annualPrice = annualMatePlusPrice(price);
+  const selectedPrice = selectedPlan === 'yearly' ? annualPrice : price;
   const currencySymbol =
     { EUR: "€", USD: "$", BGN: "лв", GBP: "£", CAD: "CA$", AUD: "A$" }[
       paypalConfig?.currency || "EUR"
@@ -100,7 +109,10 @@ function SubscriptionPageContent() {
   const createOrder = async (uid: string) => {
     setPaymentError('');
     try {
-      const res = await checkoutPost(auth, uid, '/api/paypal/create-order', { price });
+      const res = await checkoutPost(auth, uid, '/api/paypal/create-order', {
+        price: selectedPrice,
+        plan: selectedPlan,
+      });
       const data = await res.json().catch(()=>({}));
       const orderId = data.orderId || data.id;
       if (!res.ok || !orderId) {
@@ -266,20 +278,33 @@ function SubscriptionPageContent() {
           </CardHeader>
 
           <CardContent className="space-y-6 flex-grow">
-            <div className="flex items-baseline gap-2">
-              <span className="text-4xl font-bold font-headline text-role-mateplus">{currencySymbol}{price}</span>
-              {isDiscountActive && (
+            {play ? (
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div className="rounded-xl border border-role-mateplus/40 bg-role-mateplus/10 p-3">
+                  <p className="font-semibold">{ui("Monthly pass")}</p>
+                  <p className="mt-1 text-muted-foreground">{ui("One month · No automatic renewal")}</p>
+                </div>
+                <div className="rounded-xl border p-3">
+                  <p className="font-semibold">{ui("Yearly pass")}</p>
+                  <p className="mt-1 text-muted-foreground">{ui("12 months · No automatic renewal")}</p>
+                </div>
+              </div>
+            ) : <div className="flex items-baseline gap-2">
+              <span className="text-4xl font-bold font-headline text-role-mateplus">{currencySymbol}{selectedPrice}</span>
+              {selectedPlan === 'monthly' && isDiscountActive && (
                 <span className="text-lg text-muted-foreground line-through decoration-destructive/50">
                   {currencySymbol}{regularPrice}
                 </span>
               )}
-              <span className="text-xs text-muted-foreground font-medium">{t('perMonth') || '/ month'}</span>
-              {isDiscountActive && (
+              <span className="text-xs text-muted-foreground font-medium">
+                {selectedPlan === 'yearly' ? ui("for 12 months") : t('perMonth') || '/ month'}
+              </span>
+              {selectedPlan === 'monthly' && isDiscountActive && (
                 <Badge className="bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[10px] font-bold ml-1">
                   {ui("PROMO")}
                 </Badge>
               )}
-            </div>
+            </div>}
 
              <div className="rounded-2xl border border-role-mateplus/20 bg-role-mateplus/5 p-4">
                <div className="flex items-center gap-2 text-sm font-semibold text-role-mateplus">
@@ -293,9 +318,29 @@ function SubscriptionPageContent() {
 
           <CardFooter className="pt-0">
             <div className="w-full min-w-0">
-              {user && <div className="flex items-center justify-between border-t pt-4 mb-3 text-sm font-semibold">
+              {!play && <div className="grid grid-cols-2 gap-2 mb-3">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={selectedPlan === 'monthly' ? 'default' : 'outline'}
+                  onClick={() => setSelectedPlan('monthly')}
+                  className="text-xs"
+                >
+                  {ui("Monthly pass")}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={selectedPlan === 'yearly' ? 'default' : 'outline'}
+                  onClick={() => setSelectedPlan('yearly')}
+                  className="text-xs"
+                >
+                  {ui("Yearly pass")}
+                </Button>
+              </div>}
+              {user && !play && <div className="flex items-center justify-between border-t pt-4 mb-3 text-sm font-semibold">
                 <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-emerald-400"/>{ui("Secure checkout")}</span>
-                <span>{currencySymbol}{price.toFixed(2)}</span>
+                <span>{currencySymbol}{selectedPrice.toFixed(2)}</span>
               </div>}
               {isCapturing ? (
                 <div className="flex flex-col items-center justify-center py-4 gap-2 text-muted-foreground">
@@ -306,12 +351,17 @@ function SubscriptionPageContent() {
                 <Button asChild size="lg" className="w-full bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-lg">
                   <Link href="/login?next=subscription">{t('loginToSubscribe') || 'Log In to Subscribe'}</Link>
                 </Button>
-              ) : configFailed ? (
+               ) : play ? (
+                 <div className="grid gap-2">
+                   <PlayPassButton plan="monthly" />
+                   <PlayPassButton plan="yearly" />
+                 </div>
+               ) : configFailed ? (
                 <p role="alert" className="text-sm text-amber-200">{ui("PayPal is currently unavailable. Please try again later.")}</p>
               ) : native ? (
                 <div className="space-y-3">
                   <Button asChild size="lg" className="w-full">
-                    <a href="/subscription?browser=checkout" target="_blank" rel="noopener noreferrer">
+                    <a href={`/subscription?browser=checkout&plan=${selectedPlan}`} target="_blank" rel="noopener noreferrer">
                       PayPal ↗
                     </a>
                   </Button>
@@ -328,7 +378,7 @@ function SubscriptionPageContent() {
                   options={{ clientId: paypalConfig.clientId, currency: paypalConfig.currency, intent: "capture" }}
                 >
                   <PayPalButtons
-                    key={`${user.uid}:${price}`}
+                    key={`${user.uid}:${selectedPlan}:${selectedPrice}`}
                     createOrder={()=>createOrder(user.uid)}
                     onApprove={data=>onApprove(user.uid,data.orderID)}
                     onError={(err: any) => {
@@ -379,7 +429,7 @@ function SubscriptionPageContent() {
       </section>
 
       {/* Frequently Asked Questions */}
-      <div className="max-w-3xl mx-auto pt-8 space-y-4">
+      {!play && <div className="max-w-3xl mx-auto pt-8 space-y-4">
         <div className="text-center space-y-1">
           <h2 className="text-2xl font-bold font-headline">{t('faqTitle') || 'Frequently Asked Questions'}</h2>
           <p className="text-xs text-muted-foreground">{t('faqSubtitle') || 'Everything you need to know about the Mate+ subscription.'}</p>
@@ -413,7 +463,7 @@ function SubscriptionPageContent() {
             </AccordionContent>
           </AccordionItem>
         </Accordion>
-      </div>
+      </div>}
     </div>
   );
 }

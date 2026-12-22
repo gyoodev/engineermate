@@ -1,5 +1,6 @@
 import { adminDb } from '@/firebase/admin';
 import { FieldValue } from 'firebase-admin/firestore';
+import type { MatePlusPlan } from './mate-plus-plans';
 
 export interface PayPalSystemConfig {
   clientId: string;
@@ -115,12 +116,14 @@ export interface CreateOrderParams {
   email?: string;
   userId: string;
   currency?: string;
+  plan?: MatePlusPlan;
 }
 
 export async function createPayPalOrderOnServer({
   price,
   userId,
   currency,
+  plan = 'monthly',
 }: CreateOrderParams): Promise<{ orderId: string }> {
   const { token: accessToken, base, config } = await getPayPalAccessToken();
 
@@ -134,7 +137,7 @@ export async function createPayPalOrderOnServer({
     purchase_units: [
       {
         reference_id: 'default',
-        description: 'TechMate Mate+ Subscription (1 Month)',
+         description: `TechMate Mate+ Pass (${plan === 'yearly' ? '12 Months' : '1 Month'})`,
         custom_id: userId,
         amount: {
           currency_code: targetCurrency,
@@ -398,6 +401,7 @@ export async function activateUserMatePlus({
         currency: (currency || 'eur').toLowerCase(),
         status: 'succeeded',
         gateway: gateway,
+        durationMonths: durationMonths,
         createdDate: FieldValue.serverTimestamp(),
       },
       { merge: true }
@@ -408,7 +412,7 @@ export async function activateUserMatePlus({
     transaction.set(subscriptionRef, {
       userId: userId,
       status: 'active',
-      planId: 'mate_plus_monthly',
+      planId: durationMonths === 1 ? 'mate_plus_monthly' : `mate_plus_${durationMonths}m`,
       startDate: FieldValue.serverTimestamp(),
       endDate: subscriptionEndDate,
       createdDate: FieldValue.serverTimestamp(),

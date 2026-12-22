@@ -1,5 +1,14 @@
 {
   "strings": {
+    "Monthly pass": "Aylık paket",
+    "Yearly pass": "Yıllık paket",
+    "One month · No automatic renewal": "Bir ay · Otomatik yenileme yok",
+    "12 months · No automatic renewal": "12 ay · Otomatik yenileme yok",
+    "for 12 months": "12 ay için",
+    "Google Play · Monthly pass": "Google Play · Aylık paket",
+    "Google Play · Yearly pass": "Google Play · Yıllık paket",
+    "Request account deletion": "Hesap silme talebi",
+    "Submit this form with your account email. Support will verify ownership before deleting your account and data. Legally required payment records may be retained.": "Formu hesabınızın e-posta adresiyle gönderin. Destek ekibi hesabınızı ve verilerinizi silmeden önce hesap sahipliğini doğrular. Yasal olarak gerekli ödeme kayıtları saklanabilir.",
     "Your all-in-one partner for engineering challenges.": "Tüm bir ortağınız mühendislik zorlukları için.",
     "Electrical": "Elektrik",
     "Power, wiring, motor and PLC calculators.": "Güç, kablo, motor ve PLC hesaplayıcıları.",

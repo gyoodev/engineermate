@@ -1,5 +1,14 @@
 {
   "strings": {
+    "Monthly pass": "Monthly pass",
+    "Yearly pass": "Yearly pass",
+    "One month · No automatic renewal": "One month · No automatic renewal",
+    "12 months · No automatic renewal": "12 months · No automatic renewal",
+    "for 12 months": "for 12 months",
+    "Google Play · Monthly pass": "Google Play · Monthly pass",
+    "Google Play · Yearly pass": "Google Play · Yearly pass",
+    "Request account deletion": "Request account deletion",
+    "Submit this form with your account email. Support will verify ownership before deleting your account and data. Legally required payment records may be retained.": "Submit this form with your account email. Support will verify ownership before deleting your account and data. Legally required payment records may be retained.",
     "Your all-in-one partner for engineering challenges.": "Your all-in-one partner for engineering challenges.",
     "Electrical": "Electrical",
     "Power, wiring, motor and PLC calculators.": "Power, wiring, motor and PLC calculators.",

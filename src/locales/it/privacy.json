@@ -14,7 +14,7 @@
     "section4_content": "Non cediamo i tuoi dati a terzi a scopo commerciale.",
     "section5_title": "5. Servizi di Terze Parti",
     "section5_content_p1": "Utilizziamo Google Firebase per l'infrastruttura di database e l'autenticazione sicura.",
-    "section5_content_p2": "I pagamenti sono gestiti in modo sicuro tramite PayPal / Stripe. Consulta l'",
+    "section5_content_p2": "Google Play gestisce gli acquisti Android e PayPal i pagamenti web. Usiamo identificativi di account e ordini, token di acquisto e importi per verificare le transazioni e gestire l’accesso a Mate+.",
     "stripePrivacyPolicy": "Informativa sulla Privacy dei Pagamenti",
     "section6_title": "6. Sicurezza dei Dati",
     "section6_content": "Applichiamo misure di sicurezza avanzate per proteggere i tuoi dati personali.",

@@ -36,6 +36,9 @@ export async function settle(orderId: string, uid?: string) {
     amount: payment.amount,
     currency: payment.currency,
     gateway: "paypal",
+    durationMonths: Number.isInteger(order.durationMonths) && order.durationMonths > 0
+      ? order.durationMonths
+      : order.plan === "yearly" ? 12 : 1,
   });
   return true;
 }

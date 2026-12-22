@@ -3,11 +3,12 @@
 
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { Shield } from "lucide-react";
-import { useTranslation } from "@/hooks/use-translation";
+import { useTranslation, useUiText } from "@/hooks/use-translation";
 import Link from "next/link";
 
 export function PrivacyContent() {
     const { t } = useTranslation('privacy');
+    const ui = useUiText();
     return (
         <div className="space-y-6 text-muted-foreground">
             <section>
@@ -45,7 +46,7 @@ export function PrivacyContent() {
                     {t('section5_content_p1')}
                 </p>
                 <p className="mt-2">
-                    {t('section5_content_p2')} <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{t('stripePrivacyPolicy')}</a>.
+                    {t('section5_content_p2')} <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Google Play</a> · <a href="https://www.paypal.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">PayPal</a>
                 </p>
             </section>
             <section>
@@ -71,6 +72,7 @@ export function PrivacyContent() {
                 <p>
                     {t('section9_content')}
                 </p>
+                <Link href="/contact?delete=1" className="underline">{ui("Request account deletion")}</Link>
             </section>
         </div>
     );

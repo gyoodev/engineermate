@@ -14,7 +14,7 @@
     "section4_content": "本ポリシーに明記されている場合を除き、個人情報を第三者に販売・提供することはありません。",
     "section5_title": "5. サードパーティサービス",
     "section5_content_p1": "認証基盤およびデータベース管理に Google Firebase を使用しています。",
-    "section5_content_p2": "安全な決済処理のために PayPal / Stripe を利用しています。詳細は以下をご確認ください：",
+    "section5_content_p2": "Android の購入は Google Play、ウェブ決済は PayPal が処理します。取引確認と Mate+ のアクセス管理にアカウント ID、注文 ID、購入トークン、決済額を使用します。",
     "stripePrivacyPolicy": "決済プライバシーポリシー",
     "section6_title": "6. 情報セキュリティ",
     "section6_content": "個人情報の漏洩や不正アクセスを防ぐため、厳格な技術的・組織的安全管理措置を実施しています。",

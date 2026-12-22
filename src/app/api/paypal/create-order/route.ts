@@ -5,6 +5,11 @@ import {
   createPayPalOrderOnServer,
   getPayPalConfig,
 } from "@/lib/paypal";
+import {
+  annualMatePlusPrice,
+  matePlusDurationMonths,
+  normalizeMatePlusPlan,
+} from "@/lib/mate-plus-plans";
 
 export async function POST(req: Request) {
   const user = await checkoutUser(req);
@@ -43,14 +48,17 @@ async function startOrder(req: Request, uid: string) {
       (error as { code?: string }).code || "unknown",
     );
   }
+  const body = await req.json().catch(() => null);
+  const plan = normalizeMatePlusPlan(body?.plan);
   const settings = (await adminDb.doc("app_settings/general").get()).data();
   const regular = settings?.matePlusPrice > 0 ? settings?.matePlusPrice : 9.99;
   const discount = settings?.matePlusDiscountPrice;
-  const price =
+  const monthlyPrice =
     settings?.matePlusDiscountEnabled && discount > 0 && discount < regular
       ? discount
       : regular;
-  if (!Number.isFinite(price) || (await req.json()).price !== price)
+  const price = plan === "yearly" ? annualMatePlusPrice(monthlyPrice) : monthlyPrice;
+  if (!Number.isFinite(price) || body?.price !== price)
     return Response.json(
       { error: "Price changed. Refresh checkout." },
       { status: 409 },
@@ -61,10 +69,17 @@ async function startOrder(req: Request, uid: string) {
     price,
     userId: uid,
     currency,
+    plan,
   });
   await adminDb
     .collection("checkout")
     .doc(orderId)
-    .create({ uid, cents: Math.round(price * 100), currency });
+    .create({
+      uid,
+      cents: Math.round(price * 100),
+      currency,
+      plan,
+      durationMonths: matePlusDurationMonths[plan],
+    });
   return Response.json({ id: orderId });
 }

@@ -1,5 +1,14 @@
 {
   "strings": {
+    "Monthly pass": "Forfait mensuel",
+    "Yearly pass": "Forfait annuel",
+    "One month · No automatic renewal": "Un mois · Sans renouvellement automatique",
+    "12 months · No automatic renewal": "12 mois · Sans renouvellement automatique",
+    "for 12 months": "pour 12 mois",
+    "Google Play · Monthly pass": "Google Play · Forfait mensuel",
+    "Google Play · Yearly pass": "Google Play · Forfait annuel",
+    "Request account deletion": "Demander la suppression du compte",
+    "Submit this form with your account email. Support will verify ownership before deleting your account and data. Legally required payment records may be retained.": "Envoyez ce formulaire avec l’adresse e-mail du compte. L’assistance vérifiera votre identité avant de supprimer votre compte et vos données. Les justificatifs de paiement exigés par la loi peuvent être conservés.",
     "Your all-in-one partner for engineering challenges.": "Votre partenaire tout-en-un pour les défis d'ingénierie.",
     "Electrical": "Électricité",
     "Power, wiring, motor and PLC calculators.": "Calculatrices de puissance, de câblage, de moteur et de PLC.",

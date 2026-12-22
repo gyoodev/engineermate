@@ -1,5 +1,14 @@
 {
   "strings": {
+    "Monthly pass": "月度通行证",
+    "Yearly pass": "年度通行证",
+    "One month · No automatic renewal": "一个月 · 不自动续费",
+    "12 months · No automatic renewal": "12 个月 · 不自动续费",
+    "for 12 months": "12 个月",
+    "Google Play · Monthly pass": "Google Play · 月度通行证",
+    "Google Play · Yearly pass": "Google Play · 年度通行证",
+    "Request account deletion": "申请删除账户",
+    "Submit this form with your account email. Support will verify ownership before deleting your account and data. Legally required payment records may be retained.": "请使用账户邮箱提交表单。客服将在核实身份后删除账户及数据。法律要求保留的付款记录可能会被保留。",
     "Your all-in-one partner for engineering challenges.": "你负责工程挑战的全能搭档",
     "Electrical": "电气计算",
     "Power, wiring, motor and PLC calculators.": "动力,接线,马达和PLC计算器.",

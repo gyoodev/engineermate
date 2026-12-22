@@ -2,6 +2,12 @@
 
 import { useEffect, useState } from 'react';
 
+export function usePlayApp() {
+  const [play, setPlay] = useState(false);
+  useEffect(() => setPlay(navigator.userAgent.includes('TechMatePlay/')), []);
+  return play;
+}
+
 // Presentation only. Firebase remains the authority for identity and access.
 export function useMobileApp() {
   const [native, setNative] = useState(false);
