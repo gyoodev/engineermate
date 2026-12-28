@@ -36,11 +36,12 @@ async function publisher(
   action: 'prepare' | 'verify',
   product: string,
   token?: string,
+  checkoutId?: string,
 ) {
   const response = await authFetch('/api/google-play', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ action, product, token }),
+    body: JSON.stringify({ action, product, token, checkoutId }),
   });
   if (!response.ok) throw new Error('Play unavailable');
   return response.json();
@@ -97,9 +98,10 @@ export function PlayPassProvider({ children }: { children: ReactNode }) {
       if (busy[plan]) return;
       start(plan);
       try {
-        const { account, product } = await publisher('prepare', productFor[plan]);
-        if (product !== productFor[plan] || !/^[a-f0-9]{64}$/.test(account)) throw new Error();
-        if (active) bridge.postMessage(`buy:${product}:${account}`);
+        const { account, product, checkoutId } = await publisher('prepare', productFor[plan]);
+        if (product !== productFor[plan] || !/^[a-f0-9]{64}$/.test(account)
+          || !/^[a-f0-9]{32}$/.test(checkoutId)) throw new Error();
+        if (active) bridge.postMessage(`buy:${product}:${account}:${checkoutId}`);
       } catch {
         actions.current[plan] = () => refresh(plan);
         finish(plan, 'error');
@@ -115,6 +117,7 @@ export function PlayPassProvider({ children }: { children: ReactNode }) {
           status: string;
           value?: string;
           product?: string;
+          checkoutId?: string;
         };
         const plan = result.product ? planForProduct[result.product] : undefined;
         if (!plan) return;
@@ -126,10 +129,11 @@ export function PlayPassProvider({ children }: { children: ReactNode }) {
           finish(plan, 'ready');
         } else if (result.status === 'pending') {
           finish(plan, 'pending');
-        } else if (result.status === 'verify' && result.value) {
+        } else if (result.status === 'verify' && result.value && result.checkoutId
+          && /^[a-f0-9]{32}$/.test(result.checkoutId)) {
           start(plan);
           try {
-            const { success } = await publisher('verify', product, result.value);
+            const { success } = await publisher('verify', product, result.value, result.checkoutId);
             finish(plan, success ? 'success' : 'error');
           } catch {
             finish(plan, 'error');

@@ -1,4 +1,4 @@
-package app.techmate.mobile;
+package com.techmate.gkdev;
 
 import android.net.Uri;
 import android.os.Bundle;

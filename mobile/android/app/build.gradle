@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "app.techmate.mobile"
+    namespace "com.techmate.gkdev"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "app.techmate.mobile"
+        applicationId "com.techmate.gkdev"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

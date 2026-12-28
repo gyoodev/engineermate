@@ -16,7 +16,7 @@ for browsers that used the old start URL as the default ID. `start_url` is `/`.
 The Android and iOS apps start at the live HTTPS site specified by the single
 host in `capacitor.config.json`. Keep that host under the project's control:
 it is trusted by both WebViews. Never use a wildcard or a deployment preview.
-Android uses `app.techmate.mobile` in Gradle. iOS retains `app.techmate.offline`.
+Android uses `com.techmate.gkdev` in Gradle. iOS retains `app.techmate.offline`.
 
 Login, account data, Mate+ permissions and server routes use the website's
 Firebase and Next.js configuration. App and browser sessions are separate.
@@ -29,8 +29,11 @@ consumption. Test both products through a Play internal track. Website PayPal
 checkout offers both passes; the yearly website price is the current monthly
 price × 12 (including any active discount before multiplying). Configure the
 matching yearly price in Play Console because Play Billing charges the price
-defined there and returns its localized price to the app. iOS retains browser
-checkout.
+defined there and returns its localized price to the app. Each purchase uses
+a server-created pending `checkout/{id}` record tied to the app's account and
+profile IDs, then verifies and settles through the same `activateUserMatePlus`
+path as PayPal. Pending, granted and completed states allow safe retry after
+interruptions. iOS retains browser checkout.
 The `TechMateApp/` user-agent marker only changes the UI, never authorization.
 
 On a disconnected launch or navigation failure, `offline.html` loads the bundled

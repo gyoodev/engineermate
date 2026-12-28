@@ -1,4 +1,4 @@
-package app.techmate.mobile;
+package com.techmate.gkdev;
 
 import android.app.Activity;
 import android.webkit.WebView;
@@ -42,13 +42,16 @@ final class PlayBilling implements PurchasesUpdatedListener {
                     + PRODUCT + "|" + YEAR_PRODUCT + ")")) {
                     refresh(productOf(action.substring(8)));
                 } else if (action != null && action.matches("buy:(?:"
-                    + PRODUCT + "|" + YEAR_PRODUCT + "):[a-f0-9]{64}") && !buying) {
-                    String productId = productOf(action.substring(4, action.indexOf(':', 4)));
-                    if (!client.isReady()) { send("error", "", productId, reply); return; }
+                    + PRODUCT + "|" + YEAR_PRODUCT + "):[a-f0-9]{64}:[a-f0-9]{32}") && !buying) {
+                    int first = action.indexOf(':', 4);
+                    int second = action.indexOf(':', first + 1);
+                    String productId = productOf(action.substring(4, first));
+                    if (!client.isReady()) { send("error", "", productId, null, reply); return; }
                     pending.remove(productId);
                     buying = true;
                     activeProduct = productId;
-                    product(action.substring(action.indexOf(':', 4) + 1), reply, productId);
+                    product(action.substring(first + 1, second), action.substring(second + 1),
+                        reply, productId);
                 }
             });
     }
@@ -57,18 +60,21 @@ final class PlayBilling implements PurchasesUpdatedListener {
         return YEAR_PRODUCT.equals(product) ? YEAR_PRODUCT : PRODUCT;
     }
 
-    private void send(String status, String value, String product, JavaScriptReplyProxy requester) {
+    private void send(String status, String value, String product, String checkoutId,
+                      JavaScriptReplyProxy requester) {
         activity.runOnUiThread(() -> {
             if (page == null || requester != page || activity.isDestroyed()) return;
             try {
-                page.postMessage(new JSONObject().put("status", status)
-                    .put("value", value).put("product", product).toString());
+                JSONObject message = new JSONObject().put("status", status)
+                    .put("value", value).put("product", product);
+                if (checkoutId != null) message.put("checkoutId", checkoutId);
+                page.postMessage(message.toString());
             } catch (JSONException ignored) { }
         });
     }
 
     private void failPending() {
-        for (String productId : pending) send("error", "", productId, page);
+        for (String productId : pending) send("error", "", productId, null, page);
         pending.clear();
     }
 
@@ -119,12 +125,12 @@ final class PlayBilling implements PurchasesUpdatedListener {
         client.queryPurchasesAsync(QueryPurchasesParams.newBuilder()
             .setProductType(BillingClient.ProductType.INAPP).build(), (result, purchases) -> {
             if (!ok(result)) {
-                send("error", "", productId, requester);
+                send("error", "", productId, null, requester);
                 restored(productId);
                 return;
             }
             if (!deliver(purchases, productId, requester))
-                product(null, requester, productId);
+                product(null, null, requester, productId);
             else restored(productId);
         });
     }
@@ -136,15 +142,18 @@ final class PlayBilling implements PurchasesUpdatedListener {
             String productId = purchase.getProducts().contains(YEAR_PRODUCT)
                 ? YEAR_PRODUCT : PRODUCT;
             if (!productId.equals(requestedProduct)) continue;
+            AccountIdentifiers identifiers = purchase.getAccountIdentifiers();
+            String checkoutId = identifiers == null ? null : identifiers.getObfuscatedProfileId();
             if (purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED)
-                send("verify", purchase.getPurchaseToken(), productId, requester);
-            else send("pending", "", productId, requester);
+                send("verify", purchase.getPurchaseToken(), productId, checkoutId, requester);
+            else send("pending", "", productId, checkoutId, requester);
             return true;
         }
         return false;
     }
 
-    private void product(String account, JavaScriptReplyProxy requester, String productId) {
+    private void product(String account, String checkoutId, JavaScriptReplyProxy requester,
+                         String productId) {
         boolean purchase = account != null;
         QueryProductDetailsParams.Product item = QueryProductDetailsParams.Product.newBuilder()
             .setProductId(productId).setProductType(BillingClient.ProductType.INAPP).build();
@@ -161,13 +170,13 @@ final class PlayBilling implements PurchasesUpdatedListener {
                     offer = details.getProductDetailsList().get(0).getOneTimePurchaseOfferDetails();
                 if (offer == null) {
                     if (purchase) buying = false;
-                    send("error", "", productId, requester);
+                    send("error", "", productId, null, requester);
                     if (purchase) pump();
                     else restored(productId);
                     return;
                 }
                 if (!purchase) {
-                    send("ready", offer.getFormattedPrice(), productId, requester);
+                    send("ready", offer.getFormattedPrice(), productId, null, requester);
                     restored(productId);
                     return;
                 }
@@ -176,12 +185,14 @@ final class PlayBilling implements PurchasesUpdatedListener {
                     BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(product);
                 if (offer.getOfferToken() != null && !offer.getOfferToken().isEmpty())
                     params.setOfferToken(offer.getOfferToken());
-                BillingResult launch = client.launchBillingFlow(activity, BillingFlowParams.newBuilder()
+                BillingFlowParams.Builder flow = BillingFlowParams.newBuilder()
                     .setObfuscatedAccountId(account)
-                    .setProductDetailsParamsList(Collections.singletonList(params.build())).build());
+                    .setObfuscatedProfileId(checkoutId)
+                    .setProductDetailsParamsList(Collections.singletonList(params.build()));
+                BillingResult launch = client.launchBillingFlow(activity, flow.build());
                 if (!ok(launch)) {
                     buying = false;
-                    send("error", "", productId, requester);
+                    send("error", "", productId, null, requester);
                     pump();
                 }
             }));
@@ -195,7 +206,7 @@ final class PlayBilling implements PurchasesUpdatedListener {
             pending.add(activeProduct);
             pump();
         } else {
-            send("error", "", activeProduct, page);
+            send("error", "", activeProduct, null, page);
             pump();
         }
     }
