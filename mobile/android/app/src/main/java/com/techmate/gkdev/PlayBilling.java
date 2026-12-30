@@ -15,8 +15,8 @@ import org.json.JSONObject;
 
 /** Only the production main frame may query Play or open its purchase sheet. */
 final class PlayBilling implements PurchasesUpdatedListener {
-    private static final String PRODUCT = "mate_plus_month";
-    private static final String YEAR_PRODUCT = "mate_plus_year";
+    private static final String PRODUCT = "techmate_1m";
+    private static final String YEAR_PRODUCT = "techmate_12m";
     private final Activity activity;
     private final BillingClient client;
     private final Set<String> pending = new LinkedHashSet<>();

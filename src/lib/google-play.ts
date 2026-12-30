@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
-export const playProduct = 'mate_plus_month';
-export const playYearProduct = 'mate_plus_year';
+import { playProduct, playYearProduct } from './play-products';
+export { playProduct, playYearProduct };
 export const playPackage = 'com.techmate.gkdev';
 export type PlayProduct = typeof playProduct | typeof playYearProduct;
 export const playProducts: Record<PlayProduct, { durationMonths: number }> = {

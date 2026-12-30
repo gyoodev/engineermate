@@ -5,16 +5,17 @@ import { useUser } from '@/firebase';
 import { authFetch } from '@/lib/auth-fetch';
 import { useUiText } from '@/hooks/use-translation';
 import { usePlayApp } from '@/hooks/use-mobile-app';
+import { playProduct, playYearProduct } from '@/lib/play-products';
 import { Button } from './ui/button';
 
 export type PlayPlan = 'monthly' | 'yearly';
 const productFor: Record<PlayPlan, string> = {
-  monthly: 'mate_plus_month',
-  yearly: 'mate_plus_year',
+  monthly: playProduct,
+  yearly: playYearProduct,
 };
 const planForProduct: Record<string, PlayPlan> = {
-  mate_plus_month: 'monthly',
-  mate_plus_year: 'yearly',
+  [playProduct]: 'monthly',
+  [playYearProduct]: 'yearly',
 };
 
 interface PlayBridge {

@@ -21,8 +21,8 @@ Android uses `com.techmate.gkdev` in Gradle. iOS retains `app.techmate.offline`.
 Login, account data, Mate+ permissions and server routes use the website's
 Firebase and Next.js configuration. App and browser sessions are separate.
 
-Android uses Play Billing for two consumable passes: `mate_plus_month`
-(one month) and `mate_plus_year` (twelve months, no automatic renewal).
+Android uses Play Billing for two consumable passes: `techmate_1m`
+(one month) and `techmate_12m` (twelve months, no automatic renewal).
 Deploy the Next.js changes and configure `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`
 on the server with app-scoped Publisher API access for products, orders and
 consumption. Test both products through a Play internal track. Website PayPal

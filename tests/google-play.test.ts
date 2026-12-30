@@ -2,6 +2,7 @@ import { it, expect, vi } from 'vitest';
 import {
   playAccount,
   playProduct,
+  playProducts,
   playYearProduct,
   redeemPlayPass,
   type PlayCheckout,
@@ -10,6 +11,12 @@ import {
 import { annualMatePlusPrice } from '../src/lib/mate-plus-plans';
 
 const checkoutId = 'a'.repeat(32);
+it('matches the one-time product IDs and durations in Play Console', () => {
+  expect(playProducts).toEqual({
+    techmate_1m: { durationMonths: 1 },
+    techmate_12m: { durationMonths: 12 },
+  });
+});
 
 function fixture(product: PlayProduct = playProduct, token = 'token') {
   const checkout: PlayCheckout & { status: string; tokenHash?: string } = {
