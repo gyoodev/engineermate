@@ -25,6 +25,7 @@ export function formatPaymentAmount(
     currency?: unknown;
   },
 ) {
+  if (payment.amountCents === null && payment.currency === null) return "—";
   const currency = String(payment.currency || "EUR").toUpperCase();
   const amount = paymentAmountCents(payment) / 100;
   try {

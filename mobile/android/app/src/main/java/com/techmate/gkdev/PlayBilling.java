@@ -1,6 +1,13 @@
 package com.techmate.gkdev;
 
 import android.app.Activity;
+import android.util.Base64;
+import java.nio.charset.StandardCharsets;
+import java.security.KeyFactory;
+import java.security.PublicKey;
+import java.security.Signature;
+import java.security.spec.X509EncodedKeySpec;
+import java.util.concurrent.ConcurrentHashMap;
 import android.webkit.WebView;
 import androidx.webkit.JavaScriptReplyProxy;
 import androidx.webkit.WebViewCompat;
@@ -25,6 +32,8 @@ final class PlayBilling implements PurchasesUpdatedListener {
     private boolean buying;
     private String inFlight;
     private String activeProduct = PRODUCT;
+    private volatile PublicKey licensingKey;
+    private final ConcurrentHashMap<String, Purchase> verified = new ConcurrentHashMap<>();
 
     PlayBilling(Activity activity, WebView view, String origin) {
         this.activity = activity;
@@ -38,7 +47,15 @@ final class PlayBilling implements PurchasesUpdatedListener {
                 if (!mainFrame || !origin.equals(source.toString())) return;
                 page = reply;
                 String action = message.getData();
-                if (action != null && action.matches("refresh:(?:"
+                if (action != null && action.startsWith("key:")) {
+                    licensingKey = null;
+                    try {
+                        byte[] der = Base64.decode(action.substring(4), Base64.DEFAULT);
+                        licensingKey = KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(der));
+                    } catch (Exception ignored) { /* Fail closed before billing. */ }
+                } else if (action != null && action.matches("consume:[a-f0-9]{32}")) {
+                    consume(action.substring(8), reply);
+                } else if (action != null && action.matches("refresh:(?:"
                     + PRODUCT + "|" + YEAR_PRODUCT + ")")) {
                     refresh(productOf(action.substring(8)));
                 } else if (action != null && action.matches("buy:(?:"
@@ -46,7 +63,7 @@ final class PlayBilling implements PurchasesUpdatedListener {
                     int first = action.indexOf(':', 4);
                     int second = action.indexOf(':', first + 1);
                     String productId = productOf(action.substring(4, first));
-                    if (!client.isReady()) { send("error", "", productId, null, reply); return; }
+                    if (!client.isReady() || licensingKey == null) { send("error", "", productId, null, reply); return; }
                     pending.remove(productId);
                     buying = true;
                     activeProduct = productId;
@@ -66,7 +83,7 @@ final class PlayBilling implements PurchasesUpdatedListener {
             if (page == null || requester != page || activity.isDestroyed()) return;
             try {
                 JSONObject message = new JSONObject().put("status", status)
-                    .put("value", value).put("product", product);
+                    .put("value", value).put("product", product).put("localBilling", true);
                 if (checkoutId != null) message.put("checkoutId", checkoutId);
                 page.postMessage(message.toString());
             } catch (JSONException ignored) { }
@@ -139,17 +156,46 @@ final class PlayBilling implements PurchasesUpdatedListener {
                             JavaScriptReplyProxy requester) {
         if (purchases == null) return false;
         for (Purchase purchase : purchases) {
-            String productId = purchase.getProducts().contains(YEAR_PRODUCT)
-                ? YEAR_PRODUCT : PRODUCT;
-            if (!productId.equals(requestedProduct)) continue;
+            if (!purchase.getProducts().equals(Collections.singletonList(requestedProduct))) continue;
+            String productId = requestedProduct;
             AccountIdentifiers identifiers = purchase.getAccountIdentifiers();
             String checkoutId = identifiers == null ? null : identifiers.getObfuscatedProfileId();
-            if (purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED)
-                send("verify", purchase.getPurchaseToken(), productId, checkoutId, requester);
-            else send("pending", "", productId, checkoutId, requester);
+            if (purchase.getPurchaseState() == Purchase.PurchaseState.PENDING) {
+                send("pending", "", productId, checkoutId, requester);
+                return true;
+            }
+            try {
+                if (purchase.getPurchaseState() != Purchase.PurchaseState.PURCHASED
+                    || !activity.getPackageName().equals(purchase.getPackageName())
+                    || purchase.getQuantity() != 1 || checkoutId == null || !checkoutId.matches("[a-f0-9]{32}"))
+                    throw new SecurityException();
+                Signature verifier = Signature.getInstance("SHA1withRSA");
+                verifier.initVerify(licensingKey);
+                verifier.update(purchase.getOriginalJson().getBytes(StandardCharsets.UTF_8));
+                if (!verifier.verify(Base64.decode(purchase.getSignature(), Base64.DEFAULT)))
+                    throw new SecurityException();
+                String receipt = new JSONObject().put("original", purchase.getOriginalJson())
+                    .put("signature", purchase.getSignature()).toString();
+                verified.put(checkoutId, purchase);
+                send("receipt", receipt, productId, checkoutId, requester);
+            } catch (Exception invalid) {
+                send("error", "", productId, null, requester);
+            }
             return true;
         }
         return false;
+    }
+
+    // The website confirms the Firebase grant before requesting consumption.
+    private void consume(String checkoutId, JavaScriptReplyProxy requester) {
+        Purchase purchase = verified.remove(checkoutId);
+        if (purchase == null) return;
+        String productId = purchase.getProducts().get(0);
+        client.consumeAsync(ConsumeParams.newBuilder().setPurchaseToken(purchase.getPurchaseToken()).build(),
+            (result, token) -> {
+                boolean done = ok(result) || result.getResponseCode() == BillingClient.BillingResponseCode.ITEM_NOT_OWNED;
+                send(done ? "consumed" : "error", "", productId, checkoutId, requester);
+            });
     }
 
     private void product(String account, String checkoutId, JavaScriptReplyProxy requester,

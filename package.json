@@ -6,7 +6,7 @@
     "mobile:build": "vite build --config mobile/vite.config.mjs",
     "mobile:sync": "npm run mobile:build && npm --prefix mobile run sync",
     "test:mobile": "playwright test --config mobile/playwright.config.mjs",
-    "test": "vitest run tests/tools.test.ts tests/checkout.test.ts tests/subscriptions.test.ts tests/reference.test.ts tests/mega.test.ts tests/google-play.test.ts",
+    "test": "vitest run tests/tools.test.ts tests/checkout.test.ts tests/subscriptions.test.ts tests/reference.test.ts tests/mega.test.ts tests/google-play.test.ts tests/play-prepare.test.ts",
     "test:rules": "vitest run tests/security.test.ts",
     "test:ui": "playwright test tests/ui.spec.ts",
     "test:i18n": "node scripts/check-translations.mjs",

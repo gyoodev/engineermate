@@ -312,7 +312,8 @@ export interface ActivateMatePlusParams {
   email?: string | null;
   captureId: string;
   orderId?: string | null;
-  amount: string | number;
+  amount: string | number | null;
+  playReceipt?: { checkoutId: string; product: string; tokenHash: string };
   currency: string;
   gateway?: string;
   durationMonths?: number;
@@ -326,6 +327,7 @@ export async function activateUserMatePlus({
   amount,
   currency,
   gateway = 'paypal',
+  playReceipt,
   durationMonths = 1,
 }: ActivateMatePlusParams) {
   if (!userId) {
@@ -338,6 +340,21 @@ export async function activateUserMatePlus({
   return await adminDb.runTransaction(async (transaction) => {
     // 1. Check if payment was already recorded
     const paymentDoc = await transaction.get(paymentRef);
+    if (playReceipt) {
+      const ref = adminDb.collection('checkout').doc(playReceipt.checkoutId);
+      const checkout = (await transaction.get(ref)).data();
+      if (gateway !== 'google-play' || checkout?.gateway !== gateway || checkout.uid !== userId
+        || checkout.product !== playReceipt.product || checkout.durationMonths !== durationMonths
+        || captureId !== `play-${playReceipt.tokenHash}`) throw new Error('Invalid Play checkout');
+      if (checkout.status === 'pending') {
+        if (!(checkout.expiresAt?.toMillis() > Date.now()) || paymentDoc.exists)
+          throw new Error('Expired or reused checkout');
+      } else if (!['granted', 'completed'].includes(checkout.status)
+        || checkout.tokenHash !== playReceipt.tokenHash || paymentDoc.data()?.status !== 'succeeded'
+        || paymentDoc.data()?.userId !== userId || paymentDoc.data()?.orderId !== orderId) {
+        throw new Error('Unconfirmed Play retry');
+      }
+    }
     if (paymentDoc.exists && paymentDoc.data()?.status === 'succeeded') {
       console.log(`Payment ${captureId} was already processed for user ${userId}. Skipping duplicate transaction.`);
       return { success: true, alreadyProcessed: true, captureId, userId };
@@ -369,6 +386,11 @@ export async function activateUserMatePlus({
     subscriptionEndDate.setMonth(subscriptionEndDate.getMonth() + durationMonths);
 
     // 3. Update user document
+    if (playReceipt) {
+      transaction.update(adminDb.collection('checkout').doc(playReceipt.checkoutId), {
+        status: 'granted', tokenHash: playReceipt.tokenHash, grantedAt: FieldValue.serverTimestamp(),
+      });
+    }
     const roleId = ['admin','moderator'].includes(userData?.roleId) ? userData?.roleId : 'mate+';
     transaction.set(adminDb.collection('public_profiles').doc(userId),{roleId},{merge:true});
     transaction.update(userRef, {
@@ -380,7 +402,8 @@ export async function activateUserMatePlus({
     });
 
     // 4. Record payment
-    const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount;
+    if (amount === null && !playReceipt) throw new Error('Missing payment amount');
+    const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount ?? 0;
     const amountInCents = Math.round(numAmount * 100);
     if (!Number.isFinite(numAmount) || amountInCents < 0) {
       throw new Error('The captured PayPal amount is invalid.');
@@ -395,10 +418,11 @@ export async function activateUserMatePlus({
         email: userEmail,
         // Keep the primary field human-readable in Firestore (15.00), while
         // retaining cents for exact reporting and backwards-compatible math.
-        amount: Number(numAmount.toFixed(2)),
-        amountCents: amountInCents,
-        amountValue: numAmount.toFixed(2),
-        currency: (currency || 'eur').toLowerCase(),
+        // Android's signed receipt contains no settlement amount or currency.
+        amount: playReceipt ? null : Number(numAmount.toFixed(2)),
+        amountCents: playReceipt ? null : amountInCents,
+        amountValue: playReceipt ? null : numAmount.toFixed(2),
+        currency: playReceipt ? null : (currency || 'eur').toLowerCase(),
         status: 'succeeded',
         gateway: gateway,
         durationMonths: durationMonths,

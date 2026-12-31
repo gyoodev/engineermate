@@ -23,7 +23,8 @@ interface PlayBridge {
   onmessage: ((message: MessageEvent<string>) => void) | null;
 }
 type Status = 'loading' | 'ready' | 'pending' | 'error' | 'success';
-type PlanState = { status: Status; price: string };
+type PlanState = { status: Status; price: string; prepareError?: string };
+class PreparationError extends Error {}
 const initialState: Record<PlayPlan, PlanState> = {
   monthly: { status: 'loading', price: '' },
   yearly: { status: 'loading', price: '' },
@@ -34,16 +35,21 @@ const Pass = createContext({
 });
 
 async function publisher(
-  action: 'prepare' | 'verify',
+  action: 'prepare' | 'verify' | 'receipt',
   product: string,
-  token?: string,
-  checkoutId?: string,
+  payload: { token?: string; checkoutId?: string; receipt?: string; localBilling?: boolean },
 ) {
   const response = await authFetch('/api/google-play', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ action, product, token, checkoutId }),
+    body: JSON.stringify({ action, product, ...payload }),
   });
+  if (!response.ok && action === 'prepare') {
+    const data = await response.json().catch(() => null);
+    const code = typeof data?.code === 'string' && /^(CONFIG|PRODUCT|CHECKOUT)(-\d{3})?$/.test(data.code)
+      ? data.code : `HTTP-${response.status}`;
+    throw new PreparationError(code);
+  }
   if (!response.ok) throw new Error('Play unavailable');
   return response.json();
 }
@@ -72,17 +78,31 @@ export function PlayPassProvider({ children }: { children: ReactNode }) {
     }
 
     let active = true;
+    let configured = false;
+    const configure = async () => {
+      if (configured) return;
+      try {
+        const response = await fetch('/api/google-play', { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+        const { key } = await response.json();
+        if (active && typeof key === 'string' && key) {
+          bridge.postMessage(`key:${key}`);
+          configured = true;
+        }
+      } catch {
+        // Legacy builds can still refresh and use the Publisher API.
+      }
+    };
     const busy: Record<PlayPlan, boolean> = { monthly: false, yearly: false };
     const timers: Partial<Record<PlayPlan, number>> = {};
     const update = (plan: PlayPlan, state: Partial<PlanState>) => {
       if (!active) return;
       setStates(previous => ({ ...previous, [plan]: { ...previous[plan], ...state } }));
     };
-    const finish = (plan: PlayPlan, status: Status) => {
+    const finish = (plan: PlayPlan, status: Status, prepareError?: string) => {
       if (!active) return;
       window.clearTimeout(timers[plan]);
       busy[plan] = false;
-      update(plan, { status });
+      update(plan, { status, prepareError });
     };
     const start = (plan: PlayPlan) => {
       busy[plan] = true;
@@ -90,22 +110,25 @@ export function PlayPassProvider({ children }: { children: ReactNode }) {
       window.clearTimeout(timers[plan]);
       timers[plan] = window.setTimeout(() => finish(plan, 'error'), 60000);
     };
-    const refresh = (plan: PlayPlan) => {
+    const refresh = async (plan: PlayPlan) => {
       if (busy[plan] || document.hidden) return;
       start(plan);
-      bridge.postMessage(`refresh:${productFor[plan]}`);
+      await configure();
+      if (active) bridge.postMessage(`refresh:${productFor[plan]}`);
     };
-    const buy = (plan: PlayPlan) => async () => {
+    const buy = (plan: PlayPlan, localBilling: boolean) => async () => {
       if (busy[plan]) return;
       start(plan);
       try {
-        const { account, product, checkoutId } = await publisher('prepare', productFor[plan]);
+        if (localBilling && !configured) throw new PreparationError('CONFIG');
+        const { account, product, checkoutId } = await publisher('prepare', productFor[plan], { localBilling });
         if (product !== productFor[plan] || !/^[a-f0-9]{64}$/.test(account)
-          || !/^[a-f0-9]{32}$/.test(checkoutId)) throw new Error();
+          || !/^[a-f0-9]{32}$/.test(checkoutId)) throw new PreparationError('RESPONSE');
         if (active) bridge.postMessage(`buy:${product}:${account}:${checkoutId}`);
-      } catch {
+      } catch (error) {
+        if (!active) return;
         actions.current[plan] = () => refresh(plan);
-        finish(plan, 'error');
+        finish(plan, 'error', error instanceof PreparationError ? error.message : 'START');
       }
     };
 
@@ -119,6 +142,7 @@ export function PlayPassProvider({ children }: { children: ReactNode }) {
           value?: string;
           product?: string;
           checkoutId?: string;
+          localBilling?: boolean;
         };
         const plan = result.product ? planForProduct[result.product] : undefined;
         if (!plan) return;
@@ -126,16 +150,26 @@ export function PlayPassProvider({ children }: { children: ReactNode }) {
         actions.current[plan] = () => refresh(plan);
         if (result.status === 'ready') {
           update(plan, { price: result.value || '', status: 'ready' });
-          actions.current[plan] = buy(plan);
+          actions.current[plan] = buy(plan, result.localBilling === true);
           finish(plan, 'ready');
         } else if (result.status === 'pending') {
           finish(plan, 'pending');
-        } else if (result.status === 'verify' && result.value && result.checkoutId
+        } else if (result.status === 'consumed') {
+          finish(plan, 'success');
+        } else if ((result.status === 'verify' || result.status === 'receipt') && result.value && result.checkoutId
           && /^[a-f0-9]{32}$/.test(result.checkoutId)) {
           start(plan);
           try {
-            const { success } = await publisher('verify', product, result.value, result.checkoutId);
-            finish(plan, success ? 'success' : 'error');
+            const { success } = await publisher(result.status, product, {
+              checkoutId: result.checkoutId,
+              ...(result.status === 'receipt' ? { receipt: result.value } : { token: result.value }),
+            });
+            if (!active) return;
+            if (success && result.status === 'receipt') {
+              bridge.postMessage(`consume:${result.checkoutId}`);
+            } else {
+              finish(plan, success ? 'success' : 'error');
+            }
           } catch {
             finish(plan, 'error');
           }
@@ -183,7 +217,9 @@ export function PlayPassButton({ plan }: { plan: PlayPlan }) {
         <>
           {state.status === 'pending' && <p>Google Play · {ui('Pending')}</p>}
           {state.status === 'error' && (
-            <p role="alert">Google Play · {ui('Check your payment status before retrying.')}</p>
+            <p role="alert">Google Play · {state.prepareError
+              ? <>{state.prepareError === 'HTTP-429' ? ui('Try again in a minute.') : ui('Unable to start checkout. Please try again.')} ({state.prepareError})</>
+              : ui('Check your payment status before retrying.')}</p>
           )}
           <Button className="w-full" disabled={state.status === 'loading'} onClick={() => run(plan)}>
             {state.status === 'ready'

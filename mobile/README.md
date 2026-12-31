@@ -23,17 +23,30 @@ Firebase and Next.js configuration. App and browser sessions are separate.
 
 Android uses Play Billing for two consumable passes: `techmate_1m`
 (one month) and `techmate_12m` (twelve months, no automatic renewal).
-Deploy the Next.js changes and configure `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`
-on the server with app-scoped Publisher API access for products, orders and
-consumption. Test both products through a Play internal track. Website PayPal
+For Android 1.0.2 and later, open this app in Play Console and find **Licensing**
+under Monetization setup. Copy the Base64 RSA public key into the Vercel
+production variable `GOOGLE_PLAY_LICENSE_KEY` and deploy the Next.js site and
+API. This is the app licensing key, distinct from the upload certificate.
+`GET /api/google-play` should return a nonempty public `key`. Keep Firebase
+Admin configured. Only older token-only clients require
+`GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` and Publisher API permissions.
+
+Android verifies the original signed purchase, then the account API independently
+checks the same signature and account/checkout binding before granting access.
+Android consumes after the grant. An interruption before consumption is retried
+when the buyer signs in and reopens the app. A `granted` checkout records the
+account credit; check Play Console for consumption, totals and refunds.
+Signed receipts cannot establish current refund status or settlement amounts.
+Reconcile refunds, test purchases and revenue manually. Never count missing
+amounts as verified zero-price purchases. Test both products through a Play
+internal track, including cancel, pending, restart and repeat purchase. Website PayPal
 checkout offers both passes; the yearly website price is the current monthly
 price × 12 (including any active discount before multiplying). Configure the
 matching yearly price in Play Console because Play Billing charges the price
 defined there and returns its localized price to the app. Each purchase uses
 a server-created pending `checkout/{id}` record tied to the app's account and
 profile IDs, then verifies and settles through the same `activateUserMatePlus`
-path as PayPal. Pending, granted and completed states allow safe retry after
-interruptions. iOS retains browser checkout.
+path as PayPal. iOS retains browser checkout.
 The `TechMateApp/` user-agent marker only changes the UI, never authorization.
 
 On a disconnected launch or navigation failure, `offline.html` loads the bundled
