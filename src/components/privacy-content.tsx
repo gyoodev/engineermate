@@ -8,6 +8,7 @@ import Link from "next/link";
 
 export function PrivacyContent() {
     const { t } = useTranslation('privacy');
+    const { t: payments } = useTranslation('paymentSecurity');
     const ui = useUiText();
     return (
         <div className="space-y-6 text-muted-foreground">
@@ -52,8 +53,9 @@ export function PrivacyContent() {
             <section>
                 <h2 className="text-2xl font-semibold text-foreground mb-2">{t('section6_title')}</h2>
                 <p>
-                   {t('section6_content')}
+                    {t('section6_content')}
                 </p>
+                <p className="mt-2">{payments('notice')}</p>
             </section>
             <section>
                 <h2 className="text-2xl font-semibold text-foreground mb-2">{t('section7_title')}</h2>

@@ -1,6 +1,7 @@
 import { adminDb } from '@/firebase/admin';
 import { FieldValue } from 'firebase-admin/firestore';
 import type { MatePlusPlan } from './mate-plus-plans';
+import type { CheckoutSecurity } from './payment-security';
 
 export interface PayPalSystemConfig {
   clientId: string;
@@ -314,6 +315,7 @@ export interface ActivateMatePlusParams {
   orderId?: string | null;
   amount: string | number | null;
   playReceipt?: { checkoutId: string; product: string; tokenHash: string };
+  playCheckoutId?: string;
   currency: string;
   gateway?: string;
   durationMonths?: number;
@@ -328,6 +330,7 @@ export async function activateUserMatePlus({
   currency,
   gateway = 'paypal',
   playReceipt,
+  playCheckoutId,
   durationMonths = 1,
 }: ActivateMatePlusParams) {
   if (!userId) {
@@ -340,9 +343,11 @@ export async function activateUserMatePlus({
   return await adminDb.runTransaction(async (transaction) => {
     // 1. Check if payment was already recorded
     const paymentDoc = await transaction.get(paymentRef);
+    const checkoutId = playReceipt?.checkoutId ?? playCheckoutId ?? orderId;
+    const ref = checkoutId ? adminDb.collection('checkout').doc(checkoutId) : null;
+    const checkout = ref ? (await transaction.get(ref)).data() : undefined;
+    const security: CheckoutSecurity | undefined = checkout?.uid === userId ? checkout.security : undefined;
     if (playReceipt) {
-      const ref = adminDb.collection('checkout').doc(playReceipt.checkoutId);
-      const checkout = (await transaction.get(ref)).data();
       if (gateway !== 'google-play' || checkout?.gateway !== gateway || checkout.uid !== userId
         || checkout.product !== playReceipt.product || checkout.durationMonths !== durationMonths
         || captureId !== `play-${playReceipt.tokenHash}`) throw new Error('Invalid Play checkout');
@@ -386,9 +391,19 @@ export async function activateUserMatePlus({
     subscriptionEndDate.setMonth(subscriptionEndDate.getMonth() + durationMonths);
 
     // 3. Update user document
-    if (playReceipt) {
-      transaction.update(adminDb.collection('checkout').doc(playReceipt.checkoutId), {
-        status: 'granted', tokenHash: playReceipt.tokenHash, grantedAt: FieldValue.serverTimestamp(),
+    if (security && ref) {
+      if (security.expiresAt.toMillis() > Date.now()) {
+        transaction.set(adminDb.collection('payment_security').doc(captureId), {
+          ...security, userId, gateway, paymentId: captureId,
+        });
+      }
+    }
+    if (ref && (security || playReceipt)) {
+      transaction.update(ref, {
+        ...(security ? { security: FieldValue.delete() } : {}),
+        ...(playReceipt ? {
+          status: 'granted', tokenHash: playReceipt.tokenHash, grantedAt: FieldValue.serverTimestamp(),
+        } : {}),
       });
     }
     const roleId = ['admin','moderator'].includes(userData?.roleId) ? userData?.roleId : 'mate+';
@@ -425,6 +440,12 @@ export async function activateUserMatePlus({
         currency: playReceipt ? null : (currency || 'eur').toLowerCase(),
         status: 'succeeded',
         gateway: gateway,
+        platform: security?.platform ?? (gateway === 'google-play' ? 'android' : null),
+        appVersion: security?.appVersion ?? null,
+        versionCode: security?.versionCode ?? null,
+        productId: gateway === 'google-play' ? checkout?.product ?? null : null,
+        plan: durationMonths === 12 ? 'yearly' : durationMonths === 1 ? 'monthly' : null,
+        verificationMethod: playReceipt ? 'signed_receipt' : gateway === 'google-play' ? 'publisher_api' : 'paypal_capture',
         durationMonths: durationMonths,
         createdDate: FieldValue.serverTimestamp(),
       },

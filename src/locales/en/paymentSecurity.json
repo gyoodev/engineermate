@@ -1,0 +1,10 @@
+{
+  "source": "Platform", "events": "Security events", "verification": "Verification",
+  "device": "Device", "locale": "Language / time zone", "location": "Approx. location", "expiry": "Private data expires",
+  "manual": "Manual entry", "signed_receipt": "Signed Play receipt", "publisher_api": "Play Developer API", "paypal_capture": "PayPal capture",
+  "receipt_rejected": "Receipt rejected", "checkout_conflict": "Checkout mismatch", "capture_unconfirmed": "Unconfirmed payment", "checkout_limit": "Checkout limit reached",
+  "shared": "Three or more accounts used this IP within an hour of checkout.", "travel": "Different countries reported within an hour.", "failures": "Repeated verification issues around checkout.",
+  "advisory": "For review only. Device details are self-reported. Shared networks and VPNs may affect results.",
+  "unavailable": "Private details are unavailable or have expired.",
+  "notice": "We record the platform and available app version with payments. To investigate fraud, we temporarily keep checkout IP addresses, approximate locations, device and browser details, language, time zone and verification events. Only administrators can review these details. They expire after 30 days and are removed by a daily cleanup. Flags never automatically block purchases."
+}

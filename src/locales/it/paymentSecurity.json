@@ -1,0 +1,10 @@
+{
+  "source": "Piattaforma", "events": "Eventi di sicurezza", "verification": "Verifica",
+  "device": "Dispositivo", "locale": "Lingua / fuso orario", "location": "Posizione stimata", "expiry": "Scadenza dati",
+  "manual": "Voce manuale", "signed_receipt": "Ricevuta Play firmata", "publisher_api": "Play Developer API", "paypal_capture": "Incasso PayPal",
+  "receipt_rejected": "Ricevuta rifiutata", "checkout_conflict": "Ordine non corrispondente", "capture_unconfirmed": "Pagamento non confermato", "checkout_limit": "Limite raggiunto",
+  "shared": "Almeno tre account con lo stesso IP entro un’ora dall’acquisto.", "travel": "Paesi diversi in un’ora.", "failures": "Problemi di verifica ripetuti.",
+  "advisory": "Solo per revisione. I dati provengono dal dispositivo. Reti condivise e VPN possono influire sui risultati.",
+  "unavailable": "Dati privati assenti o scaduti.",
+  "notice": "Registriamo la piattaforma e la versione disponibile dell’app con i pagamenti. Per indagare sulle frodi conserviamo temporaneamente IP, posizione approssimativa, dati del dispositivo e del browser, lingua, fuso orario ed eventi di verifica. Solo gli amministratori possono consultarli. Scadono dopo 30 giorni e vengono eliminati con la pulizia quotidiana. Gli avvisi non bloccano automaticamente gli acquisti."
+}

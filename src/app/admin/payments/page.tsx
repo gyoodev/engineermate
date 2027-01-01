@@ -37,6 +37,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { formatPaymentAmount, paymentAmountCents } from '@/lib/payment-format';
+import { PaymentSecurityDialog } from './security-dialog';
 
 const paymentSchema = z.object({
   userId: z.string().min(1, 'User ID is required.'),
@@ -75,6 +76,8 @@ function NewPaymentForm({ onFormSubmit }: { onFormSubmit: () => void }) {
       const amountInCents = Math.round(values.amount * 100);
       await addDoc(collection(firestore, 'payments'), {
         ...values,
+        platform: 'manual',
+        verificationMethod: 'manual',
         amount: Number(values.amount.toFixed(2)),
         amountCents: amountInCents,
         amountValue: values.amount.toFixed(2),
@@ -255,7 +258,8 @@ export default function AdminPaymentsPage() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
-  const [gatewayFilter, setGatewayFilter] = useState('all');
+  const [platform, setPlatform] = useState('all');
+  const { t: securityText } = useTranslation('paymentSecurity');
 
   const userProfileRef = useMemoFirebase(
     () => (user && firestore ? doc(firestore, 'users', user.uid) : null),
@@ -274,17 +278,18 @@ export default function AdminPaymentsPage() {
     if (!payments) return [];
     return payments.filter((p: any) => {
       const matchesStatus = statusFilter === 'all' || p.status === statusFilter;
-      const matchesGateway = gatewayFilter === 'all' || p.gateway === gatewayFilter;
+      const matchesPlatform = platform === 'all' || p.platform === platform;
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
         q === '' ||
         p.id?.toLowerCase().includes(q) ||
         p.orderId?.toLowerCase().includes(q) ||
         p.userId?.toLowerCase().includes(q) ||
+        [p.appVersion, p.productId, p.gateway, p.platform].some(v => v?.toLowerCase().includes(q)) ||
         p.email?.toLowerCase().includes(q);
-      return matchesStatus && matchesGateway && matchesSearch;
+      return matchesStatus && matchesPlatform && matchesSearch;
     });
-  }, [payments, statusFilter, gatewayFilter, searchQuery]);
+  }, [payments, statusFilter, platform, searchQuery]);
 
   const summaryStats = useMemo(() => {
     if (!payments) return { totalVolume: 0, succeededCount: 0, paypalCount: 0 };
@@ -400,11 +405,24 @@ export default function AdminPaymentsPage() {
                 <CreditCard className="w-5 h-5 text-primary" /> {ui("Payments Ledger")}
               </CardTitle>
               <CardDescription className="text-xs">
-                {ui("Real-time record of all PayPal order captures and manual Mate+ subscription activations.")}
+                PayPal · Google Play · {ui('Manual Admin Entry')}
               </CardDescription>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto">
+            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+              <PaymentSecurityDialog />
+              <Select value={platform} onValueChange={setPlatform}>
+                <SelectTrigger aria-label={securityText('source')} className="h-9 w-32 text-xs">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{securityText('source')}</SelectItem>
+                  <SelectItem value="android">Android</SelectItem>
+                  <SelectItem value="ios">iOS</SelectItem>
+                  <SelectItem value="web">Web</SelectItem>
+                  <SelectItem value="manual">{ui('Manual Admin Entry')}</SelectItem>
+                </SelectContent>
+              </Select>
               <div className="relative flex-1 sm:w-56">
                 <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <Input
@@ -494,6 +512,7 @@ export default function AdminPaymentsPage() {
                     </span>
                   </div>
                   <p className="text-[10px] font-mono text-muted-foreground truncate">ID: {p.id}</p>
+                  <PaymentSecurityDialog payment={p} />
                 </div>
               ))
             ) : (
@@ -545,7 +564,8 @@ export default function AdminPaymentsPage() {
                         </Badge>
                       </TableCell>
                       <TableCell className="capitalize text-muted-foreground font-body">
-                        {p.gateway || 'paypal'}
+                        <div className="mb-1">{p.gateway || 'paypal'}</div>
+                        <PaymentSecurityDialog payment={p} />
                       </TableCell>
                       <TableCell className="font-mono text-[11px] text-primary truncate max-w-[140px]">
                         {p.id}

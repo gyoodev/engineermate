@@ -1,0 +1,10 @@
+{
+  "source": "Plattform", "events": "Sicherheitsereignisse", "verification": "Prüfung",
+  "device": "Gerät", "locale": "Sprache / Zeitzone", "location": "Ungefährer Ort", "expiry": "Private Daten bis",
+  "manual": "Manueller Eintrag", "signed_receipt": "Signierter Play-Beleg", "publisher_api": "Play Developer API", "paypal_capture": "PayPal-Abbuchung",
+  "receipt_rejected": "Beleg abgelehnt", "checkout_conflict": "Abweichende Bestellung", "capture_unconfirmed": "Zahlung unbestätigt", "checkout_limit": "Limit erreicht",
+  "shared": "Mindestens drei Konten mit dieser IP innerhalb einer Stunde vor oder nach dem Kauf.", "travel": "Verschiedene Länder innerhalb einer Stunde.", "failures": "Wiederholte Prüfprobleme beim Kauf.",
+  "advisory": "Nur zur Prüfung. Geräteangaben stammen vom Client. Gemeinsame Netze und VPNs können Ergebnisse beeinflussen.",
+  "unavailable": "Private Angaben fehlen oder sind abgelaufen.",
+  "notice": "Bei Zahlungen speichern wir Plattform und verfügbare App-Version. Zur Betrugsprüfung speichern wir vorübergehend IP-Adresse, ungefähren Standort, Geräte- und Browserdaten, Sprache, Zeitzone und Prüfereignisse. Nur Administratoren können diese Daten einsehen. Sie verfallen nach 30 Tagen und werden täglich bereinigt. Hinweise sperren Käufe nie automatisch."
+}

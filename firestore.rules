@@ -126,6 +126,11 @@ service cloud.firestore {
     // COMMERCE (Payments & Subscriptions)
     // =========================================================================
 
+    // Security details are served through the admin API after a fresh role check.
+    match /payment_security/{id} { allow read, write: if false; }
+    match /payment_security_events/{id} { allow read, write: if false; }
+    match /checkout/{id} { allow read, write: if false; }
+
     match /payments/{paymentId} {
       allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin() || isModerator());
       allow write: if isAdmin();

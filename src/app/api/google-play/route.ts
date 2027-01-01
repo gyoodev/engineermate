@@ -18,6 +18,7 @@ import {
 } from '@/lib/google-play';
 import { activateUserMatePlus } from '@/lib/paypal';
 import { licensingKey, readPlayReceipt } from '@/lib/play-receipt';
+import { checkoutSecurity, paymentEvent } from '@/lib/payment-security';
 
 const root = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${playPackage}`;
 
@@ -65,7 +66,10 @@ export async function POST(request: Request) {
       if (!key) throw new Error('Missing licensing key');
       stage = 'VERIFY';
       const receipt = readPlayReceipt(key, body.receipt, user.uid, product, checkoutId);
-      if (!receipt) return Response.json({ success: false }, { status: 400 });
+      if (!receipt) {
+        await paymentEvent(user.uid, 'google-play', 'receipt_rejected');
+        return Response.json({ success: false }, { status: 400 });
+      }
       await activateUserMatePlus({
         userId: user.uid, email: user.email, gateway: 'google-play',
         orderId: receipt.orderId, captureId: `play-${receipt.tokenHash}`,
@@ -76,11 +80,13 @@ export async function POST(request: Request) {
     }
     if (action === 'prepare') {
       try {
-        if (!(await consumeQuota(user.uid, 'checkout', 5)))
+        if (!(await consumeQuota(user.uid, 'checkout', 5))) {
+          await paymentEvent(user.uid, 'google-play', 'checkout_limit');
           return Response.json(
             { success: false, error: 'Too many checkout attempts. Retry in a minute.' },
             { status: 429 },
           );
+        }
       } catch {
         // Rate limiting must not prevent a legitimate payment when the optional
         // quota document is temporarily unavailable.
@@ -97,6 +103,7 @@ export async function POST(request: Request) {
       const durationMonths = playProducts[product].durationMonths;
       await adminDb.collection('checkout').doc(id).create({
         uid: user.uid,
+        security: checkoutSecurity(request, 'google-play', body.device),
         product,
         plan: product === playYearProduct ? 'yearly' : 'monthly',
         durationMonths,
@@ -135,13 +142,16 @@ export async function POST(request: Request) {
           completedAt: FieldValue.serverTimestamp(),
         });
       },
-      grant: payment => activateUserMatePlus({ ...payment, email: user.email }),
+      grant: payment => activateUserMatePlus({ ...payment, email: user.email, playCheckoutId: checkoutId }),
       consume: async () => {
         await client.request({ method: 'POST', url: root + path + ':consume', timeout: 10000 });
       },
     });
     return Response.json({ success: true });
   } catch (error) {
+    if (stage === 'VERIFY' && error instanceof Error &&
+      /^(Invalid Play checkout|Unconfirmed Play (checkout|retry)|Expired or reused checkout)$/.test(error.message))
+      await paymentEvent(user.uid, 'google-play', 'checkout_conflict');
     // Publisher errors include purchase tokens and request headers. Do not log them.
     const status = (error as { response?: { status?: number } } | null)?.response?.status;
     const code = typeof status === 'number' && Number.isInteger(status) && status >= 400 && status < 600

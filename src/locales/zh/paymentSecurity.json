@@ -1,0 +1,10 @@
+{
+  "source": "平台", "events": "安全事件", "verification": "验证方式",
+  "device": "设备", "locale": "语言和时区", "location": "大致位置", "expiry": "隐私数据到期时间",
+  "manual": "手动录入", "signed_receipt": "已签名的 Play 收据", "publisher_api": "Play Developer API", "paypal_capture": "PayPal 收款",
+  "receipt_rejected": "收据被拒", "checkout_conflict": "订单不符", "capture_unconfirmed": "付款未确认", "checkout_limit": "达到尝试上限",
+  "shared": "购买前后一小时内有至少三个账号使用该 IP。", "travel": "一小时内出现多个国家。", "failures": "多次验证失败。",
+  "advisory": "仅供审核。设备信息由客户端提供，共享网络或 VPN 可能影响结果。",
+  "unavailable": "隐私数据不存在或已过期。",
+  "notice": "付款时会记录平台和可用的应用版本。为调查欺诈，我们暂时保存结账时的 IP 地址、大致位置、设备和浏览器信息、语言、时区及验证事件。仅管理员可查看这些信息。数据在 30 天后过期，由每日清理任务删除。警报不会自动阻止购买。"
+}

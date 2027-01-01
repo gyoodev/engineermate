@@ -1,6 +1,9 @@
 package com.techmate.gkdev;
 
 import android.app.Activity;
+import android.os.Build;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.util.Base64;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyFactory;
@@ -84,6 +87,19 @@ final class PlayBilling implements PurchasesUpdatedListener {
             try {
                 JSONObject message = new JSONObject().put("status", status)
                     .put("value", value).put("product", product).put("localBilling", true);
+                if ("ready".equals(status)) {
+                    try {
+                        PackageInfo info = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0);
+                        message.put("device", new JSONObject()
+                            .put("appVersion", info.versionName)
+                            .put("versionCode", Build.VERSION.SDK_INT >= 28 ? info.getLongVersionCode() : info.versionCode)
+                            .put("manufacturer", Build.MANUFACTURER)
+                            .put("model", Build.MODEL)
+                            .put("osVersion", Build.VERSION.RELEASE));
+                    } catch (PackageManager.NameNotFoundException ignored) {
+                        // Diagnostics are optional and must never block billing.
+                    }
+                }
                 if (checkoutId != null) message.put("checkoutId", checkoutId);
                 page.postMessage(message.toString());
             } catch (JSONException ignored) { }

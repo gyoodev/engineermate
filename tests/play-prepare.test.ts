@@ -2,6 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { GET, POST } from '../src/app/api/google-play/route';
 import { generateKeyPairSync, sign } from 'node:crypto';
 import { playAccount } from '../src/lib/google-play';
+import { checkoutSecurity, reviewSignals } from '../src/lib/payment-security';
 import { activateUserMatePlus } from '@/lib/paypal';
 
 const mocks = vi.hoisted(() => ({ request: vi.fn(), create: vi.fn(), runTransaction: vi.fn() }));
@@ -11,7 +12,7 @@ vi.mock('@/lib/paypal', () => ({ activateUserMatePlus: vi.fn() }));
 vi.mock('@/firebase/admin', () => ({
   adminDb: {
     runTransaction: mocks.runTransaction,
-    collection: (name: string) => ({ doc: (id: string) => ({ name, id, create: mocks.create }) }),
+    collection: (name: string) => ({ doc: (id: string) => ({ name, id, create: mocks.create, set: vi.fn() }) }),
   },
 }));
 vi.mock('google-auth-library', () => ({
@@ -59,9 +60,29 @@ it('prepares and verifies Android receipts without Publisher credentials', async
   expect(mocks.request).not.toHaveBeenCalled();
 });
 
+it('keeps network fields server sourced, identifies iOS and flags shared IPs for review', () => {
+  const req = new Request('https://example.org', { headers: {
+    'user-agent': 'iPhone OS 18_2 Version/18.2 Safari', 'x-vercel-forwarded-for': '203.0.113.42',
+    'x-vercel-ip-city': 'New%20York', 'x-vercel-ip-country': 'US',
+  } });
+  vi.stubEnv('VERCEL', '');
+  expect(checkoutSecurity(req, 'paypal', { ipAddress: '1.2.3.4' }).ipAddress).toBeNull();
+  vi.stubEnv('VERCEL', '1');
+  const target = { ...checkoutSecurity(req, 'paypal', { standalone: true }), userId: 'one' };
+  expect(target).toMatchObject({ platform: 'ios', device: { standalone: true, osVersion: '18.2' },
+    ipAddress: '203.0.113.42', location: { city: 'New York' } });
+  expect(target.expiresAt.toMillis() - target.capturedAt.toMillis()).toBe(30 * 86400000);
+  expect(reviewSignals(target, [target, target], 0)).toEqual([]);
+  expect(reviewSignals(target, [target, { ...target, userId: 'two' }, { ...target, userId: 'three' }], 3))
+    .toEqual(['shared', 'failures']);
+});
+
 it('grants a signed pass once and refuses a different token against the same checkout', async () => {
   const { activateUserMatePlus: grant } = await vi.importActual<typeof import('@/lib/paypal')>('@/lib/paypal');
   const checkout = {
+    security: checkoutSecurity(new Request('https://example.org'), 'google-play', {
+      native: { appVersion: '1.0.3', versionCode: 5, model: 'test-device' },
+    }),
     uid: 'customer', gateway: 'google-play', durationMonths: 1, product: 'techmate_1m',
     status: 'pending', expiresAt: { toMillis: () => Date.now() + 60000 },
   };
@@ -80,6 +101,11 @@ it('grants a signed pass once and refuses a different token against the same che
   await expect(grant(payment)).resolves.toMatchObject({ alreadyProcessed: false });
   expect(rows.checkout).toMatchObject({ status: 'granted', tokenHash: 'first' });
   expect(rows.payments).toMatchObject({ amountCents: null, currency: null });
+  expect(rows.payments).toMatchObject({ platform: 'android', appVersion: '1.0.3', versionCode: 5,
+    verificationMethod: 'signed_receipt', productId: 'techmate_1m' });
+  expect(rows.payments).not.toHaveProperty('device');
+  expect(rows.payments).not.toHaveProperty('ipAddress');
+  expect(rows.payment_security).toMatchObject({ device: { model: 'test-device' } });
   tx.update.mockClear();
   tx.set.mockClear();
   await expect(grant(payment)).resolves.toMatchObject({ alreadyProcessed: true });

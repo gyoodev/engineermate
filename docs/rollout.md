@@ -39,7 +39,11 @@ Workbench favorites, saved comparisons and control size are shared by users of t
 
 Engineering calculations are preliminary. Test representative cases against trusted references and obtain professional review before using the results for design, protection, control or maintenance decisions.
 
-## Daily Mate+ expiry
+## Payment security and daily Mate+ expiry
+
+The separate daily `GET /api/cron/payment-security` job runs at 00:15 UTC with the same `CRON_SECRET`. Deploy the rules, API, website, privacy notice and cron schedule together. On other hosts configure the authenticated schedule separately. Monitor the job for errors and rerun it if it reaches its limit of 5,000 records per collection. It removes expired security fields from abandoned checkouts and deletes expired `payment_security` and `payment_security_events` documents. Financial records and access history are retained. The API hides details at 30 days even before cleanup.
+
+Review the privacy notice, retention period, lawful basis and Google Play Data safety disclosures before enabling collection. Only Vercel deployments use Vercel's IP and approximate location headers. The server captures these at checkout creation, including for PayPal webhook settlement. Android version and device information require build 1.0.3 or later. Older purchases have no backfill. Device hints are untrusted; do not use them to grant or deny access. The admin dialog compares up to 100 purchases within one hour on either side of checkout and up to 200 daily event groups per user. Alerts are advisory, not a complete fraud history.
 
 `vercel.json` schedules `GET /api/cron/check-subscriptions` daily at 00:00 UTC in production. Set `CRON_SECRET` to a random secret in Vercel's production environment and redeploy. Vercel attaches it as a bearer token. Other hosts need an equivalent scheduled HTTPS request. The admin subscriptions page can trigger a separate authenticated POST. No sign-in by the subscriber is necessary.
 

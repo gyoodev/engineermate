@@ -213,6 +213,7 @@ it("creates an order for a verified customer without an email claim", async () =
   expect((await createOrder(request())).status).toBe(200);
   expect(mock.verify).toHaveBeenCalledWith("session", true);
   expect(mock.create).toHaveBeenCalledWith({
+    security: expect.objectContaining({ platform: 'web' }),
     uid: "customer",
     cents: 999,
     currency: "EUR",
@@ -234,6 +235,7 @@ it("charges twelve times the current website price for a yearly pass and records
   expect((await createOrder(annualRequest)).status).toBe(200);
   expect(mock.order).toHaveBeenCalledWith(expect.objectContaining({ price: 120, plan: "yearly" }));
   expect(mock.create).toHaveBeenCalledWith({
+    security: expect.objectContaining({ platform: 'web' }),
     uid: "customer",
     cents: 12000,
     currency: "EUR",

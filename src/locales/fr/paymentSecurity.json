@@ -1,0 +1,10 @@
+{
+  "source": "Plateforme", "events": "Événements de sécurité", "verification": "Vérification",
+  "device": "Appareil", "locale": "Langue / fuseau horaire", "location": "Lieu approximatif", "expiry": "Expiration des données",
+  "manual": "Saisie manuelle", "signed_receipt": "Reçu Play signé", "publisher_api": "Play Developer API", "paypal_capture": "Encaissement PayPal",
+  "receipt_rejected": "Reçu refusé", "checkout_conflict": "Commande incohérente", "capture_unconfirmed": "Paiement non confirmé", "checkout_limit": "Limite atteinte",
+  "shared": "Au moins trois comptes ont utilisé cette IP à moins d’une heure de l’achat.", "travel": "Plusieurs pays en une heure.", "failures": "Échecs de vérification répétés.",
+  "advisory": "Pour examen uniquement. L’appareil déclare ses données. Les réseaux partagés et VPN peuvent influer sur les résultats.",
+  "unavailable": "Données privées absentes ou expirées.",
+  "notice": "Nous enregistrons avec le paiement la plateforme et la version disponible de l’application. Pour examiner les fraudes, nous conservons temporairement IP, lieu approximatif, appareil, navigateur, langue, fuseau horaire et événements de vérification. Seuls les administrateurs peuvent consulter ces données. Elles expirent après 30 jours et sont supprimées lors du nettoyage quotidien. Les alertes ne bloquent jamais automatiquement les achats."
+}

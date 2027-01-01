@@ -1,0 +1,10 @@
+{
+  "source": "Platform", "events": "Güvenlik olayları", "verification": "Doğrulama",
+  "device": "Cihaz", "locale": "Dil / saat dilimi", "location": "Yaklaşık konum", "expiry": "Özel verilerin süresi",
+  "manual": "Manuel kayıt", "signed_receipt": "İmzalı Play makbuzu", "publisher_api": "Play Developer API", "paypal_capture": "PayPal tahsilatı",
+  "receipt_rejected": "Makbuz reddedildi", "checkout_conflict": "Ödeme uyuşmazlığı", "capture_unconfirmed": "Ödeme onaylanmadı", "checkout_limit": "Ödeme deneme sınırı",
+  "shared": "Ödemeden önceki veya sonraki bir saat içinde en az üç hesap aynı IP’yi kullandı.", "travel": "Bir saat içinde farklı ülkeler bildirildi.", "failures": "Ödeme sırasında tekrarlanan doğrulama sorunları.",
+  "advisory": "Yalnızca inceleme amaçlıdır. Cihaz bilgileri istemciden gelir. Ortak ağlar ve VPN’ler sonuçları etkileyebilir.",
+  "unavailable": "Özel bilgiler yok veya süreleri doldu.",
+  "notice": "Ödemelerle birlikte platformu ve varsa uygulama sürümünü kaydederiz. Dolandırıcılığı araştırmak için ödeme sırasındaki IP adresini, yaklaşık konumu, cihaz ve tarayıcı bilgilerini, dili, saat dilimini ve doğrulama olaylarını geçici olarak saklarız. Bunları yalnızca yöneticiler inceleyebilir. Bu bilgilerin süresi 30 gün sonra dolar ve günlük temizlikte silinir. Uyarılar satın alımları otomatik olarak engellemez."
+}

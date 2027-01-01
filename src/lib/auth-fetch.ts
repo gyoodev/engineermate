@@ -1,5 +1,6 @@
 import { getAuth, type Auth } from "firebase/auth";
 import type { MatePlusPlan } from "./mate-plus-plans";
+import { checkoutDevice } from "./checkout-device";
 
 export async function authFetch(path: string, init: RequestInit = {}) {
   const auth = getAuth();
@@ -32,7 +33,8 @@ export async function checkoutPost(
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(path === "/api/paypal/create-order"
+        ? { ...payload, device: checkoutDevice() } : payload),
       redirect: "error",
     });
   }

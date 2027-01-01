@@ -7,7 +7,7 @@
     "mobile:sync": "npm run mobile:build && npm --prefix mobile run sync",
     "test:mobile": "playwright test --config mobile/playwright.config.mjs",
     "test": "vitest run tests/tools.test.ts tests/checkout.test.ts tests/subscriptions.test.ts tests/reference.test.ts tests/mega.test.ts tests/google-play.test.ts tests/play-prepare.test.ts",
-    "test:rules": "vitest run tests/security.test.ts",
+    "test:rules": "vitest run tests/security.test.ts tests/payment-security-emulator.test.ts --testTimeout=90000",
     "test:ui": "playwright test tests/ui.spec.ts",
     "test:i18n": "node scripts/check-translations.mjs",
     "dev": "next dev -p 9002",

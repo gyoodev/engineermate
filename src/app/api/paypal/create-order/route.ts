@@ -1,4 +1,5 @@
 import { consumeQuota } from "@/lib/request-user";
+import { checkoutSecurity, paymentEvent } from "@/lib/payment-security";
 import { checkoutUser } from "@/lib/checkout-user";
 import { adminDb } from "@/firebase/admin";
 import {
@@ -35,11 +36,13 @@ export async function POST(req: Request) {
 
 async function startOrder(req: Request, uid: string) {
   try {
-    if (!(await consumeQuota(uid, "checkout", 5)))
+    if (!(await consumeQuota(uid, "checkout", 5))) {
+      await paymentEvent(uid, 'paypal', 'checkout_limit');
       return Response.json(
         { error: "Too many checkout attempts. Retry in a minute." },
         { status: 429 },
       );
+    }
   } catch (error) {
     // Rate limiting must not prevent a legitimate payment when the optional
     // quota document is temporarily unavailable.
@@ -76,6 +79,7 @@ async function startOrder(req: Request, uid: string) {
     .doc(orderId)
     .create({
       uid,
+      security: checkoutSecurity(req, 'paypal', body?.device),
       cents: Math.round(price * 100),
       currency,
       plan,

@@ -6,6 +6,7 @@ import { authFetch } from '@/lib/auth-fetch';
 import { useUiText } from '@/hooks/use-translation';
 import { usePlayApp } from '@/hooks/use-mobile-app';
 import { playProduct, playYearProduct } from '@/lib/play-products';
+import { checkoutDevice } from '@/lib/checkout-device';
 import { Button } from './ui/button';
 
 export type PlayPlan = 'monthly' | 'yearly';
@@ -37,7 +38,7 @@ const Pass = createContext({
 async function publisher(
   action: 'prepare' | 'verify' | 'receipt',
   product: string,
-  payload: { token?: string; checkoutId?: string; receipt?: string; localBilling?: boolean },
+  payload: { token?: string; checkoutId?: string; receipt?: string; localBilling?: boolean; device?: unknown },
 ) {
   const response = await authFetch('/api/google-play', {
     method: 'POST',
@@ -116,12 +117,14 @@ export function PlayPassProvider({ children }: { children: ReactNode }) {
       await configure();
       if (active) bridge.postMessage(`refresh:${productFor[plan]}`);
     };
-    const buy = (plan: PlayPlan, localBilling: boolean) => async () => {
+    const buy = (plan: PlayPlan, localBilling: boolean, native?: unknown) => async () => {
       if (busy[plan]) return;
       start(plan);
       try {
         if (localBilling && !configured) throw new PreparationError('CONFIG');
-        const { account, product, checkoutId } = await publisher('prepare', productFor[plan], { localBilling });
+        const { account, product, checkoutId } = await publisher('prepare', productFor[plan], {
+          localBilling, device: checkoutDevice(native),
+        });
         if (product !== productFor[plan] || !/^[a-f0-9]{64}$/.test(account)
           || !/^[a-f0-9]{32}$/.test(checkoutId)) throw new PreparationError('RESPONSE');
         if (active) bridge.postMessage(`buy:${product}:${account}:${checkoutId}`);
@@ -143,6 +146,7 @@ export function PlayPassProvider({ children }: { children: ReactNode }) {
           product?: string;
           checkoutId?: string;
           localBilling?: boolean;
+          device?: unknown;
         };
         const plan = result.product ? planForProduct[result.product] : undefined;
         if (!plan) return;
@@ -150,7 +154,7 @@ export function PlayPassProvider({ children }: { children: ReactNode }) {
         actions.current[plan] = () => refresh(plan);
         if (result.status === 'ready') {
           update(plan, { price: result.value || '', status: 'ready' });
-          actions.current[plan] = buy(plan, result.localBilling === true);
+          actions.current[plan] = buy(plan, result.localBilling === true, result.device);
           finish(plan, 'ready');
         } else if (result.status === 'pending') {
           finish(plan, 'pending');

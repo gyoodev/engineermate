@@ -1,0 +1,10 @@
+{
+  "source": "プラットフォーム", "events": "セキュリティ履歴", "verification": "確認方法",
+  "device": "端末", "locale": "言語・時間帯", "location": "おおよその位置", "expiry": "保管期限",
+  "manual": "手動入力", "signed_receipt": "署名済み Play 領収書", "publisher_api": "Play Developer API", "paypal_capture": "PayPal 決済",
+  "receipt_rejected": "領収書を拒否", "checkout_conflict": "注文の不一致", "capture_unconfirmed": "支払い未確認", "checkout_limit": "試行回数の上限",
+  "shared": "購入の前後1時間以内に3つ以上のアカウントが同じIPを使用。", "travel": "1時間以内に複数の国を検出。", "failures": "確認に複数回失敗。",
+  "advisory": "確認用です。端末情報は端末から提供されます。共有回線やVPNが結果に影響することがあります。",
+  "unavailable": "非公開情報がないか、期限切れです。",
+  "notice": "決済時にプラットフォームと取得可能なアプリのバージョンを記録します。不正調査のため、IPアドレス、おおよその位置、端末・ブラウザ情報、言語、時間帯、確認履歴を一時保存します。管理者のみが閲覧でき、30日後に期限が切れ、毎日の処理で削除されます。警告による購入の自動停止はありません。"
+}

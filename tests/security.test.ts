@@ -32,6 +32,12 @@ it("authorizes administrators from the Firestore profile role", async () => {
     });
     const admin = env.authenticatedContext("admin-user").firestore();
     const member = env.authenticatedContext("member").firestore();
+    for (const name of ['checkout', 'payment_security', 'payment_security_events']) {
+      for (const db of [admin, member, env.authenticatedContext('staff', { moderator: true }).firestore()]) {
+        await assertFails(getDoc(doc(db, name, 'test')));
+        await assertFails(setDoc(doc(db, name, 'test'), { userId: 'member' }));
+      }
+    }
     await assertSucceeds(getDoc(doc(admin, "app_settings/general")));
     await assertFails(getDoc(doc(member, "app_settings/general")));
     await assertFails(getDoc(doc(admin, "private_integrations/mega")));
