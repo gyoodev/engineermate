@@ -3,6 +3,7 @@
 import React from 'react';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { TermsContent } from "@/components/terms-content";
+import { policyDate } from '@/lib/policy-date';
 import { FileText, ShieldCheck, Scale, Clock } from "lucide-react";
 import { useUiText, useTranslation } from "@/hooks/use-translation";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 
 export default function TermsOfUsePage() {
   const ui = useUiText();
-  const { t } = useTranslation('terms');
+  const { t, lang } = useTranslation('terms');
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl space-y-6">
       <div className="text-center max-w-2xl mx-auto space-y-2 pb-2">
@@ -21,7 +22,7 @@ export default function TermsOfUsePage() {
           {t('title') || 'Terms of Service & Usage'}
         </PageHeaderTitle>
         <PageHeaderDescription className="text-xs text-muted-foreground flex items-center justify-center gap-1.5">
-          <Clock className="w-3 h-3 text-primary" /> {t('lastUpdated')}: {new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}
+          <Clock className="w-3 h-3 text-primary" /> {t('lastUpdated')}: {policyDate(lang)}
         </PageHeaderDescription>
       </div>
 

@@ -13,7 +13,7 @@
     "section4_title": "4. Condivisione delle Informazioni",
     "section4_content": "Non cediamo i tuoi dati a terzi a scopo commerciale.",
     "section5_title": "5. Servizi di Terze Parti",
-    "section5_content_p1": "Utilizziamo Google Firebase per l'infrastruttura di database e l'autenticazione sicura.",
+    "section5_content_p1": "Firebase gestisce account e dati. Vercel offre hosting e analisi facoltative. Testi e immagini per l’IA possono essere inviati a Google Gemini. Chiunque abbia il link può aprire gli allegati su MEGA. Evita dati riservati.",
     "section5_content_p2": "Google Play gestisce gli acquisti Android e PayPal i pagamenti web. Usiamo identificativi di account e ordini, token di acquisto e importi per verificare le transazioni e gestire l’accesso a Mate+.",
     "stripePrivacyPolicy": "Informativa sulla Privacy dei Pagamenti",
     "section6_title": "6. Sicurezza dei Dati",
@@ -23,5 +23,5 @@
     "section8_title": "8. Modifiche all'Informativa",
     "section8_content": "Eventuali aggiornamenti dell'informativa saranno pubblicati su questa pagina.",
     "section9_title": "9. Contatti",
-    "section9_content": "Per domande o chiarimenti sull'informativa sulla privacy, contattaci tramite la piattaforma."
+    "section9_content": "Contattaci per accedere ai dati, correggerli o cancellarli. Possiamo verificare la tua identità e conservare dati necessari per contabilità, obblighi legali o controversie. Cancellare i dati del browser non elimina l’account."
 }

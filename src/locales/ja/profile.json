@@ -54,7 +54,7 @@
     "likes": "いいね",
     "noThreadsYet": "まだトピックを作成していません。",
     "paymentHistory": "決済履歴＆領収書",
-    "paymentHistoryDescription": "PayPal 決済および Mate+ 自動更新の取引明細。",
+    "paymentHistoryDescription": "Mate+ の購入履歴と領収書。",
     "transactionId": "取引 ID",
     "noPaymentRecords": "決済記録は見つかりませんでした。",
     "subscription": {

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import { useMatePlusPricing } from '@/hooks/use-mate-plus-pricing';
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useUiText, useTranslation } from "@/hooks/use-translation";
@@ -14,13 +15,14 @@ import Link from 'next/link';
 export default function FaqPage() {
   const ui = useUiText();
   const { t } = useTranslation('faq');
+  const { summary } = useMatePlusPricing();
   const [searchQuery, setSearchQuery] = useState('');
 
   const faqItems = useMemo(() => {
     return [
       { id: 'q1', question: t('q1_question'), answer: t('q1_answer'), tag: 'General' },
       { id: 'q2', question: t('q2_question'), answer: t('q2_answer'), tag: 'Pricing' },
-      { id: 'q3', question: t('q3_question'), answer: t('q3_answer'), tag: 'Mate+' },
+      { id: 'q3', question: t('q3_question'), answer: [t('q3_answer'), summary].filter(Boolean).join(' '), tag: 'Mate+' },
       { id: 'q4', question: t('q4_question'), answer: t('q4_answer'), tag: 'Payments' },
       { id: 'q5', question: t('q5_question'), answer: t('q5_answer'), tag: 'AI Diagnostics' },
       { id: 'q6', question: t('q6_question'), answer: t('q6_answer'), tag: 'Engineering Standards' },
@@ -28,7 +30,7 @@ export default function FaqPage() {
       { id: 'q8', question: t('q8_question'), answer: t('q8_answer'), tag: 'Community' },
       { id: 'q9', question: t('q9_question'), answer: t('q9_answer'), tag: 'Security' },
     ];
-  }, [t]);
+  }, [t, summary]);
 
   const filteredFaqs = useMemo(() => {
     if (!searchQuery.trim()) return faqItems;

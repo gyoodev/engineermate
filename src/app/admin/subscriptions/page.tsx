@@ -261,9 +261,6 @@ export default function AdminSubscriptionsPage() {
             <CardTitle className="text-xl flex items-center gap-2">
               <Crown className="w-5 h-5 text-role-mateplus" /> {ui("Subscriptions Management")}
             </CardTitle>
-            <CardDescription className="text-xs">
-              {ui("Manage Mate+ recurring memberships and grant manual subscription overrides.")}
-            </CardDescription>
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto">

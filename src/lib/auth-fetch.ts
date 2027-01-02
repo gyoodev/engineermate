@@ -18,7 +18,7 @@ export async function checkoutPost(
   auth: Auth,
   expectedUid: string,
   path: "/api/paypal/create-order" | "/api/paypal/capture-order",
-  payload: { price: number; plan?: MatePlusPlan } | { orderId: string },
+  payload: { price: number; plan?: MatePlusPlan; currency?: string } | { orderId: string },
 ) {
   await auth.authStateReady();
   async function send(refresh: boolean) {

@@ -3,13 +3,14 @@
 import React from 'react';
 import { PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { CookiesContent } from "@/components/cookies-content";
+import { policyDate } from '@/lib/policy-date';
 import { Cookie, Clock, ShieldCheck } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export default function CookiePolicyPage() {
-  const { t } = useTranslation('cookies');
+  const { t, lang } = useTranslation('cookies');
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl space-y-6">
@@ -21,7 +22,7 @@ export default function CookiePolicyPage() {
           {t('policy.title') || 'Cookie Policy'}
         </PageHeaderTitle>
         <PageHeaderDescription className="text-xs text-muted-foreground flex items-center justify-center gap-1.5">
-          <Clock className="w-3 h-3 text-primary" /> {t('policy.lastUpdated') || 'Last Updated'}: {new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}
+          <Clock className="w-3 h-3 text-primary" /> {t('policy.lastUpdated')}: {policyDate(lang)}
         </PageHeaderDescription>
       </div>
 

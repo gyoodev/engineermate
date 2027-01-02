@@ -49,10 +49,10 @@
         "p8": "Informes de Ingeniería en PDF listos para auditorías"
     },
     "faq": {
-        "q1": "¿Cómo funciona la activación automática con PayPal?",
-        "a1": "Al pagar con PayPal, el servidor actualiza su cuenta inmediatamente con el rol Mate+.",
-        "q2": "¿Puedo cancelar en cualquier momento?",
-        "a2": "Sí, puede cancelar desde PayPal o sus ajustes de perfil cuando lo desee.",
+        "q1": "¿Cuándo empieza el acceso?",
+        "a1": "PayPal procesa pagos web y Google Play las compras en Android. Activamos el acceso en la cuenta conectada tras verificar el pago. Si tarda, revisa el recibo antes de reintentar.",
+        "q2": "¿Mate+ se renueva automáticamente?",
+        "a2": "Cada pago es único. El acceso vence sin renovación automática. Una nueva compra suma tiempo al periodo restante.",
         "q3": "¿Cumplen las fórmulas con las normas de ingeniería?",
         "a3": "Sí, siguen estrictamente las normas ISO 10816, ISO 281, IEC 60364 y Darcy-Weisbach."
     },

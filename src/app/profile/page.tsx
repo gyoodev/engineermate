@@ -38,8 +38,8 @@ import {
   Eye,
   Check
 } from 'lucide-react';
-import { useUser, useFirestore, useAuth, useMemoFirebase, useCollection, useDoc } from '@/firebase';
-import { collection, query, where, doc, Timestamp } from 'firebase/firestore';
+import { useUser, useFirestore, useAuth, useMemoFirebase, useCollection } from '@/firebase';
+import { collection, query, where, Timestamp } from 'firebase/firestore';
 import { sendPasswordResetEmail, signOut } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -47,6 +47,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { useUiText, useTranslation, useLanguage, SUPPORTED_LANGUAGES } from '@/hooks/use-translation';
 import { usePlayApp } from '@/hooks/use-mobile-app';
+import { useMatePlusPricing } from '@/hooks/use-mate-plus-pricing';
 import { cn } from '@/lib/utils';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { useUserRole } from '@/hooks/useUserRole';
@@ -95,21 +96,7 @@ function ProfilePageContent() {
   };
   const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
 
-  const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'public_settings', 'general') : null), [firestore]);
-  const { data: settings } = useDoc(settingsRef);
-
-  const regularPrice = typeof settings?.matePlusPrice === 'number' && settings.matePlusPrice > 0
-    ? settings.matePlusPrice
-    : 9.99;
-
-  const isDiscountActive = Boolean(
-    settings?.matePlusDiscountEnabled &&
-    typeof settings?.matePlusDiscountPrice === 'number' &&
-    settings.matePlusDiscountPrice > 0 &&
-    settings.matePlusDiscountPrice < regularPrice
-  );
-
-  const price = isDiscountActive ? settings.matePlusDiscountPrice! : regularPrice;
+  const { prices, format } = useMatePlusPricing();
 
   // Fetch threads without composite index requirement, sorted client side
   const userThreadsQuery = useMemoFirebase(
@@ -491,7 +478,7 @@ function ProfilePageContent() {
                       {t('upgradePrompt') || 'Upgrade to Mate+ to access real-time AI machinery diagnostics, vibration analysis, and priority peer Q&A.'}
                     </p>
                     <Button asChild size="sm" className="w-full bg-role-mateplus hover:bg-role-mateplus/90 text-white font-semibold shadow-md">
-                      <Link href="/subscription">{play ? 'Mate+ · Google Play' : t('upgradeFor', { price }) || `Upgrade for €${price}/mo`} <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
+                      <Link href="/subscription">{play ? 'Mate+ · Google Play' : prices ? `${ui('Monthly pass')} · ${format(prices.monthly)}` : 'Mate+'} <ArrowRight className="w-3.5 h-3.5 ml-1" /></Link>
                     </Button>
                   </div>
                 )}
@@ -796,7 +783,7 @@ function ProfilePageContent() {
                 <CreditCard className="w-4 h-4 text-primary" /> {t('paymentHistory') || 'Payment History & Receipts'}
               </CardTitle>
               <CardDescription className="text-xs">
-                {play ? 'Mate+ · Google Play' : t('paymentHistoryDescription') || 'Transactions processed via PayPal and automated Mate+ plan renewals.'}
+                {play ? 'Mate+ · Google Play' : t('paymentHistoryDescription')}
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-0">

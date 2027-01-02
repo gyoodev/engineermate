@@ -13,7 +13,7 @@
     "section4_title": "4. Bilgilerin Paylaşımı",
     "section4_content": "Kişisel bilgilerinizi ticari amaçlarla üçüncü taraflarla paylaşmayız.",
     "section5_title": "5. Üçüncü Taraf Hizmetleri",
-    "section5_content_p1": "Kimlik doğrulama ve veritabanı yönetimi için Google Firebase altyapısını kullanıyoruz.",
+    "section5_content_p1": "Firebase hesapları ve kayıtları yönetir. Vercel barındırma ve isteğe bağlı analiz sağlar. Yapay zekâ araçları girdilerinizi ve görsellerinizi Google Gemini’ye gönderebilir. MEGA’da saklanan topluluk eklerini bağlantıya sahip herkes açabilir. Gizli bilgi yüklemeyin.",
     "section5_content_p2": "Android satın alımlarını Google Play, web ödemelerini PayPal işler. İşlemleri doğrulamak ve Mate+ erişimini yönetmek için hesap ve sipariş kimliklerini, satın alma jetonlarını ve ödeme tutarlarını kullanırız.",
     "stripePrivacyPolicy": "Ödeme Gizlilik Politikası",
     "section6_title": "6. Bilgi Güvenliği",
@@ -23,5 +23,5 @@
     "section8_title": "8. Politika Değişiklikleri",
     "section8_content": "Bu Gizlilik Politikasını zaman zaman güncelleyebiliriz. Değişiklikler bu sayfada yayımlanacaktır.",
     "section9_title": "9. İletişim",
-    "section9_content": "Bu Gizlilik Politikası hakkında sorularınız varsa lütfen bizimle iletişime geçin."
+    "section9_content": "Verilerinize erişmek, düzeltmek veya silmek için bize ulaşın. Kimliğinizi doğrulayabilir, muhasebe, yasal yükümlülükler veya anlaşmazlıklar için gerekli kayıtları saklayabiliriz. Tarayıcı verilerini silmek hesabınızı silmez."
 }

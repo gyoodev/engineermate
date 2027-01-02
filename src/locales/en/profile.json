@@ -55,7 +55,7 @@
     "likes": "likes",
     "noThreadsYet": "You haven't started any community discussions yet.",
     "paymentHistory": "Payment History & Receipts",
-    "paymentHistoryDescription": "Transactions processed via PayPal and automated Mate+ plan renewals.",
+    "paymentHistoryDescription": "Mate+ purchases and payment receipts.",
     "transactionId": "Transaction ID",
     "noPaymentRecords": "No payment records found on this account.",
     "subscription": {

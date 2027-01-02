@@ -7,7 +7,7 @@ import {
   getPayPalConfig,
 } from "@/lib/paypal";
 import {
-  annualMatePlusPrice,
+  matePlusPrices,
   matePlusDurationMonths,
   normalizeMatePlusPlan,
 } from "@/lib/mate-plus-plans";
@@ -54,13 +54,9 @@ async function startOrder(req: Request, uid: string) {
   const body = await req.json().catch(() => null);
   const plan = normalizeMatePlusPlan(body?.plan);
   const settings = (await adminDb.doc("app_settings/general").get()).data();
-  const regular = settings?.matePlusPrice > 0 ? settings?.matePlusPrice : 9.99;
-  const discount = settings?.matePlusDiscountPrice;
-  const monthlyPrice =
-    settings?.matePlusDiscountEnabled && discount > 0 && discount < regular
-      ? discount
-      : regular;
-  const price = plan === "yearly" ? annualMatePlusPrice(monthlyPrice) : monthlyPrice;
+  const prices = matePlusPrices(settings);
+  if (!prices) return Response.json({ error: "Pricing unavailable." }, { status: 503 });
+  const price = prices[plan];
   if (!Number.isFinite(price) || body?.price !== price)
     return Response.json(
       { error: "Price changed. Refresh checkout." },
@@ -68,6 +64,8 @@ async function startOrder(req: Request, uid: string) {
     );
   const config = await getPayPalConfig();
   const currency = config.currency || "EUR";
+  if (body?.currency && body.currency !== currency)
+    return Response.json({ error: "Price changed. Refresh checkout." }, { status: 409 });
   const { orderId } = await createPayPalOrderOnServer({
     price,
     userId: uid,

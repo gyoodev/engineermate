@@ -49,10 +49,10 @@
       "p8": "Audit-Ready Printable / PDF SOP Engineering Reports"
     },
     "faq": {
-      "q1": "How does the automatic Mate+ plan activation work?",
-      "a1": "After PayPal confirms payment, your account is upgraded automatically. You can use the available Mate+ tools immediately.",
-      "q2": "Can I cancel my subscription at any time?",
-      "a2": "Yes, you can manage or cancel your subscription at any time directly through your PayPal dashboard or user account settings. You will retain full access until the end of your billing cycle.",
+      "q1": "When does my pass start?",
+      "a1": "PayPal handles web payments and Google Play handles Android app purchases. We activate access on the signed-in account after verifying payment. If access is delayed, check your receipt before trying again.",
+      "q2": "Does Mate+ renew automatically?",
+      "a2": "Each pass is a one-time purchase. Access ends on the expiry date unless you buy another pass. A new pass adds time to any remaining paid access.",
       "q3": "Are the physical simulation formulas compliant with engineering standards?",
       "a3": "Yes, all Mate+ engineering tools adhere strictly to ISO 10816 (Vibration Severity), ISO 281 (Bearing Life), IEC 60364 & NEC (Cable Sizing), and standard Darcy-Weisbach / Swamee-Jain fluid flow formulations."
     },

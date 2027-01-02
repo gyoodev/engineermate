@@ -14,7 +14,7 @@
     "section4_title": "4. Disclosure of Your Information",
     "section4_content": "We do not share your personal information with third parties except as described in this Privacy Policy. We may share information with vendors, consultants, and other third-party service providers who need access to such information to carry out work on our behalf.",
     "section5_title": "5. Third-Party Services",
-    "section5_content_p1": "We use Firebase for backend services, including authentication and database management. Their privacy policy can be found on the Google website.",
+    "section5_content_p1": "Firebase manages accounts and records. Vercel hosts TechMate and runs optional analytics. AI tools may send your inputs and images to Google Gemini. Community attachments may be hosted on MEGA and opened by anyone with the link. Do not upload confidential material.",
     "section5_content_p2": "Google Play processes Android purchases and PayPal processes web payments. We use account and order identifiers, purchase tokens and payment amounts to verify transactions and manage Mate+ access.",
     "stripePrivacyPolicy": "Stripe Privacy Policy",
     "section6_title": "6. Security of Your Information",
@@ -24,5 +24,5 @@
     "section8_title": "8. Changes to This Privacy Policy",
     "section8_content": "We may update this Privacy Policy from time to time in order to reflect, for example, changes to our practices or for other operational, legal, or regulatory reasons. We will notify you of any changes by posting the new Privacy Policy on this page.",
     "section9_title": "9. Contact Us",
-    "section9_content": "If you have questions or comments about this Privacy Policy, please contact us."
+    "section9_content": "Contact us to request access, correction or deletion of your data. We may verify your identity and retain records needed for accounting, legal obligations or disputes. Clearing your browser does not delete your account."
 }

@@ -6,10 +6,17 @@ import { ShieldCheck, Settings, Globe, Database, Lock, Info, CheckCircle2 } from
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
+import { Button } from './ui/button';
+import { setAnalyticsConsent, useAnalyticsConsent } from '@/hooks/use-analytics-consent';
 
 export function CookiesContent() {
   const ui = useUiText();
   const { t } = useTranslation('cookies');
+  const choice = useAnalyticsConsent();
+  const [failed, setFailed] = React.useState(false);
+  function choose(value: boolean) {
+    setFailed(!setAnalyticsConsent(value));
+  }
 
   return (
     <div className="space-y-8 text-sm text-muted-foreground leading-relaxed">
@@ -45,8 +52,7 @@ export function CookiesContent() {
               {t('policy.essentialBadge') || 'Required'}
             </Badge>
             <p className="text-xs text-muted-foreground">
-              {t('policy.essentialContent') ||
-                'Essential for authenticating user sessions, protecting against CSRF attacks, maintaining role access levels (e.g., Admin, Moderator, Mate+), and managing database security tokens.'}
+              {t('policy.essentialContent')}
             </p>
           </Card>
 
@@ -62,8 +68,7 @@ export function CookiesContent() {
               {t('policy.preferencesBadge') || 'Functional'}
             </Badge>
             <p className="text-xs text-muted-foreground">
-              {t('policy.preferencesContent') ||
-                'Stores your chosen interface language across 11 supported locales, theme mode (dark/light), sidebar collapse state, and engineering calculator unit standards.'}
+              {t('policy.preferencesContent')}
             </p>
           </Card>
 
@@ -79,8 +84,7 @@ export function CookiesContent() {
               {t('policy.performanceBadge') || 'Optimization'}
             </Badge>
             <p className="text-xs text-muted-foreground">
-              {t('policy.performanceContent') ||
-                'Temporarily caches schema definitions, diagnostic solver parameters, and machinery calculations to deliver sub-millisecond calculation response times.'}
+              {t('policy.performanceContent')}
             </p>
           </Card>
         </div>
@@ -102,8 +106,8 @@ export function CookiesContent() {
             {t('policy.firebaseNote') || 'Provides real-time database synchronization and token-based authentication session security.'}
           </li>
           <li>
-            <strong className="text-foreground">{ui("PayPal & Stripe Payments:")}</strong>{' '}
-            {t('policy.paymentGatewaysNote') || 'Secure checkout gateways that use fraud prevention identifiers and encrypted tokenization during Mate+ subscription billing.'}
+            <strong className="text-foreground">PayPal / Google Play:</strong>{' '}
+            {t('policy.paymentGatewaysNote')}
           </li>
         </ul>
       </section>
@@ -118,6 +122,12 @@ export function CookiesContent() {
           {t('policy.managingContent') ||
             'Most modern web browsers allow you to modify cookie preferences through their settings menu. You can configure your browser to reject cookies or prompt you before accepting them, or clear your local storage at any time.'}
         </p>
+        <p>{t('consent')}</p>
+        <div className="flex flex-wrap gap-2">
+          <Button variant={choice === 'false' ? 'default' : 'outline'} aria-pressed={choice === 'false'} onClick={() => choose(false)}>{ui('Decline')}</Button>
+          <Button variant={choice === 'true' ? 'default' : 'outline'} aria-pressed={choice === 'true'} onClick={() => choose(true)}>{t('accept')}</Button>
+          {failed && <span role="alert">{ui('Error')}</span>}
+        </div>
         <p className="text-xs text-muted-foreground/80 italic">
           {t('policy.disablingWarning') ||
             'Note: Disabling strictly necessary cookies may prevent authentication sessions from functioning and may cause degradation in specialized engineering calculators.'}

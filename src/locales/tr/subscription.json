@@ -49,10 +49,10 @@
         "p8": "Denetime hazır yazdırılabilir / PDF mühendislik raporları"
     },
     "faq": {
-        "q1": "PayPal ile otomatik aktivasyon nasıl çalışır?",
-        "a1": "PayPal ödemesi başarıyla tamamlandığında hesabınız derhal Mate+ rolüne yükseltilir.",
-        "q2": "İstediğim zaman iptal edebilir miyim?",
-        "a2": "Evet, PayPal hesabınızdan veya profil ayarlarınızdan dilediğiniz zaman iptal edebilirsiniz.",
+        "q1": "Erişimim ne zaman başlar?",
+        "a1": "Web ödemelerini PayPal, Android uygulamasındaki satın alımları Google Play işler. Ödeme doğrulanınca erişim, oturum açtığınız hesapta etkinleşir. Gecikme olursa tekrar denemeden önce makbuzunuzu kontrol edin.",
+        "q2": "Mate+ otomatik yenilenir mi?",
+        "a2": "Ödeme tek seferliktir. Otomatik yenileme yoktur. Erişim süresi bitince sona erer. Yeni satın aldığınız süre kalan sürenize eklenir.",
         "q3": "Hesaplamalar endüstri standartlarına uygun mu?",
         "a3": "Evet, ISO 10816, ISO 281, IEC 60364 ve Darcy-Weisbach standartlarına tam uygundur."
     },

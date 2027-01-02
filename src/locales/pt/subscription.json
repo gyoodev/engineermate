@@ -49,10 +49,10 @@
         "p8": "Relatórios de Engenharia em PDF prontos para auditoria"
     },
     "faq": {
-        "q1": "Como funciona a ativação automática com o PayPal?",
-        "a1": "Após o pagamento via PayPal, o servidor atualiza imediatamente a sua conta para o estatuto Mate+.",
-        "q2": "Posso cancelar quando quiser?",
-        "a2": "Sim, pode cancelar a subscrição a qualquer momento no PayPal ou nas definições de perfil.",
+        "q1": "Quando começa o acesso?",
+        "a1": "O PayPal processa pagamentos na web e o Google Play as compras no Android. Ativamos o acesso na conta ligada após verificação. Em caso de atraso, consulte o recibo antes de tentar novamente.",
+        "q2": "O Mate+ renova-se automaticamente?",
+        "a2": "Cada pagamento é único. O acesso termina sem renovação automática. Um novo passe soma tempo ao período restante.",
         "q3": "Os cálculos cumprem as normas técnicas?",
         "a3": "Sim, seguem rigorosamente as normas ISO 10816, ISO 281, IEC 60364 e Darcy-Weisbach."
     },

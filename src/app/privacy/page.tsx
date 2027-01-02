@@ -3,11 +3,12 @@
 
 import { PageHeader, PageHeaderDescription, PageHeaderTitle } from "@/components/page-header";
 import { PrivacyContent } from "@/components/privacy-content";
+import { policyDate } from '@/lib/policy-date';
 import { Shield } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 
 export default function PrivacyPolicyPage() {
-    const { t } = useTranslation('privacy');
+    const { t, lang } = useTranslation('privacy');
     return (
         <div className="container mx-auto px-4 py-8 max-w-4xl">
             <PageHeader>
@@ -16,7 +17,7 @@ export default function PrivacyPolicyPage() {
                     {t('title')}
                 </PageHeaderTitle>
                 <PageHeaderDescription>
-                    {t('lastUpdated')}: {new Date().toLocaleDateString()}
+                    {t('lastUpdated')}: {policyDate(lang)}
                 </PageHeaderDescription>
             </PageHeader>
             <PrivacyContent />

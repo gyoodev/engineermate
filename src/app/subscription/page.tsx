@@ -7,8 +7,7 @@ import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Check, Loader2, Sparkles, ShieldCheck, Zap, ArrowRight, CheckCircle2, Crown } from "lucide-react";
-import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { useAuth, useUser } from '@/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 import { useUiText, useTranslation } from '@/hooks/use-translation';
@@ -16,7 +15,7 @@ import { useUserRole } from '@/hooks/useUserRole';
 import { useMobileApp, usePlayApp } from '@/hooks/use-mobile-app';
 import { PlayPassButton } from '@/components/play-pass';
 import type { PlayPlan } from '@/components/play-pass';
-import { annualMatePlusPrice } from '@/lib/mate-plus-plans';
+import { useMatePlusPricing } from '@/hooks/use-mate-plus-pricing';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -42,7 +41,6 @@ function SubscriptionPageContent() {
   const { user } = useUser();
   const auth = useAuth();
   const { toast } = useToast();
-  const firestore = useFirestore();
   const router = useRouter();
   const { isPremium, userProfile, isLoading: isRoleLoading } = useUserRole();
   const { t, isLoading: isTranslationsLoading } = useTranslation('subscription');
@@ -61,8 +59,7 @@ function SubscriptionPageContent() {
       setSelectedPlan('yearly');
   }, []);
 
-  const settingsRef = useMemoFirebase(() => (firestore ? doc(firestore, 'public_settings', 'general') : null), [firestore]);
-  const { data: settings, isLoading: isLoadingSettings } = useDoc(settingsRef);
+  const { prices, currency, format, isLoading: isLoadingSettings } = useMatePlusPricing(paypalConfig?.currency || '');
 
   useEffect(() => {
     async function loadPayPalConfig() {
@@ -87,30 +84,16 @@ function SubscriptionPageContent() {
     if (!navigator.userAgent.includes('TechMatePlay/')) loadPayPalConfig();
   }, []);
 
-  const regularPrice = typeof settings?.matePlusPrice === 'number' && settings.matePlusPrice > 0
-    ? settings.matePlusPrice
-    : 9.99;
-
-  const isDiscountActive = !play && Boolean(
-    settings?.matePlusDiscountEnabled &&
-    typeof settings?.matePlusDiscountPrice === 'number' &&
-    settings.matePlusDiscountPrice > 0 &&
-    settings.matePlusDiscountPrice < regularPrice
-  );
-
-  const price = isDiscountActive ? settings.matePlusDiscountPrice! : regularPrice;
-  const annualPrice = annualMatePlusPrice(price);
-  const selectedPrice = selectedPlan === 'yearly' ? annualPrice : price;
-  const currencySymbol =
-    { EUR: "€", USD: "$", BGN: "лв", GBP: "£", CAD: "CA$", AUD: "A$" }[
-      paypalConfig?.currency || "EUR"
-    ] || paypalConfig?.currency || "€";
+  const isDiscountActive = prices && prices.monthly < prices.regular;
+  const selectedPrice = prices?.[selectedPlan];
 
   const createOrder = async (uid: string) => {
+    if (!selectedPrice) throw new Error(ui('Unable to start checkout. Please try again.'));
     setPaymentError('');
     try {
       const res = await checkoutPost(auth, uid, '/api/paypal/create-order', {
         price: selectedPrice,
+        currency,
         plan: selectedPlan,
       });
       const data = await res.json().catch(()=>({}));
@@ -228,7 +211,7 @@ function SubscriptionPageContent() {
           </CardHeader>
           <CardContent className="space-y-6 flex-grow">
             <div className="flex items-baseline gap-1">
-              <span className="text-4xl font-bold font-headline">{currencySymbol}0</span>
+              <span className="text-4xl font-bold font-headline">{prices ? format(0) : '0'}</span>
               <span className="text-xs text-muted-foreground font-medium">{t('freeForever') || '/ forever'}</span>
             </div>
 
@@ -290,10 +273,10 @@ function SubscriptionPageContent() {
                 </div>
               </div>
             ) : <div className="flex items-baseline gap-2">
-              <span className="text-4xl font-bold font-headline text-role-mateplus">{currencySymbol}{selectedPrice}</span>
+              <span className="text-4xl font-bold font-headline text-role-mateplus">{selectedPrice ? format(selectedPrice) : '—'}</span>
               {selectedPlan === 'monthly' && isDiscountActive && (
                 <span className="text-lg text-muted-foreground line-through decoration-destructive/50">
-                  {currencySymbol}{regularPrice}
+                  {format(prices.regular)}
                 </span>
               )}
               <span className="text-xs text-muted-foreground font-medium">
@@ -340,7 +323,7 @@ function SubscriptionPageContent() {
               </div>}
               {user && !play && <div className="flex items-center justify-between border-t pt-4 mb-3 text-sm font-semibold">
                 <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-emerald-400"/>{ui("Secure checkout")}</span>
-                <span>{currencySymbol}{selectedPrice.toFixed(2)}</span>
+                <span>{selectedPrice ? format(selectedPrice) : '—'}</span>
               </div>}
               {isCapturing ? (
                 <div className="flex flex-col items-center justify-center py-4 gap-2 text-muted-foreground">
@@ -356,7 +339,7 @@ function SubscriptionPageContent() {
                    <PlayPassButton plan="monthly" />
                    <PlayPassButton plan="yearly" />
                  </div>
-               ) : configFailed ? (
+               ) : configFailed || (paypalConfig && (!prices || currency !== paypalConfig.currency)) ? (
                 <p role="alert" className="text-sm text-amber-200">{ui("PayPal is currently unavailable. Please try again later.")}</p>
               ) : native ? (
                 <div className="space-y-3">
@@ -447,10 +430,10 @@ function SubscriptionPageContent() {
 
           <AccordionItem value="item-2" className="glass-card px-4 rounded-xl border">
             <AccordionTrigger className="text-sm font-semibold hover:no-underline">
-              {t('faq.q2') || 'Can I cancel my subscription at any time?'}
+              {t('faq.q2')}
             </AccordionTrigger>
             <AccordionContent className="text-xs text-muted-foreground leading-relaxed">
-              {t('faq.a2') || 'Yes, you can manage or cancel your subscription at any time directly through your PayPal dashboard or user account settings. You will retain full access until the end of your billing cycle.'}
+              {t('faq.a2')}
             </AccordionContent>
           </AccordionItem>
 

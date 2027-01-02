@@ -69,7 +69,7 @@ const settingsSchema = z.object({
   maintenanceMode: z.boolean(),
   showNotification: z.boolean(),
   notificationMessage: z.string(),
-  matePlusPrice: z.coerce.number().min(0).default(9.99),
+  matePlusPrice: z.coerce.number().min(0.01).default(9.99),
   matePlusDiscountEnabled: z.boolean().default(false),
   matePlusDiscountPrice: z.coerce.number().min(0).optional(),
   // PayPal Gateway Details
@@ -264,7 +264,7 @@ export default function AdminSettingsPage() {
       const { writeBatch } = await import('firebase/firestore');
       const batch = writeBatch(firestore);
       batch.set(settingsRef, sanitizedValues, { merge: true });
-      const fields = ['siteName','contactChannels','maintenanceMode','showNotification','notificationMessage','matePlusPrice','matePlusDiscountEnabled','matePlusDiscountPrice'];
+      const fields = ['siteName','contactChannels','maintenanceMode','showNotification','notificationMessage','matePlusPrice','matePlusDiscountEnabled','matePlusDiscountPrice','paypalCurrency'];
       batch.set(doc(firestore,'public_settings','general'), {
         ...Object.fromEntries(Object.entries(sanitizedValues).filter(([key,value]) => fields.includes(key) && value !== undefined)),
         storeLinks: Object.fromEntries(publicStoreLinks(values.storeLinks).map(({ key, url }) => [key, { visible: true, url }])),

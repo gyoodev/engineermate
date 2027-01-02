@@ -13,7 +13,7 @@
     "section4_title": "4. Divulgação a Terceiros",
     "section4_content": "Não vendemos nem partilhamos os seus dados para fins publicitários de terceiros.",
     "section5_title": "5. Serviços de Terceiros",
-    "section5_content_p1": "Utilizamos o Google Firebase para serviços de autenticação e bases de dados.",
+    "section5_content_p1": "O Firebase gere contas e registos. A Vercel fornece alojamento e análise opcional. Textos e imagens para IA podem ser enviados ao Google Gemini. Qualquer pessoa com o link pode abrir anexos no MEGA. Evite dados confidenciais.",
     "section5_content_p2": "O Google Play processa compras no Android e o PayPal processa pagamentos na web. Usamos identificadores de conta e pedido, tokens de compra e valores para verificar transações e gerenciar o acesso ao Mate+.",
     "stripePrivacyPolicy": "Política de Privacidade de Pagamentos",
     "section6_title": "6. Segurança da Informação",
@@ -23,5 +23,5 @@
     "section8_title": "8. Alterações a Esta Política",
     "section8_content": "Podemos atualizar esta política periodicamente. As alterações serão publicadas nesta página.",
     "section9_title": "9. Contacto",
-    "section9_content": "Se tiver dúvidas sobre esta Política de Privacidade, contacte-nos."
+    "section9_content": "Contacte-nos para aceder, corrigir ou apagar dados. Podemos verificar a identidade e guardar registos necessários para contabilidade, obrigações legais ou litígios. Limpar o navegador não elimina a conta."
 }

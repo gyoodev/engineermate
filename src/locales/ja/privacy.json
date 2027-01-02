@@ -13,7 +13,7 @@
     "section4_title": "4. 第三者への情報提供",
     "section4_content": "本ポリシーに明記されている場合を除き、個人情報を第三者に販売・提供することはありません。",
     "section5_title": "5. サードパーティサービス",
-    "section5_content_p1": "認証基盤およびデータベース管理に Google Firebase を使用しています。",
+    "section5_content_p1": "Firebase はアカウントと記録を管理し、Vercel はホスティングと任意の解析を提供します。AI への入力や画像は Google Gemini に送信される場合があります。MEGA の添付ファイルはリンクを知る人が閲覧できます。機密情報を送らないでください。",
     "section5_content_p2": "Android の購入は Google Play、ウェブ決済は PayPal が処理します。取引確認と Mate+ のアクセス管理にアカウント ID、注文 ID、購入トークン、決済額を使用します。",
     "stripePrivacyPolicy": "決済プライバシーポリシー",
     "section6_title": "6. 情報セキュリティ",
@@ -23,5 +23,5 @@
     "section8_title": "8. ポリシーの改定",
     "section8_content": "本ポリシーは適宜改定されることがあります。改定後の内容は本ページに掲示された時点で有効となります。",
     "section9_title": "9. お問い合わせ",
-    "section9_content": "プライバシーポリシーに関するご質問は、サポート窓口までお問い合わせください。"
+    "section9_content": "データの開示、訂正、削除はお問い合わせください。本人確認を行い、会計、法的義務、紛争対応に必要な記録を保持する場合があります。ブラウザの消去ではアカウントは削除されません。"
 }

@@ -49,10 +49,10 @@
         "p8": "Druckfertige / PDF-Prüfberichte nach Industriestandard"
     },
     "faq": {
-        "q1": "Wie funktioniert die automatische Aktivierung?",
-        "a1": "Nach erfolgreicher PayPal-Zahlung schaltet unser Server Ihr Konto sofort und automatisch für alle Mate+ Funktionen frei.",
-        "q2": "Kann ich jederzeit kündigen?",
-        "a2": "Ja, Sie können Ihr Abonnement jederzeit über Ihr PayPal-Konto oder Ihre Profileinstellungen kündigen.",
+        "q1": "Wann beginnt der Zugang?",
+        "a1": "PayPal verarbeitet Webzahlungen, Google Play Käufe in der Android-App. Nach Prüfung wird der Zugang für das angemeldete Konto aktiviert. Prüfen Sie bei Verzögerungen vor einem erneuten Versuch den Beleg.",
+        "q2": "Verlängert sich Mate+ automatisch?",
+        "a2": "Jeder Kauf ist einmalig. Der Zugang endet zum Ablaufdatum ohne automatische Verlängerung. Ein weiterer Kauf verlängert die Restlaufzeit.",
         "q3": "Entsprechen die Berechnungen Industriestandards?",
         "a3": "Ja, alle Berechnungen basieren auf ISO 10816, ISO 281, IEC 60364 und Darcy-Weisbach."
     },

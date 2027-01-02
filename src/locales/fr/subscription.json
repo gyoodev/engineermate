@@ -49,10 +49,10 @@
         "p8": "Rapports d'Expertise PDF Prêts pour l'Audit"
     },
     "faq": {
-        "q1": "Comment fonctionne l'activation avec PayPal ?",
-        "a1": "Dès validation du paiement PayPal, votre compte est automatiquement promu au rang Mate+.",
-        "q2": "Puis-je résilier à tout moment ?",
-        "a2": "Oui, vous pouvez gérer ou annuler votre abonnement depuis PayPal ou vos paramètres.",
+        "q1": "Quand commence mon accès ?",
+        "a1": "PayPal traite les paiements web et Google Play les achats Android. L’accès est activé sur le compte connecté après vérification. En cas de retard, consultez votre reçu avant de réessayer.",
+        "q2": "Mate+ se renouvelle-t-il automatiquement ?",
+        "a2": "Chaque achat est ponctuel. L’accès expire sans renouvellement automatique. Un nouvel achat prolonge la durée restante.",
         "q3": "Les calculs sont-ils conformes aux normes ?",
         "a3": "Oui, ils respectent scrupuleusement les normes ISO 10816, ISO 281, IEC 60364 et Darcy-Weisbach."
     },

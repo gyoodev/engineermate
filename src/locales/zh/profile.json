@@ -54,7 +54,7 @@
     "likes": "次点赞",
     "noThreadsYet": "您尚未在社区中发布任何讨论。",
     "paymentHistory": "支付记录与电子凭证",
-    "paymentHistoryDescription": "通过 PayPal 处理的订单交易流水与 Mate+ 自动续费记录。",
+    "paymentHistoryDescription": "Mate+ 购买记录和收据。",
     "transactionId": "交易流水号",
     "noPaymentRecords": "该账户暂无任何支付交易记录。",
     "subscription": {

@@ -54,7 +54,7 @@
     "likes": "إعجابات",
     "noThreadsYet": "لم تقم ببدء أي مناقشة بعد.",
     "paymentHistory": "سجل المدفوعات والإيصالات",
-    "paymentHistoryDescription": "المعاملات التي تمت عبر PayPal وتجديدات اشتراك Mate+.",
+    "paymentHistoryDescription": "مشتريات Mate+ وإيصالات الدفع.",
     "transactionId": "رقم المعاملة",
     "noPaymentRecords": "لا توجد سجلات دفع لهذا الحساب.",
     "subscription": {

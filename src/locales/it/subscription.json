@@ -49,10 +49,10 @@
         "p8": "Report tecnici in PDF pronti per l'audit"
     },
     "faq": {
-        "q1": "Come funziona l'attivazione automatica con PayPal?",
-        "a1": "Dopo il pagamento PayPal, il server aggiorna all'istante il tuo account al ruolo Mate+.",
-        "q2": "Posso disdire in qualsiasi momento?",
-        "a2": "Sì, puoi annullare l'abbonamento da PayPal o dalle impostazioni del profilo.",
+        "q1": "Quando inizia l’accesso?",
+        "a1": "PayPal gestisce i pagamenti web, Google Play gli acquisti Android. Attiviamo l’accesso sull’account connesso dopo la verifica. Se tarda, controlla la ricevuta prima di riprovare.",
+        "q2": "Mate+ si rinnova automaticamente?",
+        "a2": "Ogni acquisto è singolo. L’accesso scade senza rinnovo automatico. Un nuovo pass prolunga il tempo residuo.",
         "q3": "I calcoli rispettano gli standard tecnici?",
         "a3": "Sì, sono conformi a ISO 10816, ISO 281, CEI/IEC 60364 e Darcy-Weisbach."
     },
